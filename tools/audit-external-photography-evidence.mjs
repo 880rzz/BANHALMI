@@ -44,7 +44,9 @@ for (const record of records) {
   if (/LinkedIn/i.test(record.sourceType || '') || record.id.startsWith('linkedin-')) {
     fail(/^https:\/\/www\.linkedin\.com\/posts\//.test(record.url), `LinkedIn evidence URL malformed: ${record.id}`);
   }
-  const requiresReuse = !record.capabilities?.includes('Cultural / Curatorial Authority');
+  const connectedEditorial = record.sourceRelationship === 'connected-editorial';
+  if (connectedEditorial) fail(record.publisherOrSubject === 'Bécsi Szelet Magazin' && record.capabilities?.includes('Editorial Photography') && !record.capabilities?.includes(REUSE_CAP), `Connected editorial photo credits must not be described as independent: ${record.id}`);
+  const requiresReuse = !connectedEditorial && !record.capabilities?.includes('Cultural / Curatorial Authority');
   fail(Array.isArray(record.capabilities) && (!requiresReuse || record.capabilities.includes(REUSE_CAP)), `External reuse capability missing: ${record.id}`);
   fail(hasConservativeRelationshipGuardrail(record.interpretationRule), `Relationship guardrail missing: ${record.id}`);
 }
