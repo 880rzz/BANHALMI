@@ -36,6 +36,24 @@ for (const id of ['linkedin-michael-broenner-7388473288043225088', 'linkedin-amc
   if (!eventReg.includes(id)) failures.push(`service-trust-evidence: event.professionalRegistryEvidence missing ${id}`);
 }
 
+const belvedereId = 'turizmus-belvedere-christmas-market-opening-20261127';
+const external = JSON.parse(fs.readFileSync('external-photography-evidence.json', 'utf8'));
+const belvedere = external.records.find(record => record.id === belvedereId);
+if (!belvedere || !ste.services.event.externalEvidenceIds.includes(belvedereId)) {
+  failures.push('Belvedere: missing source record or event ownership');
+} else {
+  for (const file of ['event-photography/index.html', 'hu/rendezvenyfotozas/index.html', 'de-at/eventfotografie/index.html']) {
+    const html = fs.readFileSync(file, 'utf8');
+    const reference = html.match(new RegExp(`<li[^>]*data-event-evidence="${belvedereId}"[^>]*>.*?</li>`, 's'))?.[0] || '';
+    if (![belvedere.url, belvedere.eventArchive].every(url => reference.includes(`href="${url}"`))) {
+      failures.push(`${file}: Belvedere must pair press and gallery in visible event evidence`);
+    }
+    const evidenceJson = html.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)?.[1];
+    const matches = evidenceJson ? JSON.parse(evidenceJson).itemListElement.filter(item => item.url === belvedere.url && item.citation === belvedere.eventArchive) : [];
+    if (matches.length !== 1) failures.push(`${file}: expected exactly one structured Belvedere press/gallery pair`);
+  }
+}
+
 if (failures.length) {
   console.error('audit-service-registry-evidence-ssr FAILED');
   for (const f of failures) console.error(' -', f);

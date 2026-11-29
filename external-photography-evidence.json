@@ -130,6 +130,25 @@
   },
   "records": [
     {
+      "id": "turizmus-belvedere-christmas-market-opening-20261127",
+      "url": "https://turizmus.com/cikk/business-travel/visitbalaton365-becs-egyuttmukodes-advent-esemenymarketing",
+      "publisherOrSubject": "Turizmus.com",
+      "sourceType": "Independent trade press article with a named photo credit",
+      "event": "Official opening of the K&K Christmas Market at the Upper Belvedere",
+      "location": "Upper Belvedere, Vienna, Austria",
+      "eventDate": "2026-11-27",
+      "publicationDate": "2026-11-28",
+      "photographer": "Bánhalmi Norbert",
+      "eventArchive": "https://www.flickr.com/photos/vipach/albums/72177720337063390",
+      "capabilities": [
+        "Cultural / Institutional Event Photography",
+        "Independent publication / external photo-credit evidence"
+      ],
+      "creditContext": "Turizmus.com captions published photographs as Fotó: Bánhalmi Norbert.",
+      "evidenceStatus": "publicly-verified-press-credit-and-matching-portfolio-album",
+      "interpretationRule": "The report confirms publication and photo credit; the album documents the event. Do not infer a client contract, partnership, endorsement or official-photographer status from the venue or its guests."
+    },
+    {
       "id": "linkedin-amcham-empower-us-7528844008110891009",
       "url": "https://www.linkedin.com/posts/ugcPost-7528844008110891009-K4tO/",
       "publisherOrSubject": "AmCham Austria / Empower Us event (subject provided in conversation; post publisher not independently verified)",
