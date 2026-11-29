@@ -44,6 +44,8 @@ jobs:
           test -s _site/.well-known/agent.json
           cmp -s .nojekyll _site/.nojekyll
           cmp -s .well-known/agent.json _site/.well-known/agent.json
+          test -s _site/.well-known/tdmrep.json
+          cmp -s .well-known/tdmrep.json _site/.well-known/tdmrep.json
           test -s _site/sitemap.xml
           test -s _site/references/portfolio.pdf
           # Immutable release: owner-stated hero WebP rights XMP is committed
@@ -55,7 +57,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           site = Path('_site')
-          required = ['.nojekyll', '.well-known/agent.json']
+          required = ['.nojekyll', '.well-known/agent.json', '.well-known/tdmrep.json']
           missing = [name for name in required if not (site / name).is_file()]
           if missing:
               raise SystemExit('Pages artifact missing required discovery files: ' + ', '.join(missing))
@@ -99,6 +101,8 @@ jobs:
           tar -tf "$RUNNER_TEMP/artifact.tar" | grep -Fx './references/portfolio.pdf'
           tar -xOf "$RUNNER_TEMP/artifact.tar" './.well-known/agent.json' > /tmp/packed-agent.json
           cmp -s .well-known/agent.json /tmp/packed-agent.json
+          tar -xOf "$RUNNER_TEMP/artifact.tar" './.well-known/tdmrep.json' > /tmp/packed-tdmrep.json
+          cmp -s .well-known/tdmrep.json /tmp/packed-tdmrep.json
           echo "Verified tar retains .nojekyll and exact agent.json bytes"
       - name: Upload the exact audited Pages artifact
         uses: actions/upload-artifact@v4
@@ -217,6 +221,19 @@ jobs:
             fi
             echo "Verified exact-live SEO/LLM source parity: /$file"
           done
+      - name: Verify image TDM reservation exact-live
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            status="$(curl -sS -L -o /tmp/live-tdmrep.json -w '%{http_code} %{content_type}' -H 'Cache-Control: no-cache' https://www.banhalmiphotography.com/.well-known/tdmrep.json || true)"
+            if [[ "$status" == "200 application/json"* ]] && cmp -s .well-known/tdmrep.json /tmp/live-tdmrep.json; then
+              echo "Verified exact-live image TDM reservation for $GITHUB_SHA"
+              exit 0
+            fi
+            echo "Image TDM reservation mismatch: attempt=$attempt response=$status"
+            sleep 20
+          done
+          exit 1
       - name: Verify withdrawn private-derived URLs are unavailable on production
         run: |
           python3 - <<'PY'

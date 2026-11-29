@@ -1,0 +1,477 @@
+{
+  "note": "Reviewed pairs not linked together in current picture markup. Pillow 13, matching image aspect and RGB mean absolute channel delta at 96 x 96; fixed SHA-256 for both files avoids silently remapping other images.",
+  "records": [
+    {
+      "original": "/assets/img/brand/gallery/brand-gallery-39.webp",
+      "rendition": "/assets/img/brand/gallery/brand-gallery-39-480w.webp",
+      "originalSha256": "05476eb55ba1a2139ec46bde5a2d1f9f031abd6db91b1b221658733e00eb1737",
+      "renditionSha256": "e87838b42b0964413708c425258aa77efcac5ababff347da604052bb6280795f",
+      "aspectDelta": 0.00083,
+      "rgbMeanDelta": 0.648
+    },
+    {
+      "original": "/assets/img/brand/gallery/brand-gallery-39.webp",
+      "rendition": "/assets/img/brand/gallery/brand-gallery-39-800w.webp",
+      "originalSha256": "05476eb55ba1a2139ec46bde5a2d1f9f031abd6db91b1b221658733e00eb1737",
+      "renditionSha256": "c88e8fd1302cfec30ea8efc29362739110c665f5fea9e27b088bba1765fd2e34",
+      "aspectDelta": 0.00083,
+      "rgbMeanDelta": 0.409
+    },
+    {
+      "original": "/assets/img/fine-art/age-preview/banhalmi-art-archive-07-low-key-body-study-18-preview.webp",
+      "rendition": "/assets/img/fine-art/age-preview/banhalmi-art-archive-07-low-key-body-study-18-preview-480w.webp",
+      "originalSha256": "91612279f3bb7e9e70cbbe13206ba2744dc9d810df1b341e10d1c5f5dad030c7",
+      "renditionSha256": "7fae2810f508960c073d001fa439f76bdf711cbfdc294ac35c971994bb3d1150",
+      "aspectDelta": 9e-05,
+      "rgbMeanDelta": 0.305
+    },
+    {
+      "original": "/assets/img/fine-art/age-preview/banhalmi-art-archive-09-tattooed-body-detail-18-preview.webp",
+      "rendition": "/assets/img/fine-art/age-preview/banhalmi-art-archive-09-tattooed-body-detail-18-preview-480w.webp",
+      "originalSha256": "ff72cfd3a5cc1c7abcf07f280ca1ca46612b4a13ae0798b86270109d8a4a9068",
+      "renditionSha256": "0d42dd88f5601a17378870769cad295bf2b17624011ccbac3e1725fe755eed34",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 0.629
+    },
+    {
+      "original": "/assets/img/fine-art/age-preview/banhalmi-art-archive-09-tattooed-body-detail-18-preview.webp",
+      "rendition": "/assets/img/fine-art/age-preview/banhalmi-art-archive-09-tattooed-body-detail-18-preview-800w.webp",
+      "originalSha256": "ff72cfd3a5cc1c7abcf07f280ca1ca46612b4a13ae0798b86270109d8a4a9068",
+      "renditionSha256": "380559e3c8ab9b2691e1d3c54d790bf3ae5a7cb268bdb09e772eb0dd12a9295f",
+      "aspectDelta": 0.00094,
+      "rgbMeanDelta": 0.46
+    },
+    {
+      "original": "/assets/img/fine-art/age-preview/banhalmi-art-archive-19-monochrome-intimate-portrait-18-preview.webp",
+      "rendition": "/assets/img/fine-art/age-preview/banhalmi-art-archive-19-monochrome-intimate-portrait-18-preview-480w.webp",
+      "originalSha256": "354abefa8da7ab9356f5b46a7149ff3fcca5ba7ff92b69b3213397a25e898967",
+      "renditionSha256": "282ea40290f6703721d9f69f48ec0abe5c3a5c4de31756a1defa1a1fca2940ed",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 0.502
+    },
+    {
+      "original": "/assets/img/fine-art/age-preview/banhalmi-art-archive-19-monochrome-intimate-portrait-18-preview.webp",
+      "rendition": "/assets/img/fine-art/age-preview/banhalmi-art-archive-19-monochrome-intimate-portrait-18-preview-800w.webp",
+      "originalSha256": "354abefa8da7ab9356f5b46a7149ff3fcca5ba7ff92b69b3213397a25e898967",
+      "renditionSha256": "a269a687a5ae4d56592248a79df0f1f943a3d2e3311610c5c960d15cb8ac454d",
+      "aspectDelta": 0.00094,
+      "rgbMeanDelta": 0.364
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-02-times-square-night.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-02-times-square-night-480w.webp",
+      "originalSha256": "9530ba3061706dc35479a695e87efa1084cd3a339e00e8e43ab18995c76f78e1",
+      "renditionSha256": "61e4673fc2ab7e5324bfcf8803267c1baccb37463e69bfecdcc83d243bd7aa69",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 1.092
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-02-times-square-night.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-02-times-square-night-800w.webp",
+      "originalSha256": "9530ba3061706dc35479a695e87efa1084cd3a339e00e8e43ab18995c76f78e1",
+      "renditionSha256": "62b7e3d9bab71e9b2bf69e10cacd29acfe9f1453138880b6111ca9a6a069014e",
+      "aspectDelta": 0.00023,
+      "rgbMeanDelta": 0.654
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-04-urban-fashion-crouching.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-04-urban-fashion-crouching-480w.webp",
+      "originalSha256": "566bdf0a7c88621bc96e05081d18accc2aafa2031fe62cbb561c822dff866319",
+      "renditionSha256": "566a4e351223ab7e0eaa791d55b2c06fda4c261577e93e5117fafd99b00423ef",
+      "aspectDelta": 0.00038,
+      "rgbMeanDelta": 1.246
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-04-urban-fashion-crouching.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-04-urban-fashion-crouching-800w.webp",
+      "originalSha256": "566bdf0a7c88621bc96e05081d18accc2aafa2031fe62cbb561c822dff866319",
+      "renditionSha256": "07867ab45a4c84ad65db1ba1fa7987c5678d5efe4a8fb050e65c1df438df3e48",
+      "aspectDelta": 0.00056,
+      "rgbMeanDelta": 0.842
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-05-bride-spiral-staircase.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-05-bride-spiral-staircase-480w.webp",
+      "originalSha256": "b8209682d328b0aca1381c64d331fee935015dafbc8e80c2d7a6daf6379822de",
+      "renditionSha256": "c275429bdc1410f959bdd57ed16264d3b2d45719ea2bdd2e849c60dcb789157a",
+      "aspectDelta": 0.00038,
+      "rgbMeanDelta": 1.152
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-05-bride-spiral-staircase.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-05-bride-spiral-staircase-800w.webp",
+      "originalSha256": "b8209682d328b0aca1381c64d331fee935015dafbc8e80c2d7a6daf6379822de",
+      "renditionSha256": "9c012d41d5c51dfc1df56c79d1ec934e6b3df4177fb9248dde60ed70c7c1b01a",
+      "aspectDelta": 0.00056,
+      "rgbMeanDelta": 0.781
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-06-yacht-manhattan-sunset.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-06-yacht-manhattan-sunset-480w.webp",
+      "originalSha256": "7824e49af6a7efca7ccc01f75fd50df125323ccc80b34d0f5a07da7de4a80846",
+      "renditionSha256": "680fe92f53bdef6205308db70aedba54996b737c82c187ebaf1253642ef6dd37",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 1.418
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-06-yacht-manhattan-sunset.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-06-yacht-manhattan-sunset-800w.webp",
+      "originalSha256": "7824e49af6a7efca7ccc01f75fd50df125323ccc80b34d0f5a07da7de4a80846",
+      "renditionSha256": "d8100986fbfd3e56b914fbb36e6e65b30b201f20e5786c48d5ead1b43233d517",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 0.943
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-08-purple-flower-macro.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-08-purple-flower-macro-480w.webp",
+      "originalSha256": "f1c6dcb52d6519a26528bbfbe341ed8687ee8f93ac3090fe669272a389c133a1",
+      "renditionSha256": "f4bb1c94c7f21045d467a4b9845db66a0cd6458f9511f5480665926c9f74e3e6",
+      "aspectDelta": 0.00038,
+      "rgbMeanDelta": 1.388
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-08-purple-flower-macro.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-08-purple-flower-macro-800w.webp",
+      "originalSha256": "f1c6dcb52d6519a26528bbfbe341ed8687ee8f93ac3090fe669272a389c133a1",
+      "renditionSha256": "62e3c752e495004d0f47fc7940ca14e087418ee62cb98768cb4c730a152241e4",
+      "aspectDelta": 0.00056,
+      "rgbMeanDelta": 0.876
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-10-sunset-lake-silhouette.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-10-sunset-lake-silhouette-480w.webp",
+      "originalSha256": "af63ed8554ee7a0158c9a37e9f0501997656787c37d3700011bb2f82fa7498af",
+      "renditionSha256": "b885ae5ed80493b613afc7cbc1247f7a408f789515623e4d5e5422ad8e63a568",
+      "aspectDelta": 0.00246,
+      "rgbMeanDelta": 0.983
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-10-sunset-lake-silhouette.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-10-sunset-lake-silhouette-800w.webp",
+      "originalSha256": "af63ed8554ee7a0158c9a37e9f0501997656787c37d3700011bb2f82fa7498af",
+      "renditionSha256": "d1bc836265281d033b87c14f67c33b0455f70eec0812e25f467ea7e59ae1597a",
+      "aspectDelta": 0.00134,
+      "rgbMeanDelta": 0.662
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-11-dramatic-stairwell-window.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-11-dramatic-stairwell-window-480w.webp",
+      "originalSha256": "2fd1afc4d32c72b11ab228f7b4ff76056d9fa62656f3e98161f598706effe51b",
+      "renditionSha256": "7f8b99d8964117ec48b2f490f3f59e006aa49c6c0119ae1ba8b97af99f25aad8",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 1.029
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-11-dramatic-stairwell-window.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-11-dramatic-stairwell-window-800w.webp",
+      "originalSha256": "2fd1afc4d32c72b11ab228f7b4ff76056d9fa62656f3e98161f598706effe51b",
+      "renditionSha256": "ffea26acaa64b9cbb45594a135143f4413d4f5287ea6bebcbfe9dfae8365d648",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 0.725
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-12-woman-red-classic-car.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-12-woman-red-classic-car-480w.webp",
+      "originalSha256": "253f8692e8bb3444762247e0846297d2aa0eb39d1c5c94683da549df80f66d03",
+      "renditionSha256": "6047bee1df02c841aec963dd3d42c813450e8aed4191ec04cc2a9cfcc658df82",
+      "aspectDelta": 0.00038,
+      "rgbMeanDelta": 1.46
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-12-woman-red-classic-car.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-12-woman-red-classic-car-800w.webp",
+      "originalSha256": "253f8692e8bb3444762247e0846297d2aa0eb39d1c5c94683da549df80f66d03",
+      "renditionSha256": "b56404cf27d1011b5188c731104e601a01c1d578f7749beb17d16921b50294d7",
+      "aspectDelta": 0.00056,
+      "rgbMeanDelta": 0.923
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-13-balloons-times-square.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-13-balloons-times-square-480w.webp",
+      "originalSha256": "4c6ccb3ac4303267f3c842df6a09504bfee6234f2c8d86ccd2e428891a4fd3f5",
+      "renditionSha256": "e4ebbbe2be85011a20a2e735cc9704fe6544487155fba8c3a22322cc80869824",
+      "aspectDelta": 0.00038,
+      "rgbMeanDelta": 1.59
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-13-balloons-times-square.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-13-balloons-times-square-800w.webp",
+      "originalSha256": "4c6ccb3ac4303267f3c842df6a09504bfee6234f2c8d86ccd2e428891a4fd3f5",
+      "renditionSha256": "085d5f9a16da1bfea4e39af175e848e9318fad2ade67644587722b31bf2ca3dd",
+      "aspectDelta": 0.00056,
+      "rgbMeanDelta": 0.977
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-14-woman-color-portrait.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-14-woman-color-portrait-480w.webp",
+      "originalSha256": "f50145f7ca1b4ce48ce196efc9f8bcf6e41f4a56bb7f83c700a4be0f559e531d",
+      "renditionSha256": "5f5c723f05b322badac44dd9bae93ca56816b129c5cdd58cd37918f657b19444",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 0.933
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-14-woman-color-portrait.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-14-woman-color-portrait-800w.webp",
+      "originalSha256": "f50145f7ca1b4ce48ce196efc9f8bcf6e41f4a56bb7f83c700a4be0f559e531d",
+      "renditionSha256": "f8928ad229a9c844fbaf6e79db413b33771e874c5aff547fedad90983664089e",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 0.634
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-15-blue-haired-violinist.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-15-blue-haired-violinist-480w.webp",
+      "originalSha256": "572fc5bfdec0a058809a5b09247cfeade0ceffb5ce0d0621614a44b28b31e99c",
+      "renditionSha256": "b71009c2fd724e063ea8418f9ce8165e926ba86d0a788d2e6d03c10decb7acdd",
+      "aspectDelta": 0.00017,
+      "rgbMeanDelta": 0.824
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-15-blue-haired-violinist.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-15-blue-haired-violinist-800w.webp",
+      "originalSha256": "572fc5bfdec0a058809a5b09247cfeade0ceffb5ce0d0621614a44b28b31e99c",
+      "renditionSha256": "0b84deb68be83e3e9ce6ce804bf65e02ea95560ee2089aae81068e170f91b529",
+      "aspectDelta": 0.00017,
+      "rgbMeanDelta": 0.527
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-16-couple-new-york-street.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-16-couple-new-york-street-480w.webp",
+      "originalSha256": "a84dc08315df1a9c87654e814f53d1ba524b5b6fb3a28e1a2e8402520b1b5705",
+      "renditionSha256": "be035ad095fbd3dd49116b3a1d3f452b1b20b0271c1f6ec8dc4953e444bb0dca",
+      "aspectDelta": 0.00038,
+      "rgbMeanDelta": 1.38
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-16-couple-new-york-street.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-16-couple-new-york-street-800w.webp",
+      "originalSha256": "a84dc08315df1a9c87654e814f53d1ba524b5b6fb3a28e1a2e8402520b1b5705",
+      "renditionSha256": "2fbfb05a779eff84510491a192cefee2e088d8c985e962ce0651ffa463537b8c",
+      "aspectDelta": 0.00056,
+      "rgbMeanDelta": 0.873
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-20-lone-figure-new-york.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-20-lone-figure-new-york-480w.webp",
+      "originalSha256": "9de66d55eb7cd1cd053df761e8bc2c4627aff0232e427d31ca237ba5939996e2",
+      "renditionSha256": "073fd4bcf126e4e96fa1b115ef92a700d1cf111ed6e3d5ec444c8b150fe21b50",
+      "aspectDelta": 0.00038,
+      "rgbMeanDelta": 1.113
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-20-lone-figure-new-york.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-20-lone-figure-new-york-800w.webp",
+      "originalSha256": "9de66d55eb7cd1cd053df761e8bc2c4627aff0232e427d31ca237ba5939996e2",
+      "renditionSha256": "b9d8df2232ef262d14a5a7df005d3305cb07f984262a98f20573728b85725ac3",
+      "aspectDelta": 0.00056,
+      "rgbMeanDelta": 0.752
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-21-man-rooftop-new-york.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-21-man-rooftop-new-york-480w.webp",
+      "originalSha256": "b2a1c19945af6d9fc6ce28809c05a984fb145a5ad3d3ce4cb77e40f46fd12950",
+      "renditionSha256": "d1d052d10d817a70275bf8eebfdaa60878fdae479a1da28823033e2dc9758706",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 1.282
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-21-man-rooftop-new-york.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-21-man-rooftop-new-york-800w.webp",
+      "originalSha256": "b2a1c19945af6d9fc6ce28809c05a984fb145a5ad3d3ce4cb77e40f46fd12950",
+      "renditionSha256": "7159551668e785f53370c7df42121f407832ab22e71d2bb91b2d5bc733507df6",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 0.863
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-23-geometric-building-facade.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-23-geometric-building-facade-480w.webp",
+      "originalSha256": "d0c6575341a5bb74bf97423236b1c274b072fe7aa0d61472da64745e6dfc9ff0",
+      "renditionSha256": "06f6625e1b6a0861beef5b029f4184f0e50e9ed96f525e6ffcbee7f8172fd4eb",
+      "aspectDelta": 0.00038,
+      "rgbMeanDelta": 1.462
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-23-geometric-building-facade.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-23-geometric-building-facade-800w.webp",
+      "originalSha256": "d0c6575341a5bb74bf97423236b1c274b072fe7aa0d61472da64745e6dfc9ff0",
+      "renditionSha256": "6d7381b1e637178d5aa61684c1367b06d1eb4685a02092589bc0f86e53b74c3e",
+      "aspectDelta": 0.00056,
+      "rgbMeanDelta": 0.896
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-24-solitary-woman-beach.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-24-solitary-woman-beach-480w.webp",
+      "originalSha256": "87f5b6d789c6a7d731dad28ad0b516e025516beed4e8b35996bf0cc98c8bbeb0",
+      "renditionSha256": "bc452e9fce1ada700b4a654ee782758ecb94674fe5a826b47c37864a0639bba2",
+      "aspectDelta": 0.00038,
+      "rgbMeanDelta": 1.173
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-24-solitary-woman-beach.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-24-solitary-woman-beach-800w.webp",
+      "originalSha256": "87f5b6d789c6a7d731dad28ad0b516e025516beed4e8b35996bf0cc98c8bbeb0",
+      "renditionSha256": "fb5886080779250701e788caeec42d457a3e220f5fac352be30bdc898cee6805",
+      "aspectDelta": 0.00056,
+      "rgbMeanDelta": 0.806
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-25-manhattan-fog-skyline.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-25-manhattan-fog-skyline-480w.webp",
+      "originalSha256": "2a066b2b7b6fe3c2892c35e9c8445b920a32c2cab127984f3cc896fd2550a595",
+      "renditionSha256": "6885b1546e96b37e55a57a378f792813afd3bd288690029b312aebf88c1bc9ef",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 0.916
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-25-manhattan-fog-skyline.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-25-manhattan-fog-skyline-800w.webp",
+      "originalSha256": "2a066b2b7b6fe3c2892c35e9c8445b920a32c2cab127984f3cc896fd2550a595",
+      "renditionSha256": "ea246d6c9a3158b642139ee6936ede6050f7fa960de928ed1ba1d1b2aff520c3",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 0.635
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-26-urban-figure-street.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-26-urban-figure-street-480w.webp",
+      "originalSha256": "c11138a25122e4b84cb13691fab82c8bb94b7c374be644cc8c142599d9c8d1a4",
+      "renditionSha256": "0c8408c88ca32795dd5d2fd427ac2d50146e796d40a23cbc1b938bd0abecd956",
+      "aspectDelta": 0.00038,
+      "rgbMeanDelta": 1.082
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-26-urban-figure-street.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-26-urban-figure-street-800w.webp",
+      "originalSha256": "c11138a25122e4b84cb13691fab82c8bb94b7c374be644cc8c142599d9c8d1a4",
+      "renditionSha256": "035cbb544ff2c7c279af56c152defeec12dccd54e32c0c2dc280828e95fc0846",
+      "aspectDelta": 0.00056,
+      "rgbMeanDelta": 0.743
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-27-modern-interior-skyline.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-27-modern-interior-skyline-480w.webp",
+      "originalSha256": "f71bdfd12ff2e8f2073969125e6d99b78b725cc42f4cff4a2f6d93f9832d8cfa",
+      "renditionSha256": "9af48229c97a3a23f2b1af29fe114d1d36513cb6785c659e27f71b6753e36ab6",
+      "aspectDelta": 0.00038,
+      "rgbMeanDelta": 1.426
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-27-modern-interior-skyline.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-27-modern-interior-skyline-800w.webp",
+      "originalSha256": "f71bdfd12ff2e8f2073969125e6d99b78b725cc42f4cff4a2f6d93f9832d8cfa",
+      "renditionSha256": "78840b35bfc02a0e196ce7cf52ed957e00fb2e1d946f6e9f746d11af473c572d",
+      "aspectDelta": 0.00056,
+      "rgbMeanDelta": 0.915
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-28-skyline-framed-window.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-28-skyline-framed-window-480w.webp",
+      "originalSha256": "d560dc34ba9c9e993dee1c20f35126aad3bcadcce9403c44b756f8706f07dc80",
+      "renditionSha256": "ea071f9209f54b6d71278607d861e407dbc5afc35fdafedce3401f9aba432d45",
+      "aspectDelta": 0.00023,
+      "rgbMeanDelta": 0.843
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-28-skyline-framed-window.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-28-skyline-framed-window-800w.webp",
+      "originalSha256": "d560dc34ba9c9e993dee1c20f35126aad3bcadcce9403c44b756f8706f07dc80",
+      "renditionSha256": "296984d8ca70c03f822fab3297f7a771179109c8731d1ee9a6f078665666a31a",
+      "aspectDelta": 0.0003,
+      "rgbMeanDelta": 0.56
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-29-classic-car-new-york.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-29-classic-car-new-york-480w.webp",
+      "originalSha256": "88011d1db49f21994457e34cd19adb531ecd6590a2ee9d0d1bd79e861f0c4987",
+      "renditionSha256": "7cbc3b524298f7310b19ca827b7cc0e75ccc69c2a1b87dae98f2c54b3a460f78",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 1.357
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-29-classic-car-new-york.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-29-classic-car-new-york-800w.webp",
+      "originalSha256": "88011d1db49f21994457e34cd19adb531ecd6590a2ee9d0d1bd79e861f0c4987",
+      "renditionSha256": "960bd59df69089125b5e3e04c27fac319528665cf443b05f0a3146a09e862ecd",
+      "aspectDelta": 0.00094,
+      "rgbMeanDelta": 0.892
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-31-police-motorcycles-night.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-31-police-motorcycles-night-480w.webp",
+      "originalSha256": "d4b0d14e4b98333649210f73ae9b356dc99b0ad89242e64416b125c41ec7542b",
+      "renditionSha256": "80ba1f354f175045801ab53056cd5a5e0255bf0764cc1690c89a52d70dfeb825",
+      "aspectDelta": 0.00038,
+      "rgbMeanDelta": 1.159
+    },
+    {
+      "original": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-31-police-motorcycles-night.webp",
+      "rendition": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-31-police-motorcycles-night-800w.webp",
+      "originalSha256": "d4b0d14e4b98333649210f73ae9b356dc99b0ad89242e64416b125c41ec7542b",
+      "renditionSha256": "ca3e2c2af4882058e93ab4b9fd6ad2e05a6d8c5547118e571ece584b172154f3",
+      "aspectDelta": 0.00056,
+      "rgbMeanDelta": 0.791
+    },
+    {
+      "original": "/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-03-horizontal-balanced.webp",
+      "rendition": "/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-03-horizontal-balanced-480w.webp",
+      "originalSha256": "2f1a475d7511d5968850dc681460b163b7ec3c85218604ddffa5ba933cdac863",
+      "renditionSha256": "872152198ab4188eef5da7b33d3e9a7c727ca33369b77a6a9a68c29c10196275",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 1.258
+    },
+    {
+      "original": "/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-03-horizontal-balanced.webp",
+      "rendition": "/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-03-horizontal-balanced-800w.webp",
+      "originalSha256": "2f1a475d7511d5968850dc681460b163b7ec3c85218604ddffa5ba933cdac863",
+      "renditionSha256": "a0092773c979247d509bdff665a067e344bb9192a7c386d02027fce2002baa2f",
+      "aspectDelta": 0.00094,
+      "rgbMeanDelta": 0.834
+    },
+    {
+      "original": "/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-21-vertical-deep.webp",
+      "rendition": "/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-21-vertical-deep-480w.webp",
+      "originalSha256": "0c6db41638d7dbb00b061a0f4dc896ffd8c66e315ae187f364eb564f94f8dbf2",
+      "renditionSha256": "4a9c7c7a11fccd09decb7ca7b11979d054491db95a366f5496e1cd959dcca768",
+      "aspectDelta": 0.0004,
+      "rgbMeanDelta": 0.806
+    },
+    {
+      "original": "/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-21-vertical-deep.webp",
+      "rendition": "/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-21-vertical-deep-800w.webp",
+      "originalSha256": "0c6db41638d7dbb00b061a0f4dc896ffd8c66e315ae187f364eb564f94f8dbf2",
+      "renditionSha256": "13c5ae9d0755f6dde7c6e4f01742dc1a6b11bfec3b49567d1485e7654429596b",
+      "aspectDelta": 3e-05,
+      "rgbMeanDelta": 0.518
+    },
+    {
+      "original": "/assets/img/portraits/service-gallery/banhalmi-executive-portrait-47-square-deep.webp",
+      "rendition": "/assets/img/portraits/service-gallery/banhalmi-executive-portrait-47-square-deep-480w.webp",
+      "originalSha256": "b04f22b09804c78d547e55273101ea2fc6ad02d8a41078baa638f63688289c1b",
+      "renditionSha256": "41e92682e4ccd2573ff6ed87d8857e6dafc4d5507484265e082e5d9ffdb107fb",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 0.808
+    },
+    {
+      "original": "/assets/img/portraits/service-gallery/banhalmi-executive-portrait-47-square-deep.webp",
+      "rendition": "/assets/img/portraits/service-gallery/banhalmi-executive-portrait-47-square-deep-800w.webp",
+      "originalSha256": "b04f22b09804c78d547e55273101ea2fc6ad02d8a41078baa638f63688289c1b",
+      "renditionSha256": "725ceb31a4185effaecd496a5a172433cd66507786f873992b9baff2e8de84e5",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 0.515
+    },
+    {
+      "original": "/assets/img/portraits/service-gallery/banhalmi-portrait-ref-20261115-06.webp",
+      "rendition": "/assets/img/portraits/service-gallery/banhalmi-portrait-ref-20261115-06-480w.webp",
+      "originalSha256": "0d54b149b6ae27fcd5d3c8f68f4423d82eb02f298f79997fe764c0da79a5b100",
+      "renditionSha256": "abf9eddf550015b67c4dd76442f19f6c6390b203c6959de8492ec1fd33fc2100",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 0.913
+    },
+    {
+      "original": "/assets/img/portraits/service-gallery/banhalmi-portrait-ref-20261115-06.webp",
+      "rendition": "/assets/img/portraits/service-gallery/banhalmi-portrait-ref-20261115-06-800w.webp",
+      "originalSha256": "0d54b149b6ae27fcd5d3c8f68f4423d82eb02f298f79997fe764c0da79a5b100",
+      "renditionSha256": "a8475fb518d4c9364769b224ae9206e49cd31d32449522e2548a10fa8577a4f4",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 0.57
+    }
+  ]
+}
