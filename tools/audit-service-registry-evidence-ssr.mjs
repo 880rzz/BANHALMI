@@ -49,8 +49,24 @@ if (!belvedere || !ste.services.event.externalEvidenceIds.includes(belvedereId))
       failures.push(`${file}: Belvedere must pair press and gallery in visible event evidence`);
     }
     const evidenceJson = html.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)?.[1];
-    const matches = evidenceJson ? JSON.parse(evidenceJson).itemListElement.filter(item => item.url === belvedere.url && item.citation === belvedere.eventArchive) : [];
+    const matches = evidenceJson ? JSON.parse(evidenceJson).itemListElement.filter(item => item.url === belvedere.url && [item.citation].flat().includes(belvedere.eventArchive)) : [];
     if (matches.length !== 1) failures.push(`${file}: expected exactly one structured Belvedere press/gallery pair`);
+  }
+}
+
+
+const pressLinks = ["https://www.kisalfold.hu/helyi-kozelet/2026/11/adventi-vasar-becs-2026", "https://www.kisalfold.hu/galeria/adventi-vasar-becs-2026/1", "https://turizmusonline.hu/cikkek/gasztro/barokk-pompa-balatoni-izek--adventi-vasar-nyilt-a-becsi-belvederenel.html", "https://www.becsiszelet.at/de/post/advent-belvedere-wien-2026-eroeffnung"];
+const culturalPairs = [["becsiszelet-leopold-museum-neu-sachlich-202611", "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026"], ["citygalleryvienna-spontan-exhibition-20261115", "https://publicartists.online/event/vipach-151126/", "https://www.flickr.com/photos/vipach/albums/72177720336906215"]];
+for (const file of ['event-photography/index.html','hu/rendezvenyfotozas/index.html','de-at/eventfotografie/index.html']) {
+  const html = fs.readFileSync(file, 'utf8');
+  const snippet = id => html.split(`data-event-evidence="${id}"`)[1]?.split('</li>')[0] || '';
+  const proof = JSON.parse(html.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)[1]).itemListElement;
+  const citations = proof.find(item => item.url === belvedere?.url)?.citation || [];
+  if (!pressLinks.every(link => snippet(belvedereId).includes(link) && citations.includes(link))) failures.push(`${file}: missing Belvedere source parity`);
+  for (const [id, url, archive] of culturalPairs) {
+    const record = external.records.find(row => row.id === id);
+    if (record?.url !== url || !snippet(id).includes(url) || !proof.some(item => item.url === url && (!archive || item.citation === archive))) failures.push(`${file}: missing cultural source parity: ${id}`);
+    if (archive && (record?.eventArchive !== archive || !snippet(id).includes(archive) || ste.services.event.externalEvidenceIds.includes(id))) failures.push(`${file}: missing gallery or venue/press boundary`);
   }
 }
 

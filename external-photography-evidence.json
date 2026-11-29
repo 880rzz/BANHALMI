@@ -130,6 +130,107 @@
   },
   "records": [
     {
+      "id": "kisalfold-belvedere-opening-20261127",
+      "url": "https://www.kisalfold.hu/helyi-kozelet/2026/11/adventi-vasar-becs-2026",
+      "publisherOrSubject": "Kisalföld",
+      "sourceType": "Independent news report with named photo credit",
+      "inLanguage": "hu",
+      "event": "Official opening of the K&K Christmas Market at the Upper Belvedere",
+      "location": "Upper Belvedere, Vienna, Austria",
+      "eventDate": "2026-11-27",
+      "publicationDate": "2026-11-28",
+      "photographer": "Bánhalmi Norbert",
+      "eventArchive": "https://www.flickr.com/photos/vipach/albums/72177720337063390",
+      "capabilities": [
+        "Cultural / Institutional Event Photography",
+        "Independent publication / external photo-credit evidence"
+      ],
+      "creditContext": "The publication credits Bánhalmi Norbert on event photographs.",
+      "evidenceStatus": "public-caption-verified",
+      "interpretationRule": "Do not infer venue or embassy commissioning, partnership, recommendation, endorsement or official-photographer status from the credit.",
+      "publisherGallery": "https://www.kisalfold.hu/galeria/adventi-vasar-becs-2026/1"
+    },
+    {
+      "id": "turizmusonline-belvedere-opening-20261127",
+      "url": "https://turizmusonline.hu/cikkek/gasztro/barokk-pompa-balatoni-izek--adventi-vasar-nyilt-a-becsi-belvederenel.html",
+      "publisherOrSubject": "Turizmus Online",
+      "sourceType": "Independent trade press report with named photo credit",
+      "inLanguage": "hu",
+      "event": "Official opening of the K&K Christmas Market at the Upper Belvedere",
+      "location": "Upper Belvedere, Vienna, Austria",
+      "eventDate": "2026-11-27",
+      "publicationDate": "2026-11-28",
+      "photographer": "Bánhalmi Norbert",
+      "eventArchive": "https://www.flickr.com/photos/vipach/albums/72177720337063390",
+      "capabilities": [
+        "Cultural / Institutional Event Photography",
+        "Independent publication / external photo-credit evidence"
+      ],
+      "creditContext": "The publication credits Bánhalmi Norbert on event photographs.",
+      "evidenceStatus": "public-caption-verified",
+      "interpretationRule": "Do not infer venue or embassy commissioning, partnership, recommendation, endorsement or official-photographer status from the credit."
+    },
+    {
+      "id": "becsiszelet-belvedere-opening-20261127",
+      "url": "https://www.becsiszelet.at/de/post/advent-belvedere-wien-2026-eroeffnung",
+      "publisherOrSubject": "Bécsi Szelet Magazin",
+      "sourceType": "Editorial coverage with named photo credit; not independent organizational validation",
+      "inLanguage": "de-AT",
+      "event": "Official opening of the K&K Christmas Market at the Upper Belvedere",
+      "location": "Upper Belvedere, Vienna, Austria",
+      "eventDate": "2026-11-27",
+      "publicationDate": "2026-11-28",
+      "photographer": "Bánhalmi Norbert",
+      "eventArchive": "https://www.flickr.com/photos/vipach/albums/72177720337063390",
+      "sourceRelationship": "connected-editorial",
+      "capabilities": [
+        "Cultural / Institutional Event Photography",
+        "Editorial Photography"
+      ],
+      "creditContext": "Bécsi Szelet captions images as Bánhalmi Norbert | BANHALMI Photography. This is editorial photo credit.",
+      "evidenceStatus": "public-caption-verified",
+      "interpretationRule": "Do not infer venue or embassy commissioning, partnership, recommendation, endorsement or official-photographer status from the credit."
+    },
+    {
+      "id": "becsiszelet-leopold-museum-neu-sachlich-202611",
+      "url": "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026",
+      "publisherOrSubject": "Bécsi Szelet Magazin",
+      "sourceType": "Editorial exhibition coverage with named photo credit",
+      "inLanguage": "de-AT",
+      "event": "NEU. SACHLICH. exhibition coverage",
+      "location": "Leopold Museum, Vienna, Austria",
+      "publicationDate": "2026-11-16",
+      "photographer": "Bánhalmi Norbert",
+      "sourceRelationship": "connected-editorial",
+      "capabilities": [
+        "Cultural / Institutional Event Photography",
+        "Editorial Photography"
+      ],
+      "creditContext": "Bécsi Szelet credits Norbert Bánhalmi for photography. The photos support editorial coverage only.",
+      "evidenceStatus": "public-caption-verified",
+      "interpretationRule": "Do not infer a Leopold Museum client relationship, commission, official photographer appointment, partnership or endorsement."
+    },
+    {
+      "id": "citygalleryvienna-spontan-exhibition-20261115",
+      "url": "https://publicartists.online/event/vipach-151126/",
+      "publisherOrSubject": "CITYgalleryVIENNA by publicartists",
+      "sourceType": "Venue exhibition listing and owner-supplied public archive, not press coverage",
+      "inLanguage": "de-AT",
+      "event": "SPONTÁN, VIPACH photography exhibition",
+      "location": "CITYgalleryVIENNA, Vienna, Austria",
+      "startDate": "2026-11-15",
+      "endDate": "2026-11-21",
+      "exhibitor": "Bánhalmi Norbert",
+      "patron": "Bánhalmi Norbert",
+      "eventArchive": "https://www.flickr.com/photos/vipach/albums/72177720336906215",
+      "capabilities": [
+        "Cultural / Curatorial Authority"
+      ],
+      "creditContext": "The venue lists Bánhalmi Norbert as an exhibitor and patron; the linked Flickr album documents the event and does not alone establish image-level authorship.",
+      "evidenceStatus": "public-venue-listing-and-event-gallery",
+      "interpretationRule": "Do not infer a commercial client relationship, press assignment, institutional endorsement or authorship of all photographs. Use the exhibition date fields and the detailed block; the stray 2027 teaser conflicts with both."
+    },
+    {
       "id": "turizmus-belvedere-christmas-market-opening-20261127",
       "url": "https://turizmus.com/cikk/business-travel/visitbalaton365-becs-egyuttmukodes-advent-esemenymarketing",
       "publisherOrSubject": "Turizmus.com",
