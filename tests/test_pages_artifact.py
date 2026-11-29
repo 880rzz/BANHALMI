@@ -48,6 +48,7 @@ class PagesArtifactTests(unittest.TestCase):
         with tarfile.open(self.archive) as archive:
             names = archive.getnames()
             self.assertIn('./.well-known/agent.json', names)
+            self.assertIn('./.well-known/tdmrep.json', names)
             self.assertIn('./.nojekyll', names)
             for member in archive:
                 if member.isfile():
@@ -55,7 +56,7 @@ class PagesArtifactTests(unittest.TestCase):
                     self.assertEqual(archive.extractfile(member).read(), (self.site / member.name[2:]).read_bytes())
         self.assertTrue(report['byte_identity_verified'])
         self.assertEqual(report['expected_commit'], SHA)
-        self.assertEqual(report['preserved_hidden_files'], ['.nojekyll', '.well-known/agent.json'])
+        self.assertEqual(report['preserved_hidden_files'], ['.nojekyll', '.well-known/agent.json', '.well-known/tdmrep.json'])
 
     def test_source_is_not_changed(self):
         before = {p.relative_to(self.site): p.read_bytes() for p in self.site.rglob('*') if p.is_file()}
@@ -74,7 +75,7 @@ class PagesArtifactTests(unittest.TestCase):
                 m.name for m in archive
                 if m.isfile() and any(p.startswith('.') for p in Path(m.name[2:]).parts)
             )
-            self.assertEqual(hidden_files, ['./.nojekyll', './.well-known/agent.json'])
+            self.assertEqual(hidden_files, ['./.nojekyll', './.well-known/agent.json', './.well-known/tdmrep.json'])
             self.assertNotIn('./.gitignore', archive.getnames())
 
     def test_all_docs_are_source_only_and_never_published(self):
@@ -87,6 +88,7 @@ class PagesArtifactTests(unittest.TestCase):
             self.assertFalse(any(name == './docs' or name.startswith('./docs/') for name in names))
             self.assertIn('./press-institutional-evidence.json', names)
             self.assertIn('./.well-known/agent.json', names)
+            self.assertIn('./.well-known/tdmrep.json', names)
         self.assertTrue((self.site / 'docs/release-checklist.md').is_file())
         self.assertTrue(report['byte_identity_verified'])
 
@@ -131,6 +133,11 @@ class PagesArtifactTests(unittest.TestCase):
 
     def test_missing_discovery_file_is_rejected(self):
         (self.site / '.well-known/agent.json').unlink()
+        with self.assertRaisesRegex(ValueError, 'Missing required discovery'):
+            self.pack()
+
+    def test_missing_image_tdm_file_is_rejected(self):
+        (self.site / '.well-known/tdmrep.json').unlink()
         with self.assertRaisesRegex(ValueError, 'Missing required discovery'):
             self.pack()
 
@@ -184,6 +191,7 @@ class PagesArtifactTests(unittest.TestCase):
             self.assertIn('./index.html', names)
             self.assertIn('./.well-known', names)
             self.assertIn('./.well-known/agent.json', names)
+            self.assertIn('./.well-known/tdmrep.json', names)
             self.assertIn('./.nojekyll', names)
             self.assertNotIn('index.html', names)
 
@@ -207,6 +215,7 @@ class PagesArtifactTests(unittest.TestCase):
                         archive.addfile(info, stream)
         with tarfile.open(self.archive) as archive:
             self.assertNotIn('./.well-known/agent.json', archive.getnames())
+            self.assertNotIn('./.well-known/tdmrep.json', archive.getnames())
             self.assertIn('./index.html', archive.getnames())
 
 
