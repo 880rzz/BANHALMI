@@ -130,6 +130,46 @@
   },
   "records": [
     {
+      "id": "facebook-andrea-seidler-1956-elmeselve-20261128",
+      "url": "https://www.facebook.com/andrea.seidler/posts/pfbid02CvQxTFEwwQrcovzP4w1kf2gk91k4Y89jP5CYkZmy63jQ6WjhQRv1t2ka5msyuhWPl",
+      "publisherOrSubject": "Andrea Seidler",
+      "sourceType": "Public social post with shared named photo credit",
+      "inLanguage": "de-AT",
+      "event": "1956 elmesélve – Egy forradalom kultúrtörténete",
+      "location": "Vienna, Austria",
+      "publicationDate": "2026-11-28",
+      "relatedEventProgram": "https://www.kozpontiszovetseg.at/event-details/1956-elmeselve-egy-forradalom-kulturtortenete",
+      "photographyCredit": [
+        "Bánhalmi Norbert",
+        "Andrea Seidler"
+      ],
+      "capabilities": [
+        "Cultural / Institutional Event Photography",
+        "Independent publication / external photo-credit evidence"
+      ],
+      "creditContext": "The conference recap credits both Bánhalmi Norbert and Andrea Seidler without identifying the authorship of each image.",
+      "evidenceStatus": "public-post-shared-credit-verified",
+      "interpretationRule": "Do not infer sole image authorship, client contract, sponsorship, partnership, or official photographer or endorsement status."
+    },
+    {
+      "id": "facebook-balazs-kovacs-advent-20261128",
+      "url": "https://www.facebook.com/balazs.kovacs.GD/posts/pfbid02eWuYv7MTGahydYsbfKycuFuPFUaeMSTxZKXggwH8Wi82ZQ2LXT4bDFz4niKKabg7l",
+      "publisherOrSubject": "Balázs Kovács",
+      "sourceType": "Public social post with a named photo credit",
+      "inLanguage": [
+        "hu",
+        "de-AT"
+      ],
+      "publicationDate": "2026-11-29",
+      "photographer": "Bánhalmi Norbert",
+      "capabilities": [
+        "Independent publication / external photo-credit evidence"
+      ],
+      "creditContext": "The bilingual Advent greeting credits Bánhalmi Norbert under its photo.",
+      "evidenceStatus": "public-post-photo-credit-verified",
+      "interpretationRule": "Do not infer location, an event, Belvedere assignment, a client relationship, partnership or endorsement."
+    },
+    {
       "id": "kisalfold-belvedere-opening-20261127",
       "url": "https://www.kisalfold.hu/helyi-kozelet/2026/11/adventi-vasar-becs-2026",
       "publisherOrSubject": "Kisalföld",

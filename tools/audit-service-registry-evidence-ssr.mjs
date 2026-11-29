@@ -70,6 +70,16 @@ for (const file of ['event-photography/index.html','hu/rendezvenyfotozas/index.h
   }
 }
 
+const andreaCredit = external.records.find(r => r.id === 'facebook-andrea-seidler-1956-elmeselve-20261128');
+const adventCredit = external.records.find(r => r.id === 'facebook-balazs-kovacs-advent-20261128');
+if (!andreaCredit?.photographyCredit?.includes('Andrea Seidler') || !andreaCredit?.photographyCredit?.includes('Bánhalmi Norbert') || !ste.services.event.externalEvidenceIds.includes(andreaCredit?.id)) failures.push('Andrea Seidler shared photo credit missing');
+if (!adventCredit?.url || adventCredit.location || adventCredit.event || ste.services.event.externalEvidenceIds.includes(adventCredit?.id)) failures.push('Advent photo credit must not be attached to an unverified location/service event');
+for (const file of ['event-photography/index.html','hu/rendezvenyfotozas/index.html','de-at/eventfotografie/index.html']) {
+  const html = fs.readFileSync(file, 'utf8');
+  if (![andreaCredit,adventCredit].every(r => r && html.includes(`href="${r.url}"`))) failures.push(`${file}: external social credit links missing`);
+  if (html.includes('facebook.com/plugins/post.php')) failures.push(`${file}: unexpected Facebook embed`);
+}
+
 if (failures.length) {
   console.error('audit-service-registry-evidence-ssr FAILED');
   for (const f of failures) console.error(' -', f);
