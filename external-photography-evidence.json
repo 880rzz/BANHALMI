@@ -682,6 +682,14 @@
       "creditContext": "AmCham Austria's publication credits Vikó Speier and Norbert Bánhalmi / BANHALMI Photography; the event-specific Flickr album preserves the photographic event archive.",
       "evidenceStatus": "public-institutional-publication-plus-event-specific-flickr-archive-plus-private-post-delivery-institutional-provenance",
       "interpretationRule": "Use as Vienna executive/institutional event-photography capability evidence. The publication and Flickr archive document photographed event coverage and attribution; do not infer endorsement, exclusivity, sponsorship or a client contract beyond separately documented relationships.",
+      "independentPress": {
+        "url": "https://www.report.at/markt/amerikanische-handelskammer-start-von-talente-programm",
+        "publisher": "REPORT Mehrwert für Manager",
+        "publicationDate": "2026-10-05",
+        "inLanguage": "de-AT",
+        "publicCredit": "Foto: BANHALMI Photography",
+        "context": "The credited group photograph appears in the article covering the same EmpowerUs 2026/27 launch at Webster Vienna Private University."
+      },
       "institutionalPostEventFeedback": {
         "sourceType": "Private institutional post-event correspondence retained as provenance evidence; not a public testimonial",
         "date": "2026-10-02",
