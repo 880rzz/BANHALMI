@@ -5,15 +5,21 @@ on:
     - cron: '17 */6 * * *'
 permissions:
   contents: read
+  actions: read
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
       - name: Verify last successful Pages release on the custom domain
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
           import json
           import sys
+          import os
+          import time
+          import urllib.error
           import urllib.request
           from datetime import datetime, timedelta, timezone
 
@@ -22,15 +28,42 @@ jobs:
                      'Accept': 'application/vnd.github+json',
                      'Cache-Control': 'no-cache'}
 
-          def fetch(url):
-              request = urllib.request.Request(url, headers=headers)
-              with urllib.request.urlopen(request, timeout=30) as response:
-                  return response.read()
+          def fetch(url, api=False):
+              request_headers = dict(headers)
+              if api:
+                  request_headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
+              else:
+                  url += '?probe=' + str(time.time_ns())
+              for attempt in range(3):
+                  try:
+                      request = urllib.request.Request(url, headers=request_headers)
+                      with urllib.request.urlopen(request, timeout=30) as response:
+                          return response.read()
+                  except urllib.error.HTTPError as error:
+                      limited = error.code == 429 or (error.code == 403 and (
+                          error.headers.get('X-RateLimit-Remaining') == '0'
+                          or error.headers.get('Retry-After') is not None
+                          or 'rate limit' in str(error.reason).lower()))
+                      category = 'RATE-LIMIT' if limited else 'HTTP-ERROR'
+                      print(category, 'GitHub API' if api else 'live marker',
+                            error.code, file=sys.stderr)
+                      if attempt == 2 or not (limited or 500 <= error.code < 600):
+                          raise SystemExit(1)
+                      delay = error.headers.get('Retry-After', '')
+                      if delay.isdigit() and int(delay) > 30:
+                          raise SystemExit('Retry-After exceeds probe retry budget')
+                      time.sleep(max(2 ** attempt, int(delay) if delay.isdigit() else 0))
+                  except (urllib.error.URLError, TimeoutError) as error:
+                      print('NETWORK-ERROR', 'GitHub API' if api else 'live marker',
+                            type(error).__name__, file=sys.stderr)
+                      if attempt == 2:
+                          raise SystemExit(1)
+                      time.sleep(2 ** attempt)
 
           # Compare production with the latest *successfully deployed* commit,
           # not a new main revision that is still passing the Pages QA gates.
           runs = json.loads(fetch(
-              base + '/actions/workflows/pages.yml/runs?branch=main&per_page=30'
+              base + '/actions/workflows/pages.yml/runs?branch=main&per_page=30', api=True
           ))['workflow_runs']
           deployed = next((r for r in runs
                            if r.get('status') == 'completed'
