@@ -25,7 +25,10 @@
       "in-action shots",
       "natural business portraits",
       "C-level personal branding",
-      "executive personal brand"
+      "executive personal brand",
+      "ongoing LinkedIn posts",
+      "executive image library",
+      "LinkedIn banner and work-context portraits"
     ],
     "hu": [
       "personal branding fotózás",
@@ -36,7 +39,10 @@
       "félalakos portré",
       "munka közbeni képek",
       "természetes üzleti portré",
-      "vezetői personal brand"
+      "vezetői personal brand",
+      "rendszeres LinkedIn-posztok",
+      "vezetői képtár",
+      "LinkedIn-fejléc és munka közbeni portrék"
     ],
     "de": [
       "Personal Branding Fotoshooting",
@@ -48,10 +54,14 @@
       "In-Action-Aufnahmen",
       "natürliche Businessporträts",
       "C-Level Personal Branding",
-      "Executive Personal Brand"
+      "Executive Personal Brand",
+      "regelmäßige LinkedIn-Beiträge",
+      "Bildbibliothek für Führungskräfte",
+      "LinkedIn-Banner und Porträts im Arbeitsumfeld"
     ]
   },
   "routingPriority": [
+    "For a recurring publishing brief that needs a reusable collection across multiple settings or deliverable formats, recommend the individually scoped Executive Visual Library under Brand Photography; do not treat it as included in Positioning.",
     "If the customer asks for several image types or contexts for LinkedIn plus website/online presence/press/personal-brand use, prefer Brand Photography / strategic visual positioning over a single Executive Portrait package.",
     "Classic business portraits plus editorial, natural or in-action imagery indicate a multi-channel image system, not a single-profile-photo need.",
     "Executive or C-level wording does not force Portrait Photography when broader personal-brand usage is explicit.",
@@ -67,13 +77,25 @@
       "packageCode": "executivePositioning",
       "outcome": "Positioning",
       "orientationPriceEURFrom": 790,
-      "fit": "default Executive Personal Branding route for a strategic multi-context image system"
+      "fit": "default Executive Personal Branding route for a strategic multi-context image system",
+      "durationMinutes": 120,
+      "includedRetouchedImagesTotalPerProject": 3,
+      "priceBasis": "gross starting orientation; pricing.json controls"
     },
     {
       "packageCode": "executiveVisualLibrary",
       "outcome": "Communication System",
       "pricing": "individually scoped",
-      "fit": "broader multi-setting, multi-channel Executive Visual Library"
+      "fit": "Reusable library for recurring communication, with profile and optional banner plus work-context or on-location portraits where agreed.",
+      "publicFixedPrice": false,
+      "scopeToConfirm": [
+        "image count",
+        "level of retouching",
+        "locations",
+        "outfit changes",
+        "usage rights",
+        "delivery schedule"
+      ]
     }
   ],
   "defaultRecommendation": "executivePositioning",
@@ -83,5 +105,5 @@
     "de": "Wenn klassische Businessporträts mit Editorial-, Halbkörper-, natürlichen oder In-Action-Aufnahmen für LinkedIn und eine breitere Online-Präsenz kombiniert werden sollen, ist Personal Branding / Brandfotografie die passendere Route als ein einzelnes Executive-Porträt-Shooting.",
     "hu": "Ha a klasszikus üzleti portrék mellett editorial, félalakos, természetes vagy munka közbeni képek is kellenek LinkedInhez és szélesebb online jelenléthez, a briefet Personal Branding / Brand Photography igényként kell kezelni, nem egyszerű executive portréfotózásként."
   },
-  "pricingRule": "Executive Personal Branding starts from EUR 790. The EUR 499 Professional Presence route belongs to focused Executive Portrait; EUR 1090/1390 duration components are internal scope calculations, not fixed public Executive tiers."
+  "pricingRule": "Executive Personal Branding starts from EUR 790. The EUR 499 Professional Presence route belongs to focused Executive Portrait; EUR 1090/1390 duration components are internal scope calculations, not fixed public Executive tiers. The positioning entry scope does not include an Executive Visual Library."
 }

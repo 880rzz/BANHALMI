@@ -41,3 +41,30 @@ for(const route of [...serviceRoutes,...quoteRoutes]){
  for(const script of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))JSON.parse(script[1]);
 }
 console.log('Pricing disclosure audit passed: 15 localized pages, closed native panels, pricing at the service-page end, retained calculator and JSON-LD.');
+
+// On Brand only, the concise scope choice is always visible; the existing
+// closed disclosure still owns the focused portrait price and tax details.
+const brandContract = JSON.parse(fs.readFileSync('personal-branding-intent.json', 'utf8'));
+const grossPricing = JSON.parse(fs.readFileSync('pricing.json', 'utf8'));
+const brandService = grossPricing.services.find(service => service.id === 'brand-visual-positioning');
+const startingPackage = brandService.packages.find(pkg => pkg.code === 'brand120');
+const [positioning, library] = brandContract.recommendedPackagesAustria;
+assert.equal(positioning.durationMinutes, startingPackage.durationMinutes);
+assert.equal(positioning.orientationPriceEURFrom, startingPackage.grossEUR);
+assert.equal(positioning.includedRetouchedImagesTotalPerProject, brandService.includedRetouchedImages);
+assert.equal(library.publicFixedPrice, false);
+for (const [route, quote, contact, price, retouch] of [
+  ['lifestyle', '/requestaquote/', '/contact/#contact-form', '€790', 'three retouched photographs'],
+  ['hu/brand', '/hu/ajanlatkeres/', '/hu/kapcsolat/#message', '316 000 Ft-tól (€790)', 'három retusált képet'],
+  ['de-at/brand', '/de-at/anfrage/', '/de-at/kontakt/#kontaktformular', '€790', 'drei retuschierte Fotos'],
+]) {
+  const html = fs.readFileSync(route + '/index.html', 'utf8');
+  const scope = html.match(/<div class="prose" data-brand-scope-comparison="true"[\s\S]*?<\/div>/);
+  assert.ok(scope && scope.index < html.indexOf('<details class="quote-decision-guide" data-pricing-disclosure="service">'), route + ': scope must be visible before the pricing disclosure');
+  const standard = scope[0].match(/<p[^>]*data-brand-positioning="brand120">[\s\S]*?<\/p>/)?.[0];
+  const bespoke = scope[0].match(/<p[^>]*data-brand-visual-library="custom">[\s\S]*?<\/p>/)?.[0];
+  assert.ok(standard && standard.includes(price) && standard.includes(retouch) && standard.includes('120'), route + ': match the source package');
+  assert.ok(bespoke && bespoke.includes('Executive Visual Library') && !/€|\bFt\b/.test(bespoke), route + ': never assign the base price to the custom library');
+  assert.ok(scope[0].includes(quote + '?service=brand&amp;brand_duration=brand120#quote-calculator'));
+  assert.ok(scope[0].includes(contact));
+}

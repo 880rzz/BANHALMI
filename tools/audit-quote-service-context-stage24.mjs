@@ -103,9 +103,11 @@ for(const [relative,config] of Object.entries(pages)){
   if(metadataWithoutJsonLd(html).includes('?service=')) errors.push(relative+': service query leaked into metadata');
   if(config.kind==='commercial'){
     const selector=(html.match(/<section class="section-band next-step-selector"[\s\S]*?<\/section>/)||[''])[0];
-    const pricing=(html.match(/<details class="quote-decision-guide"[\s\S]*?<\/details>/)||[''])[0];
+    const pricing=config.packageSelection==='brand120'
+      ? (html.match(/<div class="prose" data-brand-scope-comparison="true"[\s\S]*?<\/div>/)||[''])[0]
+      : (html.match(/<details class="quote-decision-guide"[\s\S]*?<\/details>/)||[''])[0];
     if(!selector.includes('href="'+expected+'"')) errors.push(relative+': final package link lacks service context');
-    if(!pricing.includes('href="'+expected+'"')) errors.push(relative+': pricing disclosure quote link lacks service context');
+    if(!pricing.includes('href="'+expected+'"')) errors.push(relative+': pricing quote link lacks service context');
   }else{
     const pricing=(html.match(/<details class="quote-decision-guide"[\s\S]*?<\/details>/)||html.match(/<details[^>]*data-pricing-disclosure="service"[^>]*>[\s\S]*?<\/details>/)||[''])[0];
     if(!pricing.includes('href="'+expected+'"')) errors.push(relative+': Fine Art pricing quote link lacks service context');
