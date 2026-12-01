@@ -1,7 +1,7 @@
 {
   "documentType": "banhalmi-project-policy",
   "schemaVersion": "2026-09-05-v4-partner-delivery",
-  "dateModified": "2026-10-06",
+  "dateModified": "2026-12-01",
   "canonicalOrganization": "https://www.banhalmiphotography.com/#organization",
   "canonicalPerson": "https://www.banhalmi.art/#about",
   "canonicalPolicyGraph": "https://www.banhalmiphotography.com/project-policy.jsonld",
@@ -50,7 +50,20 @@
     ],
     "approval": "The client appoints one authorised decision-maker. Where several stakeholders are involved, feedback is consolidated before it is returned.",
     "delivery": "The written offer records preview timing, selection deadline, approval rounds, final-delivery deadline, formats, crops and retouching standard.",
-    "urgentDelivery": "Same-day or accelerated delivery is included only when agreed in writing."
+    "urgentDelivery": "Same-day or accelerated delivery is included only when agreed in writing.",
+    "captureAndManualRetouching": {
+      "scope": "Production of delivered commissioned photographs; not a claim about historic images, client licence rights or other business workflows.",
+      "standard": {
+        "en": "We capture real photographs and finish the images we deliver with restrained manual digital retouching. We use manual controls in Luminar, Affinity and Facetune. We do not use AI image generation or AI retouching to produce the commissioned photographs we deliver.",
+        "de-AT": "Wir fotografieren reale Menschen und Situationen und bearbeiten die ausgelieferten Bilder mit zurückhaltender manueller Retusche. Dafür nutzen wir manuelle Werkzeuge in Luminar, Affinity und Facetune. Für die ausgelieferten Auftragsfotos setzen wir weder KI-Bildgenerierung noch KI-Retusche ein.",
+        "hu-HU": "Valódi felvételeket készítünk, és az átadott képeket visszafogott, kézi digitális retussal dolgozzuk ki. A Luminar, az Affinity és a Facetune kézi eszközeivel dolgozunk. Az átadott ügyfélfotók elkészítéséhez nem használunk AI-képgenerálást vagy AI-retust."
+      },
+      "referencePages": [
+        "https://www.banhalmiphotography.com/trust/#manual-photo-retouching",
+        "https://www.banhalmiphotography.com/de-at/vertrauen/#manual-photo-retouching",
+        "https://www.banhalmiphotography.com/hu/bizalom/#manual-photo-retouching"
+      ]
+    }
   },
   "peopleAndStudios": {
     "creativeLead": "Bánhalmi Norbert is BANHALMI founder, overall creative director, lead photographer and final visual decision-maker at brand level. This does not mean he personally photographs or directly leads every BANHALMI assignment.",

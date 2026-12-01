@@ -31,7 +31,7 @@ function normalize(value) {
 for (const locale of locales) {
   const html = readFileSync(locale.file, 'utf8');
   const faq = parseFaqSchema(html, locale.file);
-  assert.equal(faq.mainEntity.length, 37, locale.file + ': preserve FAQ answers');
+  assert.equal(faq.mainEntity.length, 38, locale.file + ': preserve FAQ answers');
   const seen = new Set();
   for (const question of faq.mainEntity) {
     assert.equal(question['@type'], 'Question');
