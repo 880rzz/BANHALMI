@@ -221,6 +221,38 @@ async function mockOnlyQuoteNetwork(page, onSubmit = null) {
   });
 }
 
+async function expectQuoteAmountUnobscured(amount, width, withCookiePrompt) {
+  async function measure(recenter) {
+    return amount.evaluate((node, recenter) => {
+      if (recenter) node.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const a = node.getBoundingClientRect();
+      const c = document.querySelector('.cookie.show')?.getBoundingClientRect();
+      const floats = document.querySelector('[data-quote-summary]');
+      const hit = document.elementFromPoint((a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      return {
+        fullBounds: a.width > 0 && a.height > 0 &&
+          a.top >= 0 && a.bottom <= innerHeight && a.left >= 0 && a.right <= innerWidth,
+        hitTarget: node.contains(hit),
+        cookieVisible: Boolean(c),
+        clearOfCookie: !c || a.bottom <= c.top || a.right <= c.left || a.left >= c.right,
+        mobileSummaryStaticWithConsent: !c || innerWidth > 900 || getComputedStyle(floats).position === 'static'
+      };
+    }, recenter);
+  }
+  const expected = {
+    fullBounds: true, hitTarget: true, cookieVisible: withCookiePrompt,
+    clearOfCookie: true, mobileSummaryStaticWithConsent: true
+  };
+  // The deep link may replay its entrance scroll after initial paint. Keep
+  // centering, geometry, occlusion and native viewport checks in one retry.
+  // Never scroll between the native assertion and the final geometry check.
+  await expect(async () => {
+    expect(await measure(true), 'quote amount before native viewport check at ' + width).toEqual(expected);
+    await expect(amount).toBeInViewport({ ratio: 1, timeout: 250 });
+    expect(await measure(false), 'quote amount after native viewport check at ' + width).toEqual(expected);
+  }, 'complete unobscured quote amount at ' + width).toPass({ timeout: 5000 });
+}
+
 for (const fixture of guidedQuotes) {
   test(fixture.lang + ': portrait option, gross estimate and consent layout at 320–1440 px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 667 });
@@ -240,20 +272,7 @@ for (const fixture of guidedQuotes) {
     await expect(budget).toHaveAttribute('aria-describedby', 'quote-budget-help');
     for (const width of [320, 375, 390, 430, 768, 900, 1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: width <= 430 ? 667 : 900 });
-      // The deep link also performs an automatic entrance scroll. Center the
-      // actual amount after any pending motion instead of sampling mid-scroll.
-      await expect.poll(() => amount.evaluate(node => {
-        node.scrollIntoView({ block: 'center', behavior: 'instant' });
-        const a = node.getBoundingClientRect();
-        const c = document.querySelector('.cookie.show').getBoundingClientRect();
-        const floats = document.querySelector('[data-quote-summary]');
-        const hit = document.elementFromPoint((a.left + a.right) / 2, (a.top + a.bottom) / 2);
-        return a.top >= 0 && a.bottom <= innerHeight && a.left >= 0 && a.right <= innerWidth &&
-          node.contains(hit) &&
-          (a.bottom <= c.top || a.right <= c.left || a.left >= c.right) &&
-          (innerWidth > 900 || getComputedStyle(floats).position === 'static');
-      }), { message: 'visible estimate does not compete with the cookie prompt at ' + width }).toBe(true);
-      await expect(amount).toBeInViewport({ ratio: 1 });
+      await expectQuoteAmountUnobscured(amount, width, true);
       await expect(amount).toContainText(fixture.amount);
       await expect(amount.locator('[data-currency]')).toHaveCount(fixture.equivalent ? 2 : 1);
     }
@@ -271,8 +290,7 @@ for (const fixture of guidedQuotes) {
     await expect(page.locator('[data-quote-summary]')).toHaveCSS('position', 'static');
     await budget.blur();
     await expect(page.locator('[data-quote-summary]')).toHaveCSS('position', 'fixed');
-    await amount.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
-    await expect(amount).toBeInViewport({ ratio: 1 });
+    await expectQuoteAmountUnobscured(amount, 390, false);
     if (fixture.equivalent) await expect(amount.locator('[data-currency="EUR"]')).toContainText(fixture.equivalent);
   });
 
