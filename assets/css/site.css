@@ -2872,6 +2872,14 @@ scrollbar-width:thin;
     transform:translate3d(0,0,0);
   }
 
+  /* Profile copy has zero paragraph margins. Independent staggered translations
+     can overlap adjacent paragraphs; let the enclosing article reveal as a unit. */
+  .motion-ready .executive-profile-block > .text-reveal{
+    transform:none;
+    transition:none;
+    will-change:auto;
+  }
+
   .motion-ready .media-reveal{
     opacity:.01;
     transform:translate3d(0,15px,0) scale(.994);
