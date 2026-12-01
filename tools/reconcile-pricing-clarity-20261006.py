@@ -152,7 +152,7 @@ def reconcile(root):
     file = 'project-policy.json'
     policy = json.loads((root/file).read_text())
     policy['commercialInterpretation']['travel'] = 'For portrait, branding, Fine Art and corporate-event bookings, the selected package covers the agreed photographic work. Studio sessions in Vienna or Budapest have no travel surcharge. For a client office or another venue, travel and any venue costs are separate items in the estimate and final written offer. Private celebrations include local travel within Vienna or Budapest. Enter the exact venue address and select its area; outside these cities the standard travel rules apply. Venue hire and optional production services are not included.'
-    policy['dateModified'] = '2026-10-06'
+    policy['dateModified'] = max(policy.get('dateModified', ''), '2026-10-06')
     save(file, json.dumps(policy,ensure_ascii=False,indent=2)+'\n')
     # Reconcile literal legacy generators rather than adding a runtime override.
     # Tests are never changed here, and the correction cannot write outside the C checkout.

@@ -20,7 +20,7 @@
   "@type": "DigitalDocument",
   "@id": "https://www.banhalmiphotography.com/trust-center.json",
   "name": "BANHALMI Trust Center index",
-  "dateModified": "2026-08-11",
+  "dateModified": "2026-12-01",
   "publisher": {
     "@id": "https://www.banhalmiphotography.com/#organization"
   },
@@ -43,6 +43,7 @@
   ],
   "principles": [
     "privacy and purpose limitation",
+    "manual digital retouching of delivered commissioned photographs; no AI image generation or AI retouching for those deliveries",
     "human oversight of AI-assisted work",
     "copyright and licence clarity",
     "controlled project access",
