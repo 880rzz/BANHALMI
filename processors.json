@@ -1,7 +1,7 @@
 {
   "documentType": "BANHALMI service-provider and processor registry",
-  "schemaVersion": "2026-10-04-v5",
-  "dateModified": "2026-10-04",
+  "schemaVersion": "2026-12-02-v6",
+  "dateModified": "2026-12-02",
   "controller": {
     "name": "Banhalmi Norbert e.U.",
     "url": "https://www.banhalmiphotography.com/",
@@ -193,6 +193,8 @@
         "connection security"
       ],
       "scope": [
+        "norbertbanhalmi.com",
+        "www.norbertbanhalmi.com",
         "banhalmi.at",
         "www.banhalmi.at",
         "banhalminorbert.hu",
@@ -206,11 +208,69 @@
       "activation": "only when a legacy entry domain is requested",
       "consentRequired": false,
       "note": "The legacy domains are entry/redirect domains, not independent canonical content sites."
+    },
+    {
+      "id": "bookipi-invoicing",
+      "provider": "Bookipi",
+      "service": "Bookipi Invoice",
+      "purpose": [
+        "invoicing"
+      ],
+      "scope": [
+        "BANHALMI Photography billing"
+      ],
+      "dataCategories": [
+        "billing details",
+        "invoice and transaction details"
+      ],
+      "activation": "when preparing or managing invoices",
+      "privacyNotice": "https://bookipi.com/privacy-policy/"
+    },
+    {
+      "id": "openai-chatgpt-business",
+      "provider": "OpenAI",
+      "service": "ChatGPT Business",
+      "purpose": [
+        "draft preparation",
+        "business organisation",
+        "assist with client communications where needed"
+      ],
+      "scope": [
+        "business workspace",
+        "not a website form integration or photo-retouch tool"
+      ],
+      "dataCategories": [
+        "necessary message details when used for a client communication task"
+      ],
+      "activation": "only when used for a business task",
+      "privacyNotice": "https://openai.com/business-data/"
     }
   ],
   "humanReadableNotices": {
     "privacy": "https://www.banhalmiphotography.com/privacy-policy/",
     "cookies": "https://www.banhalmiphotography.com/cookie-policy/",
-    "trustCenter": "https://www.banhalmiphotography.com/trust/"
+    "trustCenter": "https://www.banhalmiphotography.com/trust/",
+    "privacyLocales": {
+      "en": "https://www.banhalmiphotography.com/privacy-policy/",
+      "hu-HU": "https://www.banhalmiphotography.com/hu/adatvedelem/",
+      "de-AT": "https://www.banhalmiphotography.com/de-at/datenschutz/"
+    }
+  },
+  "professionalDomains": {
+    "canonical": "https://www.banhalmiphotography.com/",
+    "aliases": [
+      {
+        "url": "https://www.norbertbanhalmi.com/",
+        "destination": "https://www.banhalmiphotography.com/"
+      },
+      {
+        "url": "https://www.banhalmi.at/",
+        "destination": "https://www.banhalmiphotography.com/de-at/"
+      },
+      {
+        "url": "https://www.banhalminorbert.hu/",
+        "destination": "https://www.banhalmiphotography.com/hu/"
+      }
+    ]
   }
 }

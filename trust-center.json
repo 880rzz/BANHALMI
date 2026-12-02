@@ -30,6 +30,7 @@
     "hu-HU": "https://www.banhalmiphotography.com/hu/bizalom/"
   },
   "policySources": [
+    "https://www.banhalmiphotography.com/processors.json",
     "https://www.banhalmiphotography.com/privacy-policy/",
     "https://www.banhalmiphotography.com/cookie-policy/",
     "https://www.banhalmiphotography.com/terms-conditions/",
@@ -45,6 +46,7 @@
     "privacy and purpose limitation",
     "manually retouched original commissioned photographs as standard; AI-assisted retouching only by prior agreement to meet a specific brief, with disclosure and appropriate provenance",
     "human oversight of AI-assisted work",
+    "ChatGPT Business is the general-purpose AI assistant; Google Workspace and Apps Script support communication and website enquiry handling; Bookipi supports invoicing",
     "copyright and licence clarity",
     "The final files are original camera photographs delivered under a clearly defined usage licence. Our standard hand-retouched files contain no embedded markers of AI generation or AI retouching. If we agree to use AI-assisted retouching, we disclose it and preserve applicable provenance markings.",
     "Unless the written offer states otherwise, the agreed usage licence permits the client to edit the delivered final photographs using AI within its scope. It does not grant permission for AI model training or waive applicable third-party rights.",
