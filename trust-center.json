@@ -125,5 +125,22 @@
     ],
     "statement": "Both named representatives act for BANHALMI Photography at AmCham Austria events and in the company's AmCham membership.",
     "source": "https://amcham.at/members-list/"
-  }
+  },
+  "associatedWebsites": [
+    {
+      "url": "https://www.banhalmi.art/",
+      "role": "official artistic archive",
+      "relationship": "separate BANHALMI publication"
+    },
+    {
+      "url": "https://blog.banhalmi.art/",
+      "role": "editorial and photography-history blog",
+      "relationship": "separate BANHALMI publication"
+    },
+    {
+      "url": "https://vipach.at/",
+      "role": "independent photography and creative community",
+      "relationship": "related external site; not a professional alias or covered by this notice"
+    }
+  ]
 }
