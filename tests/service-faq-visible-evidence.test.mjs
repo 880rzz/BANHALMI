@@ -41,6 +41,16 @@ for (const [file, route] of [
     .map((m) => JSON.parse(m[1])).flatMap((s) => s['@graph'] || [s]);
   const faqNodes = nodes.filter((n) => n['@type'] === 'FAQPage');
   assert.equal(faqNodes.length, 1, file + ': standalone visible FAQ source missing');
-  assert.equal(faqNodes[0].mainEntity.length, 38, file + ': full visible answer set must be retained');
+  assert.equal(faqNodes[0].mainEntity.length, 39,
+    file + ': retain prior answers and the added client AI-editing answer');
+  const editingQuestion = {
+    '/faq/': 'May I edit the delivered photographs using AI?',
+    '/hu/gyik/': 'Módosíthatom az átadott képeket mesterséges intelligenciával?',
+    '/de-at/faq/': 'Darf ich die gelieferten Fotos mit KI bearbeiten?'
+  }[route];
+  assert.ok(faqNodes[0].mainEntity.some((node) => node.name === editingQuestion),
+    file + ': client AI-editing answer missing');
+  assert.ok(html.includes('<summary>' + editingQuestion + '</summary><p>'),
+    file + ': client AI-editing answer is not visible');
 }
 console.log('AEO structured-data visibility contract PASS: 6 service pages use Service, 3 FAQ pages publish visible answers.');
