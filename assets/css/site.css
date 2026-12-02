@@ -1847,7 +1847,7 @@ main a.editorial-inline-link:hover{
 
 .collage-gallery .editorial-image{background:transparent;border-radius:22px;overflow:hidden;box-shadow:none;}
 .collage-gallery .editorial-image img{width:100%;height:auto;max-height:none;object-fit:contain;transform:none;}
-.image-open{display:block;width:100%;min-block-size:45px;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:inherit;}
+.image-open{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:inherit;}
 .image-open:focus-visible{outline:3px solid var(--gold);outline-offset:4px;}
 .universal-lightbox{position:fixed;inset:0;z-index:9999;background:rgba(8,9,12,.94);display:none;align-items:center;justify-content:center;padding:clamp(18px,4vw,60px);}
 .universal-lightbox.open{display:flex;}
@@ -3992,6 +3992,8 @@ p,li{line-height:1.58;}
 
 /* Form and interactive geometry. */
 :is(.btn,.nav-cta,.pf-filter,.menu-btn,button,input,select,textarea,summary){min-height:44px;}
+/* Allow for the gallery's reveal scale without shrinking the tap target below 44px. */
+button.image-open{min-height:45px;}
 .field input,.field select,.field textarea{font-size:16px;}
 .form,.quote-builder{min-width:0;}
 .check-grid,.category-grid,.option-stack{min-width:0;}

@@ -1,0 +1,32 @@
+name: BANHALMI gallery touch-target browser check
+on:
+  pull_request:
+    paths:
+      - 'assets/css/site.css'
+      - 'assets/js/main.js'
+      - 'fine-art/index.html'
+      - 'de-at/fine-art/index.html'
+      - 'hu/muveszi-fotografia/index.html'
+      - 'tools/audit-browser-layout.mjs'
+      - '.github/workflows/gallery-touch-target.yml'
+permissions:
+  contents: read
+jobs:
+  gallery-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Start local-only site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory . > /tmp/banhalmi-gallery.log 2>&1 &
+          for attempt in 1 2 3 4 5; do curl --fail --silent http://127.0.0.1:4173/fine-art/ >/dev/null && exit 0; sleep 1; done
+          cat /tmp/banhalmi-gallery.log
+          exit 1
+      - name: Run existing layout checks at all seven widths on the three galleries
+        env:
+          AUDIT_PATHS: /fine-art/,/de-at/fine-art/,/hu/muveszi-fotografia/
+        run: node tools/audit-browser-layout.mjs
