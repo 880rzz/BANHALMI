@@ -46,7 +46,13 @@ for (const record of records) {
   }
   const connectedEditorial = record.sourceRelationship === 'connected-editorial';
   if (connectedEditorial) fail(record.publisherOrSubject === 'Bécsi Szelet Magazin' && record.capabilities?.includes('Editorial Photography') && !record.capabilities?.includes(REUSE_CAP), `Connected editorial photo credits must not be described as independent: ${record.id}`);
-  const requiresReuse = !connectedEditorial && !record.capabilities?.includes('Cultural / Curatorial Authority');
+  const teamPortfolio = record.sourceRelationship === 'team-portfolio';
+  if (teamPortfolio) {
+    fail(/^https:\/\/www\.flickr\.com\/photos\/vipach\/albums\/\d+$/.test(record.url), `Team portfolio must link to the event-specific album: ${record.id}`);
+    fail(record.capabilities?.includes(EVENT_CAP) && !record.capabilities?.includes(REUSE_CAP), `Team portfolio is not an independent photo credit: ${record.id}`);
+    fail(/^https:\/\//.test(record.eventContextSource) && record.eventContextSource !== record.url, `Team portfolio needs a separate context source: ${record.id}`);
+  }
+  const requiresReuse = !connectedEditorial && !teamPortfolio && !record.capabilities?.includes('Cultural / Curatorial Authority');
   fail(Array.isArray(record.capabilities) && (!requiresReuse || record.capabilities.includes(REUSE_CAP)), `External reuse capability missing: ${record.id}`);
   fail(hasConservativeRelationshipGuardrail(record.interpretationRule), `Relationship guardrail missing: ${record.id}`);
 }

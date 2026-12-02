@@ -80,6 +80,36 @@ for (const file of ['event-photography/index.html','hu/rendezvenyfotozas/index.h
   if (html.includes('facebook.com/plugins/post.php')) failures.push(`${file}: unexpected Facebook embed`);
 }
 
+const budapestTeamPortfolio = [
+  ['flickr-budapest-hungarian-serbian-generals-football-20261127', '72177720336965411', '2026-11-27', 'honvedelem.hu/'],
+  ['flickr-budapest-military-sports-awards-20261201', '72177720337197802', '2026-12-01', 'www.hososz.hu/'],
+];
+for (const [id, album, date, contextSite] of budapestTeamPortfolio) {
+  const record = external.records.find(row => row.id === id);
+  const albumURL = `https://www.flickr.com/photos/vipach/albums/${album}`;
+  if (record?.url !== albumURL || record?.photographer !== 'Halász Kevin' || record?.eventDate !== date || record?.sourceRelationship !== 'team-portfolio' || !record?.eventContextSource?.includes(contextSite) || !record?.location?.includes('Budapest') || !ste.services.event.externalEvidenceIds.includes(id)) {
+    failures.push(`Budapest event evidence or credit drift: ${id}`);
+  }
+  for (const [file, lang] of [
+    ['event-photography/index.html', 'en'],
+    ['hu/rendezvenyfotozas/index.html', 'hu'],
+    ['de-at/eventfotografie/index.html', 'de-AT'],
+  ]) {
+    const html = fs.readFileSync(file, 'utf8');
+    const section = html.split('id="budapest-institutional-references"')[1]?.split('</section>')[0] || '';
+    const visible = section.split(`data-event-evidence="${id}"`)[1]?.split('</li>')[0] || '';
+    const list = JSON.parse(html.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)[1]).itemListElement;
+    const matches = list.filter(entry => entry.url === albumURL);
+    if (!visible.includes('Halász Kevin | BANHALMI Photography') || !visible.includes(albumURL) || !visible.includes(record?.eventContextSource)) failures.push(`${file}: wrong visible Budapest evidence for ${id}`);
+    const item = matches[0]?.item;
+    if (matches.length !== 1 || item?.creator?.name !== 'Halász Kevin' || item?.contentLocation?.name !== 'Budapest' || item?.inLanguage !== 'en' || item?.citation !== record?.eventContextSource) failures.push(`${file}: wrong structured Budapest evidence for ${id}`);
+  }
+  for (const doc of ['llms.txt', 'llms-full.txt', 'ai.txt']) {
+    const line = fs.readFileSync(doc, 'utf8').split('\n').find(row => row.includes(albumURL)) || '';
+    if (!line.includes('Halász Kevin | BANHALMI Photography') || !line.includes('#budapest-institutional-references')) failures.push(`${doc}: missing Budapest photo credit or local service pointer`);
+  }
+}
+
 if (failures.length) {
   console.error('audit-service-registry-evidence-ssr FAILED');
   for (const f of failures) console.error(' -', f);
