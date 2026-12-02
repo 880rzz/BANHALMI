@@ -20,7 +20,7 @@
   "@type": "DigitalDocument",
   "@id": "https://www.banhalmiphotography.com/trust-center.json",
   "name": "BANHALMI Trust Center index",
-  "dateModified": "2026-12-01",
+  "dateModified": "2026-12-02",
   "publisher": {
     "@id": "https://www.banhalmiphotography.com/#organization"
   },
@@ -46,6 +46,8 @@
     "manual digital retouching of delivered commissioned photographs; no AI image generation or AI retouching for those deliveries",
     "human oversight of AI-assisted work",
     "copyright and licence clarity",
+    "The final files are original camera photographs delivered under a clearly defined usage licence. They contain no embedded markers indicating AI generation or AI retouching.",
+    "Unless the written offer states otherwise, the agreed usage licence permits the client to edit the delivered final photographs using AI within its scope. It does not grant permission for AI model training or waive applicable third-party rights.",
     "controlled project access",
     "confidentiality by default",
     "accessible digital services",

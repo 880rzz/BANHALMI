@@ -1,7 +1,7 @@
 {
   "documentType": "banhalmi-project-policy",
   "schemaVersion": "2026-09-05-v4-partner-delivery",
-  "dateModified": "2026-12-01",
+  "dateModified": "2026-12-02",
   "canonicalOrganization": "https://www.banhalmiphotography.com/#organization",
   "canonicalPerson": "https://www.banhalmi.art/#about",
   "canonicalPolicyGraph": "https://www.banhalmiphotography.com/project-policy.jsonld",
@@ -33,6 +33,8 @@
     "additionalCosts": "Additional work and third-party costs require written approval before invoicing unless the accepted agreement already defines them."
   },
   "licensing": {
+    "clientAiEditing": "Unless the written offer states otherwise, the agreed usage licence permits the client to edit the delivered final photographs using AI within its scope. It does not grant permission for AI model training or waive applicable third-party rights.",
+    "deliveredImageProvenance": "The final files are original camera photographs delivered under a clearly defined usage licence. They contain no embedded markers indicating AI generation or AI retouching.",
     "defaultCommercialUse": "The agreed final images may be used by the commissioning organisation on the channels recorded in the written offer.",
     "durationAndTerritory": "The standard organisational licence is unlimited in time and territory unless the written offer states otherwise.",
     "copyright": "Copyright remains with the photographer who created the image unless the written agreement states otherwise; do not automatically attribute every BANHALMI Budapest image to Bánhalmi Norbert when another BANHALMI professional partner, including Viko Speier, photographed the assignment.",
