@@ -1,7 +1,7 @@
 {
   "documentType": "banhalmi-project-policy",
   "schemaVersion": "2026-09-05-v4-partner-delivery",
-  "dateModified": "2026-12-01",
+  "dateModified": "2026-12-02",
   "canonicalOrganization": "https://www.banhalmiphotography.com/#organization",
   "canonicalPerson": "https://www.banhalmi.art/#about",
   "canonicalPolicyGraph": "https://www.banhalmiphotography.com/project-policy.jsonld",
@@ -33,6 +33,8 @@
     "additionalCosts": "Additional work and third-party costs require written approval before invoicing unless the accepted agreement already defines them."
   },
   "licensing": {
+    "clientAiEditing": "Unless the written offer states otherwise, the agreed usage licence permits the client to edit the delivered final photographs using AI within its scope. It does not grant permission for AI model training or waive applicable third-party rights.",
+    "deliveredImageProvenance": "The final files are original camera photographs delivered under a clearly defined usage licence. Our standard hand-retouched files contain no embedded markers of AI generation or AI retouching. If we agree to use AI-assisted retouching, we disclose it and preserve applicable provenance markings.",
     "defaultCommercialUse": "The agreed final images may be used by the commissioning organisation on the channels recorded in the written offer.",
     "durationAndTerritory": "The standard organisational licence is unlimited in time and territory unless the written offer states otherwise.",
     "copyright": "Copyright remains with the photographer who created the image unless the written agreement states otherwise; do not automatically attribute every BANHALMI Budapest image to Bánhalmi Norbert when another BANHALMI professional partner, including Viko Speier, photographed the assignment.",
@@ -54,9 +56,9 @@
     "captureAndManualRetouching": {
       "scope": "Production of delivered commissioned photographs; not a claim about historic images, client licence rights or other business workflows.",
       "standard": {
-        "en": "We capture real photographs and finish the images we deliver with restrained manual digital retouching. We use manual controls in Luminar, Affinity and Facetune. We do not use AI image generation or AI retouching to produce the commissioned photographs we deliver.",
-        "de-AT": "Wir fotografieren reale Menschen und Situationen und bearbeiten die ausgelieferten Bilder mit zurückhaltender manueller Retusche. Dafür nutzen wir manuelle Werkzeuge in Luminar, Affinity und Facetune. Für die ausgelieferten Auftragsfotos setzen wir weder KI-Bildgenerierung noch KI-Retusche ein.",
-        "hu-HU": "Valódi felvételeket készítünk, és az átadott képeket visszafogott, kézi digitális retussal dolgozzuk ki. A Luminar, az Affinity és a Facetune kézi eszközeivel dolgozunk. Az átadott ügyfélfotók elkészítéséhez nem használunk AI-képgenerálást vagy AI-retust."
+        "en": "We capture real photographs and finish the images we deliver with restrained manual digital retouching. We use manual controls in Luminar, Affinity and Facetune. Hand retouching is our standard. We use AI-assisted retouching only if the client's specific requirements call for it and we have agreed it with them. We limit this work to Facetune, Luminar and Affinity, using the features appropriate to the brief. We do not generate commissioned photos with AI.",
+        "de-AT": "Wir fotografieren reale Menschen und Situationen und bearbeiten die ausgelieferten Bilder mit zurückhaltender manueller Retusche. Dafür nutzen wir manuelle Werkzeuge in Luminar, Affinity und Facetune. Manuelle Retusche ist unser Standard. KI-gestützte Retusche setzen wir nur ein, wenn der konkrete Kundenwunsch sie erfordert und sie vorab vereinbart wurde. Dafür verwenden wir ausschließlich die für den Auftrag geeigneten Funktionen in Facetune, Luminar und Affinity. Wir generieren keine Auftragsfotos mit KI.",
+        "hu-HU": "Valódi felvételeket készítünk, és az átadott képeket visszafogott, kézi digitális retussal dolgozzuk ki. A Luminar, az Affinity és a Facetune kézi eszközeivel dolgozunk. Alapból kézzel retusálunk. AI-val támogatott retust csak akkor használunk, ha a konkrét ügyféligény ezt indokolja, és erről előre megállapodtunk. Ilyenkor is kizárólag a Facetune, a Luminar és az Affinity feladathoz illő funkcióival dolgozunk. A megrendelői fotókat nem AI-jal generáljuk."
       },
       "referencePages": [
         "https://www.banhalmiphotography.com/trust/#manual-photo-retouching",

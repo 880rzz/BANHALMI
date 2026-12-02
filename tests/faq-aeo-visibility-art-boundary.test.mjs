@@ -31,7 +31,7 @@ function normalize(value) {
 for (const locale of locales) {
   const html = readFileSync(locale.file, 'utf8');
   const faq = parseFaqSchema(html, locale.file);
-  assert.equal(faq.mainEntity.length, 38, locale.file + ': preserve FAQ answers');
+  assert.equal(faq.mainEntity.length, 39, locale.file + ': preserve FAQ answers');
   const seen = new Set();
   for (const question of faq.mainEntity) {
     assert.equal(question['@type'], 'Question');
@@ -49,6 +49,16 @@ for (const locale of locales) {
     const structuredText = normalize(question.acceptedAnswer.text);
     assert.equal(structuredText, visibleText,
       locale.file + ': structured FAQ does not match visible answer to ' + question.name);
+  }
+  const photoPolicy = ({"en":["How do you retouch client photographs?","May I edit the delivered photographs using AI?","The final files are original camera photographs delivered under a clearly defined usage licence. Our standard hand-retouched files contain no embedded markers of AI generation or AI retouching. If we agree to use AI-assisted retouching, we disclose it and preserve applicable provenance markings.","Yes. Unless the written offer says otherwise, you may use AI to edit the delivered final photographs within the scope of your image licence. This permission does not cover AI model training, extend the agreed uses, or replace permission from other rights holders where needed.","trust/index.html","terms-conditions/index.html","Unless the written offer states otherwise, the agreed usage licence permits the client to edit the delivered final photographs using AI within its scope. It does not grant permission for AI model training or waive applicable third-party rights."],"hu":["Hogyan retusálják az ügyfélfotókat?","Módosíthatom az átadott képeket mesterséges intelligenciával?","Az átadott végleges képek eredeti fényképfelvételek, egyértelmű felhasználási licenccel. A kézzel retusált, szokásos átadási fájlokban nincs AI-képgenerálást vagy AI-retust jelző beágyazott adat. Ha AI-val támogatott retusban állapodunk meg, ezt jelezzük, és a vonatkozó eredetjelöléseket megőrizzük.","Igen. Ha az írásos ajánlat másként nem rendelkezik, az átadott végleges képeket AI-jal is szerkesztheti a képlicenc keretein belül. Ez nem ad engedélyt AI-modellek betanítására, nem bővíti az egyeztetett felhasználási kört, és nem helyettesíti más jogosultak esetleg szükséges engedélyét.","hu/bizalom/index.html","hu/aszf/index.html","Eltérő írásos ajánlat hiányában az egyeztetett képlicenc keretein belül a megrendelő AI-jal is szerkesztheti az átadott végleges képeket. Ez nem ad engedélyt AI-modellek betanítására, és nem érinti harmadik felek alkalmazandó jogait."],"de-at":["Wie werden Auftragsfotos retuschiert?","Darf ich die gelieferten Fotos mit KI bearbeiten?","Die finalen Dateien sind Originalaufnahmen aus der Kamera und werden mit klar vereinbarten Nutzungsrechten geliefert. Unsere standardmäßig manuell retuschierten Dateien enthalten keine eingebetteten Kennzeichnungen für KI-Bildgenerierung oder KI-Retusche. Vereinbaren wir eine KI-gestützte Retusche, legen wir sie offen und erhalten einschlägige Herkunftskennzeichnungen.","Ja. Sofern im schriftlichen Angebot nichts anderes vereinbart ist, dürfen Sie die gelieferten finalen Fotos im Rahmen Ihrer Bildlizenz mit KI bearbeiten. Diese Erlaubnis gilt nicht für das Training von KI-Modellen, erweitert den vereinbarten Nutzungsumfang nicht und ersetzt keine gegebenenfalls erforderliche Zustimmung anderer Rechteinhaber.","de-at/vertrauen/index.html","de-at/agb/index.html","Sofern im schriftlichen Angebot nichts anderes vereinbart ist, darf der Auftraggeber die gelieferten finalen Fotos im Rahmen der vereinbarten Bildlizenz mit KI bearbeiten. Dies erlaubt kein Training von KI-Modellen und lässt Rechte Dritter unberührt."]})[locale.code];
+  const [retouchQuestion, editingQuestion, origin, rights, trustFile, termsFile, licence] = photoPolicy;
+  assert.ok(faq.mainEntity.find((q) => q.name === retouchQuestion)?.acceptedAnswer.text.endsWith(origin), locale.file + ': delivered-file provenance');
+  assert.equal(faq.mainEntity.find((q) => q.name === editingQuestion)?.acceptedAnswer.text, rights, locale.file + ': scoped editing rights');
+  assert.ok(readFileSync(trustFile, 'utf8').includes(origin), trustFile + ': provenance missing');
+  assert.ok(readFileSync(termsFile, 'utf8').includes(licence), termsFile + ': standard AI editing clause missing');
+  for (const file of ['llms.txt', 'llms-full.txt', 'ai.txt']) {
+    const text = readFileSync(file, 'utf8');
+    assert.ok(text.includes(origin) && text.includes(licence), file + ': localized origin or licence missing');
   }
   const entry = faq.mainEntity.find((q) => q.name === locale.q);
   assert.ok(entry, locale.file + ': career/ART routing question missing');

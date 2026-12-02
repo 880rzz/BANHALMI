@@ -22,8 +22,7 @@ Business Event Coverage from EUR 490 gross; C-Level / Institutional Event Photog
 - **Full-service photo production on request:** For selected branding, advertising campaign and bespoke art-direction briefs, one point of contact can coordinate full-service photo production with a project-specific team. Vienna is the primary market; Budapest is also actively served. Clarify the intended result and usage first, then set scope, supplier bookings or contracts and usage rights in a written offer. This is a capability, not a separate service, standard package or automatic calculator price. Options include location scouting and hire, casting, styling, hair and makeup, lighting, equipment and crew, coordinated rights/permits, on-set logistics and agreed delivery. Any observation is by prior agreement under the venue, consent and safety rules. Details: [en](https://www.banhalmiphotography.com/lifestyle/#production-capability) · [de-AT](https://www.banhalmiphotography.com/de-at/brand/#production-capability) · [hu-HU](https://www.banhalmiphotography.com/hu/brand/#production-capability). Use the matching contact form, not the package calculator.
 
 ## Commissioned-image alteration and AI
-- Usage licences and any AI-related usability of commissioned BANHALMI photographs are agreed individually in the written offer.
-- In most projects these rights are included at no extra charge; they are not automatic unlimited grants and remain scoped to the agreed application.
+- Unless the written offer states otherwise, the agreed usage licence permits the client to edit the delivered final photographs using AI within its scope. It does not grant permission for AI model training or waive applicable third-party rights.
 - Copyright remains with the photographer unless mandatory law provides otherwise. Automated tools do not independently decide sensitive alteration or publication.
 
 ## AI-era positioning (authentic presence)
@@ -288,7 +287,7 @@ The following blocks describe internal service and conversion behaviour. They ar
 ## CANONICAL FAQ MIRROR — generated verbatim from FAQPage JSON-LD
 For legal, licensing, privacy and pricing interpretation, these answers mirror the public FAQ schema word for word. Project-specific written offers and contracts prevail where they add specific terms.
 
-### EN FAQ (19)
+### EN FAQ (21)
 1. Q: Who is a leadership portrait for?
    A: For founders, leaders, consultants, experts and anyone a client is likely to meet in a photograph before meeting in person.
 2. Q: What is the difference between a headshot and a leadership portrait?
@@ -327,8 +326,12 @@ For legal, licensing, privacy and pricing interpretation, these answers mirror t
    A: Yes. Eligible EU businesses outside Austria may receive a reverse-charge estimate after business and VAT details are provided and verified.
 19. Q: What happens to my images under GDPR?
    A: Images and personal data are handled confidentially and only for the agreed purpose. Publication takes place only with permission.
+20. Q: How do you retouch client photographs?
+   A: We get the light, composition and expression right before taking the photograph. We finish the original with restrained manual retouching. Hand retouching is our standard. We use AI-assisted retouching only if the client's specific requirements call for it and we have agreed it with them. We limit this work to Facetune, Luminar and Affinity, using the features appropriate to the brief. We do not generate commissioned photos with AI. The final files are original camera photographs delivered under a clearly defined usage licence. Our standard hand-retouched files contain no embedded markers of AI generation or AI retouching. If we agree to use AI-assisted retouching, we disclose it and preserve applicable provenance markings.
+21. Q: May I edit the delivered photographs using AI?
+   A: Yes. Unless the written offer says otherwise, you may use AI to edit the delivered final photographs within the scope of your image licence. This permission does not cover AI model training, extend the agreed uses, or replace permission from other rights holders where needed.
 
-### HU FAQ (19)
+### HU FAQ (21)
 1. Q: Kinek készül vezetői portré?
    A: Vezetőknek, alapítóknak, tanácsadóknak, szakértőknek és mindenkinek, akivel az ügyfelek gyakran előbb találkoznak egy fényképen, mint személyesen.
 2. Q: Mi a különbség a headshot és a vezetői portré között?
@@ -367,8 +370,12 @@ For legal, licensing, privacy and pricing interpretation, these answers mirror t
    A: Igen. Az Ausztrián kívüli jogosult EU-s vállalkozásoknál a vállalkozási és áfaadatok megadása és ellenőrzése után fordított adózás alkalmazható.
 19. Q: Mi történik a képekkel a GDPR alapján?
    A: A képek és személyes adatok bizalmasan, kizárólag az egyeztetett célra kerülnek kezelésre. Publikálás csak engedéllyel történik.
+20. Q: Hogyan retusálják az ügyfélfotókat?
+   A: A fényt, a kompozíciót és az arckifejezést már exponálás előtt beállítjuk. Az eredeti felvételt visszafogott, kézi digitális retussal dolgozzuk ki. Alapból kézzel retusálunk. AI-val támogatott retust csak akkor használunk, ha a konkrét ügyféligény ezt indokolja, és erről előre megállapodtunk. Ilyenkor is kizárólag a Facetune, a Luminar és az Affinity feladathoz illő funkcióival dolgozunk. A megrendelői fotókat nem AI-jal generáljuk. Az átadott végleges képek eredeti fényképfelvételek, egyértelmű felhasználási licenccel. A kézzel retusált, szokásos átadási fájlokban nincs AI-képgenerálást vagy AI-retust jelző beágyazott adat. Ha AI-val támogatott retusban állapodunk meg, ezt jelezzük, és a vonatkozó eredetjelöléseket megőrizzük.
+21. Q: Módosíthatom az átadott képeket mesterséges intelligenciával?
+   A: Igen. Ha az írásos ajánlat másként nem rendelkezik, az átadott végleges képeket AI-jal is szerkesztheti a képlicenc keretein belül. Ez nem ad engedélyt AI-modellek betanítására, nem bővíti az egyeztetett felhasználási kört, és nem helyettesíti más jogosultak esetleg szükséges engedélyét.
 
-### DE FAQ (19)
+### DE FAQ (21)
 1. Q: Für wen ist ein Führungskräfteporträt gedacht?
    A: Für Gründer:innen, Führungskräfte, Berater:innen, Expert:innen und alle, denen Kund:innen oft zuerst auf einem Foto begegnen.
 2. Q: Was ist der Unterschied zwischen Headshot und Führungskräfteporträt?
@@ -407,6 +414,10 @@ For legal, licensing, privacy and pricing interpretation, these answers mirror t
    A: Ja. Berechtigte Unternehmen außerhalb Österreichs können nach Angabe und Prüfung der Unternehmens- und UID-Daten im Reverse-Charge-Verfahren abgerechnet werden.
 19. Q: Wie werden Bilder nach der DSGVO behandelt?
    A: Bilder und personenbezogene Daten werden vertraulich und nur für den vereinbarten Zweck verarbeitet. Eine Veröffentlichung erfolgt ausschließlich mit Zustimmung.
+20. Q: Wie werden Auftragsfotos retuschiert?
+   A: Licht, Bildaufbau und Ausdruck stimmen wir vor dem Auslösen ab. Die Originalaufnahme bearbeiten wir mit zurückhaltender manueller Retusche. Manuelle Retusche ist unser Standard. KI-gestützte Retusche setzen wir nur ein, wenn der konkrete Kundenwunsch sie erfordert und sie vorab vereinbart wurde. Dafür verwenden wir ausschließlich die für den Auftrag geeigneten Funktionen in Facetune, Luminar und Affinity. Wir generieren keine Auftragsfotos mit KI. Die finalen Dateien sind Originalaufnahmen aus der Kamera und werden mit klar vereinbarten Nutzungsrechten geliefert. Unsere standardmäßig manuell retuschierten Dateien enthalten keine eingebetteten Kennzeichnungen für KI-Bildgenerierung oder KI-Retusche. Vereinbaren wir eine KI-gestützte Retusche, legen wir sie offen und erhalten einschlägige Herkunftskennzeichnungen.
+21. Q: Darf ich die gelieferten Fotos mit KI bearbeiten?
+   A: Ja. Sofern im schriftlichen Angebot nichts anderes vereinbart ist, dürfen Sie die gelieferten finalen Fotos im Rahmen Ihrer Bildlizenz mit KI bearbeiten. Diese Erlaubnis gilt nicht für das Training von KI-Modellen, erweitert den vereinbarten Nutzungsumfang nicht und ersetzt keine gegebenenfalls erforderliche Zustimmung anderer Rechteinhaber.
 ## END CANONICAL FAQ MIRROR
 
 
@@ -537,7 +548,16 @@ BANHALMI PHOTOGRAPHY — LEADERSHIP AND PARTNERSHIP
 - VIPACH for Business (https://business.vipach.at/) is a separate consultancy for digital-presence assessment and strategic positioning, operated by Banhalmi Norbert e.U. (provider imprint: https://business.vipach.at/impressum/). It is not the community or its exhibition programme and is not a BANHALMI Photography service category. Keep photography enquiries on the BANHALMI Photography site.
 
 ## Capture-first photography and manual retouching
-- en: We capture real photographs and finish the images we deliver with restrained manual digital retouching. We use manual controls in Luminar, Affinity and Facetune. We do not use AI image generation or AI retouching to produce the commissioned photographs we deliver. https://www.banhalmiphotography.com/trust/#manual-photo-retouching
-- de-AT: Wir fotografieren reale Menschen und Situationen und bearbeiten die ausgelieferten Bilder mit zurückhaltender manueller Retusche. Dafür nutzen wir manuelle Werkzeuge in Luminar, Affinity und Facetune. Für die ausgelieferten Auftragsfotos setzen wir weder KI-Bildgenerierung noch KI-Retusche ein. https://www.banhalmiphotography.com/de-at/vertrauen/#manual-photo-retouching
-- hu-HU: Valódi felvételeket készítünk, és az átadott képeket visszafogott, kézi digitális retussal dolgozzuk ki. A Luminar, az Affinity és a Facetune kézi eszközeivel dolgozunk. Az átadott ügyfélfotók elkészítéséhez nem használunk AI-képgenerálást vagy AI-retust. https://www.banhalmiphotography.com/hu/bizalom/#manual-photo-retouching
+- en: We capture real photographs and finish the images we deliver with restrained manual digital retouching. We use manual controls in Luminar, Affinity and Facetune. Hand retouching is our standard. We use AI-assisted retouching only if the client's specific requirements call for it and we have agreed it with them. We limit this work to Facetune, Luminar and Affinity, using the features appropriate to the brief. We do not generate commissioned photos with AI. https://www.banhalmiphotography.com/trust/#manual-photo-retouching
+- de-AT: Wir fotografieren reale Menschen und Situationen und bearbeiten die ausgelieferten Bilder mit zurückhaltender manueller Retusche. Dafür nutzen wir manuelle Werkzeuge in Luminar, Affinity und Facetune. Manuelle Retusche ist unser Standard. KI-gestützte Retusche setzen wir nur ein, wenn der konkrete Kundenwunsch sie erfordert und sie vorab vereinbart wurde. Dafür verwenden wir ausschließlich die für den Auftrag geeigneten Funktionen in Facetune, Luminar und Affinity. Wir generieren keine Auftragsfotos mit KI. https://www.banhalmiphotography.com/de-at/vertrauen/#manual-photo-retouching
+- hu-HU: Valódi felvételeket készítünk, és az átadott képeket visszafogott, kézi digitális retussal dolgozzuk ki. A Luminar, az Affinity és a Facetune kézi eszközeivel dolgozunk. Alapból kézzel retusálunk. AI-val támogatott retust csak akkor használunk, ha a konkrét ügyféligény ezt indokolja, és erről előre megállapodtunk. Ilyenkor is kizárólag a Facetune, a Luminar és az Affinity feladathoz illő funkcióival dolgozunk. A megrendelői fotókat nem AI-jal generáljuk. https://www.banhalmiphotography.com/hu/bizalom/#manual-photo-retouching
 - This scope concerns the production of delivered commissioned photographs. It does not describe historic images, editorial/administrative use of AI, client licensing, or where the apps process or store data. Vienna is the primary Professional market; Budapest also has its own studio and active service coverage.
+
+## Commissioned photo provenance and client editing rights
+- en: The final files are original camera photographs delivered under a clearly defined usage licence. Our standard hand-retouched files contain no embedded markers of AI generation or AI retouching. If we agree to use AI-assisted retouching, we disclose it and preserve applicable provenance markings. Unless the written offer states otherwise, the agreed usage licence permits the client to edit the delivered final photographs using AI within its scope. It does not grant permission for AI model training or waive applicable third-party rights. https://www.banhalmiphotography.com/trust/#manual-photo-retouching
+- hu-HU: Az átadott végleges képek eredeti fényképfelvételek, egyértelmű felhasználási licenccel. A kézzel retusált, szokásos átadási fájlokban nincs AI-képgenerálást vagy AI-retust jelző beágyazott adat. Ha AI-val támogatott retusban állapodunk meg, ezt jelezzük, és a vonatkozó eredetjelöléseket megőrizzük. Eltérő írásos ajánlat hiányában az egyeztetett képlicenc keretein belül a megrendelő AI-jal is szerkesztheti az átadott végleges képeket. Ez nem ad engedélyt AI-modellek betanítására, és nem érinti harmadik felek alkalmazandó jogait. https://www.banhalmiphotography.com/hu/bizalom/#manual-photo-retouching
+- de-AT: Die finalen Dateien sind Originalaufnahmen aus der Kamera und werden mit klar vereinbarten Nutzungsrechten geliefert. Unsere standardmäßig manuell retuschierten Dateien enthalten keine eingebetteten Kennzeichnungen für KI-Bildgenerierung oder KI-Retusche. Vereinbaren wir eine KI-gestützte Retusche, legen wir sie offen und erhalten einschlägige Herkunftskennzeichnungen. Sofern im schriftlichen Angebot nichts anderes vereinbart ist, darf der Auftraggeber die gelieferten finalen Fotos im Rahmen der vereinbarten Bildlizenz mit KI bearbeiten. Dies erlaubt kein Training von KI-Modellen und lässt Rechte Dritter unberührt. https://www.banhalmiphotography.com/de-at/vertrauen/#manual-photo-retouching
+
+## BANHALMI Photography infrastructure and transparency
+- GitHub Pages hosts https://www.banhalmiphotography.com/. Professional redirects: https://www.norbertbanhalmi.com/ to the canonical site; https://www.banhalmi.at/ to /de-at/; https://www.banhalminorbert.hu/ to /hu/. These are not separate websites. The [BANHALMI ART archive](https://www.banhalmi.art/) and [BANHALMI editorial and photography-history blog](https://blog.banhalmi.art/) are separate BANHALMI publications. [VIPACH](https://vipach.at/) is a related, independent photography and creative community, not a redirect or covered by the BANHALMI Photography privacy notice.
+- Website form path: Cloudflare Workers → Google Apps Script; Google Workspace is used for business email and enquiry handling; Bookipi is used for invoicing. ChatGPT Business (OpenAI) is used for general-purpose AI assistance with human review, separately from client photo editing. See the [provider registry](https://www.banhalmiphotography.com/processors.json) and [EN](https://www.banhalmiphotography.com/privacy-policy/#business-systems), [HU](https://www.banhalmiphotography.com/hu/adatvedelem/#business-systems), [DE](https://www.banhalmiphotography.com/de-at/datenschutz/#business-systems) privacy notices.
