@@ -295,8 +295,10 @@ window.BANHALMI_CONFIG = Object.assign({}, window.BANHALMI_CONFIG || {}, {
       restoreDraft(form);
       Array.prototype.forEach.call(form.elements || [], function(field){
         if(!field.name || field.type === 'file') return;
-        field.addEventListener('input', function(){ saveDraft(form); });
-        field.addEventListener('change', function(){ saveDraft(form); });
+        // Quote defaults update during bubbling (for example after category selection).
+        // Persist the resulting values, not the previous package's image count.
+        field.addEventListener('input', function(){ queueMicrotask(function(){ saveDraft(form); }); });
+        field.addEventListener('change', function(){ queueMicrotask(function(){ saveDraft(form); }); });
       });
       form.addEventListener('reset', function(){
         if(form.dataset.deliveryVerified === 'true') clearDraft(form);

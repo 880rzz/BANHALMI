@@ -417,6 +417,7 @@ for (const [locale, route] of prefillRoutes.entries()) {
           expect(result.peopleCount).toBe(2);
           expect(result.retouchedImagesTotal).toBe(4);
           expect(result.retouchedImagesPerPerson).toBeNull();
+          await count.fill('3');
         } else if (i===3) {
           await count.fill('40');
           await expect(gross(page)).toHaveValue('490');
@@ -441,13 +442,44 @@ for (const [locale, route] of prefillRoutes.entries()) {
     await page.locator('[name="category"][value="brand"]').check();
     await expect(count).toHaveValue('3');
     await expect(gross(page)).toHaveValue('499');
+    await count.fill('4');
     await page.locator('[name="brand_duration"][value="brand120"]').check();
-    await expect(count).toHaveValue('3');
-    await expect(gross(page)).toHaveValue('790');
+    await expect(count).toHaveValue('4');
+    await expect(gross(page)).toHaveValue('825');
+    await page.reload();
+    await expect(count).toHaveValue('4');
+    await expect(gross(page)).toHaveValue('825');
     await page.locator('.lang-switch a[hreflang]').nth((locale===0?1:0)).click();
     await expect(page.locator('#quote-calculator')).toHaveJSProperty('open',true);
     await expect(page.locator('[name="brand_duration"][value="brand120"]')).toBeChecked();
     await expect(count).toHaveValue('3');
     await expect(gross(page)).toHaveValue('790');
   });
+}
+
+for (const locale of routes) {
+  for (const [code, price] of [['brand60', 499], ['brand120', 790]]) {
+    test(locale.lang + ': ' + code + ' mock submission carries the project total only', async ({page}) => {
+      let sent;
+      await mockOnlyQuoteNetwork(page, async route => {
+        sent=route.request().postDataJSON();
+        await route.fulfill({status:200, contentType:'application/json', body:JSON.stringify({ok:true, adminEmailSent:true, customerEmailSent:true,submissionId:'MOCK-BRAND-TOTAL'})});
+      });
+      const form = await fillValidQuote(page, locale.path);
+      const decline=page.locator('.cookie.show [data-decline]');
+      if(await decline.isVisible())await decline.click();
+      await form.locator('[name="category"][value="brand"]').check();
+      await form.locator('[name="brand_duration"][value="'+code+'"]').check();
+      await form.locator('[name="brand_people_count"]').fill('2');
+      await form.locator('[name="retouched_images"]').fill('4');
+      await expect(gross(page)).toHaveValue(String(price+35));
+      await expect(form.locator('[data-project-summary] [data-summary-retouch]')).toHaveText(/: 4$/);
+      await form.locator('[type="submit"]').click();
+      await expect.poll(() => sent?.packageCode).toBe(code);
+      expect(sent).toMatchObject({
+        categoryCode:'brand', peopleCount:'2', retouchedImages:'4', retouchedImagesTotal:'4', retouchedImagesPerPerson:'',
+        grossAmount:String(price+35)
+      });
+    });
+  }
 }

@@ -58,10 +58,19 @@
   var categoryToServiceContext={individual:'portrait',group:'portrait',brand:'brand',event:'event',art:'fine-art'};
   var quoteContextPaths=['/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/'];
   var audienceSelections={portrait:{key:'portrait_mode',field:'individual_mode',values:['headshotcv','quick30','guided60','guided120']},brand:{key:'brand_duration',field:'brand_duration',values:['brand60','brand120']},event:{key:'event_duration',field:'event_duration',values:['eventBusiness','event60','event120','event180','event240','eventFullDay']},'fine-art':{key:'art_type',field:'art_type',values:['actor','dance','performer','model-editorial','artportrait','lingerie','nude','other']}};
-  var audienceParamKeys=Object.keys(audienceSelections).map(function(service){return audienceSelections[service].key;});
-  function applyAudienceSelection(f,service){try{var rule=audienceSelections[service];if(!rule)return;var value=new URLSearchParams(window.location.search).get(rule.key);if(rule.values.indexOf(value)<0)return;var field=f.querySelector('[name="'+rule.field+'"][value="'+value+'"]');if(field)field.checked=true;}catch(_){}}
+  var audienceParamKeys=Object.keys(audienceSelections).map(function(service){return audienceSelections[service].key;}).concat('art_duration');
+  function applyAudienceSelection(f,service){try{var rule=audienceSelections[service];if(!rule)return;var query=new URLSearchParams(window.location.search),value=query.get(rule.key);
+    if(service==='fine-art'){
+      var duration=f.querySelector('[name="art_duration"]'),requested=query.get('art_duration');
+      if(duration)duration.value=['art60','art120','art180'].includes(requested)?requested:'art60';
+    }
+    if(!value&&service==='event')value='eventBusiness';
+    if(rule.values.indexOf(value)<0)return;var field=f.querySelector('[name="'+rule.field+'"][value="'+value+'"]');if(field)field.checked=true;}catch(_){}}
   function ensureBrandDurationDefault(f,service){if(service!=='brand'||f.querySelector('[name="brand_duration"]:checked'))return;var field=f.querySelector('[name="brand_duration"][value="brand60"]');if(field)field.checked=true;}
-  function syncAudienceSelectionUrl(url,f,service){audienceParamKeys.forEach(function(key){url.searchParams.delete(key);});var rule=audienceSelections[service];if(!rule||!f)return url;var category=f.querySelector('[name="category"]:checked');if(!category||category.value!==serviceContextToCategory[service])return url;var field=f.querySelector('[name="'+rule.field+'"]:checked');if(field&&rule.values.indexOf(field.value)>=0)url.searchParams.set(rule.key,field.value);return url;}
+  function syncAudienceSelectionUrl(url,f,service){audienceParamKeys.forEach(function(key){url.searchParams.delete(key);});var rule=audienceSelections[service];if(!rule||!f)return url;var category=f.querySelector('[name="category"]:checked');if(!category||category.value!==serviceContextToCategory[service])return url;var field=f.querySelector('[name="'+rule.field+'"]:checked');if(field&&rule.values.indexOf(field.value)>=0)url.searchParams.set(rule.key,field.value);
+    var duration=service==='fine-art'&&f.querySelector('[name="art_duration"]');
+    if(duration&&['art60','art120','art180'].includes(duration.value))url.searchParams.set('art_duration',duration.value);
+    return url;}
   function requestedServiceContext(){try{var raw=(new URLSearchParams(window.location.search).get('service')||'').trim().toLowerCase();return Object.prototype.hasOwnProperty.call(serviceContextToCategory,raw)?raw:'';}catch(_){return '';}}
   function legacyPersonalArtDestination(){try{if(quoteContextPaths.indexOf(window.location.pathname)<0)return '';var value=(new URLSearchParams(window.location.search).get('art_type')||'').trim().toLowerCase();if(['artportrait','lingerie'].indexOf(value)>=0)return window.location.pathname.indexOf('/hu/')===0?'https://www.banhalmi.art/hu/private-photography.html':window.location.pathname.indexOf('/de-at/')===0?'https://www.banhalmi.art/de-at/private-photography.html':'https://www.banhalmi.art/private-photography.html';if(value==='nude')return window.location.pathname.indexOf('/hu/')===0?'https://www.banhalmi.art/hu/exhibitions/ebredes.html':window.location.pathname.indexOf('/de-at/')===0?'https://www.banhalmi.art/de-at/exhibitions/ebredes.html':'https://www.banhalmi.art/exhibitions/ebredes.html';return '';}catch(_){return '';}}
   function serviceContextField(f){var field=f.querySelector('input[name="service_context"]');if(field)return field;field=document.createElement('input');field.type='hidden';field.name='service_context';f.appendChild(field);return field;}
@@ -149,6 +158,9 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
     var context=retouchContext(f);
     if(!context||context===f.getAttribute('data-retouch-context'))return;
     f.setAttribute('data-retouch-context',context);
+    var marker=f.querySelector('[name="quote_retouch_scope"]'),key='project-total-v2:'+context;
+    if(marker&&marker.value===key)return;
+    if(marker)marker.value=key;
     field.value=context==='event'||context==='private-event'?'':String(retouchMinimum(context));
   }
   function updateRetouchUi(f){var selected=f.querySelector('[name="category"]:checked'),cat=selected?selected.value:'none',label=f.querySelector('[data-retouch-label]'),input=f.querySelector('[name="retouched_images"]');if(label&&selected){label.textContent=label.getAttribute('data-label-'+cat)||label.textContent;}if(input&&selected){var limits={individual:20,group:5,brand:20,art:20,event:500};input.min=String(retouchMinimum(cat));input.max=String(input.readOnly?1:limits[cat]||20);if(Number(input.value)>Number(input.max))input.value=input.max;}var note=f.querySelector('[data-retouch-guidance]'),included=note&&note.querySelector('[data-retouch-included]'),extra=note&&note.querySelector('[data-retouch-extra]');if(note&&included&&extra){var raw=(f.getAttribute('data-lang')||document.documentElement.lang||'en').toLowerCase(),lang=raw.indexOf('hu')===0?'hu':raw.indexOf('de')===0?'de':'en',copy=(retouchGuidance[lang]||retouchGuidance.en)[cat]||retouchGuidance[lang].none;included.textContent=copy.included;extra.textContent=copy.extra;extra.hidden=!copy.extra;}}
@@ -207,6 +219,7 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
     applyRequestedServiceContext(f);
     setRetouchDefault(f);
     setDateMins(f);
+    f.addEventListener('reset',function(){f.removeAttribute('data-retouch-context');});
     f.addEventListener('change',function(event){
       var name=event.target&&event.target.name;
       if(name==='category'||name==='individual_mode')setRetouchDefault(f);
@@ -214,7 +227,7 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
         var minimum=retouchMinimum(val(f,'category',''));
         event.target.value=String(Math.max(minimum,num(f,name,minimum)));
       }
-      if(['category','art_type','individual_mode','brand_duration'].includes(name)||(name==='event_duration'&&!isPrivateEvent(f)))syncServiceContextFromCategory(f,true);
+      if(['category','art_type','art_duration','individual_mode','brand_duration'].includes(name)||(name==='event_duration'&&!isPrivateEvent(f)))syncServiceContextFromCategory(f,true);
       paint(f);
     });
     f.addEventListener('input',function(event){
