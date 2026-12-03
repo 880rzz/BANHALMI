@@ -120,7 +120,7 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
       none:{included:'Choose a service to see its included image count.',extra:''},
       individual:{included:'The package includes 1 retouched image.',extra:'Enter the total number you want delivered. Each additional image is €35 gross.'},
       group:{included:'The package includes 1 retouched image per person.',extra:'Enter the number per person. Each additional image is €29 gross per person.'},
-      brand:{included:'The package includes 3 retouched images for the project.',extra:'Enter the project total. Each additional image is €35 gross.'},
+      brand:{included:'The package includes 3 retouched images for the project.',extra:'Enter images per person. The first 3 images are included in the project; any additional image is €35 gross.'},
       art:{included:'The package includes 2 retouched images for the project.',extra:'Enter the project total. Each additional image is €45 gross.'},
       event:{included:'Event photographs are not charged per image for portrait retouching.',extra:'Enter your estimated number of delivered event images.'}
     },
@@ -128,7 +128,7 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
       none:{included:'Válasszon szolgáltatást a csomagban foglalt képek számához.',extra:''},
       individual:{included:'A csomag 1 retusált képet tartalmaz.',extra:'A mezőben a teljes átadandó képszámot adja meg. További kép: 14 000 Ft bruttó.'},
       group:{included:'A csomag 1 retusált képet tartalmaz / fő.',extra:'A mező a képszámot személyenként jelzi. További kép: 11 600 Ft / fő bruttó.'},
-      brand:{included:'Az alapcsomag összesen 3 retusált képet tartalmaz.',extra:'A mezőben a projekt teljes képszámát adja meg. További kép: 14 000 Ft bruttó.'},
+      brand:{included:'Az alapcsomag összesen 3 retusált képet tartalmaz.',extra:'A mezőben az egy főre jutó képszámot adja meg. A projekt első 3 képén felül minden további kép bruttó 14 000 Ft.'},
       art:{included:'Az alapcsomag összesen 2 retusált képet tartalmaz.',extra:'A mezőben a projekt teljes képszámát adja meg. További kép: 18 000 Ft bruttó.'},
       event:{included:'Eseményfotózásnál nincs portréretus-díj.',extra:'A mező a becsült átadandó eseményképek számát jelenti.'}
     },
@@ -136,7 +136,7 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
       none:{included:'Wählen Sie eine Leistung, um die enthaltene Bildanzahl zu sehen.',extra:''},
       individual:{included:'Das Paket enthält 1 retuschiertes Bild.',extra:'Geben Sie die gewünschte Gesamtzahl an. Jedes weitere Bild kostet €35 brutto.'},
       group:{included:'Das Paket enthält 1 retuschiertes Bild pro Person.',extra:'Geben Sie die Anzahl pro Person an. Jedes weitere Bild kostet €29 brutto pro Person.'},
-      brand:{included:'Das Basispaket enthält insgesamt 3 retuschierte Bilder.',extra:'Geben Sie die Gesamtzahl für das Projekt an. Jedes weitere Bild kostet €35 brutto.'},
+      brand:{included:'Das Basispaket enthält insgesamt 3 retuschierte Bilder.',extra:'Geben Sie die Anzahl pro Person an. Über die ersten 3 Bilder des Projekts hinaus kostet jedes weitere Bild €35 brutto.'},
       art:{included:'Das Basispaket enthält insgesamt 2 retuschierte Bilder.',extra:'Geben Sie die Gesamtzahl für das Projekt an. Jedes weitere Bild kostet €45 brutto.'},
       event:{included:'Bei Events berechnen wir keine Porträtretusche pro Bild.',extra:'Geben Sie die geschätzte Zahl der zu liefernden Eventbilder an.'}
     }
@@ -161,7 +161,7 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
     var marker=f.querySelector('[name="quote_retouch_scope"]'),key='project-total-v2:'+context;
     if(marker&&marker.value===key)return;
     if(marker)marker.value=key;
-    field.value=context==='event'||context==='private-event'?'':String(retouchMinimum(context));
+    field.value=String(retouchMinimum(context));
   }
   function updateRetouchUi(f){var selected=f.querySelector('[name="category"]:checked'),cat=selected?selected.value:'none',label=f.querySelector('[data-retouch-label]'),input=f.querySelector('[name="retouched_images"]');if(label&&selected){label.textContent=label.getAttribute('data-label-'+cat)||label.textContent;}if(input&&selected){var limits={individual:20,group:5,brand:20,art:20,event:500};input.min=String(retouchMinimum(cat));input.max=String(input.readOnly?1:limits[cat]||20);if(Number(input.value)>Number(input.max))input.value=input.max;}var note=f.querySelector('[data-retouch-guidance]'),included=note&&note.querySelector('[data-retouch-included]'),extra=note&&note.querySelector('[data-retouch-extra]');if(note&&included&&extra){var raw=(f.getAttribute('data-lang')||document.documentElement.lang||'en').toLowerCase(),lang=raw.indexOf('hu')===0?'hu':raw.indexOf('de')===0?'de':'en',copy=(retouchGuidance[lang]||retouchGuidance.en)[cat]||retouchGuidance[lang].none;included.textContent=copy.included;extra.textContent=copy.extra;extra.hidden=!copy.extra;}}
   function updateBillingUi(f){var business=val(f,'customer_type','')==='business',country=String(val(f,'billing_country','')).toUpperCase(),eu=['BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE'];var company=f.querySelector('[name="company"]'),vat=f.querySelector('[name="vat_id"]');if(company){company.required=business;if(!business)company.value='';}if(vat){vat.required=business&&country!=='AT'&&eu.indexOf(country)>=0;if(!business)vat.value='';}}

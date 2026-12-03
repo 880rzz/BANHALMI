@@ -334,7 +334,7 @@
         "photographerCount": "ceil(people / (6 * selectedHours)), minimum 1"
       },
       "brandPhotography": {
-        "formula": "packageGrossEUR + max(0, people * retouchedImagesPerPerson - 3) * retouchedImagePortraitGrossEUR",
+        "formula": "packageGrossEUR + max(0, retouchedImagesTotal - 3) * retouchedImagePortraitGrossEUR",
         "includedRetouchedImagesTotalPerProject": 3
       },
       "fineArtPhotography": {

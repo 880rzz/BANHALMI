@@ -373,7 +373,7 @@ for (const fixture of guidedQuotes) {
 const prefillRoutes = [{path:'/requestaquote/'},{path:'/hu/ajanlatkeres/'},{path:'/de-at/anfrage/'}];
 const gross = (page) => page.locator('[name="estimate_gross"]');
 const base = [499, 790, 690, 490];
-const expectedCounts = ['3', '3', '2', ''];
+const expectedCounts = ['3', '3', '2', '1'];
 const durations = [
   [/1 hour/, /2 hours/, /1 hour/, /up to 1 hour/],
   [/1 óra/, /2 óra/, /1 óra/, /legfeljebb 1 óra/],
