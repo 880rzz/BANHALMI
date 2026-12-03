@@ -120,7 +120,7 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
       none:{included:'Choose a service to see its included image count.',extra:''},
       individual:{included:'The package includes 1 retouched image.',extra:'Enter the total number you want delivered. Each additional image is €35 gross.'},
       group:{included:'The package includes 1 retouched image per person.',extra:'Enter the number per person. Each additional image is €29 gross per person.'},
-      brand:{included:'The package includes 3 retouched images for the project.',extra:'Enter images per person. The first 3 images are included in the project; any additional image is €35 gross.'},
+      brand:{included:'The package includes 3 retouched images for the project.',extra:'Enter the total for the whole project. Each image beyond the 3 included costs €35 gross.'},
       art:{included:'The package includes 2 retouched images for the project.',extra:'Enter the project total. Each additional image is €45 gross.'},
       event:{included:'Event photographs are not charged per image for portrait retouching.',extra:'Enter your estimated number of delivered event images.'}
     },
@@ -128,7 +128,7 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
       none:{included:'Válasszon szolgáltatást a csomagban foglalt képek számához.',extra:''},
       individual:{included:'A csomag 1 retusált képet tartalmaz.',extra:'A mezőben a teljes átadandó képszámot adja meg. További kép: 14 000 Ft bruttó.'},
       group:{included:'A csomag 1 retusált képet tartalmaz / fő.',extra:'A mező a képszámot személyenként jelzi. További kép: 11 600 Ft / fő bruttó.'},
-      brand:{included:'Az alapcsomag összesen 3 retusált képet tartalmaz.',extra:'A mezőben az egy főre jutó képszámot adja meg. A projekt első 3 képén felül minden további kép bruttó 14 000 Ft.'},
+      brand:{included:'Az alapcsomag összesen 3 retusált képet tartalmaz.',extra:'Adja meg a projekt teljes képszámát. A benne foglalt 3 képen felül minden további kép bruttó 14 000 Ft.'},
       art:{included:'Az alapcsomag összesen 2 retusált képet tartalmaz.',extra:'A mezőben a projekt teljes képszámát adja meg. További kép: 18 000 Ft bruttó.'},
       event:{included:'Eseményfotózásnál nincs portréretus-díj.',extra:'A mező a becsült átadandó eseményképek számát jelenti.'}
     },
@@ -136,7 +136,7 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
       none:{included:'Wählen Sie eine Leistung, um die enthaltene Bildanzahl zu sehen.',extra:''},
       individual:{included:'Das Paket enthält 1 retuschiertes Bild.',extra:'Geben Sie die gewünschte Gesamtzahl an. Jedes weitere Bild kostet €35 brutto.'},
       group:{included:'Das Paket enthält 1 retuschiertes Bild pro Person.',extra:'Geben Sie die Anzahl pro Person an. Jedes weitere Bild kostet €29 brutto pro Person.'},
-      brand:{included:'Das Basispaket enthält insgesamt 3 retuschierte Bilder.',extra:'Geben Sie die Anzahl pro Person an. Über die ersten 3 Bilder des Projekts hinaus kostet jedes weitere Bild €35 brutto.'},
+      brand:{included:'Das Basispaket enthält insgesamt 3 retuschierte Bilder.',extra:'Geben Sie die Gesamtzahl für das Projekt an. Jedes weitere Bild über die 3 inkludierten Bilder hinaus kostet €35 brutto.'},
       art:{included:'Das Basispaket enthält insgesamt 2 retuschierte Bilder.',extra:'Geben Sie die Gesamtzahl für das Projekt an. Jedes weitere Bild kostet €45 brutto.'},
       event:{included:'Bei Events berechnen wir keine Porträtretusche pro Bild.',extra:'Geben Sie die geschätzte Zahl der zu liefernden Eventbilder an.'}
     }

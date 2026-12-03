@@ -407,6 +407,7 @@ for (const [locale, route] of prefillRoutes.entries()) {
         await expect(panel).toHaveJSProperty('open', true);
         await expect(count).toHaveValue(expectedCounts[i]);
         if (i<2) {
+          await expect(page.locator('[data-retouch-extra]')).toHaveText([/total for the whole project/, /projekt teljes képszámát/, /Gesamtzahl für das Projekt/][locale]);
           const people=page.locator('[name="brand_people_count"]');
           await people.fill('2');
           await count.fill('3');
