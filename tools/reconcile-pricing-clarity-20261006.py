@@ -92,7 +92,7 @@ def reconcile(root):
                     lambda m:m[1]+html.escape(d['quoteIntro'])+m[2],q,quote+': quote intro')
         q = re.sub(r'<p class="quote-flow-line">.*?</p>','',q,count=1,flags=re.S)
         contact = {'en':('/contact/#contact-form','Start with a conversation →'), 'hu':('/hu/kapcsolat/#kapcsolatfelveteli-urlap','Kezdjük egy beszélgetéssel →'), 'de':('/de-at/kontakt/#kontaktformular','Mit einem Gespräch beginnen →')}[lang]
-        cards='<section class="quote-pricing-overview" data-surface="soft"><div class="wrap"><div class="section-head"><span class="eyebrow">BANHALMI</span><h2>'+html.escape(d['overviewTitle'])+'</h2></div><div class="quote-price-cards">'
+        cards='<section class="quote-pricing-overview" data-surface="soft"><div class="wrap"><div class="section-head"><span class="eyebrow">BANHALMI</span><h2>'+html.escape(d['overviewTitle'])+'</h2><p>'+html.escape(d['overviewIntro'])+'</p></div><div class="quote-price-cards">'
         for title,description,price in d['priceCards']:
             cards+='<article class="quote-price-card"><h3>'+html.escape(title)+'</h3><p>'+html.escape(description)+'</p><strong>'+html.escape(price)+'</strong></article>'
         cards+='</div><p class="quote-price-footnote">'+html.escape(d['priceFootnote'])+'</p><p><a class="btn-link" data-simple-enquiry href="'+html.escape(contact[0],quote=True)+'">'+html.escape(contact[1])+'</a></p></div></section>'

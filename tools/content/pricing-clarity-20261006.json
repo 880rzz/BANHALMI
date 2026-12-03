@@ -45,7 +45,8 @@
     "artLinkLabel": "Explore personal artistic photography and Awakening as archival works in BANHALMI ART →",
     "quoteHero": "Tell me what you need. I’ll make the right image with you.",
     "quoteIntro": "Executive portraits, personal brand photography, professional artist portfolios and event coverage. Clear starting prices; the final scope is agreed with you.",
-    "overviewTitle": "Choose the result you need",
+    "overviewTitle": "Most popular packages",
+    "overviewIntro": "You’ll find more packages and options to tailor your shoot in the quote calculator.",
     "calculatorLabel": "Open the detailed calculator (optional)",
     "calculatorNote": "For a quick start, tell me what you need. We can agree the right scope together.",
     "priceCards": [
@@ -121,7 +122,8 @@
     "artLinkLabel": "Személyes művészi fotók és az Ébredés kiállítás az ART archívumban →",
     "quoteHero": "Mondja el, mire van szüksége. Közösen megtaláljuk a megfelelő képi megoldást.",
     "quoteIntro": "Vezetői portré, személyes márkakép, szakmai művészportfólió és rendezvényfotózás. Átlátható induló árak; a pontos terjedelmet együtt egyeztetjük.",
-    "overviewTitle": "Válassza ki, mire van szüksége",
+    "overviewTitle": "A leggyakrabban választott csomagok",
+    "overviewIntro": "Az ajánlatkalkulátorban további csomagok közül választhat, és a részleteket is személyre szabhatja.",
     "calculatorLabel": "Részletes kalkulátor megnyitása (nem kötelező)",
     "calculatorNote": "Ha gyorsan szeretne elindulni, írja meg, mire van szüksége. A megfelelő terjedelmet együtt alakítjuk ki.",
     "priceCards": [
@@ -199,7 +201,8 @@
     "artLinkLabel": "Persönliche Kunstfotografie und Erwachen als Werkdokumentation im BANHALMI ART Archiv →",
     "quoteHero": "Sagen Sie mir, was Sie brauchen. Gemeinsam finden wir die passende Bildlösung.",
     "quoteIntro": "Executive-Porträts, Personal Branding, berufliche Künstlerportfolios und Eventfotografie. Klare Einstiegspreise; den genauen Umfang stimmen wir gemeinsam ab.",
-    "overviewTitle": "Wählen Sie das passende Ergebnis",
+    "overviewTitle": "Die beliebtesten Pakete",
+    "overviewIntro": "Im Angebotskalkulator finden Sie weitere Pakete und können Ihr Shooting individuell zusammenstellen.",
     "calculatorLabel": "Detaillierten Kalkulator öffnen (optional)",
     "calculatorNote": "Für einen schnellen Start erzählen Sie mir kurz von Ihrem Vorhaben. Den passenden Umfang klären wir gemeinsam.",
     "priceCards": [
