@@ -3,6 +3,12 @@ import { readFileSync } from "node:fs";
 
 const evidence = JSON.parse(readFileSync("external-photography-evidence.json", "utf8"));
 const ids = ["72177720336279769","72177720336267626","72177720336284361","72177720336290536","72177720336292582"];
+const verifiedPortfolio = JSON.parse(readFileSync("event-portfolio-index.json", "utf8"));
+const previouslyHeldContexts = new Map([
+  ["72177720336284361", "https://fablstyle.com/fab-indigo-denim-vienna-launch-circular-fashion/"],
+  ["72177720336290536", "https://at.linkedin.com/company/amcham-austria"],
+  ["72177720336292582", "https://culture.hu/hu/wien/hirek/70-jahre-ungarnaufstand-1956-2-2"],
+]);
 const records = evidence.flickrArchive?.selectedEventAlbums ?? [];
 assert.equal(records.length, 7, "seven selected evidence records: five existing albums plus two Embassy references");
 const legacyRecords = records.filter(record => ids.some(id => record.url.includes(id)));
@@ -43,7 +49,18 @@ for (const path of ["event-photography/index.html","hu/rendezvenyfotozas/index.h
   assert.ok(html.includes("/albums/" + ids[1]), path + " must link the AMAPED-credit album");
   assert.ok(html.includes("https://flic.kr/s/aHBqjDbbcr"), path + " must link the Embassy school-centenary gallery");
   assert.ok(html.includes("https://www.flickr.com/photos/vipach/albums/72177720336659851/"), path + " must link the Palais Trautson event gallery");
-  for (const id of ids.slice(2)) assert.ok(!html.includes("/albums/" + id), path + " must not expose unverified individual albums");
+  for (const id of ids.slice(2)) {
+    const url = "https://www.flickr.com/photos/vipach/albums/" + id;
+    const entry = verifiedPortfolio.hasPart.find(row => row.url === url);
+    const section = html.split('id="curated-event-albums"')[1]?.split('</section>')[0] || '';
+    assert.equal(entry?.creditSource, url, "Previously held albums need public named-credit readback");
+    assert.equal(entry?.creditText, "Norbert Bánhalmi / BANHALMI Photography");
+    assert.equal(entry?.citation, previouslyHeldContexts.get(id), "Previously held albums need verified external event context");
+    assert.match(entry?.creditEvidence, /Public album with named credit/);
+    if (id !== "72177720336290536") assert.match(entry.creditEvidence, /context only/);
+    assert.ok(section.includes('href="' + url + '"'), path + " verified reference must remain a visible link");
+    assert.ok(!html.replace(section, '').includes('href="' + url + '"'), path + " must not reintroduce a highlighted hero or duplicate for a portfolio-only album");
+  }
 }
 const llms = readFileSync("llms.txt", "utf8");
 assert.match(llms, /flickrArchive\.selectedEventAlbums/);

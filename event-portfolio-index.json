@@ -1,0 +1,357 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json",
+  "name": "BANHALMI Photography – curated event photo albums",
+  "description": "Selected linked photo albums as portfolio evidence only. A link does not imply a client, commission, endorsement or official photographer appointment. The MET archive does not establish a date or locality.",
+  "inLanguage": [
+    "en",
+    "de-AT",
+    "hu"
+  ],
+  "subjectOf": [
+    "https://www.banhalmiphotography.com/event-photography/#curated-event-albums",
+    "https://www.banhalmiphotography.com/de-at/eventfotografie/#curated-event-albums",
+    "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/#curated-event-albums"
+  ],
+  "hasPart": [
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-36968123",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720336968123",
+      "name": "AmCham EmpowerUs ConnectUs 2026",
+      "creator": {
+        "@id": "https://www.banhalmi.art/#about"
+      },
+      "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+      "contentLocation": {
+        "@type": "City",
+        "name": "Vienna",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Austria"
+        }
+      },
+      "alternateName": [
+        "AmCham EmpowerUs ConnectUs 2026",
+        "AmCham EmpowerUs ConnectUs 2026"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-36290536",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720336290536",
+      "name": "AmCham Talks: The New Gold Rush",
+      "creator": {
+        "@id": "https://www.banhalmi.art/#about"
+      },
+      "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+      "contentLocation": {
+        "@type": "City",
+        "name": "Vienna",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Austria"
+        }
+      },
+      "alternateName": [
+        "AmCham Talks: The New Gold Rush",
+        "AmCham Talks: The New Gold Rush"
+      ],
+      "citation": "https://at.linkedin.com/company/amcham-austria",
+      "creditEvidence": "Public album with named credit; AmCham Austria’s public recap independently credits Norbert Banhalmi.",
+      "creditSource": "https://www.flickr.com/photos/vipach/albums/72177720336290536"
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-35921052",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720335921052",
+      "name": "AmCham EmpowerUs 2026/27 season opening",
+      "creator": [
+        {
+          "@type": "Person",
+          "name": "Vikó Speier"
+        },
+        {
+          "@id": "https://www.banhalmi.art/#about"
+        }
+      ],
+      "creditText": "Vikó Speier, Norbert Bánhalmi / BANHALMI Photography",
+      "contentLocation": {
+        "@type": "City",
+        "name": "Vienna",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Austria"
+        }
+      },
+      "alternateName": [
+        "AmCham EmpowerUs: Auftakt der Saison 2026/27",
+        "AmCham EmpowerUs 2026/27 évadnyitó"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-35829969",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720335829969",
+      "name": "AmCham Talks: U.S.–Austria Trade Relations",
+      "creator": {
+        "@id": "https://www.banhalmi.art/#about"
+      },
+      "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+      "contentLocation": {
+        "@type": "City",
+        "name": "Vienna",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Austria"
+        }
+      },
+      "alternateName": [
+        "AmCham Talks: Handelsbeziehungen USA–Österreich",
+        "AmCham Talks: amerikai–osztrák kereskedelmi kapcsolatok"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-35691211",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720335691211",
+      "name": "AmCham Cybersecurity Breakfast",
+      "creator": {
+        "@id": "https://www.banhalmi.art/#about"
+      },
+      "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+      "contentLocation": {
+        "@type": "City",
+        "name": "Vienna",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Austria"
+        }
+      },
+      "alternateName": [
+        "AmCham Cybersecurity Breakfast",
+        "AmCham Cybersecurity Breakfast"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-33954919",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720333954919",
+      "name": "AmCham Talks: From the Lab to the Marketplace",
+      "creator": {
+        "@id": "https://www.banhalmiphotography.com/#organization"
+      },
+      "creditText": "BANHALMI Photography",
+      "contentLocation": {
+        "@type": "City",
+        "name": "Vienna",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Austria"
+        }
+      },
+      "alternateName": [
+        "AmCham Talks: Vom Labor auf den Markt",
+        "AmCham Talks: a laborból a piacra"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-33252402",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720333252402",
+      "name": "AmCham Talks: Vienna at the Crossroads of Global Attention",
+      "creator": {
+        "@id": "https://www.banhalmi.art/#about"
+      },
+      "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+      "contentLocation": {
+        "@type": "City",
+        "name": "Vienna",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Austria"
+        }
+      },
+      "alternateName": [
+        "AmCham Talks: Wien im internationalen Fokus",
+        "AmCham Talks: Bécs a nemzetközi figyelem középpontjában"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-32654549",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720332654549",
+      "name": "AmCham Business Breakfast: Bridging Heritage and Innovation",
+      "creator": {
+        "@type": "Person",
+        "name": "Vikó Speier"
+      },
+      "creditText": "Vikó Speier / BANHALMI Photography",
+      "contentLocation": {
+        "@type": "City",
+        "name": "Vienna",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Austria"
+        }
+      },
+      "alternateName": [
+        "AmCham Business Breakfast: Kulturerbe und Innovation",
+        "AmCham Business Breakfast: örökség és innováció"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-32243431",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720332243431",
+      "name": "AmCham Talks: Growth Opportunities Over Panic Attack",
+      "creator": {
+        "@id": "https://www.banhalmi.art/#about"
+      },
+      "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+      "contentLocation": {
+        "@type": "City",
+        "name": "Vienna",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Austria"
+        }
+      },
+      "alternateName": [
+        "AmCham Talks: Wachstumschancen statt Panik",
+        "AmCham Talks: növekedési lehetőségek a pánik helyett"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-36292582",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720336292582",
+      "name": "1956 commemoration at St. Stephen’s Cathedral",
+      "creator": {
+        "@id": "https://www.banhalmi.art/#about"
+      },
+      "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+      "contentLocation": {
+        "@type": "City",
+        "name": "Vienna",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Austria"
+        }
+      },
+      "alternateName": [
+        "1956-Gedenken im Wiener Stephansdom",
+        "1956-os megemlékezés a bécsi Stephansdomban"
+      ],
+      "citation": "https://culture.hu/hu/wien/hirek/70-jahre-ungarnaufstand-1956-2-2",
+      "creditEvidence": "Public album with named credit; programme corroborates event context only.",
+      "creditSource": "https://www.flickr.com/photos/vipach/albums/72177720336292582"
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-36284361",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720336284361",
+      "name": "INDIGO & DENIM exhibition opening",
+      "creator": {
+        "@id": "https://www.banhalmi.art/#about"
+      },
+      "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+      "contentLocation": {
+        "@type": "City",
+        "name": "Vienna",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Austria"
+        }
+      },
+      "alternateName": [
+        "INDIGO & DENIM: Ausstellungseröffnung",
+        "INDIGO & DENIM kiállításmegnyitó"
+      ],
+      "citation": "https://fablstyle.com/fab-indigo-denim-vienna-launch-circular-fashion/",
+      "creditEvidence": "Public album with named credit; organiser article corroborates event context only.",
+      "creditSource": "https://www.flickr.com/photos/vipach/albums/72177720336284361"
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-33931096",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720333931096",
+      "name": "Visit of Hungarian Prime Minister Péter Magyar to Vienna",
+      "creator": {
+        "@id": "https://www.banhalmi.art/#about"
+      },
+      "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+      "contentLocation": {
+        "@type": "City",
+        "name": "Vienna",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Austria"
+        }
+      },
+      "alternateName": [
+        "Wien-Besuch des ungarischen Ministerpräsidenten Péter Magyar",
+        "Magyar Péter miniszterelnök bécsi látogatása"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-33284169",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720333284169",
+      "name": "Balassi Translation Prize: György Buda",
+      "creator": {
+        "@id": "https://www.banhalmi.art/#about"
+      },
+      "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+      "contentLocation": {
+        "@type": "City",
+        "name": "Vienna",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Austria"
+        }
+      },
+      "alternateName": [
+        "Balassi-Übersetzungspreis: György Buda",
+        "Balassi műfordítói nagydíj: Buda György"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-32562328",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720332562328",
+      "name": "Honvédfutás: running event at Vérmező",
+      "creator": {
+        "@id": "https://www.banhalmi.art/#about"
+      },
+      "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+      "contentLocation": {
+        "@type": "City",
+        "name": "Budapest",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Hungary"
+        }
+      },
+      "alternateName": [
+        "Honvédfutás: Laufveranstaltung am Vérmező",
+        "Honvédfutás a budapesti Vérmezőn"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/event-portfolio-index.json#album-33274853",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720333274853",
+      "name": "MET Scientific Conference photo archive",
+      "creator": {
+        "@id": "https://www.banhalmi.art/#about"
+      },
+      "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+      "alternateName": [
+        "Fotoarchiv: MET-Wissenschaftskonferenz",
+        "MET tudományos konferencia fotóarchívuma"
+      ]
+    }
+  ]
+}

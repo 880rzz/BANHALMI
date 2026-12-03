@@ -137,6 +137,34 @@ for (const doc of ['llms.txt', 'llms-full.txt', 'ai.txt']) {
   if (!line.includes('Norbert Bánhalmi / BANHALMI Photography') || !line.includes('not an official appointment') || !locators.every(route => line.includes(`/${route}#vienna-diplomatic-references`))) failures.push(`${doc}: missing Vienna reference boundary or language routes`);
 }
 
+
+const curated = JSON.parse(fs.readFileSync('event-portfolio-index.json', 'utf8'));
+const receptionPress = 'https://nszo.hu/2026/12/03/belfold/baka-andras-becsbe-utazik-az-osztrak-elnokkel-es-a-kancellarral-is-targyal/';
+const reception = external.records.find(row => row.id === 'flickr-vienna-hungarian-presidential-reception-20261203');
+if (reception?.pressContextSource !== receptionPress || !reception?.pressContextSourceRole?.includes('Flajsz Péter') ||
+    reception?.sourceRelationship !== 'team-portfolio') failures.push('Presidential visit press is context only, separate from the portfolio credit');
+if (curated.hasPart.length !== 15 || new Set(curated.hasPart.map(x => x.url)).size !== 15) failures.push('Curated event album count or uniqueness error');
+const scientific = curated.hasPart.find(x => x.url.endsWith('72177720333274853'));
+if (!scientific || scientific.contentLocation || scientific.temporalCoverage) failures.push('MET gallery has no verified date or city');
+for (const file of ['event-photography/index.html', 'de-at/eventfotografie/index.html', 'hu/rendezvenyfotozas/index.html']) {
+  const page = fs.readFileSync(file, 'utf8');
+  const section = page.split('id="curated-event-albums"')[1]?.split('</section>')[0] || '';
+  const diplo = page.split('id="vienna-diplomatic-references"')[1]?.split('</section>')[0] || '';
+  const proof = JSON.parse(page.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)[1]);
+  if (!diplo.includes(receptionPress) || proof.itemListElement.find(x => x.url === viennaPresidentialAlbum)?.item?.citation !== receptionPress)
+    failures.push(`${file}: reception press-context parity gap`);
+  if (!page.includes('href="/event-portfolio-index.json"') || !section || section.includes('<iframe')) failures.push(`${file}: portfolio index discovery or presentation problem`);
+  for (const album of curated.hasPart) {
+    const matches = proof.itemListElement.filter(x => x.url === album.url);
+    if (!section.includes(`href="${album.url}"`) || matches.length !== 1 || matches[0].item?.creditText !== album.creditText ||
+        matches[0].item?.contentLocation?.name !== album.contentLocation?.name) failures.push(`${file}: album evidence mismatch ${album.url}`);
+  }
+}
+for (const file of ['ai.txt','llms.txt','llms-full.txt']) {
+  const doc = fs.readFileSync(file, 'utf8');
+  if (!doc.includes('/event-portfolio-index.json') || !doc.includes(receptionPress)) failures.push(`${file}: missing curated index or press context`);
+}
+
 if (failures.length) {
   console.error('audit-service-registry-evidence-ssr FAILED');
   for (const f of failures) console.error(' -', f);
