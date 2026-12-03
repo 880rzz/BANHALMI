@@ -369,3 +369,85 @@ for (const fixture of guidedQuotes) {
     expect(words.some(line => fixture.amount.test(line))).toBe(false);
   });
 }
+
+const prefillRoutes = [{path:'/requestaquote/'},{path:'/hu/ajanlatkeres/'},{path:'/de-at/anfrage/'}];
+const gross = (page) => page.locator('[name="estimate_gross"]');
+const base = [499, 790, 690, 490];
+const expectedCounts = ['3', '3', '2', ''];
+const durations = [
+  [/1 hour/, /2 hours/, /1 hour/, /up to 1 hour/],
+  [/1 óra/, /2 óra/, /1 óra/, /legfeljebb 1 óra/],
+  [/1 Stunde/, /2 Stunden/, /1 Stunde/, /bis zu 1 Stunde/]
+];
+
+for (const [locale, route] of prefillRoutes.entries()) {
+  for (const width of [320, 390, 768, 1024, 1440, 3840]) {
+    test(route.path + ' card reopen, prefill and monetary contract at ' + width, async ({page}) => {
+      await page.setViewportSize({width, height: width < 500 ? 780 : 1000});
+      await page.route('**/*', req => {
+        const request=req.request();
+        return new URL(request.url()).origin === 'http://127.0.0.1:4173' && request.method()==='GET' ? req.continue() : req.abort();
+      });
+      await page.goto(route.path);
+      const cards = page.locator('a.quote-price-card');
+      const toggle = page.locator('#quote-calculator > summary');
+      const panel = page.locator('#quote-calculator');
+      const count = page.locator('[name="retouched_images"]');
+      const recap = page.locator('[data-quote-selection]');
+      for (const i of [0, 1, 3, 2]) {
+        await cards.nth(i).click();
+        await expect(panel).toHaveJSProperty('open', true);
+        await expect(count).toHaveValue(expectedCounts[i]);
+        await expect(gross(page)).toHaveValue(String(base[i]));
+        await expect(recap).toHaveText(durations[locale][i]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+        await toggle.click();
+        await expect(panel).toHaveJSProperty('open', false);
+        await cards.nth(i).click();
+        await expect(panel).toHaveJSProperty('open', true);
+        await expect(count).toHaveValue(expectedCounts[i]);
+        if (i<2) {
+          const people=page.locator('[name="brand_people_count"]');
+          await people.fill('2');
+          await count.fill('3');
+          await expect(gross(page)).toHaveValue(String(base[i]));
+          await count.fill('4');
+          await expect(gross(page)).toHaveValue(String(base[i]+35));
+          const result = await page.locator('[data-smart-quote]').evaluate(form => window.BANHALMI_QUOTE.calculate(form));
+          expect(result.peopleCount).toBe(2);
+          expect(result.retouchedImagesTotal).toBe(4);
+          expect(result.retouchedImagesPerPerson).toBeNull();
+        } else if (i===3) {
+          await count.fill('40');
+          await expect(gross(page)).toHaveValue('490');
+          await expect(recap).toHaveText(/40/);
+        }
+      }
+      await page.goto(route.path+'?service=portrait&portrait_mode=headshotcv#quote-calculator');
+      await expect(panel).toHaveJSProperty('open',true);
+      await expect(page.locator('[name="individual_mode"][value="headshotcv"]')).toBeChecked();
+      await expect(count).toHaveValue('1');
+      await expect(count).toHaveJSProperty('readOnly',true);
+      await expect(count).toHaveAttribute('max','1');
+      await expect(recap).toHaveText([/10 minutes/, /10 perc/, /10 Minuten/][locale]);
+      await expect(gross(page)).toHaveValue('120');
+    });
+  }
+
+  test(route.path+' category changes and localized link keep the correct scope', async ({page}) => {
+    await page.goto(route.path+'?service=event#quote-calculator');
+    const count=page.locator('[name="retouched_images"]');
+    await count.fill('40');
+    await page.locator('[name="category"][value="brand"]').check();
+    await expect(count).toHaveValue('3');
+    await expect(gross(page)).toHaveValue('499');
+    await page.locator('[name="brand_duration"][value="brand120"]').check();
+    await expect(count).toHaveValue('3');
+    await expect(gross(page)).toHaveValue('790');
+    await page.locator('.lang-switch a[hreflang]').nth((locale===0?1:0)).click();
+    await expect(page.locator('#quote-calculator')).toHaveJSProperty('open',true);
+    await expect(page.locator('[name="brand_duration"][value="brand120"]')).toBeChecked();
+    await expect(count).toHaveValue('3');
+    await expect(gross(page)).toHaveValue('790');
+  });
+}

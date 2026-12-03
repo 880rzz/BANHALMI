@@ -213,8 +213,9 @@ test.describe('complete quote calculation strategy', () => {
     expect(results.individual.gross).toBe(290);
     expect(results.group.gross).toBe(1668);
     expect(results.group.photographerCount).toBe(2);
-    expect(results.brand.gross).toBe(965);
-    expect(results.brand.retouchedImagesTotal).toBe(8);
+    expect(results.brand.gross).toBe(825);
+    expect(results.brand.retouchedImagesTotal).toBe(4);
+    expect(results.brand.retouchedImagesPerPerson).toBeNull();
     expect(results.art.gross).toBe(1125);
     expect(results.event.gross).toBe(1370);
     expect(results.event.photographerCount).toBe(3);

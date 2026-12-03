@@ -455,7 +455,7 @@
       duration: '',
       peopleCount: '',
       retouchedImages: estimate? String(estimate.retouchedImagesTotal || readField(form, 'retouched_images')): readField(form, 'retouched_images'),
-      retouchedImagesPerPerson: readField(form, 'retouched_images'),
+      retouchedImagesPerPerson: category==='brand'?'':readField(form, 'retouched_images'),
       retouchedImagesTotal: estimate? String(estimate.retouchedImagesTotal || readField(form, 'retouched_images')): readField(form, 'retouched_images'),
       instantRetouchHours: estimate? String(estimate.instantRetouchHours || 0): '0',
       retouchMode: '',
@@ -588,9 +588,9 @@
     if (!box) return;
     var lang = normalizeUiLanguage(form.getAttribute('data-lang') || document.documentElement.lang || 'en');
     var labels = {
-      en: {service:'Service', location:'Location', date:'Preferred date', photographers:'Photographer(s)', retouch:'Retouched images / person and total', budget:'Budget', amcham:'AmCham member', yes:'Yes — Professional Network Benefit applies', no:'No / not specified'},
-      hu: {service:'Szolgáltatás', location:'Helyszín', date:'Időpontpreferencia', photographers:'Fotósok száma', retouch:'Retusált képek / fő és összesen', budget:'Költségkeret', amcham:'AmCham-tagság', yes:'Igen — szakmai hálózati kedvezmény figyelembe véve', no:'Nem / nincs megadva'},
-      de: {service:'Leistung', location:'Ort', date:'Wunschtermin', photographers:'Fotograf:innen', retouch:'Retuschierte Bilder / Person und gesamt', budget:'Budgetrahmen', amcham:'AmCham-Mitgliedschaft', yes:'Ja — Netzwerkvorteil berücksichtigt', no:'Nein / nicht angegeben'}
+      en: {service:'Service', location:'Location', date:'Preferred date', photographers:'Photographer(s)', retouch:'Retouched images', budget:'Budget', amcham:'AmCham member', yes:'Yes — Professional Network Benefit applies', no:'No / not specified'},
+      hu: {service:'Szolgáltatás', location:'Helyszín', date:'Időpontpreferencia', photographers:'Fotósok száma', retouch:'Retusált képek', budget:'Költségkeret', amcham:'AmCham-tagság', yes:'Igen — szakmai hálózati kedvezmény figyelembe véve', no:'Nem / nincs megadva'},
+      de: {service:'Leistung', location:'Ort', date:'Wunschtermin', photographers:'Fotograf:innen', retouch:'Retuschierte Bilder', budget:'Budgetrahmen', amcham:'AmCham-Mitgliedschaft', yes:'Ja — Netzwerkvorteil berücksichtigt', no:'Nein / nicht angegeben'}
     };
     var l = labels[lang] || labels.en;
     var service = categoryLabel(readRadio(form, 'category') || 'individual', lang);
@@ -604,7 +604,7 @@
     var photographers = est ? String(est.photographerCount || 1) : '1';
     var retouchesPerPerson = readField(form, 'retouched_images') || '—';
     var summaryCategory=readRadio(form,'category');
-    var retouches = est && (summaryCategory==='group' || summaryCategory==='brand') ? (retouchesPerPerson + (lang==='hu'?' kép / fő, összesen ':lang==='de'?' Bilder / Person, insgesamt ':' images / person, total ') + est.retouchedImagesTotal) : (summaryCategory==='event'?(retouchesPerPerson+(lang==='hu'?' becsült átadott kép':lang==='de'?' voraussichtlich gelieferte Bilder':' estimated delivered images')):retouchesPerPerson);
+    var retouches = est && summaryCategory==='group' ? (retouchesPerPerson + (lang==='hu'?' kép / fő, összesen ':lang==='de'?' Bilder / Person, insgesamt ':' images / person, total ') + est.retouchedImagesTotal) : (summaryCategory==='event'&&retouchesPerPerson!=='—'?(retouchesPerPerson+(lang==='hu'?' becsült átadott kép':lang==='de'?' voraussichtlich gelieferte Bilder':' estimated delivered images')):retouchesPerPerson);
     if(est && est.instantRetouchHours){retouches += (lang==='hu'?' · azonnali retus: ':lang==='de'?' · Sofortretusche: ':' · immediate retouch: ')+est.instantRetouchHours+(lang==='hu'?' megkezdett óra':lang==='de'?' angefangene Stunde(n)':' started hour(s)');}
     var budget = readField(form, 'budget') || '—';
     var amcham = form.querySelector('[name="amcham_member"]:checked')? l.yes: l.no;
