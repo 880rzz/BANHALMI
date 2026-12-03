@@ -58,10 +58,19 @@
   var categoryToServiceContext={individual:'portrait',group:'portrait',brand:'brand',event:'event',art:'fine-art'};
   var quoteContextPaths=['/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/'];
   var audienceSelections={portrait:{key:'portrait_mode',field:'individual_mode',values:['headshotcv','quick30','guided60','guided120']},brand:{key:'brand_duration',field:'brand_duration',values:['brand60','brand120']},event:{key:'event_duration',field:'event_duration',values:['eventBusiness','event60','event120','event180','event240','eventFullDay']},'fine-art':{key:'art_type',field:'art_type',values:['actor','dance','performer','model-editorial','artportrait','lingerie','nude','other']}};
-  var audienceParamKeys=Object.keys(audienceSelections).map(function(service){return audienceSelections[service].key;});
-  function applyAudienceSelection(f,service){try{var rule=audienceSelections[service];if(!rule)return;var value=new URLSearchParams(window.location.search).get(rule.key);if(rule.values.indexOf(value)<0)return;var field=f.querySelector('[name="'+rule.field+'"][value="'+value+'"]');if(field)field.checked=true;}catch(_){}}
+  var audienceParamKeys=Object.keys(audienceSelections).map(function(service){return audienceSelections[service].key;}).concat('art_duration');
+  function applyAudienceSelection(f,service){try{var rule=audienceSelections[service];if(!rule)return;var query=new URLSearchParams(window.location.search),value=query.get(rule.key);
+    if(service==='fine-art'){
+      var duration=f.querySelector('[name="art_duration"]'),requested=query.get('art_duration');
+      if(duration)duration.value=['art60','art120','art180'].includes(requested)?requested:'art60';
+    }
+    if(!value&&service==='event')value='eventBusiness';
+    if(rule.values.indexOf(value)<0)return;var field=f.querySelector('[name="'+rule.field+'"][value="'+value+'"]');if(field)field.checked=true;}catch(_){}}
   function ensureBrandDurationDefault(f,service){if(service!=='brand'||f.querySelector('[name="brand_duration"]:checked'))return;var field=f.querySelector('[name="brand_duration"][value="brand60"]');if(field)field.checked=true;}
-  function syncAudienceSelectionUrl(url,f,service){audienceParamKeys.forEach(function(key){url.searchParams.delete(key);});var rule=audienceSelections[service];if(!rule||!f)return url;var category=f.querySelector('[name="category"]:checked');if(!category||category.value!==serviceContextToCategory[service])return url;var field=f.querySelector('[name="'+rule.field+'"]:checked');if(field&&rule.values.indexOf(field.value)>=0)url.searchParams.set(rule.key,field.value);return url;}
+  function syncAudienceSelectionUrl(url,f,service){audienceParamKeys.forEach(function(key){url.searchParams.delete(key);});var rule=audienceSelections[service];if(!rule||!f)return url;var category=f.querySelector('[name="category"]:checked');if(!category||category.value!==serviceContextToCategory[service])return url;var field=f.querySelector('[name="'+rule.field+'"]:checked');if(field&&rule.values.indexOf(field.value)>=0)url.searchParams.set(rule.key,field.value);
+    var duration=service==='fine-art'&&f.querySelector('[name="art_duration"]');
+    if(duration&&['art60','art120','art180'].includes(duration.value))url.searchParams.set('art_duration',duration.value);
+    return url;}
   function requestedServiceContext(){try{var raw=(new URLSearchParams(window.location.search).get('service')||'').trim().toLowerCase();return Object.prototype.hasOwnProperty.call(serviceContextToCategory,raw)?raw:'';}catch(_){return '';}}
   function legacyPersonalArtDestination(){try{if(quoteContextPaths.indexOf(window.location.pathname)<0)return '';var value=(new URLSearchParams(window.location.search).get('art_type')||'').trim().toLowerCase();if(['artportrait','lingerie'].indexOf(value)>=0)return window.location.pathname.indexOf('/hu/')===0?'https://www.banhalmi.art/hu/private-photography.html':window.location.pathname.indexOf('/de-at/')===0?'https://www.banhalmi.art/de-at/private-photography.html':'https://www.banhalmi.art/private-photography.html';if(value==='nude')return window.location.pathname.indexOf('/hu/')===0?'https://www.banhalmi.art/hu/exhibitions/ebredes.html':window.location.pathname.indexOf('/de-at/')===0?'https://www.banhalmi.art/de-at/exhibitions/ebredes.html':'https://www.banhalmi.art/exhibitions/ebredes.html';return '';}catch(_){return '';}}
   function serviceContextField(f){var field=f.querySelector('input[name="service_context"]');if(field)return field;field=document.createElement('input');field.type='hidden';field.name='service_context';f.appendChild(field);return field;}
@@ -111,7 +120,7 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
       none:{included:'Choose a service to see its included image count.',extra:''},
       individual:{included:'The package includes 1 retouched image.',extra:'Enter the total number you want delivered. Each additional image is €35 gross.'},
       group:{included:'The package includes 1 retouched image per person.',extra:'Enter the number per person. Each additional image is €29 gross per person.'},
-      brand:{included:'The package includes 3 retouched images for the project.',extra:'Enter the project total. Each additional image is €35 gross.'},
+      brand:{included:'The package includes 3 retouched images for the project.',extra:'Enter images per person. The first 3 images are included in the project; any additional image is €35 gross.'},
       art:{included:'The package includes 2 retouched images for the project.',extra:'Enter the project total. Each additional image is €45 gross.'},
       event:{included:'Event photographs are not charged per image for portrait retouching.',extra:'Enter your estimated number of delivered event images.'}
     },
@@ -127,12 +136,35 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
       none:{included:'Wählen Sie eine Leistung, um die enthaltene Bildanzahl zu sehen.',extra:''},
       individual:{included:'Das Paket enthält 1 retuschiertes Bild.',extra:'Geben Sie die gewünschte Gesamtzahl an. Jedes weitere Bild kostet €35 brutto.'},
       group:{included:'Das Paket enthält 1 retuschiertes Bild pro Person.',extra:'Geben Sie die Anzahl pro Person an. Jedes weitere Bild kostet €29 brutto pro Person.'},
-      brand:{included:'Das Basispaket enthält insgesamt 3 retuschierte Bilder.',extra:'Geben Sie die Gesamtzahl für das Projekt an. Jedes weitere Bild kostet €35 brutto.'},
+      brand:{included:'Das Basispaket enthält insgesamt 3 retuschierte Bilder.',extra:'Geben Sie die Anzahl pro Person an. Über die ersten 3 Bilder des Projekts hinaus kostet jedes weitere Bild €35 brutto.'},
       art:{included:'Das Basispaket enthält insgesamt 2 retuschierte Bilder.',extra:'Geben Sie die Gesamtzahl für das Projekt an. Jedes weitere Bild kostet €45 brutto.'},
       event:{included:'Bei Events berechnen wir keine Porträtretusche pro Bild.',extra:'Geben Sie die geschätzte Zahl der zu liefernden Eventbilder an.'}
     }
   };
-  function updateRetouchUi(f){var selected=f.querySelector('[name="category"]:checked'),cat=selected?selected.value:'none',label=f.querySelector('[data-retouch-label]'),input=f.querySelector('[name="retouched_images"]');if(label&&selected){label.textContent=label.getAttribute('data-label-'+cat)||label.textContent;}if(input&&selected){var limits={individual:20,group:5,brand:20,art:20,event:500};input.max=String(limits[cat]||20);if(Number(input.value)>Number(input.max))input.value=input.max;}var note=f.querySelector('[data-retouch-guidance]'),included=note&&note.querySelector('[data-retouch-included]'),extra=note&&note.querySelector('[data-retouch-extra]');if(note&&included&&extra){var raw=(f.getAttribute('data-lang')||document.documentElement.lang||'en').toLowerCase(),lang=raw.indexOf('hu')===0?'hu':raw.indexOf('de')===0?'de':'en',copy=(retouchGuidance[lang]||retouchGuidance.en)[cat]||retouchGuidance[lang].none;included.textContent=copy.included;extra.textContent=copy.extra;extra.hidden=!copy.extra;}}
+  function retouchMinimum(cat){
+    if(cat==='art')return pricingReady?pricingMeta.artIncluded:2;
+    return 1;
+  }
+  function retouchContext(f){
+    var cat=val(f,'category','');
+    if(cat==='individual'&&val(f,'individual_mode','')==='headshotcv')return 'headshotcv';
+    if(cat==='brand')return peopleCount(f,cat)>1?'brand-multi':'brand-single';
+    if(cat==='event'&&isPrivateEvent(f))return 'private-event';
+    return cat;
+  }
+  function setRetouchDefault(f){
+    var field=f.querySelector('[name="retouched_images"]');
+    if(!field)return;
+    var context=retouchContext(f);
+    if(!context||context===f.getAttribute('data-retouch-context'))return;
+    f.setAttribute('data-retouch-context',context);
+    var marker=f.querySelector('[name="quote_retouch_scope"]'),key='per-person-v1:'+context;
+    if(marker&&marker.value===key)return;
+    if(marker)marker.value=key;
+    var initial=context==='brand-single'?(pricingReady?pricingMeta.brandIncluded:3):retouchMinimum(context);
+    field.value=String(initial);
+  }
+  function updateRetouchUi(f){var selected=f.querySelector('[name="category"]:checked'),cat=selected?selected.value:'none',label=f.querySelector('[data-retouch-label]'),input=f.querySelector('[name="retouched_images"]');if(label&&selected){label.textContent=label.getAttribute('data-label-'+cat)||label.textContent;}if(input&&selected){var limits={individual:20,group:5,brand:20,art:20,event:500};input.min=String(retouchMinimum(cat));input.max=String(input.readOnly?1:limits[cat]||20);if(Number(input.value)>Number(input.max))input.value=input.max;}var note=f.querySelector('[data-retouch-guidance]'),included=note&&note.querySelector('[data-retouch-included]'),extra=note&&note.querySelector('[data-retouch-extra]');if(note&&included&&extra){var raw=(f.getAttribute('data-lang')||document.documentElement.lang||'en').toLowerCase(),lang=raw.indexOf('hu')===0?'hu':raw.indexOf('de')===0?'de':'en',copy=(retouchGuidance[lang]||retouchGuidance.en)[cat]||retouchGuidance[lang].none;included.textContent=copy.included;extra.textContent=copy.extra;extra.hidden=!copy.extra;}}
   function updateBillingUi(f){var business=val(f,'customer_type','')==='business',country=String(val(f,'billing_country','')).toUpperCase(),eu=['BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE'];var company=f.querySelector('[name="company"]'),vat=f.querySelector('[name="vat_id"]');if(company){company.required=business;if(!business)company.value='';}if(vat){vat.required=business&&country!=='AT'&&eu.indexOf(country)>=0;if(!business)vat.value='';}}
   function updateDateCoordinationUi(f){var checked=!!f.querySelector('[name="date_coordination_requested"]:checked');f.querySelectorAll('[name^="preferred_date_"],[name^="preferred_daypart_"]').forEach(function(e){e.disabled=checked;if(checked)e.value=e.name.indexOf('preferred_daypart_')===0?'any':'';});}
   function validate(f,report){updatePanels(f);var ok=pricingReady&&(!isPrivateEvent(f)||!!privateEventPackage(f)),cat=val(f,'category','individual'),loc=val(f,'location','vienna'),exact=f.querySelector('[name="specific_location"]');if(exact){var bad=loc!=='vienna'&&loc!=='budapest'&&!exact.value.trim();exact.setCustomValidity(bad?(f.getAttribute('data-location-error')||'Enter the exact location.'):'');ok=ok&&!bad;}var area=f.querySelector('[name="private_event_city"]');
@@ -184,7 +216,27 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
   }
   function renderAmount(node,estimate,amountKey,uiLang,f){if(!node)return;node.replaceChildren();if(estimate.pricingReady&&!estimate.category){node.textContent='—';return;}if(!estimate.pricingReady){node.textContent=pricingError?pricingUiError(f):(uiLang==='hu'?'Számítás…':uiLang==='de'?'Berechnung…':'Calculating…');return;}function value(currency,amount){var span=document.createElement('span');span.className='quote-amount';span.setAttribute('data-currency',currency);span.textContent=money(amount,currency,uiLang);return span;}node.appendChild(value(estimate.displayCurrency,estimate[amountKey==='gross'?'displayGross':amountKey==='net'?'displayNet':'displayVat']));if(uiLang==='hu'){var euro=value('EUR',estimate[amountKey]);euro.classList.add('quote-euro-equivalent');euro.setAttribute('aria-label',(amountKey==='gross'?'Bruttó':amountKey==='net'?'Nettó':'ÁFA')+' euróban: '+money(estimate[amountKey],'EUR',uiLang));node.appendChild(euro);}}
   function paint(f){updatePanels(f);var e=calculate(f),uiLang=lang(f),l=copy[uiLang],root=quoteRoot(f),summary=f.querySelector('[data-estimate-summary]');if(summary)summary.value=e.parts;[['estimate_net',e.net],['estimate_vat',e.vat],['estimate_gross',e.gross],['estimate_vat_mode',e.vatMode],['estimate_summary',e.parts],['estimate_display_currency',e.displayCurrency],['estimate_display_rate',e.displayRate],['estimate_display_net',e.displayNet],['estimate_display_vat',e.displayVat],['estimate_display_gross',e.displayGross],['estimate_base_currency',e.baseCurrency]].forEach(function(pair){var x=f.querySelector('[name="'+pair[0]+'"]');if(x)x.value=pair[1];});var net=root.querySelector('[data-estimate-net]'),vat=root.querySelector('[data-estimate-vat]'),gross=root.querySelector('[data-estimate-gross]'),note=root.querySelector('[data-estimate-vat-note]')||root.querySelector('[data-vat-note]');renderAmount(net,e,'net',uiLang,f);renderAmount(vat,e,'vat',uiLang,f);renderAmount(gross,e,'gross',uiLang,f);paintQuoteRecap(f,e,uiLang);if(note)note.textContent=e.reverseEligible?l.reverse:l.vat20;var warning=root.querySelector('[data-custom-travel-warning]');if(warning)warning.hidden=!e.customTravel;return e;}
-  function init(f){applyRequestedServiceContext(f);setDateMins(f);f.addEventListener('change',function(event){if(event&&event.target&&(['category','art_type','individual_mode','brand_duration'].includes(event.target.name)||(event.target.name==='event_duration'&&!isPrivateEvent(f))))syncServiceContextFromCategory(f,true);paint(f);});f.addEventListener('input',function(){paint(f);});}
+  function init(f){
+    applyRequestedServiceContext(f);
+    setRetouchDefault(f);
+    setDateMins(f);
+    f.addEventListener('reset',function(){f.removeAttribute('data-retouch-context');});
+    f.addEventListener('change',function(event){
+      var name=event.target&&event.target.name;
+      if(name==='category'||name==='individual_mode'||name==='brand_people_count')setRetouchDefault(f);
+      if(name==='retouched_images'&&retouchContext(f)!=='event'&&retouchContext(f)!=='private-event'){
+        var minimum=retouchMinimum(val(f,'category',''));
+        event.target.value=String(Math.max(minimum,num(f,name,minimum)));
+      }
+      if(['category','art_type','art_duration','individual_mode','brand_duration'].includes(name)||(name==='event_duration'&&!isPrivateEvent(f)))syncServiceContextFromCategory(f,true);
+      paint(f);
+    });
+    f.addEventListener('input',function(event){
+      var name=event.target&&event.target.name;
+      if(name==='category'||name==='individual_mode'||name==='brand_people_count')setRetouchDefault(f);
+      paint(f);
+    });
+  }
   function filledQuoteStart(disclosure){return disclosure.querySelector('[data-quote-root],.smart-quote-layout,form[data-smart-quote],.quote-intro')||disclosure;}
   function scrollToFilledQuote(disclosure){
     var target=filledQuoteStart(disclosure);
@@ -221,5 +273,17 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
     }catch(_){}
     scrollToFilledQuote(disclosure);
   }
-  document.addEventListener('DOMContentLoaded',function(){var legacyDestination=legacyPersonalArtDestination();if(legacyDestination){window.location.replace(legacyDestination);return;}document.querySelectorAll('[data-smart-quote]').forEach(init);focusFilledQuoteBlock();loadPricing();});window.BANHALMI_QUOTE={calculate:calculate,paint:paint,quoteSelection:quoteSelection,validate:validate,requiredPhotographers:requiredPhotographers,requiredInstantHours:requiredInstantHours,pricesGross:pricesGross,isPricingReady:function(){return pricingReady;},pricingError:function(){return pricingError;},requestedServiceContext:requestedServiceContext,applyRequestedServiceContext:applyRequestedServiceContext,syncServiceContextFromCategory:syncServiceContextFromCategory,legacyPersonalArtDestination:legacyPersonalArtDestination,focusFilledQuoteBlock:focusFilledQuoteBlock};
+  function bindQuoteReopen(){
+    document.querySelectorAll('a.quote-price-card').forEach(function(link){
+      link.addEventListener('click',function(event){
+        if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        var target=new URL(link.href),current=new URL(window.location.href);
+        // Same-document links do not run the initial deep-link setup again.
+        if(target.origin!==current.origin||target.pathname!==current.pathname||target.search!==current.search||target.hash!=='#quote-calculator')return;
+        event.preventDefault();
+        focusFilledQuoteBlock();
+      });
+    });
+  }
+  document.addEventListener('DOMContentLoaded',function(){var legacyDestination=legacyPersonalArtDestination();if(legacyDestination){window.location.replace(legacyDestination);return;}document.querySelectorAll('[data-smart-quote]').forEach(init);bindQuoteReopen();focusFilledQuoteBlock();loadPricing();});window.BANHALMI_QUOTE={calculate:calculate,paint:paint,quoteSelection:quoteSelection,validate:validate,requiredPhotographers:requiredPhotographers,requiredInstantHours:requiredInstantHours,pricesGross:pricesGross,isPricingReady:function(){return pricingReady;},pricingError:function(){return pricingError;},requestedServiceContext:requestedServiceContext,applyRequestedServiceContext:applyRequestedServiceContext,syncServiceContextFromCategory:syncServiceContextFromCategory,legacyPersonalArtDestination:legacyPersonalArtDestination,focusFilledQuoteBlock:focusFilledQuoteBlock};
 })();
