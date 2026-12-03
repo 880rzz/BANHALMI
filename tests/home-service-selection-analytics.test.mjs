@@ -28,6 +28,19 @@ for (const [pathname, locale] of Object.entries(locales)) {
   assert.equal((serviceSection.match(/class="card reveal"/g) || []).length, 4,
     pathname + ' keeps four existing service cards');
 
+
+  const cvQuotes = {
+    '/': ['/requestaquote/', '€120', '10 minutes'],
+    '/hu/': ['/hu/ajanlatkeres/', '48 000 Ft', '10 perc'],
+    '/de-at/': ['/de-at/anfrage/', '120 €', '10 Minuten']
+  };
+  const [cvQuote, cvPrice, cvTime] = cvQuotes[pathname];
+  const cvLink = cvQuote + '?service=portrait&portrait_mode=headshotcv#quote-calculator';
+  const cvCard = serviceSection.match(/<div class="cards reveal">(<a class="card reveal home-cv-package"[\s\S]*?<\/a>)/)?.[1];
+  assert.ok(cvCard, pathname + ' CV package is the first service card');
+  assert.ok(cvCard.includes('href="' + cvLink.replace('&', '&amp;') + '"'), pathname + ' CV card opens the localized preselected package');
+  assert.ok(cvCard.includes(cvPrice) && cvCard.includes(cvTime), pathname + ' CV price and duration are visible');
+
   let onClick;
   let consent = false;
   const calls = [];
@@ -75,6 +88,7 @@ for (const [pathname, locale] of Object.entries(locales)) {
   }
   consent = true;
   click('/requestaquote/');
+  click(cvLink); // The quote route is not a service landing-page analytics target.
   click('/portrait/', false);
   assert.equal(calls.length, 0, 'only the exact four cards can be counted');
   window.BANHALMI_ANALYTICS = null;
