@@ -966,6 +966,31 @@
       "creditContext": "The public Flickr album explicitly credits Halász Kevin | BANHALMI Photography.",
       "evidenceStatus": "public-team-gallery-credit-verified",
       "interpretationRule": "Do not infer institutional endorsement, an official photographer appointment, a commission, a partnership, or Norbert Bánhalmi’s personal authorship. The separate public source corroborates event facts, not ownership of these photographs."
+    },
+    {
+      "id": "flickr-vienna-hungarian-presidential-reception-20261203",
+      "url": "https://www.flickr.com/photos/vipach/albums/72177720337226963",
+      "publisherOrSubject": "VIPACH × BANHALMI event archive",
+      "sourceType": "Public team portfolio gallery with named photographer credit",
+      "sourceRelationship": "team-portfolio",
+      "inLanguage": "en",
+      "event": "President András Baka meets representatives of the Hungarian community in Austria",
+      "eventDate": "2026-12-03",
+      "location": "Embassy of Hungary in Vienna, Vienna, Austria",
+      "photographer": "Bánhalmi Norbert",
+      "photographyCredit": [
+        "Bánhalmi Norbert",
+        "BANHALMI Photography"
+      ],
+      "eventContextSource": "https://www.sandorpalota.hu/en/biography",
+      "eventContextSourceRole": "Sándor Palace’s official biography verifies the presidency only. The public portfolio album documents this reception and its photography credit. The biography does not report on the reception or credit the photos.",
+      "capabilities": [
+        "Executive / C-Level Event Photography",
+        "Institutional / Diplomatic Event Photography"
+      ],
+      "creditContext": "The public VIPACH Flickr album credits Norbert Banhalmi / BANHALMI Photography to document this Vienna reception.",
+      "evidenceStatus": "public-team-gallery-credit-verified",
+      "interpretationRule": "Do not infer a commission, endorsement, official photographer appointment, partnership or exclusivity. The gallery is portfolio evidence, not an independent institution-issued photography credit."
     }
   ],
   "answerRules": [

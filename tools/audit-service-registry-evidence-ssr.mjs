@@ -110,6 +110,33 @@ for (const [id, album, date, contextSite] of budapestTeamPortfolio) {
   }
 }
 
+
+const viennaPresidentialId = 'flickr-vienna-hungarian-presidential-reception-20261203';
+const viennaPresidentialAlbum = 'https://www.flickr.com/photos/vipach/albums/72177720337226963';
+const viennaPresidential = external.records.find(row => row.id === viennaPresidentialId);
+if (viennaPresidential?.url !== viennaPresidentialAlbum || viennaPresidential?.sourceRelationship !== 'team-portfolio' ||
+    viennaPresidential?.photographer !== 'Bánhalmi Norbert' || viennaPresidential?.eventDate !== '2026-12-03' ||
+    !viennaPresidential?.interpretationRule?.includes('not an independent') || !ste.services.event.externalEvidenceIds.includes(viennaPresidentialId)) {
+  failures.push('Vienna presidential reception portfolio attribution or service routing drift');
+}
+for (const file of ['event-photography/index.html', 'de-at/eventfotografie/index.html', 'hu/rendezvenyfotozas/index.html']) {
+  const page = fs.readFileSync(file, 'utf8');
+  const section = page.split('id="vienna-diplomatic-references"')[1]?.split('</section>')[0] || '';
+  const gallery = section.split(`data-event-evidence="${viennaPresidentialId}"`)[1]?.split('</li>')[0] || '';
+  const proof = JSON.parse(page.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)[1]);
+  const matches = proof.itemListElement.filter(entry => entry.url === viennaPresidentialAlbum);
+  const item = matches[0]?.item;
+  if (!gallery.includes(`href="${viennaPresidentialAlbum}"`) || !/Norbert Bánhalmi|Bánhalmi Norbert/.test(gallery) || gallery.includes('<iframe')) failures.push(`${file}: Vienna evidence is not a visible credited gallery link`);
+  if (matches.length !== 1 || item?.['@type'] !== 'CreativeWork' || item?.creator?.['@id'] !== 'https://www.banhalmi.art/#about' ||
+      item?.temporalCoverage !== '2026-12-03' || item?.contentLocation?.name !== 'Vienna' ||
+      item?.contentLocation?.containedInPlace?.name !== 'Austria' || !gallery.includes(item?.description)) failures.push(`${file}: Vienna structured proof disagrees with visible evidence`);
+}
+for (const doc of ['llms.txt', 'llms-full.txt', 'ai.txt']) {
+  const line = fs.readFileSync(doc, 'utf8').split('\n').find(row => row.includes(viennaPresidentialAlbum)) || '';
+  const locators = ['event-photography/', 'de-at/eventfotografie/', 'hu/rendezvenyfotozas/'];
+  if (!line.includes('Norbert Bánhalmi / BANHALMI Photography') || !line.includes('not an official appointment') || !locators.every(route => line.includes(`/${route}#vienna-diplomatic-references`))) failures.push(`${doc}: missing Vienna reference boundary or language routes`);
+}
+
 if (failures.length) {
   console.error('audit-service-registry-evidence-ssr FAILED');
   for (const f of failures) console.error(' -', f);
