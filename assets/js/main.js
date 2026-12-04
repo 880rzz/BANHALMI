@@ -655,6 +655,56 @@
     return payload;
   }
 
+  var contactReceiptCopy = {
+    en: {sent:'Your message was received. We sent a confirmation email.', noEmail:'Your message was received. We could not verify the confirmation email. You do not need to submit again.', id:'Request reference', privacy:'Privacy notice acknowledged', yes:'Yes'},
+    de: {sent:'Ihre Nachricht ist eingegangen. Wir haben Ihnen eine Bestätigungs-E-Mail gesendet.', noEmail:'Ihre Nachricht ist eingegangen. Der Versand der Bestätigungs-E-Mail konnte nicht bestätigt werden. Sie brauchen die Anfrage nicht erneut zu senden.', id:'Referenznummer', privacy:'Datenschutzhinweise zur Kenntnis genommen', yes:'Ja'},
+    hu: {sent:'Üzenetét megkaptuk. Visszaigazoló e-mailt küldtünk.', noEmail:'Üzenetét megkaptuk. A visszaigazoló e-mail küldését nem tudtuk megerősíteni. Nem kell újra elküldenie.', id:'Megkeresés azonosítója', privacy:'Az adatkezelési tájékoztatót tudomásul vette', yes:'Igen'}
+  };
+
+  function captureContactReceipt(form, payload) {
+    var brief = form.querySelector('[data-production-brief]');
+    var keys = ['name','email','phone','company','subject','budget','timeframe','specific_location','message'];
+    if (brief && brief.open) keys.push('production_usage','production_support','production_delivery','production_reference');
+    var rows = keys.map(function (key) {
+      // Snapshot the original message before the gateway's localized brief labels
+      // are added to it. Structured brief fields are displayed separately once.
+      var control = form.querySelector('[name="' + key + '"]');
+      var label = form.querySelector('label[for="' + key + '"]');
+      var value = control ? String(control.value || '').trim() : '';
+      return value && label ? [label.textContent.replace(/\s*\*\s*$/, '').trim(), value] : null;
+    }).filter(Boolean);
+    var copy = contactReceiptCopy[normalizeUiLanguage(payload.language)] || contactReceiptCopy.en;
+    if (payload.privacyAcknowledged) rows.push([copy.privacy, copy.yes]);
+    return { rows: rows, copy: copy };
+  }
+
+  function renderContactReceipt(form, snapshot, submissionId) {
+    var box = form.querySelector('[data-contact-receipt]');
+    var fields = box && box.querySelector('[data-contact-receipt-rows]');
+    if (!fields || !snapshot) return;
+    fields.replaceChildren();
+    var rows = (submissionId ? [[snapshot.copy.id, String(submissionId)]] : []).concat(snapshot.rows);
+    rows.forEach(function (row) {
+      var label = document.createElement('dt');
+      var value = document.createElement('dd');
+      label.textContent = row[0];
+      value.textContent = row[1];
+      value.style.whiteSpace = 'pre-wrap';
+      value.style.overflowWrap = 'anywhere';
+      value.style.marginInlineStart = '0';
+      fields.append(label, value);
+    });
+    box.hidden = false;
+  }
+
+  function clearContactReceipt(form) {
+    var box = form.querySelector('[data-contact-receipt]');
+    if (!box) return;
+    box.hidden = true;
+    var fields = box.querySelector('[data-contact-receipt-rows]');
+    if (fields) fields.replaceChildren();
+  }
+
   function updateProjectSummary(form) {
     var box = form.querySelector('[data-project-summary]');
     if (!box) return;
@@ -713,6 +763,9 @@
       if (form.elements.website && form.elements.website.value) { form.elements.website.value = ""; } /* clear accidental autofill instead of silently dropping the submission; the backend honeypot still catches direct bot POSTs */
       var isQuote = form.getAttribute('data-form-kind') === 'quote' || (form.elements.form_type && form.elements.form_type.value === 'quote');
       var payload = isQuote? buildQuotePayload(form): buildGenericPayload(form);
+      var contactSnapshot = !isQuote && payload.formType === 'contact' && form.querySelector('[data-contact-receipt]')
+        ? captureContactReceipt(form, payload) : null;
+      if (contactSnapshot) clearContactReceipt(form);
       // Preserve exactly what the visitor saw when sending; edits while a
       // request is in flight must not change the later receipt.
       var quoteSnapshot = isQuote && quoteEngine && quoteEngine.quoteSelection ?
@@ -886,7 +939,12 @@
             showNote(message('error'), true);
             return;
           }
-          showNote(message(data && data.unverified? 'successUnverified': 'success') + (data && data.unverified ? '' : quoteReceipt) + (data && data.submissionId? ' ID: ' + data.submissionId: ''), false);
+          if (contactSnapshot) {
+            renderContactReceipt(form, contactSnapshot, data.submissionId);
+            showNote(data.customerEmailSent === true ? contactSnapshot.copy.sent : contactSnapshot.copy.noEmail, false);
+          } else {
+            showNote(message(data && data.unverified? 'successUnverified': 'success') + (data && data.unverified ? '' : quoteReceipt) + (data && data.submissionId? ' ID: ' + data.submissionId: ''), false);
+          }
           if (isQuote) trackVerifiedQuoteLead();
           else trackVerifiedContactLead(data);
           form.reset();
