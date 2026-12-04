@@ -86,3 +86,30 @@ for (const locale of routes) {
     expect(await events(page)).toHaveLength(0);
   });
 }
+
+const profilePaths={en:'/speier-viko/',hu:'/hu/speier-viko/',de:'/de-at/speier-viko/'};
+for (const locale of routes) {
+  for (const [path, isProfile] of [[locale.path,false],[profilePaths[locale.lang],true]]) {
+    test(path + ': location labels include visible text and contact links are easy to tap', async ({page}) => {
+      await page.setViewportSize({width:390,height:844});
+      await page.goto(path);
+      const cards = page.locator('main .location-cards');
+      const mapLinks = cards.locator('a.map-card-link');
+      await expect(mapLinks).toHaveCount(isProfile ? 2 : 3);
+      for (const link of await mapLinks.all()) {
+        // Ignore the decorative external-link arrow inserted by the runtime.
+        const visible=await link.evaluate(node=>Array.from(node.childNodes).filter(child=>child.nodeType===3).map(child=>child.textContent).join('').trim());
+        const accessible=await link.getAttribute('aria-label');
+        expect(accessible.startsWith(visible+': ') && visible.length>0).toBe(true);
+      }
+      const touchLinks=cards.locator('p a[href^="tel:"], p a[href^="mailto:"]');
+      await expect(touchLinks).toHaveCount(isProfile ? 4 : 2);
+      for (const target of await touchLinks.all()) {
+        const bounds=await target.boundingBox();
+        expect(bounds.height).toBeGreaterThanOrEqual(44);
+        expect(bounds.width).toBeGreaterThanOrEqual(44);
+      }
+      if(isProfile) await expect(page.locator('main .hero p.lead a[href*="amcham.at/members-list"]')).toHaveCSS('text-decoration-line','underline');
+    });
+  }
+}
