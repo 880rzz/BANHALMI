@@ -25,18 +25,24 @@ async function mockConsent(page, allowed) {
 }
 const events = page => page.evaluate(() => window.__CONTACT_GA4_MOCK_EVENTS__ || []);
 for (const locale of routes) {
-  test(locale.lang + ': verified contact delivery creates one privacy-safe lead event', async ({page}) => {
+  test(locale.lang + ': ignore an in-flight duplicate and count one privacy-safe contact lead', async ({page}) => {
     const form = await fillContact(page, locale.path);
     await mockConsent(page, true);
-    let intercepted = 0;
+    let intercepted = 0, release;
+    const delivery = new Promise(resolve => { release = resolve; });
     await page.route('**/api/banhalmi-form', async route => {
       intercepted += 1;
+      await delivery;
       await route.fulfill({status:200, contentType:'application/json',
         body:JSON.stringify({ok:true,adminEmailSent:true,customerEmailSent:true,submissionId:'TEST-ONLY'})});
     });
     await form.locator('[type="submit"]').click();
-    await expect.poll(() => intercepted).toBe(1);
+    try {
+      await expect.poll(() => intercepted).toBe(1);
+      await form.evaluate(node => node.requestSubmit());
+    } finally { release(); }
     await expect(form.locator('[data-form-note]')).toHaveAttribute('data-state','success');
+    expect(intercepted).toBe(1);
     const leads = (await events(page)).filter(item => item[0] === 'event' && item[1] === 'generate_lead');
     expect(leads).toEqual([['event','generate_lead',{
       lead_type:'contact_enquiry',form_language:locale.lang,

@@ -9,7 +9,8 @@ const routes = [
 const cases = [
   { name: 'HTTP failure with misleading success flags', status: 500, body: { ok: true, adminEmailSent: true, customerEmailSent: true } },
   { name: 'gateway failure with misleading success flags', status: 200, body: { ok: false, adminEmailSent: true, customerEmailSent: true } },
-  { name: 'partial email delivery', status: 200, body: { ok: true, adminEmailSent: true, customerEmailSent: false } }
+  { name: 'partial email delivery', status: 200, body: { ok: true, adminEmailSent: true, customerEmailSent: false } },
+  { name: 'explicitly unverified despite both delivery flags', status: 200, body: { ok: true, adminEmailSent: true, customerEmailSent: true, unverified: true } }
 ];
 
 async function fillValidQuote(page, path) {
@@ -72,12 +73,14 @@ for (const locale of routes) {
     });
   }
 
-  test(locale.lang + ': clear quote only after fully verified mock delivery', async ({ page }) => {
+  test(locale.lang + ': ignore an in-flight duplicate and clear only after verified quote delivery', async ({ page }) => {
     const form = await fillValidQuote(page, locale.path);
     await mockAnalyticsConsent(page, true);
-    let intercepted = 0;
+    let intercepted = 0, release;
+    const delivery = new Promise(resolve => { release = resolve; });
     await page.route('**/api/banhalmi-form', async route => {
       intercepted += 1;
+      await delivery;
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -85,8 +88,12 @@ for (const locale of routes) {
       });
     });
     await form.locator('[type="submit"]').click();
-    await expect.poll(() => intercepted).toBe(1);
+    try {
+      await expect.poll(() => intercepted).toBe(1);
+      await form.evaluate(node => node.requestSubmit());
+    } finally { release(); }
     await expect(form.locator('[data-form-note]')).toHaveAttribute('data-state', 'success');
+    expect(intercepted).toBe(1);
     await expect(form.locator('[name="name"]')).toHaveValue('');
     await expect(form.locator('[name="email"]')).toHaveValue('');
     await expect(form.locator('input[name="category"]:checked')).toHaveCount(0);
