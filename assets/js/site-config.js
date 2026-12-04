@@ -255,7 +255,7 @@ window.BANHALMI_CONFIG = Object.assign({}, window.BANHALMI_CONFIG || {}, {
       var body = null;
       try { body = await response.json(); } catch(e) {}
       if(!response.ok || !body || body.ok !== true) throw new Error('delivery failed');
-      verifiedDelivery = body.adminEmailSent === true && body.customerEmailSent === true;
+      verifiedDelivery = body.adminEmailSent === true && body.customerEmailSent === true && body.unverified !== true;
       if(verifiedDelivery){
         clearDraft(form);
         form.reset();
@@ -364,7 +364,7 @@ window.BANHALMI_CONFIG = Object.assign({}, window.BANHALMI_CONFIG || {}, {
   }
 
   function markDeliveryState(data){
-    var verified = !!(data && data.ok === true && data.adminEmailSent === true && data.customerEmailSent === true);
+    var verified = !!(data && data.ok === true && data.adminEmailSent === true && data.customerEmailSent === true && data.unverified !== true);
     quoteForms().forEach(function(form){
       form.dataset.deliveryVerified = verified ? 'true' : 'false';
     });

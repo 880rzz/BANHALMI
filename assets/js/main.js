@@ -702,8 +702,10 @@
   });
 
   document.querySelectorAll("[data-contact-form]").forEach(function (form) {
+    var submissionPending = false;
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
+      if (submissionPending) return;
       var quoteEngine = window.BANHALMI_QUOTE;
       if ((form.getAttribute('data-form-kind') === 'quote' || (form.elements.form_type && form.elements.form_type.value === 'quote')) && quoteEngine && typeof quoteEngine.isPricingReady === 'function' && !quoteEngine.isPricingReady()) { var pricingNote=form.querySelector('[data-pricing-status]'); if(pricingNote){pricingNote.hidden=false;pricingNote.scrollIntoView({behavior:'smooth',block:'center'});} return; }
       if ((form.getAttribute('data-form-kind') === 'quote' || (form.elements.form_type && form.elements.form_type.value === 'quote')) && quoteEngine && typeof quoteEngine.validate === 'function' && !quoteEngine.validate(form, true)) { return; }
@@ -820,7 +822,7 @@
               var err = new Error((data && data.error) || ('Form endpoint returned HTTP ' + response.status));
               err.status = response.status; err.payload = data; throw err;
             }
-            if (isQuote && (data.ok !== true || data.adminEmailSent !== true || data.customerEmailSent !== true)) {
+            if (isQuote && (!data || data.ok !== true || data.adminEmailSent !== true || data.customerEmailSent !== true || data.unverified === true)) {
               throw new Error('Quote email delivery not verified');
             }
             return data;
@@ -876,6 +878,7 @@
       }
       setSubmitBusy(true);
       if (endpoint && window.fetch) {
+        submissionPending = true;
         submitVerified().then(function(data){
           // A contact HTTP 200 alone is not proof that the team received the enquiry.
           // Do not show success, reset fields or count a lead for unverified delivery.
@@ -903,6 +906,8 @@
             showNote(configCopy[key] || configCopy.en, true);
           } else if (isQuote) { showNote(message('error'), true); }
           else { fallbackMailto({fromVerifiedSubmit:true}); }
+        }).finally(function(){
+          submissionPending = false;
         });
       } else {
         fallbackMailto();

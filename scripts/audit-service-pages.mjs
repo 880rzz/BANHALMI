@@ -46,11 +46,34 @@ for(const group of groups){
       check(s.includes('href="'+rapidReference+'"'),path+': rapid reference PDF link');
       check(fs.existsSync(rapidReference.slice(1)) && fs.statSync(rapidReference.slice(1)).size>0,path+': rapid reference PDF exists and is nonempty');
     }
-    const images=tag(/<img\\b[^>]*>/gi);
+    const images=tag(/<img\b[^>]*>/gi);
+    check(images.length>0,path+': service image audit must inspect real tags');
     for(const image of images){
-      check(/\\balt\\s*=/.test(image[0]),path+': image missing alt attribute');
+      check(/\balt\s*=/.test(image[0]),path+': image missing alt attribute');
     }
     check(!/data-lightbox-src="[^"]*brand-gallery-39\.webp"/.test(s),path+': removed gallery asset');
+    if(groups.indexOf(group)===1){
+      const heroSrc='/assets/img/brand/hero/brand-hero.webp';
+      const hero=nodes.find(node=>node['@type']==='ImageObject'&&node.contentUrl===origin+heroSrc);
+      const unescape=(value='')=>value.replace(/&(?:amp|quot|apos|lt|gt|#39);/g, ch=>({'&amp;':'&','&quot;':'"','&apos;':"'",'&#39;':"'",'&lt;':'<','&gt;':'>'}[ch]));
+      const heroAlt=images.find(([image])=>image.includes('src="'+heroSrc+'"'))?.[0].match(/\balt="([^"]+)"/)?.[1];
+      check(Boolean(heroAlt)&&hero?.description===unescape(heroAlt),path+': representative image description must match its descriptive alternative text');
+      const gallery=nodes.find(node=>node['@type']==='ImageGallery');
+      const captions=new Map();
+      for(const [figure] of tag(/<figure\b[^>]*>[\s\S]*?<\/figure>/gi)){
+        const src=figure.match(/data-lightbox-src="([^"]+)"/)?.[1];
+        const caption=figure.match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1];
+        if(src&&caption) captions.set(origin+src,unescape(caption));
+      }
+      check(captions.size>0&&gallery?.associatedMedia?.length===captions.size,path+': gallery must cover the published figures');
+      for(const image of gallery?.associatedMedia||[]){
+        const caption=captions.get(image.contentUrl);
+        check(Boolean(caption)&&image.caption===caption&&image.description===caption,path+': caption and description must match the published figure '+image.contentUrl);
+      }
+      const sitemap=fs.readFileSync('sitemap.xml','utf8');
+      const pageEntry=sitemap.split('<url>').find(entry=>entry.includes('<loc>'+urls[i]+'</loc>'));
+      check(pageEntry?.includes('<image:loc>'+origin+heroSrc+'</image:loc>'),path+': hero must appear on its matching image sitemap entry');
+    }
   }
 }
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1}
