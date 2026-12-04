@@ -113,3 +113,40 @@ for (const locale of routes) {
     });
   }
 }
+
+for (const locale of routes) {
+  test(locale.lang + ': show a detailed contact receipt even if the customer email fails', async ({page}) => {
+    await page.setViewportSize({width:390,height:844});
+    const form = await fillContact(page, locale.path);
+    await form.locator('[name="phone"]').fill('+43 111 222');
+    await form.locator('[name="company"]').fill('Mock Organisation');
+    await form.locator('[name="subject"]').fill('Mock Management Shoot');
+    await form.locator('[name="budget"]').fill('500–600 EUR');
+    await form.locator('[name="timeframe"]').fill('Next Friday');
+    await form.locator('[name="specific_location"]').fill('Vienna test venue');
+    await form.locator('[data-production-brief] summary').click();
+    await form.locator('[name="production_delivery"]').fill('Test JPEG and web crop');
+    await mockConsent(page,true);
+    let transmitted;
+    await page.route('**/api/banhalmi-form', async route => {
+      transmitted=route.request().postDataJSON();
+      await route.fulfill({status:200, contentType:'application/json',
+        body:JSON.stringify({ok:true,adminEmailSent:true,customerEmailSent:false,submissionId:'TEST-DETAIL-ONLY'})});
+    });
+    await form.locator('[type="submit"]').click();
+    await expect(form.locator('[data-form-note]')).toHaveAttribute('data-state','success');
+    const receipt=form.locator('[data-contact-receipt]');
+    await expect(receipt).toBeVisible();
+    for (const value of ['TEST-DETAIL-ONLY','Mock Contact','mock-only@example.com','+43 111 222',
+      'Mock Organisation','Mock Management Shoot','500–600 EUR','Next Friday','Vienna test venue',
+      'Test JPEG and web crop','This is a fully mocked browser test; no emails sent.']) {
+      await expect(receipt).toContainText(value);
+    }
+    await expect(form.locator('[name="email"]')).toHaveValue('');
+    await expect(form.locator('[data-contact-response]')).toContainText('48');
+    const numbers = await form.locator('[data-urgent-phones] a').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
+    expect(numbers).toEqual(['tel:+4367764733262','tel:+36304788850','tel:+4367761655592','tel:+36704698397']);
+    expect(transmitted.message).toContain('Test JPEG and web crop');
+    expect(JSON.stringify(await events(page))).not.toMatch(/Mock Organisation|mock-only@example|TEST-DETAIL-ONLY|Vienna test venue/);
+  });
+}
