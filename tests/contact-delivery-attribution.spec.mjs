@@ -86,3 +86,25 @@ for (const locale of routes) {
     expect(await events(page)).toHaveLength(0);
   });
 }
+
+for (const locale of routes) {
+  test(locale.lang + ': location links retain visible wording and phone links have a mobile tap target', async ({page}) => {
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(locale.path);
+    const cards = page.locator('main .location-cards');
+    const mapLinks = cards.locator('a.map-card-link');
+    await expect(mapLinks).toHaveCount(3);
+    for(const link of await mapLinks.all()){
+      const visible=(await link.textContent()).trim();
+      const accessible=await link.getAttribute('aria-label');
+      expect(accessible.startsWith(visible+': ')).toBe(true);
+    }
+    const phoneLinks=cards.locator('p a[href^="tel:"]');
+    await expect(phoneLinks).toHaveCount(2);
+    for(const phone of await phoneLinks.all()){
+      const bounds=await phone.boundingBox();
+      expect(bounds.height).toBeGreaterThanOrEqual(44);
+      expect(bounds.width).toBeGreaterThanOrEqual(44);
+    }
+  });
+}
