@@ -87,24 +87,29 @@ for (const locale of routes) {
   });
 }
 
+const profilePaths={en:'/speier-viko/',hu:'/hu/speier-viko/',de:'/de-at/speier-viko/'};
 for (const locale of routes) {
-  test(locale.lang + ': location links retain visible wording and phone links have a mobile tap target', async ({page}) => {
-    await page.setViewportSize({width:390,height:844});
-    await page.goto(locale.path);
-    const cards = page.locator('main .location-cards');
-    const mapLinks = cards.locator('a.map-card-link');
-    await expect(mapLinks).toHaveCount(3);
-    for(const link of await mapLinks.all()){
-      const visible=(await link.textContent()).trim();
-      const accessible=await link.getAttribute('aria-label');
-      expect(accessible.startsWith(visible+': ')).toBe(true);
-    }
-    const phoneLinks=cards.locator('p a[href^="tel:"]');
-    await expect(phoneLinks).toHaveCount(2);
-    for(const phone of await phoneLinks.all()){
-      const bounds=await phone.boundingBox();
-      expect(bounds.height).toBeGreaterThanOrEqual(44);
-      expect(bounds.width).toBeGreaterThanOrEqual(44);
-    }
-  });
+  for (const [path, isProfile] of [[locale.path,false],[profilePaths[locale.lang],true]]) {
+    test(path + ': location labels include visible text and contact links are easy to tap', async ({page}) => {
+      await page.setViewportSize({width:390,height:844});
+      await page.goto(path);
+      const cards = page.locator('main .location-cards');
+      const mapLinks = cards.locator('a.map-card-link');
+      await expect(mapLinks).toHaveCount(isProfile ? 2 : 3);
+      for (const link of await mapLinks.all()) {
+        // Ignore the decorative external-link arrow inserted by the runtime.
+        const visible=await link.evaluate(node=>Array.from(node.childNodes).filter(child=>child.nodeType===3).map(child=>child.textContent).join('').trim());
+        const accessible=await link.getAttribute('aria-label');
+        expect(accessible.startsWith(visible+': ') && visible.length>0).toBe(true);
+      }
+      const touchLinks=cards.locator('p a[href^="tel:"], p a[href^="mailto:"]');
+      await expect(touchLinks).toHaveCount(isProfile ? 4 : 2);
+      for (const target of await touchLinks.all()) {
+        const bounds=await target.boundingBox();
+        expect(bounds.height).toBeGreaterThanOrEqual(44);
+        expect(bounds.width).toBeGreaterThanOrEqual(44);
+      }
+      if(isProfile) await expect(page.locator('main .hero p.lead a[href*="amcham.at/members-list"]')).toHaveCSS('text-decoration-line','underline');
+    });
+  }
 }
