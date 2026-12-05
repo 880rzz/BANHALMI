@@ -55,7 +55,10 @@ for (const locale of locales) {
   assert.ok(faq.mainEntity.find((q) => q.name === retouchQuestion)?.acceptedAnswer.text.endsWith(origin), locale.file + ': delivered-file provenance');
   assert.equal(faq.mainEntity.find((q) => q.name === editingQuestion)?.acceptedAnswer.text, rights, locale.file + ': scoped editing rights');
   assert.ok(readFileSync(trustFile, 'utf8').includes(origin), trustFile + ': provenance missing');
-  assert.ok(readFileSync(termsFile, 'utf8').toLowerCase().includes(licence.toLowerCase()), termsFile + ': separate written AI editing agreement missing');
+  const termsText = readFileSync(termsFile, 'utf8');
+  const scopeMarker = { 'en': 'For new commissions', 'de-at': 'Bei neuen Aufträgen', 'hu': 'Új megrendeléseknél' }[locale.code];
+  const rightsMarker = { 'en': 'requires a separate written agreement', 'de-at': 'nach gesonderter schriftlicher Vereinbarung', 'hu': 'csak külön írásbeli megállapodás alapján' }[locale.code];
+  assert.ok(termsText.includes(scopeMarker) && termsText.includes(rightsMarker), termsFile + ': prospective separate written AI editing agreement missing');
   for (const file of ['llms.txt', 'llms-full.txt', 'ai.txt']) {
     const text = readFileSync(file, 'utf8');
     assert.ok(text.includes(origin) && text.includes(licence), file + ': localized origin or licence missing');
