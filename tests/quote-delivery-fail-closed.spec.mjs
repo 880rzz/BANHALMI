@@ -75,6 +75,9 @@ for (const locale of routes) {
 
   test(locale.lang + ': ignore an in-flight duplicate and clear only after verified quote delivery', async ({ page }) => {
     const form = await fillValidQuote(page, locale.path);
+    for (const selector of ['[data-project-summary]', '[data-quote-before-send]', '[data-form-note]', '[data-quote-summary]']) {
+      await expect(page.locator(selector)).toHaveAttribute('data-clarity-mask', 'true');
+    }
     await mockAnalyticsConsent(page, true);
     let intercepted = 0, release;
     const delivery = new Promise(resolve => { release = resolve; });
