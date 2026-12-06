@@ -94,3 +94,22 @@ for (const path of pages) {
     });
   }
 }
+
+for (const path of ['/event-photography/', '/hu/rendezvenyfotozas/', '/de-at/eventfotografie/']) {
+  test(`event reading sections stay closed and preserve native navigation: ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(path);
+    const folds = page.locator('details[data-event-disclosure]');
+    await expect(folds).toHaveCount(5);
+    await expect(page.locator('details[data-event-disclosure][open]')).toHaveCount(0);
+    for (const selector of ['main h1', '.service-hero-actions', '#selected-work', '.service-pricing-section', '#next-step']) {
+      await expect(page.locator(selector).first()).toBeVisible();
+    }
+    const archive = page.locator('[data-event-disclosure="archive"]');
+    await archive.locator('summary').press('Enter');
+    await expect(archive.locator('#event-film')).toBeVisible();
+    await expect(page.locator('details[data-event-disclosure][open]')).toHaveCount(1);
+    await page.goto(`${path}#budapest-institutional-references`);
+    await expect(page.locator('#budapest-institutional-references')).toBeVisible();
+  });
+}

@@ -7575,3 +7575,15 @@ html body main :is(.linklist,.ticks,ul.socials,.footer-social-links,.nav-links,u
     scroll-margin-block:calc(var(--header-h,64px) + 12px) 7rem;
   }
 }
+
+/* Event service: keep the portfolio and enquiry visible, fold the longer reading. */
+main .event-reading-fold{margin:0;border:0;border-block-start:1px solid rgba(13,27,46,.16);background:#fff;color:#1d1d1f;min-inline-size:0}
+main .event-reading-fold>summary{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:1rem;width:min(1180px,calc(100% - 40px));min-height:64px;margin-inline:auto;padding:14px 0;list-style:none;cursor:pointer;font-weight:600;line-height:1.35}
+main .event-reading-fold>summary::-webkit-details-marker{display:none}
+main .event-reading-fold>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+main .event-reading-fold__body>section{padding-block:clamp(22px,4vw,48px)}
+main .event-reading-fold__body>section[id]{scroll-margin-top:8rem}
+main .event-reading-fold--inline{width:100%;margin-block:1rem 1.25rem;background:none;color:inherit;border-color:currentColor}
+main .event-reading-fold--inline>summary{width:100%;min-height:48px}
+main .event-reading-fold--inline .event-reading-fold__body{padding-block:.25rem .75rem;max-width:65ch}
+@media(max-width:700px){main .event-reading-fold:not(.event-reading-fold--inline)>summary{width:calc(100% - 32px);min-height:56px}}
