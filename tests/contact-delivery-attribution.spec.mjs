@@ -136,6 +136,7 @@ for (const locale of routes) {
     await form.locator('[type="submit"]').click();
     await expect(form.locator('[data-form-note]')).toHaveAttribute('data-state','success');
     const receipt=form.locator('[data-contact-receipt]');
+    await expect(receipt).toHaveAttribute('data-clarity-mask', 'true');
     await expect(receipt).toBeVisible();
     for (const value of ['TEST-DETAIL-ONLY','Mock Contact','mock-only@example.com','+43 111 222',
       'Mock Organisation','Mock Management Shoot','500–600 EUR','Next Friday','Vienna test venue',
