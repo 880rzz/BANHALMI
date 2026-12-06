@@ -109,6 +109,14 @@ for (const path of ['/event-photography/', '/hu/rendezvenyfotozas/', '/de-at/eve
     await archive.locator('summary').press('Enter');
     await expect(archive.locator('#event-film')).toBeVisible();
     await expect(page.locator('details[data-event-disclosure][open]')).toHaveCount(1);
+    const price = page.locator('[data-event-disclosure="price"]');
+    await price.locator('summary').press('Enter');
+    const pricePanel = price.locator('section[data-surface="dark"]');
+    await expect(pricePanel).toBeVisible();
+    // The light copy in this panel needs the original dark event surface, even
+    // though the section is now nested inside a disclosure rather than <main>.
+    await expect(pricePanel).toHaveCSS('background-color', 'rgb(13, 27, 46)');
+    await expect(pricePanel.locator('h2')).toHaveCSS('color', 'rgb(245, 245, 247)');
     await page.goto(`${path}#budapest-institutional-references`);
     await expect(page.locator('#budapest-institutional-references')).toBeVisible();
   });
