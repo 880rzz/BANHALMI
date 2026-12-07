@@ -20,6 +20,10 @@ for (const [locale, url] of Object.entries(map)) {
   }
   const graph = JSON.parse(src.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
   assert.equal(graph[0]['@type'], 'CollectionPage');
+  const mentions = graph[0].mentions;
+  assert.deepEqual(mentions.filter((x) => x['@id']).map((x) => x['@id']), ['https://www.banhalmi.art/#about', origin + '/speier-viko/#person']);
+  assert.deepEqual(mentions.filter((x) => x.url).map(({ url }) => url), [origin + '/references/portfolio.pdf', 'https://www.flickr.com/photos/vipach/albums/']);
+  assert(src.includes('>' + mentions[3].name + '</a>'), 'Use the same visible and schema reference label');
   assert.equal(graph[0].publisher['@id'], origin+'/#organization');
   assert.equal(graph[1].itemListElement.length, 4);
   for (const item of graph[1].itemListElement) {
