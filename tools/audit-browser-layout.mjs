@@ -15,6 +15,35 @@ function discover(){if(!fs.existsSync(siteDir))throw new Error(`AUDIT_SITE_DIR m
 const envPaths=(process.env.AUDIT_PATHS||'').split(',').map(s=>s.trim()).filter(Boolean);const paths=envPaths.length?envPaths:discover();summary.pages=paths.length;
 const browser=await chromium.launch({headless:true});
 for(const width of widths){const context=await browser.newContext({viewport:{width,height:width<=430?900:1000},deviceScaleFactor:1});for(const pathname of paths){summary.renders++;const page=await context.newPage();const jsErrors=[];page.on('pageerror',e=>jsErrors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!/favicon|analytics|googletagmanager/i.test(m.text()))jsErrors.push(`console: ${m.text()}`)});let response=null;try{response=await page.goto(new URL(pathname,base).href,{waitUntil:'domcontentloaded',timeout:30000})}catch(e){failures.push(`${width}px ${pathname}: navigation failed ${e.message}`);await page.close();continue}if(!response||!response.ok())failures.push(`${width}px ${pathname}: HTTP ${response?.status()??'no response'}`);await page.waitForTimeout(220);
+const expectedFolds=new Map([
+  ['/portrait/',5],['/de-at/portrait/',5],['/hu/portre/',5],
+  ['/lifestyle/',6],['/de-at/brand/',6],['/hu/brand/',6],
+  ['/fine-art/',5],['/de-at/fine-art/',5],['/hu/muveszi-fotografia/',5]
+]);
+if(expectedFolds.has(pathname)){
+  const folds=page.locator('main details[data-service-reading]');
+  const total=await folds.count();
+  if(total!==expectedFolds.get(pathname))failures.push(`${width}px ${pathname}: unexpected service fold count ${total}`);
+  if(await page.locator('main .service-hero,main .service-gallery-section,main .service-pricing-section').filter({visible:true}).count()!==3)
+    failures.push(`${width}px ${pathname}: core service, gallery or price entry is hidden`);
+  if([390,1440].includes(width))for(const fold of await folds.all()){
+    const mode=await fold.getAttribute('data-service-reading');
+    const control=fold.locator(':scope > summary');
+    const panel=fold.locator(':scope > .service-reading-fold__body');
+    if(await fold.getAttribute('open')!==null || await panel.isVisible() || !(await control.textContent()).trim())
+      failures.push(`${width}px ${pathname}: ${mode} must start closed with a readable label`);
+    await control.focus();
+    await control.press('Enter');
+    if(await fold.getAttribute('open')===null || !await panel.isVisible())
+      failures.push(`${width}px ${pathname}: ${mode} cannot be opened from the keyboard`);
+    await control.press('Space');
+    if(await fold.getAttribute('open')!==null || await panel.isVisible())
+      failures.push(`${width}px ${pathname}: ${mode} cannot be closed from the keyboard`);
+  }
+  if([390,1440].includes(width)){
+    await page.evaluate(()=>{ document.activeElement?.blur(); window.scrollTo(0,0); });
+  }
+}
 const result=await page.evaluate(()=>{
 const visible=el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)!==0&&r.width>0&&r.height>0};const cls=el=>String(el.className||'').trim().replace(/\s+/g,'.').slice(0,90);const id=el=>el.id?`#${el.id}`:'';const tag=el=>`${el.tagName.toLowerCase()}${id(el)}${cls(el)?'.'+cls(el):''}`;const doc=document.documentElement,body=document.body;const overflow=Math.max(doc.scrollWidth,body.scrollWidth)-window.innerWidth;
 const allow='.statement,.text-center,.cta-band,.hero,footer,nav,.gallery,.logo-wall,.socials';const alignSelectors=['.section-head','.section-intro','.intro','.prose','.copy','.text','.steps','.timeline','.chronology','.faq','.form','.legal','.quote-step','.service-copy','.case-copy','.contact-copy'];const badAlign=[];for(const sel of alignSelectors)for(const el of document.querySelectorAll(sel)){if(!visible(el)||el.closest(allow))continue;const a=getComputedStyle(el).textAlign;if(a!=='left'&&a!=='start')badAlign.push(`${tag(el)}:${a}`)}for(const el of document.querySelectorAll('main section,main article')){if(!visible(el)||el.closest(allow))continue;const text=(el.innerText||'').replace(/\s+/g,' ').trim();if(text.length>220&&getComputedStyle(el).textAlign==='center')badAlign.push(`${tag(el)}:center-longform`)}
@@ -26,8 +55,9 @@ for(const h of document.querySelectorAll('h1,h2,h3')){if(!visible(h))continue;co
 for(const heading of document.querySelectorAll('main h1,main .section-head h2,main .hero .lead,main blockquote')){
   if(!visible(heading))continue;
   const css=getComputedStyle(heading), size=1.0625*parseFloat(getComputedStyle(document.documentElement).fontSize);
-  if(Math.abs(parseFloat(css.fontSize)-size)>.3 || Number(css.fontWeight)<650 || parseFloat(css.borderInlineStartWidth)<1)
-    badOverlap.push(`${tag(heading)}: expected body-size bold editorial type and inline rule`);
+  const title=heading.matches('h1,h2,h3,h4,h5,h6'), weight=Number(css.fontWeight);
+  if(Math.abs(parseFloat(css.fontSize)-size)>.3 || (title?weight<650:weight>500) || parseFloat(css.borderInlineStartWidth)<1)
+    badOverlap.push(`${tag(heading)}: expected body scale, an inline rule, and ${title?'heading hierarchy':'regular prose weight'}`);
 }
 const eventHero=document.querySelector('[data-event-hero]');
 if(eventHero){
