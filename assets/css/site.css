@@ -3223,26 +3223,6 @@ html[lang^="hu"] .quote-total{font-variant-numeric:tabular-nums;font-size:clamp(
 .service-hero-actions{margin:28px 0 32px;}
 #selected-work,#next-step{scroll-margin-top:92px;}
 @media (max-width:640px){.service-hero-actions{align-items:flex-start;margin-top:24px;margin-bottom:28px;}}
-/* Event heroes: keep Open gallery + primary offer + Custom quote on one row
-   inside the narrow editorial-hero copy column on desktop. */
-@media (min-width:1024px){
-  html body main .hero.service-hero .service-hero-actions[data-service-hero-actions="stage22"]:has(> a.btn-ghost[href*="flickr.com/photos/vipach/albums"]:first-child){
-    display:flex;
-    flex-wrap:nowrap;
-    align-items:center;
-    justify-content:flex-start;
-    gap:6px;
-    width:max-content;
-    max-width:calc(100% + min(48px, var(--bn-editorial-gap, 48px) * .45));
-  }
-  html body main .hero.service-hero .service-hero-actions[data-service-hero-actions="stage22"]:has(> a.btn-ghost[href*="flickr.com/photos/vipach/albums"]:first-child) > .btn{
-    flex:0 0 auto;
-    padding:8px 11px;
-    font-size:.78rem;
-    letter-spacing:-.016em;
-    white-space:nowrap;
-  }
-}
 /* SERVICE-CONVERSION-PATH:END */
 
 /* FINE-ART-PRIVATE-JOURNEY:START */
@@ -7590,3 +7570,75 @@ main .event-reading-fold--inline{width:100%;margin-block:1rem 1.25rem;background
 main .event-reading-fold--inline>summary{width:100%;min-height:48px}
 main .event-reading-fold--inline .event-reading-fold__body{padding-block:.25rem .75rem;max-width:65ch}
 @media(max-width:700px){main .event-reading-fold:not(.event-reading-fold--inline)>summary{width:calc(100% - 32px);min-height:56px}}
+
+/* Editorial body scale: meaning comes from weight and a rule, not display-size text.
+   One end-of-sheet policy covers every existing page family and locale. */
+:root{--bn-editorial-text-size:1.0625rem;--bn-editorial-rule:#a48632}
+html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6,blockquote,.lead,.lede,.compact-lead,.fp-decision-lead,.service-context-lead):not(.next-step-selector .card:first-child h3),
+html body main[data-homepage-redesign] #services :is(.section-head h2,.card h3){
+  font-family:var(--font,system-ui,sans-serif);
+  font-size:var(--bn-editorial-text-size);
+  font-weight:700;
+  letter-spacing:normal;
+  line-height:1.55;
+  text-wrap:wrap;
+  background:none;
+  -webkit-text-fill-color:currentColor;
+  color:inherit;
+  border-inline-start:2px solid var(--bn-editorial-rule);
+  padding-inline-start:.72em;
+  box-sizing:border-box;
+}
+html body :is(main,#main) h1,
+html body main[data-homepage-redesign] .hero-copy-only h1{
+  max-inline-size:min(100%,65ch);
+}
+html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6) :is(.title-accent,.semantic-emphasis,.bn-heading-accent){
+  font-size:inherit;
+  font-weight:inherit;
+  background:none;
+  -webkit-text-fill-color:currentColor;
+  color:inherit;
+  letter-spacing:inherit;
+}
+html body :is(main,#main) blockquote > p{font:inherit}
+html body .next-step-selector .card:first-child h3::after{
+  font-size:var(--bn-editorial-text-size);
+  font-weight:700;
+  line-height:1.55;
+  letter-spacing:normal;
+  border-inline-start:2px solid var(--bn-editorial-rule);
+  padding-inline-start:.72em;
+}
+
+/* The event photo starts at the title row; the actions stay inside the copy
+   column and wrap without extending over the photo. The mobile DOM puts the
+   image fully above the action group. */
+html body main [data-event-hero] > .wrap > .service-hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:.625rem;
+  inline-size:100%;
+  max-inline-size:100%;
+  margin-block:clamp(20px,3vw,32px) 1rem;
+}
+html body main [data-event-hero] > .wrap > .service-hero-actions > .btn{
+  flex:0 1 auto;
+  min-inline-size:0;
+  max-inline-size:100%;
+  margin:0;
+  white-space:normal;
+}
+@media(min-width:761px){
+  html body main .hero.service-hero.service-editorial-hero[data-event-hero] > .wrap > .service-hero-image{
+    grid-row:2 / span 5;
+    align-self:start;
+  }
+}
+@media(max-width:760px){
+  html body main [data-event-hero] > .wrap > .service-hero-image{
+    margin-block:1.25rem 0;
+  }
+}

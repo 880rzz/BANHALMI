@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 
 const base=process.env.AUDIT_BASE_URL||'http://127.0.0.1:4173';
 const siteDir=path.resolve(process.env.AUDIT_SITE_DIR||'_site');
-const widths=[375,390,430,768,1024,1280,1440];
+const widths=process.env.AUDIT_WIDTHS?.split(',').map(Number)||[375,390,430,768,1024,1280,1440];
 const screenshotWidths=new Set([390,768,1440]);
 const failures=[];
 const summary={pages:0,renders:0,checks:{overflow:0,alignment:0,targets:0,overlap:0,headerGap:0,contrast:0,runtime:0}};
@@ -22,6 +22,27 @@ const badTargets=[];for(const el of document.querySelectorAll('button,.btn,[role
 const badOverlap=[];const parents=[...document.querySelectorAll('main section,main article,.grid,.cards,.stats,.metrics,.timeline,.chronology,.steps,.actions,.hero-cta,.quote-grid,.service-grid,.case-grid')];for(const parent of parents){if(!visible(parent))continue;const children=[...parent.children].filter(visible).filter(el=>{const p=getComputedStyle(el).position;return p!=='absolute'&&p!=='fixed'});for(let i=0;i<children.length;i++)for(let j=i+1;j<children.length;j++){const a=children[i].getBoundingClientRect(),b=children[j].getBoundingClientRect();const iw=Math.min(a.right,b.right)-Math.max(a.left,b.left),ih=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);if(iw>3&&ih>3&&getComputedStyle(children[i]).position==='static'&&getComputedStyle(children[j]).position==='static')badOverlap.push(`${tag(parent)} > ${tag(children[i])} x ${tag(children[j])}`)}}
 function rgba(v){const m=v.match(/rgba?\(([^)]+)\)/);if(!m)return null;const p=m[1].split(/[ ,/]+/).filter(Boolean).map(Number);if(p.length<3)return null;return{r:p[0],g:p[1],b:p[2],a:Number.isFinite(p[3])?p[3]:1}}function blend(f,b){const a=f.a+(b.a||1)*(1-f.a);return{r:(f.r*f.a+b.r*(b.a||1)*(1-f.a))/a,g:(f.g*f.a+b.g*(b.a||1)*(1-f.a))/a,b:(f.b*f.a+b.b*(b.a||1)*(1-f.a))/a,a}}function bgFor(el){let cur=el,acc={r:255,g:255,b:255,a:1},layers=[];while(cur&&cur.nodeType===1){const c=rgba(getComputedStyle(cur).backgroundColor);if(c&&c.a>0)layers.push(c);if(c&&c.a>=.98)break;cur=cur.parentElement}for(const c of layers.reverse())acc=blend(c,acc);return acc}const lum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)};const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};const badContrast=[];for(const el of document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,summary,button,a,small,strong,em,figcaption,.label,.meta,.eyebrow,.kicker,.lead')){if(!visible(el))continue;const direct=[...el.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();if(!direct&&el.children.length)continue;const text=(el.innerText||direct).trim();if(!text)continue;const s=getComputedStyle(el),fg=rgba(s.color);if(!fg)continue;const bg=bgFor(el),cr=ratio(blend(fg,bg),bg),fs=parseFloat(s.fontSize)||16,fw=parseInt(s.fontWeight)||400,need=(fs>=24||(fs>=18.66&&fw>=700))?3:4.5;const hasImage=[el,...(()=>{const a=[];let x=el.parentElement;while(x&&a.length<4){a.push(x);x=x.parentElement}return a})()].some(x=>getComputedStyle(x).backgroundImage!=='none');if(cr+.05<need&&!hasImage)badContrast.push(`${tag(el)} ${cr.toFixed(2)}:1 < ${need}:1 (${text.slice(0,55)})`)}
 for(const h of document.querySelectorAll('h1,h2,h3')){if(!visible(h))continue;const r=h.getBoundingClientRect();if(r.left< -1||r.right>window.innerWidth+1)badOverlap.push(`${tag(h)} outside viewport`)}
+// The shared editorial contract and event hero must hold at the rendered geometry.
+for(const heading of document.querySelectorAll('main h1,main .section-head h2,main .hero .lead,main blockquote')){
+  if(!visible(heading))continue;
+  const css=getComputedStyle(heading), size=1.0625*parseFloat(getComputedStyle(document.documentElement).fontSize);
+  if(Math.abs(parseFloat(css.fontSize)-size)>.3 || Number(css.fontWeight)<650 || parseFloat(css.borderInlineStartWidth)<1)
+    badOverlap.push(`${tag(heading)}: expected body-size bold editorial type and inline rule`);
+}
+const eventHero=document.querySelector('[data-event-hero]');
+if(eventHero){
+  const photo=eventHero.querySelector('.service-hero-image');
+  const actions=eventHero.querySelector('.service-hero-actions');
+  const title=eventHero.querySelector('h1');
+  if(!photo||!actions||!title||actions.querySelectorAll('a.btn').length!==3){
+    badOverlap.push('event hero: missing photo, title or action');
+  }else{
+    const p=photo.getBoundingClientRect(), a=actions.getBoundingClientRect(), h=title.getBoundingClientRect();
+    const flowOK=innerWidth<=760 ? a.top-p.bottom>=14 : p.left-a.right>=16&&Math.abs(p.top-h.top)<=3;
+    const buttonsFit=[...actions.querySelectorAll('.btn')].every(button=>button.getBoundingClientRect().right<=a.right+1);
+    if(!flowOK||!buttonsFit)badOverlap.push('event hero: photo and action group must remain separated and buttons must wrap inside their column');
+  }
+}
 const header=document.querySelector('header.site-header');
 const firstTextNodes=[...document.querySelectorAll('body > section h2,main h1,main h2,main p,main nav.crumb')].filter(visible);
 const textTops=firstTextNodes.flatMap(el=>{

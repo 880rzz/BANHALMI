@@ -4,13 +4,10 @@ This repository treats the following as a release-blocking visual contract for e
 
 ## Typography
 - System/SF-style sans-serif hierarchy.
-- H1: 34–50 px on small mobile, 34–58 px through tablet, 40–76 px on desktop.
-- H2: 24–42 px on mobile, up to 48 px on larger viewports.
-- H3: 18–34 px.
-- Long-form body copy: 16–21.5 px.
-- H1 line-height: 0.98–1.18. H2/H3 line-height: 1.02–1.30.
-- Long-form body line-height: 1.40–1.72.
-- Body weight: 300–600. Heading weight: 500–750.
+- Editorial headings (H1–H6), leads and pull quotes: 17 px body scale at the default root size, weight 700, fine gold inline-start rule. Preserve semantic hierarchy and let text wrap.
+- Long-form body copy: 16–21.5 px; body weight 300–600 outside editorial emphasis.
+- Editorial heading and lead line-height: 1.55. Other long-form body line-height: 1.40–1.72.
+- Navigation, interactive controls and numeric pricing retain their component-specific typography.
 - Body tracking must remain effectively neutral; heading tracking must remain restrained.
 
 ## Alignment and reading measure
