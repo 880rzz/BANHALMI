@@ -40,7 +40,7 @@ if(eventHero){
     const p=photo.getBoundingClientRect(), a=actions.getBoundingClientRect(), h=title.getBoundingClientRect();
     const flowOK=innerWidth<=760 ? a.top-p.bottom>=14 : p.left-a.right>=16&&Math.abs(p.top-h.top)<=3;
     const buttonsFit=[...actions.querySelectorAll('.btn')].every(button=>button.getBoundingClientRect().right<=a.right+1);
-    if(!flowOK||!buttonsFit)badOverlap.push('event hero: photo and action group must remain separated and buttons must wrap inside their column');
+    if(!flowOK||!buttonsFit)badOverlap.push(`event hero: photo and action group must remain separated and buttons must wrap inside their column (inline gap ${(p.left-a.right).toFixed(1)}px; block gap ${(a.top-p.bottom).toFixed(1)}px; title offset ${(p.top-h.top).toFixed(1)}px; buttons fit: ${buttonsFit})`);
   }
 }
 const header=document.querySelector('header.site-header');

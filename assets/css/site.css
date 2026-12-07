@@ -7602,6 +7602,8 @@ html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6) :is(.title-accent,.semantic-emp
   letter-spacing:inherit;
 }
 html body :is(main,#main) blockquote > p{font:inherit}
+/* Proof cards retain light surfaces on dark editorial sections. */
+html body main .trust-proof[data-surface="dark"] .grid-3 > .card h3{color:#1d1d1f;}
 html body .next-step-selector .card:first-child h3::after{
   font-size:var(--bn-editorial-text-size);
   font-weight:700;
@@ -7632,9 +7634,17 @@ html body main [data-event-hero] > .wrap > .service-hero-actions > .btn{
   white-space:normal;
 }
 @media(min-width:761px){
+  html body main .hero.service-hero.service-editorial-hero[data-event-hero] > .wrap > h1{
+    grid-column:1;
+    grid-row:2;
+    align-self:start;
+    margin-block-start:0;
+  }
   html body main .hero.service-hero.service-editorial-hero[data-event-hero] > .wrap > .service-hero-image{
     grid-row:2 / span 5;
     align-self:start;
+    margin-block-start:0;
+    transform:none;
   }
 }
 @media(max-width:760px){
