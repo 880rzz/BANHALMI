@@ -611,6 +611,11 @@
       }
     ]
   },
+  "serviceOverview2027": {
+    "en": "https://www.banhalmiphotography.com/services-2027/",
+    "de-AT": "https://www.banhalmiphotography.com/de-at/leistungen-2027/",
+    "hu-HU": "https://www.banhalmiphotography.com/hu/szolgaltatasok-2027/"
+  },
   "canonicalReferences": {
     "pricing": "https://www.banhalmiphotography.com/pricing.json",
     "customerNeeds": "https://www.banhalmiphotography.com/customer-needs.json",

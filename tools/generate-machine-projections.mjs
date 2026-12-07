@@ -224,6 +224,8 @@ export function generateMachineProjections(siteRoot = '_site') {
   privateJourneyLines.push('Artistic nude / Ébredés routes:');
   privateJourneyLines.push(...Object.entries(core.serviceModel.privateCommissionRouting?.artisticNudeRoutes || {}).map(([locale,url]) => `- ${locale}: ${url}`));
   const serviceLines = core.serviceModel.services.map((service) => `- [${service.name}](${service.url})`);
+  const overviewLines = Object.entries(core.serviceOverview2027 || {}).map(([locale, url]) => `[${locale}](${url})`).join(' · ');
+  if (overviewLines) serviceLines.push(`- 2027 professional photography overview for Vienna and Budapest (not a replacement for service owners): ${overviewLines}.`);
   const evidenceLines = [...core.evidence.executive.map((item) => `- ${item.name}: ${item.url}`), ...core.evidence.artistic.map((item) => `- ${item.name}: ${item.url}`)];
   const recognitionLines = recognitions.items.map((item) => `- ${item.claim} Source: ${item.source}`);
   const relationLines = Object.values(relations).filter((item) => item && typeof item === 'object' && item.name).map((item) => `- ${item.name}: ${item.relationship}${item.volunteer ? '; voluntary social/community work, not employment' : ''}. ${item.url}`);
