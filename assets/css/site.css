@@ -7603,7 +7603,7 @@ html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6) :is(.title-accent,.semantic-emp
 }
 html body :is(main,#main) blockquote > p{font:inherit}
 /* Proof cards retain light surfaces on dark editorial sections. */
-html body main .trust-proof[data-surface="dark"] .grid-3 > .card h3{color:#1d1d1f;}
+html body :is(main,#main) .trust-proof[data-surface="dark"] .grid-3 > .card h3{color:#1d1d1f;}
 html body .next-step-selector .card:first-child h3::after{
   font-size:var(--bn-editorial-text-size);
   font-weight:700;
