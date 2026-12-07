@@ -15,3 +15,33 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/audit-service-pages.mjs
+
+  editorial-presentation:
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'design/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Check body-scale editorial hierarchy and action separation before merge
+        env:
+          AUDIT_SITE_DIR: '.'
+          AUDIT_WIDTHS: '320,390,621,760,761,768,1024,1180,1440,1920,3840'
+          AUDIT_PATHS: '/,/de-at/,/hu/,/event-photography/,/de-at/eventfotografie/,/hu/rendezvenyfotozas/,/portrait/,/de-at/portrait/,/hu/portre/,/contact/,/requestaquote/,/services-2027/,/de-at/leistungen-2027/,/hu/szolgaltatasok-2027/'
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/banhalmi-editorial-http.log 2>&1 &
+          for attempt in 1 2 3 4 5; do
+            curl -fsS http://127.0.0.1:4173/ -o /dev/null && break
+            sleep 1
+          done
+          node tools/audit-browser-layout.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-presentation
+          path: artifacts/browser-layout/

@@ -37,7 +37,8 @@ calculator or enquiry route.
 
 - Spacing uses `8 / 12 / 16 / 24 / 40 / 64 / 96px`; exceptions require a reason in the component.
 - Body text is 17px with 1.55 line-height; long prose stays within 60–62ch.
-- H1/H2/H3 use the system display stack, restrained tracking and balanced wrapping.
+- Content headings and editorial lead/pull quotes use the 17px body scale, a 700 weight and a fine gold line at the inline start. Keep semantic heading levels; size is not hierarchy. Forms, navigation, buttons and numeric prices keep their own control scales.
+- At the event hero, place the image above the actions on mobile and align it to the title row on desktop. Keep the action group within its column with wrapping and clear separation from the image.
 - Interactive controls are at least 44px high on touch widths.
 - Content gutters are 28px desktop and 20px mobile.
 - Structured grids may widen on large screens; prose does not. No page may overflow horizontally.
