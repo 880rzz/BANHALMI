@@ -7671,3 +7671,53 @@ html body main [data-event-hero] > .wrap > .service-hero-actions > .btn{
     margin-block:1.25rem 0;
   }
 }
+
+/* Scoped to the three 2027 service overview editions. */
+html body main[data-services-overview-2027] #team [data-team-model] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: none;
+  gap: clamp(20px, 3vw, 42px);
+  margin: clamp(24px, 4vw, 48px) 0 0;
+  padding: clamp(20px, 3vw, 32px) 0 0;
+  border-top: 1px solid var(--line, #dedde0);
+}
+html body main[data-services-overview-2027] #team [data-team-model] article {
+  min-width: 0;
+}
+html body main[data-services-overview-2027] #team [data-team-model] h3,
+html body main[data-services-overview-2027] #brief .overview-brief-copy h2 {
+  margin: 0 0 12px;
+}
+html body main[data-services-overview-2027] #team [data-team-model] p,
+html body main[data-services-overview-2027] #brief .overview-brief-copy p {
+  margin: 0;
+  max-width: 56ch;
+}
+html body main[data-services-overview-2027] #team [data-team-model] p + p {
+  margin-top: 10px;
+}
+html body main[data-services-overview-2027] #brief > .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px 36px;
+}
+html body main[data-services-overview-2027] #brief .overview-brief-copy {
+  flex: 1 1 24rem;
+  min-width: 0;
+}
+html body main[data-services-overview-2027] #brief > .wrap > .btn {
+  align-self: flex-start;
+  max-width: 100%;
+}
+@media (min-width: 810px) {
+  html body main[data-services-overview-2027] #team [data-team-model] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html body main[data-services-overview-2027] #brief > .wrap > .btn {
+    align-self: center;
+  }
+}
