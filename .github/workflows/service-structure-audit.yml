@@ -32,7 +32,7 @@ jobs:
         env:
           AUDIT_SITE_DIR: '.'
           AUDIT_WIDTHS: '320,390,621,760,761,768,1024,1180,1440,1920,3840'
-          AUDIT_PATHS: '/,/de-at/,/hu/,/event-photography/,/de-at/eventfotografie/,/hu/rendezvenyfotozas/,/portrait/,/de-at/portrait/,/hu/portre/,/contact/,/requestaquote/,/services-2027/,/de-at/leistungen-2027/,/hu/szolgaltatasok-2027/'
+          AUDIT_PATHS: '/,/de-at/,/hu/,/event-photography/,/de-at/eventfotografie/,/hu/rendezvenyfotozas/,/portrait/,/de-at/portrait/,/hu/portre/,/lifestyle/,/de-at/brand/,/hu/brand/,/fine-art/,/de-at/fine-art/,/hu/muveszi-fotografia/,/contact/,/requestaquote/,/services-2027/,/de-at/leistungen-2027/,/hu/szolgaltatasok-2027/'
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/banhalmi-editorial-http.log 2>&1 &
           for attempt in 1 2 3 4 5; do
