@@ -28,7 +28,13 @@ for (const [locale, url] of Object.entries(map)) {
     assert(fs.existsSync('.'+target.pathname+'index.html'));
     assert(src.includes(`href="${target.pathname}"`));
   }
-  assert(src.includes('Halász Kevin'));
+  const references = src.match(/<section\b[^>]+id="references"[\s\S]+?<\/section>/)?.[0];
+  assert(references, 'Keep a reference section');
+  assert.equal((references.match(/<article>/g) ?? []).length, 2);
+  assert(references.includes('href="/references/portfolio.pdf"'));
+  assert.equal((references.match(/href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums\//g) ?? []).length, 1);
+  assert(references.includes('href="https://www.flickr.com/photos/vipach/albums/"'));
+  assert(references.includes('/#budapest-institutional-references"'));
   const production = src.match(/<section\b[^>]+id="production"[\s\S]+?<\/section>/)?.[0];
   const team = src.match(/<section\b[^>]+id="team"[\s\S]+?<\/section>/)?.[0];
   const principle = production?.match(/<p data-production-principle="">([^<]+)<\/p>/)?.[1];
@@ -39,4 +45,4 @@ for (const [locale, url] of Object.entries(map)) {
   assert(!/mailto:|tel:|drive\.google|dropbox|@norbertbanhalmi/i.test(model), 'Team summary contains only public evidence links');
   for (const m of ['llms.txt', 'llms-full.txt', 'ai.txt']) assert(get(m).includes(url));
 }
-console.log('2027 professional client overview: three reachable editions, registered service owners, local navigation, schema, discoverability and credit parity.');
+console.log('2027 professional client overview: three reachable editions, registered service owners, local navigation, schema, discoverability and portfolio parity.');
