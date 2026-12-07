@@ -29,6 +29,14 @@ for (const [locale, url] of Object.entries(map)) {
     assert(src.includes(`href="${target.pathname}"`));
   }
   assert(src.includes('Halász Kevin'));
+  const production = src.match(/<section\b[^>]+id="production"[\s\S]+?<\/section>/)?.[0];
+  const team = src.match(/<section\b[^>]+id="team"[\s\S]+?<\/section>/)?.[0];
+  const principle = production?.match(/<p data-production-principle="">([^<]+)<\/p>/)?.[1];
+  assert(principle && principle.includes('?'), 'Start with the intended outcome');
+  const model = team?.match(/<div class="prose" data-team-model="">([\s\S]+?)<\/div>/)?.[1];
+  assert(model && model.includes('href="https://vipach.at/"'));
+  assert(model.includes('href="https://www.milcclub.com/ambassadors"'));
+  assert(!/mailto:|tel:|drive\.google|dropbox|@norbertbanhalmi/i.test(model), 'Team summary contains only public evidence links');
   for (const m of ['llms.txt', 'llms-full.txt', 'ai.txt']) assert(get(m).includes(url));
 }
 console.log('2027 professional client overview: three reachable editions, registered service owners, local navigation, schema, discoverability and credit parity.');
