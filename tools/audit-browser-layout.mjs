@@ -16,14 +16,21 @@ const envPaths=(process.env.AUDIT_PATHS||'').split(',').map(s=>s.trim()).filter(
 const browser=await chromium.launch({headless:true});
 for(const width of widths){const context=await browser.newContext({viewport:{width,height:width<=430?900:1000},deviceScaleFactor:1});for(const pathname of paths){summary.renders++;const page=await context.newPage();const jsErrors=[];page.on('pageerror',e=>jsErrors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!/favicon|analytics|googletagmanager/i.test(m.text()))jsErrors.push(`console: ${m.text()}`)});let response=null;try{response=await page.goto(new URL(pathname,base).href,{waitUntil:'domcontentloaded',timeout:30000})}catch(e){failures.push(`${width}px ${pathname}: navigation failed ${e.message}`);await page.close();continue}if(!response||!response.ok())failures.push(`${width}px ${pathname}: HTTP ${response?.status()??'no response'}`);await page.waitForTimeout(220);
 const expectedFolds=new Map([
-  ['/portrait/',5],['/de-at/portrait/',5],['/hu/portre/',5],
-  ['/lifestyle/',6],['/de-at/brand/',6],['/hu/brand/',6],
-  ['/fine-art/',5],['/de-at/fine-art/',5],['/hu/muveszi-fotografia/',5]
+  ['/portrait/',6],['/de-at/portrait/',6],['/hu/portre/',6],
+  ['/lifestyle/',7],['/de-at/brand/',7],['/hu/brand/',7],
+  ['/fine-art/',6],['/de-at/fine-art/',6],['/hu/muveszi-fotografia/',6]
 ]);
 if(expectedFolds.has(pathname)){
   const folds=page.locator('main details[data-service-reading]');
   const total=await folds.count();
   if(total!==expectedFolds.get(pathname))failures.push(`${width}px ${pathname}: unexpected service fold count ${total}`);
+  const hero=page.locator('main .service-hero');
+  const approach=hero.locator('details[data-service-reading="approach"]');
+  if(await approach.count()!==1 || await approach.locator('[data-photography-method], [data-image-licence]').count()!==2 ||
+     await hero.locator('[data-photography-method]:visible, [data-image-licence]:visible, [data-service-workflow]:visible').count()!==0 ||
+     !await hero.locator('.service-search-context').isVisible())
+    failures.push(`${width}px ${pathname}: keep service context visible and retouch/licensing details folded by default`);
+
   if(await page.locator('main .service-hero,main .service-gallery-section,main .service-pricing-section').filter({visible:true}).count()!==3)
     failures.push(`${width}px ${pathname}: core service, gallery or price entry is hidden`);
   if([390,1440].includes(width))for(const fold of await folds.all()){
