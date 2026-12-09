@@ -39,6 +39,7 @@ jobs:
             curl -fsS http://127.0.0.1:4173/ -o /dev/null && break
             sleep 1
           done
+          AUDIT_WIDTHS=390,1440 node tools/audit-prose-action-type.mjs
           node tools/audit-browser-layout.mjs
       - uses: actions/upload-artifact@v4
         if: always()
