@@ -118,6 +118,21 @@ const textTops=firstTextNodes.flatMap(el=>{
   return tops;
 });
 const headerGap=header&&visible(header)&&textTops.length?Math.min(...textTops)-header.getBoundingClientRect().bottom:null;
+// Partner reference links must start on the same axis as their card copy or grid.
+for (const section of document.querySelectorAll('main [aria-labelledby="public-project-references"], main .partner-memberships')) {
+  const grid=section.querySelector('.partner-grid');
+  const cta=section.querySelector('.partner-cta > a');
+  if (grid && cta && Math.abs(grid.getBoundingClientRect().left-cta.getBoundingClientRect().left)>2) {
+    badAlign.push('partner CTA / card-grid start');
+  }
+}
+for (const card of document.querySelectorAll('main article.partner-card')) {
+  const copy=card.querySelector('p');
+  if(!copy)continue;
+  for(const a of card.querySelectorAll('.partner-reference-links a')) {
+    if(Math.abs(copy.getBoundingClientRect().left-a.getBoundingClientRect().left)>2) badAlign.push('partner reference link / copy start');
+  }
+}
 return{overflow,headerGap,badAlign:[...new Set(badAlign)].slice(0,80),badTargets:[...new Set(badTargets)].slice(0,80),badOverlap:[...new Set(badOverlap)].slice(0,80),badContrast:[...new Set(badContrast)].slice(0,120)};
 });
 if(result.headerGap!==null&&result.headerGap<12){summary.checks.headerGap++;failures.push(`${width}px ${pathname}: first text only ${result.headerGap.toFixed(1)}px below header`)}if(result.overflow>2){summary.checks.overflow++;failures.push(`${width}px ${pathname}: horizontal overflow ${result.overflow}px`)}if(result.badAlign.length){summary.checks.alignment++;failures.push(`${width}px ${pathname}: alignment ${result.badAlign.join(' | ')}`)}if(result.badTargets.length){summary.checks.targets++;failures.push(`${width}px ${pathname}: target size ${result.badTargets.join(' | ')}`)}if(result.badOverlap.length){summary.checks.overlap++;failures.push(`${width}px ${pathname}: block overlap ${result.badOverlap.join(' | ')}`)}if(result.badContrast.length){summary.checks.contrast++;failures.push(`${width}px ${pathname}: contrast ${result.badContrast.join(' | ')}`)}if(jsErrors.length){summary.checks.runtime++;failures.push(`${width}px ${pathname}: page errors ${[...new Set(jsErrors)].slice(0,12).join(' | ')}`)}if(screenshotWidths.has(width)){const safe=pathname==='/'?'home':pathname.replace(/^\/+|\/+$/g,'').replace(/[^a-z0-9]+/gi,'-').slice(0,120);await page.screenshot({path:path.join('artifacts/browser-layout',`${width}-${safe}.png`),fullPage:true})}await page.close()}await context.close()}
