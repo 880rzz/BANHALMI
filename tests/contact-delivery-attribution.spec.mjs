@@ -103,11 +103,23 @@ for (const locale of routes) {
         expect(accessible.startsWith(visible+': ') && visible.length>0).toBe(true);
       }
       const touchLinks=cards.locator('p a[href^="tel:"], p a[href^="mailto:"]');
-      await expect(touchLinks).toHaveCount(isProfile ? 4 : 2);
-      for (const target of await touchLinks.all()) {
-        const bounds=await target.boundingBox();
+      const revealControls=cards.locator('p button[data-contact-reveal]');
+      const expectedContacts=isProfile ? 4 : 2;
+      await expect(touchLinks).toHaveCount(0);
+      await expect(revealControls).toHaveCount(expectedContacts);
+      for (let i=0; i<expectedContacts; i++) {
+        const control=revealControls.first();
+        const bounds=await control.boundingBox();
         expect(bounds.height).toBeGreaterThanOrEqual(44);
         expect(bounds.width).toBeGreaterThanOrEqual(44);
+        await control.click();
+      }
+      await expect(touchLinks).toHaveCount(expectedContacts);
+      for (const target of await touchLinks.all()) {
+        const bounds=await target.boundingBox();
+        // Chromium can report 43.999969px for a 44px transformed box.
+        expect(bounds.height + 0.001).toBeGreaterThanOrEqual(44);
+        expect(bounds.width + 0.001).toBeGreaterThanOrEqual(44);
       }
       if(isProfile) await expect(page.locator('main .hero p.lead a[href*="amcham.at/members-list"]')).toHaveCSS('text-decoration-line','underline');
     });
@@ -145,7 +157,12 @@ for (const locale of routes) {
     }
     await expect(form.locator('[name="email"]')).toHaveValue('');
     await expect(form.locator('[data-contact-response]')).toContainText('48');
-    const numbers = await form.locator('[data-urgent-phones] a').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
+    const urgent = form.locator('[data-urgent-phones]');
+    const urgentControls = urgent.locator('button[data-contact-reveal="phone"]');
+    await expect(urgent.locator('a[href^="tel:"]')).toHaveCount(0);
+    await expect(urgentControls).toHaveCount(4);
+    for (let i=0; i<4; i++) await urgentControls.first().press('Enter');
+    const numbers = await urgent.locator('a').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
     expect(numbers).toEqual(['tel:+4367764733262','tel:+36304788850','tel:+4367761655592','tel:+36704698397']);
     expect(transmitted.message).toContain('Test JPEG and web crop');
     expect(JSON.stringify(await events(page))).not.toMatch(/Mock Organisation|mock-only@example|TEST-DETAIL-ONLY|Vienna test venue/);

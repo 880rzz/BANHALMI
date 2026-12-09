@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { contactDisclosure } from './contact-disclosure.mjs';
 
 const skip = new Set(['.git', '.github', 'node_modules', 'artifacts']);
 const variants = [
@@ -45,7 +46,11 @@ const variants = [
 ];
 
 function footer(v) {
-  return `<h3 class="footer-heading">${v.heading}</h3><ul class="footer-contact-list"><li class="footer-location footer-studio" data-location-role="studio"><strong><a class="footer-studio-link footer-location-link" href="https://maps.app.goo.gl/QsMeDA8Bgq5yKxAo8">${v.studioVienna}</a></strong><span class="footer-address">Schwedenplatz 2, Top 8–9, 1010 Wien</span><button class="footer-phone footer-contact-reveal" type="button" data-contact-kind="phone">${v.phoneReveal || 'Show phone number'}</button></li><li class="footer-location footer-office" data-location-role="office"><strong><a class="footer-studio-link footer-location-link" href="https://g.page/r/CdO4Kej3jIkfEBM">${v.officeVienna}</a></strong><span class="footer-address">Gersthofer Straße 150–154/6/2, 1180 Wien</span><span class="footer-location-note">${v.officeNote}</span></li><li class="footer-location footer-studio" data-location-role="studio"><strong><a class="footer-studio-link footer-location-link" href="https://maps.app.goo.gl/nEvcjbCA1wmgQtXJA">${v.studioBudapest}</a></strong><span class="footer-address">Lágymányosi u. 15, 1111 Budapest</span><button class="footer-phone footer-contact-reveal" type="button" data-contact-kind="phone">${v.phoneReveal || 'Show phone number'}</button></li></ul><div class="footer-contact-actions"><a href="${v.contactHref}">${v.contactLabel}</a><button class="footer-contact-reveal" type="button" data-contact-kind="email">${v.emailReveal || 'Show email'}</button><a class="footer-whatsapp" href="https://wa.me/${v.whatsappHref.slice(1)}" rel="noopener noreferrer" target="_blank">WhatsApp ${v.whatsappDisplay}</a></div>`;
+  const locale = v.contactHref.startsWith('/hu/') ? 'hu' : v.contactHref.startsWith('/de-at/') ? 'de' : 'en';
+  const phone = contactDisclosure(`<a class="footer-phone" href="tel:${v.viennaPhoneHref}">${v.viennaPhoneDisplay}</a>`, locale, 'phone', true);
+  const email = contactDisclosure('<a href="mailto:hello@norbertbanhalmi.com">hello@norbertbanhalmi.com</a>', locale, 'email', true);
+  const whatsapp = { en:'Open WhatsApp', hu:'WhatsApp megnyitása', de:'WhatsApp öffnen' }[locale];
+  return `<h3 class="footer-heading">${v.heading}</h3><ul class="footer-contact-list"><li class="footer-location footer-studio" data-location-role="studio"><strong><a class="footer-studio-link footer-location-link" href="https://maps.app.goo.gl/QsMeDA8Bgq5yKxAo8">${v.studioVienna}</a></strong><span class="footer-address">Schwedenplatz 2, Top 8–9, 1010 Wien</span>${phone}</li><li class="footer-location footer-office" data-location-role="office"><strong><a class="footer-studio-link footer-location-link" href="https://g.page/r/CdO4Kej3jIkfEBM">${v.officeVienna}</a></strong><span class="footer-address">Gersthofer Straße 150–154/6/2, 1180 Wien</span><span class="footer-location-note">${v.officeNote}</span></li><li class="footer-location footer-studio" data-location-role="studio"><strong><a class="footer-studio-link footer-location-link" href="https://maps.app.goo.gl/nEvcjbCA1wmgQtXJA">${v.studioBudapest}</a></strong><span class="footer-address">Lágymányosi u. 15, 1111 Budapest</span>${phone}</li></ul><div class="footer-contact-actions"><a href="${v.contactHref}">${v.contactLabel}</a>${email}<a class="footer-whatsapp" href="https://wa.me/${v.whatsappHref.slice(1)}" rel="noopener noreferrer" target="_blank">${whatsapp}</a></div>`;
 }
 
 let changed = 0;

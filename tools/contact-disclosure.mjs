@@ -1,0 +1,92 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const localized = {
+  en: { phone: 'Show phone number', email: 'Show email address', whatsapp: 'Open WhatsApp' },
+  hu: { phone: 'Telefonszám megjelenítése', email: 'E-mail-cím megjelenítése', whatsapp: 'WhatsApp megnyitása' },
+  de: { phone: 'Telefonnummer anzeigen', email: 'E-Mail-Adresse anzeigen', whatsapp: 'WhatsApp öffnen' }
+};
+const EMAIL = /(?:hello@(?:norbertbanhalmi\.com|banhalmiphotography\.com)|viko@banhalmi\.at)/gi;
+const PHONE = /\+(?:43\s*677\s*616\s*55592|43\s*677\s*647\s*332\s*62|36\s*30\s*478\s*8850|36\s*70\s*469\s*83\s*97)/g;
+const ANCHOR = /<a\b[^>]*\bhref=["']((?:tel:|mailto:|https:\/\/wa\.me\/)[^"']+)["'][^>]*>[\s\S]*?<\/a>/gi;
+const INERT = /<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi;
+const staticScript = '<script defer src="/assets/js/contact-disclosure.js?v=1"></script>';
+
+function containContact(text) {
+  return !!text.match(EMAIL) || !!text.match(PHONE);
+}
+
+export function contactDisclosure(anchor, locale, kind, inFooter = false) {
+  const label = localized[locale][kind];
+  if (inFooter) {
+    return `<details class="footer-contact-disclosure" data-contact-disclosure="${kind}"><summary>${label}</summary>${anchor}</details>`;
+  }
+  const contents = anchor.slice(anchor.indexOf('>') + 1, -4);
+  const control = contents.replace(EMAIL, label).replace(PHONE, label);
+  const classes = /\bclass="([^"]*)"/.exec(anchor)?.[1];
+  return `<button${classes ? ` class="${classes}"` : ''} type="button" data-contact-reveal="${kind}">${control === contents ? label : control}</button><template data-contact-target>${anchor}</template>`;
+}
+
+function rewrite(html) {
+  const locale = html.match(/<html\b[^>]*\blang="(hu|de)/i)?.[1].toLowerCase() || 'en';
+  const afterHead = html.indexOf('<body');
+  if (afterHead === -1) return html;
+  const before = html.slice(0, afterHead);
+  let body = html.slice(afterHead);
+  // One pass over contact anchors or literal body text. Never rewrite scripts,
+  // metadata, user-provided form values or already concealed contact targets.
+  let inFooter = false;
+  const parts = /<(?:script|style|template|noscript|details\b[^>]*data-contact-disclosure)\b[^>]*>[\s\S]*?<\/(?:script|style|template|noscript|details)>|<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>|[^<]+/gi;
+  body = body.replace(parts, token => {
+    if (/^<footer\b/i.test(token)) inFooter = true;
+    if (/^<\/footer\b/i.test(token)) inFooter = false;
+    if (/^<a\b/i.test(token)) {
+      return token.replace(ANCHOR, (anchor, href) => {
+        if (href.startsWith('https://wa.me/')) {
+          // A generic WhatsApp link opens the chat without showing its routing number.
+          return anchor.replace(/>[\s\S]*?<\/a>$/, (value) => containContact(value) ? `>${localized[locale].whatsapp}</a>` : value);
+        }
+        if (href.startsWith('mailto:') && !containContact(href)) return anchor;
+        return contactDisclosure(anchor, locale, href.startsWith('tel:') ? 'phone' : 'email', inFooter);
+      });
+    }
+    if (token.startsWith('<')) return token;
+    return token.replace(EMAIL, value => contactDisclosure(`<a href="mailto:${value}">${value}</a>`, locale, 'email'))
+      .replace(PHONE, value => contactDisclosure(`<a href="tel:${value.replace(/\s/g, '')}">${value}</a>`, locale, 'phone'));
+  });
+  const inject = body.includes('data-contact-reveal=') && !body.includes(staticScript);
+  return before + (inject ? body.replace('</body>', `${staticScript}</body>`) : body);
+}
+
+const ignore = new Set(['.git', '.github', 'node_modules', '_site', 'artifacts']);
+function htmlFiles(dir) {
+  return fs.readdirSync(dir, {withFileTypes: true}).flatMap(entry => {
+    if (ignore.has(entry.name)) return [];
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? htmlFiles(full) : entry.name.endsWith('.html') ? [full] : [];
+  });
+}
+
+function run(write) {
+  let total = 0;
+  let changed = 0;
+  for (const file of htmlFiles('.')) {
+    const html = fs.readFileSync(file, 'utf8');
+    const next = rewrite(html);
+    if (next !== html) {
+      if (!write) throw new Error(`${file}: unprotected contact presentation or missing reveal script`);
+      fs.writeFileSync(file, next);
+      changed++;
+    }
+    const body = next.split(/<body\b/i)[1] || '';
+    const display = body.replace(INERT, '').replace(/<details\b[^>]*data-contact-disclosure[^>]*>[\s\S]*?<\/details>/gi, '');
+    for (const match of display.matchAll(/>([^<]*)</g)) {
+      if (containContact(match[1])) throw new Error(`${file}: rendered contact token escaped disclosure`);
+    }
+    if (next.includes('data-contact-disclosure=') || next.includes('data-contact-reveal=')) total++;
+  }
+  if (total < 55) throw new Error('Expected sitewide direct-contact disclosure coverage');
+  console.log(`Direct-contact disclosure: ${total} pages, ${changed} rewritten.`);
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) run(process.argv.includes('--write'));
