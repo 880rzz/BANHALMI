@@ -4404,7 +4404,7 @@ body.whatsapp-cookie-visible .whatsapp-contact{
 .service-pricing-section .quote-decision-guide> :not(summary){margin-inline:clamp(18px,3vw,30px);}
 .service-pricing-section .quote-decision-guide> :last-child{margin-bottom:clamp(20px,3vw,32px);}
 .service-pricing-section .executive-investment-note{padding-top:20px;max-width:76ch;}
-.service-pricing-section .executive-investment-note strong{font-size:1.125rem;line-height:1.4;color:var(--ink,#202530);}
+.service-pricing-section .executive-investment-note strong{line-height:1.4;color:var(--ink,#202530);}
 .service-price-examples{--bn-context-h2-size:var(--bn-service-price-heading);margin-block:24px;max-width:100%;}
 .service-price-examples h2{font-size:var(--bn-service-price-heading);line-height:1.22;letter-spacing:-.02em;margin:0 0 20px;}
 .service-price-examples ul{list-style:none;padding:0;margin:0 0 20px;}
@@ -7844,7 +7844,8 @@ html body main :is(p, li, dd, blockquote, .option-row > span, .category-card > s
     .btn, .btn-link, .button, .button-secondary, .partner-cta, .fp-primary-action,
     [role="button"], [aria-hidden="true"], [aria-hidden="true"] *,
     .visually-hidden, .sr-only, .eyebrow, .kicker, .badge, .pill,
-    .quote-money, .quote-amount, .quote-total, sup *, sub *, code *, kbd *
+    .quote-money, .quote-amount, .quote-total, nav *, h1 *, h2 *, h3 *, h4 *, h5 *, h6 *,
+    sup *, sub *, code *, kbd *
   )){
   font-size:inherit;
 }

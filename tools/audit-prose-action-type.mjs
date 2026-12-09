@@ -50,7 +50,7 @@ try {
               const label = (el) => el.tagName + '.' + (el.getAttribute('class') || '') + ' ' + el.textContent.trim().slice(0, 40);
               for (const el of document.querySelectorAll('main :is(p,li,dd,blockquote,.option-row > span,.category-card > span > em) :is(strong,b,em,i,mark,a,span)')) {
                 if (!visible(el) || !el.textContent.trim() || el.closest(action + ',' + ignored) ||
-                    el.closest('main nav')) continue;
+                    el.closest('main nav,h1,h2,h3,h4,h5,h6')) continue;
                 prose++;
                 if (size(el) !== size(el.parentElement)) problems.push(label(el) + ' prose ' + size(el) + ' ≠ ' + size(el.parentElement));
               }
