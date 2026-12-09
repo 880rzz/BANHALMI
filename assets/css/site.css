@@ -3123,6 +3123,12 @@ input,select,textarea,button{font-size:max(16px,1rem);}
 .partner-logo img[src$="/hell-energy.png"],
 .partner-logo img[src$="/the-voice.png"]{filter:none;opacity:1}
 .partner-name{font-size:.78rem;font-weight:650;line-height:1.35;letter-spacing:.04em;text-transform:uppercase}
+/* Text-bearing reference cards share the logo grid, with readable longform and source links. */
+html body main article.partner-card{align-items:flex-start;text-align:left;justify-content:flex-start;}
+html body main article.partner-card :is(h3,p,small){color:#f3f3f0;}
+html body main article.partner-card a{color:#f3f3f0;text-decoration:underline;text-underline-offset:.18em;}
+html body main article.partner-card a:is(:hover,:focus-visible){color:#ead390;}
+html body main article.partner-card .partner-logo{align-self:center;}
 .partner-memberships{padding:clamp(4rem,8vw,7rem) 0;background:#f4f3ef}
 .partner-grid-memberships{grid-template-columns:repeat(5,minmax(0,1fr))}
 .partner-cta{margin:2.5rem 0 0;text-align:center}
