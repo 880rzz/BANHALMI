@@ -1,7 +1,8 @@
 /* Form abuse prevention. The response token exists only in this request. */
 (function () {
   'use strict';
-  var configured, loaded;
+  var loaded;
+  var modes = new WeakMap();
   var widgets = new WeakMap();
   var failures = new WeakMap();
   var recoverable = { '110600': true, '110620': true, '200500': true };
@@ -20,19 +21,37 @@
     return Object.prototype.hasOwnProperty.call(messages, code) ? code : 'en';
   }
   function options(endpoint) {
-    if (!configured) {
-      var controller = new AbortController();
-      var timeout = setTimeout(function () { controller.abort(); }, 8000);
-      configured = fetch(endpoint, { credentials: 'omit', cache: 'no-store', signal: controller.signal })
-        .then(function (res) { if (!res.ok) throw new Error('Verification configuration unavailable'); return res.json(); })
-        .then(function (data) {
-          var cfg = data && data.turnstile;
-          if (!cfg || cfg.ready !== true || typeof cfg.siteKey !== 'string' || !cfg.siteKey || cfg.action !== 'banhalmi_form') throw new Error('Verification configuration unavailable');
-          return cfg;
-        }).catch(function () { configured = null; throw failure('CONFIG'); })
-        .finally(function () { clearTimeout(timeout); });
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, 8000);
+    return fetch(endpoint, { credentials: 'omit', cache: 'no-store', signal: controller.signal })
+      .then(function (res) { if (!res.ok) throw failure('CONFIG'); return res.json(); })
+      .then(function (data) {
+        var cfg = data && data.turnstile;
+        if (!cfg || (cfg.required !== true && cfg.required !== false) || cfg.action !== 'banhalmi_form') throw failure('CONFIG');
+        if (cfg.required && (cfg.ready !== true || typeof cfg.siteKey !== 'string' || !cfg.siteKey)) throw failure('CONFIG');
+        return cfg;
+      }).catch(function () { throw failure('CONFIG'); })
+      .finally(function () { clearTimeout(timeout); });
+  }
+  function showMode(form, cfg) {
+    modes.set(form, cfg.required);
+    var panel = form.querySelector('[data-robot-check]');
+    if (panel) {
+      panel.hidden = !cfg.required;
+      if (panel.style) {
+        if (cfg.required) panel.style.removeProperty('display');
+        else panel.style.setProperty('display', 'none', 'important');
+      }
     }
-    return configured;
+  }
+  function init() {
+    var cfg = window.BANHALMI_CONFIG;
+    var forms = document.querySelectorAll('form[data-contact-form]');
+    if (!cfg || !cfg.formEndpoint || !forms.length) return;
+    // The operator's setting is reported by the normal form service, not by client overrides.
+    options(cfg.formEndpoint).then(function (opt) {
+      forms.forEach(function (form) { if (!modes.has(form)) showMode(form, opt); });
+    }).catch(function () { /* Keep the required-by-default presentation; submit will check again. */ });
   }
   function load() {
     if (window.turnstile && typeof window.turnstile.render === 'function') return Promise.resolve(window.turnstile);
@@ -63,6 +82,8 @@
   }
   async function run(form, endpoint) {
     var cfg = await options(endpoint);
+    showMode(form, cfg);
+    if (!cfg.required) return; // undefined omits the response field from the JSON payload.
     var api = await load();
     remove(form);
     var lang = language(form);
@@ -142,8 +163,15 @@
       }
     },
     message: function (form, failed) {
+      if (!failed && modes.get(form) === false) {
+        return {en: "Sending…", hu: "Küldés…", de: "Wird gesendet…"}[language(form)];
+      }
       var code = failed && failures.get(form);
       return messages[language(form)][failed ? 1 : 0] + (code ? ' (CF: ' + code + ')' : '');
     }
   };
+  if (typeof document.addEventListener === 'function') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+    else init();
+  }
 })();
