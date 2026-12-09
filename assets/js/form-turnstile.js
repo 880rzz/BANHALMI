@@ -58,8 +58,8 @@
     var lang = language(form);
     var host = document.createElement('div');
     host.setAttribute('data-form-verification', '');
-    var submit = form.querySelector('[type=submit]');
-    if (submit && submit.parentNode) submit.parentNode.insertBefore(host, submit);
+    var panel = form.querySelector('[data-robot-check]');
+    if (panel) panel.appendChild(host);
     else form.appendChild(host);
     try {
       return await new Promise(function (resolve, reject) {
@@ -73,7 +73,7 @@
             action: cfg.action,
             language: lang,
             execution: 'execute',
-            appearance: 'interaction-only',
+            appearance: 'always',
             size: 'compact',
             theme: 'auto',
             retry: 'never',

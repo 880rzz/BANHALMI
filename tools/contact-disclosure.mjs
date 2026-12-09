@@ -4,8 +4,8 @@ import { pathToFileURL } from 'node:url';
 
 const localized = {
   en: { phone: 'Show phone number', email: 'Show email address', whatsapp: 'Open WhatsApp' },
-  hu: { phone: 'Telefonszám megjelenítése', email: 'E-mail-cím megjelenítése', whatsapp: 'WhatsApp megnyitása' },
-  de: { phone: 'Telefonnummer anzeigen', email: 'E-Mail-Adresse anzeigen', whatsapp: 'WhatsApp öffnen' }
+  hu: { phone: 'Telefonszám megtekintése', email: 'E-mail megtekintése', whatsapp: 'WhatsApp megnyitása' },
+  de: { phone: 'Telefonnummer anzeigen', email: 'E-Mail anzeigen', whatsapp: 'WhatsApp öffnen' }
 };
 const EMAIL = /(?:hello@(?:norbertbanhalmi\.com|banhalmiphotography\.com)|viko@banhalmi\.at)/gi;
 const PHONE = /\+(?:43\s*677\s*616\s*55592|43\s*677\s*647\s*332\s*62|36\s*30\s*478\s*8850|36\s*70\s*469\s*83\s*97)/g;
@@ -23,9 +23,9 @@ export function contactDisclosure(anchor, locale, kind, inFooter = false) {
     return `<details class="footer-contact-disclosure" data-contact-disclosure="${kind}"><summary>${label}</summary>${anchor}</details>`;
   }
   const contents = anchor.slice(anchor.indexOf('>') + 1, -4);
-  const control = contents.replace(EMAIL, label).replace(PHONE, label);
-  const classes = /\bclass="([^"]*)"/.exec(anchor)?.[1];
-  return `<button${classes ? ` class="${classes}"` : ''} type="button" data-contact-reveal="${kind}">${control === contents ? label : control}</button><template data-contact-target>${anchor}</template>`;
+  const qualifiers = contents.match(/(?:Austria|Hungary|Ausztria|Magyarország|Österreich|Ungarn)\s*·/u)?.[0].replace(/\s*·/, '');
+  const aria = qualifiers ? ` aria-label="${label} (${qualifiers})"` : '';
+  return `<button type="button" data-contact-reveal="${kind}"${aria}>${label}</button><template data-contact-target>${anchor}</template>`;
 }
 
 function rewrite(html) {
@@ -34,6 +34,11 @@ function rewrite(html) {
   if (afterHead === -1) return html;
   const before = html.slice(0, afterHead);
   let body = html.slice(afterHead);
+  // Normalize already-disclosed labels too, preserving the original inert target.
+  body = body.replace(/<button\b[^>]*data-contact-reveal="(phone|email)"[^>]*>[\s\S]*?<\/button><template data-contact-target>(<a\b[\s\S]*?<\/a>)<\/template>/gi,
+    (_entry, kind, anchor) => contactDisclosure(anchor, locale, kind));
+  body = body.replace(/(<details\b[^>]*data-contact-disclosure="(phone|email)"[^>]*><summary>)[\s\S]*?(<\/summary>)/gi,
+    (_entry, open, kind, close) => open + localized[locale][kind] + close);
   // One pass over contact anchors or literal body text. Never rewrite scripts,
   // metadata, user-provided form values or already concealed contact targets.
   let inFooter = false;
