@@ -5,6 +5,8 @@ on:
     paths:
       - 'assets/js/site-config.js'
       - 'assets/js/main.js'
+      - 'assets/js/form-turnstile.js'
+      - 'tests/helpers/turnstile.mjs'
       - 'assets/js/analytics.js'
       - 'tests/quote-session-privacy.test.mjs'
       - 'tests/quote-delivery-fail-closed.spec.mjs'

@@ -1,4 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { mockTurnstile, mockFormPost } from './helpers/turnstile.mjs';
+
+test.beforeEach(async ({ page }) => { await mockTurnstile(page); });
+
 
 // Every gateway response is intercepted in memory. These tests send no real email.
 const routes = [
@@ -30,7 +34,7 @@ for (const locale of routes) {
     await mockConsent(page, true);
     let intercepted = 0, release;
     const delivery = new Promise(resolve => { release = resolve; });
-    await page.route('**/api/banhalmi-form', async route => {
+    await mockFormPost(page, async route => {
       intercepted += 1;
       await delivery;
       await route.fulfill({status:200, contentType:'application/json',
@@ -50,10 +54,30 @@ for (const locale of routes) {
     }]]);
     expect(JSON.stringify(leads)).not.toMatch(/Mock Contact|mock-only@example\.com|TEST-ONLY|fully mocked/);
   });
+  test(locale.lang + ': blocked verification preserves the form; retry obtains a valid token', async ({page}) => {
+    const form = await fillContact(page, locale.path);
+    await page.evaluate(() => { window.__failFormVerification = true; });
+    let count = 0;
+    await mockFormPost(page, route => {
+      count += 1;
+      return route.fulfill({json:{ok:true,adminEmailSent:true,customerEmailSent:true}});
+    });
+    const button = form.locator('[type="submit"]');
+    await button.click();
+    await expect(form.locator('[data-form-note]')).toHaveAttribute('data-state', 'error');
+    expect(count).toBe(0);
+    await expect(form.locator('[name="email"]')).toHaveValue('mock-only@example.com');
+    await expect(button).toBeEnabled();
+    await page.evaluate(() => { window.__failFormVerification = false; });
+    await button.click();
+    await expect(form.locator('[data-form-note]')).toHaveAttribute('data-state', 'success');
+    expect(count).toBe(1);
+    expect(await page.evaluate(() => window.__verifiedFormOptions)).toEqual(['banhalmi_form', locale.lang, false]);
+  });
   test(locale.lang + ': no lead event when gateway delivery is not confirmed', async ({page}) => {
     const form = await fillContact(page, locale.path);
     await mockConsent(page, true);
-    await page.route('**/api/banhalmi-form', route => route.fulfill({
+    await mockFormPost(page, route => route.fulfill({
       status:200, contentType:'application/json', body:JSON.stringify({ok:true,adminEmailSent:false})
     }));
     await form.locator('[type="submit"]').click();
@@ -66,7 +90,7 @@ for (const locale of routes) {
   test(locale.lang + ': unverified gateway response never clears the contact form', async ({page}) => {
     const form = await fillContact(page, locale.path);
     await mockConsent(page, true);
-    await page.route('**/api/banhalmi-form', route => route.fulfill({
+    await mockFormPost(page, route => route.fulfill({
       status:200, contentType:'application/json',
       body:JSON.stringify({ok:true,adminEmailSent:true,unverified:true})
     }));
@@ -78,7 +102,7 @@ for (const locale of routes) {
   test(locale.lang + ': no lead event without analytics consent', async ({page}) => {
     const form = await fillContact(page, locale.path);
     await mockConsent(page, false);
-    await page.route('**/api/banhalmi-form', route => route.fulfill({
+    await mockFormPost(page, route => route.fulfill({
       status:200, contentType:'application/json', body:JSON.stringify({ok:true,adminEmailSent:true,customerEmailSent:true})
     }));
     await form.locator('[type="submit"]').click();
@@ -140,7 +164,7 @@ for (const locale of routes) {
     await form.locator('[name="production_delivery"]').fill('Test JPEG and web crop');
     await mockConsent(page,true);
     let transmitted;
-    await page.route('**/api/banhalmi-form', async route => {
+    await mockFormPost(page, async route => {
       transmitted=route.request().postDataJSON();
       await route.fulfill({status:200, contentType:'application/json',
         body:JSON.stringify({ok:true,adminEmailSent:true,customerEmailSent:false,submissionId:'TEST-DETAIL-ONLY'})});

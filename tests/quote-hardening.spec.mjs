@@ -1,4 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { mockTurnstile, mockFormPost } from './helpers/turnstile.mjs';
+
+test.beforeEach(async ({ page }) => { await mockTurnstile(page); });
+
 
 async function openDetailedCalculator(page) {
   const summary = page.locator('#quote-calculator > summary');
@@ -64,7 +68,7 @@ test('preserves entered quote data when delivery is not explicitly verified', as
   await form.locator('[name="message"]').fill('Keep this content until delivery is verified.');
   await form.locator('[name="date_coordination_requested"]').check();
   await form.locator('[name="privacy_acknowledged"]').check();
-  await page.route('**/api/banhalmi-form', route => route.fulfill({
+  await mockFormPost(page, route => route.fulfill({
     status: 200,
     contentType: 'application/json',
     body: JSON.stringify({ok:true, submissionId:'UNVERIFIED-1'})
@@ -89,7 +93,7 @@ test('clears quote data only when both email deliveries are explicitly verified'
   await form.locator('[name="message"]').fill('Verified delivery test.');
   await form.locator('[name="date_coordination_requested"]').check();
   await form.locator('[name="privacy_acknowledged"]').check();
-  await page.route('**/api/banhalmi-form', route => route.fulfill({
+  await mockFormPost(page, route => route.fulfill({
     status: 200,
     contentType: 'application/json',
     body: JSON.stringify({ok:true, submissionId:'VERIFIED-1', adminEmailSent:true, customerEmailSent:true})

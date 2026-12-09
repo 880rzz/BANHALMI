@@ -1,4 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { mockTurnstile, mockFormPost } from './helpers/turnstile.mjs';
+
+test.beforeEach(async ({ page }) => { await mockTurnstile(page); });
+
 
 // Every gateway response is intercepted. These tests must never send real email.
 const routes = [
@@ -50,7 +54,7 @@ for (const locale of routes) {
       const form = await fillValidQuote(page, locale.path);
       await mockAnalyticsConsent(page, true);
       let intercepted = 0;
-      await page.route('**/api/banhalmi-form', async route => {
+      await mockFormPost(page, async route => {
         intercepted += 1;
         await route.fulfill({
           status: failure.status,
@@ -81,7 +85,7 @@ for (const locale of routes) {
     await mockAnalyticsConsent(page, true);
     let intercepted = 0, release;
     const delivery = new Promise(resolve => { release = resolve; });
-    await page.route('**/api/banhalmi-form', async route => {
+    await mockFormPost(page, async route => {
       intercepted += 1;
       await delivery;
       await route.fulfill({
@@ -120,7 +124,7 @@ for (const locale of routes) {
   test(locale.lang + ': no GA4 event without analytics consent after verified quote', async ({ page }) => {
     const form = await fillValidQuote(page, locale.path);
     await mockAnalyticsConsent(page, false);
-    await page.route('**/api/banhalmi-form', async route => {
+    await mockFormPost(page, async route => {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -152,7 +156,7 @@ async function assertEstimate(page, currency, euro) {
 }
 for (const j of journeys) {
   test(j.locale + ': portrait and branding links select the advertised package', async ({ page }) => {
-    await page.route('**/api/banhalmi-form', route => route.abort());
+    await mockFormPost(page, route => route.abort());
     await page.goto(j.portrait);
     await page.locator('[data-service-custom-quote]').click();
     await expect(page).toHaveURL(/service=brand&brand_duration=brand60#quote-calculator$/);
@@ -171,7 +175,7 @@ for (const j of journeys) {
     await assertEstimate(page, j.currency, 790);
   });
   test(j.locale + ': Business, C-Level and private event estimates remain distinct', async ({ page }) => {
-    await page.route('**/api/banhalmi-form', route => route.abort());
+    await mockFormPost(page, route => route.abort());
     await page.goto(j.event);
     await page.locator('[data-service-custom-quote]').click();
     await assertEstimate(page, j.currency, 490);
@@ -224,7 +228,13 @@ async function mockOnlyQuoteNetwork(page, onSubmit = null) {
       if (route.request().method() === 'GET') return route.continue();
       throw new Error('Unexpected request to the isolated local site');
     }
-    if (url.pathname === '/api/banhalmi-form' && onSubmit) {
+    const method = route.request().method();
+    if (method === 'GET' && (
+      (url.origin === 'https://challenges.cloudflare.com' && url.pathname === '/turnstile/v0/api.js') ||
+      (url.origin === 'https://banhalmi-form-gateway.6ymnrwgnv9.workers.dev' && url.pathname === '/api/banhalmi-form')
+    )) return route.fallback(); // intercepted by the Turnstile fixture, never fetched live
+    if (method === 'POST' && url.pathname === '/api/banhalmi-form' && onSubmit) {
+      expect(route.request().postDataJSON()['cf-turnstile-response']).toMatch(/^mock-token-\d+$/);
       return onSubmit(route);
     }
     return route.abort();

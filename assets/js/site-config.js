@@ -56,10 +56,14 @@ window.BANHALMI_CONFIG = Object.assign({}, window.BANHALMI_CONFIG || {}, {
     try { return !!sessionStorage.getItem(draftKey(form)); } catch(e) { return false; }
   }
 
+  function isTransientVerificationField(name){
+    return /^(?:cf-turnstile-response|turnstileToken)$/i.test(name);
+  }
+
   function serializeDraft(form){
     var values = {};
     Array.prototype.forEach.call(form.elements || [], function(field){
-      if(!field.name || field.name === 'website' || field.type === 'file' || field.type === 'submit' || field.type === 'button') return;
+      if(!field.name || isTransientVerificationField(field.name) || field.name === 'website' || field.type === 'file' || field.type === 'submit' || field.type === 'button') return;
       if(field.type === 'checkbox' || field.type === 'radio'){
         if(!values[field.name]) values[field.name] = [];
         if(field.checked) values[field.name].push(field.value);
@@ -77,6 +81,7 @@ window.BANHALMI_CONFIG = Object.assign({}, window.BANHALMI_CONFIG || {}, {
     var values;
     try { values = JSON.parse(raw); } catch(e) { return; }
     Object.keys(values || {}).forEach(function(name){
+      if (isTransientVerificationField(name)) return;
       var fields = form.querySelectorAll('[name="' + CSS.escape(name) + '"]');
       Array.prototype.forEach.call(fields, function(field){
         var value = values[name];
@@ -108,7 +113,7 @@ window.BANHALMI_CONFIG = Object.assign({}, window.BANHALMI_CONFIG || {}, {
         date:'Please choose a future date.',
         sending:'Sending…',
         sent:'Thank you. Your request has been sent.',
-        failed:'The request could not be sent. Please try again or email hello@norbertbanhalmi.com.'
+        failed:'The request could not be sent. Please try again or use the contact options on this page.'
       },
       hu: {
         invalid:'Kérem, ellenőrizze a kiemelt mezőket.',
@@ -119,7 +124,7 @@ window.BANHALMI_CONFIG = Object.assign({}, window.BANHALMI_CONFIG || {}, {
         date:'Kérem, jövőbeli dátumot válasszon.',
         sending:'Küldés…',
         sent:'Köszönöm. Az ajánlatkérése megérkezett.',
-        failed:'Az ajánlatkérés nem küldhető el. Próbálja újra, vagy írjon a hello@norbertbanhalmi.com címre.'
+        failed:'Az ajánlatkérés nem küldhető el. Próbálja újra, vagy válasszon másik elérhetőséget az oldalon.'
       },
       de: {
         invalid:'Bitte prüfen Sie die markierten Felder.',
@@ -130,7 +135,7 @@ window.BANHALMI_CONFIG = Object.assign({}, window.BANHALMI_CONFIG || {}, {
         date:'Bitte wählen Sie ein zukünftiges Datum.',
         sending:'Wird gesendet…',
         sent:'Vielen Dank. Ihre Anfrage wurde gesendet.',
-        failed:'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an hello@norbertbanhalmi.com.'
+        failed:'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder nutzen Sie eine andere Kontaktmöglichkeit auf dieser Seite.'
       }
     };
     return messages[lang][key];

@@ -495,7 +495,6 @@
     var payload = {
       language: lang,
       pageUrl: window.location.href,
-      turnstileToken: readField(form, 'cf-turnstile-response'),
       formType: 'quote',
       payloadVersion: 'banhalmi-quote-v5-full-audit',
       formTitle: ql.formTitle,
@@ -646,7 +645,7 @@
     var data = new FormData(form);
     var payload = { language: form.getAttribute('data-lang') || document.documentElement.lang || 'en', pageUrl: window.location.href, payloadVersion: 'banhalmi-contact-v2', formType: form.getAttribute('data-form-kind') || 'contact', formTitle: form.getAttribute('data-form-title') || 'BANHALMI contact form', category: form.getAttribute('data-form-kind') === 'contact'? 'Contact': '' };
     data.forEach(function (value, key) {
-      if (key === 'website' || key.indexOf('production_') === 0) return;
+      if (key === 'website' || key.indexOf('production_') === 0 || /^(?:cf-turnstile-response|turnstileToken)$/i.test(key)) return;
       payload[key] = value;
     });
     payload.privacyAcknowledged =!!form.querySelector('[name="privacy_acknowledged"]:checked');
@@ -858,10 +857,10 @@
         openMailFallback();
         showNote(message('error'), true);
       }
-      function submitVerified() {
+      function submitVerified(turnstileResponse) {
         return fetch(endpoint, {
           method: "POST",
-          body: JSON.stringify(payload),
+          body: JSON.stringify(Object.assign({}, payload, { 'cf-turnstile-response': turnstileResponse })),
           headers: { "Content-Type": "text/plain;charset=utf-8", "Accept": "application/json,text/plain,*/*" },
           mode: "cors",
           credentials: "omit",
@@ -929,10 +928,20 @@
           });
         } catch (error) {}
       }
-      setSubmitBusy(true);
-      if (endpoint && window.fetch) {
+      var verification = window.BANHALMI_FORM_VERIFICATION;
+      if (endpoint && window.fetch && verification) {
         submissionPending = true;
-        submitVerified().then(function(data){
+        setSubmitBusy(true);
+        if (note) {
+          note.hidden = false;
+          note.dataset.state = 'verifying';
+          note.textContent = verification.message(form, false);
+        }
+        verification.token(form, endpoint).catch(function () {
+          var error = new Error('Verification not completed');
+          error.isVerification = true;
+          throw error;
+        }).then(submitVerified).then(function(data){
           // A contact HTTP 200 alone is not proof that the team received the enquiry.
           // Do not show success, reset fields or count a lead for unverified delivery.
           if (!isQuote && (!data || data.ok !== true || data.adminEmailSent !== true || data.unverified === true)) {
@@ -948,12 +957,13 @@
           if (isQuote) trackVerifiedQuoteLead();
           else trackVerifiedContactLead(data);
           form.reset();
-          if (window.turnstile) { try { window.turnstile.reset(); } catch (e) {} }
           if (isQuote && window.BANHALMI_QUOTE && typeof window.BANHALMI_QUOTE.paint === 'function') { window.BANHALMI_QUOTE.paint(form); updateProjectSummary(form); }
         }).catch(function(error){
-          if (window.turnstile) { try { window.turnstile.reset(); } catch (e) {} }
           var text = String(error && error.message || '');
-          if (/configuration|WORKER_SHARED_SECRET|gateway/i.test(text)) {
+          var code = error && error.payload && error.payload.code || '';
+          if ((error && error.isVerification) || /^turnstile_(required|failed|unavailable)$/.test(code)) {
+            showNote(verification.message(form, true), true);
+          } else if (/configuration|WORKER_SHARED_SECRET|gateway/i.test(text)) {
             var lang = form.getAttribute('data-lang') || document.documentElement.lang || 'en';
             var key = lang.indexOf('hu') === 0? 'hu': lang.indexOf('de') === 0? 'de': 'en';
             var configCopy = {
@@ -968,7 +978,7 @@
           submissionPending = false;
         });
       } else {
-        fallbackMailto();
+        showNote(message('error'), true);
       }
     });
   });
