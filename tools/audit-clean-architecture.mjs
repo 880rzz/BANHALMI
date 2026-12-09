@@ -73,8 +73,9 @@ if (exists('assets/js/main.js')) {
   const contactContracts = [
     ['contact selector', 'document.querySelectorAll("[data-contact-form]")'],
     ['shared endpoint lookup', 'config.formEndpoint'],
-    ['verified POST', 'function submitVerified()'],
-    ['JSON payload', 'JSON.stringify(payload)'],
+    ['verified POST', 'function submitVerified(turnstileResponse)'],
+    ['challenge before delivery', '.then(submitVerified)'],
+    ['request-only verification payload', "JSON.stringify(Object.assign({}, payload, { 'cf-turnstile-response': turnstileResponse }))"],
     ['mail fallback', 'openMailFallback()']
   ];
   for (const [name, token] of contactContracts) if (!runtime.includes(token)) fail.push(`contact runtime: ${name} contract missing`);
@@ -91,7 +92,7 @@ for (const p of ['contact/index.html', 'hu/kapcsolat/index.html', 'de-at/kontakt
     if (!/data-contact-form/i.test(h)) fail.push(`${p}: contact submission selector missing`);
     if (!/data-form-kind=["']contact["']/i.test(h)) fail.push(`${p}: contact form-kind contract missing`);
     if (!/name=["']website["']/i.test(h)) fail.push(`${p}: honeypot field missing`);
-    if (!/assets\/js\/site-config\.js/i.test(h) || !/assets\/js\/main\.js/i.test(h)) fail.push(`${p}: form runtime scripts missing`);
+    if (!/assets\/js\/site-config\.js/i.test(h) || !/assets\/js\/main\.js/i.test(h) || !/assets\/js\/form-turnstile\.js/i.test(h)) fail.push(`${p}: form runtime scripts missing`);
   }
 }
 

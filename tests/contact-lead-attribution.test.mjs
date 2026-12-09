@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 // Source-level and isolated execution checks. Never contact the live gateway.
 const source = readFileSync(new URL('../assets/js/main.js', import.meta.url), 'utf8');
 const start = source.indexOf('function trackVerifiedContactLead(data)');
-const end = source.indexOf('setSubmitBusy(true);', start);
+const end = source.indexOf('\n      var verification = window.BANHALMI_FORM_VERIFICATION;', start);
 assert.ok(start > 0 && end > start, 'Verified contact analytics helper is present');
 const tracker = source.slice(start, end);
 assert.match(tracker, /data\.ok !== true \|\| data\.adminEmailSent !== true/);

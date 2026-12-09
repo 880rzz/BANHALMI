@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm';
 
 const source = readFileSync('assets/js/main.js', 'utf8');
 const start = source.indexOf('function trackVerifiedQuoteLead()');
-const end = source.indexOf('\n      setSubmitBusy(true);', start);
+const end = source.indexOf('\n      var verification = window.BANHALMI_FORM_VERIFICATION;', start);
 assert.ok(start > 0 && end > start, 'exact verified-delivery lead tracker is present');
 const tracker = source.slice(start, end);
 assert.ok(tracker.includes("window.gtag('event', 'generate_lead'"));
