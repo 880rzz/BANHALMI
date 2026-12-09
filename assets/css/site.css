@@ -3257,7 +3257,6 @@ html[lang^="hu"] .quote-total{font-variant-numeric:tabular-nums;font-size:clamp(
 .site-footer .footer-accordion summary:hover,
 .site-footer .footer-accordion summary:focus-visible{color:#fff;}
 .site-footer .footer-bottom{color:#AEB4C2;}
-.site-footer .footer-bottom a,
 .site-footer .footer-bottom button{color:#D2D2D7;}
 .site-footer .footer-bottom a:hover,
 .site-footer .footer-bottom a:focus-visible,
@@ -3496,7 +3495,7 @@ html body main .service-evidence-ssr .event-ref-prose a:focus-visible{color:var(
   text-wrap:balance;
 }
 .site-footer .banhalmi-ecosystem a:last-child{border-right:0}
-.site-footer .banhalmi-ecosystem a[aria-current="page"]{color:#fff;opacity:1;font-weight:600}
+.site-footer .banhalmi-ecosystem a[aria-current="page"]{opacity:1;font-weight:600}
 .site-footer .banhalmi-ecosystem a:hover,
 .site-footer .banhalmi-ecosystem a:focus-visible{color:#fff;opacity:1}
 @media(max-width:640px){
@@ -4229,17 +4228,16 @@ html body .site-footer .footer-accordion li{margin:0;}
 html body .site-footer .footer-accordion li>a{display:inline-flex;align-items:baseline;min-height:30px;padding-block:2px;font-size:.82rem;line-height:1.3;white-space:nowrap;}
 html body .site-footer .footer-accordion li>a::before{display:inline-block;content:"•";flex:0 0 auto;margin-right:.5em;color:var(--gold);line-height:inherit;}
 html body .site-footer .footer-heading,
-html body .site-footer .footer-studio-link{color:#F5F5F7;font-weight:650;}
+html body .site-footer .footer-studio-link{font-weight:650;}
 html body .site-footer .footer-heading{margin:0 0 14px;font-size:.84rem;line-height:1.2;letter-spacing:.02em;text-transform:uppercase;}
 html body .site-footer .footer-contact-list{margin:0;padding:0;}
 html body .site-footer .footer-contact-list .footer-studio{display:grid;gap:4px;margin:0;padding:0 0 13px;}
 html body .site-footer .footer-contact-list .footer-studio+.footer-studio{padding:13px 0;border-top:1px solid rgba(245,245,247,.16);}
 html body .site-footer .footer-contact-list .footer-address{display:block;color:#AEB4C2;font-size:.8rem;line-height:1.42;}
-html body .site-footer .footer-contact-list :is(.footer-phone,.footer-whatsapp){display:inline-flex;align-items:center;min-height:28px;width:max-content;color:#F5F5F7;font-size:.82rem;line-height:1.25;}
+html body .site-footer .footer-contact-list :is(.footer-phone,.footer-whatsapp){display:inline-flex;align-items:center;min-height:28px;width:max-content;font-size:.82rem;line-height:1.25;}
 html body .site-footer .footer-contact-list .footer-whatsapp{color:var(--gold);}
 html body .site-footer .footer-contact-actions{display:grid;gap:2px;margin-top:4px;padding-top:12px;border-top:1px solid rgba(245,245,247,.16);}
 html body .site-footer .footer-contact-actions a{min-height:28px;width:max-content;font-size:.82rem;line-height:1.25;}
-html body .site-footer .footer-contact-actions a:first-child{color:#F5F5F7;}
 html body .site-footer .footer-legal-list{min-width:225px;}
 html body .site-footer .footer-legal-list li{grid-template-columns:58px minmax(0,1fr);column-gap:10px;align-items:start;margin-bottom:8px;}
 html body .site-footer .footer-legal-list li>*{min-width:0;line-height:1.35;}
@@ -6101,14 +6099,15 @@ html body .site-footer .footer-accordion ul{display:grid;row-gap:6px;}
 html body .site-footer details.footer-accordion:not([open])>ul{display:none;block-size:0;min-block-size:0;max-block-size:0;margin:0;padding:0;overflow:hidden;visibility:hidden;}
 html body .site-footer details.footer-accordion[open]>ul{display:grid;block-size:auto;min-block-size:0;max-block-size:none;overflow:visible;visibility:visible;}
 
-html body .site-footer a{
+html body .site-footer a,
+html body .site-footer a:visited{
   min-inline-size:0;
-  color:#9fa7b3;
+  color:#aeb4c2;
   text-decoration:none;
   overflow-wrap:break-word;
   word-break:normal;
 }
-html body .site-footer a:hover{color:#fff;}
+html body .site-footer a:is(:hover,:focus-visible){color:#fff;}
 html body .site-footer .footer-accordion li>a{
   display:block;
   inline-size:100%;
@@ -6183,10 +6182,7 @@ html body .site-footer .footer-contact-actions a{
   font-size:.79rem;
   line-height:1.35;
 }
-html body .site-footer .footer-contact-actions a:first-child{
-  color:#fff;
-  font-weight:650;
-}
+
 
 html body .site-footer .footer-legal-list{
   display:grid;
@@ -6288,7 +6284,6 @@ html body .site-footer .banhalmi-ecosystem a{
   align-items:center;
   justify-content:center;
   padding:10px 12px;
-  color:#aeb4bd;
   font-size:.77rem;
   text-align:center;
 }
@@ -6301,7 +6296,7 @@ html body .site-footer .banhalmi-ecosystem a+a::before{
   width:1px;
   background:rgba(255,255,255,.10);
 }
-html body .site-footer .banhalmi-ecosystem a:hover{color:#fff;}
+
 
 @media (min-width:1180px){
   html body .site-footer .footer-grid>details.footer-accordion:nth-of-type(1){grid-column:4 / span 3;}
@@ -7729,10 +7724,13 @@ html body button[data-contact-reveal]{
   border:0;
   color:inherit;
   font:inherit;
+  font-size:.80rem;
+  font-style:italic;
+  font-weight:400;
+  line-height:1.35;
   padding:0;
   text-align:start;
-  text-decoration:underline;
-  text-underline-offset:.18em;
+  text-decoration:none;
   cursor:pointer;
   min-block-size:44px;
   min-inline-size:44px;
@@ -7749,30 +7747,39 @@ html body .site-footer .footer-contact-disclosure>summary{
   display:flex;
   align-items:center;
   gap:.35em;
-  color:#F5F5F7;
-  font-size:.82rem;
+  color:#aeb4c2;
+  font-size:.80rem;
+  font-style:italic;
+  font-weight:400;
   line-height:1.25;
   min-block-size:44px;
   cursor:pointer;
   list-style:none;
-  text-decoration:underline;
-  text-underline-offset:.18em;
+  text-decoration:none;
   overflow-wrap:anywhere;
 }
-html body .site-footer .footer-contact-disclosure>summary::before{
-  content:"";
-  display:inline-block;
-  inline-size:.45em;
-  block-size:.45em;
-  border-inline-end:1px solid currentColor;
-  border-block-end:1px solid currentColor;
-  transform:rotate(-45deg);
-  flex:none;
-}
-html body .site-footer .footer-contact-disclosure[open]>summary::before{transform:rotate(45deg);}
+html body .site-footer .footer-contact-disclosure>summary::-webkit-details-marker{display:none;}
 html body button[data-contact-reveal]:focus-visible,
 html body .site-footer .footer-contact-disclosure>summary:focus-visible{
   outline:2px solid currentColor;
   outline-offset:3px;
   border-radius:4px;
 }
+
+/* Always identify the verification step before submission; load the provider on a valid send only. */
+.form-robot-check{
+  display:block;
+  inline-size:100%;
+  max-inline-size:100%;
+  box-sizing:border-box;
+  margin-block:12px;
+  padding:10px 12px;
+  border:1px solid #d5d8de;
+  border-radius:8px;
+  color:#303640;
+  background:#f7f7f9;
+  font-size:.84rem;
+  line-height:1.4;
+}
+.form-robot-check strong,.form-robot-check span{display:block;}
+.form-robot-check [data-form-verification]{margin-block-start:8px;}
