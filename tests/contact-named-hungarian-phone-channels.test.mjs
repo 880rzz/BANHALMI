@@ -13,6 +13,19 @@ const people={
 };
 for(const [path,labels] of Object.entries(locales)){
  const html=readFileSync(path,'utf8');
+ const concealedPhones = [...html.matchAll(/<button\b[^>]*data-contact-reveal="phone"[^>]*>([^<]*)<\/button><template data-contact-target><a\b[^>]*href="tel:(\+(?:43|36)\d+)"[^>]*>/g)];
+ assert.equal(concealedPhones.length,10,path+': all ten inline phone controls keep inert linked targets');
+ for(const [,label,number] of concealedPhones){
+   assert.equal(label.match(/^\+(?:43|36)(?= · )/)?.[0],number.slice(0,3),path+': prefix must match the revealed telephone');
+   assert.equal(label.replace(number.slice(0,3),'').match(/\d/g),null,path+': no other phone digit before reveal');
+ }
+ for(const prefix of ['+43','+36']) assert.ok(concealedPhones.some(([,label])=>label.startsWith(prefix)),path+': missing '+prefix);
+ const footerDisclosures=[...html.matchAll(/<details class="footer-contact-disclosure" data-contact-disclosure="phone"><summary>([^<]*)<\/summary><a\b[^>]*href="tel:(\+(?:43|36)\d+)"/g)];
+ assert.equal(footerDisclosures.length,2,path+': both footer phone summaries must remain natively collapsible');
+ for(const [,label,number] of footerDisclosures)assert.equal(label.match(/^\+(?:43|36)(?= · )/)?.[0],number.slice(0,3),path+': footer prefix differs from its link');
+ const emailControls=[...html.matchAll(/<button\b[^>]*data-contact-reveal="email"[^>]*>([^<]*)<\/button><template data-contact-target><a\b[^>]*href="mailto:/g)];
+ assert.equal(emailControls.length,2,path+': both profile email addresses remain inert initially');
+ for(const [,label] of emailControls)assert.ok(!label.includes('@'),path+': email must never be shown in a reveal label');
  const regions=[...html.matchAll(/<div class="contact-profile-contact" aria-label="([^"]+)">([\s\S]*?)<\/div>/g)];
  assert.equal(regions.length,2,path+': exactly two contact profiles');
  for(const [i,who] of ['norbert','viko'].entries()){

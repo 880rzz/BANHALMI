@@ -7759,10 +7759,10 @@ html body button[data-contact-reveal]{
   border:0;
   color:inherit;
   font:inherit;
-  font-size:.80rem;
+  font-size:inherit;
   font-style:italic;
   font-weight:400;
-  line-height:1.35;
+  line-height:inherit;
   padding:0;
   text-align:start;
   text-decoration:none;
@@ -7783,10 +7783,10 @@ html body .site-footer .footer-contact-disclosure>summary{
   align-items:center;
   gap:.35em;
   color:#aeb4c2;
-  font-size:.80rem;
+  font-size:inherit;
   font-style:italic;
   font-weight:400;
-  line-height:1.25;
+  line-height:inherit;
   min-block-size:44px;
   cursor:pointer;
   list-style:none;
