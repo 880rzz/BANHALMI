@@ -5,7 +5,7 @@ const endpoint = '**/api/banhalmi-form';
 export async function mockTurnstile(page) {
   await page.route(endpoint, route => {
     if (route.request().method() !== 'GET') return route.abort();
-    return route.fulfill({ json: { turnstile: { ready: true, required: false, siteKey: 'not-a-real-sitekey', action: 'banhalmi_form' } } });
+    return route.fulfill({ json: { turnstile: { ready: true, required: true, siteKey: 'not-a-real-sitekey', action: 'banhalmi_form' } } });
   });
   await page.route('https://challenges.cloudflare.com/turnstile/**', route => route.fulfill({
     contentType: 'application/javascript',

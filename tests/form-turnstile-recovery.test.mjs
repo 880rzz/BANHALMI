@@ -8,7 +8,8 @@ const source = readFileSync(new URL('../assets/js/form-turnstile.js', import.met
 function fixture(sequence, options = {}) {
   const calls = { render: 0, execute: 0, reset: 0, remove: 0, detached: 0 };
   const host = { setAttribute() {}, remove() { calls.detached++; } };
-  const form = { dataset: { lang: 'hu' }, querySelector() { return { appendChild() {} }; } };
+  const panel = { hidden: false, appendChild() {} };
+  const form = { dataset: { lang: 'hu' }, querySelector() { return panel; } };
   let widget;
   let alive = true;
   const window = {
@@ -29,12 +30,12 @@ function fixture(sequence, options = {}) {
     window, AbortController,
     document: { documentElement: { lang: 'hu' }, createElement() { return host; } },
     fetch: async () => ({ ok: !options.configFails, json: async () => ({
-      turnstile: { ready: true, siteKey: 'fixture-only', action: 'banhalmi_form' }
+      turnstile: options.invalidMode ? { ready: true, action: 'banhalmi_form' } : { ready: options.required !== false, required: options.required !== false, siteKey: 'fixture-only', action: 'banhalmi_form' }
     }) }),
     setTimeout: (callback, delay) => setTimeout(callback, delay === 1200 ? 0 : delay),
     clearTimeout,
   });
-  return { calls, form, api: window.BANHALMI_FORM_VERIFICATION, settings: () => widget, alive: () => alive };
+  return { calls, form, panel, api: window.BANHALMI_FORM_VERIFICATION, settings: () => widget, alive: () => alive };
 }
 
 test('retries one documented iframe load error and still returns only a widget token', async () => {
@@ -67,5 +68,21 @@ test('an unauthorized hostname or a rejected challenge is never retried', async 
 test('unavailable gateway config never starts the widget', async () => {
   const { calls, form, api } = fixture([], { configFails: true });
   await assert.rejects(api.token(form, '/fixture'), { code: 'CONFIG' });
+  assert.equal(calls.render, 0);
+});
+
+test('explicit operator-off mode hides the inactive panel and does not render a widget', async () => {
+  const { calls, form, panel, api } = fixture([], { required: false });
+  const result = await api.token(form, '/fixture');
+  assert.equal(result, undefined);
+  assert.equal(JSON.stringify({ 'cf-turnstile-response': result }), '{}');
+  assert.equal(panel.hidden, true);
+  assert.equal(calls.render, 0);
+});
+
+test('missing mode is not interpreted as disabled', async () => {
+  const { calls, form, panel, api } = fixture([], { invalidMode: true });
+  await assert.rejects(api.token(form, '/fixture'), { code: 'CONFIG' });
+  assert.equal(panel.hidden, false);
   assert.equal(calls.render, 0);
 });
