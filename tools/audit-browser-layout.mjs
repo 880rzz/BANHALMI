@@ -15,28 +15,29 @@ function discover(){if(!fs.existsSync(siteDir))throw new Error(`AUDIT_SITE_DIR m
 const envPaths=(process.env.AUDIT_PATHS||'').split(',').map(s=>s.trim()).filter(Boolean);const paths=envPaths.length?envPaths:discover();summary.pages=paths.length;
 const browser=await chromium.launch({headless:true});
 for(const width of widths){const context=await browser.newContext({viewport:{width,height:width<=430?900:1000},deviceScaleFactor:1});for(const pathname of paths){summary.renders++;const page=await context.newPage();const jsErrors=[];page.on('pageerror',e=>jsErrors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!/favicon|analytics|googletagmanager/i.test(m.text()))jsErrors.push(`console: ${m.text()}`)});let response=null;try{response=await page.goto(new URL(pathname,base).href,{waitUntil:'domcontentloaded',timeout:30000})}catch(e){failures.push(`${width}px ${pathname}: navigation failed ${e.message}`);await page.close();continue}if(!response||!response.ok())failures.push(`${width}px ${pathname}: HTTP ${response?.status()??'no response'}`);await page.waitForTimeout(220);
-// Assert both disclosure implementations at real browser entry points.
+// Use a separate tab so the keyboard probe does not scroll the measurements.
 if ([390,1440].includes(width) && ['/contact/','/hu/kapcsolat/','/de-at/kontakt/'].includes(pathname)) {
-  const footer = page.locator('footer details[data-contact-disclosure="phone"]').first();
-  const summary = footer.locator('summary');
-  const footerLink = footer.locator('a[href^="tel:"]');
-  const button = page.locator('main button[data-contact-reveal="email"]').first();
-  if (await footerLink.isVisible() || !await button.isVisible() ||
-      await page.locator('main a[href^="mailto:"], main a[href^="tel:"]').count())
-    failures.push(`${width}px ${pathname}: direct contacts must start concealed`);
-  if (await summary.count() && await button.count()) {
-    await summary.press('Enter');
-    if (!await footerLink.isVisible()) failures.push(`${width}px ${pathname}: footer phone cannot be revealed from keyboard`);
-    await summary.press('Space');
-    if (await footerLink.isVisible()) failures.push(`${width}px ${pathname}: footer phone did not close`);
-    await button.press('Enter');
-    const email = page.locator('main a[href^="mailto:"]');
-    if (!await email.isVisible() || !await email.evaluate(link => document.activeElement === link))
-      failures.push(`${width}px ${pathname}: email reveal did not focus action`);
-    // Reset document so the rest of the audit measures default geometry.
-    await page.reload({waitUntil:'domcontentloaded'});
-    await page.evaluate(() => window.scrollTo({top:0, left:0, behavior:'instant'}));
-  }
+  const probe = await context.newPage();
+  try {
+    await probe.goto(new URL(pathname,base).href,{waitUntil:'domcontentloaded'});
+    const footer = probe.locator('footer details[data-contact-disclosure="phone"]').first();
+    const summary = footer.locator('summary');
+    const footerLink = footer.locator('a[href^="tel:"]');
+    const button = probe.locator('main button[data-contact-reveal="email"]').first();
+    if (await footerLink.isVisible() || !await button.isVisible() ||
+        await probe.locator('main a[href^="mailto:"], main a[href^="tel:"]').count())
+      failures.push(`${width}px ${pathname}: direct contacts must start concealed`);
+    if (await summary.count() && await button.count()) {
+      await summary.press('Enter');
+      if (!await footerLink.isVisible()) failures.push(`${width}px ${pathname}: footer phone cannot be revealed from keyboard`);
+      await summary.press('Space');
+      if (await footerLink.isVisible()) failures.push(`${width}px ${pathname}: footer phone did not close`);
+      await button.press('Enter');
+      const email = probe.locator('main a[href^="mailto:"]');
+      if (!await email.isVisible() || !await email.evaluate(link => document.activeElement === link))
+        failures.push(`${width}px ${pathname}: email reveal did not focus action`);
+    }
+  } finally { await probe.close(); }
 }
 const expectedFolds=new Map([
   ['/portrait/',6],['/de-at/portrait/',6],['/hu/portre/',6],
