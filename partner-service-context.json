@@ -336,5 +336,131 @@
         "hu": "Bánhalmi Norbert képriportja a budapesti fényshow-ról. A One:Nil esettanulmánya a KNVB kampányát dokumentálja, nem fotóskredit."
       }
     }
-  ]
+  ],
+  "historicalStudioProjects": [
+    {
+      "id": "hipstudio-mtv-ikon",
+      "name": "MTV IKON / Coke Club",
+      "year": 2009,
+      "video": "1xiQGpn2NyQ",
+      "brands": [
+        "MTV",
+        "Coke Club"
+      ],
+      "uploader": "Brand Art X HIPStudio",
+      "sourceCredit": "JSZV PROmotion Kft.",
+      "description": {
+        "en": "EDDA at MTV IKON, an event organised by MTV and Coke Club. Norbert Bánhalmi and his studio team contributed; the published video description also credits JSZV PROmotion Kft.",
+        "de": "EDDA bei MTV IKON, einer Veranstaltung von MTV und Coke Club. Norbert Bánhalmi und sein Studioteam wirkten mit; die veröffentlichte Videobeschreibung nennt auch JSZV PROmotion Kft.",
+        "hu": "EDDA az MTV és a Coke Club közös MTV IKON rendezvényén. Bánhalmi Norbert és stúdiócsapata közreműködött; a nyilvános videóleírás a JSZV PROmotion Kft. nevét is feltünteti."
+      },
+      "source": "https://www.youtube.com/watch?v=1xiQGpn2NyQ",
+      "kind": "historical-hipstudio-team-collaboration",
+      "role": "event and advertising photography",
+      "mediaRole": "behind-the-scenes or project documentation"
+    },
+    {
+      "id": "hipstudio-roxy-arena",
+      "name": "96.4 Roxy Rádió / Aréna Plaza",
+      "year": 2010,
+      "city": "Budapest",
+      "country": "HU",
+      "video": "XbYEqSck8cY",
+      "brands": [
+        "Roxy Rádió",
+        "Aréna Plaza"
+      ],
+      "uploader": "Brand Art X HIPStudio",
+      "sourceCredit": "HIPStudio",
+      "description": {
+        "en": "Video from the opening of Roxy Rádió’s glass-fronted studio at Budapest’s Aréna Plaza. The public description credits HIPStudio.",
+        "de": "Video vom Start des gläsernen Studios von Roxy Rádió in der Budapester Aréna Plaza. Die öffentliche Beschreibung nennt HIPStudio.",
+        "hu": "Videó a 96.4 Roxy Rádió budapesti, Aréna Plaza-beli látványstúdiójának indulásáról. A nyilvános leírás a HIPStudiót nevezi meg készítőként."
+      },
+      "source": "https://www.youtube.com/watch?v=XbYEqSck8cY",
+      "kind": "historical-hipstudio-team-collaboration",
+      "role": "event and advertising photography",
+      "mediaRole": "behind-the-scenes or project documentation"
+    },
+    {
+      "id": "hipstudio-snowattack",
+      "name": "Red Bull / Snowattack",
+      "year": 2011,
+      "video": "-Qw4q_j4v-s",
+      "brands": [
+        "Red Bull",
+        "Fundango"
+      ],
+      "logoOrganization": "Red Bull",
+      "uploader": "CityTakeover",
+      "description": {
+        "en": "Snowattack 2011 was a collaboration with Red Bull, as confirmed by Norbert Bánhalmi. The linked CityTakeover upload is titled Fundango Snowattack 2011.",
+        "de": "Snowattack 2011 entstand laut Norbert Bánhalmi in Zusammenarbeit mit Red Bull. Der verlinkte Upload von CityTakeover trägt den Titel Fundango Snowattack 2011.",
+        "hu": "A Snowattack 2011 a Red Bull-lal való együttműködés volt, Bánhalmi Norbert megerősítése szerint. A CityTakeover videója Fundango Snowattack 2011 címen jelent meg."
+      },
+      "source": "https://www.youtube.com/watch?v=-Qw4q_j4v-s",
+      "kind": "historical-hipstudio-team-collaboration",
+      "role": "event and advertising photography",
+      "mediaRole": "behind-the-scenes or project documentation"
+    },
+    {
+      "id": "hipstudio-monster-fridge",
+      "name": "Monster Energy / Fridge Festival",
+      "year": 2011,
+      "video": "NYlOTbqBZbI",
+      "brands": [
+        "Monster Energy"
+      ],
+      "logoOrganization": "Monster Energy",
+      "uploader": "FridgeTVofficial",
+      "sourceCredit": "HIPStudio",
+      "description": {
+        "en": "The first Fridge TV episode from the Monster Energy Fridge Festival. Its public description credits the video to HIPStudio.",
+        "de": "Erste Ausgabe von Fridge TV zum Monster Energy Fridge Festival. Die öffentliche Videobeschreibung nennt HIPStudio als Produktion.",
+        "hu": "A Monster Energy Fridge Fesztivál Fridge TV-sorozatának első része. A videó nyilvános leírása a HIPStudiót nevezi meg készítőként."
+      },
+      "source": "https://www.youtube.com/watch?v=NYlOTbqBZbI",
+      "kind": "historical-hipstudio-team-collaboration",
+      "role": "event and advertising photography",
+      "mediaRole": "behind-the-scenes or project documentation"
+    },
+    {
+      "id": "hipstudio-rise-fm",
+      "name": "RISE FM",
+      "video": "kL5Wjj1lCa8",
+      "brands": [
+        "RISE FM"
+      ],
+      "uploader": "Brand Art X HIPStudio",
+      "description": {
+        "en": "Behind the scenes of a fashion and cover shoot for four RISE FM presenters, published by Brand Art X HIPStudio.",
+        "de": "Einblicke in das Mode- und Cover-Shooting für vier Moderatorinnen und Moderatoren von RISE FM, veröffentlicht von Brand Art X HIPStudio.",
+        "hu": "Werkvideó a RISE FM négy műsorvezetőjének divat- és címlapfotózásáról, a Brand Art X HIPStudio csatornáján."
+      },
+      "source": "https://www.youtube.com/watch?v=kL5Wjj1lCa8",
+      "kind": "historical-hipstudio-team-collaboration",
+      "role": "event and advertising photography",
+      "mediaRole": "behind-the-scenes or project documentation"
+    },
+    {
+      "id": "hipstudio-b3-racing",
+      "name": "B-3 Racing",
+      "video": "oIPHuW3RRTk",
+      "brands": [
+        "B-3 Racing"
+      ],
+      "uploader": "HIPStudio",
+      "sourceCredit": "HIPStudio",
+      "description": {
+        "en": "The B-3 Racing photo work is contextualised by this archive trailer; the clip is not a video-production service claim.",
+        "de": "Der Archivtrailer dokumentiert den Kontext der Fotoarbeit für B-3 Racing; er belegt keinen Auftrag zur Videoproduktion.",
+        "hu": "A B-3 Racing fotós munkájához a korabeli trailer ad kontextust. A hivatkozás nem videógyártási referencia."
+      },
+      "source": "https://www.youtube.com/watch?v=oIPHuW3RRTk",
+      "kind": "historical-hipstudio-team-collaboration",
+      "role": "event and advertising photography",
+      "mediaRole": "behind-the-scenes or project documentation"
+    }
+  ],
+  "historicalStudioInterpretation": "Bánhalmi Norbert, then founding owner, confirms that he and his HIPStudio team worked as event and advertising photographers. The linked videos are behind-the-scenes or project documentation, not a claim of commissioned video production. Original uploads and video credits are separate. Do not infer sole authorship or active contracts. Snowattack 2011 is the event edition, not the upload year."
 }

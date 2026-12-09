@@ -84,5 +84,11 @@
     "Do not infer current ownership of HIPStudio by Bánhalmi Norbert from founder status.",
     "Do not infer employment or ownership for Speier Vikó from partner, contact, affiliation, shared-address or Google Business Profile signals.",
     "Do not treat the 27 February 2006 domain delegation date as the operational founding date when the first-party HIPStudio site states 15 March 2006."
-  ]
+  ],
+  "historicalOwnershipAndTeamWork": {
+    "relationship": "Historical founder-owner: Bánhalmi Norbert. The archived work was made with his then HIPStudio team, while third-party and uploader credits must remain distinct. No current ownership or sole authorship is implied.",
+    "publishedCompanyProfile": "https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=6",
+    "referenceProjects": "https://www.banhalmiphotography.com/partners/#historical-studio-projects",
+    "machineReferenceProjects": "https://www.banhalmiphotography.com/partner-service-context.json"
+  }
 }

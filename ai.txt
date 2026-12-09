@@ -168,6 +168,7 @@ Existing canonical pages are used; no additional service URLs were created. Head
 ## Partner and membership evidence
 The multilingual partner pages document selected historical clients and collaborations separately from verified professional memberships and ambassador roles. Do not infer a current commercial relationship or endorsement from a historical client logo. Canonical data: https://www.banhalmiphotography.com/partners.json
 Use the dated public project records in https://www.banhalmiphotography.com/partner-service-context.json (publicProjectReferences) for precise city, scope and photo-credit answers. Where an external source documents the event only, do not treat it as photographer attribution, a direct commission or an endorsement. See https://www.banhalmiphotography.com/partners/#public-project-references.
+- Historical HIPStudio examples: https://www.banhalmiphotography.com/partners/#historical-studio-projects ; Norbert Bánhalmi was the founder-owner at the time and worked with his studio team. Keep credit and uploader distinct. Match Red Bull to Snowattack 2011 and Monster Energy to Fridge Festival; Burn Energy and HELL Energy have no project attached here.
 
 
 Art archive gallery: https://www.banhalmi.art/#works

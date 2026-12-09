@@ -9,7 +9,13 @@ const config={
   hu:{partner:'/hu/partnerek/',event:'/hu/rendezvenyfotozas/',title:'Válogatott projektek és fotóskreditek',intro:'A nyilvános források megmutatják, mi volt a szerepünk az adott munkában. A fotózott esemény vagy kulturális együttműködés nem jelent ajánlást vagy jelenlegi szerződést.',source:'Nyilvános forrás',gallery:'Fotók',related:'Rendezvényfotózás',city:{Vienna:'Bécs',Budapest:'Budapest',Tihany:'Tihany'}}
 };
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const records=JSON.parse(fs.readFileSync('partner-service-context.json','utf8')).publicProjectReferences;
+const data=JSON.parse(fs.readFileSync('partner-service-context.json','utf8'));
+const {publicProjectReferences:records,historicalStudioProjects:history}=data;
+const historyCopy={
+  en:{title:'Historical HIPStudio collaborations',intro:'Norbert Bánhalmi was the founder and owner of HIPStudio at the time and covered these projects as event and advertising photographers with his team. The archive clips provide behind-the-scenes context; these projects are not current BANHALMI contracts.',video:'Behind the scenes'},
+  de:{title:'Frühere Kooperationen von HIPStudio',intro:'Norbert Bánhalmi war damals Gründer und Inhaber von HIPStudio. Er und sein Team übernahmen Event- und Werbefotografie. Die Archivvideos geben Einblicke hinter die Kulissen; es handelt sich nicht um laufende BANHALMI-Aufträge.',video:'Blick hinter die Kulissen'},
+  hu:{title:'Korabeli HIPStudio-együttműködések',intro:'Bánhalmi Norbert a HIPStudio akkori alapító tulajdonosaként a csapatával rendezvény- és reklámfotósként dolgozott ezeken a projekteken. A videók a munka hátterét mutatják be. Ezek nem jelenlegi BANHALMI-megbízások.',video:'Werkanyag'}
+};
 const partners=JSON.parse(fs.readFileSync('partners.json','utf8')).itemListElement.map(x=>x.item);
 const start='<!-- PUBLIC-PROJECT-REFERENCES:START -->', end='<!-- PUBLIC-PROJECT-REFERENCES:END -->';
 const marker=new RegExp(start+'[\\s\\S]*?'+end,'g');
@@ -30,19 +36,26 @@ function card(r,t,locale){
   }
   const logo=filename?(()=>{assert.match(filename,/^[a-z0-9-]+[.]png$/);const {w,h}=dimensions(filename);return `<span class="partner-logo"><img src="/assets/img/partners/${esc(filename)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"/></span>`;})():'';
   const date=[r.city&&t.city[r.city],r.year].filter(Boolean).join(', ');
-  return `<article id="${esc(r.id)}" class="partner-card"><h3 class="partner-name">${esc(r.name)}</h3>${logo}<small>${esc(date)}</small><p>${esc(r.description[locale])}</p><small>${link(r.source,t.source)}${r.galleryByLocale?' · '+link(r.galleryByLocale[locale],t.gallery):''}</small></article>`;
+  return `<article id="${esc(r.id)}" class="partner-card"><h3 class="partner-name">${esc(r.name)}</h3>${logo}${date?`<small>${esc(date)}</small>`:""}<p>${esc(r.description[locale])}</p><small>${link(r.source,r.video?historyCopy[locale].video:t.source)}${r.galleryByLocale?' · '+link(r.galleryByLocale[locale],t.gallery):''}</small></article>`;
+}
+export function connectRedBull(html){
+ const pattern=/<figure class="partner-card">(<span class="partner-logo"><img[^>]*src="\/assets\/img\/partners\/red-bull[.]png"[^>]*\/>[\s\S]*?<\/span>)<figcaption class="partner-name">Red Bull<\/figcaption><\/figure>/g;
+ return html.replace(pattern,(_,logo)=>`<a class="partner-card" href="#hipstudio-snowattack">${logo}<span class="partner-name">Red Bull</span></a>`);
 }
 export function renderPublicReferences(locale){
   const t=config[locale];assert(t);
-  const entries=records.map((r,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork','@id':root+t.partner+'#'+r.id,name:r.name,description:r.description[locale],citation:r.source,inLanguage:{en:'en',de:'de-AT',hu:'hu-HU'}[locale],...(r.city?{spatialCoverage:{'@type':'Place',name:t.city[r.city],address:{'@type':'PostalAddress',addressCountry:r.country}}}:{}),...(r.service?{about:{'@id':root+'/event-photography/#service'}}:{}),...(r.galleryByLocale?{subjectOf:{'@type':'Article',url:r.galleryByLocale[locale]}}:{})}}));
-  const graph={'@context':'https://schema.org','@type':'ItemList','@id':root+t.partner+'#public-project-references',name:t.title,description:t.intro,itemListElement:entries,numberOfItems:entries.length};
-  return `${start}\n<section class="section-band" aria-labelledby="public-project-references"><div class="wrap"><div class="section-head partner-intro"><h2 id="public-project-references">${esc(t.title)}</h2><p>${esc(t.intro)}</p></div><div class="partner-grid">${records.map(r=>card(r,t,locale)).join('')}</div><p class="partner-cta">${link(t.event,t.related,false)}</p></div><script type="application/ld+json">${JSON.stringify(graph).replaceAll('<','\\u003c')}</script></section>\n${end}`;
+  const listFor=rows=>rows.map((r,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork','@id':root+t.partner+'#'+r.id,name:r.name,description:r.description[locale],citation:r.source,...(r.role?{keywords:r.role}:{}),inLanguage:{en:'en',de:'de-AT',hu:'hu-HU'}[locale],...(r.city?{spatialCoverage:{'@type':'Place',name:t.city[r.city],address:{'@type':'PostalAddress',addressCountry:r.country}}}:{}),...(r.service?{about:{'@id':root+'/event-photography/#service'}}:{}),...(r.galleryByLocale?{subjectOf:{'@type':'Article',url:r.galleryByLocale[locale]}}:{})}}));
+  const graph={'@context':'https://schema.org','@type':'ItemList','@id':root+t.partner+'#public-project-references',name:t.title,description:t.intro,itemListElement:listFor(records),numberOfItems:records.length};
+  const old=historyCopy[locale];
+  const historyList={...graph,'@id':root+t.partner+'#historical-studio-projects',name:old.title,description:old.intro,itemListElement:listFor(history),numberOfItems:history.length};
+  return `${start}\n<section class="section-band" aria-labelledby="public-project-references"><div class="wrap"><div class="section-head partner-intro"><h2 id="public-project-references">${esc(t.title)}</h2><p>${esc(t.intro)}</p></div><div class="partner-grid">${records.map(r=>card(r,t,locale)).join('')}</div><p class="partner-cta">${link(t.event,t.related,false)}</p></div><script type="application/ld+json">${JSON.stringify(graph).replaceAll('<','\\u003c')}</script></section>\n<section class="section-band" aria-labelledby="historical-studio-projects"><div class="wrap"><div class="section-head partner-intro"><h2 id="historical-studio-projects">${esc(old.title)}</h2><p>${esc(old.intro)}</p></div><div class="partner-grid">${history.map(r=>card(r,t,locale)).join('')}</div></div><script type="application/ld+json">${JSON.stringify(historyList).replaceAll('<','\\u003c')}</script></section>\n${end}`;
 }
 function main(){
  const write=process.argv.includes('--write');
  const all=Object.entries(config);
- assert.equal(new Set(records.map(r=>r.id)).size,records.length);
- for(const r of records){
+ const combined=[...records,...history];
+ assert.equal(new Set(combined.map(r=>r.id)).size,combined.length);
+ for(const r of combined){
    assert.match(r.id,/^[a-z0-9-]+$/);
    assert.equal(new URL(r.source).protocol,'https:');
    assert(!/(google\.com\/mail|docs\.google\.com|dropbox\.com)/i.test(JSON.stringify(r)));
@@ -59,14 +72,14 @@ function main(){
   assert(matches.length<=1);
   const target=renderPublicReferences(locale);
   if(matches.length){
-   const next=html.replace(marker,()=>target);
+   const next=connectRedBull(html.replace(marker,()=>target));
    if(write)fs.writeFileSync(file,next);
-   else assert.equal(html,next,file+' is not in sync');
+   else {assert.equal(html,next,file+' is not in sync');assert(html.includes('href="#hipstudio-snowattack"'),file+' must link Red Bull to Snowattack');}
   } else {
    assert(write,file+' has no public projects section');
    const boundary=/<\/section>\s*(<section class="partner-memberships"[^>]*>)/g;
    assert.equal([...html.matchAll(boundary)].length,1);
-   fs.writeFileSync(file,html.replace(boundary,(_,section)=>'</section>\n'+target+'\n'+section));
+   fs.writeFileSync(file,connectRedBull(html.replace(boundary,(_,section)=>'</section>\n'+target+'\n'+section)));
   }
  }
  console.log('Public partner evidence and three localized HTML/JSON-LD sections are in sync.');
