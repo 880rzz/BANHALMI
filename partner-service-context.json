@@ -1,7 +1,7 @@
 {
   "documentType": "partner-service-and-institutional-context",
   "schemaVersion": "2026-09-07-v3-current-role-semantics",
-  "dateModified": "2026-09-07T19:25:00+02:00",
+  "dateModified": "2026-12-09",
   "provider": {
     "@id": "https://www.banhalmiphotography.com/#organization",
     "name": "BANHALMI",
@@ -229,5 +229,100 @@
     "https://www.hipstudio.hu/kapcsolat",
     "https://www.regegaleria.hu/",
     "https://www.vipach.at/kapcsolat/impresszum"
+  ],
+  "publicProjectReferences": [
+    {
+      "id": "amcham-empowerus",
+      "name": "AmCham Austria",
+      "kind": "published-event-photography",
+      "year": 2026,
+      "city": "Vienna",
+      "country": "AT",
+      "logoOrganization": "AmCham Austria",
+      "service": "event",
+      "source": "https://www.report.at/markt/amerikanische-handelskammer-start-von-talente-programm",
+      "description": {
+        "en": "EmpowerUs season launch in Vienna. REPORT credits BANHALMI Photography for the published group photograph.",
+        "de": "Auftakt der EmpowerUs-Saison in Wien. REPORT nennt BANHALMI Photography als Urheber des veröffentlichten Gruppenfotos.",
+        "hu": "Az EmpowerUs évadnyitója Bécsben. A REPORT a közölt csoportképet a BANHALMI Photography nevével jelöli."
+      }
+    },
+    {
+      "id": "samsung-olympus-the-frame",
+      "name": "Samsung × Olympus",
+      "kind": "cultural-collaboration",
+      "year": 2021,
+      "city": "Tihany",
+      "country": "HU",
+      "logoOrganization": "Samsung",
+      "source": "https://hirado.hu/kultura-eletmod/muveszet-design/cikk/2021/07/30/percenkent-valtozo-kiallitas-nyilik-a-balatonnal",
+      "description": {
+        "en": "The Frame digital photography exhibition at Rege Gallery, Tihany. Norbert Bánhalmi curated the exhibition.",
+        "de": "Digitale Fotoausstellung The Frame in der Rege-Galerie in Tihany, kuratiert von Norbert Bánhalmi.",
+        "hu": "The Frame digitális fotókiállítás a tihanyi Rege Galériában, Bánhalmi Norbert kurátori munkájával."
+      }
+    },
+    {
+      "id": "amrest-starbucks-art-to-go",
+      "name": "Starbucks Magyarország / AmRest",
+      "kind": "cultural-collaboration",
+      "year": 2021,
+      "country": "HU",
+      "source": "https://www.artisbusiness.hu/hu/hireink/muveszet-elvitelre-a-hazai-starbucks-kavezokban-629/",
+      "description": {
+        "en": "Art to Go, an Olympus and Starbucks Hungary charity exhibition featuring work by Norbert Bánhalmi.",
+        "de": "Kunst zum Mitnehmen: Eine Benefizausstellung von Olympus und Starbucks Ungarn zeigte Werke von Norbert Bánhalmi.",
+        "hu": "Művészet elvitelre: az Olympus és a Starbucks Magyarország jótékonysági kiállításán Bánhalmi Norbert művei is szerepeltek."
+      }
+    },
+    {
+      "id": "hungarian-national-ballet-institute",
+      "name": "Magyar Nemzeti Balettintézet",
+      "kind": "cultural-collaboration",
+      "year": 2021,
+      "city": "Tihany",
+      "country": "HU",
+      "source": "https://mfvsz.com/hu/tagsag/uj-tagok/825",
+      "description": {
+        "en": "Te is lehetsz…: Norbert Bánhalmi’s photo exhibition about students of the Hungarian National Ballet Institute, shown in Tihany.",
+        "de": "Te is lehetsz…: Fotoausstellung von Norbert Bánhalmi über Schülerinnen und Schüler des Ungarischen Nationalen Ballettinstituts in Tihany.",
+        "hu": "Te is lehetsz…: Bánhalmi Norbert fotókiállítása a Magyar Nemzeti Balettintézet növendékeiről Tihanyban."
+      }
+    },
+    {
+      "id": "selectusa-vienna",
+      "name": "SelectUSA",
+      "kind": "documented-event-coverage",
+      "year": 2026,
+      "city": "Vienna",
+      "country": "AT",
+      "service": "event",
+      "source": "https://www.flickr.com/photos/vipach/albums/72177720335539057",
+      "description": {
+        "en": "Event photography of the SelectUSA Investors Luncheon in Vienna. The gallery credits Norbert Bánhalmi.",
+        "de": "Fotoreportage vom SelectUSA Investors Luncheon in Wien. Die Galerie nennt Norbert Bánhalmi als Fotografen.",
+        "hu": "A bécsi SelectUSA Investors Luncheon fotóriportja. A galéria Bánhalmi Norbertet nevezi meg fotósként."
+      }
+    },
+    {
+      "id": "join-the-wave-budapest",
+      "name": "EURO 2020 / Join The Wave",
+      "kind": "documented-event-coverage",
+      "year": 2021,
+      "city": "Budapest",
+      "country": "HU",
+      "service": "event",
+      "source": "https://onenil.com/work/euro-2020-join-the-wave",
+      "galleryByLocale": {
+        "en": "https://blog.banhalmi.art/en/post/smoke-and-laser-the-dutch-are-coming",
+        "de": "https://blog.banhalmi.art/de/post/rauch-und-laser-die-holl%C3%A4nder-greifen-an",
+        "hu": "https://blog.banhalmi.art/post/fust-es-lezer-tamadnak-a-hollandok"
+      },
+      "description": {
+        "en": "Norbert Bánhalmi’s photo essay of the Budapest light show. One:Nil’s case study documents the campaign for KNVB; it is not a BANHALMI photo credit.",
+        "de": "Fotoreportage von Norbert Bánhalmi über die Budapester Lichtshow. Die Fallstudie von One:Nil dokumentiert die KNVB-Kampagne, nicht den Bildnachweis.",
+        "hu": "Bánhalmi Norbert képriportja a budapesti fényshow-ról. A One:Nil esettanulmánya a KNVB kampányát dokumentálja, nem fotóskredit."
+      }
+    }
   ]
 }
