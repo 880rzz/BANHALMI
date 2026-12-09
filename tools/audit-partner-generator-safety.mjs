@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 
 const root=process.cwd();
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'banhalmi-partner-generator-'));
-const required=['partners.json','tools/generate-partners-pages.mjs','archive/index.html','de-at/archiv/index.html','hu/archivum/index.html'];
+const required=['partners.json','tools/generate-partners-pages.mjs','tools/sync-public-partner-references.mjs','partner-service-context.json','archive/index.html','de-at/archiv/index.html','hu/archivum/index.html'];
 const targets=['partners/index.html','de-at/partner/index.html','hu/partnerek/index.html'];
 function copyInputs(dest,includeTargets){
   fs.mkdirSync(dest,{recursive:true});
