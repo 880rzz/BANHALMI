@@ -3,6 +3,13 @@
   'use strict';
   var configured, loaded;
   var widgets = new WeakMap();
+  var failures = new WeakMap();
+  var recoverable = { '110600': true, '110620': true, '200500': true };
+  function failure(code) {
+    var error = new Error('Verification not completed');
+    error.code = code;
+    return error;
+  }
   var messages = {
     en: ['Checking that you are not a robot…', 'Robot verification could not be completed. Please try again or use the contact options on this page.'],
     hu: ['Ellenőrizzük, hogy nem robot küldi az űrlapot…', 'A robotellenőrzés nem sikerült. Próbálja újra, vagy válasszon másik elérhetőséget az oldalon.'],
@@ -14,13 +21,16 @@
   }
   function options(endpoint) {
     if (!configured) {
-      configured = fetch(endpoint, { credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(8000) })
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 8000);
+      configured = fetch(endpoint, { credentials: 'omit', cache: 'no-store', signal: controller.signal })
         .then(function (res) { if (!res.ok) throw new Error('Verification configuration unavailable'); return res.json(); })
         .then(function (data) {
           var cfg = data && data.turnstile;
           if (!cfg || cfg.ready !== true || typeof cfg.siteKey !== 'string' || !cfg.siteKey || cfg.action !== 'banhalmi_form') throw new Error('Verification configuration unavailable');
           return cfg;
-        }).catch(function (err) { configured = null; throw err; });
+        }).catch(function () { configured = null; throw failure('CONFIG'); })
+        .finally(function () { clearTimeout(timeout); });
     }
     return configured;
   }
@@ -31,7 +41,7 @@
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       script.async = true;
       var timer = setTimeout(fail, 15000);
-      function fail() { clearTimeout(timer); script.remove(); loaded = null; reject(new Error('Verification unavailable')); }
+      function fail() { clearTimeout(timer); script.remove(); loaded = null; reject(failure('SCRIPT')); }
       script.onerror = fail;
       script.onload = function () {
         clearTimeout(timer);
@@ -51,7 +61,7 @@
     }
     current.host.remove();
   }
-  async function token(form, endpoint) {
+  async function run(form, endpoint) {
     var cfg = await options(endpoint);
     var api = await load();
     remove(form);
@@ -65,8 +75,30 @@
       return await new Promise(function (resolve, reject) {
         var current = { api: api, host: host, id: null };
         widgets.set(form, current);
-        var timer = setTimeout(fail, 120000);
-        function fail() { clearTimeout(timer); reject(new Error('Verification not completed')); }
+        var completed = false, retried = false, retryTimer;
+        var timer = setTimeout(function () { fail('TIMEOUT'); }, 120000);
+        function finish() { completed = true; clearTimeout(timer); clearTimeout(retryTimer); }
+        function fail(code) {
+          if (completed) return;
+          finish();
+          reject(failure(code));
+        }
+        // Recover once from a documented load/timeout error. Do not retry
+        // a rejected challenge, a bad site key or an unauthorized hostname.
+        function recover(code) {
+          if (completed) return true;
+          if (!recoverable[code] || typeof api.reset !== 'function') { fail(code); return true; }
+          if (retryTimer) return true;
+          if (retried) { fail(code); return true; }
+          retried = true;
+          retryTimer = setTimeout(function () {
+            retryTimer = null;
+            if (completed) return;
+            try { api.reset(current.id); api.execute(current.id); }
+            catch (e) { fail('WIDGET'); }
+          }, 1200);
+          return true;
+        }
         try {
           current.id = api.render(host, {
             sitekey: cfg.siteKey,
@@ -81,22 +113,37 @@
             'refresh-expired': 'never',
             'refresh-timeout': 'never',
             callback: function (value) {
-              if (typeof value !== 'string' || !value) { fail(); return; }
-              clearTimeout(timer);
+              if (completed) return;
+              if (typeof value !== 'string' || !value) { fail('TOKEN'); return; }
+              finish();
               resolve(value);
             },
-            'error-callback': fail,
-            'expired-callback': fail,
-            'timeout-callback': fail
+            'error-callback': function (code) {
+              var value = String(code || '');
+              return recover(/^\d{6}$/.test(value) ? value : 'WIDGET');
+            },
+            'expired-callback': function () { fail('EXPIRED'); },
+            'timeout-callback': function () { recover('110620'); },
+            'unsupported-callback': function () { fail('BROWSER'); }
           });
-          if (current.id == null) { fail(); return; }
-          api.execute(current.id);
-        } catch (e) { fail(); }
+          if (current.id == null) { fail('WIDGET'); return; }
+          if (!completed) api.execute(current.id);
+        } catch (e) { fail('WIDGET'); }
       });
     } finally { remove(form); }
   }
   window.BANHALMI_FORM_VERIFICATION = {
-    token: token,
-    message: function (form, failed) { return messages[language(form)][failed ? 1 : 0]; }
+    token: async function (form, endpoint) {
+      failures.delete(form);
+      try { return await run(form, endpoint); }
+      catch (error) {
+        failures.set(form, error && error.code || 'WIDGET');
+        throw error;
+      }
+    },
+    message: function (form, failed) {
+      var code = failed && failures.get(form);
+      return messages[language(form)][failed ? 1 : 0] + (code ? ' (CF: ' + code + ')' : '');
+    }
   };
 })();

@@ -11,14 +11,16 @@ const EMAIL = /(?:hello@(?:norbertbanhalmi\.com|banhalmiphotography\.com)|viko@b
 const PHONE = /\+(?:43\s*677\s*616\s*55592|43\s*677\s*647\s*332\s*62|36\s*30\s*478\s*8850|36\s*70\s*469\s*83\s*97)/g;
 const ANCHOR = /<a\b[^>]*\bhref=["']((?:tel:|mailto:|https:\/\/wa\.me\/)[^"']+)["'][^>]*>[\s\S]*?<\/a>/gi;
 const INERT = /<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi;
+export const CONTACT_PREFIX_PAGES = new Set(['contact/index.html','hu/kapcsolat/index.html','de-at/kontakt/index.html']);
 const staticScript = '<script defer src="/assets/js/contact-disclosure.js?v=1"></script>';
 
 function containContact(text) {
   return !!text.match(EMAIL) || !!text.match(PHONE);
 }
 
-export function contactDisclosure(anchor, locale, kind, inFooter = false) {
-  const label = localized[locale][kind];
+export function contactDisclosure(anchor, locale, kind, inFooter = false, showPrefix = false) {
+  const prefix = kind === 'phone' && showPrefix ? anchor.match(/\bhref=["']tel:(\+(?:43|36))(?=[\d\s"'])/i)?.[1] : '';
+  const label = prefix ? `${prefix} · ${localized[locale][kind]}` : localized[locale][kind];
   if (inFooter) {
     return `<details class="footer-contact-disclosure" data-contact-disclosure="${kind}"><summary>${label}</summary>${anchor}</details>`;
   }
@@ -28,7 +30,7 @@ export function contactDisclosure(anchor, locale, kind, inFooter = false) {
   return `<button type="button" data-contact-reveal="${kind}"${aria}>${label}</button><template data-contact-target>${anchor}</template>`;
 }
 
-function rewrite(html) {
+export function rewriteContactDisclosure(html, showPrefix = false) {
   const locale = html.match(/<html\b[^>]*\blang="(hu|de)/i)?.[1].toLowerCase() || 'en';
   const afterHead = html.indexOf('<body');
   if (afterHead === -1) return html;
@@ -36,9 +38,9 @@ function rewrite(html) {
   let body = html.slice(afterHead);
   // Normalize already-disclosed labels too, preserving the original inert target.
   body = body.replace(/<button\b[^>]*data-contact-reveal="(phone|email)"[^>]*>[\s\S]*?<\/button><template data-contact-target>(<a\b[\s\S]*?<\/a>)<\/template>/gi,
-    (_entry, kind, anchor) => contactDisclosure(anchor, locale, kind));
-  body = body.replace(/(<details\b[^>]*data-contact-disclosure="(phone|email)"[^>]*><summary>)[\s\S]*?(<\/summary>)/gi,
-    (_entry, open, kind, close) => open + localized[locale][kind] + close);
+    (_entry, kind, anchor) => contactDisclosure(anchor, locale, kind, false, showPrefix));
+  body = body.replace(/<details\b[^>]*data-contact-disclosure="(phone|email)"[^>]*><summary>[\s\S]*?<\/summary>(<a\b[^>]*>[\s\S]*?<\/a>)<\/details>/gi,
+    (_entry, kind, anchor) => contactDisclosure(anchor, locale, kind, true, showPrefix));
   // One pass over contact anchors or literal body text. Never rewrite scripts,
   // metadata, user-provided form values or already concealed contact targets.
   let inFooter = false;
@@ -53,12 +55,12 @@ function rewrite(html) {
           return anchor.replace(/>[\s\S]*?<\/a>$/, (value) => containContact(value) ? `>${localized[locale].whatsapp}</a>` : value);
         }
         if (href.startsWith('mailto:') && !containContact(href)) return anchor;
-        return contactDisclosure(anchor, locale, href.startsWith('tel:') ? 'phone' : 'email', inFooter);
+        return contactDisclosure(anchor, locale, href.startsWith('tel:') ? 'phone' : 'email', inFooter, showPrefix);
       });
     }
     if (token.startsWith('<')) return token;
     return token.replace(EMAIL, value => contactDisclosure(`<a href="mailto:${value}">${value}</a>`, locale, 'email'))
-      .replace(PHONE, value => contactDisclosure(`<a href="tel:${value.replace(/\s/g, '')}">${value}</a>`, locale, 'phone'));
+      .replace(PHONE, value => contactDisclosure(`<a href="tel:${value.replace(/\s/g, '')}">${value}</a>`, locale, 'phone', false, showPrefix));
   });
   const inject = body.includes('data-contact-reveal=') && !body.includes(staticScript);
   return before + (inject ? body.replace('</body>', `${staticScript}</body>`) : body);
@@ -78,7 +80,7 @@ function run(write) {
   let changed = 0;
   for (const file of htmlFiles('.')) {
     const html = fs.readFileSync(file, 'utf8');
-    const next = rewrite(html);
+    const next = rewriteContactDisclosure(html, CONTACT_PREFIX_PAGES.has(file.split(path.sep).join('/')));
     if (next !== html) {
       if (!write) throw new Error(`${file}: unprotected contact presentation or missing reveal script`);
       fs.writeFileSync(file, next);
