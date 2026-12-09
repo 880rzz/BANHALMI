@@ -17,15 +17,17 @@ const cases = [
   { name: 'explicitly unverified despite both delivery flags', status: 200, body: { ok: true, adminEmailSent: true, customerEmailSent: true, unverified: true } }
 ];
 
-async function fillValidQuote(page, path) {
+async function fillValidQuote(page, path, choosePackage = true) {
   await page.goto(path);
   const details = page.locator('#quote-calculator');
   if (!await details.evaluate(node => node.open)) await page.locator('#quote-calculator > summary').click();
   await expect(page.locator('[data-pricing-ready="true"]')).toHaveCount(1, { timeout: 15000 });
   const form = page.locator('form[data-smart-quote]');
   await expect(form).toHaveCount(1);
-  await form.locator('input[name="category"][value="individual"]').check();
-  await form.locator('input[name="individual_mode"][value="headshotcv"]').check();
+  if (choosePackage) {
+    await form.locator('input[name="category"][value="individual"]').check();
+    await form.locator('input[name="individual_mode"][value="headshotcv"]').check();
+  }
   await form.locator('[name="name"]').fill('Regression Client');
   await form.locator('[name="email"]').fill('regression@example.com');
   await form.locator('[name="customer_type"]').selectOption('private');
@@ -503,4 +505,29 @@ for (const locale of routes) {
       });
     });
   }
+}
+
+
+for (const locale of routes) {
+  test(locale.lang + ': PDF requires a calculated selection and never submits the inquiry', async ({ page }) => {
+    const form = await fillValidQuote(page, locale.path, false);
+    await expect(form.locator('[name="category"]:checked')).toHaveCount(0);
+    const button = form.locator('[data-download-quote-pdf]');
+    const status = form.locator('[data-quote-pdf-status]');
+    const downloads = [];
+    let posts = 0;
+    page.on('download', download => downloads.push(download));
+    await mockFormPost(page, route => { posts += 1; return route.abort(); });
+    await button.click();
+    await expect(status).toBeVisible();
+    await expect(form.locator('[name="estimate_gross"]')).toHaveValue('0');
+    expect(downloads).toHaveLength(0);
+    await form.locator('#individual_mode-headshotcv').click();
+    await expect(form.locator('[name="estimate_gross"]')).toHaveValue('120');
+    const [download] = await Promise.all([page.waitForEvent('download'), button.click()]);
+    expect(download.suggestedFilename()).toMatch(/^banhalmi-.+\.pdf$/);
+    await expect(status).toBeHidden();
+    expect(downloads).toHaveLength(1);
+    expect(posts).toBe(0);
+  });
 }
