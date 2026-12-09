@@ -40,7 +40,7 @@ const homes = [
       'Portrait photography for leaders in Vienna &amp; Budapest ›',
       'Personal branding in Vienna &amp; Budapest ›',
       'Event photography in Vienna &amp; Budapest ›',
-      'Artist portfolios in Vienna &amp; Budapest ›'
+      'Artist portfolio photography ›'
     ]
   },
   {
@@ -51,7 +51,7 @@ const homes = [
       'Portréfotózás vezetőknek Bécsben és Budapesten ›',
       'Personal branding fotózás Bécsben és Budapesten ›',
       'Rendezvényfotózás Bécsben és Budapesten ›',
-      'Művészportfólió Bécsben és Budapesten ›'
+      'Portfóliófotózás művészeknek ›'
     ]
   },
   {
@@ -62,7 +62,7 @@ const homes = [
       'Portraitfotografie in Wien &amp; Budapest ›',
       'Personal Branding in Wien &amp; Budapest ›',
       'Eventfotografie &amp; Reportage in Wien &amp; Budapest ›',
-      'Künstlerportfolios in Wien &amp; Budapest ›'
+      'Portfoliofotografie für Kunstschaffende ›'
     ]
   }
 ];
@@ -115,6 +115,21 @@ for (const term of ['produktfotos wien','fotós tanfolyam','fényképész tanfol
   if (!(matrix.latestWizardSnapshot?.remediation?.excludedFromTargeting || []).includes(term)) errors.push(`Non-service query exclusion missing: ${term}`);
 }
 
+// A portfolio enquiry is a photography intent, not the name of the homepage.
+// Artist/performer sessions and brand image libraries must stay distinct.
+for (const [home, artist, brand, label] of [
+  ['index.html','/fine-art/','/lifestyle/','Artist portfolio photography'],
+  ['hu/index.html','/hu/muveszi-fotografia/','/hu/brand/','Portfóliófotózás művészeknek'],
+  ['de-at/index.html','/de-at/fine-art/','/de-at/brand/','Portfoliofotografie für Kunstschaffende']
+]) {
+  const matchContext = url => read(url.slice(1)+'index.html').match(/<p class="service-search-context">([^]*?)<\/p>/)?.[1] || '';
+  if (!matchContext(artist).includes('href="'+brand+'"') || !matchContext(brand).includes('href="'+artist+'"')) {
+    errors.push(home+': local portfolio/brand intent must link in both directions');
+  }
+  if (!read(home).includes(label) || /<h[12][^>]*>[^<]*\bportf[oó]lio\b/i.test(read(home))) {
+    errors.push(home+': homepage cannot target bare portfolio in prominent headlines');
+  }
+}
 if (errors.length) {
   console.error('GSC owner-routing audit FAILED:\n' + errors.map(x => ' - ' + x).join('\n'));
   process.exit(1);
