@@ -48,6 +48,8 @@
     var cfg = window.BANHALMI_CONFIG;
     var forms = document.querySelectorAll('form[data-contact-form]');
     if (!cfg || !cfg.formEndpoint || !forms.length) return;
+    // Do not call the production gateway from an embedded preview or local QA origin.
+    if (!window.location || window.location.protocol !== 'https:' || window.location.hostname !== cfg.siteDomain) return;
     // The operator's setting is reported by the normal form service, not by client overrides.
     options(cfg.formEndpoint).then(function (opt) {
       forms.forEach(function (form) { if (!modes.has(form)) showMode(form, opt); });

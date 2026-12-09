@@ -10,7 +10,7 @@ function fixture(sequence, options = {}) {
   const host = { setAttribute() {}, remove() { calls.detached++; } };
   const panel = { hidden: false, appendChild() {} };
   const form = { dataset: { lang: 'hu' }, querySelector() { return panel; } };
-  let widget;
+  let widget, configRequests = 0;
   let alive = true;
   const window = {
     turnstile: {
@@ -26,16 +26,20 @@ function fixture(sequence, options = {}) {
       remove() { calls.remove++; alive = false; },
     }
   };
+  if (options.initOrigin) {
+    window.location = new URL(options.initOrigin);
+    window.BANHALMI_CONFIG = { formEndpoint: '/fixture', siteDomain: 'www.banhalmiphotography.com' };
+  }
   runInNewContext(source, {
     window, AbortController,
-    document: { documentElement: { lang: 'hu' }, createElement() { return host; } },
-    fetch: async () => ({ ok: !options.configFails, json: async () => ({
+    document: { documentElement: { lang: 'hu' }, createElement() { return host; }, readyState: 'complete', addEventListener() {}, querySelectorAll() { return options.initOrigin ? [form] : []; } },
+    fetch: async () => { configRequests++; return { ok: !options.configFails, json: async () => ({
       turnstile: options.invalidMode ? { ready: true, action: 'banhalmi_form' } : { ready: options.required !== false, required: options.required !== false, siteKey: 'fixture-only', action: 'banhalmi_form' }
-    }) }),
+    }) }; },
     setTimeout: (callback, delay) => setTimeout(callback, delay === 1200 ? 0 : delay),
     clearTimeout,
   });
-  return { calls, form, panel, api: window.BANHALMI_FORM_VERIFICATION, settings: () => widget, alive: () => alive };
+  return { calls, form, panel, configRequests: () => configRequests, api: window.BANHALMI_FORM_VERIFICATION, settings: () => widget, alive: () => alive };
 }
 
 test('retries one documented iframe load error and still returns only a widget token', async () => {
@@ -85,4 +89,15 @@ test('missing mode is not interpreted as disabled', async () => {
   await assert.rejects(api.token(form, '/fixture'), { code: 'CONFIG' });
   assert.equal(panel.hidden, false);
   assert.equal(calls.render, 0);
+});
+
+test('initial display checks the operator mode on canonical production only', async () => {
+  const local = fixture([], { required: false, initOrigin: 'http://127.0.0.1:4173' });
+  assert.equal(local.configRequests(), 0);
+  assert.equal(local.panel.hidden, false);
+  const production = fixture([], { required: false, initOrigin: 'https://www.banhalmiphotography.com' });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(production.configRequests(), 1);
+  assert.equal(production.panel.hidden, true);
+  assert.equal(production.calls.render, 0);
 });
