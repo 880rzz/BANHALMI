@@ -18,7 +18,17 @@ function dimensions(filename){const data=fs.readFileSync('assets/img/partners/'+
 function card(r,t,locale){
   const found=r.logoOrganization&&partners.find(x=>x.name===r.logoOrganization);
   assert(!r.logoOrganization||found?.logo);
-  const logo=found?`<span class="partner-logo">${(()=>{const url=new URL(found.logo);assert.equal(url.origin,root);const file=url.pathname.split('/').at(-1);const {w,h}=dimensions(file);return `<img src="${esc(url.pathname)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"/>`;})()}</span>`:'';
+  let filename=r.referenceMark?.filename;
+  if(found){
+    const url=new URL(found.logo);
+    assert.equal(url.origin,root);
+    filename=url.pathname.split('/').at(-1);
+  }
+  if(r.referenceMark){
+    assert(!found && r.referenceMark.brand);
+    assert.equal(new URL(r.referenceMark.source).protocol,'https:');
+  }
+  const logo=filename?(()=>{assert.match(filename,/^[a-z0-9-]+[.]png$/);const {w,h}=dimensions(filename);return `<span class="partner-logo"><img src="/assets/img/partners/${esc(filename)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"/></span>`;})():'';
   const date=[r.city&&t.city[r.city],r.year].filter(Boolean).join(', ');
   return `<article id="${esc(r.id)}" class="partner-card"><h3 class="partner-name">${esc(r.name)}</h3>${logo}<small>${esc(date)}</small><p>${esc(r.description[locale])}</p><small>${link(r.source,t.source)}${r.galleryByLocale?' · '+link(r.galleryByLocale[locale],t.gallery):''}</small></article>`;
 }
