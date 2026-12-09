@@ -3128,10 +3128,12 @@ html body main article.partner-card{align-items:flex-start;text-align:left;justi
 html body main article.partner-card :is(h3,p,small){color:#f3f3f0;}
 html body main article.partner-card a{color:#f3f3f0;text-decoration:underline;text-underline-offset:.18em;}
 html body main article.partner-card a:is(:hover,:focus-visible){color:#ead390;}
+html body main article.partner-card .partner-reference-links{display:grid;justify-items:start;gap:.32rem;margin:0;padding:0;text-align:start;}
+html body main article.partner-card .partner-reference-links a{margin:0;padding:0;text-align:start;}
 html body main article.partner-card .partner-logo{align-self:center;}
 .partner-memberships{padding:clamp(4rem,8vw,7rem) 0;background:#f4f3ef}
 .partner-grid-memberships{grid-template-columns:repeat(5,minmax(0,1fr))}
-.partner-cta{margin:2.5rem 0 0;text-align:center}
+.partner-cta{margin-block:2.5rem 0;text-align:start}
 @media (max-width:900px){.partner-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.partner-grid-memberships{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:620px){.partner-grid,.partner-grid-memberships{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.partner-card{min-height:150px;padding:.8rem}.partner-logo{height:84px}.partner-name{font-size:.7rem}}
 @media (max-width:380px){.partner-grid,.partner-grid-memberships{grid-template-columns:1fr}}
@@ -4164,10 +4166,37 @@ html body main :is(.card,.step,.quote-step,.quote-summary-card,.category-card,.o
 }
 html body main .service-process-grid{margin-bottom:var(--apple-section-space);}
 html body main .partner-grid{gap:var(--apple-card-gap);}
-/* Component axes are explicit: the membership CTA belongs to the full five-card
-   grid, while FAQ headings and their disclosures begin on one reading column. */
-html body main .partner-memberships .partner-cta{display:flex;width:100%;max-width:none;justify-content:center;margin:clamp(2rem,3vw,3rem) 0 0;text-align:center;}
-html body main .partner-memberships .partner-cta .btn{margin-inline:auto;}
+/* The partner sections and their link rows share the card grid’s start edge. */
+html body main :is([aria-labelledby="public-project-references"],.partner-memberships) > .wrap > .partner-cta {
+  display:flex;
+  width:100%;
+  max-width:none;
+  justify-content:flex-start;
+  align-items:flex-start;
+  margin:clamp(2rem,3vw,3rem) 0 0;
+  text-align:start;
+}
+html body main :is([aria-labelledby="public-project-references"],.partner-memberships) > .wrap > .partner-cta > a {
+  margin-inline:0;
+}
+html body main article.partner-card .partner-mark-archive {
+  align-self:center;
+  text-align:center;
+}
+.partner-mark-archive .partner-mark-caption {
+  display:inline-block;
+  max-width:90%;
+  padding:.48rem .7rem;
+  color:#f3f3f0;
+  border:1px solid #aa9560;
+  font-size:clamp(.65rem,.7vw,.85rem);
+  font-weight:650;
+  letter-spacing:.085em;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+  text-transform:uppercase;
+}
+/* FAQ headings and their disclosures also share one reading column. */
 html body main .faq-topic{width:min(100%,var(--apple-reading-max));max-width:var(--apple-reading-max);margin-left:0;margin-right:auto;text-align:left;}
 html body main .faq-topic>h2,
 html body main .faq-topic>.faq{width:100%;max-width:none;margin-left:0;margin-right:0;text-align:left;}

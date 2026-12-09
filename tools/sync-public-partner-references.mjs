@@ -16,6 +16,12 @@ const historyCopy={
   de:{title:'Frühere Kooperationen von HIPStudio',intro:'Norbert Bánhalmi war damals Gründer und Inhaber von HIPStudio. Er und sein Team übernahmen Event- und Werbefotografie. Die Archivvideos geben Einblicke hinter die Kulissen; es handelt sich nicht um laufende BANHALMI-Aufträge.',video:'Blick hinter die Kulissen'},
   hu:{title:'Korabeli HIPStudio-együttműködések',intro:'Bánhalmi Norbert a HIPStudio akkori alapító tulajdonosaként a csapatával rendezvény- és reklámfotósként dolgozott ezeken a projekteken. A videók a munka hátterét mutatják be. Ezek nem jelenlegi BANHALMI-megbízások.',video:'Werkanyag'}
 };
+const mediaCopy={
+  en:{exhibition:'Exhibition gallery',eventGallery:'Event photo gallery',forbesSrbija:'Forbes Srbija',danas:'Danas',theRecursive:'The Recursive',archive:'Own archive',partnerReport:'Partner’s photo report',exhibitionFilm:'Exhibition film',playlist:'Behind-the-scenes playlist',sourceGallery:'Photo gallery'},
+  de:{exhibition:'Ausstellungsgalerie',eventGallery:'Fotogalerie des Events',forbesSrbija:'Forbes Srbija',danas:'Danas',theRecursive:'The Recursive',archive:'Eigenes Archiv',partnerReport:'Fotobericht des Partners',exhibitionFilm:'Ausstellungsfilm',playlist:'Playlist: Blick hinter die Kulissen',sourceGallery:'Fotogalerie'},
+  hu:{exhibition:'Kiállítási galéria',eventGallery:'Eseménygaléria',forbesSrbija:'Forbes Srbija',danas:'Danas',theRecursive:'The Recursive',archive:'Saját archívum',partnerReport:'A partner képes beszámolója',exhibitionFilm:'Kiállítási videó',playlist:'Werkvideók lejátszási listája',sourceGallery:'Fotógaléria'},
+};
+const publicMediaHosts=new Set(['www.banhalmi.art','blog.banhalmi.art','www.flickr.com','www.youtube.com','www.milcclub.com','www.danas.rs','www.therecursive.com']);
 const partners=JSON.parse(fs.readFileSync('partners.json','utf8')).itemListElement.map(x=>x.item);
 const start='<!-- PUBLIC-PROJECT-REFERENCES:START -->', end='<!-- PUBLIC-PROJECT-REFERENCES:END -->';
 const marker=new RegExp(start+'[\\s\\S]*?'+end,'g');
@@ -34,9 +40,15 @@ function card(r,t,locale){
     assert(!found && r.referenceMark.brand);
     assert.equal(new URL(r.referenceMark.source).protocol,'https:');
   }
-  const logo=filename?(()=>{assert.match(filename,/^[a-z0-9-]+[.]png$/);const {w,h}=dimensions(filename);return `<span class="partner-logo"><img src="/assets/img/partners/${esc(filename)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"/></span>`;})():'';
+  const logo=filename?(()=>{assert.match(filename,/^[a-z0-9-]+[.]png$/);const {w,h}=dimensions(filename);return `<span class="partner-logo"><img src="/assets/img/partners/${esc(filename)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"/></span>`;})():`<span class="partner-logo partner-mark-archive" aria-hidden="true"><span class="partner-mark-caption">${esc(r.archiveLabel)}</span></span>`;
   const date=[r.city&&t.city[r.city],r.year].filter(Boolean).join(', ');
-  return `<article id="${esc(r.id)}" class="partner-card"><h3 class="partner-name">${esc(r.name)}</h3>${logo}${date?`<small>${esc(date)}</small>`:""}<p>${esc(r.description[locale])}</p><small>${link(r.source,r.video?historyCopy[locale].video:t.source)}${r.galleryByLocale?' · '+link(r.galleryByLocale[locale],t.gallery):''}</small></article>`;
+  const m=mediaCopy[locale];
+  const refs=[
+    r.playlist?link(r.playlist,m.playlist):link(r.source,r.video?historyCopy[locale].video:r.sourceKind==='gallery'?m.sourceGallery:m[r.sourceKind]||t.source),
+    ...(r.galleryByLocale?[link(r.galleryByLocale[locale],m[r.galleryKind]||t.gallery)]:[]),
+    ...(r.extraReferences||[]).map(x=>link(x.url,m[x.kind]))
+  ];
+  return `<article id="${esc(r.id)}" class="partner-card"><h3 class="partner-name">${esc(r.name)}</h3>${logo}${date?`<small>${esc(date)}</small>`:""}<p>${esc(r.description[locale])}</p><small class="partner-reference-links">${refs.join('')}</small></article>`;
 }
 export function connectRedBull(html){
  const pattern=/<figure class="partner-card">(<span class="partner-logo"><img[^>]*src="\/assets\/img\/partners\/red-bull[.]png"[^>]*\/>[\s\S]*?<\/span>)<figcaption class="partner-name">Red Bull<\/figcaption><\/figure>/g;
@@ -44,7 +56,14 @@ export function connectRedBull(html){
 }
 export function renderPublicReferences(locale){
   const t=config[locale];assert(t);
-  const listFor=rows=>rows.map((r,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork','@id':root+t.partner+'#'+r.id,name:r.name,description:r.description[locale],citation:r.source,...(r.role?{keywords:r.role}:{}),inLanguage:{en:'en',de:'de-AT',hu:'hu-HU'}[locale],...(r.city?{spatialCoverage:{'@type':'Place',name:t.city[r.city],address:{'@type':'PostalAddress',addressCountry:r.country}}}:{}),...(r.service?{about:{'@id':root+'/event-photography/#service'}}:{}),...(r.galleryByLocale?{subjectOf:{'@type':'Article',url:r.galleryByLocale[locale]}}:{})}}));
+  const listFor=rows=>rows.map((r,i)=>{
+    const media=[
+      ...(r.galleryByLocale?[{'@type':'CreativeWork',url:r.galleryByLocale[locale]}]:[]),
+      ...(r.playlist?[{'@type':'CreativeWork',url:r.playlist}]:[]),
+      ...(r.extraReferences||[]).filter(x=>x.kind==='exhibitionFilm').map(x=>({'@type':'CreativeWork',url:x.url})),
+    ];
+    return {'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork','@id':root+t.partner+'#'+r.id,name:r.name,description:r.description[locale],citation:r.source,...(r.role?{keywords:r.role}:{}),inLanguage:{en:'en',de:'de-AT',hu:'hu-HU'}[locale],...(r.city?{spatialCoverage:{'@type':'Place',name:t.city[r.city],address:{'@type':'PostalAddress',addressCountry:r.country}}}:{}),...(r.service?{about:{'@id':root+'/event-photography/#service'}}:{}),...(media.length?{subjectOf:media}:{})}};
+  });
   const graph={'@context':'https://schema.org','@type':'ItemList','@id':root+t.partner+'#public-project-references',name:t.title,description:t.intro,itemListElement:listFor(records),numberOfItems:records.length};
   const old=historyCopy[locale];
   const historyList={...graph,'@id':root+t.partner+'#historical-studio-projects',name:old.title,description:old.intro,itemListElement:listFor(history),numberOfItems:history.length};
@@ -57,11 +76,28 @@ function main(){
  assert.equal(new Set(combined.map(r=>r.id)).size,combined.length);
  for(const r of combined){
    assert.match(r.id,/^[a-z0-9-]+$/);
+   assert.equal([r.logoOrganization,r.referenceMark,r.archiveLabel].filter(Boolean).length,1,r.id+' must have exactly one logo or editorial archive label');
+   if(r.archiveLabel)assert.match(r.archiveLabel,/^[^<>]{2,45}$/u);
    assert.equal(new URL(r.source).protocol,'https:');
    assert(!/(google\.com\/mail|docs\.google\.com|dropbox\.com)/i.test(JSON.stringify(r)));
    for(const [locale,t] of all){
      assert(r.description[locale]?.length>20);
-     if(r.galleryByLocale)assert.equal(new URL(r.galleryByLocale[locale]).hostname,'blog.banhalmi.art');
+     if(r.galleryByLocale){
+       const url=new URL(r.galleryByLocale[locale]);
+       assert(url.protocol==='https:'&&publicMediaHosts.has(url.hostname));
+       assert(!r.galleryKind||mediaCopy[locale][r.galleryKind]);
+     }
+     if(r.playlist){
+       const url=new URL(r.playlist);
+       assert.equal(url.origin,'https://www.youtube.com');
+       assert.equal(url.searchParams.get('v'),new URL(r.source).searchParams.get('v'));
+       assert.match(url.searchParams.get('list')||'',/^PL[a-zA-Z0-9_-]+$/);
+     }
+     for(const x of r.extraReferences||[]){
+       assert(mediaCopy[locale][x.kind]);
+       const url=new URL(x.url);
+       assert(url.protocol==='https:'&&publicMediaHosts.has(url.hostname));
+     }
      assert(fs.existsSync('.'+t.event+'index.html'));
    }
  }

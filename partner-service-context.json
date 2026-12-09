@@ -233,6 +233,8 @@
   "publicProjectReferences": [
     {
       "id": "amcham-empowerus",
+      "galleryKind": "eventGallery",
+      "galleryByLocale": {"en": "https://www.flickr.com/photos/vipach/albums/72177720335921052", "hu": "https://www.flickr.com/photos/vipach/albums/72177720335921052", "de": "https://www.flickr.com/photos/vipach/albums/72177720335921052"},
       "name": "AmCham Austria",
       "kind": "published-event-photography",
       "year": 2026,
@@ -249,6 +251,8 @@
     },
     {
       "id": "samsung-olympus-the-frame",
+      "galleryKind": "exhibition",
+      "galleryByLocale": {"en": "https://www.banhalmi.art/exhibitions/theframe.html", "hu": "https://www.banhalmi.art/hu/exhibitions/theframe.html", "de": "https://www.banhalmi.art/de-at/exhibitions/theframe.html"},
       "name": "Samsung × Olympus",
       "kind": "cultural-collaboration",
       "year": 2021,
@@ -264,6 +268,9 @@
     },
     {
       "id": "amrest-starbucks-art-to-go",
+      "galleryKind": "archive",
+      "galleryByLocale": {"en": "https://www.banhalmi.art/community.html", "hu": "https://www.banhalmi.art/hu/community.html", "de": "https://www.banhalmi.art/de-at/community.html"},
+      "extraReferences": [{"kind": "partnerReport", "url": "https://www.milcclub.com/post/a-nagy-mentoakcio"}],
       "name": "Starbucks Magyarország / AmRest",
       "kind": "cultural-collaboration",
       "year": 2021,
@@ -283,6 +290,9 @@
     },
     {
       "id": "hungarian-national-ballet-institute",
+      "galleryKind": "exhibition",
+      "galleryByLocale": {"en": "https://www.banhalmi.art/exhibitions/teislehetsz.html", "hu": "https://www.banhalmi.art/hu/exhibitions/teislehetsz.html", "de": "https://www.banhalmi.art/de-at/exhibitions/teislehetsz.html"},
+      "extraReferences": [{"kind": "exhibitionFilm", "url": "https://www.youtube.com/watch?v=zybiONOI6v0"}],
       "name": "Magyar Nemzeti Balettintézet",
       "kind": "cultural-collaboration",
       "year": 2021,
@@ -303,6 +313,8 @@
     },
     {
       "id": "selectusa-vienna",
+      "sourceKind": "gallery",
+      "archiveLabel": "SelectUSA",
       "name": "SelectUSA",
       "kind": "documented-event-coverage",
       "year": 2026,
@@ -318,6 +330,7 @@
     },
     {
       "id": "join-the-wave-budapest",
+      "archiveLabel": "Join The Wave",
       "name": "EURO 2020 / Join The Wave",
       "kind": "documented-event-coverage",
       "year": 2021,
@@ -335,11 +348,37 @@
         "de": "Fotoreportage von Norbert Bánhalmi über die Budapester Lichtshow. Die Fallstudie von One:Nil dokumentiert die KNVB-Kampagne, nicht den Bildnachweis.",
         "hu": "Bánhalmi Norbert képriportja a budapesti fényshow-ról. A One:Nil esettanulmánya a KNVB kampányát dokumentálja, nem fotóskredit."
       }
+    },
+    {
+      "id": "nemanja-lazendic-published-portrait",
+      "name": "Nemanja Lazendić",
+      "archiveLabel": "Nemanja Lazendić",
+      "kind": "editorial-portrait-publication",
+      "role": "executive portrait photography",
+      "sourceKind": "forbesSrbija",
+      "source": "https://forbes.n1info.rs/novac/izbori-su-promenili-srbiju-hoce-li-promeniti-i-njenu-ekonomsku-buducnost/",
+      "extraReferences": [
+        {
+          "kind": "danas",
+          "url": "https://www.danas.rs/vesti/ekonomija/ai-kompanije-izlaze-na-berzu-nova-prilika-za-investitore-ili-prebacivanja-rizika-na-trziste/"
+        },
+        {
+          "kind": "theRecursive",
+          "url": "https://www.therecursive.com/liquidity-alone-wont-scale-the-western-balkans/"
+        }
+      ],
+      "description": {
+        "en": "Forbes Srbija credits BANHALMI Photography for its portrait of Nemanja Lazendić. He works in supply chain finance at Erste Group and participates in AmCham Austria’s MentorUs programme. The credit documents a published portrait, not a commission or partnership with Erste Group.",
+        "de": "Forbes Srbija nennt BANHALMI Photography als Urheber des Porträts von Nemanja Lazendić. Er arbeitet im Bereich Supply Chain Finance bei der Erste Group und nimmt am Programm MentorUs der AmCham Austria teil. Der Bildnachweis dokumentiert eine Veröffentlichung, keinen Auftrag und keine Kooperation mit der Erste Group.",
+        "hu": "A Forbes Srbija Nemanja Lazendić portréját a BANHALMI Photography nevével közölte. Lazendić az Erste Group beszállítói finanszírozási területén dolgozik, és az AmCham Austria MentorUs programjában is részt vesz. Ez portrépublikációs referencia, nem az Erste Group megbízása vagy együttműködése."
+      }
     }
   ],
   "historicalStudioProjects": [
     {
       "id": "hipstudio-mtv-ikon",
+      "playlist": "https://www.youtube.com/watch?v=1xiQGpn2NyQ&list=PLwsdxt-KFeDiXfxb2_mKQLcaNhQAvxUQW",
+      "logoOrganization": "Coca-Cola",
       "name": "MTV IKON / Coke Club",
       "year": 2009,
       "video": "1xiQGpn2NyQ",
@@ -361,6 +400,8 @@
     },
     {
       "id": "hipstudio-roxy-arena",
+      "playlist": "https://www.youtube.com/watch?v=XbYEqSck8cY&list=PLwsdxt-KFeDjKpk_5xMYnog6VOfgXojJY",
+      "archiveLabel": "96.4 Roxy Rádió",
       "name": "96.4 Roxy Rádió / Aréna Plaza",
       "year": 2010,
       "city": "Budapest",
@@ -384,6 +425,7 @@
     },
     {
       "id": "hipstudio-snowattack",
+      "playlist": "https://www.youtube.com/watch?v=-Qw4q_j4v-s&list=PLwsdxt-KFeDj84yRBGMBcbhQSsIjk6kdt",
       "name": "Red Bull / Snowattack",
       "year": 2011,
       "video": "-Qw4q_j4v-s",
@@ -405,6 +447,7 @@
     },
     {
       "id": "hipstudio-monster-fridge",
+      "playlist": "https://www.youtube.com/watch?v=NYlOTbqBZbI&list=PLwsdxt-KFeDiz0XtlTi50PPYgaTsLQ5EE",
       "name": "Monster Energy / Fridge Festival",
       "year": 2011,
       "video": "NYlOTbqBZbI",
@@ -426,6 +469,8 @@
     },
     {
       "id": "hipstudio-rise-fm",
+      "playlist": "https://www.youtube.com/watch?v=kL5Wjj1lCa8&list=PLwsdxt-KFeDi4sDzgr8vLToa-vmGBcQlp",
+      "archiveLabel": "RISE FM",
       "name": "RISE FM",
       "video": "kL5Wjj1lCa8",
       "brands": [
@@ -444,6 +489,8 @@
     },
     {
       "id": "hipstudio-b3-racing",
+      "playlist": "https://www.youtube.com/watch?v=oIPHuW3RRTk&list=PLwsdxt-KFeDjGPgMlJKejkflY5xTf2FIT",
+      "archiveLabel": "B-3 Racing",
       "name": "B-3 Racing",
       "video": "oIPHuW3RRTk",
       "brands": [

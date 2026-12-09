@@ -69,14 +69,16 @@ for(const width of widths){
     for(const file of partnerFiles){
       await page.goto(urlFor(file),{waitUntil:'networkidle'});
       const result=await page.evaluate(()=>{
-        const cta=document.querySelector('.partner-memberships .partner-cta');
-        const grid=document.querySelector('.partner-memberships .partner-grid-memberships');
-        if(!cta||!grid) return null;
-        const c=cta.getBoundingClientRect(), g=grid.getBoundingClientRect();
-        return {ctaCenter:c.left+c.width/2,gridCenter:g.left+g.width/2,ctaWidth:c.width,gridWidth:g.width};
+        return ['[aria-labelledby="public-project-references"]','.partner-memberships'].map(selector=>{
+          const section=document.querySelector(selector);
+          const link=section?.querySelector('.partner-cta > a');
+          const grid=section?.querySelector('.partner-grid');
+          if(!link||!grid) return null;
+          return {linkStart:link.getBoundingClientRect().left,gridStart:grid.getBoundingClientRect().left};
+        });
       });
-      if(!result) failures.push(`${file} @${width}: membership CTA or grid missing`);
-      else if(Math.abs(result.ctaCenter-result.gridCenter)>2||result.ctaWidth+2<result.gridWidth) failures.push(`${file} @${width}: membership CTA is not centred to the card grid ${JSON.stringify(result)}`);
+      if(result.some(axis=>!axis)) failures.push(`${file} @${width}: partner CTA or grid missing`);
+      else if(result.some(axis=>Math.abs(axis.linkStart-axis.gridStart)>2)) failures.push(`${file} @${width}: partner CTA does not start on the card grid axis ${JSON.stringify(result)}`);
       checks++;
     }
   }
