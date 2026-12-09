@@ -35,6 +35,7 @@ if ([390,1440].includes(width) && ['/contact/','/hu/kapcsolat/','/de-at/kontakt/
       failures.push(`${width}px ${pathname}: email reveal did not focus action`);
     // Reset document so the rest of the audit measures default geometry.
     await page.reload({waitUntil:'domcontentloaded'});
+    await page.evaluate(() => window.scrollTo({top:0, left:0, behavior:'instant'}));
   }
 }
 const expectedFolds=new Map([
