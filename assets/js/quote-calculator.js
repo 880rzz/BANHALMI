@@ -215,13 +215,35 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
   }
   function renderAmount(node,estimate,amountKey,uiLang,f){if(!node)return;node.replaceChildren();if(estimate.pricingReady&&!estimate.category){node.textContent='—';return;}if(!estimate.pricingReady){node.textContent=pricingError?pricingUiError(f):(uiLang==='hu'?'Számítás…':uiLang==='de'?'Berechnung…':'Calculating…');return;}function value(currency,amount){var span=document.createElement('span');span.className='quote-amount';span.setAttribute('data-currency',currency);span.textContent=money(amount,currency,uiLang);return span;}node.appendChild(value(estimate.displayCurrency,estimate[amountKey==='gross'?'displayGross':amountKey==='net'?'displayNet':'displayVat']));if(uiLang==='hu'){var euro=value('EUR',estimate[amountKey]);euro.classList.add('quote-euro-equivalent');euro.setAttribute('aria-label',(amountKey==='gross'?'Bruttó':amountKey==='net'?'Nettó':'ÁFA')+' euróban: '+money(estimate[amountKey],'EUR',uiLang));node.appendChild(euro);}}
   function paint(f){updatePanels(f);var e=calculate(f),uiLang=lang(f),l=copy[uiLang],root=quoteRoot(f),summary=f.querySelector('[data-estimate-summary]');if(summary)summary.value=e.parts;[['estimate_net',e.net],['estimate_vat',e.vat],['estimate_gross',e.gross],['estimate_vat_mode',e.vatMode],['estimate_summary',e.parts],['estimate_display_currency',e.displayCurrency],['estimate_display_rate',e.displayRate],['estimate_display_net',e.displayNet],['estimate_display_vat',e.displayVat],['estimate_display_gross',e.displayGross],['estimate_base_currency',e.baseCurrency]].forEach(function(pair){var x=f.querySelector('[name="'+pair[0]+'"]');if(x)x.value=pair[1];});var net=root.querySelector('[data-estimate-net]'),vat=root.querySelector('[data-estimate-vat]'),gross=root.querySelector('[data-estimate-gross]'),note=root.querySelector('[data-estimate-vat-note]')||root.querySelector('[data-vat-note]');renderAmount(net,e,'net',uiLang,f);renderAmount(vat,e,'vat',uiLang,f);renderAmount(gross,e,'gross',uiLang,f);paintQuoteRecap(f,e,uiLang);if(note)note.textContent=e.reverseEligible?l.reverse:l.vat20;var warning=root.querySelector('[data-custom-travel-warning]');if(warning)warning.hidden=!e.customTravel;return e;}
+  function activatePortraitPackage(f,field){
+    if(!field||field.name!=='individual_mode'||!field.checked||f.querySelector('[name="category"]:checked'))return false;
+    var category=f.querySelector('[name="category"][value="individual"]');
+    if(!category)return false;
+    category.checked=true;
+    return true;
+  }
   function init(f){
-    applyRequestedServiceContext(f);
+    if(!applyRequestedServiceContext(f)){
+      // Repair an old draft with an explicit portrait package but no category.
+      // The untouched default package must not populate a fresh quote.
+      var restoredPackage=f.querySelector('[name="individual_mode"]:checked');
+      if(restoredPackage&&!restoredPackage.defaultChecked&&activatePortraitPackage(f,restoredPackage)){
+        syncServiceContextFromCategory(f,false);
+      }
+    }
     setRetouchDefault(f);
     setDateMins(f);
     f.addEventListener('reset',function(){f.removeAttribute('data-retouch-context');});
+    // A user can tap the pre-selected portrait option without emitting input/change.
+    f.addEventListener('click',function(event){
+      if(!activatePortraitPackage(f,event.target))return;
+      setRetouchDefault(f);
+      syncServiceContextFromCategory(f,true);
+      paint(f);
+    });
     f.addEventListener('change',function(event){
       var name=event.target&&event.target.name;
+      activatePortraitPackage(f,event.target);
       if(name==='category'||name==='individual_mode')setRetouchDefault(f);
       if(name==='retouched_images'&&retouchContext(f)!=='event'&&retouchContext(f)!=='private-event'){
         var minimum=retouchMinimum(val(f,'category',''));
@@ -232,6 +254,7 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
     });
     f.addEventListener('input',function(event){
       var name=event.target&&event.target.name;
+      if(activatePortraitPackage(f,event.target))syncServiceContextFromCategory(f,true);
       if(name==='category'||name==='individual_mode')setRetouchDefault(f);
       paint(f);
     });
