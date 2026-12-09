@@ -23,8 +23,8 @@
   function photographers(form){var api=window.BANHALMI_QUOTE,e=api&&api.calculate?api.calculate(form):null;return e?String(e.photographerCount||1):'1';}
   function taxLabel(mode,lang){var l=I18N[lang]||I18N.en;return String(mode||'').indexOf('potential-zero')>=0?l.taxReverse:l.taxVat;}
   function basisText(form,cat,lang){var svc=categoryLabel(cat,lang),dur=packageDuration(form,cat,lang),ph=photographers(form),ret=field(form,'retouched_images')||'1';if(lang==='de')return [svc,dur,ph+' Fotograf'+(ph==='1'?'':'en'),ret+' retuschierte'+(ret==='1'?'s Bild':' Bilder')].filter(Boolean).join(', ');if(lang==='hu')return [svc,dur,ph+' fotós',ret+' retusált kép'].filter(Boolean).join(', ');return [svc,dur,ph+' photographer'+(ph==='1'?'':'s'),ret+' retouched image'+(ret==='1'?'':'s')].filter(Boolean).join(', ');}
-  function collect(form){
-    var api=window.BANHALMI_QUOTE,estimate=api&&typeof api.paint==='function'?api.paint(form):api&&typeof api.calculate==='function'?api.calculate(form):null;
+  function collect(form,estimate){
+    var api=window.BANHALMI_QUOTE;
     var lang=langOf(form),l=I18N[lang]||I18N.en,cat=radioValue(form,'category')||'individual',projectRows=[],customerRows=[];
     function add(rows,label,value){if(value&&String(value).trim())rows.push([label,String(value).replace(/\s+([,.;:!?])/g,'$1').trim()]);}
     var individualSelection=cat==='individual'&&estimate&&api.quoteSelection?api.quoteSelection(form,estimate):null;
@@ -60,5 +60,41 @@
   function bytesFromText(text){return new TextEncoder().encode(text);}function dataUrlToBytes(url){var raw=atob(url.split(',')[1]),a=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)a[i]=raw.charCodeAt(i);return a;}
   function makePdf(canvases){var chunks=[],offset=0,offsets=[];function addText(t){var b=bytesFromText(t);chunks.push(b);offset+=b.length;}function addBytes(b){chunks.push(b);offset+=b.length;}function obj(id,body,bytes){offsets[id]=offset;addText(id+' 0 obj\n'+body);if(bytes){addBytes(bytes);addText('\nendstream\nendobj\n');}else addText('endobj\n');}addText('%PDF-1.3\n%\xE2\xE3\xCF\xD3\n');var n=canvases.length,kids=[];for(var i=0;i<n;i++)kids.push((3+i*3)+' 0 R');obj(1,'<< /Type /Catalog /Pages 2 0 R >>\n');obj(2,'<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>\n');canvases.forEach(function(canvas,i){var pageObj=3+i*3,contentObj=4+i*3,imageObj=5+i*3,im='Im'+(i+1),jpeg=dataUrlToBytes(canvas.toDataURL('image/jpeg',0.92)),content='q\n595.28 0 0 841.89 0 0 cm\n/'+im+' Do\nQ\n';obj(pageObj,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /'+im+' '+imageObj+' 0 R >> >> /Contents '+contentObj+' 0 R >>\n');obj(contentObj,'<< /Length '+bytesFromText(content).length+' >>\nstream\n',bytesFromText(content));obj(imageObj,'<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n',jpeg);});var xref=offset,maxObj=2+n*3;addText('xref\n0 '+(maxObj+1)+'\n0000000000 65535 f \n');for(var j=1;j<=maxObj;j++)addText(String(offsets[j]||0).padStart(10,'0')+' 00000 n \n');addText('trailer\n<< /Size '+(maxObj+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');return new Blob(chunks,{type:'application/pdf'});}
   function download(blob,filename){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();window.setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);}
-  document.addEventListener('click',function(ev){var btn=ev.target.closest('[data-download-quote-pdf]');if(!btn)return;ev.preventDefault();var form=document.querySelector('[data-smart-quote]');if(!form)return;var api=window.BANHALMI_QUOTE;if(api&&typeof api.isPricingReady==='function'&&!api.isPricingReady())return;if(api&&typeof api.validate==='function'&&!api.validate(form,true))return;if(typeof form.checkValidity==='function'&&!form.checkValidity()){if(typeof form.reportValidity==='function')form.reportValidity();return;}var data=collect(form),pdf=makePdf(renderCanvases(data)),name=pdfEscapeName(data.l.filename)+'-'+new Date().toISOString().slice(0,10)+'.pdf';download(pdf,name);});
+  var selectionNotice={
+    en:'Choose a photography service and any required package before downloading the PDF.',
+    de:'Bitte wählen Sie eine Foto-Leistung und gegebenenfalls ein Paket aus, bevor Sie das PDF herunterladen.',
+    hu:'A PDF letöltése előtt válassza ki a fotózási szolgáltatást és szükség esetén a csomagot.'
+  };
+  function showSelectionNotice(btn,form){
+    var notice=form.querySelector('[data-quote-pdf-status]');
+    if(!notice){
+      notice=document.createElement('p');
+      notice.setAttribute('data-quote-pdf-status','');
+      notice.setAttribute('role','status');
+      btn.insertAdjacentElement('afterend',notice);
+    }
+    notice.hidden=false;
+    notice.textContent=selectionNotice[langOf(form)];
+  }
+  document.addEventListener('click',function(ev){
+    var btn=ev.target.closest('[data-download-quote-pdf]');
+    if(!btn)return;
+    ev.preventDefault();
+    var form=document.querySelector('[data-smart-quote]'),api=window.BANHALMI_QUOTE;
+    if(!form||!api||typeof api.calculate!=='function'||!api.isPricingReady())return;
+    if(typeof api.validate==='function'&&!api.validate(form,true))return;
+    var estimate=api.calculate(form);
+    if(!estimate.pricingReady||!estimate.category||!Number.isFinite(estimate.gross)||estimate.gross<=0){
+      showSelectionNotice(btn,form);
+      return;
+    }
+    var notice=form.querySelector('[data-quote-pdf-status]');
+    if(notice){notice.hidden=true;notice.textContent='';}
+    if(typeof form.checkValidity==='function'&&!form.checkValidity()){
+      if(typeof form.reportValidity==='function')form.reportValidity();
+      return;
+    }
+    var data=collect(form,estimate),pdf=makePdf(renderCanvases(data)),name=pdfEscapeName(data.l.filename)+'-'+new Date().toISOString().slice(0,10)+'.pdf';
+    download(pdf,name);
+  });
 })();
