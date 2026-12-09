@@ -369,3 +369,35 @@ test('Hungarian quote displays fixed-rate HUF while preserving canonical EUR', a
   await expect(page.locator('input[name="estimate_display_gross"]')).toHaveValue('88000');
   await expect(page.locator('[data-vat-note]')).toContainText('1 EUR = 400 HUF');
 });
+
+for (const route of routes) {
+  for (const viewport of viewports) {
+    test(`quote description scale in ${route.lang} at ${viewport.width}px`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(`${route.path}?service=portrait&portrait_mode=headshotcv#quote-calculator`);
+      await openDetailedCalculator(page);
+      const form = page.locator('[data-smart-quote]');
+      await expect(form.locator('#individual_mode-headshotcv')).toBeChecked();
+      await expect(form.locator('[data-pricing-clarity="individual"]')).toBeVisible();
+      const styles = await page.evaluate(() => {
+        const selectors = [
+          '.quote-hero .structural-prose > p', '.quote-price-card > p', '.quote-calculator-note',
+          '.quote-intro > p', '.quote-decision-guide li', '.category-card > span > em',
+          '[data-pricing-clarity="individual"]', '#individual_mode-headshotcv + span', '.form-data-note'
+        ];
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        return Object.fromEntries(selectors.map(selector => [selector, [...document.querySelectorAll(selector)].map(node => {
+          const style = getComputedStyle(node);
+          return [parseFloat(style.fontSize) / rem, parseFloat(style.lineHeight) / rem];
+        })]));
+      });
+      for (const [selector, values] of Object.entries(styles)) {
+        expect(values.length, selector).toBeGreaterThan(0);
+        for (const [size, lineHeight] of values) {
+          expect(size, selector).toBeCloseTo(1, 2);
+          expect(lineHeight, selector).toBeCloseTo(1.5, 2);
+        }
+      }
+    });
+  }
+}

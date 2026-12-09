@@ -6,6 +6,10 @@ on:
       - 'assets/js/site-config.js'
       - 'assets/js/main.js'
       - 'assets/js/form-turnstile.js'
+      - 'assets/js/quote-calculator.js'
+      - 'assets/css/site.css'
+      - 'tests/quote-hardening.spec.mjs'
+      - 'tests/quote-calculator.spec.mjs'
       - 'tests/helpers/turnstile.mjs'
       - 'assets/js/analytics.js'
       - 'tests/quote-session-privacy.test.mjs'
@@ -43,3 +47,5 @@ jobs:
         run: npm test
       - name: Verify EN/HU/DE quote and contact mock responses without external emails
         run: npx playwright test tests/quote-delivery-fail-closed.spec.mjs tests/contact-delivery-attribution.spec.mjs --workers=2
+      - name: Verify direct portrait selection and description scale
+        run: npx playwright test tests/quote-hardening.spec.mjs tests/quote-calculator.spec.mjs --grep 'direct portrait package|explicit tap on the already selected|a saved explicit portrait|quote description scale' --workers=2

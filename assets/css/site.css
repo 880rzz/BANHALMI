@@ -6922,6 +6922,21 @@ a.quote-price-card:focus-visible{outline:2px solid var(--bn-accent,#8a6b28);outl
   }
 }
 
+/* Quote descriptions share the regular body scale in every language. */
+html body main .quote-hero .structural-prose > p,
+html body main .quote-pricing-overview :is(.section-head > p:not(.eyebrow), .quote-price-card > p, .quote-price-footnote),
+html body main .quote-calculator-disclosure :is(
+  .quote-calculator-note, .quote-intro > p, .quote-summary-card > p:not(.eyebrow),
+  .pricing-logic-details p:not(.machine-data-links), .quote-decision-guide :is(p, li),
+  .category-card > span > em, .conditional-panel .option-row > span,
+  [data-smart-quote] :is(.microcopy, .form-data-note, .field-help:not(.form-validation-message), .custom-brief p)
+){
+  font-size:1rem;
+  line-height:1.5;
+}
+/* The author grid rule otherwise overrides the native hidden attribute. */
+html body main .smart-quote-layout [data-event-details][hidden]{display:none;}
+
 /* Quote builder mobile reading rules: one component scope and one cascade. */
 @media (max-width:620px){
   html body main .quote-step{

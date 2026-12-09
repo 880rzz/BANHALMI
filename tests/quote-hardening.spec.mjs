@@ -43,6 +43,52 @@ for (const path of routes) {
   });
 }
 
+for (const path of routes) {
+  test(`direct portrait package computes from a fresh mobile quote on ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    await openDetailedCalculator(page);
+    const form = page.locator('[data-smart-quote]');
+    const root = page.locator('[data-quote-root]');
+    await expect(form).toHaveAttribute('data-pricing-ready', 'true');
+    await expect(form.locator('[name="category"]:checked')).toHaveCount(0);
+    await expect(root.locator('[data-estimate-gross]')).toHaveText('—');
+    await expect(form.locator('[data-event-details]')).toBeHidden();
+    await form.locator('#individual_mode-headshotcv').click();
+    await expect(form.locator('[name="category"][value="individual"]')).toBeChecked();
+    for (const [part, value] of [['gross', '120'], ['net', '100'], ['vat', '20']]) {
+      await expect(form.locator(`[name="estimate_${part}"]`)).toHaveValue(value);
+      await expect(root.locator(`[data-estimate-${part}] [data-currency="EUR"]`)).toContainText(value);
+    }
+    await expect(form.locator('[data-event-details]')).toBeHidden();
+    await form.locator('[name="category"][value="event"]:not([data-private-event])').check();
+    await expect(form.locator('[data-event-details]')).toBeVisible();
+  });
+}
+
+test('explicit tap on the already selected 30-minute portrait activates its category', async ({ page }) => {
+  await page.goto('/requestaquote/');
+  await openDetailedCalculator(page);
+  const form = page.locator('[data-smart-quote]');
+  await expect(form).toHaveAttribute('data-pricing-ready', 'true');
+  await expect(form.locator('[name="category"]:checked')).toHaveCount(0);
+  await expect(form.locator('[name="individual_mode"][value="quick30"]')).toBeChecked();
+  await form.locator('#individual_mode-quick30').click();
+  await expect(form.locator('[name="category"][value="individual"]')).toBeChecked();
+  await expect(form.locator('[name="estimate_gross"]')).toHaveValue('220');
+});
+
+test('a saved explicit portrait without a category restores with a total', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem(
+    'banhalmi_quote_draft_v1:en', JSON.stringify({ category: [], individual_mode: ['headshotcv'] })
+  ));
+  await page.goto('/requestaquote/');
+  await openDetailedCalculator(page);
+  const form = page.locator('[data-smart-quote]');
+  await expect(form.locator('[name="category"][value="individual"]')).toBeChecked();
+  await expect(form.locator('[name="estimate_gross"]')).toHaveValue('120');
+});
+
 test('quote amount grows only after a package is selected', async ({ page }) => {
   await page.goto('/requestaquote/');
     await openDetailedCalculator(page);
