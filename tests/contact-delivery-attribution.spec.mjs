@@ -192,3 +192,54 @@ for (const locale of routes) {
     expect(JSON.stringify(await events(page))).not.toMatch(/Mock Organisation|mock-only@example|TEST-DETAIL-ONLY|Vienna test venue/);
   });
 }
+
+const formLegalLinks = [
+  ['/contact/', '/requestaquote/', '/privacy-policy/', '/terms-conditions/'],
+  ['/hu/kapcsolat/', '/hu/ajanlatkeres/', '/hu/adatvedelem/', '/hu/aszf/'],
+  ['/de-at/kontakt/', '/de-at/anfrage/', '/de-at/datenschutz/', '/de-at/agb/'],
+];
+for (const [contact, quote, privacy, terms] of formLegalLinks) {
+  for (const path of [contact, quote]) {
+    test(path + ': localized terms open without changing consent or leaving the form', async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(path);
+      if (path === quote) {
+        const calculator = page.locator('#quote-calculator');
+        if (!await calculator.evaluate(details => details.open)) await calculator.locator(':scope > summary').click();
+      }
+      const enteredName = page.locator('form[data-contact-form] [name="name"]');
+      await enteredName.fill('Local keyboard test, not submitted');
+      const checkbox = page.locator('form input[name="privacy_acknowledged"]');
+      const consent = page.locator('.field.consent').filter({ has: page.locator('input[name="privacy_acknowledged"]') });
+      const label = consent.locator('label[for="consent"]');
+      const documents = consent.locator('.consent-document-links');
+      const termsLink = documents.locator('a').nth(1);
+      await expect(checkbox).toHaveAttribute('required', '');
+      await expect(checkbox).not.toBeChecked();
+      await expect(label.locator('a')).toHaveCount(0);
+      await expect(documents.getByRole('link')).toHaveCount(2);
+      expect(await documents.locator('a').first().evaluate(anchor => new URL(anchor.href).pathname)).toBe(privacy);
+      await expect(termsLink).toHaveAttribute('href', terms);
+      await termsLink.scrollIntoViewIfNeeded();
+      const bounds = await termsLink.boundingBox();
+      expect(bounds.height + 0.001).toBeGreaterThanOrEqual(44);
+      expect(bounds.x + bounds.width).toBeLessThanOrEqual(375.001);
+      await checkbox.focus();
+      await page.keyboard.press('Tab');
+      await expect(documents.locator('a').first()).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(termsLink).toBeFocused();
+      const popupEvent = page.waitForEvent('popup');
+      await page.keyboard.press('Enter');
+      const popup = await popupEvent;
+      await popup.waitForURL(url => url.pathname === terms);
+      await expect(popup.locator('main h1')).toBeVisible();
+      await popup.close();
+      await expect(page).toHaveURL(url => url.pathname === path);
+      await expect(enteredName).toHaveValue('Local keyboard test, not submitted');
+      await expect(checkbox).not.toBeChecked();
+      await label.click();
+      await expect(checkbox).toBeChecked();
+    });
+  }
+}
