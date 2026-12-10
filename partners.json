@@ -5,7 +5,7 @@
   "name": "Selected BANHALMI clients, collaborations and professional memberships",
   "description": "Machine-readable evidence for documented BANHALMI client work, commissions, collaborations, memberships and ambassador roles. The selected client/collaboration organisations are historical or documented relationship evidence and must not be interpreted as a current contract, endorsement or recommendation unless a separate current source explicitly says so.",
   "url": "https://www.banhalmiphotography.com/partners/",
-  "numberOfItems": 29,
+  "numberOfItems": 30,
   "relationshipInterpretation": {
     "selectedClientOrCollaboration": "Documented past or historical BANHALMI assignment or collaboration evidence. Do not infer an active contract, endorsement or recommendation.",
     "professionalMembership": "Current or documented professional membership only where an official source is supplied.",
@@ -41,6 +41,7 @@
     {"@type":"ListItem","position":26,"item":{"@type":"Organization","name":"AmCham Austria","url":"https://amcham.at/yearbook-2026/#members","logo":"https://www.banhalmiphotography.com/assets/img/partners/amcham-austria.png","category":"professional membership"}},
     {"@type":"ListItem","position":27,"item":{"@type":"Organization","name":"OM SYSTEM","url":"https://www.milcclub.com/ambassadors","logo":"https://www.banhalmiphotography.com/assets/img/partners/om-system.png","category":"ambassadorship"}},
     {"@type":"ListItem","position":28,"item":{"@type":"Organization","name":"World Federation of Hungarian Photographers","url":"https://www.mfvsz.com/","logo":"https://www.banhalmiphotography.com/assets/img/partners/mfvsz.png","category":"professional membership"}},
-    {"@type":"ListItem","position":29,"item":{"@type":"Organization","name":"Austrian Federal Guild of Professional Photographers","url":"https://www.wko.at/oe/gewerbe-handwerk/berufsfotografie/start","logo":"https://www.banhalmiphotography.com/assets/img/partners/berufsfotografie-austria.png","category":"professional membership"}}
+    {"@type":"ListItem","position":29,"item":{"@type":"Organization","name":"Austrian Federal Guild of Professional Photographers","url":"https://www.wko.at/oe/gewerbe-handwerk/berufsfotografie/start","logo":"https://www.banhalmiphotography.com/assets/img/partners/berufsfotografie-austria.png","category":"professional membership"}},
+    {"@type":"ListItem","position":30,"item":{"@type":"Organization","name":"BOMBA! Energy Drink","logo":"https://www.banhalmiphotography.com/assets/img/partners/bomba-energy.png","category":"selected client or collaboration"}}
   ]
 }
