@@ -203,6 +203,12 @@ for (const [contact, quote, privacy, terms] of formLegalLinks) {
     test(path + ': localized terms open without changing consent or leaving the form', async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);
+      if (path === quote) {
+        const calculator = page.locator('#quote-calculator');
+        if (!await calculator.evaluate(details => details.open)) await calculator.locator(':scope > summary').click();
+      }
+      const enteredName = page.locator('form[data-contact-form] [name="name"]');
+      await enteredName.fill('Local keyboard test, not submitted');
       const checkbox = page.locator('form input[name="privacy_acknowledged"]');
       const consent = page.locator('.field.consent').filter({ has: page.locator('input[name="privacy_acknowledged"]') });
       const label = consent.locator('label[for="consent"]');
@@ -230,6 +236,7 @@ for (const [contact, quote, privacy, terms] of formLegalLinks) {
       await expect(popup.locator('main h1')).toBeVisible();
       await popup.close();
       await expect(page).toHaveURL(url => url.pathname === path);
+      await expect(enteredName).toHaveValue('Local keyboard test, not submitted');
       await expect(checkbox).not.toBeChecked();
       await label.click();
       await expect(checkbox).toBeChecked();
