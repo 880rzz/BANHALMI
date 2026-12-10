@@ -22,7 +22,7 @@ const expected={
   'de-at/brand/index.html':{h1:'Brandfotografie für Website, Social Media und Presse.',h2:['Einheitliches Bildmaterial für unterschiedliche Kanäle.']},
   'event-photography/index.html':{h1:'Event photography for conferences, corporate and institutional events.',h2:['Speakers, guests, atmosphere and key moments.']},
   'hu/rendezvenyfotozas/index.html':{h1:'Rendezvényfotózás konferenciákhoz, üzleti és intézményi eseményekhez.',h2:['Előadók, vendégek, hangulat és fontos pillanatok.']},
-  'de-at/eventfotografie/index.html':{h1:'Eventfotografie für Konferenzen, Unternehmens- und institutionelle Veranstaltungen.',h2:['Redner:innen, Gäste, Atmosphäre und wichtige Momente.']},
+  'de-at/eventfotografie/index.html':{h1:'Eventfotografie in Wien für Konferenzen und C-Level-Veranstaltungen',h2:['Redner:innen, Gäste, Atmosphäre und wichtige Momente.']},
   'fine-art/index.html':{h1:'Editorial portraits and artist portfolios.',h2:['A photographic concept made for its intended use','Photographs for press, casting, websites and promotion.']},
   'hu/muveszi-fotografia/index.html':{h1:'Egyedi fotókoncepciók és művészportfóliók.',h2:['Fotókoncepció a tényleges felhasználáshoz','Fotók sajtóhoz, castinghoz, weboldalhoz és promócióhoz.']},
   'de-at/fine-art/index.html':{h1:'Editorialporträts und Portfolios für Kunstschaffende.',h2:['Ein Fotokonzept für den tatsächlichen Einsatz','Fotos für Presse, Casting, Website und Promotion.']},
