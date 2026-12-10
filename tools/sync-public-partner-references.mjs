@@ -48,7 +48,11 @@ function card(r,t,locale){
     ...(r.galleryByLocale?[link(r.galleryByLocale[locale],m[r.galleryKind]||t.gallery)]:[]),
     ...(r.extraReferences||[]).map(x=>link(x.url,m[x.kind]))
   ];
-  return `<article id="${esc(r.id)}" class="partner-card"><h3 class="partner-name">${esc(r.name)}</h3>${logo}${date?`<small>${esc(date)}</small>`:""}<p>${esc(r.description[locale])}</p><small class="partner-reference-links">${refs.join('')}</small></article>`;
+  const viennaEventContext=locale==='en'?{
+    'amcham-empowerus': ` See our ${link(t.event,'Vienna corporate event photography',false)}.`,
+    'selectusa-vienna': ` Explore ${link(t.event,'conference and event photography in Vienna',false)}.`,
+  }[r.id]||'':'';
+  return `<article id="${esc(r.id)}" class="partner-card"><h3 class="partner-name">${esc(r.name)}</h3>${logo}${date?`<small>${esc(date)}</small>`:""}<p>${esc(r.description[locale])}${viennaEventContext}</p><small class="partner-reference-links">${refs.join('')}</small></article>`;
 }
 export function connectRedBull(html){
  const pattern=/<figure class="partner-card">(<span class="partner-logo"><img[^>]*src="\/assets\/img\/partners\/red-bull[.]png"[^>]*\/>[\s\S]*?<\/span>)<figcaption class="partner-name">Red Bull<\/figcaption><\/figure>/g;
