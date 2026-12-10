@@ -14,8 +14,10 @@ export async function mockTurnstile(page) {
       window.turnstile = {
         render(host, settings) {
           window.__verifiedFormOptions = [settings.action, settings.language, settings['response-field']];
-          widgets.set(++sequence, settings);
-          return sequence;
+          const id = ++sequence;
+          widgets.set(id, settings);
+          if (settings.execution === 'render') queueMicrotask(() => window.turnstile.execute(id));
+          return id;
         },
         execute(id) {
           const options = widgets.get(id);

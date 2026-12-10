@@ -50,10 +50,28 @@
     if (!cfg || !cfg.formEndpoint || !forms.length) return;
     // Do not call the production gateway from an embedded preview or local QA origin.
     if (!window.location || window.location.protocol !== 'https:' || window.location.hostname !== cfg.siteDomain) return;
-    // The operator's setting is reported by the normal form service, not by client overrides.
-    options(cfg.formEndpoint).then(function (opt) {
-      forms.forEach(function (form) { if (!modes.has(form)) showMode(form, opt); });
-    }).catch(function () { /* Keep the required-by-default presentation; submit will check again. */ });
+    function open(form) {
+      options(cfg.formEndpoint).then(function (opt) {
+        if (modes.has(form)) return; // A submit has already established the current mode.
+        showMode(form, opt);
+        if (opt.required) start(form, opt);
+      }).catch(function () { /* Submission rechecks unavailable configuration. */ });
+    }
+    var opened = new WeakSet();
+    var observer = typeof window.IntersectionObserver === 'function' && new window.IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (entry.isIntersecting) activate(entry.target); });
+    }, { threshold: 0.01 });
+    function activate(form) {
+      if (opened.has(form)) return;
+      opened.add(form);
+      if (observer) observer.unobserve(form);
+      open(form);
+    }
+    forms.forEach(function (form) {
+      if (typeof form.addEventListener === 'function') form.addEventListener('focusin', function () { activate(form); }, { once: true });
+      if (observer) observer.observe(form);
+      else activate(form);
+    });
   }
   function load() {
     if (window.turnstile && typeof window.turnstile.render === 'function') return Promise.resolve(window.turnstile);
@@ -77,82 +95,108 @@
     var current = widgets.get(form);
     if (!current) return;
     widgets.delete(form);
+    clearTimeout(current.retryTimer);
+    current.token = null;
+    if (current.waiter) current.waiter(failure('RESET'));
     if (current.id != null) {
       try { current.api.remove(current.id); } catch (e) {}
     }
-    current.host.remove();
+    if (current.host) current.host.remove();
+  }
+  function start(form, cfg) {
+    remove(form);
+    var current = { id: null, siteKey: cfg.siteKey, action: cfg.action, retryTimer: null, retried: false };
+    widgets.set(form, current);
+    function active() { return widgets.get(form) === current; }
+    function fail(code) {
+      if (!active()) return;
+      current.token = null;
+      current.error = failure(code);
+      if (current.waiter) current.waiter(current.error);
+    }
+    function clearToken() {
+      if (active()) current.token = null;
+    }
+    function recover(code) {
+      if (!active()) return;
+      clearToken();
+      if (current.retryTimer) return;
+      if (!recoverable[code] || current.retried || typeof current.api.reset !== 'function') { fail(code); return; }
+      current.retried = true;
+      current.retryTimer = setTimeout(function () {
+        current.retryTimer = null;
+        if (!active()) return;
+        try { current.api.reset(current.id); }
+        catch (e) { fail('WIDGET'); }
+      }, 1200);
+    }
+    load().then(function (api) {
+      if (!active()) return;
+      current.api = api;
+      var host = current.host = document.createElement('div');
+      host.setAttribute('data-form-verification', '');
+      var panel = form.querySelector('[data-robot-check]');
+      (panel || form).appendChild(host);
+      current.id = api.render(host, {
+        sitekey: cfg.siteKey,
+        action: cfg.action,
+        language: language(form),
+        execution: 'render',
+        appearance: 'always',
+        size: 'compact',
+        theme: 'auto',
+        retry: 'never',
+        'response-field': false,
+        'refresh-expired': 'auto',
+        'refresh-timeout': 'auto',
+        callback: function (value) {
+          if (!active() || current.error) return;
+          if (typeof value !== 'string' || !value) { fail('TOKEN'); return; }
+          current.token = value;
+          current.issuedAt = Date.now();
+          current.retried = false;
+          if (current.waiter) current.waiter(null, value);
+        },
+        'error-callback': function (code) {
+          var value = String(code || '');
+          recover(/^\d{6}$/.test(value) ? value : 'WIDGET');
+          return true;
+        },
+        'expired-callback': clearToken,
+        'timeout-callback': clearToken,
+        'unsupported-callback': function () { fail('BROWSER'); }
+      });
+      if (current.id == null) fail('WIDGET');
+    }).catch(function (error) { fail(error && error.code || 'WIDGET'); });
+    return current;
+  }
+  function awaitToken(current) {
+    if (current.error) return Promise.reject(current.error);
+    if (current.token) return Promise.resolve(current.token);
+    if (current.waiter) return Promise.reject(failure('BUSY'));
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () { finish(failure('TIMEOUT')); }, 120000);
+      function finish(error, value) {
+        clearTimeout(timer);
+        current.waiter = null;
+        if (error) reject(error);
+        else resolve(value);
+      }
+      current.waiter = finish;
+    });
   }
   async function run(form, endpoint) {
     var cfg = await options(endpoint);
     showMode(form, cfg);
-    if (!cfg.required) return; // undefined omits the response field from the JSON payload.
-    var api = await load();
-    remove(form);
-    var lang = language(form);
-    var host = document.createElement('div');
-    host.setAttribute('data-form-verification', '');
-    var panel = form.querySelector('[data-robot-check]');
-    if (panel) panel.appendChild(host);
-    else form.appendChild(host);
+    if (!cfg.required) { remove(form); return; }
+    var current = widgets.get(form);
+    if (current && current.waiter) throw failure('BUSY');
+    // Keep the pre-started widget if it still matches the live configuration.
+    // Cloudflare tokens expire after five minutes. Leave a safety margin for delivery.
+    if (!current || current.siteKey !== cfg.siteKey || current.action !== cfg.action ||
+        (current.token && Date.now() - current.issuedAt >= 240000)) current = start(form, cfg);
     try {
-      return await new Promise(function (resolve, reject) {
-        var current = { api: api, host: host, id: null };
-        widgets.set(form, current);
-        var completed = false, retried = false, retryTimer;
-        var timer = setTimeout(function () { fail('TIMEOUT'); }, 120000);
-        function finish() { completed = true; clearTimeout(timer); clearTimeout(retryTimer); }
-        function fail(code) {
-          if (completed) return;
-          finish();
-          reject(failure(code));
-        }
-        // Recover once from a documented load/timeout error. Do not retry
-        // a rejected challenge, a bad site key or an unauthorized hostname.
-        function recover(code) {
-          if (completed) return true;
-          if (!recoverable[code] || typeof api.reset !== 'function') { fail(code); return true; }
-          if (retryTimer) return true;
-          if (retried) { fail(code); return true; }
-          retried = true;
-          retryTimer = setTimeout(function () {
-            retryTimer = null;
-            if (completed) return;
-            try { api.reset(current.id); api.execute(current.id); }
-            catch (e) { fail('WIDGET'); }
-          }, 1200);
-          return true;
-        }
-        try {
-          current.id = api.render(host, {
-            sitekey: cfg.siteKey,
-            action: cfg.action,
-            language: lang,
-            execution: 'execute',
-            appearance: 'always',
-            size: 'compact',
-            theme: 'auto',
-            retry: 'never',
-            'response-field': false,
-            'refresh-expired': 'never',
-            'refresh-timeout': 'never',
-            callback: function (value) {
-              if (completed) return;
-              if (typeof value !== 'string' || !value) { fail('TOKEN'); return; }
-              finish();
-              resolve(value);
-            },
-            'error-callback': function (code) {
-              var value = String(code || '');
-              return recover(/^\d{6}$/.test(value) ? value : 'WIDGET');
-            },
-            'expired-callback': function () { fail('EXPIRED'); },
-            'timeout-callback': function () { recover('110620'); },
-            'unsupported-callback': function () { fail('BROWSER'); }
-          });
-          if (current.id == null) { fail('WIDGET'); return; }
-          if (!completed) api.execute(current.id);
-        } catch (e) { fail('WIDGET'); }
-      });
+      return await awaitToken(current);
     } finally { remove(form); }
   }
   window.BANHALMI_FORM_VERIFICATION = {
