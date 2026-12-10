@@ -395,7 +395,7 @@ for (const fixture of guidedQuotes) {
 const prefillRoutes = [{path:'/requestaquote/'},{path:'/hu/ajanlatkeres/'},{path:'/de-at/anfrage/'}];
 const gross = (page) => page.locator('[name="estimate_gross"]');
 const base = [499, 790, 690, 490];
-const expectedCounts = ['3', '3', '2', '1'];
+const expectedCounts = ['3', '3', '2', ''];
 const durations = [
   [/1 hour/, /2 hours/, /1 hour/, /up to 1 hour/],
   [/1 óra/, /2 óra/, /1 óra/, /legfeljebb 1 óra/],
@@ -442,9 +442,15 @@ for (const [locale, route] of prefillRoutes.entries()) {
           expect(result.retouchedImagesPerPerson).toBeNull();
           await count.fill('3');
         } else if (i===3) {
+          await expect(count).toHaveAttribute('min','0');
+          const unset = await page.locator('[data-smart-quote]').evaluate(form => window.BANHALMI_QUOTE.calculate(form));
+          expect(unset.eventDeliveredImagesEstimate).toBe(0);
           await count.fill('40');
           await expect(gross(page)).toHaveValue('490');
           await expect(recap).toHaveText(/40/);
+          await count.fill('');
+          await expect(gross(page)).toHaveValue('490');
+          await expect(recap).not.toHaveText(/40/);
         }
       }
       await page.goto(route.path+'?service=portrait&portrait_mode=headshotcv#quote-calculator');
