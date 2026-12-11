@@ -20,23 +20,44 @@ if ([390,1440].includes(width) && ['/contact/','/hu/kapcsolat/','/de-at/kontakt/
   const probe = await context.newPage();
   try {
     await probe.goto(new URL(pathname,base).href,{waitUntil:'domcontentloaded'});
-    const footer = probe.locator('footer details[data-contact-disclosure="phone"]').first();
-    const summary = footer.locator('summary');
-    const footerLink = footer.locator('a[href^="tel:"]');
-    const button = probe.locator('main button[data-contact-reveal="email"]').first();
-    if (await footerLink.isVisible() || !await button.isVisible() ||
-        await probe.locator('main a[href^="mailto:"], main a[href^="tel:"]').count())
-      failures.push(`${width}px ${pathname}: direct contacts must start concealed`);
-    if (await summary.count() && await button.count()) {
-      await summary.press('Enter');
-      if (!await footerLink.isVisible()) failures.push(`${width}px ${pathname}: footer phone cannot be revealed from keyboard`);
-      await summary.press('Space');
-      if (await footerLink.isVisible()) failures.push(`${width}px ${pathname}: footer phone did not close`);
-      await button.press('Enter');
-      const email = probe.locator('main a[href^="mailto:"]');
-      if (!await email.isVisible() || !await email.evaluate(link => document.activeElement === link))
-        failures.push(`${width}px ${pathname}: email reveal did not focus action`);
+    const directory = probe.locator('main [data-urgent-phones]');
+    const phones = directory.locator('button[data-contact-reveal="phone"]');
+    const dialLinks = probe.locator('main a[href^="tel:"], footer a[href^="tel:"]');
+    const shortcut = probe.locator('footer .footer-phone[href="#contact-phone"]');
+    const email = probe.locator('footer details[data-contact-disclosure="email"]');
+    const emailControl = email.locator('summary');
+    const emailLink = email.locator('a[href^="mailto:"]');
+    if (await directory.count() !== 1 || await phones.count() !== 4 || await dialLinks.count() ||
+        await shortcut.count() !== 1 || await email.count() !== 1 || await emailLink.isVisible() ||
+        await probe.locator('main a[href^="mailto:"], main .banhalmi-contact-dock').count()) {
+      failures.push(`${width}px ${pathname}: direct contacts must start concealed in one directory`);
+    } else {
+      await shortcut.press('Enter');
+      if (new URL(probe.url()).hash !== '#contact-phone')
+        failures.push(`${width}px ${pathname}: footer phone shortcut must lead to the directory`);
+      const dial = directory.locator('a[href^="tel:"]');
+      const expected = new Set(['+4367764733262','+36304788850','+4367761655592','+36704698397']);
+      for (let i=0; i<4; i++) {
+        const control=phones.first();
+        const label=(await control.textContent()).trim();
+        if (!/^\+(43|36)\s+·\s+[^0-9]+$/u.test(label))
+          failures.push(`${width}px ${pathname}: phone reveal must show only a country prefix`);
+        await control.press('Enter');
+        const revealed=dial.nth(i);
+        if (!await revealed.isVisible() || !await revealed.evaluate(link => document.activeElement === link) ||
+            !expected.delete((await revealed.getAttribute('href')).slice(4)))
+          failures.push(`${width}px ${pathname}: phone reveal must focus its unique dial action`);
+      }
+      if (await dialLinks.count() !== 4 || expected.size)
+        failures.push(`${width}px ${pathname}: unexpected phone destination or duplicate`);
+      await emailControl.press('Enter');
+      if (!await emailLink.isVisible()) failures.push(`${width}px ${pathname}: email cannot be revealed from keyboard`);
+      await emailControl.press('Space');
+      if (await emailLink.isVisible()) failures.push(`${width}px ${pathname}: email did not close`);
     }
+    await probe.goto(new URL(pathname+'#production-brief',base).href,{waitUntil:'domcontentloaded'});
+    if (!await probe.locator('[data-contact-optional][open] [data-production-brief][open] textarea, [data-contact-optional][open] [data-production-brief][open] input').first().isVisible())
+      failures.push(`${width}px ${pathname}: production brief link must open both disclosures`);
   } finally { await probe.close(); }
 }
 const expectedFolds=new Map([
