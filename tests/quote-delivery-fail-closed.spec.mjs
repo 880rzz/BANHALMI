@@ -51,6 +51,51 @@ async function analyticsEvents(page) {
 }
 
 for (const locale of routes) {
+  test(locale.lang + ': show checking and sending on the mobile button', async ({ browser }) => {
+    const context = await browser.newContext({ baseURL: 'http://127.0.0.1:4173', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    let releaseCheck, releaseSend;
+    const check = new Promise(resolve => { releaseCheck = resolve; });
+    const send = new Promise(resolve => { releaseSend = resolve; });
+    try {
+      await mockTurnstile(page);
+      const form = await fillValidQuote(page, locale.path);
+      if (locale.lang === 'EN') await form.locator('[name="individual_mode"][value="guided120"]').check();
+      const button = form.locator('[type="submit"]');
+      const originalLabel = await button.innerText();
+      const busy = { EN: ['Checking…', 'Sending…'], HU: ['Ellenőrzés folyamatban…', 'Küldés folyamatban…'], 'DE-AT': ['Wird geprüft…', 'Wird gesendet…'] }[locale.lang];
+      let sent = 0;
+      await page.route('**/api/banhalmi-form', async route => {
+        if (route.request().method() === 'GET') await check;
+        return route.fallback();
+      });
+      await mockFormPost(page, async route => {
+        sent++;
+        await send;
+        return route.fulfill({ json: { ok: true, adminEmailSent: true, customerEmailSent: true } });
+      });
+      await form.locator('[name="privacy_acknowledged"]').uncheck();
+      await button.tap();
+      await expect(form.locator('[data-form-note]')).toHaveAttribute('data-state', 'invalid');
+      await expect(button).toHaveText(originalLabel);
+      expect(sent).toBe(0);
+      await form.locator('[name="privacy_acknowledged"]').check();
+      await button.tap();
+      await expect(button).toHaveText(busy[0]);
+      await expect(button).toBeDisabled();
+      expect(sent).toBe(0);
+      releaseCheck();
+      await expect(button).toHaveText(busy[1]);
+      await expect(button).toBeDisabled();
+      await expect.poll(() => sent).toBe(1);
+      releaseSend();
+      await expect(form.locator('[data-form-note]')).toHaveAttribute('data-state', 'success');
+      await expect(button).toHaveText(originalLabel);
+      await expect(button).toBeEnabled();
+      expect(sent).toBe(1);
+    } finally { releaseCheck(); releaseSend(); await context.close(); }
+  });
+
   for (const failure of cases) {
     test(locale.lang + ': reject ' + failure.name + ' without clearing quote', async ({ page }) => {
       const form = await fillValidQuote(page, locale.path);

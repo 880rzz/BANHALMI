@@ -752,15 +752,28 @@
 
   document.querySelectorAll("[data-contact-form]").forEach(function (form) {
     var submissionPending = false;
+    var fieldsCopy = { en:'Please check the required fields before sending.', de:'Bitte prüfen Sie die Pflichtfelder vor dem Senden.', hu:'Kérjük, küldés előtt ellenőrizze a kötelező mezőket.' };
+    function formLanguage() {
+      var lang = (form.getAttribute('data-lang') || document.documentElement.lang || 'en').toLowerCase();
+      return lang.indexOf('hu') === 0 ? 'hu' : lang.indexOf('de') === 0 ? 'de' : 'en';
+    }
+    function showValidationNote() {
+      var note = form.querySelector('[data-form-note]');
+      if (!note) return;
+      note.hidden = false;
+      note.dataset.state = 'invalid';
+      note.textContent = fieldsCopy[formLanguage()];
+    }
+    form.addEventListener('invalid', showValidationNote, true);
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       if (submissionPending) return;
       var quoteEngine = window.BANHALMI_QUOTE;
-      if ((form.getAttribute('data-form-kind') === 'quote' || (form.elements.form_type && form.elements.form_type.value === 'quote')) && quoteEngine && typeof quoteEngine.isPricingReady === 'function' && !quoteEngine.isPricingReady()) { var pricingNote=form.querySelector('[data-pricing-status]'); if(pricingNote){pricingNote.hidden=false;pricingNote.scrollIntoView({behavior:'smooth',block:'center'});} return; }
-      if ((form.getAttribute('data-form-kind') === 'quote' || (form.elements.form_type && form.elements.form_type.value === 'quote')) && quoteEngine && typeof quoteEngine.validate === 'function' && !quoteEngine.validate(form, true)) { return; }
+      var isQuote = form.getAttribute('data-form-kind') === 'quote' || (form.elements.form_type && form.elements.form_type.value === 'quote');
+      if (isQuote && quoteEngine && typeof quoteEngine.isPricingReady === 'function' && !quoteEngine.isPricingReady()) { var pricingNote=form.querySelector('[data-pricing-status]'); if(pricingNote){pricingNote.hidden=false;pricingNote.scrollIntoView({behavior:'smooth',block:'center'});} return; }
+      if (isQuote && quoteEngine && typeof quoteEngine.validate === 'function' && !quoteEngine.validate(form, true)) { showValidationNote(); return; }
       if (!form.checkValidity()) { form.reportValidity(); return; }
       if (form.elements.website && form.elements.website.value) { form.elements.website.value = ""; } /* clear accidental autofill instead of silently dropping the submission; the backend honeypot still catches direct bot POSTs */
-      var isQuote = form.getAttribute('data-form-kind') === 'quote' || (form.elements.form_type && form.elements.form_type.value === 'quote');
       var payload = isQuote? buildQuotePayload(form): buildGenericPayload(form);
       var contactSnapshot = !isQuote && payload.formType === 'contact' && form.querySelector('[data-contact-receipt]')
         ? captureContactReceipt(form, payload) : null;
@@ -782,11 +795,12 @@
       var note = form.querySelector("[data-form-note]");
       var submit = form.querySelector('[type="submit"]');
       var submitLabel = submit ? submit.textContent : '';
-      function setSubmitBusy(isBusy) {
+      function setSubmitBusy(isBusy, sending) {
         if (!submit) return;
-        var lang = form.getAttribute('data-lang') || document.documentElement.lang || 'en';
-        var key = lang.indexOf('hu') === 0 ? 'hu' : lang.indexOf('de') === 0 ? 'de' : 'en';
-        var busyCopy = { en:'Sending…', de:'Wird gesendet…', hu:'Küldés folyamatban…' };
+        var key = formLanguage();
+        var busyCopy = sending
+          ? { en:'Sending…', de:'Wird gesendet…', hu:'Küldés folyamatban…' }
+          : { en:'Checking…', de:'Wird geprüft…', hu:'Ellenőrzés folyamatban…' };
         submit.disabled = !!isBusy;
         if (isBusy) { submit.setAttribute('aria-busy', 'true'); submit.textContent = busyCopy[key] || busyCopy.en; }
         else { submit.removeAttribute('aria-busy'); submit.textContent = submitLabel; }
@@ -858,6 +872,11 @@
         showNote(message('error'), true);
       }
       function submitVerified(turnstileResponse) {
+        setSubmitBusy(true, true);
+        if (note) {
+          note.dataset.state = 'sending';
+          note.textContent = { en:'Sending your request…', de:'Ihre Anfrage wird gesendet…', hu:'Az üzenet küldése folyamatban van…' }[formLanguage()];
+        }
         return fetch(endpoint, {
           method: "POST",
           body: JSON.stringify(Object.assign({}, payload, { 'cf-turnstile-response': turnstileResponse })),
@@ -976,6 +995,7 @@
           else { fallbackMailto({fromVerifiedSubmit:true}); }
         }).finally(function(){
           submissionPending = false;
+          setSubmitBusy(false);
         });
       } else {
         showNote(message('error'), true);
