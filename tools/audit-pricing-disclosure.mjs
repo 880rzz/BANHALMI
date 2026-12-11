@@ -30,12 +30,14 @@ for(const route of [...serviceRoutes,...quoteRoutes]){
   const calculator=html.match(/<details class="quote-calculator-disclosure" id="quote-calculator">/);
   assert.ok(main>=0&&overview>heroEnd,`${route}: clear price overview must follow the hero`);
   assert.ok(calculator,`${route}: optional calculator disclosure missing`);
+  assert.ok(calculator.index>heroEnd&&calculator.index<overview,`${route}: closed calculator must be between intro and popular packages`);
+  const overviewHTML=html.slice(overview,html.indexOf('</section>',overview)+'</section>'.length);
   const opening=html.slice(calculator.index,html.indexOf('>',calculator.index)+1);
   assert.ok(!/\bopen(?:\s|=|>)/.test(opening),`${route}: calculator must start closed`);
-  assert.ok(/<div class="quote-price-cards">[\s\S]*?<(?:a|article) class="quote-price-card"[\s\S]*?<\/(?:a|article)>[\s\S]*?<(?:a|article) class="quote-price-card"[\s\S]*?<\/(?:a|article)>[\s\S]*?<(?:a|article) class="quote-price-card"[\s\S]*?<\/(?:a|article)>[\s\S]*?<(?:a|article) class="quote-price-card"/.test(html.slice(overview,calculator.index)),`${route}: four simple prices must be visible before the calculator`);
+  assert.ok(/<div class="quote-price-cards">[\s\S]*?<(?:a|article) class="quote-price-card"[\s\S]*?<\/(?:a|article)>[\s\S]*?<(?:a|article) class="quote-price-card"[\s\S]*?<\/(?:a|article)>[\s\S]*?<(?:a|article) class="quote-price-card"[\s\S]*?<\/(?:a|article)>[\s\S]*?<(?:a|article) class="quote-price-card"/.test(overviewHTML),`${route}: four simple prices must remain visible outside the calculator`);
   assert.ok((html.match(/<a class="quote-price-card" href="[^"]+\?service=/g)||[]).length===4,`${route}: overview cards must deep-link into the calculator with service context`);
-  assert.ok(!/Personal Fine Art|artistic nude/i.test(html.slice(overview,calculator.index)),`${route}: private commission price leaked into professional overview`);
-  assert.ok(html.indexOf('</form>')>calculator.index,`${route}: form must remain in the optional calculator`);
+  assert.ok(!/Personal Fine Art|artistic nude/i.test(overviewHTML),`${route}: private commission price leaked into professional overview`);
+  assert.ok(html.indexOf('</form>')>calculator.index && html.indexOf('</form>')<overview,`${route}: form must remain in the optional calculator`);
   for(const marker of ['data-smart-quote','data-estimate-gross','data-download-quote-pdf'])assert.ok(html.includes(marker));
  }
  for(const script of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))JSON.parse(script[1]);
