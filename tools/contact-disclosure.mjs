@@ -18,7 +18,7 @@ function containContact(text) {
   return !!text.match(EMAIL) || !!text.match(PHONE);
 }
 
-export function contactDisclosure(anchor, locale, kind, inFooter = false, showPrefix = false) {
+export function contactDisclosure(anchor, locale, kind, inFooter = false, showPrefix = false, compact = false) {
   const prefix = kind === 'phone' && showPrefix ? anchor.match(/\bhref=["']tel:(\+(?:43|36))(?=[\d\s"'])/i)?.[1] : '';
   const label = prefix ? `${prefix} · ${localized[locale][kind]}` : localized[locale][kind];
   if (inFooter) {
@@ -27,7 +27,8 @@ export function contactDisclosure(anchor, locale, kind, inFooter = false, showPr
   const contents = anchor.slice(anchor.indexOf('>') + 1, -4);
   const qualifiers = contents.match(/(?:Austria|Hungary|Ausztria|Magyarország|Österreich|Ungarn)\s*·/u)?.[0].replace(/\s*·/, '');
   const aria = qualifiers ? ` aria-label="${label} (${qualifiers})"` : '';
-  return `<button type="button" data-contact-reveal="${kind}"${aria}>${label}</button><template data-contact-target>${anchor}</template>`;
+  const compactLabel = compact && prefix && qualifiers ? `${prefix} · ${qualifiers}` : '';
+  return `<button type="button" data-contact-reveal="${kind}"${compactLabel ? ' data-contact-compact=""' : ''}${aria}>${compactLabel || label}</button><template data-contact-target>${anchor}</template>`;
 }
 
 export function rewriteContactDisclosure(html, showPrefix = false) {
@@ -38,7 +39,7 @@ export function rewriteContactDisclosure(html, showPrefix = false) {
   let body = html.slice(afterHead);
   // Normalize already-disclosed labels too, preserving the original inert target.
   body = body.replace(/<button\b[^>]*data-contact-reveal="(phone|email)"[^>]*>[\s\S]*?<\/button><template data-contact-target>(<a\b[\s\S]*?<\/a>)<\/template>/gi,
-    (_entry, kind, anchor) => contactDisclosure(anchor, locale, kind, false, showPrefix));
+    (entry, kind, anchor) => contactDisclosure(anchor, locale, kind, false, showPrefix, entry.startsWith('<button type="button" data-contact-reveal="phone" data-contact-compact=""')));
   body = body.replace(/<details\b[^>]*data-contact-disclosure="(phone|email)"[^>]*><summary>[\s\S]*?<\/summary>(<a\b[^>]*>[\s\S]*?<\/a>)<\/details>/gi,
     (_entry, kind, anchor) => contactDisclosure(anchor, locale, kind, true, showPrefix));
   // One pass over contact anchors or literal body text. Never rewrite scripts,

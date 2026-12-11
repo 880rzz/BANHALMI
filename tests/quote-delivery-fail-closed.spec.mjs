@@ -582,3 +582,54 @@ for (const locale of routes) {
     expect(posts).toBe(0);
   });
 }
+
+for (const locale of routes) {
+  test(locale.lang + ': required fields stay marked and focus the first missing input', async ({page}) => {
+    await page.setViewportSize({width:390,height:844});
+    let posts = 0;
+    await mockFormPost(page, route => { posts++; return route.abort(); });
+    await page.goto(locale.path);
+    await page.locator('#quote-calculator > summary').click();
+    await expect(page.locator('[data-pricing-ready="true"]')).toHaveCount(1);
+    const form = page.locator('form[data-smart-quote]');
+    const submit = form.locator('button[type="submit"]');
+    for (const id of ['name','email','customer_type','billing_country','message','consent']) {
+      const star = form.locator(`label[for="${id}"] > .quote-required-mark`);
+      await star.scrollIntoViewIfNeeded();
+      await expect(star).toBeVisible();
+      await expect(star).toHaveText('*');
+      await expect(star).toHaveCSS('color','rgb(163, 32, 32)');
+    }
+    await expect(form.locator('label[for="phone"] .quote-required-mark')).toHaveCount(0);
+    await expect(form.locator('label[for="company"] .quote-required-mark')).toBeHidden();
+    await expect(form.locator('#name')).not.toHaveAttribute('aria-invalid','true');
+    await submit.click();
+    await expect(form.locator('#category-individual')).toBeFocused();
+    for (const id of ['name','email','customer_type','billing_country','message','consent','preferred_date_1']) {
+      await expect(form.locator('#'+id)).toHaveAttribute('aria-invalid','true');
+      await expect(form.locator('#'+id)).toHaveCSS('outline-color','rgb(163, 32, 32)');
+    }
+    await form.locator('#category-individual').check();
+    await submit.click();
+    await expect(form.locator('#name')).toBeFocused();
+    await expect(form.locator('#name')).toBeInViewport();
+    await form.locator('#name').fill('Regression Client');
+    await expect(form.locator('#name')).not.toHaveAttribute('aria-invalid','true');
+    await form.locator('#customer_type').selectOption('business');
+    await form.locator('#billing_country').selectOption('HU');
+    await form.locator('#company').scrollIntoViewIfNeeded();
+    await expect(form.locator('label[for="company"] .quote-required-mark')).toBeVisible();
+    await expect(form.locator('label[for="vatid"] .quote-required-mark')).toBeVisible();
+    await expect(form.locator('#company')).toHaveAttribute('aria-invalid','true');
+    await expect(form.locator('#vatid')).toHaveAttribute('aria-invalid','true');
+    await form.locator('#customer_type').selectOption('private');
+    await expect(form.locator('label[for="company"] .quote-required-mark')).toBeHidden();
+    await expect(form.locator('#vatid')).not.toHaveAttribute('aria-invalid','true');
+    const day2 = form.locator('#preferred_date_2');
+    await day2.fill(await day2.getAttribute('min'));
+    await expect(form.locator('#preferred_date_1')).not.toHaveAttribute('aria-invalid','true');
+    await expect(form.locator('[data-availability-error]')).toBeHidden();
+    await expect(form.locator('#consent')).toHaveAttribute('aria-invalid','true');
+    expect(posts).toBe(0);
+  });
+}

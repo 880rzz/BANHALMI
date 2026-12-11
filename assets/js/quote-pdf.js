@@ -82,6 +82,10 @@
     ev.preventDefault();
     var form=document.querySelector('[data-smart-quote]'),api=window.BANHALMI_QUOTE;
     if(!form||!api||typeof api.calculate!=='function'||!api.isPricingReady())return;
+    if(!form.querySelector('[name="category"]:checked')){
+      showSelectionNotice(btn,form);
+      return;
+    }
     if(typeof api.validate==='function'&&!api.validate(form,true))return;
     var estimate=api.calculate(form);
     if(!estimate.pricingReady||!estimate.category||!Number.isFinite(estimate.gross)||estimate.gross<=0){

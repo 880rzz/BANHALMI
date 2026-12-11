@@ -75,6 +75,31 @@ if(expectedFolds.has(pathname)){
     await page.evaluate(()=>{ document.activeElement?.blur(); window.scrollTo(0,0); });
   }
 }
+// Check the open quote pricing panel, not just its default closed state.
+if (['/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/'].includes(pathname)) {
+  const calculator = page.locator('#quote-calculator > summary');
+  const panel = page.locator('#pricing-logic');
+  const trigger = panel.locator(':scope > summary');
+  await calculator.press('Enter');
+  await trigger.press('Enter');
+  const spacing = await panel.evaluate(card => {
+    const frame = card.getBoundingClientRect();
+    const cardContent = card.querySelector('.pricing-logic-details');
+    const textBlocks = [...cardContent.querySelectorAll('h3, ul, li, p')];
+    const list = cardContent.querySelector('ul');
+    const link = cardContent.querySelector('.machine-data-links a');
+    const inset = box => box.left >= frame.left + 16 && box.right <= frame.right - 16;
+    return card.open && textBlocks.length >= 5 &&
+      textBlocks.every(el => inset(el.getBoundingClientRect()) && el.scrollWidth <= el.clientWidth + 1) &&
+      parseFloat(getComputedStyle(list).paddingInlineStart) >= 16 &&
+      Array.from(link.getClientRects()).every(inset) &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  });
+  if (!spacing) failures.push(`${width}px ${pathname}: open pricing panel copy or list markers lack internal space`);
+  await trigger.press('Space');
+  await calculator.press('Space');
+  await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0,0); });
+}
 const result=await page.evaluate(()=>{
 const visible=el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)!==0&&r.width>0&&r.height>0};const cls=el=>String(el.className||'').trim().replace(/\s+/g,'.').slice(0,90);const id=el=>el.id?`#${el.id}`:'';const tag=el=>`${el.tagName.toLowerCase()}${id(el)}${cls(el)?'.'+cls(el):''}`;const doc=document.documentElement,body=document.body;const overflow=Math.max(doc.scrollWidth,body.scrollWidth)-window.innerWidth;
 const allow='.statement,.text-center,.cta-band,.hero,footer,nav,.gallery,.logo-wall,.socials';const alignSelectors=['.section-head','.section-intro','.intro','.prose','.copy','.text','.steps','.timeline','.chronology','.faq','.form','.legal','.quote-step','.service-copy','.case-copy','.contact-copy'];const badAlign=[];for(const sel of alignSelectors)for(const el of document.querySelectorAll(sel)){if(!visible(el)||el.closest(allow))continue;const a=getComputedStyle(el).textAlign;if(a!=='left'&&a!=='start')badAlign.push(`${tag(el)}:${a}`)}for(const el of document.querySelectorAll('main section,main article')){if(!visible(el)||el.closest(allow))continue;const text=(el.innerText||'').replace(/\s+/g,' ').trim();if(text.length>220&&getComputedStyle(el).textAlign==='center')badAlign.push(`${tag(el)}:center-longform`)}
