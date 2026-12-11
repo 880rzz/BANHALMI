@@ -8,9 +8,10 @@ const source = readFileSync(new URL('../assets/js/form-turnstile.js', import.met
 function fixture(sequence, options = {}) {
   const calls = { render: 0, execute: 0, reset: 0, remove: 0, detached: 0 };
   const host = { setAttribute() {}, remove() { calls.detached++; } };
-  const panel = { hidden: false, appendChild() {} };
-  const form = { dataset: { lang: 'hu' }, querySelector() { return panel; }, addEventListener(_type, cb) { focus = cb; } };
-  let widget, configRequests = 0, intersect, focus;
+  const panel = { hidden: false, appendChild(node) { if (node['data-verification-startup-status'] === '') startup = node; }, querySelector() { return startup; } };
+  const disclosure = { open: false, addEventListener(_type, cb) { toggle = cb; } };
+  const form = { dataset: { lang: 'hu' }, querySelector() { return panel; }, addEventListener(_type, cb) { focus = cb; }, closest() { return options.disclosure ? disclosure : null; } };
+  let widget, configRequests = 0, intersect, focus, toggle, startup;
   let alive = true;
   const window = {
     turnstile: {
@@ -37,14 +38,14 @@ function fixture(sequence, options = {}) {
   }
   runInNewContext(source, {
     window, AbortController,
-    document: { documentElement: { lang: 'hu' }, createElement() { return host; }, readyState: 'complete', addEventListener() {}, querySelectorAll() { return options.initOrigin ? [form] : []; } },
-    fetch: async () => { configRequests++; return { ok: !options.configFails, json: async () => ({
+    document: { documentElement: { lang: 'hu' }, createElement(kind) { return kind === 'span' ? {setAttribute(k, v) { this[k] = v; }, remove() { startup = undefined; }} : host; }, readyState: 'complete', addEventListener() {}, querySelectorAll() { return options.initOrigin ? [form] : []; } },
+    fetch: async () => { configRequests++; return { ok: !options.configFails && !(options.failFirstConfig && configRequests === 1), json: async () => ({
       turnstile: options.invalidMode ? { ready: true, action: 'banhalmi_form' } : { ready: options.required !== false, required: options.required !== false, siteKey: 'fixture-only', action: 'banhalmi_form' }
     }) }; },
-    setTimeout: (callback, delay) => setTimeout(callback, delay === 1200 ? 0 : delay),
+    setTimeout: (callback, delay) => setTimeout(callback, delay === 1200 || delay === 800 ? 0 : delay),
     clearTimeout,
   });
-  return { calls, form, panel, configRequests: () => configRequests, api: window.BANHALMI_FORM_VERIFICATION, visibility: yes => intersect([{ target: form, isIntersecting: yes }]), focus: () => focus(), settings: () => widget, alive: () => alive };
+  return { calls, form, panel, configRequests: () => configRequests, api: window.BANHALMI_FORM_VERIFICATION, visibility: yes => intersect([{ target: form, isIntersecting: yes }]), focus: () => focus(), expand: () => { disclosure.open = true; toggle(); }, startup: () => startup?.textContent, settings: () => widget, alive: () => alive };
 }
 
 test('retries one documented iframe load error and still returns only a widget token', async () => {
@@ -138,4 +139,34 @@ test('expired token is cleared until Cloudflare produces a fresh one', async () 
   x.settings().callback('fresh-only');
   assert.equal(await got, 'fresh-only');
   assert.equal(x.calls.render, 1);
+});
+
+test('opening the calculator starts one shared configuration check before focus or scrolling', async () => {
+  const x = fixture([true], { observed: true, disclosure: true, initOrigin: 'https://www.banhalmiphotography.com' });
+  assert.equal(x.configRequests(), 0);
+  x.expand();
+  x.focus();
+  x.visibility(true);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(x.configRequests(), 1);
+  assert.equal(x.calls.render, 1);
+});
+
+test('one failed configuration request is retried once without submission', async () => {
+  const x = fixture([true], { observed: true, disclosure: true, failFirstConfig: true, initOrigin: 'https://www.banhalmiphotography.com' });
+  x.expand();
+  await new Promise(resolve => setTimeout(resolve, 20));
+  assert.equal(x.configRequests(), 2);
+  assert.equal(x.calls.render, 1);
+  assert.equal(x.startup(), undefined);
+});
+
+test('starting remains fail closed and explains a second configuration failure before submit', async () => {
+  const x = fixture([], { observed: true, configFails: true, initOrigin: 'https://www.banhalmiphotography.com' });
+  x.visibility(true);
+  await new Promise(resolve => setTimeout(resolve, 20));
+  assert.equal(x.configRequests(), 2);
+  assert.equal(x.calls.render, 0);
+  assert.match(x.startup(), /CF: CONFIG/);
+  await assert.rejects(x.api.token(x.form, '/fixture'), { code: 'CONFIG' });
 });

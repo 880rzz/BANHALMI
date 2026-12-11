@@ -51,11 +51,19 @@
     // Do not call the production gateway from an embedded preview or local QA origin.
     if (!window.location || window.location.protocol !== 'https:' || window.location.hostname !== cfg.siteDomain) return;
     function open(form) {
-      options(cfg.formEndpoint).then(function (opt) {
-        if (modes.has(form)) return; // A submit has already established the current mode.
-        showMode(form, opt);
-        if (opt.required) start(form, opt);
-      }).catch(function () { /* Submission rechecks unavailable configuration. */ });
+      function read(attempt) {
+        options(cfg.formEndpoint).then(function (opt) {
+          if (modes.has(form)) return; // A submit has already established the current mode.
+          showStartupError(form, null);
+          showMode(form, opt);
+          if (opt.required) start(form, opt);
+        }).catch(function () {
+          if (modes.has(form)) return;
+          if (!attempt) setTimeout(function () { if (!modes.has(form)) read(1); }, 800);
+          else showStartupError(form, 'CONFIG');
+        });
+      }
+      read(0);
     }
     var opened = new WeakSet();
     var observer = typeof window.IntersectionObserver === 'function' && new window.IntersectionObserver(function (entries) {
@@ -68,10 +76,28 @@
       open(form);
     }
     forms.forEach(function (form) {
+      var disclosure = typeof form.closest === 'function' && form.closest('details.quote-calculator-disclosure');
+      if (disclosure) disclosure.addEventListener('toggle', function () { if (disclosure.open) activate(form); });
       if (typeof form.addEventListener === 'function') form.addEventListener('focusin', function () { activate(form); }, { once: true });
       if (observer) observer.observe(form);
-      else activate(form);
+      else if (!disclosure || disclosure.open) activate(form);
     });
+  }
+  function showStartupError(form, code) {
+    var panel = form.querySelector('[data-robot-check]');
+    if (!panel || typeof panel.querySelector !== 'function') return;
+    var status = panel.querySelector('[data-verification-startup-status]');
+    if (!code) {
+      if (status) status.remove();
+      return;
+    }
+    if (!status) {
+      status = document.createElement('span');
+      status.setAttribute('data-verification-startup-status', '');
+      status.setAttribute('role', 'status');
+      panel.appendChild(status);
+    }
+    status.textContent = messages[language(form)][1] + ' (CF: ' + code + ')';
   }
   function load() {
     if (window.turnstile && typeof window.turnstile.render === 'function') return Promise.resolve(window.turnstile);
@@ -105,6 +131,7 @@
   }
   function start(form, cfg) {
     remove(form);
+    showStartupError(form, null);
     var current = { id: null, siteKey: cfg.siteKey, action: cfg.action, retryTimer: null, retried: false };
     widgets.set(form, current);
     function active() { return widgets.get(form) === current; }
@@ -112,6 +139,7 @@
       if (!active()) return;
       current.token = null;
       current.error = failure(code);
+      showStartupError(form, code);
       if (current.waiter) current.waiter(current.error);
     }
     function clearToken() {
@@ -187,6 +215,7 @@
   }
   async function run(form, endpoint) {
     var cfg = await options(endpoint);
+    showStartupError(form, null);
     showMode(form, cfg);
     if (!cfg.required) { remove(form); return; }
     var current = widgets.get(form);
