@@ -9,23 +9,28 @@ function fixture(sequence, options = {}) {
   const calls = { render: 0, execute: 0, reset: 0, remove: 0, detached: 0 };
   const host = { setAttribute() {}, remove() { calls.detached++; } };
   const panel = { hidden: false, appendChild() {} };
-  const form = { dataset: { lang: 'hu' }, querySelector() { return panel; } };
-  let widget, configRequests = 0;
+  const form = { dataset: { lang: 'hu' }, querySelector() { return panel; }, addEventListener(_type, cb) { focus = cb; } };
+  let widget, configRequests = 0, intersect, focus;
   let alive = true;
   const window = {
     turnstile: {
-      render(_host, config) { calls.render++; widget = config; return 0; },
-      execute(id) {
-        assert.equal(id, 0);
-        const outcome = sequence[calls.execute++];
-        if (typeof outcome === 'string') widget['error-callback'](outcome);
-        else if (outcome === null) widget['timeout-callback']();
-        else widget.callback('returned-verified-token');
+      render(_host, config) {
+        calls.render++; widget = config;
+        assert.equal(config.execution, 'render');
+        queueMicrotask(runChallenge);
+        return 0;
       },
-      reset() { calls.reset++; },
+      reset() { calls.reset++; queueMicrotask(runChallenge); },
       remove() { calls.remove++; alive = false; },
     }
   };
+  function runChallenge() {
+    const outcome = sequence[calls.execute++];
+    if (typeof outcome === 'string') widget['error-callback'](outcome);
+    else if (outcome === null) widget['timeout-callback']();
+    else if (outcome !== false) widget.callback('returned-verified-token');
+  }
+  if (options.observed) window.IntersectionObserver = function (cb) { intersect = cb; this.observe = () => {}; this.unobserve = () => {}; };
   if (options.initOrigin) {
     window.location = new URL(options.initOrigin);
     window.BANHALMI_CONFIG = { formEndpoint: '/fixture', siteDomain: 'www.banhalmiphotography.com' };
@@ -39,7 +44,7 @@ function fixture(sequence, options = {}) {
     setTimeout: (callback, delay) => setTimeout(callback, delay === 1200 ? 0 : delay),
     clearTimeout,
   });
-  return { calls, form, panel, configRequests: () => configRequests, api: window.BANHALMI_FORM_VERIFICATION, settings: () => widget, alive: () => alive };
+  return { calls, form, panel, configRequests: () => configRequests, api: window.BANHALMI_FORM_VERIFICATION, visibility: yes => intersect([{ target: form, isIntersecting: yes }]), focus: () => focus(), settings: () => widget, alive: () => alive };
 }
 
 test('retries one documented iframe load error and still returns only a widget token', async () => {
@@ -52,7 +57,7 @@ test('retries one documented iframe load error and still returns only a widget t
 });
 
 test('a repeated timeout never submits or retries endlessly and gives a support code', async () => {
-  const { calls, form, api } = fixture([null, '110600']);
+  const { calls, form, api } = fixture(['110620', '110600']);
   await assert.rejects(api.token(form, '/fixture'), { code: '110600' });
   assert.equal(calls.reset, 1);
   assert.equal(calls.execute, 2);
@@ -100,4 +105,37 @@ test('initial display checks the operator mode on canonical production only', as
   assert.equal(production.configRequests(), 1);
   assert.equal(production.panel.hidden, true);
   assert.equal(production.calls.render, 0);
+});
+
+test('visible form starts verification without submitting, then a token is consumed only once', async () => {
+  const x = fixture([true, true], { observed: true, initOrigin: 'https://www.banhalmiphotography.com' });
+  x.visibility(false);
+  assert.equal(x.configRequests(), 0);
+  x.visibility(true);
+  x.focus();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(x.configRequests(), 1);
+  assert.equal(x.calls.render, 1);
+  assert.equal(x.calls.remove, 0);
+  assert.equal(x.settings()['refresh-expired'], 'auto');
+  assert.equal(x.settings()['refresh-timeout'], 'auto');
+  assert.equal(await x.api.token(x.form, '/fixture'), 'returned-verified-token');
+  assert.equal(x.calls.render, 1);
+  assert.equal(x.calls.remove, 1);
+  await x.api.token(x.form, '/fixture');
+  assert.equal(x.calls.render, 2);
+});
+
+test('expired token is cleared until Cloudflare produces a fresh one', async () => {
+  const x = fixture([true], { observed: true, initOrigin: 'https://www.banhalmiphotography.com' });
+  x.visibility(true);
+  await new Promise(resolve => setImmediate(resolve));
+  x.settings()['expired-callback']();
+  let resolved = false;
+  const got = x.api.token(x.form, '/fixture').then(value => { resolved = true; return value; });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(resolved, false);
+  x.settings().callback('fresh-only');
+  assert.equal(await got, 'fresh-only');
+  assert.equal(x.calls.render, 1);
 });
