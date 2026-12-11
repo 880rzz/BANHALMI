@@ -106,7 +106,7 @@
   function instantAllowed(cat,mode){return cat==='group'||cat==='brand'||(cat==='individual'&&mode!=='headshotcv');}
   function requiredInstantHours(f,cat,retouchesPerPerson){if(!instantAllowed(cat,val(f,'individual_mode','quick30')))return 0;var people=peopleCount(f,cat),capacityPeople=cat==='brand'?2:5,capacityImages=cat==='brand'?5:2;var byPeople=Math.ceil(people/capacityPeople),byImagesPerPerson=Math.ceil(retouchesPerPerson/capacityImages);return Math.max(1,byPeople,byImagesPerPerson);}
   function setAddonState(f,code,enabled){f.querySelectorAll('[name="addons"][value="'+code+'"]').forEach(function(el){if(!enabled)el.checked=false;el.disabled=!enabled;var wrap=el.closest('label,[data-option]');if(wrap)wrap.setAttribute('aria-disabled',enabled?'false':'true');});}
-  function updatePanels(f){var cat=val(f,'category','individual');f.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.getAttribute('data-panel')!==cat;});var ev=f.querySelector('[data-event-details]');if(ev)ev.hidden=cat!=='event';updateHeadshotUi(f);updateAddonAvailability(f);updateLocationUi(f);updateRetouchUi(f);updateBillingUi(f);updateDateCoordinationUi(f);}
+  function updatePanels(f){var cat=val(f,'category','individual');f.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.getAttribute('data-panel')!==cat;});var ev=f.querySelector('[data-event-details]');if(ev)ev.hidden=cat!=='event';updateHeadshotUi(f);updateAddonAvailability(f);updateLocationUi(f);updateRetouchUi(f);updateBillingUi(f);updateDateCoordinationUi(f);syncRequiredMarks(f);}
   function updateLocationUi(f){
     var cityField=f.querySelector('[name="private_event_city"]'),cityWrap=f.querySelector('[data-private-event-city]');
     var showCity=isPrivateEvent(f)&&!['vienna','budapest'].includes(val(f,'location','vienna'));
@@ -167,11 +167,59 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
   function updateRetouchUi(f){var selected=f.querySelector('[name="category"]:checked'),cat=selected?selected.value:'none',label=f.querySelector('[data-retouch-label]'),input=f.querySelector('[name="retouched_images"]');if(label&&selected){label.textContent=label.getAttribute('data-label-'+cat)||label.textContent;}if(input&&selected){var limits={individual:20,group:5,brand:20,art:20,event:500};input.min=String(retouchMinimum(cat));input.max=String(input.readOnly?1:limits[cat]||20);if(Number(input.value)>Number(input.max))input.value=input.max;}var note=f.querySelector('[data-retouch-guidance]'),included=note&&note.querySelector('[data-retouch-included]'),extra=note&&note.querySelector('[data-retouch-extra]');if(note&&included&&extra){var raw=(f.getAttribute('data-lang')||document.documentElement.lang||'en').toLowerCase(),lang=raw.indexOf('hu')===0?'hu':raw.indexOf('de')===0?'de':'en',copy=(retouchGuidance[lang]||retouchGuidance.en)[cat]||retouchGuidance[lang].none;included.textContent=copy.included;extra.textContent=copy.extra;extra.hidden=!copy.extra;}}
   function updateBillingUi(f){var business=val(f,'customer_type','')==='business',country=String(val(f,'billing_country','')).toUpperCase(),eu=['BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE'];var company=f.querySelector('[name="company"]'),vat=f.querySelector('[name="vat_id"]');if(company){company.required=business;if(!business)company.value='';}if(vat){vat.required=business&&country!=='AT'&&eu.indexOf(country)>=0;if(!business)vat.value='';}}
   function updateDateCoordinationUi(f){var checked=!!f.querySelector('[name="date_coordination_requested"]:checked');f.querySelectorAll('[name^="preferred_date_"],[name^="preferred_daypart_"]').forEach(function(e){e.disabled=checked;if(checked)e.value=e.name.indexOf('preferred_daypart_')===0?'any':'';});}
+  function syncRequiredMarks(form){
+    ['company','vat_id','travel_country','specific_location','private_event_city'].forEach(function(name){
+      var field=form.elements.namedItem(name), label=field&&field.labels&&field.labels[0];
+      var mark=label&&label.querySelector('.quote-required-mark');
+      if(mark)mark.hidden=!field.required||field.disabled||!!field.closest('[hidden]');
+    });
+  }
+  function markQuoteErrors(form, dateMissing, report){
+    var category=form.querySelector('[data-category-grid]');
+    var firstCategory=category&&category.querySelector('input[name="category"]');
+    var categoryMissing=firstCategory&&!category.querySelector('input:checked');
+    var firstDate=form.elements.namedItem('preferred_date_1');
+    var categoryError=form.querySelector('[data-category-validation]');
+    if(report&&categoryMissing&&!categoryError){
+      categoryError=document.createElement('p');
+      categoryError.id='quote-category-error';
+      categoryError.className='field-help form-validation-message';
+      categoryError.setAttribute('data-category-validation','');
+      categoryError.setAttribute('aria-live','polite');
+      category.insertAdjacentElement('afterend',categoryError);
+    }
+    if(categoryError){
+      categoryError.hidden=!categoryMissing;
+      categoryError.textContent=categoryMissing?form.getAttribute('data-category-error'):'';
+    }
+    if(category){
+      category.classList.toggle('is-invalid-group',!!categoryMissing);
+      if(categoryMissing&&categoryError)category.setAttribute('aria-describedby',categoryError.id);
+      else category.removeAttribute('aria-describedby');
+    }
+    var firstInvalid=null;
+    Array.from(form.elements).forEach(function(field){
+      var visible=field.willValidate&&!field.closest('[hidden]')&&field.name!=='website';
+      var missingText=field.required&&['text','email','textarea','tel'].includes(field.type)&&!field.value.trim();
+      var invalid=visible&&(!field.validity.valid||missingText||field===firstDate&&dateMissing||field===firstCategory&&categoryMissing);
+      field.classList.toggle('is-invalid-field',!!invalid);
+      if(invalid){field.setAttribute('aria-invalid','true');if(!firstInvalid)firstInvalid=field;}
+      else if(field.hasAttribute('aria-invalid'))field.removeAttribute('aria-invalid');
+    });
+    if(firstInvalid&&report){
+      firstInvalid.focus({preventScroll:true});
+      firstInvalid.scrollIntoView({block:'center',behavior:'instant'});
+    }
+    return !firstInvalid;
+  }
   function validate(f,report){updatePanels(f);var ok=pricingReady&&(!isPrivateEvent(f)||!!privateEventPackage(f)),cat=val(f,'category','individual'),loc=val(f,'location','vienna'),exact=f.querySelector('[name="specific_location"]');if(exact){var bad=loc!=='vienna'&&loc!=='budapest'&&!exact.value.trim();exact.setCustomValidity(bad?(f.getAttribute('data-location-error')||'Enter the exact location.'):'');ok=ok&&!bad;}var area=f.querySelector('[name="private_event_city"]');
     if(area&&!area.disabled){var city=privateCity(f),country=val(f,'travel_country','');var badCity=!['vienna','budapest','outside'].includes(city)||(city==='vienna'&&country!=='AT')||(city==='budapest'&&country!=='HU');area.setCustomValidity(badCity?(area.getAttribute('data-invalid-message')||'Select a matching area and country.'):'');ok=ok&&!badCity;}
     var travel=f.querySelector('[name="travel_country"]');if(travel){var travelBad=loc!=='vienna'&&loc!=='budapest'&&!travel.value;travel.setCustomValidity(travelBad?(f.getAttribute('data-travel-country-error')||'Select the travel country.'):'');ok=ok&&!travelBad;}
-    var coordination=!!f.querySelector('[name="date_coordination_requested"]:checked');var dateEls=[1,2,3].map(function(i){return f.querySelector('[name="preferred_date_'+i+'"]');}).filter(Boolean);var dates=dateEls.map(function(e){return e.value;}).filter(Boolean).sort();var today=new Date();today.setHours(0,0,0,0);var seen={};var dateInvalid=false;dateEls.forEach(function(e){if(!e.value){e.setCustomValidity('');return;}var d=new Date(e.value+'T00:00:00');var duplicate=!!seen[e.value];seen[e.value]=true;var bad=isNaN(d.getTime())||d<today||duplicate;e.setCustomValidity(bad?(f.getAttribute('data-date-invalid-error')||'Use unique future dates.'):'');dateInvalid=dateInvalid||bad;});var err=f.querySelector('[data-availability-error]'),dateBad=!coordination&&!dates.length;if(err){err.hidden=!(dateBad||dateInvalid);err.textContent=dateBad?(f.getAttribute('data-date-error')||'Enter a date or request coordination.'):(dateInvalid?(f.getAttribute('data-date-invalid-error')||'Use unique future dates.'):'');}ok=ok&&!dateBad&&!dateInvalid;
-    if(cat==='individual'&&val(f,'individual_mode','quick30')==='headshotcv'&&(loc!=='vienna'&&loc!=='budapest'))ok=false;if(report&&!ok){var invalid=f.querySelector(':invalid');if(invalid&&invalid.reportValidity)invalid.reportValidity();else if(err)err.scrollIntoView({behavior:'smooth',block:'center'});}return ok;}
+    var coordination=!!f.querySelector('[name="date_coordination_requested"]:checked');var dateEls=[1,2,3].map(function(i){return f.querySelector('[name="preferred_date_'+i+'"]');}).filter(Boolean);var dates=dateEls.map(function(e){return e.value;}).filter(Boolean).sort();var today=new Date();today.setHours(0,0,0,0);var seen={};var dateInvalid=false;dateEls.forEach(function(e){if(!e.value){e.setCustomValidity('');return;}var d=new Date(e.value+'T00:00:00');var duplicate=!!seen[e.value];seen[e.value]=true;var bad=isNaN(d.getTime())||d<today||duplicate;e.setCustomValidity(bad?(f.getAttribute('data-date-invalid-error')||'Use unique future dates.'):'');dateInvalid=dateInvalid||bad;});var err=f.querySelector('[data-availability-error]'),dateBad=!coordination&&!dates.length;if(err){err.hidden=!(dateInvalid||dateBad&&(report||f.dataset.quoteValidationAttempted==='true'));err.textContent=dateBad?(f.getAttribute('data-date-error')||'Enter a date or request coordination.'):(dateInvalid?(f.getAttribute('data-date-invalid-error')||'Use unique future dates.'):'');}ok=ok&&!dateBad&&!dateInvalid;
+    if(cat==='individual'&&val(f,'individual_mode','quick30')==='headshotcv'&&(loc!=='vienna'&&loc!=='budapest'))ok=false;if(report)f.dataset.quoteValidationAttempted='true';
+    if(f.dataset.quoteValidationAttempted==='true')ok=markQuoteErrors(f,dateBad,report)&&ok;
+    return ok;
+  }
   function setDateMins(f){var today=new Date();today.setHours(0,0,0,0);today.setDate(today.getDate()+1);var min=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');f.querySelectorAll('input[type="date"]').forEach(function(e){e.min=min;});}
   function tax(f,gross){var customer=val(f,'customer_type',''),country=String(val(f,'billing_country','AT')).toUpperCase(),vat=((f.querySelector('[name="vat_id"]')||{}).value||'').toUpperCase().replace(/[^A-Z0-9]/g,''),company=((f.querySelector('[name="company"]')||{}).value||'').trim();var eu=['BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE'];var prefix=vat.slice(0,2),eligible=customer==='business'&&country!=='AT'&&eu.indexOf(country)>=0&&company&&vat.length>=6&&(prefix===country||(country==='GR'&&prefix==='EL'));var total=Math.round(gross*100)/100,net=Math.round((total/(1+VAT))*100)/100,vat=Math.round((total-net)*100)/100;return{net:net,vat:vat,total:total,reverse:false,reverseEligible:!!eligible,mode:eligible?'at-vat-20-potential-zero-after-verification':'at-vat-20'};}
   function emptyEstimate(ready,mode){return{gross:0,grossBeforeVatMode:0,net:0,vat:0,baseCurrency:'EUR',displayCurrency:'EUR',displayRate:1,displayGross:0,displayNet:0,displayVat:0,reverse:false,reverseEligible:false,vatMode:mode||'at-vat-20',parts:'',category:'',photographerCount:0,peopleCount:0,retouchedImagesPerPerson:0,retouchedImagesTotal:0,instantRetouchHours:0,pricingSource:ready?(pricingLoaded?'pricing.json':'embedded'):'unavailable',pricingReady:!!ready,customTravel:false,travelCountry:'',eventRecommendedPhotographers:0,eventDeliveredImagesEstimate:0};}
@@ -224,6 +272,8 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
     return true;
   }
   function init(f){
+    // Use the shared quote validator for both Send and PDF. Native validation remains until this script initializes.
+    f.noValidate=true;
     if(!applyRequestedServiceContext(f)){
       // Repair an old draft with an explicit portrait package but no category.
       // The untouched default package must not populate a fresh quote.
@@ -234,13 +284,23 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
     }
     setRetouchDefault(f);
     setDateMins(f);
-    f.addEventListener('reset',function(){f.removeAttribute('data-retouch-context');});
+    f.addEventListener('reset',function(){
+      f.removeAttribute('data-retouch-context');
+      delete f.dataset.quoteValidationAttempted;
+      f.querySelectorAll('.is-invalid-field').forEach(function(field){
+        field.classList.remove('is-invalid-field');field.removeAttribute('aria-invalid');
+      });
+      var category=f.querySelector('[data-category-grid]');
+      if(category){category.classList.remove('is-invalid-group');category.removeAttribute('aria-describedby');}
+      f.querySelectorAll('[data-availability-error],[data-category-validation]').forEach(function(el){el.hidden=true;});
+    });
     // A user can tap the pre-selected portrait option without emitting input/change.
     f.addEventListener('click',function(event){
       if(!activatePortraitPackage(f,event.target))return;
       setRetouchDefault(f);
       syncServiceContextFromCategory(f,true);
       paint(f);
+      if(f.dataset.quoteValidationAttempted==='true')validate(f,false);
     });
     f.addEventListener('change',function(event){
       var name=event.target&&event.target.name;
@@ -252,12 +312,14 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
       }
       if(['category','art_type','art_duration','individual_mode','brand_duration'].includes(name)||(name==='event_duration'&&!isPrivateEvent(f)))syncServiceContextFromCategory(f,true);
       paint(f);
+      if(f.dataset.quoteValidationAttempted==='true')validate(f,false);
     });
     f.addEventListener('input',function(event){
       var name=event.target&&event.target.name;
       if(activatePortraitPackage(f,event.target))syncServiceContextFromCategory(f,true);
       if(name==='category'||name==='individual_mode')setRetouchDefault(f);
       paint(f);
+      if(f.dataset.quoteValidationAttempted==='true')validate(f,false);
     });
   }
   function filledQuoteStart(disclosure){return disclosure.querySelector('[data-quote-root],.smart-quote-layout,form[data-smart-quote],.quote-intro')||disclosure;}

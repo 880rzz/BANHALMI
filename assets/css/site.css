@@ -3848,7 +3848,10 @@ html body a.nav-cta::after{font-size:var(--action-label-size);font-weight:500;li
 .pricing-logic-card>summary::-webkit-details-marker,.quote-deep-details>summary::-webkit-details-marker{display:none}
 .pricing-logic-card>summary::after,.quote-deep-details>summary::after{content:'+';font-size:1.25rem;font-weight:400;line-height:1}
 .pricing-logic-card[open]>summary::after,.quote-deep-details[open]>summary::after{content:'–'}
-.pricing-logic-details{padding:0 18px 18px}
+/* The expanded copy uses the same inset as the label. Leave room inside
+   that inset for list markers and allow long words to wrap in all locales. */
+.pricing-logic-details{min-inline-size:0;padding:4px 18px 18px;overflow-wrap:anywhere}
+.pricing-logic-details>.machine-data-links{margin-block:12px 0}
 .machine-data-links{font-size:.86rem;opacity:.78}
 .quote-deep-details{max-width:1180px;margin:34px auto 0;border-top:1px solid rgba(16,34,63,.14);border-bottom:1px solid rgba(16,34,63,.14)}
 .quote-deep-details>summary{padding:18px clamp(20px,4vw,42px)}
@@ -6901,27 +6904,6 @@ a.quote-price-card:focus-visible{outline:2px solid var(--bn-accent,#8a6b28);outl
 .quote-calculator-note{max-width:70ch;color:var(--bn-text-muted,#585858)}
 @media(max-width:900px){.quote-price-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.quote-price-cards{grid-template-columns:minmax(0,1fr)}.quote-calculator-disclosure{padding-inline:16px}}
-/* QUOTE-PRICING-MOBILE-AUTHORITY: one source of truth for expanded pricing copy. */
-@media (max-width:620px){
-  html body main .pricing-logic-card{
-    width:calc(100% + 24px);
-    margin-inline:-12px;
-    overflow:hidden;
-  }
-  html body main .pricing-logic-card .pricing-logic-details{
-    width:calc(100% + 20px);
-    max-width:none;
-    margin-inline:-10px;
-    padding-inline:8px;
-    box-sizing:border-box;
-  }
-  html body main .pricing-logic-card .pricing-logic-details :is(h3,ul,li,p,span){
-    min-width:0;
-    max-width:none;
-    overflow-wrap:anywhere;
-  }
-}
-
 /* Quote descriptions share the regular body scale in every language. */
 html body main .quote-hero .structural-prose > p,
 html body main .quote-pricing-overview :is(.section-head > p:not(.eyebrow), .quote-price-card > p, .quote-price-footnote),
@@ -7863,4 +7845,52 @@ html body :is(.btn, .btn-link, .button, .button-secondary, .partner-cta,
     [aria-hidden="true"], [aria-hidden="true"] *, .visually-hidden, .sr-only
   )){
   font-size:inherit;
+}
+
+/* Quote validation: required labels and persistent, accessible field errors. */
+form[data-smart-quote] .quote-required-mark{color:#a32020;font-weight:750}
+form[data-smart-quote] .quote-required-mark[hidden]{display:none}
+html body main form[data-smart-quote] :is(input,textarea,select).is-invalid-field{
+  border-color:#a32020;
+  outline:2px solid #a32020;
+  outline-offset:2px;
+}
+form[data-smart-quote] [data-category-grid].is-invalid-group{
+  border:0;
+  box-shadow:0 0 0 2px #a32020;
+  outline:2px solid transparent;
+}
+html body main form[data-smart-quote] [data-form-note][data-state="invalid"]{color:#7b1111}
+
+/* Direct contact: compact two-person directory instead of wrapping bullets. */
+html body main .contact-urgent-block{
+  margin-block:18px 24px;
+  padding:clamp(14px,2.4vw,22px);
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface,#fff);
+}
+html body main .contact-urgent-block > p{margin:0 0 5px;font-weight:650}
+html body main .contact-urgent-block [data-urgent-phones]{
+  margin:0;padding:0;list-style:none;
+}
+html body main .contact-urgent-block [data-urgent-phones] > li{
+  margin:0;padding-block:9px 5px;min-inline-size:0;
+}
+html body main .contact-urgent-block [data-urgent-phones] > li + li{
+  border-block-start:1px solid var(--line);
+}
+html body main .urgent-phone-name{display:block;font-weight:650}
+html body main .urgent-phone-actions{
+  display:flex;flex-wrap:wrap;column-gap:14px;row-gap:2px;align-items:start;
+}
+html body main .urgent-phone-action{min-inline-size:0;max-inline-size:100%}
+html body main .urgent-phone-action :is(button[data-contact-compact],a[href^="tel:"]){
+  display:inline-flex;align-items:center;gap:7px;min-block-size:44px;
+  font-size:.94rem;line-height:1.35;overflow-wrap:anywhere;
+}
+html body main .urgent-phone-action button[data-contact-compact]::after{
+  content:"";inline-size:5px;block-size:5px;flex:none;
+  border-inline-end:1px solid currentColor;border-block-end:1px solid currentColor;
+  transform:rotate(-45deg);margin-inline-end:3px;
 }
