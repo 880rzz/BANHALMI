@@ -96,10 +96,14 @@ def reconcile(root):
         for title,description,price in d['priceCards']:
             cards+='<article class="quote-price-card"><h3>'+html.escape(title)+'</h3><p>'+html.escape(description)+'</p><strong>'+html.escape(price)+'</strong></article>'
         cards+='</div><p class="quote-price-footnote">'+html.escape(d['priceFootnote'])+'</p><p><a class="btn-link" data-simple-enquiry href="'+html.escape(contact[0],quote=True)+'">'+html.escape(contact[1])+'</a></p></div></section>'
+        add_overview = '<section class="quote-pricing-overview"' not in q
         q=sub_optional(r'(</section>\s*)(<section data-surface="soft"><div class="wrap"><div class="split smart-quote-layout" data-quote-root>)',
-                  lambda m:m[1]+cards+'<details class="quote-calculator-disclosure" id="quote-calculator"><summary>'+html.escape(d['calculatorLabel'])+'</summary><p class="quote-calculator-note">'+html.escape(d['calculatorNote'])+'</p>'+m[2],q,quote+': overview and optional calculator')
+                  lambda m:m[1]+'<details class="quote-calculator-disclosure" id="quote-calculator"><summary>'+html.escape(d['calculatorLabel'])+'</summary><p class="quote-calculator-note">'+html.escape(d['calculatorNote'])+'</p>'+m[2],q,quote+': overview and optional calculator')
         if 'id="quote-calculator"' in q and '</details>\n<section class="section-band" data-surface="white">' not in q:
             q=sub_optional(r'(</div></div></section>\s*)(?=<section class="section-band" data-surface="white">)',r'\1</details>\n',q,quote+': close optional calculator')
+        if add_overview and 'id="quote-calculator"' in q:
+            q=sub_one(r'(</details>\n)(?=<section class="section-band" data-surface="white">)',
+                      lambda m:m[1]+cards+'\n',q,quote+': popular packages below calculator')
         q=sub_optional(r'<details class="quote-decision-guide" data-pricing-disclosure="comparison" data-pricing-choice-guide="20261006-closure">.*?</details>', '',q,quote+': remove duplicate long price table')
         # Remove an accidental visible backslash-n between options, not escaped data in scripts.
         q = re.sub(r'(</label>)\\n(?=<label)', r'\1\n', q)
