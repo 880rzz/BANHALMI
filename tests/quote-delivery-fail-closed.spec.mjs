@@ -62,7 +62,7 @@ for (const locale of routes) {
       const form = await fillValidQuote(page, locale.path);
       if (locale.lang === 'EN') await form.locator('[name="individual_mode"][value="guided120"]').check();
       const button = form.locator('[type="submit"]');
-      const originalLabel = await button.innerText();
+      const originalLabel = { EN: "Send quote request", HU: "Ajánlatkérés elküldése", "DE-AT": "Anfrage senden" }[locale.lang];
       const busy = { EN: ['Checking…', 'Sending…'], HU: ['Ellenőrzés folyamatban…', 'Küldés folyamatban…'], 'DE-AT': ['Wird geprüft…', 'Wird gesendet…'] }[locale.lang];
       let sent = 0;
       await page.route('**/api/banhalmi-form', async route => {
