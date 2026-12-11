@@ -7848,9 +7848,10 @@ html body :is(.btn, .btn-link, .button, .button-secondary, .partner-cta,
 }
 
 /* Quote validation: required labels and persistent, accessible field errors. */
-form[data-smart-quote] .quote-required-mark{color:#a32020;font-weight:750}
+form[data-smart-quote] .quote-required-mark,form[data-contact-required-feedback] .contact-required-mark{color:#a32020;font-weight:750}
 form[data-smart-quote] .quote-required-mark[hidden]{display:none}
-html body main form[data-smart-quote] :is(input,textarea,select).is-invalid-field{
+html body main form[data-smart-quote] :is(input,textarea,select).is-invalid-field,
+html body main form[data-contact-required-feedback] :is(input,textarea,select)[aria-invalid="true"]{
   border-color:#a32020;
   outline:2px solid #a32020;
   outline-offset:2px;
@@ -7860,7 +7861,7 @@ form[data-smart-quote] [data-category-grid].is-invalid-group{
   box-shadow:0 0 0 2px #a32020;
   outline:2px solid transparent;
 }
-html body main form[data-smart-quote] [data-form-note][data-state="invalid"]{color:#7b1111}
+html body main :is(form[data-smart-quote],form[data-contact-required-feedback]) [data-form-note][data-state="invalid"]{color:#7b1111}
 
 /* Direct contact: compact two-person directory instead of wrapping bullets. */
 html body main .contact-urgent-block{
@@ -7894,3 +7895,26 @@ html body main .urgent-phone-action button[data-contact-compact]::after{
   border-inline-end:1px solid currentColor;border-block-end:1px solid currentColor;
   transform:rotate(-45deg);margin-inline-end:3px;
 }
+
+/* Contact: the form, one phone directory, and secondary details on demand. */
+html body main .contact-intro{padding-block:clamp(20px,4vw,48px)}
+html body main .contact-intro h1{margin-block:0 10px}
+html body main .contact-intro .contact-response{margin:0;color:var(--ink)}
+.contact-path-links{display:flex;flex-wrap:wrap;column-gap:22px;row-gap:0;margin-block-start:12px}
+.contact-path-links a,.contact-sidebar .map-card-link,.contact-profiles a{display:inline-flex;align-items:center;min-block-size:44px;text-decoration:underline;text-underline-offset:.2em}
+.contact-path-links small{display:block;color:#575c66;font-size:.875rem;line-height:1.35}
+html body main .contact-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start;gap:clamp(20px,3vw,48px);padding-block:clamp(22px,4vw,44px)}
+html body main .contact-form-panel{min-inline-size:0;margin:0}
+html body main .contact-form-panel>h2{font-size:clamp(1.3rem,2.1vw,1.75rem);margin-block:0 12px}
+html body main .contact-sidebar{min-inline-size:0;scroll-margin-block-start:110px}
+html body main .contact-sidebar .contact-urgent-block{margin-block:0 16px}
+.contact-locations,.contact-optional{border-top:1px solid #d5d7db;border-bottom:1px solid #d5d7db;margin-block:12px}
+.contact-locations>summary,.contact-optional>summary{cursor:pointer;padding-block:10px;font-weight:650}
+.contact-optional-fields{padding-block:8px 12px;min-inline-size:0}
+.contact-location-list{display:grid;gap:10px}
+.contact-location-list .location-card-linkable{padding-block-start:10px;border-top:1px solid #d5d7db}
+.contact-location-list h3,.contact-location-list p{margin-block:0 4px}
+.contact-location-list h3{font-size:1rem}
+.contact-sidebar .contact-profiles{margin-block:10px 0}
+@media (max-width:760px){html body main .contact-layout{grid-template-columns:minmax(0,1fr)}}
+.contact-sidebar a.contact-wa{display:inline-flex;align-items:center;min-block-size:44px;font-size:.875rem;text-decoration:underline;text-underline-offset:.2em}
