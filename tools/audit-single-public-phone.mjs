@@ -29,7 +29,10 @@ for(const file of files(ROOT)){
   const expected=hu?NORBERT:VIKO;
   const phones=[...html.matchAll(/<a class="footer-phone" href="tel:([^"]+)">([^<]+)<\/a>/g)];
   const revealButtons=[...html.matchAll(/<button class="footer-phone footer-contact-reveal"[^>]*data-contact-kind="phone"[^>]*>/g)];
-  if(phones.length<1 && revealButtons.length<1) failures.push(`${rel}: footer phone control missing`);
+  if(CONTACT_PAGES.has(rel)){
+    const footer=html.slice(html.indexOf('<footer'));
+    if((footer.match(/class="footer-phone" href="#contact-phone"/g)||[]).length!==1 || !html.includes('id="contact-phone"') || /href="tel:/.test(footer)) failures.push(`${rel}: expected one footer shortcut and no duplicate phone numbers`);
+  } else if(phones.length<1 && revealButtons.length<1) failures.push(`${rel}: footer phone control missing`);
   for(const m of phones){
     if(m[1]!==expected.compact||m[2]!==expected.display) failures.push(`${rel}: footer phone drift ${m[2]} / ${m[1]}`);
   }

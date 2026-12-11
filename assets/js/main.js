@@ -764,7 +764,38 @@
       note.dataset.state = 'invalid';
       note.textContent = fieldsCopy[formLanguage()];
     }
-    form.addEventListener('invalid', showValidationNote, true);
+    if (form.hasAttribute('data-contact-required-feedback')) {
+      var pendingInvalidField = null;
+      form.addEventListener('invalid', function (event) {
+        var field = event.target;
+        for (var disclosure = field.parentElement; disclosure && disclosure !== form; disclosure = disclosure.parentElement) {
+          if (disclosure.tagName === 'DETAILS') disclosure.open = true;
+        }
+        field.setAttribute('aria-invalid', 'true');
+        if (pendingInvalidField) return;
+        pendingInvalidField = field;
+        showValidationNote();
+        window.requestAnimationFrame(function () {
+          var firstInvalid = pendingInvalidField;
+          pendingInvalidField = null;
+          if (!firstInvalid || firstInvalid.validity.valid) return;
+          firstInvalid.focus({preventScroll:true});
+          firstInvalid.scrollIntoView({behavior:reduce ? 'auto' : 'smooth',block:'center'});
+        });
+      }, true);
+      function clearCorrectedField(event) {
+        var field = event.target;
+        if (!field.validity || !field.validity.valid || !field.hasAttribute('aria-invalid')) return;
+        field.removeAttribute('aria-invalid');
+        if (form.querySelector('[aria-invalid="true"]')) return;
+        var note = form.querySelector('[data-form-note][data-state="invalid"]');
+        if (note) { note.hidden = true; note.removeAttribute('data-state'); }
+      }
+      form.addEventListener('input', clearCorrectedField);
+      form.addEventListener('change', clearCorrectedField);
+    } else {
+      form.addEventListener('invalid', showValidationNote, true);
+    }
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       if (submissionPending) return;
@@ -1363,7 +1394,7 @@
 /* BANHALMI-CONTACT-DOCK-V1:START */
 (function () {
   "use strict";
-  if (!document.querySelector("main") || document.querySelector(".banhalmi-contact-dock")) return;
+  if (!document.querySelector("main") || document.querySelector(".banhalmi-contact-dock, #contact-phone")) return;
   /* Quote pages already own a sticky bottom summary in the same corner.
      Mounting Contact there covers price and VAT — skip the dock entirely. */
   if (document.querySelector("form[data-smart-quote], [data-quote-summary]")) return;

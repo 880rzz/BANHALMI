@@ -29,6 +29,52 @@ async function mockConsent(page, allowed) {
 }
 const events = page => page.evaluate(() => window.__CONTACT_GA4_MOCK_EVENTS__ || []);
 for (const locale of routes) {
+  test(locale.lang + ': contact shows required marks and focuses the first invalid field without sending', async ({page}) => {
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(locale.path);
+    await page.evaluate(() => document.documentElement.style.scrollBehavior = 'auto');
+    const form = page.locator('form[data-contact-form]');
+    const labels = form.locator('label:has(.contact-required-mark)');
+    const required = form.locator('[required]');
+    await expect(labels).toHaveCount(4);
+    await expect(form.locator('[data-contact-optional]')).toHaveJSProperty('open',false);
+    await expect(form.locator('#phone')).not.toBeVisible();
+    await expect(page.locator('.contact-locations')).toHaveJSProperty('open',false);
+    await expect(page.locator('.contact-profile-stack, .banhalmi-contact-dock')).toHaveCount(0);
+    await expect(required).toHaveCount(4);
+    for (const id of ['name','email','message','consent']) {
+      const mark = form.locator(`label[for="${id}"] > .contact-required-mark`);
+      await expect(mark).toHaveText('*');
+      await expect(mark).toHaveCSS('color', 'rgb(163, 32, 32)');
+    }
+    let sends = 0;
+    await mockFormPost(page, route => {
+      sends += 1;
+      return route.fulfill({json:{ok:true,adminEmailSent:true,customerEmailSent:true}});
+    });
+    const button = form.locator('[type="submit"]');
+    await button.click();
+    await expect(form.locator('#name')).toBeFocused();
+    await expect(form.locator('#name')).toBeInViewport();
+    await expect(form.locator('[aria-invalid="true"]')).toHaveCount(4);
+    await expect(form.locator('#name')).toHaveCSS('border-top-color', 'rgb(163, 32, 32)');
+    await expect(form.locator('#consent')).toHaveCSS('outline-color', 'rgb(163, 32, 32)');
+    await expect(form.locator('[data-form-note]')).toHaveAttribute('data-state','invalid');
+    expect(sends).toBe(0);
+    await form.locator('#name').fill('Mock Contact');
+    await form.locator('#email').fill('mock@example.com');
+    await form.locator('#message').fill('A test intercepted in memory.');
+    await expect(form.locator('[aria-invalid="true"]')).toHaveCount(1);
+    await button.click();
+    await expect(form.locator('#consent')).toBeFocused();
+    expect(sends).toBe(0);
+    await form.locator('#consent').check();
+    await expect(form.locator('[aria-invalid="true"]')).toHaveCount(0);
+    await expect(form.locator('[data-form-note]')).toBeHidden();
+    await button.click();
+    await expect(form.locator('[data-form-note]')).toHaveAttribute('data-state','success');
+    expect(sends).toBe(1);
+  });
   test(locale.lang + ': ignore an in-flight duplicate and count one privacy-safe contact lead', async ({page}) => {
     const form = await fillContact(page, locale.path);
     await mockConsent(page, true);
@@ -117,6 +163,7 @@ for (const locale of routes) {
     test(path + ': location labels include visible text and contact links are easy to tap', async ({page}) => {
       await page.setViewportSize({width:390,height:844});
       await page.goto(path);
+      if (!isProfile) await page.locator('.contact-locations > summary').click();
       const cards = page.locator('main .location-cards');
       const mapLinks = cards.locator('a.map-card-link');
       await expect(mapLinks).toHaveCount(isProfile ? 2 : 3);
@@ -128,7 +175,7 @@ for (const locale of routes) {
       }
       const touchLinks=cards.locator('p a[href^="tel:"], p a[href^="mailto:"]');
       const revealControls=cards.locator('p button[data-contact-reveal]');
-      const expectedContacts=isProfile ? 4 : 2;
+      const expectedContacts=isProfile ? 4 : 0;
       await expect(touchLinks).toHaveCount(0);
       await expect(revealControls).toHaveCount(expectedContacts);
       for (let i=0; i<expectedContacts; i++) {
@@ -154,6 +201,7 @@ for (const locale of routes) {
   test(locale.lang + ': show a detailed contact receipt even if the customer email fails', async ({page}) => {
     await page.setViewportSize({width:390,height:844});
     const form = await fillContact(page, locale.path);
+    await form.locator('[data-contact-optional] > summary').click();
     await form.locator('[name="phone"]').fill('+43 111 222');
     await form.locator('[name="company"]').fill('Mock Organisation');
     await form.locator('[name="subject"]').fill('Mock Management Shoot');
@@ -180,13 +228,13 @@ for (const locale of routes) {
       await expect(receipt).toContainText(value);
     }
     await expect(form.locator('[name="email"]')).toHaveValue('');
-    await expect(form.locator('[data-contact-response]')).toContainText('48');
-    const urgent = form.locator('[data-urgent-phones]');
+    await expect(page.locator('[data-contact-response]')).toContainText('48');
+    const urgent = page.locator('[data-urgent-phones]');
     const urgentControls = urgent.locator('button[data-contact-reveal="phone"]');
     await expect(urgent.locator('a[href^="tel:"]')).toHaveCount(0);
     await expect(urgentControls).toHaveCount(4);
     for (let i=0; i<4; i++) await urgentControls.first().press('Enter');
-    const numbers = await urgent.locator('a').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
+    const numbers = await urgent.locator('a[href^="tel:"]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
     expect(numbers).toEqual(['tel:+4367764733262','tel:+36304788850','tel:+4367761655592','tel:+36704698397']);
     expect(transmitted.message).toContain('Test JPEG and web crop');
     expect(JSON.stringify(await events(page))).not.toMatch(/Mock Organisation|mock-only@example|TEST-DETAIL-ONLY|Vienna test venue/);
