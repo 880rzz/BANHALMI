@@ -14,6 +14,10 @@ const canonicalIds = new Set([
   'https://www.banhalmiphotography.com/#visual-trust-partnership',
   'https://www.banhalmiphotography.com/speier-viko/#person'
 ]);
+const legacyPersonIds = new Map([
+  ["https://www.banhalmiphotography.com/about/", "https://www.banhalmi.art/#about"],
+  ["https://www.banhalmiphotography.com/#speier-viko-amcham-contact", "https://www.banhalmiphotography.com/speier-viko/#person"]
+]);
 const failures = [];
 let blocks = 0;
 let files = 0;
@@ -36,6 +40,9 @@ function inspectNested(value, topLevelIds, file, blockIndex, pathLabel = '$', is
   }
   if (!value || typeof value !== 'object') return;
   const id = value['@id'];
+  if (legacyPersonIds.has(id)) {
+    failures.push(`${file} JSON-LD#${blockIndex} ${pathLabel}: legacy Person identifier ${id}; use ${legacyPersonIds.get(id)}`);
+  }
   if (!isTopLevel && id && topLevelIds.has(id) && Object.keys(value).some((key) => key !== '@id')) {
     failures.push(`${file} JSON-LD#${blockIndex} ${pathLabel}: canonical ${id} is redefined inside another node; use an @id-only reference`);
   }
@@ -55,7 +62,10 @@ for (const file of walk()) {
       return;
     }
     blocks += 1;
-    if (!Array.isArray(data?.['@graph'])) return;
+    if (!Array.isArray(data?.['@graph'])) {
+      inspectNested(data, new Set(), file, index + 1, '$', true);
+      return;
+    }
     const topLevelIds = new Set(data['@graph'].map((node) => node?.['@id']).filter((id) => canonicalIds.has(id)));
     data['@graph'].forEach((node, nodeIndex) => inspectNested(node, topLevelIds, file, index + 1, `@graph[${nodeIndex}]`, true));
   });
