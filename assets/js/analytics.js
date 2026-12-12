@@ -56,12 +56,14 @@
 
     function loadClarity() {
       if (!analyticsAllowed) return;
-      ensureClarityQueue();
+      var existingScript = document.getElementById(clarityScriptId);
+      // A repeated consent grant must not replace an already-loaded SDK.
+      if (!existingScript || typeof window.clarity !== "function") ensureClarityQueue();
       window.clarity("consentv2", {
         ad_Storage: "denied",
         analytics_Storage: "granted"
       });
-      if (!document.getElementById(clarityScriptId)) {
+      if (!existingScript) {
         var script = document.createElement("script");
         script.id = clarityScriptId;
         script.async = true;
