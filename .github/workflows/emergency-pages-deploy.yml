@@ -66,6 +66,9 @@ jobs:
           cmp -s .well-known/agent.json /tmp/packed-agent.json
           tar -xOf "$RUNNER_TEMP/artifact.tar" './.well-known/tdmrep.json' > /tmp/packed-tdmrep.json
           cmp -s .well-known/tdmrep.json /tmp/packed-tdmrep.json
+      - name: Block secrets from the exact Pages artifact
+        run: bash .github/security/scan.sh artifact "$RUNNER_TEMP/artifact.tar"
+
       - name: Upload immutable artifact
         uses: actions/upload-artifact@v4
         with:
