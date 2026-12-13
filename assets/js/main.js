@@ -1461,7 +1461,7 @@
   var close = wrap.querySelector(".banhalmi-contact-close");
   function revealDirectContact(button) {
     var kind = button.getAttribute("data-contact-kind");
-    var value = kind === "email" ? ["hello","banhalmiphotography.com"].join("@") : viennaPhoneDisplay;
+    var value = kind === "email" ? ["hello","norbertbanhalmi.com"].join("@") : viennaPhoneDisplay;
     var href = kind === "email" ? "mailto:" + value : "tel:" + viennaPhoneHref;
     var link = document.createElement("a");
     link.className = "banhalmi-contact-action";
