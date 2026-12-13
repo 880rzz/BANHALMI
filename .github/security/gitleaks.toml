@@ -1,0 +1,30 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "public cookie preference storage name"
+condition = 'AND'
+regexTarget = 'line'
+paths = ['^assets[/\\]js[/\\]analytics\.js$']
+regexes = ["^\\s*var CONSENT_KEY = \"banhalmi_consent_v3\";\\s*$"]
+
+[[allowlists]]
+description = "public cookie preference storage name"
+condition = 'AND'
+regexTarget = 'line'
+paths = ['^data[/\\]banhalmi-c-url-image-parity\.json$']
+regexes = ["^\\s*\"assets/img/fine-art/archive-extended/banhalmi-art-archive-07-low-key-body-study\\.webp\": \"0cde007d576b024f1d4ef1c3cc0602e63a000179\",\\s*$"]
+
+[[allowlists]]
+description = "public cookie preference storage name"
+condition = 'AND'
+regexTarget = 'line'
+paths = ['^assets[/\\]js[/\\]main\.js$']
+regexes = ["^\\s*var KEY = \"banhalmi_consent_v3\";\\s*$"]
+
+[[allowlists]]
+description = "public cookie preference storage name"
+condition = 'AND'
+regexTarget = 'line'
+paths = ['^js[/\\]main\.js$']
+regexes = ["^\\s*var KEY = \"banhalmi_consent_v3\";\\s*$"]
