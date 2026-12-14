@@ -7937,7 +7937,7 @@ html body main .contact-sidebar .contact-urgent-block{margin-block:0 16px}
 .contact-location-list h3{font-size:1rem}
 .contact-sidebar .contact-profiles{margin-block:10px 0}
 @media (max-width:760px){html body main .contact-layout{grid-template-columns:minmax(0,1fr)}}
-.contact-sidebar a.contact-wa{display:inline-flex;align-items:center;min-block-size:44px;font-size:.875rem;text-decoration:underline;text-underline-offset:.2em}
+.contact-sidebar a.contact-wa{display:inline-flex;align-items:center;min-block-size:44px;font-size:1rem;text-decoration:underline;text-underline-offset:.2em}
 
 /* Editorial disclosures: reserve a soft surface for substantial opened content. */
 main .quote-calculator-disclosure[open] > section[data-surface="soft"]{
