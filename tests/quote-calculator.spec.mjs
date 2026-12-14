@@ -416,16 +416,40 @@ for (const route of routes) {
       const b = button.getBoundingClientRect();
       const label = el.querySelector('strong').getBoundingClientRect();
       return {
-        width: b.width, height: b.height, ring: getComputedStyle(button, '::before').width,
+        width: b.width, height: b.height, ring: getComputedStyle(button).backgroundSize,
         beside: b.left >= label.right - 1 && b.top < label.bottom && b.bottom > label.top
       };
     });
-    expect(geometry).toEqual({width: 44, height: 44, ring: '20px', beside: true});
+    expect(geometry).toEqual({width: 44, height: 44, ring: '20px 20px', beside: true});
     await expect(checkbox).not.toBeChecked();
     await tip.click();
     await expect(page.locator('.info-modal')).toBeVisible();
     await expect(checkbox).not.toBeChecked();
     await page.keyboard.press('Escape');
     await expect(tip).toBeFocused();
+  });
+}
+
+for (const route of routes) {
+  test(`all quote help marks are compact without shrinking controls in ${route.lang}`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 900 });
+    await page.goto(route.path);
+    await openDetailedCalculator(page);
+    const results = await page.locator('[data-smart-quote] button.info-tip').evaluateAll(nodes => nodes.map(button => {
+      const css = getComputedStyle(button);
+      const rootFont = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const rect = button.getBoundingClientRect();
+      return {ring: css.backgroundSize, glyph: parseFloat(css.fontSize) / rootFont, visible: rect.width > 0 && rect.height > 0, width: rect.width, height: rect.height};
+    }));
+    expect(results.length).toBeGreaterThan(1);
+    expect(results.some(control => control.visible)).toBe(true);
+    for (const control of results) {
+      expect(control.ring).toBe('20px 20px');
+      expect(control.glyph).toBeCloseTo(0.75, 2);
+      if (control.visible) {
+        expect(control.width).toBeGreaterThanOrEqual(44);
+        expect(control.height).toBeGreaterThanOrEqual(44);
+      }
+    }
   });
 }
