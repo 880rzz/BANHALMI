@@ -8,6 +8,11 @@ const EXPECTED_NOTICE="© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photog
 const EXPECTED_NOTICE_CC="© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved. Use requires prior written permission.";
 const TERMS="https://www.banhalmiphotography.com/terms-conditions/";
 const ACQUIRE="https://www.banhalmiphotography.com/requestaquote/";
+// These two sources explicitly grant credited editorial use; commercial use is not inferred.
+const EDITORIAL_LICENSE=new Map([
+ ["/assets/img/events/gallery/vienna-kaiser-wiesn-brass-band.webp","https://www.flickr.com/photos/vipach/55548217073/"],
+ ["/assets/img/events/gallery/vienna-kaiser-wiesn-opening-stage.webp","https://www.flickr.com/photos/vipach/55547083552/"]
+]);
 const MIRRORS=[["data/image-catalog.json","assets/data/image-catalog.json"],["data/fine-art-archive.json","assets/data/fine-art-archive.json"]];
 const errors=[];
 const read=p=>JSON.parse(fs.readFileSync(path.join(ROOT,p),"utf8"));
@@ -52,7 +57,8 @@ for(const x of items){
  if(commons){
    if(!/creativecommons\.org\/licenses\//.test(x.license)) fail(`${key} external/Commons record missing explicit CC license`);
  } else {
-   if(x.license!==TERMS) fail(`${key} commercial license-policy URL drift`);
+   const editorial=EDITORIAL_LICENSE.get(new URL(key).pathname);
+   if(x.license!==(editorial||TERMS) || (editorial&&x.isBasedOn!==editorial)) fail(`${key} license-policy URL drift`);
    if(x.acquireLicensePage!==ACQUIRE) fail(`${key} commercial acquire-license URL drift`);
  }
 }
