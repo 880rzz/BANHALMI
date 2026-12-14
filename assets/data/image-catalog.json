@@ -7,7 +7,7 @@
   "creator": {
     "@id": "https://www.banhalmi.art/#about"
   },
-  "dateModified": "2026-12-14",
+  "dateModified": "2026-12-15",
   "dataFeedElement": [
     {
       "@type": "DataFeedItem",
@@ -6161,48 +6161,6 @@
       "dateModified": "2026-12-14",
       "item": {
         "@type": "ImageObject",
-        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-delegation-portrait.webp#image",
-        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-delegation-portrait.webp",
-        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-delegation-portrait.webp",
-        "name": "Two delegates pause for a photograph in a garden during the Hungarian delegation’s visit to Vienna",
-        "description": "Two delegates pause for a photograph in a garden during the Hungarian delegation’s visit to Vienna.",
-        "caption": "Two delegates pause for a photograph in a garden during the Hungarian delegation’s visit to Vienna.",
-        "inLanguage": "en",
-        "width": 799,
-        "height": 533,
-        "encodingFormat": "image/webp",
-        "genre": "event photography",
-        "creator": {
-          "@id": "https://www.banhalmi.art/#about",
-          "@type": "Person",
-          "name": "Bánhalmi Norbert"
-        },
-        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
-        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
-        "copyrightHolder": {
-          "@id": "https://www.banhalmi.art/#about",
-          "@type": "Person",
-          "name": "Bánhalmi Norbert"
-        },
-        "license": "https://www.banhalmiphotography.com/terms-conditions/",
-        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
-        "isBasedOn": "https://www.flickr.com/photos/vipach/55301651827/",
-        "contentLocation": {
-          "@type": "Place",
-          "name": "Vienna",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Vienna",
-            "addressCountry": "AT"
-          }
-        }
-      }
-    },
-    {
-      "@type": "DataFeedItem",
-      "dateModified": "2026-12-14",
-      "item": {
-        "@type": "ImageObject",
         "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-embassy-reception.webp#image",
         "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-embassy-reception.webp",
         "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-embassy-reception.webp",
@@ -6230,49 +6188,6 @@
         "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
         "isBasedOn": "https://www.flickr.com/photos/vipach/55687515987/",
         "dateCreated": "2026-12-03",
-        "contentLocation": {
-          "@type": "Place",
-          "name": "Vienna",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Vienna",
-            "addressCountry": "AT"
-          }
-        }
-      }
-    },
-    {
-      "@type": "DataFeedItem",
-      "dateModified": "2026-12-14",
-      "item": {
-        "@type": "ImageObject",
-        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-school-centenary.webp#image",
-        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-school-centenary.webp",
-        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-school-centenary.webp",
-        "name": "A guest at the centenary of the Vienna Hungarian School Association at the Hungarian Embassy",
-        "description": "A guest at the centenary of the Vienna Hungarian School Association at the Hungarian Embassy.",
-        "caption": "A guest at the centenary of the Vienna Hungarian School Association at the Hungarian Embassy.",
-        "inLanguage": "en",
-        "width": 800,
-        "height": 600,
-        "encodingFormat": "image/webp",
-        "genre": "event photography",
-        "creator": {
-          "@id": "https://www.banhalmi.art/#about",
-          "@type": "Person",
-          "name": "Bánhalmi Norbert"
-        },
-        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
-        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
-        "copyrightHolder": {
-          "@id": "https://www.banhalmi.art/#about",
-          "@type": "Person",
-          "name": "Bánhalmi Norbert"
-        },
-        "license": "https://www.banhalmiphotography.com/terms-conditions/",
-        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
-        "isBasedOn": "https://www.flickr.com/photos/vipach/55644326498/",
-        "dateCreated": "2026-11-09",
         "contentLocation": {
           "@type": "Place",
           "name": "Vienna",
@@ -6362,15 +6277,15 @@
     },
     {
       "@type": "DataFeedItem",
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-15",
       "item": {
         "@type": "ImageObject",
-        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-peter-bence-mvm-dome.webp#image",
-        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-peter-bence-mvm-dome.webp",
-        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-peter-bence-mvm-dome.webp",
-        "name": "Péter Bence sits at the grand piano onstage at the MVM Dome in Budapest",
-        "description": "Péter Bence sits at the grand piano onstage at the MVM Dome in Budapest.",
-        "caption": "Péter Bence sits at the grand piano onstage at the MVM Dome in Budapest.",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-peter-bence-red-stage.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-peter-bence-red-stage.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-peter-bence-red-stage.webp",
+        "name": "Péter Bence plays a grand piano on the red-lit stage at the MVM Dome in Budapest",
+        "description": "Péter Bence plays a grand piano on the red-lit stage at the MVM Dome in Budapest.",
+        "caption": "Péter Bence plays a grand piano on the red-lit stage at the MVM Dome in Budapest.",
         "inLanguage": "en",
         "width": 1440,
         "height": 960,
@@ -6390,7 +6305,7 @@
         },
         "license": "https://www.banhalmiphotography.com/terms-conditions/",
         "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
-        "isBasedOn": "https://www.flickr.com/photos/vipach/55582117119/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55582117804/",
         "dateCreated": "2026-10-10",
         "contentLocation": {
           "@type": "Place",
