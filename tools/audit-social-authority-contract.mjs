@@ -58,6 +58,10 @@ for(const file of files(ROOT)){
   for(const url of [...company,...personPortfolio,...footerPerson]) if(!html.includes(url)) errors.push(`${rel}: visible social/portfolio link missing ${url}`);
   if(!social) errors.push(`${rel}: social footer missing`);
   else{
+    if(!social.includes('<summary>Norbert Banhalmi Personal</summary>')) errors.push(`${rel}: personal footer heading missing`);
+    const labels=[...social.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(([,label])=>label);
+    if(JSON.stringify(labels)!==JSON.stringify(['LinkedIn','Cherrydeck','Instagram','Facebook','YouTube','Flickr'])) errors.push(`${rel}: social footer channel labels changed`);
+    if(!social.includes('href="https://www.flickr.com/photos/vipach/albums"')) errors.push(`${rel}: Flickr albums footer link missing`);
     for(const url of [...company,...personPortfolio,...footerPerson]) if(!social.includes(url)) errors.push(`${rel}: social footer missing ${url}`);
     for(const url of [...retired,...personal.filter((url)=>!footerPerson.includes(url))]) if(social.includes(url)) errors.push(`${rel}: social footer contains forbidden ${url}`);
   }
