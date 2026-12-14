@@ -401,3 +401,31 @@ for (const route of routes) {
     });
   }
 }
+
+for (const route of routes) {
+  test(`AmCham help keeps a compact mark and full tap target on ${route.path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 900 });
+    await page.goto(route.path);
+    await openDetailedCalculator(page);
+    const row = page.locator('.option-row[for="amcham_member-yes"]');
+    const tip = row.locator('.info-tip');
+    const checkbox = page.locator('#amcham_member-yes');
+    await expect(tip).toBeVisible();
+    const geometry = await row.evaluate((el) => {
+      const button = el.querySelector('.info-tip');
+      const b = button.getBoundingClientRect();
+      const label = el.querySelector('strong').getBoundingClientRect();
+      return {
+        width: b.width, height: b.height, ring: getComputedStyle(button, '::before').width,
+        beside: b.left >= label.right - 1 && b.top < label.bottom && b.bottom > label.top
+      };
+    });
+    expect(geometry).toEqual({width: 44, height: 44, ring: '20px', beside: true});
+    await expect(checkbox).not.toBeChecked();
+    await tip.click();
+    await expect(page.locator('.info-modal')).toBeVisible();
+    await expect(checkbox).not.toBeChecked();
+    await page.keyboard.press('Escape');
+    await expect(tip).toBeFocused();
+  });
+}
