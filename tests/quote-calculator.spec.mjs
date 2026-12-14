@@ -453,3 +453,35 @@ for (const route of routes) {
     }
   });
 }
+
+for (const [index, route] of routes.entries()) {
+  test(`editorial disclosure surfaces distinguish open content in ${route.lang}`, async ({ page }) => {
+    for (const width of [375, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(route.path);
+      const calculator = page.locator('#quote-calculator');
+      const summary = calculator.locator(':scope > summary');
+      const surface = calculator.locator(':scope > section[data-surface="soft"]');
+      await expect(surface).toBeHidden();
+      await summary.focus();
+      await summary.press('Enter');
+      await expect(surface).toBeVisible();
+      await expect(surface).toHaveCSS('background-color', 'rgb(245, 245, 247)');
+      await expect(summary).toHaveCSS('outline-style', 'solid');
+      const price = surface.locator('.pricing-logic-card');
+      await price.locator(':scope > summary').click();
+      await expect(price).toHaveCSS('background-color', 'rgb(245, 245, 247)');
+      await summary.click();
+      await expect(surface).toBeHidden();
+
+      await page.goto(['/contact/', '/hu/kapcsolat/', '/de-at/kontakt/'][index]);
+      const optional = page.locator('details[data-contact-optional]');
+      if (!(await optional.evaluate(node => node.open))) await optional.locator(':scope > summary').click();
+      const brief = optional.locator('[data-production-brief]');
+      await brief.locator(':scope > summary').click();
+      await expect(brief).toHaveCSS('background-color', 'rgb(245, 245, 247)');
+      await expect(brief.locator('input').first()).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+      await expect(optional).not.toHaveCSS('background-color', 'rgb(245, 245, 247)');
+    }
+  });
+}

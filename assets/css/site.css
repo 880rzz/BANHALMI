@@ -7937,4 +7937,69 @@ html body main .contact-sidebar .contact-urgent-block{margin-block:0 16px}
 .contact-location-list h3{font-size:1rem}
 .contact-sidebar .contact-profiles{margin-block:10px 0}
 @media (max-width:760px){html body main .contact-layout{grid-template-columns:minmax(0,1fr)}}
-.contact-sidebar a.contact-wa{display:inline-flex;align-items:center;min-block-size:44px;font-size:.875rem;text-decoration:underline;text-underline-offset:.2em}
+.contact-sidebar a.contact-wa{display:inline-flex;align-items:center;min-block-size:44px;font-size:1rem;text-decoration:underline;text-underline-offset:.2em}
+
+/* Editorial disclosures: reserve a soft surface for substantial opened content. */
+main .quote-calculator-disclosure[open] > section[data-surface="soft"]{
+  background:var(--bg-alt,#f5f5f7);
+  padding-block:clamp(16px,2.4vw,36px);
+}
+main details:is(.pricing-logic-card,.quote-deep-details,.quote-decision-guide,[data-production-brief])[open]{
+  background:var(--bg-alt,#f5f5f7);
+}
+main details[data-production-brief][open]{
+  padding:clamp(14px,2vw,24px);
+  min-inline-size:0;
+}
+main .smart-quote-layout .pricing-logic-card > summary{
+  background:var(--white,#fff);
+}
+
+/* Native details stay keyboard operable. Menus and footer reveals are not content disclosures. */
+main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.quote-deep-details,
+  details.quote-decision-guide,details[data-production-brief],details.contact-optional,
+  details.contact-locations,details.service-reading-fold,details.event-reading-fold,
+  details.service-deep-dive,details.project-framework-drawer,.faq details) > summary{
+  position:relative;
+  list-style:none;
+  min-block-size:44px;
+  padding-inline-end:max(2.5rem,4%);
+  align-content:center;
+}
+main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.quote-deep-details,
+  details.quote-decision-guide,details[data-production-brief],details.contact-optional,
+  details.contact-locations,details.service-reading-fold,details.event-reading-fold,
+  details.service-deep-dive,details.project-framework-drawer,.faq details) > summary::-webkit-details-marker{
+  display:none;
+}
+main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.quote-deep-details,
+  details.quote-decision-guide,details[data-production-brief],details.contact-optional,
+  details.contact-locations,details.service-reading-fold,details.event-reading-fold,
+  details.service-deep-dive,details.project-framework-drawer,.faq details) > summary::after{
+  content:"";
+  display:block;
+  position:absolute;
+  inset-block-start:50%;
+  inset-inline-end:1rem;
+  inline-size:.5rem;
+  block-size:.5rem;
+  margin:0;
+  border:solid currentColor;
+  border-width:0 1px 1px 0;
+  transform:translateY(-65%) rotate(45deg);
+  pointer-events:none;
+}
+main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.quote-deep-details,
+  details.quote-decision-guide,details[data-production-brief],details.contact-optional,
+  details.contact-locations,details.service-reading-fold,details.event-reading-fold,
+  details.service-deep-dive,details.project-framework-drawer,.faq details)[open] > summary::after{
+  content:"";
+  transform:translateY(-35%) rotate(225deg);
+}
+main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.quote-deep-details,
+  details.quote-decision-guide,details[data-production-brief],details.contact-optional,
+  details.contact-locations,details.service-reading-fold,details.event-reading-fold,
+  details.service-deep-dive,details.project-framework-drawer,.faq details) > summary:focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:2px;
+}
