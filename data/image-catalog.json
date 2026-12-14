@@ -7,7 +7,7 @@
   "creator": {
     "@id": "https://www.banhalmi.art/#about"
   },
-  "dateModified": "2026-11-19",
+  "dateModified": "2026-12-14",
   "dataFeedElement": [
     {
       "@type": "DataFeedItem",
@@ -5940,6 +5940,1109 @@
         },
         "representativeOfPage": false,
         "genre": "editorial lifestyle and personal branding"
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-breakfast-speaker.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-breakfast-speaker.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-breakfast-speaker.webp",
+        "name": "A speaker addresses guests at the AmCham Austria business breakfast at Hilton Vienna Plaza",
+        "description": "A speaker addresses guests at the AmCham Austria business breakfast at Hilton Vienna Plaza.",
+        "caption": "A speaker addresses guests at the AmCham Austria business breakfast at Hilton Vienna Plaza.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 1080,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55677782267/",
+        "dateCreated": "2026-11-27",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-breakfast-networking.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-breakfast-networking.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-breakfast-networking.webp",
+        "name": "Guests talk between sessions at the AmCham Austria business breakfast in Vienna",
+        "description": "Guests talk between sessions at the AmCham Austria business breakfast in Vienna.",
+        "caption": "Guests talk between sessions at the AmCham Austria business breakfast in Vienna.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 1080,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55677781732/",
+        "dateCreated": "2026-11-27",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-empowerus-talk.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-empowerus-talk.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-empowerus-talk.webp",
+        "name": "A talk with a seated audience at the AmCham EmpowerUs event at Microsoft Austria in Vienna",
+        "description": "A talk with a seated audience at the AmCham EmpowerUs event at Microsoft Austria in Vienna.",
+        "caption": "A talk with a seated audience at the AmCham EmpowerUs event at Microsoft Austria in Vienna.",
+        "inLanguage": "en",
+        "width": 800,
+        "height": 451,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55658044282/",
+        "dateCreated": "2026-11-17",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-empowerus-group.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-empowerus-group.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-empowerus-group.webp",
+        "name": "Group portrait at the AmCham EmpowerUs event at Microsoft Austria in Vienna",
+        "description": "Group portrait at the AmCham EmpowerUs event at Microsoft Austria in Vienna.",
+        "caption": "Group portrait at the AmCham EmpowerUs event at Microsoft Austria in Vienna.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 811,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55658042872/",
+        "dateCreated": "2026-11-17",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-delegation-greeting.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-delegation-greeting.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-delegation-greeting.webp",
+        "name": "A greeting outside during the Hungarian delegation’s official visit to Vienna in May 2026",
+        "description": "A greeting outside during the Hungarian delegation’s official visit to Vienna in May 2026.",
+        "caption": "A greeting outside during the Hungarian delegation’s official visit to Vienna in May 2026.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 960,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55302708893/",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-delegation-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-delegation-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-delegation-portrait.webp",
+        "name": "Two delegates pause for a photograph in a garden during the Hungarian delegation’s visit to Vienna",
+        "description": "Two delegates pause for a photograph in a garden during the Hungarian delegation’s visit to Vienna.",
+        "caption": "Two delegates pause for a photograph in a garden during the Hungarian delegation’s visit to Vienna.",
+        "inLanguage": "en",
+        "width": 799,
+        "height": 533,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55301651827/",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-embassy-reception.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-embassy-reception.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-embassy-reception.webp",
+        "name": "Guests in conversation at a reception for Austria’s Hungarian community at the Hungarian Embassy in Vienna",
+        "description": "Guests in conversation at a reception for Austria’s Hungarian community at the Hungarian Embassy in Vienna.",
+        "caption": "Guests in conversation at a reception for Austria’s Hungarian community at the Hungarian Embassy in Vienna.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 1080,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55687515987/",
+        "dateCreated": "2026-12-03",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-school-centenary.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-school-centenary.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-school-centenary.webp",
+        "name": "A guest at the centenary of the Vienna Hungarian School Association at the Hungarian Embassy",
+        "description": "A guest at the centenary of the Vienna Hungarian School Association at the Hungarian Embassy.",
+        "caption": "A guest at the centenary of the Vienna Hungarian School Association at the Hungarian Embassy.",
+        "inLanguage": "en",
+        "width": 800,
+        "height": 600,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55644326498/",
+        "dateCreated": "2026-11-09",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/met-scientific-conference-speaker.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/met-scientific-conference-speaker.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/met-scientific-conference-speaker.webp",
+        "name": "A presenter holds up printed material at the MET scientific conference",
+        "description": "A presenter holds up printed material at the MET scientific conference.",
+        "caption": "A presenter holds up printed material at the MET scientific conference.",
+        "inLanguage": "en",
+        "width": 799,
+        "height": 533,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55225715326/"
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-gospel-christmas-choir.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-gospel-christmas-choir.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-gospel-christmas-choir.webp",
+        "name": "A conductor leads the gospel choir in red robes onstage at Wiener Stadthalle",
+        "description": "A conductor leads the gospel choir in red robes onstage at Wiener Stadthalle.",
+        "caption": "A conductor leads the gospel choir in red robes onstage at Wiener Stadthalle.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 1080,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55702191541/",
+        "dateCreated": "2026-12-09",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-peter-bence-mvm-dome.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-peter-bence-mvm-dome.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-peter-bence-mvm-dome.webp",
+        "name": "Péter Bence sits at the grand piano onstage at the MVM Dome in Budapest",
+        "description": "Péter Bence sits at the grand piano onstage at the MVM Dome in Budapest.",
+        "caption": "Péter Bence sits at the grand piano onstage at the MVM Dome in Budapest.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 960,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55582117119/",
+        "dateCreated": "2026-10-10",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Budapest",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Budapest",
+            "addressCountry": "HU"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-dance-house-festival.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-dance-house-festival.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-dance-house-festival.webp",
+        "name": "Hungarian folk dancers turn across the stage at the Vienna Hungarian Dance House Festival",
+        "description": "Hungarian folk dancers turn across the stage at the Vienna Hungarian Dance House Festival.",
+        "caption": "Hungarian folk dancers turn across the stage at the Vienna Hungarian Dance House Festival.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 960,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55643659359/",
+        "dateCreated": "2026-11-07",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-belvedere-christmas-market-opening.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-belvedere-christmas-market-opening.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-belvedere-christmas-market-opening.webp",
+        "name": "A speaker with a microphone at the opening of the Christmas market at Vienna’s Belvedere",
+        "description": "A speaker with a microphone at the opening of the Christmas market at Vienna’s Belvedere.",
+        "caption": "A speaker with a microphone at the opening of the Christmas market at Vienna’s Belvedere.",
+        "inLanguage": "en",
+        "width": 800,
+        "height": 600,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55677031586/",
+        "dateCreated": "2026-11-27",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-kaiser-wiesn-brass-band.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-kaiser-wiesn-brass-band.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-kaiser-wiesn-brass-band.webp",
+        "name": "Brass musicians in traditional clothing play outdoors at the opening of Wiener Kaiser Wiesn",
+        "description": "Brass musicians in traditional clothing play outdoors at the opening of Wiener Kaiser Wiesn.",
+        "caption": "Brass musicians in traditional clothing play outdoors at the opening of Wiener Kaiser Wiesn.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 1080,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.flickr.com/photos/vipach/55548217073/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55548217073/",
+        "dateCreated": "2026-09-24",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-kaiser-wiesn-opening-stage.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-kaiser-wiesn-opening-stage.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-kaiser-wiesn-opening-stage.webp",
+        "name": "Guests look towards a covered stage with speakers at the opening of Wiener Kaiser Wiesn",
+        "description": "Guests look towards a covered stage with speakers at the opening of Wiener Kaiser Wiesn.",
+        "caption": "Guests look towards a covered stage with speakers at the opening of Wiener Kaiser Wiesn.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 1080,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.flickr.com/photos/vipach/55547083552/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55547083552/",
+        "dateCreated": "2026-09-24",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-indigo-denim-conversation.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-indigo-denim-conversation.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-indigo-denim-conversation.webp",
+        "name": "A guest in a denim jacket talks with others at the INDIGO & DENIM opening at E15 Gallery in Vienna",
+        "description": "A guest in a denim jacket talks with others at the INDIGO & DENIM opening at E15 Gallery in Vienna.",
+        "caption": "A guest in a denim jacket talks with others at the INDIGO & DENIM opening at E15 Gallery in Vienna.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 960,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55606197996/",
+        "dateCreated": "2026-10-22",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-indigo-denim-gallery-audience.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-indigo-denim-gallery-audience.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-indigo-denim-gallery-audience.webp",
+        "name": "Guests watch the presentation at the INDIGO & DENIM gallery opening in Vienna",
+        "description": "Guests watch the presentation at the INDIGO & DENIM gallery opening in Vienna.",
+        "caption": "Guests watch the presentation at the INDIGO & DENIM gallery opening in Vienna.",
+        "inLanguage": "en",
+        "width": 799,
+        "height": 533,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55606397434/",
+        "dateCreated": "2026-10-22",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-vipach-spontaneous-exhibition.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-vipach-spontaneous-exhibition.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-vipach-spontaneous-exhibition.webp",
+        "name": "A speaker gestures towards the photographs at the VIPACH SPONTANEOUS exhibition opening in Vienna",
+        "description": "A speaker gestures towards the photographs at the VIPACH SPONTANEOUS exhibition opening in Vienna.",
+        "caption": "A speaker gestures towards the photographs at the VIPACH SPONTANEOUS exhibition opening in Vienna.",
+        "inLanguage": "en",
+        "width": 800,
+        "height": 451,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55658640972/",
+        "dateCreated": "2026-11-15",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-palais-trautson-remembrance.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-palais-trautson-remembrance.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-palais-trautson-remembrance.webp",
+        "name": "A handshake outside Palais Trautson at Vienna’s commemoration of the 1956 Hungarian Revolution",
+        "description": "A handshake outside Palais Trautson at Vienna’s commemoration of the 1956 Hungarian Revolution.",
+        "caption": "A handshake outside Palais Trautson at Vienna’s commemoration of the 1956 Hungarian Revolution.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 1080,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55643546741/",
+        "dateCreated": "2026-11-09",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-stephansdom-1956-memorial-interior.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-stephansdom-1956-memorial-interior.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-stephansdom-1956-memorial-interior.webp",
+        "name": "An interior view of Vienna’s St Stephen’s Cathedral during the 1956 commemoration",
+        "description": "An interior view of Vienna’s St Stephen’s Cathedral during the 1956 commemoration.",
+        "caption": "An interior view of Vienna’s St Stephen’s Cathedral during the 1956 commemoration.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 960,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55608178768/",
+        "dateCreated": "2026-10-23",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-stephansdom-1956-memorial-reading.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-stephansdom-1956-memorial-reading.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-stephansdom-1956-memorial-reading.webp",
+        "name": "A woman reads from the lectern during the 1956 commemoration in Vienna’s St Stephen’s Cathedral",
+        "description": "A woman reads from the lectern during the 1956 commemoration in Vienna’s St Stephen’s Cathedral.",
+        "caption": "A woman reads from the lectern during the 1956 commemoration in Vienna’s St Stephen’s Cathedral.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 960,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55607030587/",
+        "dateCreated": "2026-10-23",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-collegium-hungaricum-remembrance-audience.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-collegium-hungaricum-remembrance-audience.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-collegium-hungaricum-remembrance-audience.webp",
+        "name": "The audience applauds at the 1956 remembrance event at Collegium Hungaricum in Vienna",
+        "description": "The audience applauds at the 1956 remembrance event at Collegium Hungaricum in Vienna.",
+        "caption": "The audience applauds at the 1956 remembrance event at Collegium Hungaricum in Vienna.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 960,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55604232216/",
+        "dateCreated": "2026-10-21",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-honvedfutas-start.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-honvedfutas-start.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/budapest-honvedfutas-start.webp",
+        "name": "Runners pass under the starting arch at the Honvédfutás in Budapest’s Vérmező park",
+        "description": "Runners pass under the starting arch at the Honvédfutás in Budapest’s Vérmező park.",
+        "caption": "Runners pass under the starting arch at the Honvédfutás in Budapest’s Vérmező park.",
+        "inLanguage": "en",
+        "width": 799,
+        "height": 533,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55149919959/",
+        "dateCreated": "2026-03-14",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Budapest",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Budapest",
+            "addressCountry": "HU"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/balaton-tekerj-a-sereggel-cyclists.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/balaton-tekerj-a-sereggel-cyclists.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/balaton-tekerj-a-sereggel-cyclists.webp",
+        "name": "Cyclists ride together during the Tekerj a sereggel! tour around Lake Balaton",
+        "description": "Cyclists ride together during the Tekerj a sereggel! tour around Lake Balaton.",
+        "caption": "Cyclists ride together during the Tekerj a sereggel! tour around Lake Balaton.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 960,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55322988513/",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Lake Balaton",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "HU"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-adam-fellegi-haus-der-musik.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-adam-fellegi-haus-der-musik.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-adam-fellegi-haus-der-musik.webp",
+        "name": "Ádám Fellegi speaks beside the piano at Haus der Musik in Vienna during his Beethoven programme",
+        "description": "Ádám Fellegi speaks beside the piano at Haus der Musik in Vienna during his Beethoven programme.",
+        "caption": "Ádám Fellegi speaks beside the piano at Haus der Musik in Vienna during his Beethoven programme.",
+        "inLanguage": "en",
+        "width": 800,
+        "height": 600,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55553894203/",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-14",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-school-summer-celebration.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-school-summer-celebration.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-hungarian-school-summer-celebration.webp",
+        "name": "Performers in white costumes drum together at the Vienna Hungarian School’s summer celebration in Aspern",
+        "description": "Performers in white costumes drum together at the Vienna Hungarian School’s summer celebration in Aspern.",
+        "caption": "Performers in white costumes drum together at the Vienna Hungarian School’s summer celebration in Aspern.",
+        "inLanguage": "en",
+        "width": 1440,
+        "height": 960,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "isBasedOn": "https://www.flickr.com/photos/vipach/55354498528/",
+        "dateCreated": "2026-06-20",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Vienna",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vienna",
+            "addressCountry": "AT"
+          }
+        }
       }
     }
   ]
