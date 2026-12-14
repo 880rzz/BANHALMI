@@ -757,12 +757,12 @@
       var lang = (form.getAttribute('data-lang') || document.documentElement.lang || 'en').toLowerCase();
       return lang.indexOf('hu') === 0 ? 'hu' : lang.indexOf('de') === 0 ? 'de' : 'en';
     }
-    function showValidationNote() {
+    function showValidationNote(detail) {
       var note = form.querySelector('[data-form-note]');
       if (!note) return;
       note.hidden = false;
       note.dataset.state = 'invalid';
-      note.textContent = fieldsCopy[formLanguage()];
+      note.textContent = typeof detail === 'string' && detail ? detail : fieldsCopy[formLanguage()];
     }
     if (form.hasAttribute('data-contact-required-feedback')) {
       var pendingInvalidField = null;
@@ -802,8 +802,15 @@
       var quoteEngine = window.BANHALMI_QUOTE;
       var isQuote = form.getAttribute('data-form-kind') === 'quote' || (form.elements.form_type && form.elements.form_type.value === 'quote');
       if (isQuote && quoteEngine && typeof quoteEngine.isPricingReady === 'function' && !quoteEngine.isPricingReady()) { var pricingNote=form.querySelector('[data-pricing-status]'); if(pricingNote){pricingNote.hidden=false;pricingNote.scrollIntoView({behavior:'smooth',block:'center'});} return; }
-      if (isQuote && quoteEngine && typeof quoteEngine.validate === 'function' && !quoteEngine.validate(form, true)) { showValidationNote(); return; }
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var useQuoteValidation = isQuote && quoteEngine && typeof quoteEngine.validate === 'function';
+      // The quote engine applies native constraints to active fields and knows which
+      // optional panels are hidden. A second whole-form native check disagrees.
+      if (useQuoteValidation) {
+        if (!quoteEngine.validate(form, true)) {
+          showValidationNote(typeof quoteEngine.validationFeedback === 'function' ? quoteEngine.validationFeedback(form) : '');
+          return;
+        }
+      } else if (!form.checkValidity()) { form.reportValidity(); return; }
       if (form.elements.website && form.elements.website.value) { form.elements.website.value = ""; } /* clear accidental autofill instead of silently dropping the submission; the backend honeypot still catches direct bot POSTs */
       var payload = isQuote? buildQuotePayload(form): buildGenericPayload(form);
       var contactSnapshot = !isQuote && payload.formType === 'contact' && form.querySelector('[data-contact-receipt]')

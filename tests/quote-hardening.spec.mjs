@@ -155,3 +155,62 @@ test('clears quote data only when both email deliveries are explicitly verified'
   await expect(form.locator('[name="estimate_vat"]')).toHaveValue('0');
   await expect(form.locator('[name="submission_key"]')).not.toHaveValue('');
 });
+
+const validationCases = [
+  { path: '/requestaquote/', package: 'quick30', countryLabel: 'Billing country' },
+  { path: '/hu/ajanlatkeres/', package: 'quick30', countryLabel: 'Számlázási ország' },
+  { path: '/de-at/anfrage/', package: 'group', countryLabel: 'Rechnungsland' },
+];
+
+for (const scenario of validationCases) {
+  test(`mobile quote identifies the missing country but ignores an inactive input on ${scenario.path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    // No real third-party browser requests or delivery in this regression test.
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.pathname === '/api/banhalmi-form' || url.hostname === 'challenges.cloudflare.com') return route.fallback();
+      if (url.hostname === '127.0.0.1' && route.request().method() === 'GET') return route.continue();
+      return route.abort();
+    });
+    let requests = 0;
+    await mockFormPost(page, route => {
+      requests++;
+      return route.fulfill({ json: { ok: true, submissionId: 'MOBILE-VERIFIED', adminEmailSent: true, customerEmailSent: true } });
+    });
+    await page.goto(scenario.path);
+    await openDetailedCalculator(page);
+    const form = page.locator('[data-smart-quote]');
+    const note = form.locator('[data-form-note]');
+    const country = form.locator('[name="billing_country"]');
+    const inactiveGuests = form.locator('[name="event_guest_count"]');
+    await expect(form).toHaveAttribute('data-pricing-ready', 'true');
+    await form.locator('[name="category"][value="event"]:not([data-private-event])').check();
+    await inactiveGuests.fill('0');
+    if (scenario.package === 'group') await form.locator('[name="category"][value="group"]').check();
+    else {
+      await form.locator('[name="category"][value="individual"]').check();
+      await form.locator('[name="individual_mode"][value="quick30"]').check();
+    }
+    await expect(inactiveGuests).toBeHidden();
+    // An invalid hidden value survives switching package, but isn't relevant.
+    expect(await inactiveGuests.evaluate(node => node.validity.rangeUnderflow)).toBe(true);
+    await form.locator('[name="name"]').fill('Mock Client');
+    await form.locator('[name="email"]').fill('test@example.com');
+    await form.locator('[name="customer_type"]').selectOption('private');
+    await form.locator('[name="message"]').fill('Mock quote validation test.');
+    await form.locator('[name="date_coordination_requested"]').check();
+    await form.locator('[name="privacy_acknowledged"]').check();
+    await expect(country).toHaveValue('');
+    await expect(country.locator('option:checked')).not.toContainText(': AT');
+    await form.locator('[type="submit"]').click();
+    await expect(country).toHaveAttribute('aria-invalid', 'true');
+    await expect(country).toBeFocused();
+    await expect(note).toContainText(scenario.countryLabel);
+    expect(requests).toBe(0);
+    await country.selectOption('AT');
+    await expect(note).toBeHidden();
+    await form.locator('[type="submit"]').click();
+    await expect(note).toContainText('MOBILE-VERIFIED');
+    expect(requests).toBe(1);
+  });
+}

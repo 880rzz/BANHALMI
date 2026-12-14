@@ -3079,6 +3079,24 @@ h1{font-size:clamp(2.35rem,3.45vw,2.95rem);}
 .info-tip{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:1px solid rgba(22,24,29,.22);border-radius:50%;background:#fff;color:var(--ink);font-family:Georgia,serif;font-size:1rem;font-style:italic;line-height:1;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease;}
 .info-tip:hover{border-color:var(--gold-deep);background:#f7f3e9;transform:translateY(-1px);}
 .info-tip:focus-visible{outline:3px solid rgba(177,135,45,.35);outline-offset:2px;}
+/* Quote membership help: compact mark, full tap target. */
+html body main .smart-quote-layout [data-smart-quote] .option-row[for="amcham_member-yes"] > span{
+  display:grid;grid-template-columns:minmax(0,1fr) 44px;column-gap:6px;align-items:center;
+}
+html body main .smart-quote-layout [data-smart-quote] .option-row[for="amcham_member-yes"] > span > strong{
+  grid-area:1 / 1;overflow-wrap:anywhere;
+}
+html body main .smart-quote-layout [data-smart-quote] .option-row[for="amcham_member-yes"] > span > .info-tip{
+  position:relative;inset:auto;grid-area:1 / 2;justify-self:end;margin:0;
+  inline-size:44px;block-size:44px;border:0;background:transparent;font-size:.75rem;transform:none;
+}
+html body main .smart-quote-layout [data-smart-quote] .option-row[for="amcham_member-yes"] > span > .info-tip::before{
+  content:"";box-sizing:border-box;position:absolute;inset:50% auto auto 50%;
+  inline-size:20px;block-size:20px;border:1px solid currentColor;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;
+}
+html body main .smart-quote-layout [data-smart-quote] .option-row[for="amcham_member-yes"] > span > .info-tip:hover{color:var(--gold-deep)}
+
 .info-modal[hidden]{display:none;}
 .info-modal{position:fixed;inset:0;z-index:10040;display:flex;align-items:center;justify-content:center;padding:clamp(18px,4vw,48px);background:rgba(10,11,14,.72);opacity:0;transition:opacity .18s ease;}
 .info-modal.is-open{opacity:1;}
