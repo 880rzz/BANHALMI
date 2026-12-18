@@ -8082,14 +8082,14 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   --bn-paper-edge:#ded9ce;
   --bn-panel-gap:clamp(16px,2.1vw,30px);
   --bn-panel-inset:clamp(18px,2.5vw,36px);
-  --bn-paper-mark:radial-gradient(ellipse at 100% 0,
-    transparent 0 42%,rgba(145,119,63,.075) 42.6% 43.1%,transparent 43.7% 55%,
-    rgba(145,119,63,.055) 55.6% 56.1%,transparent 56.7% 68%,
-    rgba(145,119,63,.045) 68.6% 69.1%,transparent 69.7%);
-  --bn-paper-mark-cool:radial-gradient(ellipse at 100% 0,
-    transparent 0 42%,rgba(62,81,106,.07) 42.6% 43.1%,transparent 43.7% 56%,
-    rgba(62,81,106,.05) 56.6% 57.1%,transparent 57.7% 69%,
-    rgba(62,81,106,.04) 69.6% 70.1%,transparent 70.7%);
+  --bn-card-etch:url("/assets/img/brand/editorial-card-contour.svg");
+  --bn-card-border:#ddd6c9;
+  --bn-card-border-cool:#d3dbe1;
+  --bn-card-glow:linear-gradient(133deg,#fff 12%,#fdfbf7 62%,#f2ede4 100%);
+  --bn-card-glow-warm:linear-gradient(133deg,#fbf9f4 12%,#f8f5ed 62%,#eee7d9 100%);
+  --bn-card-glow-cool:linear-gradient(133deg,#f8fafb 12%,#f2f5f7 62%,#e6edf2 100%);
+  --bn-card-rule:linear-gradient(180deg,rgba(169,137,64,.55),rgba(169,137,64,0) 88%);
+  --bn-card-rule-cool:linear-gradient(180deg,rgba(100,125,147,.52),rgba(100,125,147,0) 88%);
 }
 
 /* An explicit section type matters more than a blind odd/even paint rule. */
@@ -8108,26 +8108,41 @@ html body main > section.quote-pricing-overview[data-surface="soft"]{
   background-image:linear-gradient(115deg,var(--bn-paper-warm),#fdfcf9);
 }
 
-/* Shared real components, not every decorative wrapper. Neutral cards remain
-   light, even when they sit in a dark proof chapter. */
-html body main :is(.cards > .card,.archive-cards > .archive-card,.quote-price-card,
-  .plan-paths > div,.ro-card,.contact-form-panel,.contact-urgent-block,
-  .service-process-grid > .step,.strategy-process-grid > .step):not([data-surface="dark"]){
+/* A quiet etched-paper family, limited to actual light content cards.
+   The vector, tonal wash and inner rail are separate painted layers: no
+   overlay, animation or new stacking context over controls or photography. */
+html body main :is(.cards > .card,.card-grid > .card,.archive-cards > .archive-card,
+  .quote-price-card,.plan-paths > div,.ro-card,.contact-form-panel,.contact-urgent-block,
+  .service-process-grid > .step,.strategy-process-grid > .step,.strategy-process-card,
+  .partner-card,.trust-card,.timeline-item,.person-profile-network-card,
+  [data-services-overview-2027] :is([id="services"],[id="references"],[id="team"]) article):not([data-surface="dark"],.cta-band){
   background-color:var(--bn-local-paper,var(--bn-paper-white));
-  background-image:var(--bn-local-mark,var(--bn-paper-mark));
-  background-position:right top;
-  background-size:clamp(90px,18vw,220px) clamp(72px,13vw,155px);
+  background-image:var(--bn-card-etch),var(--bn-local-rule,var(--bn-card-rule)),
+    var(--bn-local-glow,var(--bn-card-glow));
+  background-position:right top,left top,center;
+  background-size:min(56%,230px) auto,2px min(100%,112px),100% 100%;
   background-repeat:no-repeat;
+  border-color:var(--bn-local-border,var(--bn-card-border));
 }
 html body main .plan-paths > div:nth-child(2),
-html body.monthly-photography main :is(.ro-notes,.plan-details){
+html body.monthly-photography main :is(.ro-card-main,.plan-details),
+html body main :is(.partner-card,.person-profile-network-card):not([data-surface="dark"]){
   --bn-local-paper:var(--bn-paper-warm);
+  --bn-local-glow:var(--bn-card-glow-warm);
 }
 html body.monthly-photography main .ro-notes,
-html body main .archive-cards > .archive-card:not([data-surface="dark"]),
-html body main .contact-urgent-block:not([data-surface="dark"]){
+html body main :is(.archive-cards > .archive-card,.contact-urgent-block,.trust-card):not([data-surface="dark"]){
   --bn-local-paper:var(--bn-paper-cool);
-  --bn-local-mark:var(--bn-paper-mark-cool);
+  --bn-local-glow:var(--bn-card-glow-cool);
+  --bn-local-border:var(--bn-card-border-cool);
+  --bn-local-rule:var(--bn-card-rule-cool);
+}
+html body main :is(.quote-price-card,.plan-paths > div,.ro-card,
+  .contact-form-panel,.contact-urgent-block,.partner-card,.trust-card):not([data-surface="dark"]){
+  box-shadow:0 1px 2px rgb(34 31 25 / .045),0 8px 26px rgb(34 31 25 / .035);
+}
+html body main a:is(.card,.archive-card,.quote-price-card):not([data-surface="dark"]):is(:hover,:focus-visible){
+  border-color:#a88b4d;
 }
 html body main :is(.quote-price-cards,.plan-paths,.contact-layout){
   gap:var(--bn-panel-gap);
@@ -8165,7 +8180,7 @@ html body.monthly-photography main .ro-grid{
 }
 html body.monthly-photography main .ro-card{
   padding:var(--bn-panel-inset);
-  border-color:var(--bn-paper-edge);
+  border-color:var(--bn-local-border,var(--bn-card-border));
 }
 html body.monthly-photography main .ro-field{gap:.46rem;margin-block-end:1.05rem;}
 html body.monthly-photography main .plan-details{margin-block:var(--bn-panel-gap);}
@@ -8204,7 +8219,11 @@ html body.monthly-photography main .plan-results > div{padding-block:.65rem;}
 }
 @media(max-width:360px){.plan-rate-grid{grid-template-columns:minmax(0,1fr);}}
 @media(forced-colors:active){
-  html body main :is(.section-band,.card,.archive-card,.quote-price-card,.ro-card,.contact-form-panel,.contact-urgent-block,.plan-paths > div){
-    background-image:none;
+  html body main :is(.cards > .card,.card-grid > .card,.archive-cards > .archive-card,
+    .quote-price-card,.plan-paths > div,.ro-card,.contact-form-panel,.contact-urgent-block,
+    .service-process-grid > .step,.strategy-process-grid > .step,.strategy-process-card,
+    .partner-card,.trust-card,.timeline-item,.person-profile-network-card,
+    [data-services-overview-2027] :is([id="services"],[id="references"],[id="team"]) article):not([data-surface="dark"],.cta-band){
+    background-image:none;box-shadow:none;
   }
 }
