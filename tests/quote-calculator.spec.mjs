@@ -462,8 +462,10 @@ for (const [index, route] of routes.entries()) {
       const calculator = page.locator('#quote-calculator');
       const summary = calculator.locator(':scope > summary');
       const surface = calculator.locator(':scope > section[data-surface="soft"]');
-      await expect(surface).toBeHidden();
+      await expect(surface).toBeVisible();
       await summary.focus();
+      await summary.press('Enter');
+      await expect(surface).toBeHidden();
       await summary.press('Enter');
       await expect(surface).toBeVisible();
       await expect(surface).toHaveCSS('background-color', 'rgb(245, 245, 247)');

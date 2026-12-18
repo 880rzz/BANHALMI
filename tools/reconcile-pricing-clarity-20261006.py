@@ -87,23 +87,8 @@ def reconcile(root):
             q = sub_optional(r'<label\b[^>]*\bfor="art_type-'+code+r'"[^>]*>.*?</label>', '', q, quote+': personal '+code+' option')
         q = sub_optional(r'<p><a href="https://www\.banhalmi\.art/(?:hu/|de-at/)?" rel="me">.*?</a></p>',
                     '<p><a href="'+d['artPrivateUrl']+'" rel="me">'+html.escape(d['artPrivateLabel'])+'</a><br/><a href="'+d['artNudeUrl']+'" rel="me">'+html.escape(d['artNudeLabel'])+'</a></p>',q,quote+': ART private and Ébredés routes')
-        q = sub_one(r'<h1>.*?</h1>', '<h1>'+html.escape(d['quoteHero'])+'</h1>', q, quote+': five-second hero')
-        q = sub_one(r'(<div class="prose reveal structural-prose"><p>).*?(</p>)',
-                    lambda m:m[1]+html.escape(d['quoteIntro'])+m[2],q,quote+': quote intro')
-        q = re.sub(r'<p class="quote-flow-line">.*?</p>','',q,count=1,flags=re.S)
-        contact = {'en':('/contact/#contact-form','Start with a conversation →'), 'hu':('/hu/kapcsolat/#kapcsolatfelveteli-urlap','Kezdjük egy beszélgetéssel →'), 'de':('/de-at/kontakt/#kontaktformular','Mit einem Gespräch beginnen →')}[lang]
-        cards='<section class="quote-pricing-overview" data-surface="soft"><div class="wrap"><div class="section-head"><span class="eyebrow">BANHALMI</span><h2>'+html.escape(d['overviewTitle'])+'</h2><p>'+html.escape(d['overviewIntro'])+'</p></div><div class="quote-price-cards">'
-        for title,description,price in d['priceCards']:
-            cards+='<article class="quote-price-card"><h3>'+html.escape(title)+'</h3><p>'+html.escape(description)+'</p><strong>'+html.escape(price)+'</strong></article>'
-        cards+='</div><p class="quote-price-footnote">'+html.escape(d['priceFootnote'])+'</p><p><a class="btn-link" data-simple-enquiry href="'+html.escape(contact[0],quote=True)+'">'+html.escape(contact[1])+'</a></p></div></section>'
-        add_overview = '<section class="quote-pricing-overview"' not in q
-        q=sub_optional(r'(</section>\s*)(<section data-surface="soft"><div class="wrap"><div class="split smart-quote-layout" data-quote-root>)',
-                  lambda m:m[1]+'<details class="quote-calculator-disclosure" id="quote-calculator"><summary>'+html.escape(d['calculatorLabel'])+'</summary><p class="quote-calculator-note">'+html.escape(d['calculatorNote'])+'</p>'+m[2],q,quote+': overview and optional calculator')
-        if 'id="quote-calculator"' in q and '</details>\n<section class="section-band" data-surface="white">' not in q:
-            q=sub_optional(r'(</div></div></section>\s*)(?=<section class="section-band" data-surface="white">)',r'\1</details>\n',q,quote+': close optional calculator')
-        if add_overview and 'id="quote-calculator"' in q:
-            q=sub_one(r'(</details>\n)(?=<section class="section-band" data-surface="white">)',
-                      lambda m:m[1]+cards+'\n',q,quote+': popular packages below calculator')
+        # The localized quote pages own their current heading, layout and introductory copy.
+        # This pricing reconciliation must not regenerate retired hero or package cards.
         q=sub_optional(r'<details class="quote-decision-guide" data-pricing-disclosure="comparison" data-pricing-choice-guide="20261006-closure">.*?</details>', '',q,quote+': remove duplicate long price table')
         # Remove an accidental visible backslash-n between options, not escaped data in scripts.
         q = re.sub(r'(</label>)\\n(?=<label)', r'\1\n', q)

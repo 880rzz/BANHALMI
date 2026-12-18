@@ -8,18 +8,13 @@ const cases = [
 ];
 for (const { file, label, keywords } of cases) {
   const html = readFileSync(file, 'utf8');
-  const section = html.match(/<section class="quote-pricing-overview"[\s\S]*?<\/section>/)?.[0];
-  assert.ok(section, file + ': offer choice section must exist');
-  assert.equal((section.match(/class="quote-price-card"/g) || []).length, 4,
-    file + ': all four existing service choices retained');
-  const para = section.match(/<p class="quote-price-footnote"><strong>[^<]+<\/strong>[^<]+<\/p>/g) || [];
-  assert.equal(para.length, 1, file + ': exactly one visible proposal explanation');
-  assert.ok(para[0].includes(label), file + ': language-specific explanation retained');
-  for (const word of keywords) assert.ok(para[0].includes(word), file + ': missing quote detail ' + word);
-  assert.ok(html.includes('<details class="quote-calculator-disclosure" id="quote-calculator">'),
-    file + ': calculator remains an optional disclosure for direct visitors');
-  assert.ok(!html.includes('<details class="quote-calculator-disclosure" id="quote-calculator" open'),
-    file + ': no forced full-form expansion');
-  assert.ok(section.includes('#quote-calculator'), file + ': cards still open calculator after selection');
+  const section = html.match(/<section[^>]*data-quote-next-steps[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section, file + ': proposal explanation must exist');
+  assert.equal((section.match(/data-quote-proposal/g) || []).length, 1);
+  assert.ok(section.includes(label.slice(0, -1)));
+  for (const word of keywords) assert.ok(section.includes(word), file + ': missing quote detail ' + word);
+  assert.match(html, /<details class="quote-calculator-disclosure" id="quote-calculator" open>/);
+  assert.doesNotMatch(html, /\bplan-picker\b|\bquote-price-cards\b|\blocation-cards\b/);
+  assert.equal((html.match(/data-monthly-alternative/g)||[]).length, 1);
 }
-console.log('Written quote clarity PASS: EN/HU/DE, four choices, calculator disclosure preserved.');
+console.log('Written quote clarity PASS: EN/HU/DE, visible calculator, no duplicate formats, packages or location cards.');

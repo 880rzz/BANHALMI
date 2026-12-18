@@ -15,13 +15,8 @@ const routes=[
 ];
 
 for(const route of routes){
-  test(route.path+' overview cards prefill the quote calculator', async({page})=>{
-    await page.goto(route.path);
-    const cards=page.locator('a.quote-price-card');
-    await expect(cards).toHaveCount(4);
-
-    await expect(cards.nth(0)).toHaveAttribute('href', /brand_duration=brand60#quote-calculator$/);
-    await cards.nth(0).click();
+  test(route.path+' service deep links prefill the quote calculator', async({page})=>{
+    await page.goto(route.path+'?service=brand&brand_duration=brand60#quote-calculator');
     await ready(page);
     await expect(page).toHaveURL(/service=brand/);
     await expect(page).toHaveURL(/brand_duration=brand60/);
@@ -44,22 +39,19 @@ for(const route of routes){
     const executive=Number.parseFloat((await page.locator(`[data-estimate-gross] [data-currency="${route.currency}"]`).textContent()).replace(/[^0-9,.-]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.'));
     expect(executive).toBe(route.executive);
 
-    await page.goto(route.path);
-    await cards.nth(1).click();
+    await page.goto(route.path+'?service=brand&brand_duration=brand120#quote-calculator');
     await ready(page);
     await expect(page.locator('[name="brand_duration"][value="brand120"]')).toBeChecked();
     const branding=Number.parseFloat((await page.locator(`[data-estimate-gross] [data-currency="${route.currency}"]`).textContent()).replace(/[^0-9,.-]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.'));
     expect(branding).toBe(route.branding);
 
-    await page.goto(route.path);
-    await cards.nth(2).click();
+    await page.goto(route.path+'?service=fine-art&art_type=performer#quote-calculator');
     await ready(page);
     await expect(page.locator('[name="category"][value="art"]')).toBeChecked();
     const art=Number.parseFloat((await page.locator(`[data-estimate-gross] [data-currency="${route.currency}"]`).textContent()).replace(/[^0-9,.-]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.'));
     expect(art).toBe(route.art);
 
-    await page.goto(route.path);
-    await cards.nth(3).click();
+    await page.goto(route.path+'?service=event#quote-calculator');
     await ready(page);
     await expect(page.locator('[name="category"][value="event"]:not([data-private-event])').first()).toBeChecked();
     const event=Number.parseFloat((await page.locator(`[data-estimate-gross] [data-currency="${route.currency}"]`).textContent()).replace(/[^0-9,.-]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.'));

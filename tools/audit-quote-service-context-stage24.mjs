@@ -122,7 +122,7 @@ for(const [service,category] of Object.entries(allowed)) if(!engine.includes((se
 for(const relative of quotePages){
   const html=fs.readFileSync(path.join(root,relative),'utf8');
   if(!html.includes('/assets/js/quote-calculator.js?v=20261124-intent-prefill-v3')) errors.push(relative+': current quote engine version missing');
-  if((html.match(/<a class="quote-price-card" href="[^"]+\?service=/g)||[]).length!==4) errors.push(relative+': overview price cards must deep-link with service context');
+  if(!html.includes('id="quote-calculator" open')) errors.push(relative+': service deep link must land on the open calculator');
   const head=(html.match(/<head>[\s\S]*?<\/head>/)||[''])[0];
   if(metadataWithoutJsonLd(html).includes('?service=')) errors.push(relative+': source metadata must stay query-free');
   const switcher=(html.match(/<div aria-label="[^"]+" class="lang-switch"[\s\S]*?<\/div>/)||[''])[0];

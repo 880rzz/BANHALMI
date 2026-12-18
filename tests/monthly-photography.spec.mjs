@@ -21,10 +21,9 @@ for (const [plan,quote,portal] of routes) for (const width of [320,390,1440]) {
       return r.fulfill({json:mode==='ok' ? {ok:true,adminEmailSent:true,customerEmailSent:true} : {ok:true,adminEmailSent:false,customerEmailSent:false}});
     });
     await page.goto(quote);
-    const picker = page.locator('.plan-picker');
-    await picker.locator('a[href="#quote-calculator"]').click();
     await expect(page.locator('details#quote-calculator')).toHaveJSProperty('open',true);
-    await picker.locator('a[href="'+plan+'"]').click();
+    await expect(page.locator('.plan-picker,.quote-price-cards,.location-cards')).toHaveCount(0);
+    await page.locator('main [data-monthly-alternative][href="'+plan+'"]').click();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://www.banhalmiphotography.com'+plan);
     await expect(page.locator('main a[href="'+portal+'"]')).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -99,7 +98,7 @@ for (const [plan,quote] of routes) for (const width of [820,1024]) {
       expect(Math.abs(geometry.inputs[0]-geometry.inputs[1])).toBeLessThan(2);
     }
     await page.goto(quote);
-    const row=await page.locator('.quote-price-cards').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
-    expect(row).toBe(2);
+    await expect(page.locator('form[data-smart-quote]')).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
   });
 }

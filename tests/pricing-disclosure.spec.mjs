@@ -7,10 +7,11 @@ for(const route of [...serviceRoutes,...quoteRoutes]){
   if(quoteRoutes.includes(route)){
    const calculator=page.locator('#quote-calculator');
    const summary=calculator.locator(':scope > summary');
+   await expect(calculator).toHaveAttribute('open','');
+   await expect(page.locator('.quote-price-cards,.plan-picker,.location-cards')).toHaveCount(0);
+   await expect(page.locator('[data-smart-quote]')).toBeVisible();
+   await summary.focus();await page.keyboard.press('Space');
    await expect(calculator).not.toHaveAttribute('open','');
-   await expect(page.locator('a.quote-price-card')).toHaveCount(4);
-   await expect(page.locator('a.quote-price-card').first()).toBeVisible();
-   await expect(page.locator('a.quote-price-card').first()).toHaveAttribute('href', /service=/);
    await summary.focus();await page.keyboard.press('Enter');
    await expect(calculator).toHaveAttribute('open','');
    await expect(page.locator('[data-smart-quote]')).toBeVisible();

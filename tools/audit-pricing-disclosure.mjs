@@ -25,19 +25,13 @@ for(const route of [...serviceRoutes,...quoteRoutes]){
   assert.equal((html.match(/data-pricing-disclosure="service"/g)||[]).length,1,`${route}: only one service pricing disclosure allowed`);
  }else{
   const main=html.indexOf('<main id="main">');
-  const heroEnd=html.indexOf('</section>',html.indexOf('class="quote-hero"'))+'</section>'.length;
-  const overview=html.indexOf('<section class="quote-pricing-overview"');
-  const calculator=html.match(/<details class="quote-calculator-disclosure" id="quote-calculator">/);
-  assert.ok(main>=0&&overview>heroEnd,`${route}: clear price overview must follow the hero`);
-  assert.ok(calculator,`${route}: optional calculator disclosure missing`);
-  assert.ok(calculator.index>heroEnd&&calculator.index<overview,`${route}: closed calculator must be between intro and popular packages`);
-  const overviewHTML=html.slice(overview,html.indexOf('</section>',overview)+'</section>'.length);
-  const opening=html.slice(calculator.index,html.indexOf('>',calculator.index)+1);
-  assert.ok(!/\bopen(?:\s|=|>)/.test(opening),`${route}: calculator must start closed`);
-  assert.ok(/<div class="quote-price-cards">[\s\S]*?<(?:a|article) class="quote-price-card"[\s\S]*?<\/(?:a|article)>[\s\S]*?<(?:a|article) class="quote-price-card"[\s\S]*?<\/(?:a|article)>[\s\S]*?<(?:a|article) class="quote-price-card"[\s\S]*?<\/(?:a|article)>[\s\S]*?<(?:a|article) class="quote-price-card"/.test(overviewHTML),`${route}: four simple prices must remain visible outside the calculator`);
-  assert.ok((html.match(/<a class="quote-price-card" href="[^"]+\?service=/g)||[]).length===4,`${route}: overview cards must deep-link into the calculator with service context`);
-  assert.ok(!/Personal Fine Art|artistic nude/i.test(overviewHTML),`${route}: private commission price leaked into professional overview`);
-  assert.ok(html.indexOf('</form>')>calculator.index && html.indexOf('</form>')<overview,`${route}: form must remain in the optional calculator`);
+  const hero = html.indexOf('class="hero quote-hero"',main);
+  const heroEnd = html.indexOf('</section>',hero) + '</section>'.length;
+  const calculator = html.indexOf('<details class="quote-calculator-disclosure" id="quote-calculator" open>');
+  const next = html.indexOf('data-quote-next-steps');
+  assert.ok(hero>main && calculator>heroEnd && next>calculator,route+': quote form follows the focused intro');
+  assert.ok(html.indexOf('</form>')>calculator && html.indexOf('</form>')<next,route+': retain form in the expanded calculator');
+  assert.doesNotMatch(html,/quote-price-cards|plan-picker|location-cards/);
   for(const marker of ['data-smart-quote','data-estimate-gross','data-download-quote-pdf'])assert.ok(html.includes(marker));
  }
  for(const script of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))JSON.parse(script[1]);
