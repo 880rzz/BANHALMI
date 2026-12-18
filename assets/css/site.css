@@ -8773,6 +8773,13 @@ html body main .contact-location-list .location-card-linkable:nth-child(odd) :is
   color:#f4f6fb;
   -webkit-text-fill-color:currentColor;
 }
+html body :is(main,#main) :is([data-quote-next-steps],.contact-location-list .location-card-linkable:nth-child(odd))
+  :is(h2,h3):not(.next-step-selector .card:first-child h3){
+  --bn-heading-bg:none;
+  --bn-heading-clip:border-box;
+  --bn-heading-fill:currentColor;
+  color:#f4f6fb;
+}
 html body main .contact-location-list .location-card-linkable h3{line-height:1.35;}
 html body main .contact-location-list .location-card-linkable p{overflow-wrap:anywhere;}
 html body .site-footer .footer-wko-profile{
@@ -8814,7 +8821,7 @@ html body .site-footer .footer-contact-list .footer-location-link{
     color:CanvasText;
   }
   html body :is(main,#main) :is(.hero.quote-hero[data-bn-hero-edition],[data-quote-next-steps],
-    .contact-location-list .location-card-linkable:nth-child(odd)) :is(h1,h2,h3,p,strong,li,a){
+    .contact-location-list .location-card-linkable:nth-child(odd)) :is(h1,h2,h3,p,strong,li,a):not(.next-step-selector .card:first-child h3){
     color:CanvasText;
     -webkit-text-fill-color:currentColor;
   }
