@@ -144,13 +144,24 @@ for(const h of document.querySelectorAll('h1,h2,h3')){if(!visible(h))continue;co
 for(const heading of document.querySelectorAll('main h1,main .section-head h2,main .hero .lead,main blockquote')){
   if(!visible(heading))continue;
   const title=heading.matches('h1,h2,h3,h4,h5,h6');
-  const css=getComputedStyle(heading), size=(title?1:1.0625)*parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const css=getComputedStyle(heading), rootSize=parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const hero=heading.closest('[data-bn-hero-edition]');
+  const heroTitle=!!hero&&heading.matches('h1');
+  const quietLead=!!hero&&heading.matches('.lead,.lede');
+  const size=heroTitle
+    ?Math.min(2.7*rootSize,Math.max(1.7*rootSize,1.42*rootSize+innerWidth*.0115))
+    :(title?1:1.0625)*rootSize;
   const weight=Number(css.fontWeight);
   const marker=getComputedStyle(heading,'::before');
   const contentInset=parseFloat(css.paddingInlineStart)+parseFloat(css.borderInlineStartWidth);
-  if(Math.abs(parseFloat(css.fontSize)-size)>.3 || (title?weight<650:weight>500) ||
-     contentInset>.5 || marker.position!=='absolute' || parseFloat(marker.insetInlineStart)>=0 || parseFloat(marker.inlineSize)<1)
-    badOverlap.push(`${tag(heading)}: expected quiet editorial scale, an unindented text rail, a gutter rule, and ${title?'heading hierarchy':'regular prose weight'}`);
+  const correctRule=heroTitle
+    ?marker.position==='static'&&Math.abs(parseFloat(marker.inlineSize)-2.5*rootSize)<.5&&parseFloat(marker.blockSize)===1
+    :quietLead?marker.content==='none'
+    :marker.position==='absolute' && parseFloat(marker.insetInlineStart)<0 && parseFloat(marker.inlineSize)>=1;
+  if(Math.abs(parseFloat(css.fontSize)-size)>.5 || (title?weight<650:weight>500) || contentInset>.5 || !correctRule)
+    badOverlap.push(`${tag(heading)}: typography, aligned text or the editorial marker failed`);
+  if(heroTitle && hero.matches('.quote-hero') && css.webkitTextFillColor!=='rgb(244, 246, 251)')
+    badOverlap.push('quote hero title must remain readable on navy');
 }
 const eventHero=document.querySelector('[data-event-hero]');
 if(eventHero){

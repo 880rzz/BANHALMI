@@ -39,7 +39,7 @@ for (const locale of routes) {
     await expect(labels).toHaveCount(4);
     await expect(form.locator('[data-contact-optional]')).toHaveJSProperty('open',false);
     await expect(form.locator('#phone')).not.toBeVisible();
-    await expect(page.locator('.contact-locations')).toHaveJSProperty('open',false);
+    await expect(page.locator('.contact-locations')).toHaveJSProperty('open',true);
     await expect(page.locator('.contact-profile-stack, .banhalmi-contact-dock')).toHaveCount(0);
     await expect(required).toHaveCount(4);
     for (const id of ['name','email','message','consent']) {
@@ -163,7 +163,16 @@ for (const locale of routes) {
     test(path + ': location labels include visible text and contact links are easy to tap', async ({page}) => {
       await page.setViewportSize({width:390,height:844});
       await page.goto(path);
-      if (!isProfile) await page.locator('.contact-locations > summary').click();
+      if (!isProfile) {
+        const locations=page.locator('.contact-locations');
+        const summary=locations.locator('summary');
+        await expect(locations).toHaveJSProperty('open',true);
+        await summary.click();
+        await expect(locations).toHaveJSProperty('open',false);
+        await summary.click();
+        await expect(locations).toHaveJSProperty('open',true);
+        await expect(locations.locator('.location-card-linkable').first().locator('h3')).toHaveCSS('color','rgb(244, 246, 251)');
+      }
       const cards = page.locator('main .location-cards');
       const mapLinks = cards.locator('a.map-card-link');
       await expect(mapLinks).toHaveCount(isProfile ? 2 : 3);

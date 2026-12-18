@@ -32,8 +32,8 @@ for(const rel of priority){
   for(const[type,label]of uiText(html)){const normalized=label.toLocaleLowerCase(lang).replace(/[.!?:;–—→+]+$/u,'').trim();if(genericUi[lang].has(normalized))failures.push(`${rel}: generic ${type} UI copy "${label}" — /human also covers H1/H2 and controls`)}
 }
 const required=[
-  ['index.html','Photography built around people. Backed by a team.'],
-  ['de-at/index.html','Persönliche Bildsprache. Die Sicherheit eines ganzen Teams.'],
+  ['index.html','Business portraits, brand and event photography.'],
+  ['de-at/index.html','Business-Porträts, Brand- und Eventfotografie.'],
   ['lifestyle/index.html','For leaders, experts, entrepreneurs, artists and organisations'],
   ['speier-viko/index.html','Viko Speier — strategy and photography together'],
   ['de-at/speier-viko/index.html','Viko Speier — Strategie und Fotografie zusammen']
