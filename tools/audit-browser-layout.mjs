@@ -146,8 +146,11 @@ for(const heading of document.querySelectorAll('main h1,main .section-head h2,ma
   const title=heading.matches('h1,h2,h3,h4,h5,h6');
   const css=getComputedStyle(heading), size=(title?1:1.0625)*parseFloat(getComputedStyle(document.documentElement).fontSize);
   const weight=Number(css.fontWeight);
-  if(Math.abs(parseFloat(css.fontSize)-size)>.3 || (title?weight<650:weight>500) || parseFloat(css.borderInlineStartWidth)<1)
-    badOverlap.push(`${tag(heading)}: expected quiet editorial scale, an inline rule, and ${title?'heading hierarchy':'regular prose weight'}`);
+  const marker=getComputedStyle(heading,'::before');
+  const contentInset=parseFloat(css.paddingInlineStart)+parseFloat(css.borderInlineStartWidth);
+  if(Math.abs(parseFloat(css.fontSize)-size)>.3 || (title?weight<650:weight>500) ||
+     contentInset>.5 || marker.position!=='absolute' || parseFloat(marker.insetInlineStart)>=0 || parseFloat(marker.inlineSize)<1)
+    badOverlap.push(`${tag(heading)}: expected quiet editorial scale, an unindented text rail, a gutter rule, and ${title?'heading hierarchy':'regular prose weight'}`);
 }
 const eventHero=document.querySelector('[data-event-hero]');
 if(eventHero){

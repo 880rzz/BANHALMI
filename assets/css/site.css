@@ -7584,9 +7584,34 @@ html body main[data-homepage-redesign] #services :is(.section-head h2,.card h3){
   background:none;
   -webkit-text-fill-color:currentColor;
   color:inherit;
-  border-inline-start:2px solid var(--bn-editorial-rule);
-  padding-inline-start:.72em;
+  border-inline-start:0;
+  padding-inline-start:0;
+  position:relative;
   box-sizing:border-box;
+}
+/* Set the gold mark in the gutter, not in the typography measure. */
+html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6,blockquote,.lead,.lede,.compact-lead,.fp-decision-lead,.service-context-lead):not(.next-step-selector .card:first-child h3)::before,
+html body main[data-homepage-redesign] #services :is(.section-head h2,.card h3)::before,
+html body .next-step-selector .card:first-child h3::before{
+  content:"";
+  position:absolute;
+  inset-inline-start:-.625rem;
+  inset-block:.22rem;
+  inline-size:2px;
+  background-color:var(--bn-editorial-rule);
+  pointer-events:none;
+}
+html body .next-step-selector .card:first-child h3{position:relative;}
+/* Unwrapped project panels share one column at every width, including
+   the links. A separately centered heading would drift on large screens. */
+html body :is(main,#main) details.project-framework-drawer .project-framework-content > section.section-band > :is(h2,p,.service-framework-links){
+  width:min(100%,var(--apple-page-max));
+  max-width:var(--apple-page-max);
+  margin-inline:auto;
+  padding-inline:var(--apple-gutter);
+}
+html body :is(main,#main) details.project-framework-drawer.service-framework-compact .project-framework-content > section.section-band > h2::before{
+  inset-inline-start:calc(var(--apple-gutter) - .625rem);
 }
 /* Keep the editorial hierarchy in weight and whitespace rather than scale.
    Lead paragraphs retain their original reading size. */
@@ -7622,8 +7647,6 @@ html body .next-step-selector .card:first-child h3::after{
   font-weight:700;
   line-height:1.55;
   letter-spacing:normal;
-  border-inline-start:2px solid var(--bn-editorial-rule);
-  padding-inline-start:.72em;
 }
 
 /* The event photo starts at the title row; the actions stay inside the copy
