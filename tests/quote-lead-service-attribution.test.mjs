@@ -8,8 +8,8 @@ const end = source.indexOf('\n      var verification = window.BANHALMI_FORM_VERI
 assert.ok(start > 0 && end > start, 'exact verified-delivery lead tracker is present');
 const tracker = source.slice(start, end);
 assert.ok(tracker.includes("window.gtag('event', 'generate_lead'"));
-assert.ok(source.indexOf('if (isQuote) trackVerifiedQuoteLead();', end) > end,
-  'lead tracking is still gated by the verified-delivery promise branch');
+assert.ok(source.indexOf("if (delivery === 'quoteCopySent' || delivery === 'quoteCopyNotRequested') trackVerifiedQuoteLead();", end) > end,
+  'lead tracking is gated by team receipt and verified choice-specific copy outcome');
 
 function fire({ locale = 'en', category = 'individual', consent = true,
   isQuote = true, analyticsPresent = true, gtagPresent = true } = {}) {

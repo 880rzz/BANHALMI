@@ -51,8 +51,8 @@ assert.ok(ga4.selfReferralSessions >= 0, 'Self-referrals need an attribution aud
 const mainJs = fs.readFileSync('assets/js/main.js', 'utf8');
 assert.ok(mainJs.includes("window.gtag('event', 'generate_lead'"),
   'Real lead must remain measurable after verified quote delivery');
-assert.ok(mainJs.includes('if (isQuote) trackVerifiedQuoteLead();'),
-  'Do not count mere form starts as verified leads');
+assert.ok(mainJs.includes("if (delivery === 'quoteCopySent' || delivery === 'quoteCopyNotRequested') trackVerifiedQuoteLead();"),
+  'Do not count mere form starts, unresolved copy delivery, or legacy ambiguous outcomes as fully verified leads');
 assert.ok(mainJs.includes("typeof analytics.hasConsent !== 'function'"),
   'Analytics must stay consent-gated');
 

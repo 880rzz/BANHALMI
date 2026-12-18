@@ -9,11 +9,17 @@ for (const [plan,quote,portal] of routes) for (const width of [320,390,1440]) {
   test(plan + ' ' + width, async ({page}) => {
     await page.setViewportSize({width,height:900});
     let sends = 0, mode = 'ok';
+    const locale = plan.startsWith('/hu/') ? 'hu' : plan.startsWith('/de-at/') ? 'de-AT' : 'en';
+    const contact = { en:'/contact/#contact-form', hu:'/hu/kapcsolat/#kapcsolatfelveteli-urlap', 'de-AT':'/de-at/kontakt/#kontaktformular' }[locale];
     await page.route(/banhalmi-form-gateway.*\/api\/banhalmi-form/, async r => {
       if (r.request().method()==='GET') return r.fulfill({json:{turnstile:{required:false,action:'banhalmi_form'}}});
       sends++;
       const payload = r.request().postDataJSON();
+      expect(payload.language).toBe(locale);
+      expect(new URL(payload.pageUrl).pathname).toBe(plan);
       expect(payload.formType).toBe('contact');
+      const labels = { en:'Retouched images per person', hu:'Retusált képek személyenként', 'de-AT':'Retuschierte Bilder pro Person' };
+      expect(payload.message).toContain(labels[locale] + ': 1');
       expect(payload.sendCopy).toBe(true);
       expect(payload.privacyAcknowledged).toBe(true);
       expect(payload.message).toMatch(/Example Vienna GmbH/);
@@ -35,6 +41,9 @@ for (const [plan,quote,portal] of routes) for (const width of [320,390,1440]) {
       await page.locator('#people').fill('6');
       await page.locator('#images').fill('3');
       await expect(page.locator('[data-total="compare"]')).toHaveText(/1[ ,.\u00a0]?008/);
+      await page.locator('#images').clear();
+      await expect(page.locator('[data-total="compare"]')).toHaveText(/660/);
+      await expect(page.locator('#images')).toHaveAttribute('placeholder','1');
       await expect(page.locator('[data-total="total"]')).toHaveText(/1[ ,.\u00a0]?950/);
       await expect(page.locator('[data-total="commit"]')).toHaveText(/5[ ,.\u00a0]?850/);
       await page.locator('#company').fill('Example Vienna GmbH');
@@ -48,13 +57,18 @@ for (const [plan,quote,portal] of routes) for (const width of [320,390,1440]) {
     const [download] = await Promise.all([page.waitForEvent('download'),page.locator('[data-plan-download]').click()]);
     expect(download.suggestedFilename()).toBe('BANHALMI-draft.txt');
     const form = page.locator('form[data-monthly-plan]');
+    const fallback = form.locator('[data-plan-fallback] a');
+    await expect(fallback).toBeHidden();
     mode='fail';
     await form.locator('button[type="submit"]').click();
     await expect(form.locator('[data-plan-note]')).toHaveText(await form.getAttribute('data-copy-fail'));
     await expect(page.locator('#email')).toHaveValue('qa@example.invalid');
+    await expect(fallback).toBeVisible();
+    await expect(fallback).toHaveAttribute('href',contact);
     mode='ok';
     await form.locator('button[type="submit"]').click();
     await expect(form.locator('[data-plan-note]')).toHaveText(await form.getAttribute('data-copy-received'));
+    await expect(fallback).toBeHidden();
     expect(sends).toBe(2);
   });
 }

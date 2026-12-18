@@ -320,7 +320,7 @@ window.BANHALMI_CONFIG = Object.assign({}, window.BANHALMI_CONFIG || {}, {
   else init();
 })();
 
-/* Guided quote state contract: start from zero and clear only after both deliveries are verified. */
+/* Guided quote state contract: clear and rotate the key only after the team receipt is verified. */
 (function hardenGuidedQuoteState(){
   'use strict';
   var nativeFetch = window.fetch;
@@ -368,11 +368,9 @@ window.BANHALMI_CONFIG = Object.assign({}, window.BANHALMI_CONFIG || {}, {
     submitActions.insertAdjacentElement('afterend', actions);
   }
 
-  function markDeliveryState(data){
-    var verified = !!(data && data.ok === true && data.adminEmailSent === true && data.customerEmailSent === true && data.unverified !== true);
-    quoteForms().forEach(function(form){
-      form.dataset.deliveryVerified = verified ? 'true' : 'false';
-    });
+  function markDeliveryState(form, data){
+    var verified = !!(data && data.ok === true && data.adminEmailSent === true && data.unverified !== true);
+    form.dataset.deliveryVerified = verified ? 'true' : 'false';
   }
 
   if(nativeFetch && !window.__BANHALMI_QUOTE_DELIVERY_FETCH_GUARD__){
@@ -380,12 +378,13 @@ window.BANHALMI_CONFIG = Object.assign({}, window.BANHALMI_CONFIG || {}, {
     window.fetch = function(input, init){
       var requestUrl = typeof input === 'string' ? input : (input && input.url) || '';
       var requestInit = init;
-      if(String(requestUrl).indexOf('/api/banhalmi-form') !== -1 && init && typeof init.body === 'string'){
+      var quoteForm;
+      if(String(requestUrl).indexOf('/api/banhalmi-form') !== -1 && init && init.method === 'POST' && typeof init.body === 'string'){
         try{
           var payload = JSON.parse(init.body);
-          var form = quoteForms()[0];
-          if(form){
-            var submissionKey = ensureSubmissionKey(form, false);
+          quoteForm = payload.formType === 'quote' ? quoteForms()[0] : null;
+          if(quoteForm){
+            var submissionKey = ensureSubmissionKey(quoteForm, false);
             payload.submission_key = payload.submission_key || submissionKey;
             payload.submissionKey = payload.submissionKey || submissionKey;
             requestInit = Object.assign({}, init, {body:JSON.stringify(payload)});
@@ -393,14 +392,14 @@ window.BANHALMI_CONFIG = Object.assign({}, window.BANHALMI_CONFIG || {}, {
         }catch(e){}
       }
       return nativeFetch.call(this, input, requestInit).then(function(response){
-        if(String(requestUrl).indexOf('/api/banhalmi-form') === -1) return response;
+        if(!quoteForm) return response;
         return response.clone().text().then(function(text){
           var data = {};
           try { data = text ? JSON.parse(text) : {}; } catch(e) {}
-          markDeliveryState(response.ok ? data : null);
+          markDeliveryState(quoteForm, response.ok ? data : null);
           return response;
         }).catch(function(){
-          markDeliveryState(null);
+          markDeliveryState(quoteForm, null);
           return response;
         });
       });

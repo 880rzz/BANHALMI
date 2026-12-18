@@ -26,7 +26,7 @@
 
 <script defer src="/assets/js/site-config.js?v=20261209-turnstile-v1"></script>
 <script defer src="/assets/js/form-turnstile.js?v=20261211-startup-recovery"></script>
-<script defer src="/assets/js/monthly-photography.js?v=1"></script>
+<script defer src="/assets/js/monthly-photography.js?v=1-image-minimum-delivery-fallback"></script>
 </head>
 <body class="retainer-order-page monthly-photography">
 <header class="site-header"><div class="wrap"><nav aria-label="Main navigation" class="nav">
@@ -46,7 +46,7 @@
 <dl class="plan-results" aria-live="polite"><div><dt>Monthly plan (gross)</dt><dd data-total="total">–</dd></div><div><dt>Net per month</dt><dd data-total="net">–</dd></div><div><dt>VAT per month (20%)</dt><dd data-total="tax">–</dd></div><div><dt>Total for selected term (gross)</dt><dd data-total="commit">–</dd></div></dl><p><a class="btn-link" href="/contact/">Is the assignment outside Vienna? Ask for an individual quote.</a></p>
 </section>
 <section class="ro-card ro-notes"><h2>Compare with one-off photography</h2><p>Enter a typical month to compare indicative one-off prices. This is not a like-for-like comparison of hours or deliverables; licensing, production or a fixed delivery deadline can change the price.</p>
-<div class="ro-field"><label for="people">People in one group portrait session</label><input id="people" name="people" type="number" min="0" max="200" value="0" step="1"></div><div class="ro-field"><label for="images">Retouched images per person</label><input id="images" name="images" type="number" min="1" max="20" value="1" step="1"></div><div class="ro-field"><label for="events">One-hour C-level events</label><input id="events" name="events" type="number" min="0" max="20" value="0" step="1"></div><div class="ro-field"><label for="brand">One-hour brand sessions (also for social/editorial use)</label><input id="brand" name="brand" type="number" min="0" max="20" value="0" step="1"></div><div class="ro-field"><label for="art">One-hour art sessions</label><input id="art" name="art" type="number" min="0" max="20" value="0" step="1"></div>
+<div class="ro-field"><label for="people">People in one group portrait session</label><input id="people" name="people" type="number" min="0" max="200" value="0" step="1"></div><div class="ro-field"><label for="images">Retouched images per person</label><input id="images" name="images" type="number" min="1" max="20" value="1" step="1" placeholder="1"></div><div class="ro-field"><label for="events">One-hour C-level events</label><input id="events" name="events" type="number" min="0" max="20" value="0" step="1"></div><div class="ro-field"><label for="brand">One-hour brand sessions (also for social/editorial use)</label><input id="brand" name="brand" type="number" min="0" max="20" value="0" step="1"></div><div class="ro-field"><label for="art">One-hour art sessions</label><input id="art" name="art" type="number" min="0" max="20" value="0" step="1"></div>
 <p class="plan-comparison"><strong>One-off reference, gross per month: <output data-total="compare" aria-live="polite">–</output></strong></p>
 </section>
 </div>
@@ -61,6 +61,7 @@
 <button class="ro-button" type="submit" disabled>Send enquiry and email me a copy</button>
 <button class="ro-quiet plan-download" data-plan-download data-draft-label="Preliminary draft, not signed" type="button" disabled>Download non-binding draft</button>
 <p data-plan-note role="status" aria-live="polite" tabindex="-1"></p>
+<p data-plan-fallback hidden><a class="btn btn-secondary" href="/contact/#contact-form">Open the contact form</a></p>
 <noscript><p>Online submission requires JavaScript. You can also use the contact page. <a class="" href="/contact/">Contact</a></p></noscript>
 </section>
 </form>

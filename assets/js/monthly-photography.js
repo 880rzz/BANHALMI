@@ -5,11 +5,13 @@
   const fields = form.elements;
   const button = form.querySelector('[type=submit]');
   const note = form.querySelector('[data-plan-note]');
+  const fallback = form.querySelector('[data-plan-fallback]');
   const currency = new Intl.NumberFormat(form.dataset.lang, {style:'currency',currency:'EUR'});
   const euros = amount => currency.format(amount);
   const number = name => {
     const field = fields[name];
-    const value = Number(field.value);
+    // A blank portrait image count keeps the displayed minimum of one; other optional counts default to zero.
+    const value = name === 'images' && field.value === '' ? 1 : Number(field.value);
     return field.validity.valid && Number.isInteger(value) ? value : null;
   };
   let prices = null;
@@ -68,9 +70,12 @@
   // This form requests a proposal only. Browser amounts never authorise, book or bill anything.
   const endpoint = window.BANHALMI_CONFIG?.formEndpoint;
   const verification = window.BANHALMI_FORM_VERIFICATION;
-  if (!endpoint || !verification) return;
+  function show(state) {
+    note.textContent = form.dataset['copy'+state];
+    if (fallback) fallback.hidden = state !== 'Fail';
+  }
+  if (!endpoint || !verification) { show('Fail'); return; }
   button.disabled = false;
-  function show(state) { note.textContent = form.dataset['copy'+state]; }
   function label(name) {
     const field = fields[name];
     return (field.labels?.[0]?.textContent || name).trim();
@@ -78,7 +83,8 @@
   function draftLines(figures) {
     const lines = ['company','address','vat','name','membership','hours','term',...names,'notes'].map(key=>{
       const field = fields[key];
-      const value = field.tagName === 'SELECT' ? field.selectedOptions[0]?.textContent : field.value.trim();
+      const rawValue = field.tagName === 'SELECT' ? field.selectedOptions[0]?.textContent : field.value.trim();
+      const value = key === 'images' && !rawValue && number('people') > 0 ? '1' : rawValue;
       return value ? label(key) + ': ' + value : '';
     }).filter(Boolean);
     for(const [key,value] of Object.entries({total:figures.gross,net:figures.net,tax:figures.tax,commit:figures.commit,compare:figures.compare})) {
