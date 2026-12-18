@@ -1813,4 +1813,25 @@
     <xhtml:link rel="alternate" hreflang="hu-HU" href="https://www.banhalmiphotography.com/hu/szolgaltatasok-2027/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.banhalmiphotography.com/services-2027/"/>
   </url>
+  <url>
+    <loc>https://www.banhalmiphotography.com/monthly-photography/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.banhalmiphotography.com/monthly-photography/"/>
+    <xhtml:link rel="alternate" hreflang="hu-HU" href="https://www.banhalmiphotography.com/hu/havi-ceges-fotokeret/"/>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://www.banhalmiphotography.com/de-at/fotografie-monatskontingent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.banhalmiphotography.com/monthly-photography/"/>
+  </url>
+  <url>
+    <loc>https://www.banhalmiphotography.com/hu/havi-ceges-fotokeret/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.banhalmiphotography.com/monthly-photography/"/>
+    <xhtml:link rel="alternate" hreflang="hu-HU" href="https://www.banhalmiphotography.com/hu/havi-ceges-fotokeret/"/>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://www.banhalmiphotography.com/de-at/fotografie-monatskontingent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.banhalmiphotography.com/monthly-photography/"/>
+  </url>
+  <url>
+    <loc>https://www.banhalmiphotography.com/de-at/fotografie-monatskontingent/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.banhalmiphotography.com/monthly-photography/"/>
+    <xhtml:link rel="alternate" hreflang="hu-HU" href="https://www.banhalmiphotography.com/hu/havi-ceges-fotokeret/"/>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://www.banhalmiphotography.com/de-at/fotografie-monatskontingent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.banhalmiphotography.com/monthly-photography/"/>
+  </url>
 </urlset>

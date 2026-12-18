@@ -7,6 +7,8 @@ on:
       - 'assets/js/main.js'
       - 'assets/js/form-turnstile.js'
       - 'assets/js/quote-calculator.js'
+      - 'assets/js/monthly-photography.js'
+      - 'tests/monthly-photography.spec.mjs'
       - 'assets/css/site.css'
       - 'tests/quote-hardening.spec.mjs'
       - 'tests/quote-calculator.spec.mjs'
@@ -46,6 +48,6 @@ jobs:
       - name: Verify source analytics and privacy contracts
         run: npm test
       - name: Verify EN/HU/DE quote and contact mock responses without external emails
-        run: npx playwright test tests/quote-delivery-fail-closed.spec.mjs tests/contact-delivery-attribution.spec.mjs --workers=2
+        run: npx playwright test tests/quote-delivery-fail-closed.spec.mjs tests/contact-delivery-attribution.spec.mjs tests/monthly-photography.spec.mjs --workers=2
       - name: Verify direct portrait selection and description scale
         run: npx playwright test tests/quote-hardening.spec.mjs tests/quote-calculator.spec.mjs --grep 'direct portrait package|explicit tap on the already selected|a saved explicit portrait|quote description scale' --workers=2
