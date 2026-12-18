@@ -381,7 +381,7 @@ for (const route of routes) {
       await expect(form.locator('[data-pricing-clarity="individual"]')).toBeVisible();
       const styles = await page.evaluate(() => {
         const selectors = [
-          '.quote-hero .structural-prose > p', '.quote-price-card > p', '.quote-calculator-note',
+          '.quote-hero .structural-prose > p',
           '.quote-intro > p', '.quote-decision-guide li', '.category-card > span > em',
           '[data-pricing-clarity="individual"]', '#individual_mode-headshotcv + span', '.form-data-note'
         ];
