@@ -9262,3 +9262,42 @@ html body > .banhalmi-contact-dock .banhalmi-contact-primary .banhalmi-contact-a
   html body > .banhalmi-contact-dock .banhalmi-contact-sep{background:CanvasText;}
   html body > .banhalmi-contact-dock .banhalmi-contact-panel :is(.banhalmi-contact-close,.banhalmi-contact-action,.banhalmi-contact-studio):focus-visible{outline-color:Highlight;}
 }
+
+/* Rolling gross preview stays visible only within the monthly calculator. */
+html body.monthly-photography .plan-running-total{
+  position:sticky;
+  inset-block-start:calc(var(--header-h,64px) + 8px);
+  z-index:12;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.35rem 1rem;
+  padding:.65rem clamp(14px,2.4vw,27px);
+  margin-block-end:clamp(14px,2.2vw,24px);
+  min-block-size:48px;
+  background:#172a42;
+  color:#f4f6fb;
+  border:1px solid #495d76;
+  border-inline-start:2px solid #a68b51;
+  border-radius:9px;
+  line-height:1.35;
+}
+html body.monthly-photography .plan-running-total > span{font-size:.875rem;}
+html body.monthly-photography .plan-running-total > strong{
+  flex:none;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+html body.monthly-photography [data-monthly-plan] :is(input,select,textarea,button,summary){
+  scroll-margin-block-start:calc(var(--header-h,64px) + 76px);
+}
+@media (max-height:430px){
+  html body.monthly-photography .plan-running-total{position:static;}
+}
+@media (forced-colors:active),print{
+  html body.monthly-photography .plan-running-total{
+    background:Canvas;
+    color:CanvasText;
+    border-color:CanvasText;
+  }
+}
