@@ -1517,11 +1517,12 @@
 
 
 /* BANHALMI-EXTERNAL-LINK-ARROW-V2-20261016
-   Only off-site HTTP(S) text links receive a decorative glyph. In-site
+   Only off-site HTTP(S) text links receive a decorative SVG arrow. In-site
    language routes, anchors, actions and image links stay clean; screen
    readers retain the unmodified human-readable label. */
 (function(){
   "use strict";
+  var svgNS="http://www.w3.org/2000/svg";
   function canonicalHost(host){
     return String(host||"").toLowerCase().replace(/^www\./,"");
   }
@@ -1541,14 +1542,14 @@
       // Booking and News open external pages; WhatsApp and other dock actions stay arrow-free.
       return !['booking','news'].includes(a.getAttribute('data-contact-role'));
     }
-    return !!a.querySelector("img,picture,svg,video");
+    return !!a.querySelector("img,picture,svg:not(.banhalmi-link-arrow),video");
   }
   function decorative(a){
     return a.querySelector(".banhalmi-link-arrow");
   }
-  function glyphHost(a){
+  function arrowHost(a){
     // Flex-column cards (.archive-card, .partner-card) own .more / .partner-name
-    // as the trailing label. Appending the glyph as a sibling of that label turns
+    // as the trailing label. Appending the arrow as a sibling of that label turns
     // it into its own flex row; keep it inside the label host instead.
     return a.querySelector(":scope > .more, :scope > .partner-name") || a;
   }
@@ -1561,23 +1562,23 @@
     }
     return last;
   }
-  function removeLiteralArrow(a){
+  function removeLiteralArrow(a,isExternalText){
     var last=lastTextNode(a);
     if(!last) return;
-    // Strip trailing decorative marks (↗ and ›) so the decorator owns one glyph.
-    if(/[\u2197\u203A]\s*$/.test(last.nodeValue)){
-      last.nodeValue=last.nodeValue.replace(/\s*[\u2197\u203A]\s*$/,"").replace(/\s+$/,"");
-    }
+    // Existing internal chevrons retain their legacy cleanup; a plain right
+    // arrow can be meaningful internally, so replace it only on external text.
+    var trailing=isExternalText?/\s*[\u2197\u203A\u2192]\s*$/:/\s*[\u2197\u203A]\s*$/;
+    last.nodeValue=last.nodeValue.replace(trailing,"");
   }
-  function glueGlyph(host,glyph){
+  function glueArrow(host,arrow){
     var last=lastTextNode(host);
     if(last){
       last.nodeValue=last.nodeValue.replace(/\s+$/,"")+"\u00A0";
-      if(last.parentNode===host) host.appendChild(glyph);
-      else last.parentNode.insertBefore(glyph,last.nextSibling);
+      if(last.parentNode===host) host.appendChild(arrow);
+      else last.parentNode.insertBefore(arrow,last.nextSibling);
       return;
     }
-    host.appendChild(glyph);
+    host.appendChild(arrow);
   }
   function normalize(a){
     var qualifies=external(a)&&!actionOrMedia(a);
@@ -1599,12 +1600,21 @@
       a.setAttribute("data-banhalmi-link-arrow","");
       return;
     }
-    removeLiteralArrow(a);
-    var glyph=document.createElement("span");
-    glyph.className="banhalmi-link-arrow";
-    glyph.setAttribute("aria-hidden","true");
-    glyph.textContent="\u2197";
-    glueGlyph(glyphHost(a),glyph);
+    removeLiteralArrow(a,true);
+    var arrow=document.createElementNS(svgNS,"svg");
+    arrow.setAttribute("class","banhalmi-link-arrow");
+    arrow.setAttribute("aria-hidden","true");
+    arrow.setAttribute("focusable","false");
+    arrow.setAttribute("viewBox","0 0 16 16");
+    arrow.setAttribute("fill","none");
+    var path=document.createElementNS(svgNS,"path");
+    path.setAttribute("d","M3 13 13 3M5.5 3H13v7.5");
+    path.setAttribute("stroke","currentColor");
+    path.setAttribute("stroke-width","1.6");
+    path.setAttribute("stroke-linecap","round");
+    path.setAttribute("stroke-linejoin","round");
+    arrow.appendChild(path);
+    glueArrow(arrowHost(a),arrow);
     a.setAttribute("data-banhalmi-link-arrow","");
   }
   function decorate(root){

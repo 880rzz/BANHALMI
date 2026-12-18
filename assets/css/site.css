@@ -270,6 +270,17 @@ main>section{padding:72px 0;}
 .field textarea{min-height:130px;resize:vertical;}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
 @media (max-width:560px){.grid-2{grid-template-columns:1fr;}}
+/* Date inputs have an intrinsic picker width; size this pair from the form's
+   own track, not the viewport. A full label and native control fit in 12rem. */
+html body main .availability-block .availability-row{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));
+}
+html body main .availability-row > .field,
+html body main .availability-row :is(input[type="date"],select){
+  min-inline-size:0;
+  max-inline-size:100%;
+}
+html body main .availability-row :is(input[type="date"],select){min-block-size:44px}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:0.92rem;color:var(--muted);}
 .consent input{width:auto;margin-top:4px;}
 
@@ -304,12 +315,20 @@ main>section{padding:72px 0;}
 .cookie{
   position:fixed;bottom:18px;left:18px;right:18px;max-width:460px;margin:0 auto;
   background:var(--white);border:1px solid var(--line);border-radius:14px;
-  box-shadow:0 12px 40px rgba(22,32,58,0.16);padding:20px 22px;z-index:90;display:none;
+  box-shadow:0 12px 40px rgba(22,32,58,0.16);padding:16px 18px;z-index:90;display:none;
 }
 .cookie.show{display:block;}
-.cookie p{font-size:0.9rem;color:var(--graphite);margin:0 0 14px;}
-.cookie-actions{display:flex;gap:10px;}
-.cookie .btn{padding:9px 18px;}
+.cookie p{font-size:.875rem;line-height:1.45;color:var(--graphite);margin:0 0 10px;}
+.cookie-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.cookie .btn{width:100%;min-width:0;min-height:44px;padding:8px;font-size:.875rem;line-height:1.3;text-align:center;white-space:normal;}
+@media (max-width:480px){
+  .cookie{left:10px;right:10px;padding:12px;}
+}
+@media (min-width:568px) and (max-width:899px) and (max-height:460px) and (orientation:landscape){
+  .cookie{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));max-width:740px;padding:10px 12px;}
+  .cookie.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.8fr);align-items:center;gap:12px;}
+  .cookie p{margin:0;}
+}
 
 /* ---------- Reveal ---------- */
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
@@ -384,9 +403,6 @@ main>section{padding:72px 0;}
   .wrap{padding:0 20px;}
   .hero{padding:72px 0 52px;}
   main>section{padding:56px 0;}
-  .cookie{left:10px;right:10px;bottom:10px;}
-  .cookie-actions{flex-direction:column;}
-  .cookie .btn{width:100%;text-align:center;}
 }
 
 /* Pricing & Brief Builder */
@@ -1883,10 +1899,9 @@ main a.editorial-inline-link:hover{
 .privacy-table{width:100%;border-collapse:collapse;min-width:780px;}
 .privacy-table th,.privacy-table td{text-align:left;vertical-align:top;padding:14px;border-bottom:1px solid var(--line,#ddd);font-size:.92rem;line-height:1.45;}
 .privacy-table th{font-weight:650;}
-@media (max-width:720px){.entity-facts{grid-template-columns:1fr}.entity-facts dt{padding-bottom:4px;border-bottom:0}.entity-facts dd{padding-top:0}.cookie-actions{gap:8px}}
+@media (max-width:720px){.entity-facts{grid-template-columns:1fr}.entity-facts dt{padding-bottom:4px;border-bottom:0}.entity-facts dd{padding-top:0}}
 
 /* Social profile footer — text links only; no third-party embeds or tracking. */
-[data-social-footer] a[target="_blank"]::after{content:" ↗";font-size:.72em;opacity:.55;}
 [data-social-footer] a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px;}
 
 /* Official positioning line and location context */
@@ -2308,7 +2323,6 @@ main>section{padding:clamp(64px,7.5vw,104px) 0;}
   h1,.hero.hero-image-first h1{font-size:2.12rem;}
   .btn{width:100%;text-align:center;}
   .btn-link{justify-content:center;min-height:44px;}
-  .cookie-actions{flex-direction:column;}
 }
 @media print{
   main > section{content-visibility:visible;contain:none;}
@@ -3269,9 +3283,10 @@ body>main,#main{flex:1 0 auto;width:100%;min-width:0}
 body>.site-footer,.site-footer{flex:0 0 auto;width:100%}
 .trust-proof .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;row-gap:24px}
 .trust-proof .grid-3>.card{margin:0;border-radius:12px}
-@media(max-width:760px){.trust-proof .grid-3{grid-template-columns:1fr;gap:16px;row-gap:16px}}
-/* Keep trust-proof cell spacing inside the 16–24 card-gap contract, preferring 24. */
+/* Keep the 16–24px card gap, with columns based on the reading rail.
+   Reference cards collapse before padding leaves prose in a narrow strip. */
 html body main .trust-proof .grid-3{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));
   gap:24px;
   column-gap:24px;
   row-gap:24px;
@@ -3765,7 +3780,7 @@ html body a.nav-cta::after{font-size:var(--action-label-size);font-weight:500;li
 
 /* === INLINE SOURCE requestaquote/index.html / bd71492e6e27 === */
 /* Quote flow simplification — keep pricing logic intact, reduce visible decision noise. */
-@media (min-width: 900px){
+@media (min-width: 1081px){
   .smart-quote-layout{grid-template-columns:minmax(260px,.72fr) minmax(0,1.48fr);gap:clamp(30px,5vw,72px);align-items:start}
   .quote-intro{position:sticky;top:96px;align-self:start}
 }
@@ -4177,9 +4192,13 @@ html body .quote-deep-details .pricing-licensing-clarity .section-head{margin-bo
 html body .quote-deep-details .pricing-licensing-clarity .card-grid{margin:0 0 clamp(34px,4vw,48px);row-gap:clamp(18px,2.2vw,26px);column-gap:clamp(18px,2.2vw,26px);}
 html body .quote-deep-details>section.quote-legal-bridge{margin-top:0;padding-top:clamp(42px,4.8vw,64px);padding-bottom:clamp(42px,4.8vw,64px);border-top:1px solid var(--line);}
 @media(min-width:769px){
+  html body .smart-quote-layout .quote-summary-card{padding-inline:20px;}
+}
+/* Preserve the tablet's single reading rail. The two desktop rails require
+   room for the intro as well as readable native controls in the quote form. */
+@media(min-width:1081px){
   html body main .smart-quote-layout{grid-template-columns:minmax(380px,.78fr) minmax(0,1.22fr);}
   html body main .smart-quote-layout>.quote-intro{max-width:380px;}
-  html body .smart-quote-layout .quote-summary-card{padding-inline:20px;}
 }
 
 /* Executive footer: one operational hierarchy, not a loose collection of
@@ -6470,7 +6489,7 @@ html body .site-footer .banhalmi-ecosystem a+a::before{
 @media (max-width:720px){
   html body .site-footer>.wrap{
     min-inline-size:0;
-    padding:24px var(--apple-gutter) 16px;
+    padding:22px var(--apple-gutter) 16px;
   }
   html body .site-footer .footer-grid{
     grid-template-columns:minmax(0,1fr);
@@ -6478,7 +6497,7 @@ html body .site-footer .banhalmi-ecosystem a+a::before{
     grid-auto-flow:row;
     grid-auto-rows:auto;
     column-gap:0;
-    row-gap:12px;
+    row-gap:6px;
     inline-size:100%;
     max-inline-size:100%;
     min-inline-size:0;
@@ -6496,6 +6515,11 @@ html body .site-footer .banhalmi-ecosystem a+a::before{
     min-inline-size:0;
     justify-self:stretch;
   }
+  html body .site-footer .footer-brand-col{margin-block-end:6px;}
+  html body .site-footer .brand{margin-block-end:10px;}
+  html body .site-footer .footer-wko-profile{margin-block-start:10px;}
+  html body .site-footer .footer-grid>div:has(.footer-contact-list),
+  html body .site-footer .footer-grid>div:has(.footer-legal-list){margin-block-start:16px;}
   html body .site-footer .footer-entity{
     inline-size:100%;
     max-inline-size:none;
@@ -6513,14 +6537,15 @@ html body .site-footer .banhalmi-ecosystem a+a::before{
   }
   html body .site-footer .footer-contact-list .footer-location,
   html body .site-footer .footer-contact-list .footer-location+.footer-location{
-    padding:10px 0;
+    padding:8px 0;
+    margin-block-end:0;
     border-left:0;
     border-bottom:1px solid rgba(255,255,255,.12);
   }
   html body .site-footer .footer-contact-actions{gap:6px 16px;inline-size:100%;}
   html body .site-footer .footer-legal-list{inline-size:100%;}
-  html body .site-footer .footer-legal-list li{grid-template-columns:68px minmax(0,1fr);}
-  html body .site-footer .footer-bottom{grid-template-columns:minmax(0,1fr);inline-size:100%;}
+  html body .site-footer .footer-legal-list li{grid-template-columns:68px minmax(0,1fr);margin-block-end:4px;}
+  html body .site-footer .footer-bottom{grid-template-columns:minmax(0,1fr);inline-size:100%;gap:8px;margin-block-start:18px;padding-block-start:14px;}
   html body .site-footer .banhalmi-ecosystem{grid-template-columns:minmax(0,1fr);padding-inline:18px;}
   html body .site-footer .banhalmi-ecosystem a{justify-content:flex-start;text-align:left;}
   html body .site-footer .banhalmi-ecosystem a+a::before{left:0;right:0;top:0;bottom:auto;width:auto;height:1px;}
@@ -6635,31 +6660,42 @@ html body .sr-only{
 
 
 /* GLOBAL-TEXT-LINK-ARROW-V2-20261101
-   Mirrors the footer LinkedIn ↗ treatment without changing accessible link names.
-   The glyph must stay glued to the final word: never as a flex-column sibling of
-   .more / .partner-name, and never free to wrap after a breakable space. */
+   A small SVG replaces the decorative font glyph. Keep it with the last word
+   and within the trailing text label of flex-column cards. */
 html body a[data-banhalmi-link-arrow]::after{content:none;display:none;}
 html body a[data-banhalmi-link-arrow]{
   overflow-wrap:normal;
   word-break:normal;
 }
+html body a[href][data-banhalmi-link-arrow]:not(.banhalmi-contact-action),
+html body :is(main,#main,.site-header,.site-footer,#bn-mega-menu) a[href][data-banhalmi-link-arrow]:not(.banhalmi-contact-action){
+  font-style:italic;
+  /* Scoped to runtime-classified external text: override legacy prose and menu states. */
+  text-decoration-line:none;
+}
+html body a[href][data-banhalmi-link-arrow]:not(.banhalmi-contact-action):focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
 html body a[data-banhalmi-link-arrow] .banhalmi-link-arrow{
-  display:inline;
-  margin-inline-start:0;
-  font-size:.72em;
-  line-height:1;
-  font-weight:inherit;
-  opacity:.55;
-  vertical-align:.12em;
-  text-decoration:none;
-  transform:none;
-  white-space:nowrap;
+  display:inline-block;
+  inline-size:.72em;
+  block-size:.72em;
+  flex:none;
+  margin-inline-start:.04em;
+  vertical-align:.02em;
+  opacity:.75;
+  pointer-events:none;
 }
 html body a[data-banhalmi-link-arrow] :is(.more,.partner-name):has(> .banhalmi-link-arrow){
   white-space:nowrap;
 }
 html body a[data-banhalmi-link-arrow]:hover .banhalmi-link-arrow,
-html body a[data-banhalmi-link-arrow]:focus-visible .banhalmi-link-arrow{opacity:.9;}
+html body a[data-banhalmi-link-arrow]:focus-visible .banhalmi-link-arrow{opacity:1;}
+@media (forced-colors:active){
+  html body a[data-banhalmi-link-arrow] .banhalmi-link-arrow{opacity:1;}
+  html body a[href][data-banhalmi-link-arrow]:not(.banhalmi-contact-action):focus-visible{outline-color:Highlight;}
+}
 /* The relocated pricing disclosure is the final content block; do not reserve
    the generic below-fold intrinsic height after its collapsed state. */
 html body main>.service-pricing-section--end{
@@ -6804,17 +6840,10 @@ html body main .service-gallery-section .service-lower-gallery-grid{margin-top:0
 }
 
 
-/* Expanded service process cards need a full reading measure at tablet widths.
-   Their two-column layout inside the disclosure constrains long copy to ~242px. */
-@media (min-width:561px){
-  html body main details.service-deep-dive .service-process-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-}
-@media (min-width:769px) and (max-width:1100px){
-  html body main details.service-deep-dive :is(.service-process-grid,.strategy-process-grid){
-    grid-template-columns:minmax(0,1fr);
-  }
+/* Let expanded process cards take as many columns as their own reading
+   rail can support; a fixed range misses both narrow and desktop disclosures. */
+html body main details.service-deep-dive :is(.service-process-grid,.strategy-process-grid){
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));
 }
 
 /* Clear quote entry: the four starting routes are visible before the optional calculator. */
@@ -7379,8 +7408,8 @@ html body main .contact-profile-contact :is(a,button[data-contact-reveal]){
   color:inherit;
   text-decoration:none;
 }
-html body main .contact-profile-contact :is(a,button[data-contact-reveal]):hover strong,
-html body main .contact-profile-contact :is(a,button[data-contact-reveal]):focus-visible strong{
+html body main .contact-profile-contact :is(a:not([data-banhalmi-link-arrow]),button[data-contact-reveal]):hover strong,
+html body main .contact-profile-contact :is(a:not([data-banhalmi-link-arrow]),button[data-contact-reveal]):focus-visible strong{
   color:var(--navy);
   text-decoration:underline;
   text-underline-offset:.16em;
@@ -7543,11 +7572,11 @@ main :is(.event-reading-fold,.service-reading-fold)[open]>summary::after{transfo
 
 /* Editorial body scale: meaning comes from weight and a rule, not display-size text.
    One end-of-sheet policy covers every existing page family and locale. */
-:root{--bn-editorial-text-size:1.0625rem;--bn-editorial-rule:#a48632}
+:root{--bn-editorial-text-size:1.0625rem;--bn-editorial-heading-size:1rem;--bn-editorial-rule:#a48632}
 html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6,blockquote,.lead,.lede,.compact-lead,.fp-decision-lead,.service-context-lead):not(.next-step-selector .card:first-child h3),
 html body main[data-homepage-redesign] #services :is(.section-head h2,.card h3){
   font-family:var(--font,system-ui,sans-serif);
-  font-size:var(--bn-editorial-text-size);
+  font-size:var(--bn-editorial-heading-size);
   font-weight:700;
   letter-spacing:normal;
   line-height:1.55;
@@ -7555,13 +7584,45 @@ html body main[data-homepage-redesign] #services :is(.section-head h2,.card h3){
   background:none;
   -webkit-text-fill-color:currentColor;
   color:inherit;
-  border-inline-start:2px solid var(--bn-editorial-rule);
-  padding-inline-start:.72em;
+  border-inline-start:0;
+  padding-inline-start:0;
+  position:relative;
   box-sizing:border-box;
+}
+/* Set the gold mark in the gutter, not in the typography measure. */
+html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6,blockquote,.lead,.lede,.compact-lead,.fp-decision-lead,.service-context-lead):not(.next-step-selector .card:first-child h3)::before,
+html body main[data-homepage-redesign] #services :is(.section-head h2,.card h3)::before,
+html body .next-step-selector .card:first-child h3::before{
+  content:"";
+  position:absolute;
+  inset-inline-start:-.625rem;
+  inset-block:.22rem;
+  inline-size:2px;
+  background-color:var(--bn-editorial-rule);
+  pointer-events:none;
+}
+html body .next-step-selector .card:first-child h3{position:relative;}
+/* Unwrapped project panels share one column at every width, including
+   the links. A separately centered heading would drift on large screens. */
+html body :is(main,#main) details.project-framework-drawer .project-framework-content > section.section-band > :is(h2,p,.service-framework-links){
+  width:min(100%,var(--apple-page-max));
+  max-width:var(--apple-page-max);
+  margin-inline:auto;
+  padding-inline:var(--apple-gutter);
+}
+html body :is(main,#main) details.project-framework-drawer.service-framework-compact .project-framework-content > section.section-band > h2::before{
+  inset-inline-start:calc(var(--apple-gutter) - .625rem);
+}
+/* Keep the editorial hierarchy in weight and whitespace rather than scale.
+   Lead paragraphs retain their original reading size. */
+html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6):not(.next-step-selector .card:first-child h3),
+html body main[data-homepage-redesign] #services :is(.section-head h2,.card h3){
+  line-height:1.46;
 }
 html body :is(main,#main) h1,
 html body main[data-homepage-redesign] .hero-copy-only h1{
   max-inline-size:min(100%,65ch);
+  font-weight:720;
 }
 html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6) :is(.title-accent,.semantic-emphasis,.bn-heading-accent){
   font-size:inherit;
@@ -7574,6 +7635,7 @@ html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6) :is(.title-accent,.semantic-emp
 /* Introductory copy and pull quotes are prose, not headings. Keep the
    editorial rule and scale, with emphasis only on inline keywords. */
 html body :is(main,#main) :is(blockquote,.lead,.lede,.compact-lead,.fp-decision-lead,.service-context-lead):not(.next-step-selector .card:first-child h3):where(:not(h1,h2,h3,h4,h5,h6)){
+  font-size:var(--bn-editorial-text-size);
   font-weight:400;
 }
 html body :is(main,#main) blockquote > p{font:inherit}
@@ -7581,12 +7643,10 @@ html body :is(main,#main) :is(p,blockquote,.lead,.lede,.compact-lead,.fp-decisio
 /* Proof cards retain light surfaces on dark editorial sections. */
 html body :is(main,#main) .trust-proof[data-surface="dark"] .grid-3 > .card h3{color:#1d1d1f;}
 html body .next-step-selector .card:first-child h3::after{
-  font-size:var(--bn-editorial-text-size);
+  font-size:var(--bn-editorial-heading-size);
   font-weight:700;
   line-height:1.55;
   letter-spacing:normal;
-  border-inline-start:2px solid var(--bn-editorial-rule);
-  padding-inline-start:.72em;
 }
 
 /* The event photo starts at the title row; the actions stay inside the copy
@@ -7841,9 +7901,10 @@ html body main .contact-sidebar .contact-urgent-block{margin-block:0 16px}
 .contact-locations,.contact-optional{border-top:1px solid #d5d7db;border-bottom:1px solid #d5d7db;margin-block:12px}
 .contact-locations>summary,.contact-optional>summary{cursor:pointer;padding-block:10px;font-weight:650}
 .contact-optional-fields{padding-block:8px 12px;min-inline-size:0}
-.contact-location-list{display:grid;gap:10px}
+.contact-location-list{display:grid;gap:clamp(14px,2vw,20px)}
 .contact-location-list .location-card-linkable{padding-block-start:10px;border-top:1px solid #d5d7db}
-.contact-location-list h3,.contact-location-list p{margin-block:0 4px}
+.contact-location-list h3,.contact-location-list p{margin-block:0}
+.contact-location-list h3+p{margin-block-start:var(--bn-title-gap,.65rem)}
 .contact-location-list h3{font-size:1rem}
 .contact-sidebar .contact-profiles{margin-block:10px 0}
 @media (max-width:760px){html body main .contact-layout{grid-template-columns:minmax(0,1fr)}}
@@ -7992,14 +8053,14 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   --bn-paper-edge:#ded9ce;
   --bn-panel-gap:clamp(16px,2.1vw,30px);
   --bn-panel-inset:clamp(18px,2.5vw,36px);
-  --bn-card-etch:url("/assets/img/brand/editorial-card-contour.svg");
+  --bn-card-etch:url("/assets/img/brand/editorial-card-contour.svg?v=quiet-paper-v1");
   --bn-card-border:#ddd6c9;
   --bn-card-border-cool:#d3dbe1;
-  --bn-card-glow:linear-gradient(133deg,#fff 12%,#fdfbf7 62%,#f2ede4 100%);
-  --bn-card-glow-warm:linear-gradient(133deg,#fbf9f4 12%,#f8f5ed 62%,#eee7d9 100%);
-  --bn-card-glow-cool:linear-gradient(133deg,#f8fafb 12%,#f2f5f7 62%,#e6edf2 100%);
-  --bn-card-rule:linear-gradient(180deg,rgba(169,137,64,.55),rgba(169,137,64,0) 88%);
-  --bn-card-rule-cool:linear-gradient(180deg,rgba(100,125,147,.52),rgba(100,125,147,0) 88%);
+  --bn-card-glow:linear-gradient(135deg,#fff 18%,#fdfcf9 66%,#f7f4ee 100%);
+  --bn-card-glow-warm:linear-gradient(135deg,#fcfaf6 18%,#faf8f3 66%,#f5f0e7 100%);
+  --bn-card-glow-cool:linear-gradient(135deg,#fafbfc 18%,#f6f8f9 66%,#eff3f5 100%);
+  --bn-card-rule:linear-gradient(180deg,rgba(169,137,64,.36),rgba(169,137,64,0) 88%);
+  --bn-card-rule-cool:linear-gradient(180deg,rgba(100,125,147,.34),rgba(100,125,147,0) 88%);
 }
 
 /* An explicit section type matters more than a blind odd/even paint rule. */
@@ -8030,7 +8091,7 @@ html body main :is(.cards > .card,.card-grid > .card,.archive-cards > .archive-c
   background-image:var(--bn-card-etch),var(--bn-local-rule,var(--bn-card-rule)),
     var(--bn-local-glow,var(--bn-card-glow));
   background-position:right top,left top,center;
-  background-size:min(56%,230px) auto,2px min(100%,112px),100% 100%;
+  background-size:min(46%,200px) auto,1px min(100%,92px),100% 100%;
   background-repeat:no-repeat;
   border-color:var(--bn-local-border,var(--bn-card-border));
 }
@@ -8049,7 +8110,7 @@ html body main :is(.archive-cards > .archive-card,.contact-urgent-block,.trust-c
 }
 html body main :is(.quote-price-card,.plan-paths > div,.ro-card,
   .contact-form-panel,.contact-urgent-block,.partner-card,.trust-card):not([data-surface="dark"]){
-  box-shadow:0 1px 2px rgb(34 31 25 / .045),0 8px 26px rgb(34 31 25 / .035);
+  box-shadow:0 1px 2px rgb(34 31 25 / .035),0 5px 16px rgb(34 31 25 / .025);
 }
 html body main a:is(.card,.archive-card,.quote-price-card):not([data-surface="dark"]):is(:hover,:focus-visible){
   border-color:#a88b4d;
@@ -8174,7 +8235,7 @@ html body main :where(.prose,.structural-prose,.about-longform,.section-head,.ca
    geometry, touch targets, consent controls or legal/contact links. */
 html body .site-footer{
   background-color:#202530;
-  background-image:var(--bn-card-etch),linear-gradient(124deg,#1d222b 8%,#262a33 59%,#333037 100%);
+  background-image:var(--bn-card-etch),linear-gradient(126deg,#20242c 8%,#242830 62%,#2b2b30 100%);
   background-repeat:no-repeat;
   background-position:right top,center;
   background-size:clamp(155px,26vw,420px) auto,100% 100%;
@@ -8186,7 +8247,7 @@ html body .site-footer .footer-grid > details.footer-accordion{
 }
 html body .site-footer .banhalmi-ecosystem{
   background-color:#252a33;
-  background-image:linear-gradient(130deg,#282e39,#343038);
+  background-image:linear-gradient(130deg,#292e37,#2d2e35);
   border-color:#4b4850;
 }
 @media (forced-colors:active){
@@ -8196,7 +8257,7 @@ html body .site-footer .banhalmi-ecosystem{
 /* The client portal uses its own compact footer and preserves its light theme. */
 html body.retainer-order-page .ro-footer{
   background-color:#f6f4ee;
-  background-image:var(--bn-card-etch),linear-gradient(124deg,#fcfbf8,#f2eee4);
+  background-image:var(--bn-card-etch),linear-gradient(124deg,#fcfbf8,#f7f3ed);
   background-repeat:no-repeat;
   background-position:right top,center;
   background-size:min(36%,190px) auto,100% 100%;

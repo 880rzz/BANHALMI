@@ -5,7 +5,9 @@ const routes=[
  '/portrait/','/hu/portre/','/de-at/portrait/',
  '/lifestyle/','/hu/brand/','/de-at/brand/',
  '/event-photography/','/hu/rendezvenyfotozas/','/de-at/eventfotografie/',
- '/fine-art/','/hu/muveszi-fotografia/','/de-at/fine-art/'
+ '/fine-art/','/hu/muveszi-fotografia/','/de-at/fine-art/',
+ '/contact/','/hu/kapcsolat/','/de-at/kontakt/',
+ '/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/'
 ];
 
 for(const route of routes){
@@ -23,21 +25,29 @@ for(const route of routes){
       && canonicalHost(url.hostname)!==local
       && canonicalHost(url.hostname)!=='banhalmiphotography.com';
     let excluded=a.matches('.brand,.footer-wko-profile,.btn,.btn-primary,.btn-secondary,.btn-ghost,.nav-cta,.banhalmi-contact-studio,[role="button"]')
-      || !!a.querySelector('img,picture,svg,video');
+      || !!a.querySelector('img,picture,svg:not(.banhalmi-link-arrow),video');
     if(a.matches('.banhalmi-contact-action')){
       // Booking and News open external pages; WhatsApp and other dock actions stay arrow-free.
       excluded=!['booking','news'].includes(a.getAttribute('data-contact-role'));
     }
     const text=(a.textContent||'').replace(/\u2197/g,'').trim();
     const expected=offsite&&!excluded&&!!text;
-    const glyphs=[...a.querySelectorAll('.banhalmi-link-arrow')];
+    const arrows=[...a.querySelectorAll('.banhalmi-link-arrow')];
     if(expected){
-      if(glyphs.length!==1||glyphs[0].getAttribute('aria-hidden')!=='true')
-        violations.push('external arrow: '+raw+' ('+glyphs.length+')');
+      if(arrows.length!==1||arrows[0].getAttribute('aria-hidden')!=='true')
+        violations.push('external arrow: '+raw+' ('+arrows.length+')');
+      const arrow=arrows[0];
+      if(arrow?.namespaceURI!=='http://www.w3.org/2000/svg'||!arrow.querySelector('path')||arrow.textContent)
+        violations.push('not a decorative SVG: '+raw);
+      if(!a.matches('.banhalmi-contact-action')){
+        const style=getComputedStyle(a);
+        if(style.fontStyle!=='italic'||style.textDecorationLine!=='none')
+          violations.push('external link styling: '+raw);
+      }
       const more=a.querySelector(':scope > .more, :scope > .partner-name');
-      if(more && !more.contains(glyphs[0]))
+      if(more && !more.contains(arrows[0]))
         violations.push('arrow left label host: '+raw);
-    }else if(glyphs.length||/↗\s*$/.test(a.textContent||'')){
+    }else if(arrows.length||/↗\s*$/.test(a.textContent||'')){
       violations.push('forbidden arrow: '+raw);
     }
    }
@@ -57,7 +67,10 @@ test('added links and URL changes preserve external-only arrows and accessible l
    '<a id="bn-absolute-int" href="https://www.banhalmiphotography.com/de-at/portrait/">Internal absolute</a>',
    '<a id="bn-external" href="https://example.org/guide">Outside ↗</a>',
    '<a id="bn-mail" href="mailto:test@example.org">Email ↗</a>',
-   '<a id="bn-external-button" class="btn" href="https://example.org/">Button ↗</a>'
+   '<a id="bn-external-button" class="btn" href="https://example.org/">Button ↗</a>',
+   '<a id="bn-external-media" href="https://example.org/"><svg aria-hidden="true"></svg>Media</a>',
+   '<a id="bn-ext-right" href="https://example.org/">Outside 2 →</a>',
+   '<a id="bn-int-right" href="/portrait/">Internal 2 →</a>'
   ].join('');
   document.body.appendChild(host);
  });
@@ -65,9 +78,20 @@ test('added links and URL changes preserve external-only arrows and accessible l
  await expect(page.locator('#bn-absolute-int .banhalmi-link-arrow')).toHaveCount(0);
  await expect(page.locator('#bn-mail .banhalmi-link-arrow')).toHaveCount(0);
  await expect(page.locator('#bn-external-button .banhalmi-link-arrow')).toHaveCount(0);
+ await expect(page.locator('#bn-external-media .banhalmi-link-arrow')).toHaveCount(0);
+ await expect(page.locator('#bn-ext-right')).toHaveAccessibleName('Outside 2');
+ await expect(page.locator('#bn-int-right')).toHaveAccessibleName('Internal 2 →');
+ await expect(page.locator('#bn-external')).toHaveCSS('font-style','italic');
+ await expect(page.locator('#bn-int')).not.toHaveCSS('font-style','italic');
+ await expect(page.locator('#bn-external-button')).not.toHaveCSS('font-style','italic');
+ await expect(page.locator('#bn-external svg.banhalmi-link-arrow path')).toHaveCount(1);
  await expect(page.locator('#bn-external .banhalmi-link-arrow')).toHaveCount(1);
  await expect(page.locator('#bn-external .banhalmi-link-arrow')).toHaveAttribute('aria-hidden','true');
  await expect(page.locator('#bn-external')).toHaveAccessibleName('Outside');
+ await page.keyboard.press('Tab');
+ await page.locator('#bn-external').focus();
+ await expect(page.locator('#bn-external')).toHaveCSS('outline-style','solid');
+ await expect(page.locator('#bn-external')).toHaveCSS('text-decoration-line','none');
  await page.locator('#bn-external').evaluate(a=>a.setAttribute('href','/portrait/'));
  await expect(page.locator('#bn-external .banhalmi-link-arrow')).toHaveCount(0);
  await page.locator('#bn-int').evaluate(a=>a.setAttribute('href','https://example.org/new'));
@@ -125,20 +149,20 @@ for(const route of ['/','/hu/','/de-at/']){
    await expect(arrow).toHaveCount(1);
    const metrics=await card.evaluate((el)=>{
     const label=el.querySelector(':scope > .more');
-    const glyph=label&&label.querySelector('.banhalmi-link-arrow');
-    if(!label||!glyph) return null;
+    const arrow=label&&label.querySelector('.banhalmi-link-arrow');
+    if(!label||!arrow) return null;
     const labelBox=label.getBoundingClientRect();
-    const glyphBox=glyph.getBoundingClientRect();
+    const arrowBox=arrow.getBoundingClientRect();
     const insideLabel=
-      glyphBox.left>=labelBox.left-1
-      && glyphBox.right<=labelBox.right+1
-      && glyphBox.top>=labelBox.top-1
-      && glyphBox.bottom<=labelBox.bottom+1;
+      arrowBox.left>=labelBox.left-1
+      && arrowBox.right<=labelBox.right+1
+      && arrowBox.top>=labelBox.top-1
+      && arrowBox.bottom<=labelBox.bottom+1;
     return {
      insideLabel,
-     singleLine: labelBox.height<=Math.max(glyphBox.height,24)*1.6,
+     singleLine: labelBox.height<=Math.max(arrowBox.height,24)*1.6,
      whiteSpace: getComputedStyle(label).whiteSpace,
-     hostContains: label.contains(glyph),
+     hostContains: label.contains(arrow),
      siblingArrow: !!el.querySelector(':scope > .banhalmi-link-arrow')
     };
    });
@@ -153,7 +177,7 @@ for(const route of ['/','/hu/','/de-at/']){
 }
 
 for(const route of ['/contact/','/hu/kapcsolat/','/de-at/kontakt/']){
- test('Map card links keep a single external glyph: '+route, async({page})=>{
+ test('Map card links keep a single external arrow: '+route, async({page})=>{
   await page.goto(route);
   const maps=page.locator('a.map-card-link');
   const count=await maps.count();
@@ -243,3 +267,38 @@ for(const [route,title] of [['/','News'],['/hu/','Hírek'],['/de-at/','Aktuelles
     });
   }
 }
+
+for(const [route,title] of [
+ ['/event-photography/','View the original post (German)'],
+ ['/hu/rendezvenyfotozas/','Az eredeti bejegyzés (németül)'],
+ ['/de-at/eventfotografie/','Zum Originalbeitrag']
+]){
+ test('Editorial LinkedIn and legacy Flickr references use the same SVG treatment: '+route,async({page})=>{
+  await page.goto(route);
+  await page.evaluate(()=>document.querySelectorAll('main details').forEach(detail=>{detail.open=true;}));
+  const golin=page.locator('#golin-ketchum-austria a');
+  const concert=page.locator('a[href*="72177720336086811"]').first();
+  await expect(golin).toHaveAccessibleName(title);
+  for(const reference of [golin,concert]){
+   await expect(reference.locator('svg.banhalmi-link-arrow path')).toHaveCount(1);
+   await expect(reference).not.toContainText('↗');
+   await expect(reference).toHaveCSS('font-style','italic');
+   await expect(reference).toHaveCSS('text-decoration-line','none');
+  }
+  const footerLinkedIn=page.locator('[data-social-footer] a[href*="linkedin.com"]').first();
+  await expect(footerLinkedIn.locator('svg.banhalmi-link-arrow')).toHaveCount(1);
+  expect(await footerLinkedIn.evaluate(a=>getComputedStyle(a,'::after').content)).toBe('none');
+ });
+}
+
+test('Hungarian quote preserves the plain styling for internal absolute and JSON links',async({page})=>{
+ await page.goto('/hu/ajanlatkeres/');
+ for(const selector of ['a[href="https://www.banhalmiphotography.com/hu/"]','a[href^="/"][href$=".json"]']){
+  const links=page.locator(selector);
+  expect(await links.count()).toBeGreaterThan(0);
+  for(const link of await links.all()){
+   await expect(link.locator('svg.banhalmi-link-arrow')).toHaveCount(0);
+   await expect(link).not.toHaveCSS('font-style','italic');
+  }
+ }
+});

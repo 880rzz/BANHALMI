@@ -192,7 +192,15 @@ for (const locale of routes) {
         expect(bounds.height + 0.001).toBeGreaterThanOrEqual(44);
         expect(bounds.width + 0.001).toBeGreaterThanOrEqual(44);
       }
-      if(isProfile) await expect(page.locator('main .hero p.lead a[href*="amcham.at/members-list"]')).toHaveCSS('text-decoration-line','underline');
+      if (isProfile) {
+        const profileLink = page.locator('main .hero p.lead a[href*="amcham.at/members-list"]');
+        await expect(profileLink).toHaveCSS('text-decoration-line', 'none');
+        await expect(profileLink).toHaveCSS('font-style', 'italic');
+        const icon = profileLink.locator('svg.banhalmi-link-arrow');
+        await expect(icon).toHaveCount(1);
+        await expect(icon).toHaveAttribute('aria-hidden', 'true');
+        await expect(icon.locator('path')).toHaveCount(1);
+      }
     });
   }
 }

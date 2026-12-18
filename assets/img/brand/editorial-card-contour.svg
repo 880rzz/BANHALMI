@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="270" height="180" viewBox="0 0 270 180" fill="none">
+  <g opacity=".60">
   <g stroke="#77664d" stroke-width=".8" stroke-linecap="round">
     <path opacity=".28" d="M92-2c-4 33 11 66 40 77 19 7 37 2 58 8 26 7 38 25 80 37"/>
     <path opacity=".23" d="M108-2c-6 28 9 58 34 68 18 7 35 3 55 9 26 7 44 26 73 31"/>
@@ -10,5 +11,6 @@
   <g stroke="#a78b59" stroke-width=".8" opacity=".19">
     <path d="M221 0v34m0 12v18m32-42h17m-53 0h24"/>
     <circle cx="221" cy="22" r="3"/>
+  </g>
   </g>
 </svg>
