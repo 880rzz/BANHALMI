@@ -843,6 +843,26 @@
         var copy = {
           success: successCopy,
           successUnverified: successUnverifiedCopy,
+          quoteCopySent: {
+            en:'We received your quote request and sent the email copy you requested.',
+            de:'Ihre Angebotsanfrage ist eingegangen. Wir haben Ihnen die gewünschte Kopie per E-Mail gesendet.',
+            hu:'Megkaptuk az ajánlatkérését, és elküldtük a kért e-mailes másolatot.'
+          },
+          quoteCopyNotRequested: {
+            en:'We received your quote request. As requested, we did not send an email copy.',
+            de:'Ihre Angebotsanfrage ist eingegangen. Wie gewünscht haben wir keine Kopie per E-Mail gesendet.',
+            hu:'Megkaptuk az ajánlatkérését. A választásának megfelelően nem küldtünk e-mailes másolatot.'
+          },
+          quoteCopyUnconfirmed: {
+            en:'We received your quote request but could not confirm the requested email copy. There is no need to send it again.',
+            de:'Ihre Angebotsanfrage ist eingegangen, aber der Versand der gewünschten E-Mail-Kopie konnte nicht bestätigt werden. Bitte senden Sie die Anfrage nicht erneut.',
+            hu:'Megkaptuk az ajánlatkérését, de a kért e-mailes másolat küldését nem tudtuk megerősíteni. Nem kell újra elküldenie.'
+          },
+          quoteAdminAccepted: {
+            en:'We received your quote request. There is no need to send it again.',
+            de:'Ihre Angebotsanfrage ist eingegangen. Bitte senden Sie sie nicht erneut.',
+            hu:'Megkaptuk az ajánlatkérését. Nem kell újra elküldenie.'
+          },
           error: {
             en:'The browser could not verify the server response. Please send the request by email or try again.',
             de:'Der Browser konnte die Serverantwort nicht verifizieren. Bitte senden Sie die Anfrage per E-Mail oder versuchen Sie es erneut.',
@@ -852,12 +872,12 @@
         var key = lang.indexOf('hu') === 0? 'hu': lang.indexOf('de') === 0? 'de': 'en';
         return (copy[type] && copy[type][key]) || copy[type].en;
       }
-      function showNote(text, isError) {
+      function showNote(text, isError, state) {
         setSubmitBusy(false);
         if (note) {
           note.hidden = false;
           note.textContent = text || message('success');
-          note.dataset.state = isError ? 'error' : 'success';
+          note.dataset.state = isError ? 'error' : (state || 'success');
           note.style.color = isError? '#8a2f18': 'var(--gold-deep)';
           note.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
         }
@@ -908,14 +928,27 @@
               var err = new Error((data && data.error) || ('Form endpoint returned HTTP ' + response.status));
               err.status = response.status; err.payload = data; throw err;
             }
-            if (isQuote && (!data || data.ok !== true || data.adminEmailSent !== true || data.customerEmailSent !== true || data.unverified === true)) {
-              throw new Error('Quote email delivery not verified');
+            if (isQuote && (!data || data.ok !== true || data.adminEmailSent !== true || data.unverified === true)) {
+              throw new Error('Quote team delivery not verified');
             }
             return data;
           });
         });
       }
-      // Emit a non-identifying GA4 lead event only for an explicitly verified quote.
+      function quoteDeliveryMessage(data) {
+        if (payload.sendCopy === true) {
+          // The old gateway may not return a copy status. Its real Boolean
+          // send result is enough, unless a newer response contradicts it.
+          var sent = data.customerEmailSent === true &&
+            (data.customerCopyStatus === undefined || data.customerCopyStatus === 'sent');
+          return sent ? 'quoteCopySent' : 'quoteCopyUnconfirmed';
+        }
+        // Never announce a copy as sent on the opt-out path; an unknown or
+        // contradictory copy result does not undo verified team acceptance.
+        var declined = data.customerCopyStatus === 'not_requested' && data.customerEmailSent === false;
+        return declined ? 'quoteCopyNotRequested' : 'quoteAdminAccepted';
+      }
+      // Emit a non-identifying GA4 lead event only for a verified completed quote.
       // Do not send names, contact fields, enquiry text, submission IDs or amounts.
       function trackVerifiedQuoteLead() {
         if (!isQuote) return;
@@ -985,11 +1018,20 @@
           if (contactSnapshot) {
             renderContactReceipt(form, contactSnapshot, data.submissionId);
             showNote(data.customerEmailSent === true ? contactSnapshot.copy.sent : contactSnapshot.copy.noEmail, false);
+          } else if (isQuote) {
+            var delivery = quoteDeliveryMessage(data);
+            showNote(message(delivery) + quoteReceipt + (data.submissionId ? ' ID: ' + data.submissionId : ''), false,
+              delivery === 'quoteCopyUnconfirmed' ? 'partial' : 'success');
+            // The team's confirmed acceptance closes this submission even
+            // when a requested copy failed. Reset clears the old session
+            // draft and rotates the key instead of allowing a resend.
+            form.dataset.deliveryVerified = 'true';
           } else {
             showNote(message(data && data.unverified? 'successUnverified': 'success') + (data && data.unverified ? '' : quoteReceipt) + (data && data.submissionId? ' ID: ' + data.submissionId: ''), false);
           }
-          if (isQuote) trackVerifiedQuoteLead();
-          else trackVerifiedContactLead(data);
+          if (isQuote) {
+            if (delivery === 'quoteCopySent' || delivery === 'quoteCopyNotRequested') trackVerifiedQuoteLead();
+          } else trackVerifiedContactLead(data);
           form.reset();
           if (isQuote && window.BANHALMI_QUOTE && typeof window.BANHALMI_QUOTE.paint === 'function') { window.BANHALMI_QUOTE.paint(form); updateProjectSummary(form); }
         }).catch(function(error){

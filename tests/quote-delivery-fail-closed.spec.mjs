@@ -13,9 +13,47 @@ const routes = [
 const cases = [
   { name: 'HTTP failure with misleading success flags', status: 500, body: { ok: true, adminEmailSent: true, customerEmailSent: true } },
   { name: 'gateway failure with misleading success flags', status: 200, body: { ok: false, adminEmailSent: true, customerEmailSent: true } },
-  { name: 'partial email delivery', status: 200, body: { ok: true, adminEmailSent: true, customerEmailSent: false } },
+  { name: 'opt-out status without a verified team receipt', status: 200, requestedCopy: false, body: { ok: true, adminEmailSent: false, customerEmailSent: false, customerCopyStatus: 'not_requested' } },
+  { name: 'a string team-delivery flag', status: 200, body: { ok: true, adminEmailSent: 'true', customerEmailSent: true } },
   { name: 'explicitly unverified despite both delivery flags', status: 200, body: { ok: true, adminEmailSent: true, customerEmailSent: true, unverified: true } }
 ];
+
+const acceptedCopyCases = [
+  { name: 'explicit copy opt-out', requestedCopy: false, flipDuringSend: true, state: 'success', copy: 'optOut', lead: true,
+    body: { customerEmailSent: false, customerCopyStatus: 'not_requested' } },
+  { name: 'legacy admin-only opt-out receipt', requestedCopy: false, state: 'success', copy: 'adminOnly', lead: false,
+    body: { customerEmailSent: false } },
+  { name: 'contradictory opt-out response', requestedCopy: false, state: 'success', copy: 'adminOnly', lead: false,
+    body: { customerEmailSent: true, customerCopyStatus: 'not_requested' } },
+  { name: 'legacy checked partial receipt', requestedCopy: true, state: 'partial', copy: 'partial', lead: false,
+    body: { customerEmailSent: false } },
+  { name: 'explicitly unverified requested copy after admin acceptance', requestedCopy: true, state: 'partial', copy: 'partial', lead: false,
+    body: { customerEmailSent: false, customerCopyStatus: 'unverified' } },
+  { name: 'contradictory requested-copy response', requestedCopy: true, state: 'partial', copy: 'partial', lead: false,
+    body: { customerEmailSent: true, customerCopyStatus: 'unverified' } },
+  { name: 'requested copy confirmed', requestedCopy: true, state: 'success', copy: 'sent', lead: true,
+    body: { customerEmailSent: true, customerCopyStatus: 'sent' } }
+];
+const quoteCopyText = {
+  EN: {
+    optOut: /As requested, we did not send an email copy/,
+    adminOnly: /There is no need to send it again/,
+    partial: /could not confirm the requested email copy.*There is no need to send it again/,
+    sent: /sent the email copy you requested/
+  },
+  HU: {
+    optOut: /A választásának megfelelően nem küldtünk e-mailes másolatot/,
+    adminOnly: /Nem kell újra elküldenie/,
+    partial: /a kért e-mailes másolat küldését nem tudtuk megerősíteni.*Nem kell újra elküldenie/,
+    sent: /elküldtük a kért e-mailes másolatot/
+  },
+  'DE-AT': {
+    optOut: /Wie gewünscht haben wir keine Kopie per E-Mail gesendet/,
+    adminOnly: /Bitte senden Sie sie nicht erneut/,
+    partial: /gewünschten E-Mail-Kopie konnte nicht bestätigt werden.*Bitte senden Sie die Anfrage nicht erneut/,
+    sent: /gewünschte Kopie per E-Mail gesendet/
+  }
+};
 
 async function fillValidQuote(page, path, choosePackage = true) {
   await page.goto(path);
@@ -99,10 +137,12 @@ for (const locale of routes) {
   for (const failure of cases) {
     test(locale.lang + ': reject ' + failure.name + ' without clearing quote', async ({ page }) => {
       const form = await fillValidQuote(page, locale.path);
+      if (failure.requestedCopy === false) await form.locator('[name="send_copy"]').uncheck();
       await mockAnalyticsConsent(page, true);
       let intercepted = 0;
       await mockFormPost(page, async route => {
         intercepted += 1;
+        expect(route.request().postDataJSON().sendCopy).toBe(failure.requestedCopy !== false);
         await route.fulfill({
           status: failure.status,
           contentType: 'application/json',
@@ -121,6 +161,61 @@ for (const locale of routes) {
       });
       expect(draft).toContain('Regression Client');
       expect(await analyticsEvents(page)).toHaveLength(0);
+    });
+  }
+
+  for (const sample of acceptedCopyCases) {
+    test(locale.lang + ': verified team acceptance with ' + sample.name, async ({ page }) => {
+      const form = await fillValidQuote(page, locale.path);
+      const copyBox = form.locator('[name="send_copy"]');
+      const submissionKey = form.locator('[name="submission_key"]');
+      const startKey = await submissionKey.inputValue();
+      expect(startKey).toBeTruthy();
+      await expect(copyBox).toBeChecked();
+      if (!sample.requestedCopy) await copyBox.uncheck();
+      await mockAnalyticsConsent(page, true);
+      let intercepted = 0, release;
+      const wait = new Promise(resolve => { release = resolve; });
+      await mockFormPost(page, async route => {
+        intercepted++;
+        const request = route.request().postDataJSON();
+        expect(request.sendCopy).toBe(sample.requestedCopy);
+        expect(request.submissionKey).toBe(startKey);
+        await wait;
+        return route.fulfill({
+          status: 200,
+          json: { ok:true, adminEmailSent:true, unverified:false, submissionId:'MOCK-COPY-CHOICE', ...sample.body }
+        });
+      });
+      const button = form.locator('[type="submit"]');
+      await button.click();
+      try {
+        await expect.poll(() => intercepted).toBe(1);
+        await expect(button).toBeDisabled();
+        if (sample.flipDuringSend) {
+          // A last-second checkbox edit may not rewrite the submitted copy preference.
+          await copyBox.evaluate(node => { node.checked = true; });
+        }
+        await form.evaluate(node => node.requestSubmit());
+      } finally { release(); }
+
+      const note = form.locator('[data-form-note]');
+      await expect(note).toHaveAttribute('data-state',sample.state);
+      const translated = quoteCopyText[locale.lang];
+      await expect(note).toContainText(translated[sample.copy]);
+      for (const other of ['optOut','partial','sent']) {
+        if (other !== sample.copy) await expect(note).not.toContainText(translated[other]);
+      }
+      await expect(note).toContainText('MOCK-COPY-CHOICE');
+      await expect(form.locator('[name="email"]')).toHaveValue('');
+      await expect(copyBox).toBeChecked();
+      await expect(submissionKey).not.toHaveValue(startKey);
+      expect(await form.evaluate(node => sessionStorage.getItem('banhalmi_quote_draft_v1:' + node.dataset.lang))).toBeNull();
+      await expect(button).toBeEnabled();
+      // The completed request has been closed; this blank, newly keyed form cannot resend it.
+      await form.evaluate(node => node.requestSubmit());
+      expect(intercepted).toBe(1);
+      expect((await analyticsEvents(page)).filter(args => args[1]==='generate_lead')).toHaveLength(sample.lead ? 1 : 0);
     });
   }
 
