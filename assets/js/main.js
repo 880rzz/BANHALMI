@@ -110,6 +110,11 @@
     else if (desktopFooter.addListener) desktopFooter.addListener(syncFooterMode);
   }
 
+  // Keep form feedback independent from the decorative entrance observer.
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
   // Versioned cookie/optional-service consent gate.
   var KEY = "banhalmi_consent_v3";
   var CONSENT_VERSION = "3.0";
@@ -751,7 +756,7 @@
           pendingInvalidField = null;
           if (!firstInvalid || firstInvalid.validity.valid) return;
           firstInvalid.focus({preventScroll:true});
-          firstInvalid.scrollIntoView({behavior:reduce ? 'auto' : 'smooth',block:'center'});
+          firstInvalid.scrollIntoView({behavior:prefersReducedMotion() ? 'auto' : 'smooth',block:'center'});
         });
       }, true);
       function clearCorrectedField(event) {
@@ -853,7 +858,7 @@
           note.textContent = text || message('success');
           note.dataset.state = isError ? 'error' : 'success';
           note.style.color = isError? '#8a2f18': 'var(--gold-deep)';
-          note.scrollIntoView({ behavior: reduce? "auto": "smooth", block: "center" });
+          note.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
         }
       }
       function openMailFallback() {
