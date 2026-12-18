@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="230" viewBox="0 0 420 230">
+  <defs>
+    <linearGradient id="lines" x1="20" y1="211" x2="361" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a39782" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#a39782" stop-opacity=".075"/>
+      <stop offset=".85" stop-color="#a39782" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#a39782" stop-opacity=".13"/>
+    </linearGradient>
+    <radialGradient id="wash" cx="361" cy="24" r="181" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b5a68d" stop-opacity=".115"/>
+      <stop offset="1" stop-color="#b5a68d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="420" height="230" fill="url(#wash)"/>
+  <g fill="none" stroke="url(#lines)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M99 201 C 228 198, 213 67, 330 75 Q 379 91 445 24" opacity="0.85"/><path d="M112 188 C 241 185, 226 54, 343 62 Q 392 78 458 11" opacity="0.72"/><path d="M125 175 C 254 172, 239 41, 356 49 Q 405 65 471 -2" opacity="0.59"/><path d="M138 162 C 267 159, 252 28, 369 36 Q 418 52 484 -15" opacity="0.46"/><path d="M151 149 C 280 146, 265 15, 382 23 Q 431 39 497 -28" opacity="0.33"/><path d="M262 193 Q 321 176 430 122" opacity="0.30"/>
+  </g>
+</svg>

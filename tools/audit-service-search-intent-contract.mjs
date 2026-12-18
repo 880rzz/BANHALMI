@@ -211,8 +211,9 @@ for (const bridge of portraitBrandBridges) {
 
 // Keep new service-decision links recognisable inside paragraphs (WCAG 1.4.1).
 const serviceLinkCss = fs.readFileSync('assets/css/site.css', 'utf8');
-if (!/\.service-search-context a,\s*\.service-gallery-section \.section-head p a\s*\{[^}]*text-decoration:\s*underline;/s.test(serviceLinkCss)) {
-  errors.push('Service intent links must be underlined in portrait and selected-work prose');
+if (!serviceLinkCss.includes(String.raw`content:"\2060\202f\203a" / ""`) ||
+    !serviceLinkCss.includes('[data-banhalmi-link-arrow],:has(img,picture,svg,video)')) {
+  errors.push('Service prose links must retain a non-colour directional cue without decorating media');
 }
 
 const protectedHomepageTitles = new Map([

@@ -190,24 +190,25 @@ for(const route of ['/contact/','/hu/kapcsolat/','/de-at/kontakt/']){
   }
  });
 
- test('Contact routing cards keep equal padding and grid gap: '+route, async({page})=>{
-  await page.setViewportSize({width:1100,height:900});
-  await page.goto(route);
-  const metrics=await page.locator('.contact-routing .service-grid').evaluate((grid)=>{
-   const style=getComputedStyle(grid);
-   const cards=[...grid.querySelectorAll(':scope > .card')].map((card)=>{
-    const cs=getComputedStyle(card);
-    const box=card.getBoundingClientRect();
-    return {paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,top:box.top,bottom:box.bottom,height:box.height};
+ test('Contact form and contact details have a clear responsive gutter: '+route,async({page})=>{
+  for(const width of [390,820,1100]){
+   await page.setViewportSize({width,height:900});
+   await page.goto(route);
+   const layout=page.locator('.contact-layout');
+   await expect(layout.locator(':scope > .contact-form-panel')).toBeVisible();
+   await expect(layout.locator(':scope > .contact-sidebar')).toBeVisible();
+   const metrics=await layout.evaluate(grid=>{
+    const css=getComputedStyle(grid);
+    const form=grid.querySelector('.contact-form-panel').getBoundingClientRect();
+    const aside=grid.querySelector('.contact-sidebar').getBoundingClientRect();
+    return {display:css.display,rowGap:parseFloat(css.rowGap),columnGap:parseFloat(css.columnGap),
+      separation:innerWidth<=760?aside.top-form.bottom:aside.left-form.right};
    });
-   return {display:style.display,gap:style.gap,columns:style.gridTemplateColumns,cards};
-  });
-  expect(metrics.display).toBe('grid');
-  expect(metrics.cards.length).toBe(2);
-  expect(metrics.cards[0].paddingTop).toBe(metrics.cards[1].paddingTop);
-  expect(metrics.cards[0].paddingBottom).toBe(metrics.cards[1].paddingBottom);
-  // Two columns on desktop: cards should not stack with zero gap.
-  expect(metrics.columns.split(' ').filter(Boolean).length).toBeGreaterThanOrEqual(2);
+   expect(metrics.display).toBe('grid');
+   expect(metrics.rowGap).toBeGreaterThanOrEqual(20);
+   expect(metrics.columnGap).toBeGreaterThanOrEqual(20);
+   expect(metrics.separation).toBeGreaterThanOrEqual(19);
+  }
  });
 }
 
