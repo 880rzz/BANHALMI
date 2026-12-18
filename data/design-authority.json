@@ -288,7 +288,7 @@
       "desktopBottomPaddingPx": 20,
       "desktopColumnGapPx": 64,
       "sectionRuleColor": "rgba(183,156,68,.28)",
-      "focusStyle": "underline-only",
+      "focusStyle": "visible-outline",
       "pointerAutofocus": false,
       "pricingTreatment": "gold-text",
       "contractVersion": "v31",

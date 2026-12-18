@@ -51,7 +51,7 @@ must(mega.desktopDescriptionsHidden===false&&mega.mobileDescriptionsHidden===tru
 must(mega.visualTile===false&&mega.sloganTile===false,'BANHALMI menu must remain free of hero/slogan tiles');
 must(mega.decorativeSectionArrows===false,'BANHALMI menu must not reintroduce decorative section arrows');
 must(mega.mobileTextOnly===true,'BANHALMI mobile menu must remain text-first');
-must(mega.focusStyle==='underline-only','BANHALMI mega-menu focus must remain underline-only');
+must(mega.focusStyle==='visible-outline','BANHALMI mega-menu keyboard focus must have a visible outline');
 must(mega.pointerAutofocus===false,'BANHALMI pointer-open menu may not auto-focus the first service link');
 must(authority.principles?.historicalScreenshotRegressionsAreReleaseBlocking===true,'historical screenshot regressions must stay release-blocking');
 const requiredWidths=(authority.visualGeometry?.requiredDesktopViewports||[]).map(v=>Number(v.width));

@@ -23,7 +23,7 @@ for (const entry of cases) {
     await expect(active).toHaveText(entry.label);
     const styles = await active.evaluate((element) => {
       const style = getComputedStyle(element);
-      return { backgroundColor:style.backgroundColor,borderTopWidth:style.borderTopWidth,borderRightWidth:style.borderRightWidth,borderBottomWidth:style.borderBottomWidth,borderLeftWidth:style.borderLeftWidth,borderRadius:style.borderRadius,boxShadow:style.boxShadow,outlineStyle:style.outlineStyle,textDecorationLine:style.textDecorationLine };
+      return { backgroundColor:style.backgroundColor,borderTopWidth:style.borderTopWidth,borderRightWidth:style.borderRightWidth,borderBottomWidth:style.borderBottomWidth,borderLeftWidth:style.borderLeftWidth,borderRadius:style.borderRadius,boxShadow:style.boxShadow,outlineStyle:style.outlineStyle,textDecorationLine:style.textDecorationLine, fontWeight:Number(style.fontWeight) };
     });
     expect(styles.backgroundColor).toBe('rgba(0, 0, 0, 0)');
     expect(styles.borderTopWidth).toBe('0px');
@@ -33,7 +33,8 @@ for (const entry of cases) {
     expect(styles.borderRadius).toBe('0px');
     expect(styles.boxShadow).toBe('none');
     expect(styles.outlineStyle).toBe('none');
-    expect(styles.textDecorationLine).toContain('underline');
+    expect(styles.textDecorationLine).toBe('none');
+    expect(styles.fontWeight).toBeGreaterThanOrEqual(700);
     expect(jsErrors).toEqual([]);
   });
 }
@@ -118,6 +119,6 @@ test('legal and contact card stacks keep visible separation', async ({ page }) =
   const legalGap = await page.locator('.legal-navigation .service-grid').evaluate(el => getComputedStyle(el).rowGap);
   expect(parseFloat(legalGap)).toBeGreaterThanOrEqual(20);
   await page.goto('/contact/', { waitUntil: 'domcontentloaded' });
-  const contactGap = await page.locator('.contact-routing .service-grid').evaluate(el => getComputedStyle(el).rowGap);
+  const contactGap = await page.locator('.contact-layout').evaluate(el => getComputedStyle(el).rowGap);
   expect(parseFloat(contactGap)).toBeGreaterThanOrEqual(20);
 });
