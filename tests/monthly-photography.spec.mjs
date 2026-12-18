@@ -26,7 +26,7 @@ for (const [plan,quote,portal] of routes) for (const width of [320,390,1440]) {
     await page.locator('main [data-monthly-alternative][href="'+plan+'"]').click();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://www.banhalmiphotography.com'+plan);
     await expect(page.locator('main a[href="'+portal+'"]')).toHaveCount(0);
-    await expect(page.locator('[data-existing-client-email] a')).toHaveAttribute('href', /^mailto:hello@norbertbanhalmi\.com\?subject=/);
+    await expect(page.locator('[data-existing-client-email] button[data-contact-reveal="email"]')).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     const fill = async () => {
       await page.locator('#membership').selectOption('member');

@@ -60,7 +60,10 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
         await page.goto(front + legacy,{waitUntil:'domcontentloaded'});
         await page.waitForURL(front+plan+'#existing-client-email');
         assert.equal((await page.locator('html').getAttribute('lang')).split('-')[0],lang.split('-')[0]);
-        const mail = page.locator('[data-existing-client-email] a');
+        const email = page.locator('[data-existing-client-email]');
+        assert.equal(await email.locator('a').count(),0);
+        await email.locator('button[data-contact-reveal="email"]').click();
+        const mail = email.locator('a');
         assert.ok(await mail.isVisible());
         assert.match(await mail.getAttribute('href'),/^mailto:hello@norbertbanhalmi\.com\?subject=/);
         assert.equal(await page.locator('form[data-monthly-plan]').count(),1);
