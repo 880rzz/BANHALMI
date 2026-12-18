@@ -1,0 +1,35 @@
+name: BANHALMI retainer portal checks
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/retainer-portal.yml'
+      - 'tools/retainer-server/**'
+      - 'tests/retainer-order-frontend.test.cjs'
+      - 'assets/js/retainer-order*.js'
+      - 'assets/js/mega-menu.js'
+      - 'assets/css/site.css'
+      - 'client-orders/**'
+      - 'hu/szerzodeses-megrendeles/**'
+      - 'de-at/auftragsportal/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  retainer-portal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: node --test tools/retainer-server/tests/*.test.mjs
+      - run: npx playwright install --with-deps chromium
+      - name: Run isolated browser fixture tests
+        run: CHROMIUM="$(node -p "require('playwright').chromium.executablePath()")" node --test tests/retainer-order-frontend.test.cjs
