@@ -52,7 +52,14 @@ for (const path of routes) {
     const root = page.locator('[data-quote-root]');
     await expect(form).toHaveAttribute('data-pricing-ready', 'true');
     await expect(form.locator('[name="category"]:checked')).toHaveCount(0);
-    await expect(root.locator('[data-estimate-gross]')).toHaveText('—');
+    await expect(root.locator('[data-estimate-gross] [data-currency="EUR"]')).toHaveText(/^\D*0[.,]00\D*$/);
+    await expect(form.locator('[data-quote-before-send-amount] [data-currency="EUR"]')).toHaveText(/^\D*0[.,]00\D*$/);
+    await expect(form.locator('[data-quote-choice-prompt]')).toBeVisible();
+    if (path.startsWith('/hu/')) {
+      await expect(root.locator('[data-estimate-gross] [data-currency="HUF"]')).toHaveText(/^0\s*Ft$/);
+    }
+    await form.locator('[name="email"]').fill('initial@example.invalid');
+    await expect(root.locator('[data-estimate-gross] [data-currency="EUR"]')).toHaveText(/^\D*0[.,]00\D*$/);
     await expect(form.locator('[data-event-details]')).toBeHidden();
     await form.locator('#individual_mode-headshotcv').click();
     await expect(form.locator('[name="category"][value="individual"]')).toBeChecked();

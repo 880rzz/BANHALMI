@@ -7,6 +7,7 @@
   const note = form.querySelector('[data-plan-note]');
   const fallback = form.querySelector('[data-plan-fallback]');
   const currency = new Intl.NumberFormat(form.dataset.lang, {style:'currency',currency:'EUR'});
+  const runningGross = form.querySelector('[data-plan-running-gross]');
   const euros = amount => currency.format(amount);
   const number = name => {
     const field = fields[name];
@@ -16,29 +17,39 @@
   };
   let prices = null;
   let locked = false;
-  const output = (name, value) => {
-    form.querySelector('[data-total="'+name+'"]').textContent = Number.isFinite(value) ? euros(value) : '–';
+  const showAmount = (node, value) => {
+    if (!node) return;
+    const label = Number.isFinite(value) ? euros(value) : '–';
+    if (node.textContent !== label) node.textContent = label;
   };
+  const output = (name, value) => showAmount(form.querySelector('[data-total="'+name+'"]'), value);
   const names = ['people','images','events','brand','art'];
   function calculations() {
+    const pending = fields.hours.value === '' && !fields.hours.validity.badInput;
     const hours = number('hours');
-    const term = Number(fields.term.value);
+    const requestedTerm = Number(fields.term.value);
+    const term = [3,6,12].includes(requestedTerm) ? requestedTerm : null;
     const rate = fields.membership.value === 'member' ? 150 : 200;
     const gross = hours === null ? null : hours * rate;
     const net = gross === null ? null : Math.round(gross / 1.2 * 100) / 100;
     const counts = names.map(number);
     let comparison = null;
-    if (prices && !counts.includes(null)) {
+    if (!counts.includes(null)) {
       const [people,images,events,brand,art] = counts;
-      comparison = (people ? prices.groupSetupLaterRetouching + people *
-        (prices.groupPerPersonLaterRetouching + (images - 1) * prices.retouchedImageGroup) : 0)
-        + events * prices.eventOneHour + brand * prices.brandFastOneHour + art * prices.fineArtOneHour;
+      if (!(people || events || brand || art)) comparison = 0;
+      else if (prices) {
+        comparison = (people ? prices.groupSetupLaterRetouching + people *
+          (prices.groupPerPersonLaterRetouching + (images - 1) * prices.retouchedImageGroup) : 0)
+          + events * prices.eventOneHour + brand * prices.brandFastOneHour + art * prices.fineArtOneHour;
+      }
     }
-    return {hours,term,rate,gross,net,tax:net === null ? null : gross-net,commit:gross === null ? null : gross*term,compare:comparison};
+    return {pending,hours,term,rate,gross,net,tax:net === null ? null : gross-net,commit:gross === null || term === null ? null : gross*term,compare:comparison};
   }
   function paint() {
     const values = calculations();
-    for (const key of ['total','net','tax','commit','compare']) output(key, values[key === 'total' ? 'gross' : key]);
+    for (const key of ['total','net','tax','commit']) output(key, values.pending ? 0 : values[key === 'total' ? 'gross' : key]);
+    output('compare', values.compare);
+    showAmount(runningGross, values.pending ? 0 : values.gross);
   }
   async function get(url) {
     const response = await fetch(url, {credentials:'omit'});
@@ -63,8 +74,13 @@
     fields.company.after(list);
     fields.company.setAttribute('list', list.id);
   }).catch(() => {});
-  form.addEventListener('input', paint);
-  form.addEventListener('change', paint);
+  const priceFields = new Set(['hours','term','membership',...names]);
+  function refreshEstimate(event) {
+    if (priceFields.has(event.target.name)) paint();
+  }
+  form.addEventListener('input', refreshEstimate);
+  form.addEventListener('change', refreshEstimate);
+  form.addEventListener('reset', () => queueMicrotask(paint));
   paint();
   // Online delivery uses the existing first-party enquiry gateway and abuse protection.
   // This form requests a proposal only. Browser amounts never authorise, book or bill anything.
@@ -88,7 +104,7 @@
       return value ? label(key) + ': ' + value : '';
     }).filter(Boolean);
     for(const [key,value] of Object.entries({total:figures.gross,net:figures.net,tax:figures.tax,commit:figures.commit,compare:figures.compare})) {
-      if(value === null) continue;
+      if(value === null || (key === 'compare' && value === 0)) continue;
       const caption = key === 'compare' ? form.dataset.copyCompare : form.querySelector('[data-total="'+key+'"]').previousElementSibling.textContent;
       lines.push(caption + ': ' + euros(value));
     }
@@ -99,6 +115,9 @@
   download.addEventListener('click', () => {
     const figures = calculations();
     if (figures.gross === null) { fields.hours.reportValidity(); return; }
+    if (figures.term === null) return;
+    const invalidCount = names.find(name => number(name) === null);
+    if (invalidCount) { fields[invalidCount].reportValidity(); return; }
     const rules = Array.from(form.querySelectorAll('.plan-details li'), node => node.textContent);
     const text = [download.dataset.draftLabel, 'BANHALMI Photography · Banhalmi Norbert e.U.',
       document.querySelector('h1').textContent, '', ...draftLines(figures), '', ...rules].join('\n');

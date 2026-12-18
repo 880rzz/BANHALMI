@@ -117,3 +117,76 @@ for (const [plan,quote] of routes) for (const width of [820,1024]) {
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
   });
 }
+
+for (const [plan] of routes) for (const width of [320,390,1440]) {
+  test('explicit hours and live EUR estimate: '+plan+' '+width, async ({page}) => {
+    await page.setViewportSize({width,height:844});
+    let attempts=0;
+    await page.route(/banhalmi-form-gateway.*\/api\/banhalmi-form/, async r => {
+      if (r.request().method()==='POST') { attempts++; return r.abort(); }
+      return r.fulfill({json:{turnstile:{required:false,action:'banhalmi_form'}}});
+    });
+    const formZero = /^\D*0[.,]00\D*$/;
+    const en=plan.startsWith('/monthly'), hu=plan.startsWith('/hu/');
+    const locale=en?'en':hu?'hu':'de-AT';
+    const eur=amount=>new Intl.NumberFormat(locale,{style:'currency',currency:'EUR'}).format(amount);
+    await page.goto(plan);
+    const form=page.locator('form[data-monthly-plan]');
+    const rolling=form.locator('[data-plan-running-gross]');
+    const hours=form.locator('#hours');
+    const total=key=>form.locator('[data-total="'+key+'"]');
+    const expectPlan=async gross=>{
+      await expect(rolling).toHaveText(eur(gross));
+      await expect(total('total')).toHaveText(eur(gross));
+    };
+    await expect(hours).toHaveValue('');
+    await expect(hours).toHaveAttribute('min','10');
+    await expectPlan(0);
+    for(const key of ['net','tax','commit','compare']) await expect(total(key)).toHaveText(formZero);
+    await form.locator('#company').fill('Example Vienna GmbH');
+    await form.locator('#address').fill('Wien 1010');
+    await form.locator('#name').fill('QA Example');
+    await form.locator('#email').fill('qa@example.invalid');
+    await form.locator('#privacy').check();
+    await expectPlan(0);
+    await form.locator('#term').selectOption('3');
+    await form.locator('#membership').selectOption('member');
+    await expectPlan(0);
+    await form.locator('#events').fill('1');
+    await expect(total('compare')).toHaveText(eur(590));
+    await expectPlan(0);
+    const submit=form.locator('button[type="submit"]');
+    await submit.click();
+    expect(attempts).toBe(0);
+    await hours.fill('9');
+    await expect(rolling).toHaveText('–');
+    await submit.click();
+    expect(attempts).toBe(0);
+    await hours.fill('10.5');
+    await expect(rolling).toHaveText('–');
+    await submit.click();
+    expect(attempts).toBe(0);
+    await hours.fill('13');
+    await expectPlan(1950);
+    await expect(total('net')).toHaveText(eur(1625));
+    await expect(total('tax')).toHaveText(eur(325));
+    await expect(total('commit')).toHaveText(eur(5850));
+    await form.locator('#term').selectOption('12');
+    await expect(total('commit')).toHaveText(eur(23400));
+    await form.locator('#membership').selectOption('standard');
+    await expectPlan(2600);
+    await expect(total('commit')).toHaveText(eur(31200));
+    await expect(total('compare')).toHaveText(eur(590));
+    await expect(form.locator('.plan-running-total')).toHaveCSS('position','sticky');
+    await form.locator('#events').scrollIntoViewIfNeeded();
+    const box=await form.locator('.plan-running-total').boundingBox();
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.y+box.height).toBeLessThan(260);
+    await hours.clear();
+    await expectPlan(0);
+    await expect(total('commit')).toHaveText(formZero);
+    await submit.click();
+    expect(attempts).toBe(0);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
