@@ -8003,3 +8003,48 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   outline:2px solid currentColor;
   outline-offset:2px;
 }
+
+/* Subscriber order portal: scoped to its private entry and form. */
+.retainer-order-page .ro-shell{max-width:76rem;padding-block:clamp(2rem,7vw,5.75rem);color:#182320}
+.ro-shell :is(#retainer-auth,#retainer-order-host,#retainer-help,#retainer-unavailable)[hidden]{display:none}
+.ro-skip{position:fixed;top:.5rem;left:.5rem;transform:translateY(-200%);z-index:10000;padding:.75rem 1rem;background:#fff;color:#182320}
+.ro-skip:focus{transform:none}
+.ro-intro{max-width:46rem;margin-bottom:clamp(1.75rem,4vw,3.5rem)}
+.ro-intro .ro-kicker{color:#65501d;font-size:.79rem;letter-spacing:.13em;text-transform:uppercase;font-weight:650;margin:0 0 .85rem}
+.ro-intro h1{font-size:clamp(1.9rem,5vw,3.65rem);line-height:1.13;letter-spacing:-.043em;margin:0 0 .82rem;text-wrap:balance}
+.ro-intro .ro-lead{font-size:clamp(1.02rem,2vw,1.22rem);line-height:1.55;color:#42504d;max-width:60ch;margin:0}
+.ro-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start;gap:clamp(1rem,3vw,2.1rem)}
+.ro-card{padding:clamp(1.1rem,3.2vw,2.15rem);border:1px solid #dfe3dd;border-radius:12px;background:#fff;min-width:0}
+.ro-card h2,.ro-card h3{margin:0 0 .9rem;line-height:1.22;font-size:clamp(1.18rem,2.6vw,1.63rem);text-wrap:balance;letter-spacing:-.025em}
+.ro-card p{line-height:1.58;margin:0 0 .9rem}
+.ro-notes{background:linear-gradient(145deg,#fcfbf7,#f3f5ef)}
+.ro-notes .ro-other{border-top:1px solid #d8ded2;padding-top:1rem;margin:1.2rem 0 0}
+.ro-shell a,.ro-footer a{color:#264c43;text-decoration:underline;text-underline-offset:.2em}
+.ro-field{display:grid;gap:.36rem;margin:0 0 .9rem;min-width:0}
+.ro-field label{font-size:.92rem;line-height:1.35;font-weight:630;overflow-wrap:anywhere}
+.ro-field small,.ro-minor{font-size:.83rem;color:#414d49;font-weight:400}
+.ro-field :is(input,textarea){font:inherit;font-size:1rem;color:#182320;background:#fcfdfb;border:1px solid #adbcb4;line-height:1.4;border-radius:8px;min-height:44px;padding:.62rem .75rem;box-sizing:border-box;width:100%;min-width:0}
+.ro-field textarea{resize:vertical;min-height:5.5rem}
+.ro-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .9rem}
+.ro-button,.ro-quiet{font:inherit;font-weight:650;line-height:1.25;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:.65rem 1rem;border-radius:8px;cursor:pointer}
+.ro-button{border:1px solid #264c43;color:#fff;background:#264c43;margin-bottom:.8rem}
+.ro-button:hover{background:#183c34}
+.ro-button:disabled{opacity:.63;cursor:wait}
+.ro-quiet{border:1px solid #84968d;background:#fff;color:#264c43}
+.ro-session{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;padding-bottom:1rem;margin-bottom:1.1rem;border-bottom:1px solid #e3e7e1}
+.ro-session p{margin:0;min-width:0;overflow-wrap:anywhere}
+.ro-card .ro-status:empty{margin:0}
+.ro-status{overflow-wrap:anywhere}
+.ro-status[data-state="error"]{border-left:3px solid #943b28;color:#722917;padding-left:.75rem}
+.ro-status[data-state="success"]{background:#eff6ed;border-left:3px solid #2e5b40;padding:.6rem .75rem}
+.retainer-order-page .ro-footer{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.2rem;border-top:1px solid #dfe3dd;padding-block:1.4rem;margin-top:1rem;font-size:.85rem;color:#414d49}
+@media(max-width:54rem){.ro-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:38rem){.ro-pair{grid-template-columns:minmax(0,1fr)}}
+/* Compact navigation keeps all three locale controls and the 44px hamburger in view. */
+@media(max-width:430px){
+  html body .site-header .nav{gap:4px;}
+  html body .site-header .lang-switch{gap:0;margin-right:0;flex:none;}
+  html body .site-header .brand{gap:5px;}
+  html body .site-header .brand-word{font-size:.76rem;letter-spacing:.065em;}
+  html body .site-header .brand-word>span{display:none;}
+}
