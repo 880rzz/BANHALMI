@@ -219,7 +219,8 @@
       "mobileHeroClosureGapMaxPx": 2,
       "mobileGoldRuleShape": "curved-sweep",
       "mobileGoldRuleBottomPx": -40,
-      "mobileGoldRuleBorderTopPx": 4
+      "mobileGoldRuleBorderTopPx": 4,
+      "mobileGoldRuleBackground": "#102037"
     },
     "homepageHeroMaxViewportFraction": 0.92,
     "sameRowCardHeightTolerancePx": 2,

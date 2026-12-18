@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 const pages = [
   '/', '/hu/', '/de-at/',
   '/requestaquote/', '/hu/ajanlatkeres/', '/de-at/anfrage/',
+  '/monthly-photography/', '/hu/havi-ceges-fotokeret/', '/de-at/fotografie-monatskontingent/',
   '/portrait/', '/hu/portre/', '/de-at/portrait/',
   '/lifestyle/', '/hu/brand/', '/de-at/brand/',
   '/event-photography/', '/hu/rendezvenyfotozas/', '/de-at/eventfotografie/'
@@ -67,14 +68,23 @@ for (const path of pages) {
           }
           continue;
         }
+        const isQuoteDisclosure = await details.evaluate(node => node.matches(
+          'details.quote-calculator-disclosure, details.pricing-logic-card, details.quote-deep-details, .monthly-quote-workbench details.plan-details'
+        ));
         const assertMarker = async open => {
           const state = await summary.evaluate(node => {
-            const pseudo = getComputedStyle(node, '::after').content;
+            const { content: pseudo, transform, borderRightWidth } = getComputedStyle(node, '::after');
             const explicit = [...node.querySelectorAll('[aria-hidden="true"]')]
               .filter(child => ['+', '−', '–'].includes(child.textContent.trim())).length;
-            return { pseudo, explicit };
+            return { pseudo, explicit, transform, borderRightWidth };
           });
-          expect(state.pseudo).toBe(open ? '"−"' : '"+"');
+          if (isQuoteDisclosure) {
+            expect(state.pseudo).toBe('""');
+            expect(state.borderRightWidth).toBe('1px');
+            expect(state.transform).toMatch(open ? /^matrix\(-0\.707/ : /^matrix\(0\.707/);
+          } else {
+            expect(state.pseudo).toBe(open ? '"−"' : '"+"');
+          }
           expect(state.explicit).toBe(0);
           const expanded = await summary.getAttribute('aria-expanded');
           if (expanded !== null) expect(expanded).toBe(open ? 'true' : 'false');

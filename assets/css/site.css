@@ -5798,9 +5798,10 @@ html body .quote-decision-guide .quote-price-note{
 }
 
 
-/* HOMEPAGE-WHITE-SWEEP-V37-20260923: homepage EN/HU/DE keeps the field below the gold sweep white without mutating hashed site.css. */
+/* HOMEPAGE-NAVY-HANDOFF-20261218: use the copy surface color beneath the original gold sweep. */
+html body main[data-homepage-redesign="stage76"]{--bn-home-hero-seam:#102037;}
 html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-figure::after{
-  background:#fff;
+  background:var(--bn-home-hero-seam);
 }
 
 /* HOMEPAGE-MOBILE-HERO-EDGE-V43-20260925
@@ -5821,7 +5822,7 @@ html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-figure:
     bottom:-50px;
     width:128%;
     height:64px;
-    background:#fff;
+    background:var(--bn-home-hero-seam);
     border-top:4px solid #B79C44;
     border-right:0;
     border-bottom:0;
@@ -7872,7 +7873,7 @@ main .smart-quote-layout .pricing-logic-card > summary{
 
 /* Native details stay keyboard operable. Menus and footer reveals are not content disclosures. */
 main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.quote-deep-details,
-  details.quote-decision-guide,details[data-production-brief],details.contact-optional,
+  details[data-production-brief],details.contact-optional,
   details.contact-locations,details.service-reading-fold,details.event-reading-fold,
   details.service-deep-dive,details.project-framework-drawer,.faq details) > summary{
   position:relative;
@@ -7882,13 +7883,13 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   align-content:center;
 }
 main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.quote-deep-details,
-  details.quote-decision-guide,details[data-production-brief],details.contact-optional,
+  details[data-production-brief],details.contact-optional,
   details.contact-locations,details.service-reading-fold,details.event-reading-fold,
   details.service-deep-dive,details.project-framework-drawer,.faq details) > summary::-webkit-details-marker{
   display:none;
 }
 main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.quote-deep-details,
-  details.quote-decision-guide,details[data-production-brief],details.contact-optional,
+  details[data-production-brief],details.contact-optional,
   details.contact-locations,details.service-reading-fold,details.event-reading-fold,
   details.service-deep-dive,details.project-framework-drawer,.faq details) > summary::after{
   content:"";
@@ -7905,14 +7906,14 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   pointer-events:none;
 }
 main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.quote-deep-details,
-  details.quote-decision-guide,details[data-production-brief],details.contact-optional,
+  details[data-production-brief],details.contact-optional,
   details.contact-locations,details.service-reading-fold,details.event-reading-fold,
   details.service-deep-dive,details.project-framework-drawer,.faq details)[open] > summary::after{
   content:"";
   transform:translateY(-35%) rotate(225deg);
 }
 main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.quote-deep-details,
-  details.quote-decision-guide,details[data-production-brief],details.contact-optional,
+  details[data-production-brief],details.contact-optional,
   details.contact-locations,details.service-reading-fold,details.event-reading-fold,
   details.service-deep-dive,details.project-framework-drawer,.faq details) > summary:focus-visible{
   outline:2px solid currentColor;
@@ -8699,11 +8700,17 @@ html body :is(main,#main) [data-bn-hero-edition] :is(.lead,.lede):not(.next-step
 html body main .hero[data-bn-hero-edition] :is(h1,.lead){border-inline-start:0;padding-inline-start:0;}
 html body main .hero[data-bn-hero-edition] > .wrap > :is(p,.prose,.hero-actions):last-child{margin-block-end:0;}
 html body main .hero[data-bn-hero-edition] > .wrap > .prose > p:last-child{margin-block-end:0;}
-html body main [data-bn-hero-edition].ro-intro{
-  max-inline-size:100%;
-  padding:clamp(23px,4vw,48px);
-  border:1px solid #425874;
-  border-radius:12px;
+html body.monthly-photography > main.ro-shell{
+  max-inline-size:none;
+  padding:0;
+}
+html body main > [data-bn-hero-edition].ro-intro.quote-hero{
+  max-inline-size:none;
+  padding-block:clamp(29px,4.2vw,65px);
+  margin:0;
+}
+html body main > .monthly-quote-workbench{
+  padding-block:clamp(24px,4vw,54px);
 }
 html body :is(main,#main) [data-bn-hero-edition] :is(h1,h2,h3):not(.next-step-selector .card:first-child h3){
   --bn-heading-bg:none;
@@ -8973,4 +8980,157 @@ html body .site-footer .footer-contact-list .footer-location-link{
     color:CanvasText;
     -webkit-text-fill-color:currentColor;
   }
+}
+
+/* NAVY-CONTINUATION-20261218: home, the mobile support links and quote disclosures. */
+html body main[data-homepage-redesign="stage76"] > .hero-copy-only[data-bn-hero-edition]{
+  padding-block:clamp(34px,4vw,68px) clamp(30px,3.8vw,56px);
+  border-block-end:0;
+}
+html body main[data-homepage-redesign="stage76"] > .hero-copy-only[data-bn-hero-edition] .lead{
+  margin-block-start:clamp(14px,1.8vw,22px);
+}
+html body main[data-homepage-redesign="stage76"] > .home-hero-service-band{
+  --bn-prose-action-ink:#edf2f8;
+  background:linear-gradient(112deg,#102037,#203650);
+  color:#edf2f8;
+  padding-block:14px clamp(23px,3vw,42px);
+}
+html body main[data-homepage-redesign="stage76"] > .home-hero-service-band > .wrap{
+  border-block-start:1px solid #a48b56;
+  padding-block-start:12px;
+}
+html body main[data-homepage-redesign="stage76"] .home-hero-service-band p{
+  margin-block:0;
+  color:inherit;
+}
+html body main[data-homepage-redesign="stage76"] .home-hero-service-band [data-service-owner-links],
+html body main[data-homepage-redesign="stage76"] .home-hero-service-band [data-service-owner-links] > a{
+  color:inherit;
+}
+html body main[data-homepage-redesign="stage76"] .home-hero-service-band a[href]{
+  display:inline-flex;
+  min-block-size:44px;
+  align-items:center;
+  text-decoration:none;
+}
+html body main[data-homepage-redesign="stage76"] .home-hero-service-band a.btn-ghost{
+  margin-block-start:8px;
+  color:#edf2f8;
+  background:transparent;
+  border:1px solid #a48b56;
+}
+html body main[data-homepage-redesign="stage76"] .home-hero-service-band a[href]:hover{
+  --bn-prose-action-ink:#f3d9a1;
+  color:#f3d9a1;
+}
+html body main[data-homepage-redesign="stage76"] .home-hero-service-band a[href]:focus-visible{
+  outline:2px solid #f3d9a1;
+  outline-offset:3px;
+}
+@media (min-width:1180px){
+  html body main[data-homepage-redesign="stage76"] > .home-hero-service-band > .wrap{
+    max-inline-size:900px;
+  }
+}
+@media (min-width:1920px){
+  html body main[data-homepage-redesign="stage76"] > .home-hero-service-band > .wrap{
+    max-inline-size:520px;
+  }
+}
+@media (max-width:860px){
+  html body #bn-mega-menu .bn-mega-footer{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+    gap:0 12px;
+    padding-block:8px 0;
+  }
+  html body #bn-mega-menu .bn-mega-footer > .bn-mega-item{
+    min-inline-size:0;
+    margin:0;
+    padding:0;
+  }
+  html body #bn-mega-menu .bn-mega-footer > .bn-mega-item > .bn-mega-link{
+    min-block-size:44px;
+    font-size:.94rem;
+    white-space:normal;
+    overflow-wrap:normal;
+  }
+}
+html body main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.quote-deep-details,.monthly-quote-workbench details.plan-details) > summary{
+  position:relative;
+  min-block-size:48px;
+  align-content:center;
+  padding-inline-end:2.5rem;
+}
+html body main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.quote-deep-details,.monthly-quote-workbench details.plan-details) > summary::after{
+  content:"";
+  display:block;
+  position:absolute;
+  inset:auto;
+  inset-block-start:50%;
+  inset-inline-end:1rem;
+  inline-size:.5rem;
+  block-size:.5rem;
+  border:solid currentColor;
+  border-width:0 1px 1px 0;
+  border-radius:0;
+  transform:translateY(-65%) rotate(45deg);
+  pointer-events:none;
+}
+html body main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.quote-deep-details,.monthly-quote-workbench details.plan-details)[open] > summary::after{
+  content:"";
+  transform:translateY(-35%) rotate(225deg);
+}
+@media (forced-colors:active),print{
+  html body main[data-homepage-redesign="stage76"]{--bn-home-hero-seam:Canvas;}
+  html body main[data-homepage-redesign="stage76"] > .home-hero-service-band{
+    --bn-prose-action-ink:LinkText;
+    background:Canvas;
+    color:CanvasText;
+  }
+  html body main[data-homepage-redesign="stage76"] > .home-hero-service-band > .wrap{
+    border-color:CanvasText;
+  }
+  html body main[data-homepage-redesign="stage76"] .home-hero-service-band a[href]{
+    color:LinkText;
+    border-color:LinkText;
+  }
+  html body main[data-homepage-redesign="stage76"] .home-hero-service-band a[href]:focus-visible{
+    outline-color:Highlight;
+  }
+}
+
+/* A quote option title may wrap; each localized amount and its unit may not. */
+html body main .smart-quote-layout [data-smart-quote] .option-row > .quote-price-choice{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 44px;
+  column-gap:6px;
+  row-gap:3px;
+  align-items:center;
+}
+html body main .smart-quote-layout [data-smart-quote] .quote-price-choice > .quote-choice-title{
+  grid-column:1;
+  grid-row:1;
+  overflow-wrap:normal;
+}
+html body main .smart-quote-layout [data-smart-quote] .quote-price-choice > :is(.quote-choice-price,.quote-option-price){
+  grid-column:1;
+  grid-row:2;
+  margin-block:0;
+  color:#524421;
+}
+html body main .smart-quote-layout [data-smart-quote] .quote-price-choice .quote-choice-money{
+  display:inline-block;
+  white-space:nowrap;
+  overflow-wrap:normal;
+  font-variant-numeric:tabular-nums;
+}
+html body main .smart-quote-layout [data-smart-quote] .quote-price-choice > .info-tip{
+  grid-column:2;
+  grid-row:1 / span 2;
+  align-self:center;
+  justify-self:end;
+  margin:0;
 }

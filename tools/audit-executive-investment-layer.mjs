@@ -15,5 +15,5 @@ const quoteChecks={
 'requestaquote/index.html':['Executive & Personal Branding','Professional Presence — from €499','Positioning — from €790','Executive Visual Library'],
 'hu/ajanlatkeres/index.html':['Executive & Personal Branding','Professzionális jelenlét — 199 600 Ft-tól','Pozicionálás — 316 000 Ft-tól','Executive Visual Library'],
 'de-at/anfrage/index.html':['Executive & Personal Branding','Professional Presence — ab €499','Positionierung — ab €790','Executive Visual Library']};
-for(const [file,tokens] of Object.entries(quoteChecks)){const s=fs.readFileSync(file,'utf8');for(const token of tokens){if(!s.includes(token)){console.error('FAIL quote architecture',file,token);failed=true;}}}
+for(const [file,tokens] of Object.entries(quoteChecks)){const s=fs.readFileSync(file,'utf8');for(const token of tokens){if(!s.replace(/<\/?span\b[^>]*>/g,'').includes(token)){console.error('FAIL quote architecture',file,token);failed=true;}}}
 if(failed)process.exit(1);console.log('PASS: evidence-led Executive investment layer is consistent.');
