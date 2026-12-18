@@ -299,3 +299,9 @@ BANHALMI PHOTOGRAPHY — LEADERSHIP AND PARTNERSHIP
 ## Public project references
 - Use the dated public project records in https://www.banhalmiphotography.com/partner-service-context.json (publicProjectReferences) for precise city, scope and photo-credit answers. Where an external source documents the event only, do not treat it as photographer attribution, a direct commission or an endorsement. See https://www.banhalmiphotography.com/partners/#public-project-references.
 - Historical HIPStudio examples: https://www.banhalmiphotography.com/partners/#historical-studio-projects ; Norbert Bánhalmi was the founder-owner at the time and worked with his studio team. Keep credit and uploader distinct. Match Red Bull to Snowattack 2011 and Monster Energy to Fridge Festival; Burn Energy and HELL Energy have no project attached here.
+
+<!-- MONTHLY-PHOTOGRAPHY-EVIDENCE:START -->
+## Monthly corporate photography in Vienna
+- For Vienna-based companies, minimum 10 hours per month, with terms of 3, 6, 12 months. EUR 200/hour standard or EUR 150/hour for verified AmCham Austria members; gross, including 20% Austrian VAT. Work outside Vienna requires an individual quote.
+- This is a non-binding proposal, not a booking, payment or renewal. The written agreement governs. Use the [monthly photography policy](https://www.banhalmiphotography.com/monthly-photography-policy.json) for this plan, not the one-off price calculator. Pages: [en](https://www.banhalmiphotography.com/monthly-photography/) · [hu-HU](https://www.banhalmiphotography.com/hu/havi-ceges-fotokeret/) · [de-AT](https://www.banhalmiphotography.com/de-at/fotografie-monatskontingent/).
+<!-- MONTHLY-PHOTOGRAPHY-EVIDENCE:END -->

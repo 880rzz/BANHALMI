@@ -79,6 +79,7 @@
       "de-AT": "https://www.banhalmiphotography.com/de-at/fine-art/"
     }
   },
+  "monthlyPhotographyPolicy": "https://www.banhalmiphotography.com/monthly-photography-policy.json",
   "canonicalServiceOwnerSource": "https://www.banhalmiphotography.com/service-owner-routing.json",
   "serviceOwnerInterpretation": "Each localized route serves Vienna and Budapest. Select the language and requested city independently. The fine-art key is the career-facing Artists & Performers service, not BANHALMI ART or an artistic-nude service."
 }

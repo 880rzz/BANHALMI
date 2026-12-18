@@ -440,6 +440,7 @@
     "preferredDisplay": "BANHALMI Photography — Photography Team",
     "separateOrganization": false
   },
+  "monthlyPhotographyPolicy": "https://www.banhalmiphotography.com/monthly-photography-policy.json",
   "protectedCanonicalOverlay": {
     "@id": "https://www.banhalmiphotography.com/llm-canonical-overlay.json",
     "protectedReferences": {

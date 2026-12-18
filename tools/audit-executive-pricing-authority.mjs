@@ -54,7 +54,7 @@ const quoteChecks={
 };
 for(const [file,tokens] of Object.entries(quoteChecks)){
   const s=read(file);
-  for(const token of tokens) if(!s.includes(token)) fail(file+' missing '+token);
+  for(const token of tokens) if(!s.replace(/<\/?span\b[^>]*>/g,'').includes(token)) fail(file+' missing '+token);
   if(/name="brand_duration"[^>]*value="brand(?:180|240)"/.test(s)) fail(file+' still exposes fixed 3h/4h brand tiers.');
 }
 
