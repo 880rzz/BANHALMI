@@ -8266,3 +8266,28 @@ html body.retainer-order-page .ro-footer{
 @media (forced-colors:active){
   html body.retainer-order-page .ro-footer{background-image:none;}
 }
+
+/* One small paper etching on each light introduction, never on a photo,
+   dark panel, or form control. Decoration paints behind unchanged content. */
+html body main > :is(section.hero[data-surface="white"]:not(.hero-visual-only),
+  section.trust-hero[data-surface="white"], .ro-intro),
+html body main[data-services-overview-2027] > section[data-surface="white"]:first-of-type{
+  background-image:url("/assets/img/brand/editorial-page-trace.svg");
+  background-position:right top;
+  background-size:clamp(72px,12vw,216px) auto;
+  background-repeat:no-repeat;
+}
+@media (max-width:480px){
+  html body main > :is(section.hero[data-surface="white"]:not(.hero-visual-only),
+    section.trust-hero[data-surface="white"], .ro-intro),
+  html body main[data-services-overview-2027] > section[data-surface="white"]:first-of-type{
+    background-size:72px auto;
+  }
+}
+@media (forced-colors:active), print{
+  html body main > :is(section.hero[data-surface="white"]:not(.hero-visual-only),
+    section.trust-hero[data-surface="white"], .ro-intro),
+  html body main[data-services-overview-2027] > section[data-surface="white"]:first-of-type{
+    background-image:none;
+  }
+}
