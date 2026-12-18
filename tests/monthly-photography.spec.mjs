@@ -58,3 +58,38 @@ for (const [plan,quote,portal] of routes) for (const width of [320,390,1440]) {
     expect(sends).toBe(2);
   });
 }
+
+for (const [plan,quote] of routes) for (const width of [820,1024]) {
+  test('tablet editorial rails: '+plan+' '+width, async ({page}) => {
+    await page.setViewportSize({width,height:920});
+    await page.goto(plan);
+    const rates=page.locator('.plan-rate-grid');
+    await expect(rates.locator('a')).toHaveAttribute('href','https://amcham.at/members-list/');
+    await expect(rates.locator('strong')).toHaveText([/150/,/200/]);
+    const geometry=await page.locator('.monthly-photography .ro-grid').evaluate(grid=>{
+      const notes=grid.querySelector('.ro-notes');
+      const p=notes.querySelector(':scope > p');
+      const field=notes.querySelector('.ro-field');
+      const panels=[...grid.children].map(node=>getComputedStyle(node).backgroundColor);
+      const left=node=>node.getBoundingClientRect().left;
+      return {
+        paragraphOffset:Math.abs(left(p)+parseFloat(getComputedStyle(p).paddingInlineStart)-left(field)),
+        panelWidths:[...grid.children].map(node=>node.getBoundingClientRect().width),
+        panelRow:Math.abs(grid.children[0].getBoundingClientRect().top-grid.children[1].getBoundingClientRect().top),
+        panels,
+        inputs:[...grid.querySelectorAll('#hours,#term')].map(node=>node.getBoundingClientRect().top)
+      };
+    });
+    expect(geometry.paragraphOffset).toBeLessThan(2);
+    expect(new Set(geometry.panels).size).toBe(2);
+    if(width===820) expect(geometry.panelRow).toBeGreaterThan(0);
+    else {
+      expect(geometry.panelRow).toBeLessThan(2);
+      expect(Math.abs(geometry.panelWidths[0]-geometry.panelWidths[1])).toBeLessThan(2);
+      expect(Math.abs(geometry.inputs[0]-geometry.inputs[1])).toBeLessThan(2);
+    }
+    await page.goto(quote);
+    const row=await page.locator('.quote-price-cards').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
+    expect(row).toBe(2);
+  });
+}
