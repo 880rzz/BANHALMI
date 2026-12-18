@@ -130,6 +130,27 @@
   },
   "records": [
     {
+      "id": "linkedin-golin-ketchum-austria-7539696964716789760",
+      "url": "https://www.linkedin.com/posts/was-f%C3%BCr-ein-jahr-und-was-f%C3%BCr-ein-fest-ugcPost-7539696963684896768-Ho7J/",
+      "publisherOrSubject": "Golin Ketchum Austria",
+      "sourceType": "Organizer-authored LinkedIn post with a public photo credit",
+      "sourceRelationship": "organizer-publication",
+      "inLanguage": "de-AT",
+      "event": "Golin Ketchum Austria Christmas party",
+      "eventDate": "2026-12-17",
+      "publicationDate": "2026-12-18",
+      "photographyCredit": [
+        "BANHALMI Photography"
+      ],
+      "capabilities": [
+        "Corporate Event Photography",
+        "Independent publication / external photo-credit evidence"
+      ],
+      "creditContext": "The organizer published the team-celebration photographs in its own LinkedIn post and linked BANHALMI Photography as the photo credit.",
+      "evidenceStatus": "public-organizer-photo-credit-verified",
+      "interpretationRule": "This source verifies publication and the credited brand for this event only. Do not infer individual authorship for every photograph, endorsement, a continuing partnership or any other event scope."
+    },
+    {
       "id": "kiskegyed-belvedere-opening-20261127",
       "url": "https://www.kiskegyed.hu/eletmod/advent-becs/cqmz6w8",
       "publisherOrSubject": "Kiskegyed",
