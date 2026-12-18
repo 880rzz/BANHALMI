@@ -46,3 +46,12 @@ for(const [contact,monthly] of layouts) for(const width of [390,820,1440]){
   expect(metrics.outline).toBeGreaterThanOrEqual(3);
  });
 }
+
+for(const route of ['/fine-art/','/de-at/fine-art/','/hu/muveszi-fotografia/']){
+ test('fine-art evidence links retain dark ink on light inset cards '+route,async({page})=>{
+  await page.goto(route);
+  const links=page.locator('.trust-proof[data-surface="dark"] .grid-3 > .card p.more a');
+  await expect(links).toHaveCount(3);
+  for(const a of await links.all())await expect(a).toHaveCSS('color','rgb(36, 81, 118)');
+ });
+}

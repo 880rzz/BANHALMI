@@ -8334,8 +8334,13 @@ html body :is(main,#main) :is(.bn-heading-accent,.title-accent,.semantic-emphasi
   -webkit-text-fill-color:currentColor;
 }
 html body :is(main,#main) :is([data-surface="dark"],.cta-band,.trust-proof,.dark-band,.section-dark,.event-hero--dark,.artist-cta,.hero-visual-only)
-  :is(.bn-heading-accent,.title-accent,.semantic-emphasis,.hero-signature-line,.eyebrow,.ro-kicker,.fp-decision-eyebrow){
+  :is(.bn-heading-accent,.title-accent,.semantic-emphasis,.eyebrow,.ro-kicker,.fp-decision-eyebrow){
   color:#e7edf5;
+  -webkit-text-fill-color:currentColor;
+}
+/* The signature sits on the existing white sweep, not on the photograph. */
+html body main[data-homepage-redesign="stage76"] > .hero-visual-only .hero-signature-line{
+  color:var(--bn-editorial-navy);
   -webkit-text-fill-color:currentColor;
 }
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
@@ -8597,6 +8602,10 @@ html body main{
 }
 html body main :is([data-surface="dark"],.trust-proof,.hero-visual-only,.cta-band,.artist-cta,.event-hero--dark){
   --bn-prose-action-ink:#e1edf9;
+}
+/* The fine-art evidence tiles are light insets within a dark section. */
+html body main .trust-proof[data-surface="dark"] .grid-3 > .card{
+  --bn-prose-action-ink:#245176;
 }
 html body main :is(a.btn-link,a.fp-text-action){transition-property:opacity,transform,border-color,background-color;}
 html body main :where(p,li,dt,dd,figcaption,.contact-path-links,.fp-art-path,.structural-prose)
