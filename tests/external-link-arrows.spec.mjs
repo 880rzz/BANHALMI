@@ -210,7 +210,18 @@ for(const [route,title] of [['/','News'],['/hu/','Hírek'],['/de-at/','Aktuelles
       await expect(menuButton).toBeFocused();
       await expect(menuNews).not.toBeVisible();
       const dockButton=page.locator('.banhalmi-contact-trigger');
+      // The dock intentionally yields to primary page actions and the consent bar.
+      // Test from a normal unobstructed scroll position instead of focusing a hidden button.
+      if (!await dockButton.isVisible()) {
+        for (const fraction of [0.35,0.55,0.75,0.9]) {
+          await page.evaluate(f => window.scrollTo(0, document.documentElement.scrollHeight*f),fraction);
+          await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+          if (await dockButton.isVisible()) break;
+        }
+      }
+      await expect(dockButton).toBeVisible();
       await dockButton.focus();
+      await expect(dockButton).toBeFocused();
       await page.keyboard.press('Enter');
       const panel=page.locator('#banhalmi-contact-panel');
       const dockNews=panel.locator('[data-contact-role="news"]');
