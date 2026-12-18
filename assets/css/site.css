@@ -8736,20 +8736,65 @@ html body main [data-quote-next-steps] :is(.btn-ghost,.btn-secondary){
   color:#183352;
   -webkit-text-fill-color:currentColor;
 }
-html body main :is(.quote-calculator-disclosure,.quote-deep-details){
+/* Quotes: one uninterrupted soft canvas, navy chapter labels, no white tail strips. */
+html body main .quote-calculator-disclosure{
   margin-block:clamp(12px,2.1vw,25px);
+  max-inline-size:none;
+  padding-inline:0;
 }
 html body main .quote-calculator-disclosure > summary{
+  margin-inline:auto;
+  inline-size:min(calc(100% - 2 * var(--bn-page-gutter,16px)),var(--bn-content-max,1280px));
   border-color:#c3b28b;
   border-radius:8px;
   min-block-size:48px;
 }
-html body main .quote-deep-details{border-block-color:var(--bn-editorial-rule);}
+html body main .quote-calculator-disclosure[open] > section[data-surface="soft"]{
+  background:#f3f3f5;
+}
+html body :is(main,#main) .smart-quote-layout [data-smart-quote] > .quote-step:nth-child(even of .quote-step) > h3:first-child,
+html body main .smart-quote-layout .pricing-logic-card > summary,
+html body.monthly-photography :is(main,#main).ro-shell :is(.ro-card-main,.ro-notes,[aria-labelledby="plan-enquiry"]) > h2:first-child{
+  --bn-heading-bg:linear-gradient(112deg,#15263c,#233b55);
+  --bn-heading-clip:border-box;
+  --bn-heading-fill:currentColor;
+  background:linear-gradient(112deg,#15263c,#233b55);
+  color:#f4f6fb;
+  -webkit-text-fill-color:currentColor;
+  border-radius:8px;
+}
+html body :is(main,#main) .smart-quote-layout [data-smart-quote] > .quote-step:nth-child(even of .quote-step) > h3:first-child,
+html body.monthly-photography :is(main,#main).ro-shell :is(.ro-card-main,.ro-notes,[aria-labelledby="plan-enquiry"]) > h2:first-child{
+  padding:.65rem .82rem;
+}
+html body.monthly-photography{
+  background-color:#f3f3f5;
+}
+html body.monthly-photography > main.ro-shell{
+  background:transparent;
+}
+html body.monthly-photography .ro-shell .plan-details > summary{
+  padding:.56rem .82rem;
+  border-radius:8px;
+  background:linear-gradient(112deg,#15263c,#233b55);
+  color:#f4f6fb;
+}
 html body main [data-quote-next-steps]{padding-block:clamp(23px,3.3vw,48px);}
 html body main:has(> .quote-deep-details){padding-block-end:0;}
 html body main:has(> .quote-deep-details) > .quote-deep-details:last-child{
-  margin-block-end:clamp(16px,2.5vw,32px);
+  margin-block:0;
+  border-block-color:var(--bn-editorial-rule);
+  background-color:#142439;
 }
+html body main > .quote-deep-details:last-child > summary{
+  color:#f4f6fb;
+  background-color:#142439;
+  -webkit-text-fill-color:currentColor;
+  padding-inline-start:var(--bn-page-gutter,16px);
+}
+html body main > .quote-deep-details:last-child > summary::after{color:var(--gold,#B79C44);}
+html body main > .quote-deep-details:last-child > summary:focus-visible{outline-offset:-3px;}
+html body main > .quote-deep-details:last-child > section{background-color:#f3f3f5;}
 html body main :is(.hero[data-bn-hero-edition],.contact-location-list) :is(.btn-link,.map-card-link)[href]:not([data-banhalmi-link-arrow])::after{
   margin-inline-start:.12em;
 }
