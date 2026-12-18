@@ -3610,25 +3610,18 @@ body.bn-mega-open .lang-switch a.active{color:var(--bn-menu-gold)}
 /* Pricing/package vocabulary authority. The site now presents the quote builder
    consistently as a pricing-and-packages destination in HU / EN / DE. */
 html[lang^="hu"] .bn-mega-cta .bn-mega-link,
-html[lang^="hu"] .next-step-selector .card:first-child h3,
 html[lang^="hu"] a.nav-cta{font-size:0}
 html[lang^="hu"] .bn-mega-cta .bn-mega-link::after,
-html[lang^="hu"] .next-step-selector .card:first-child h3::after,
 html[lang^="hu"] a.nav-cta::after{content:"Árak és csomagajánlatok";font-size:initial}
 html[lang^="en"] .bn-mega-cta .bn-mega-link,
-html[lang^="en"] .next-step-selector .card:first-child h3,
 html[lang^="en"] a.nav-cta{font-size:0}
 html[lang^="en"] .bn-mega-cta .bn-mega-link::after,
-html[lang^="en"] .next-step-selector .card:first-child h3::after,
 html[lang^="en"] a.nav-cta::after{content:"Pricing & packages";font-size:initial}
 html[lang^="de"] .bn-mega-cta .bn-mega-link,
-html[lang^="de"] .next-step-selector .card:first-child h3,
 html[lang^="de"] a.nav-cta{font-size:0}
 html[lang^="de"] .bn-mega-cta .bn-mega-link::after,
-html[lang^="de"] .next-step-selector .card:first-child h3::after,
 html[lang^="de"] a.nav-cta::after{content:"Preise & Pakete";font-size:initial}
 html body .bn-mega-cta .bn-mega-link::after{font-size:clamp(.95rem,1.45vh,1.2rem);line-height:1.08;letter-spacing:-.02em}
-html body .next-step-selector .card:first-child h3::after{font-size:1.2rem;font-weight:600;line-height:1.2;letter-spacing:-.014em}
 html body a.nav-cta::after{font-size:var(--action-label-size);font-weight:500;line-height:1.3;letter-spacing:-.006em}
 
 
@@ -6867,7 +6860,6 @@ html body main[data-homepage-redesign] .hero-copy-only h1,html body main[data-ho
 html body main[data-homepage-redesign] .hero-copy-only h1{font-size:clamp(2rem,2.7vw,2.75rem);line-height:1.02;letter-spacing:-.04em;}
 html body main[data-homepage-redesign] .section-head h2,html body main[data-homepage-redesign] .client-decision-bridge h2,html body main[data-homepage-redesign] .presence-thesis h2{font-size:clamp(1.9rem,2.7vw,3rem);line-height:1.08;letter-spacing:-.035em;}
 html body main[data-homepage-redesign] .fp-decision-system .fp-decision-inner,html body main[data-homepage-redesign] #services>.wrap{width:min(1200px,100%);}
-html body main[data-homepage-redesign] #services .card p>strong{display:none;}
 html body main[data-homepage-redesign] #services .card{min-height:250px;padding:clamp(24px,2.2vw,36px);}
 @media (min-width:1920px){html body main[data-homepage-redesign] .hero-copy-only>.wrap{max-width:520px}html body main[data-homepage-redesign]>.fp-decision-system,html body main[data-homepage-redesign]>#services{padding-inline:clamp(40px,6vw,120px)}}
 @media (max-width:1179px){html body main[data-homepage-redesign] .hero-copy-only h1{max-width:18ch}html body main[data-homepage-redesign] .section-head h2,html body main[data-homepage-redesign] .client-decision-bridge h2,html body main[data-homepage-redesign] .presence-thesis h2{max-width:20ch}}
@@ -7586,12 +7578,6 @@ html body :is(main,#main) blockquote > p{font:inherit}
 html body :is(main,#main) :is(p,blockquote,.lead,.lede,.compact-lead,.fp-decision-lead,.service-context-lead) :is(strong,b){font-weight:700}
 /* Proof cards retain light surfaces on dark editorial sections. */
 html body :is(main,#main) .trust-proof[data-surface="dark"] .grid-3 > .card h3{color:#1d1d1f;}
-html body .next-step-selector .card:first-child h3::after{
-  font-size:var(--bn-editorial-heading-size);
-  font-weight:700;
-  line-height:1.55;
-  letter-spacing:normal;
-}
 
 /* The event photo starts at the title row; the actions stay inside the copy
    column and wrap without extending over the photo. The mobile DOM puts the
@@ -9300,4 +9286,224 @@ html body.monthly-photography [data-monthly-plan] :is(input,select,textarea,butt
     color:CanvasText;
     border-color:CanvasText;
   }
+}
+
+/* BANHALMI ATELIER — contact sheet, print rail and decision dock.
+   Workbench/form controls, images and headings keep their own contracts.
+   Negative space and paper separate reading; navy means a decision. */
+:root{
+  --bn-atelier-paper:#f7f6f3;
+  --bn-atelier-sheet:#fcfbf8;
+  --bn-atelier-ink:#162740;
+  --bn-atelier-muted:#45526a;
+  --bn-atelier-edge:#d6d1c6;
+  --bn-atelier-rule:#a38950;
+  --bn-atelier-light-rule:#e3c991;
+  --bn-atelier-action:#f4f6fb;
+  --bn-atelier-focus:#846728;
+  --bn-atelier-gap:clamp(12px,1.35vw,22px);
+  --bn-atelier-inset:clamp(16px,2.1vw,28px);
+  --bn-atelier-registration:linear-gradient(var(--bn-atelier-rule),var(--bn-atelier-rule)),
+    linear-gradient(var(--bn-atelier-rule),var(--bn-atelier-rule));
+}
+@media screen and (forced-colors:none){
+  html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"]{
+    background-color:var(--bn-atelier-paper);
+    background-image:var(--bn-atelier-registration);
+    background-position:left 0 top 0,left 0 top 0;
+    background-repeat:no-repeat;
+    background-size:clamp(48px,8vw,104px) 1px,1px clamp(40px,6vw,80px);
+  }
+  html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .cards{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:var(--bn-atelier-gap);
+    align-items:stretch;
+  }
+  html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .cards > .card{
+    display:grid;
+    grid-template-columns:2.1rem minmax(0,1fr);
+    grid-template-areas:"frame title" ". copy" ". action";
+    column-gap:clamp(10px,1.3vw,20px);
+    row-gap:clamp(8px,1vw,13px);
+    align-items:start;
+    align-content:start;
+    min-inline-size:0;
+    min-block-size:0;
+    padding:var(--bn-atelier-inset);
+    border-radius:8px;
+    background-size:min(40%,170px) auto,100% 100%;
+    border-color:#4b617a;
+    box-shadow:none;
+    text-decoration:none;
+  }
+  html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .card > .atelier-frame-number{
+    grid-area:frame;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    align-self:start;
+    min-block-size:1.75rem;
+    color:var(--bn-atelier-light-rule);
+    border-block-start:1px solid currentColor;
+    border-block-end:1px solid #6d624a;
+    font-size:.75rem;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.1em;
+    line-height:1;
+    -webkit-text-fill-color:currentColor;
+  }
+  html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .card > h3{
+    grid-area:title;
+    min-block-size:0;
+    margin:0;
+  }
+  html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .card > p{
+    grid-area:copy;
+    margin:0;
+  }
+  html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .card > .more{
+    grid-area:action;
+    margin:0;
+    padding:7px 0 0;
+    border-block-start:1px solid #5d7087;
+    color:var(--bn-atelier-action);
+    font-weight:650;
+  }
+  html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .card:focus-visible{
+    outline:2px solid var(--bn-atelier-focus);
+    outline-offset:3px;
+  }
+  html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .atelier-choice-help{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:4px 1.25rem;
+    margin-block-start:var(--bn-atelier-gap);
+    padding:10px var(--bn-atelier-inset);
+    background:var(--bn-atelier-sheet);
+    border-block:1px solid var(--bn-atelier-edge);
+    color:var(--bn-atelier-muted);
+  }
+  html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .atelier-choice-help p{
+    margin:0;
+    font-size:.9375rem;
+    line-height:1.5;
+  }
+  html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .atelier-choice-help a{
+    display:inline-flex;
+    align-items:center;
+    min-block-size:44px;
+    color:var(--bn-atelier-ink);
+  }
+  @media(min-width:650px){
+    html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .card:last-child{grid-column:span 2}
+  }
+  @media(min-width:1080px){
+    html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+    html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .cards > .card{grid-column:span 2}
+    html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .cards > .card:nth-last-child(-n+2){grid-column:span 3}
+  }
+  @media(hover:hover) and (pointer:fine){
+    html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .cards > .card:hover{
+      border-color:var(--bn-atelier-light-rule);
+    }
+    html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .cards > .card:hover > .more{text-decoration:underline;text-underline-offset:.18em}
+  }
+
+  /* The same registration rhythm on galleries, long-form evidence and trust;
+     neither in front of photographs nor in legal/form prose. */
+  html body main > :is(.service-gallery-section,.art-archive-bridge,.editorial-publication,.service-client-needs,.vipach-relationship):not([data-surface="dark"]){
+    border-block-start:1px solid var(--bn-atelier-edge);
+  }
+  html body main > :is(.service-gallery-section,.art-archive-bridge,.editorial-publication,.vipach-relationship)[data-surface="soft"]{
+    background-color:var(--bn-atelier-paper);
+  }
+  html body main > :is(.service-gallery-section,.art-archive-bridge,.editorial-publication,.service-client-needs,.vipach-relationship)
+    :is(.section-head,.service-gallery-actions) > .eyebrow{
+    width:fit-content;
+    max-inline-size:100%;
+    padding-block-end:.34rem;
+    border-block-end:1px solid var(--bn-atelier-rule);
+  }
+  html body main > .service-gallery-section > .wrap > :is(.service-gallery-actions,.service-gallery-footer){
+    border-block-start:1px solid var(--bn-atelier-edge);
+    padding-block-start:var(--bn-atelier-inset);
+  }
+  html body main > :is(.next-step-selector,.contact-routing):not([data-quote-next-steps]){
+    background-color:var(--bn-atelier-paper);
+    border-block:1px solid var(--bn-atelier-edge);
+  }
+  html body main > :is(.next-step-selector,.contact-routing):not([data-quote-next-steps]) .cards > .card{
+    border-radius:8px;
+    box-shadow:none;
+  }
+  html body main > .next-step-selector:not([data-quote-next-steps]) .cards > .card:not(:first-child){
+    background-color:var(--bn-atelier-sheet);
+    border-color:var(--bn-atelier-edge);
+  }
+  html body main > .next-step-selector:not([data-quote-next-steps]) .cards > .card a[href]:focus-visible,
+  html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .atelier-choice-help a:focus-visible{
+    outline:2px solid var(--bn-atelier-focus);
+    outline-offset:3px;
+  }
+  html body main > .next-step-selector:not([data-quote-next-steps]) .cards > .card:first-child a[href]:focus-visible{
+    outline-color:var(--bn-atelier-light-rule);
+  }
+}
+@media(forced-colors:active),print{
+  html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .atelier-frame-number{color:CanvasText}
+  html body main[data-homepage-redesign] > #services[data-bn-atelier="decision-sheet"] .atelier-choice-help a{color:LinkText}
+}
+
+/* ATELIER 45: full-width in-flow editorial hinges, never content masks. */
+main > .atelier-seam[data-atelier-cut]{
+  --atelier-rise:clamp(34px,6.1vw,76px);
+  --atelier-fold:clamp(28%,72vw,73%);
+  --atelier-seam-paper:#f7f6f3;
+  --atelier-seam-navy:#162740;
+  box-sizing:border-box;
+  position:relative;
+  display:block;
+  inline-size:100%;
+  block-size:var(--atelier-rise);
+  padding:0;
+  margin:0;
+  isolation:isolate;
+  pointer-events:none;
+  background:var(--atelier-seam-paper);
+}
+main > .atelier-seam[data-atelier-cut]::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#101e32 0%,var(--atelier-seam-navy) 90%);
+  clip-path:polygon(0 0,var(--atelier-fold) 0,calc(var(--atelier-fold) + var(--atelier-rise)) 100%,0 100%);
+}
+main > .atelier-seam[data-atelier-cut="gallery"]{
+  --atelier-fold:clamp(12%,28vw,28%);
+}
+main > .atelier-seam[data-atelier-cut="gallery"]::before{
+  background:linear-gradient(90deg,var(--atelier-seam-navy),#101e32);
+  clip-path:polygon(var(--atelier-fold) 0,100% 0,100% 100%,calc(var(--atelier-fold) - var(--atelier-rise)) 100%);
+}
+main > .atelier-seam[data-atelier-cut="contact"]{
+  --atelier-fold:clamp(20%,48vw,48%);
+  --atelier-rise:clamp(29px,4.7vw,61px);
+}
+main > .atelier-seam[data-atelier-cut="contact"]::before{
+  clip-path:polygon(0 0,calc(var(--atelier-fold) + var(--atelier-rise)) 0,var(--atelier-fold) 100%,0 100%);
+}
+@media (max-width:620px){
+  main > .atelier-seam[data-atelier-cut="start"]{--atelier-fold:61%;}
+  main > .atelier-seam[data-atelier-cut="gallery"]{--atelier-fold:34%;}
+}
+@media (forced-colors:active){
+  main > .atelier-seam[data-atelier-cut]{block-size:1px;background:CanvasText;}
+  main > .atelier-seam[data-atelier-cut]::before{content:none;}
+}
+@media print{
+  main > .atelier-seam[data-atelier-cut]{display:none;}
 }
