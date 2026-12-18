@@ -98,12 +98,22 @@ if(expectedFolds.has(pathname)){
 }
 // Check the open quote pricing panel, not just its default closed state.
 if (['/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/'].includes(pathname)) {
-  const calculator = page.locator('#quote-calculator > summary');
+  const calculator = page.locator('#quote-calculator');
+  const calculatorTrigger = calculator.locator(':scope > summary');
   const panel = page.locator('#pricing-logic');
   const trigger = panel.locator(':scope > summary');
-  await calculator.press('Enter');
-  await trigger.press('Enter');
-  const spacing = await panel.evaluate(card => {
+  const calculatorWasOpen = await calculator.evaluate(el => el.open);
+  if (!calculatorWasOpen)
+    failures.push(`${width}px ${pathname}: quote calculator must open by default`);
+  if (!calculatorWasOpen) await calculatorTrigger.press('Enter');
+  const panelWasOpen = await panel.evaluate(el => el.open);
+  if (panelWasOpen)
+    failures.push(`${width}px ${pathname}: pricing explanation should start closed`);
+  if (!panelWasOpen) await trigger.press('Enter');
+  const content = panel.locator('.pricing-logic-details');
+  if (!await content.isVisible())
+    failures.push(`${width}px ${pathname}: pricing panel cannot be opened from the keyboard`);
+  const spacing = await content.isVisible() && await panel.evaluate(card => {
     const frame = card.getBoundingClientRect();
     const cardContent = card.querySelector('.pricing-logic-details');
     const textBlocks = [...cardContent.querySelectorAll('h3, ul, li, p')];
@@ -117,8 +127,10 @@ if (['/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/'].includes(pathname)
       document.documentElement.scrollWidth <= innerWidth + 1;
   });
   if (!spacing) failures.push(`${width}px ${pathname}: open pricing panel copy or list markers lack internal space`);
-  await trigger.press('Space');
-  await calculator.press('Space');
+  if (!panelWasOpen && await panel.evaluate(el => el.open)) await trigger.press('Space');
+  if (!calculatorWasOpen && await calculator.evaluate(el => el.open)) await calculatorTrigger.press('Space');
+  if (await panel.evaluate(el => el.open) !== panelWasOpen || await calculator.evaluate(el => el.open) !== calculatorWasOpen)
+    failures.push(`${width}px ${pathname}: pricing disclosures did not return to their initial state`);
   await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0,0); });
 }
 const result=await page.evaluate(()=>{
