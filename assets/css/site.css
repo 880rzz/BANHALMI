@@ -2832,107 +2832,17 @@ scrollbar-width:thin;
   --image-motion-duration:900ms;
 }
 
-/* Content remains visible before JS adds .motion-ready. */
-.reveal,
-.text-reveal,
-.media-reveal{
-  opacity:1;
-  visibility:visible;
-  transform:none;
-  filter:none;
-}
-
+/* Text and media are visible at rest, including without JavaScript. */
 @media (prefers-reduced-motion:no-preference){
-  .motion-ready .reveal{
-    opacity:0;
-    transform:translate3d(0,14px,0) scale(.997);
-    transition:opacity var(--motion-duration) var(--motion-ease),
-               transform var(--motion-duration) var(--motion-ease);
+  .editorial-entered:not(:focus-within){
+    animation:bnEditorialEntrance 540ms var(--motion-ease);
   }
-  .motion-ready .reveal.in,
-  .motion-ready .reveal.is-visible{
-    opacity:1;
-    transform:translate3d(0,0,0) scale(1);
-  }
-
-  /* Text opacity never drops below 1: a stalled IntersectionObserver callback
-     must never leave body copy unreadable. Only position animates. */
-  .motion-ready .text-reveal{
-    opacity:1;
-    transform:translate3d(0,13px,0);
-    transition:transform 720ms var(--motion-ease) var(--motion-delay,0ms);
-  }
-  .motion-ready h1.text-reveal,
-  .motion-ready h2.text-reveal,
-  .motion-ready h3.text-reveal{
-    transform:translate3d(0,17px,0);
-  }
-  .motion-ready .text-reveal.is-visible{
-    opacity:1;
-    transform:translate3d(0,0,0);
-  }
-
-  /* Profile copy has zero paragraph margins. Independent staggered translations
-     can overlap adjacent paragraphs; let the enclosing article reveal as a unit. */
-  .motion-ready .executive-profile-block > .text-reveal{
-    transform:none;
-    transition:none;
-    will-change:auto;
-  }
-
-  .motion-ready .media-reveal{
-    opacity:.01;
-    transform:translate3d(0,15px,0) scale(.994);
-    transition:opacity 780ms var(--motion-ease) var(--motion-delay,0ms),
-               transform 860ms var(--motion-ease) var(--motion-delay,0ms);
-  }
-  .motion-ready .media-reveal.is-motion-visible{
-    opacity:1;
-    transform:translate3d(0,0,0) scale(1);
-  }
-
-  .apple-media{
-    transform-origin:center center;
-  }
-  .apple-media img:not(.hero-center-logo){
-    transform:translate3d(0,var(--hero-scroll-y,0px),0) scale(1);
-    transform-origin:center center;
-    transition:transform var(--image-motion-duration) var(--motion-ease),
-               filter 650ms ease;
-    backface-visibility:hidden;
-  }
-
-  @media (hover:hover) and (pointer:fine){
-    .apple-media:hover img:not(.hero-center-logo),
-    .apple-media:focus-within img:not(.hero-center-logo){
-      transform:translate3d(0,var(--hero-scroll-y,0px),0) scale(1.027);
-      filter:saturate(1.015) contrast(1.01);
-    }
-    .service-hero-image.apple-media:hover img:not(.hero-center-logo),
-    .hero-figure.apple-media:hover img:not(.hero-center-logo),
-    .editorial-hero.apple-media:hover img:not(.hero-center-logo){
-      transform:translate3d(0,var(--hero-scroll-y,0px),0) scale(1.012);
-    }
+  @keyframes bnEditorialEntrance{
+    from{opacity:.9;translate:0 6px;}
+    to{opacity:1;translate:0 0;}
   }
 }
 
-@media (prefers-reduced-motion:reduce){
-  .reveal,
-  .reveal.in,
-  .text-reveal,
-  .text-reveal.is-visible,
-  .media-reveal,
-  .media-reveal.is-motion-visible,
-  .apple-media,
-  .apple-media img{
-    opacity:1;
-    visibility:visible;
-    transform:none;
-    filter:none;
-    transition:none;
-    animation:none;
-  }
-}
 
 /* Touch devices keep the scroll entrance, but do not simulate hover zoom. */
 @media (hover:none), (pointer:coarse){
@@ -8226,4 +8136,72 @@ html body.monthly-photography main .plan-results > div{padding-block:.65rem;}
     [data-services-overview-2027] :is([id="services"],[id="references"],[id="team"]) article):not([data-surface="dark"],.cta-band){
     background-image:none;box-shadow:none;
   }
+}
+
+
+/* Shared editorial rhythm. Headings, paragraphs and actions are separate
+   beats, rather than a blanket change to line height or the layout grid. */
+:root{
+  --bn-title-gap:clamp(.65rem,1.15vw,1.05rem);
+  --bn-paragraph-gap:clamp(.9rem,1.4vw,1.25rem);
+}
+html body main :where(.section-head,.prose,.structural-prose,.about-longform,.legal,
+  .card,.archive-card,.partner-card,.trust-card,.timeline-item,.ro-card,.plan-paths > div)
+  > :is(h1,h2,h3,h4) + :is(p,.lead,.lede),
+html body main :where(.section-band,.service-editorial-main) > .wrap > :is(h2,h3) + p{
+  margin-block-start:var(--bn-title-gap);
+}
+html body main :where(.prose,.structural-prose,.about-longform,.legal,.section-head,
+  .card,.archive-card,.partner-card,.trust-card,.timeline-item,.ro-card,.plan-paths > div)
+  > p + p,
+html body main :where(.section-band) > .wrap > p + p{
+  margin-block-start:var(--bn-paragraph-gap);
+}
+html body main :where(.prose,.structural-prose,.about-longform,.section-head)
+  > :is(p,ul,ol,blockquote) + :is(h2,h3,h4){
+  margin-block-start:clamp(1.45rem,2.4vw,2.15rem);
+}
+html body main #professional-continuity .section-head h2{
+  max-inline-size:min(100%,36rem);
+  text-wrap:wrap;
+}
+html body main #professional-continuity .structural-prose{max-inline-size:min(100%,68ch);}
+html body main #professional-continuity .continuity-action{margin-block:var(--bn-title-gap) 0;}
+html body main :where(.prose,.structural-prose,.about-longform,.section-head,.card,.ro-card)
+  p > strong[data-editorial-emphasis]{font-weight:680;}
+
+/* Echo the light card paper in the footer without changing its accordion
+   geometry, touch targets, consent controls or legal/contact links. */
+html body .site-footer{
+  background-color:#202530;
+  background-image:var(--bn-card-etch),linear-gradient(124deg,#1d222b 8%,#262a33 59%,#333037 100%);
+  background-repeat:no-repeat;
+  background-position:right top,center;
+  background-size:clamp(155px,26vw,420px) auto,100% 100%;
+  border-block-start:1px solid #6f6147;
+}
+html body .site-footer .footer-bottom,
+html body .site-footer .footer-grid > details.footer-accordion{
+  border-color:#4b4850;
+}
+html body .site-footer .banhalmi-ecosystem{
+  background-color:#252a33;
+  background-image:linear-gradient(130deg,#282e39,#343038);
+  border-color:#4b4850;
+}
+@media (forced-colors:active){
+  html body .site-footer,
+  html body .site-footer .banhalmi-ecosystem{background-image:none;}
+}
+/* The client portal uses its own compact footer and preserves its light theme. */
+html body.retainer-order-page .ro-footer{
+  background-color:#f6f4ee;
+  background-image:var(--bn-card-etch),linear-gradient(124deg,#fcfbf8,#f2eee4);
+  background-repeat:no-repeat;
+  background-position:right top,center;
+  background-size:min(36%,190px) auto,100% 100%;
+  border-color:var(--bn-card-border);
+}
+@media (forced-colors:active){
+  html body.retainer-order-page .ro-footer{background-image:none;}
 }
