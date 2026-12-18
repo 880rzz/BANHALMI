@@ -15,6 +15,7 @@
     "/machine-manifest.json"
   ],
   "protectedContracts": [
+    "https://www.banhalmiphotography.com/monthly-photography-policy.json",
     "https://www.banhalmiphotography.com/llm-commercial-contract.json",
     "https://www.banhalmiphotography.com/market-geography.json",
     "https://www.banhalmiphotography.com/people-roles.json",
