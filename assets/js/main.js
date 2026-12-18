@@ -797,8 +797,9 @@
       var quoteSnapshot = isQuote && quoteEngine && quoteEngine.quoteSelection ?
         quoteEngine.quoteSelection(form, quoteEngine.calculate(form)) : null;
       var estimateNote = quoteSnapshot && form.querySelector('[data-quote-before-send-note]');
-      var quoteReceipt = quoteSnapshot ? ' ' + quoteSnapshot.description + '. ' + quoteSnapshot.amount + '. ' +
-        (estimateNote ? estimateNote.textContent : '') : '';
+      var estimateCopy = estimateNote ? estimateNote.textContent.trim() : '';
+      var receiptAmount = quoteSnapshot && (estimateCopy && quoteSnapshot.amountPlain || quoteSnapshot.amount);
+      var quoteReceipt = quoteSnapshot ? ' ' + quoteSnapshot.description + '. ' + receiptAmount + '. ' + estimateCopy : '';
       // Snapshot the selected service before the async delivery; do not expose
       // the submitted customer payload to the analytics hook.
       var trackedCategoryCode = isQuote ? readRadio(form, 'category') : '';

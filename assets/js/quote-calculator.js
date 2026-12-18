@@ -274,7 +274,8 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
     var photos=count?count+' '+(cat==='event'?(count===1?l.eventPicture:l.eventPictures):(count===1?l.picture:l.pictures)):'';
     var prices=money(e.displayGross,e.displayCurrency,uiLang);
     if(uiLang==='hu')prices+=' ('+money(e.gross,'EUR',uiLang)+')';
-    return {packageLabel:name,duration:duration,description:[name,duration,photos].filter(Boolean).join(' · '),amount:(e.customTravel?l.subtotal:l.gross)+': '+prices+' ('+l.vat+')'};
+    var amountPlain=(e.customTravel?l.subtotal:l.gross)+': '+prices;
+    return {packageLabel:name,duration:duration,description:[name,duration,photos].filter(Boolean).join(' · '),amountPlain:amountPlain,amount:amountPlain+' ('+l.vat+')'};
   }
   function paintQuoteRecap(f,e,uiLang){
     var recap=f.querySelector('[data-quote-before-send]');
