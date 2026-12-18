@@ -8072,3 +8072,139 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
 .monthly-photography [data-plan-note]:empty{display:none}
 .monthly-photography :is(a,button,summary,input,select,textarea):focus-visible{outline:2px solid #765720;outline-offset:3px}
 @media(max-width:40rem){.plan-paths{grid-template-columns:1fr}}
+
+/* Editorial surfaces: tonal grouping without restyling images or legal content.
+   Section skins stay with authored light bands; card textures occupy one corner. */
+:root{
+  --bn-paper-warm:#f8f6f1;
+  --bn-paper-cool:#f1f3f5;
+  --bn-paper-white:#fefefd;
+  --bn-paper-edge:#ded9ce;
+  --bn-panel-gap:clamp(16px,2.1vw,30px);
+  --bn-panel-inset:clamp(18px,2.5vw,36px);
+  --bn-paper-mark:radial-gradient(ellipse at 100% 0,
+    transparent 0 42%,rgba(145,119,63,.075) 42.6% 43.1%,transparent 43.7% 55%,
+    rgba(145,119,63,.055) 55.6% 56.1%,transparent 56.7% 68%,
+    rgba(145,119,63,.045) 68.6% 69.1%,transparent 69.7%);
+  --bn-paper-mark-cool:radial-gradient(ellipse at 100% 0,
+    transparent 0 42%,rgba(62,81,106,.07) 42.6% 43.1%,transparent 43.7% 56%,
+    rgba(62,81,106,.05) 56.6% 57.1%,transparent 57.7% 69%,
+    rgba(62,81,106,.04) 69.6% 70.1%,transparent 70.7%);
+}
+
+/* An explicit section type matters more than a blind odd/even paint rule. */
+html body main > section.section-band[data-surface="soft"]:not(.hero),
+html body main :is(.service-reading-fold__body,.event-reading-fold__body) > section[data-surface="soft"]:not(.hero){
+  background-color:var(--bn-paper-cool);
+  background-image:linear-gradient(120deg,var(--bn-paper-cool),#f7f8f9);
+}
+html body main > section.section-band[data-surface="white"]:not(.hero),
+html body main > section.section-band:not([data-surface]):not(.hero,.cta-band,.trust-proof){
+  border-block-start:1px solid var(--bn-paper-edge);
+}
+html body main > section:is([data-homepage-archive-bridge],#editorial-publication):not([data-surface="dark"]),
+html body main > section.quote-pricing-overview[data-surface="soft"]{
+  background-color:var(--bn-paper-warm);
+  background-image:linear-gradient(115deg,var(--bn-paper-warm),#fdfcf9);
+}
+
+/* Shared real components, not every decorative wrapper. Neutral cards remain
+   light, even when they sit in a dark proof chapter. */
+html body main :is(.cards > .card,.archive-cards > .archive-card,.quote-price-card,
+  .plan-paths > div,.ro-card,.contact-form-panel,.contact-urgent-block,
+  .service-process-grid > .step,.strategy-process-grid > .step):not([data-surface="dark"]){
+  background-color:var(--bn-local-paper,var(--bn-paper-white));
+  background-image:var(--bn-local-mark,var(--bn-paper-mark));
+  background-position:right top;
+  background-size:clamp(90px,18vw,220px) clamp(72px,13vw,155px);
+  background-repeat:no-repeat;
+}
+html body main .plan-paths > div:nth-child(2),
+html body.monthly-photography main :is(.ro-notes,.plan-details){
+  --bn-local-paper:var(--bn-paper-warm);
+}
+html body.monthly-photography main .ro-notes,
+html body main .archive-cards > .archive-card:not([data-surface="dark"]),
+html body main .contact-urgent-block:not([data-surface="dark"]){
+  --bn-local-paper:var(--bn-paper-cool);
+  --bn-local-mark:var(--bn-paper-mark-cool);
+}
+html body main :is(.quote-price-cards,.plan-paths,.contact-layout){
+  gap:var(--bn-panel-gap);
+}
+@media(min-width:561px) and (max-width:1180px){
+  html body main .quote-price-cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+html body main .quote-price-card{padding:var(--bn-panel-inset);gap:.7rem;}
+html body main .plan-picker{margin-block:clamp(2rem,4vw,3rem) clamp(1.4rem,3vw,2.3rem);}
+html body main .plan-picker > h2{margin-block-end:clamp(.9rem,1.8vw,1.35rem);}
+html body main .plan-paths > div{padding:var(--bn-panel-inset);}
+html body main .plan-paths > div > :is(h3,p){margin-inline:0;}
+html body main .plan-paths > div > p{max-inline-size:66ch;margin-block:.6rem 1rem;}
+html body main .plan-picker > p:last-child{margin-block-start:1.05rem;}
+
+html body main .contact-form-panel{
+  border:1px solid var(--bn-paper-edge);
+  border-radius:var(--bn-radius-card,12px);
+  padding:var(--bn-panel-inset);
+}
+
+/* The mounted quote cards already own the gutter. An editorial band rule
+   must not indent direct card copy again or make it a narrower nested rail. */
+html body.monthly-photography main .ro-card > :is(h2,h3,p){
+  inline-size:auto;
+  max-inline-size:100%;
+  margin-inline:0;
+}
+html body.monthly-photography main .ro-card > p{padding-inline:0;}
+html body.monthly-photography main .ro-card > :is(h2,h3){margin-block-end:1rem;text-wrap:pretty;}
+html body.monthly-photography main .ro-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--bn-panel-gap);
+  align-items:start;
+}
+html body.monthly-photography main .ro-card{
+  padding:var(--bn-panel-inset);
+  border-color:var(--bn-paper-edge);
+}
+html body.monthly-photography main .ro-field{gap:.46rem;margin-block-end:1.05rem;}
+html body.monthly-photography main .plan-details{margin-block:var(--bn-panel-gap);}
+html body.monthly-photography main .plan-results > div{padding-block:.65rem;}
+.plan-rate-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.65rem;
+  padding:0;
+  margin:0 0 1.15rem;
+  list-style:none;
+}
+.plan-rate-grid > li{
+  min-inline-size:0;
+  margin:0;
+  padding:.62rem .75rem;
+  border:1px solid var(--bn-paper-edge);
+  border-radius:.45rem;
+  background-color:#fff;
+  display:flex;
+  flex-direction:column;
+  gap:.14rem;
+  line-height:1.4;
+}
+.plan-rate-grid strong{font-variant-numeric:tabular-nums;color:#302713;white-space:nowrap;}
+.plan-rate-grid a{color:#65501d;font-weight:650;}
+.plan-rate-grid small{font-size:.875rem;color:#4e4c47;}
+@supports(grid-template-rows:subgrid){
+  @media(min-width:609px){
+    html body.monthly-photography .ro-card-main .ro-pair{grid-template-rows:auto auto;row-gap:.46rem;margin-block-end:1.05rem;}
+    html body.monthly-photography .ro-card-main .ro-pair > .ro-field{grid-row:span 2;grid-template-rows:subgrid;margin:0;}
+  }
+}
+@media(max-width:850px){
+  html body.monthly-photography main .ro-grid{grid-template-columns:minmax(0,1fr);}
+}
+@media(max-width:360px){.plan-rate-grid{grid-template-columns:minmax(0,1fr);}}
+@media(forced-colors:active){
+  html body main :is(.section-band,.card,.archive-card,.quote-price-card,.ro-card,.contact-form-panel,.contact-urgent-block,.plan-paths > div){
+    background-image:none;
+  }
+}
