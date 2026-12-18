@@ -5054,7 +5054,8 @@ html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
   }
   /* Keep the shared 16px step and 13px choice-card insets while removing
      the extra icon/control columns that narrowed long copy on small phones. */
-  html body main .smart-quote-layout .quote-step{padding-inline:16px;width:calc(100% + 48px);margin-inline:-24px;}
+  /* Only the outer calculator steps may bleed across the page gutters. */
+  html body main .smart-quote-layout [data-smart-quote] > .quote-step{padding-inline:16px;width:calc(100% + 48px);margin-inline:-24px;}
   html body main .smart-quote-layout :is(.category-card,.option-row)>input[type="radio"],
   html body main .smart-quote-layout :is(.category-card,.option-row)>input[type="checkbox"]{
     position:static;
