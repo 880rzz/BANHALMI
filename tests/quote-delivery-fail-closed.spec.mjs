@@ -449,20 +449,21 @@ const durations = [
 
 for (const [locale, route] of prefillRoutes.entries()) {
   for (const width of [320, 390, 768, 1024, 1440, 3840]) {
-    test(route.path + ' card reopen, prefill and monetary contract at ' + width, async ({page}) => {
+    test(route.path + ' deep links, keyboard disclosure and monetary contract at ' + width, async ({page}) => {
       await page.setViewportSize({width, height: width < 500 ? 780 : 1000});
       await page.route('**/*', req => {
         const request=req.request();
         return new URL(request.url()).origin === 'http://127.0.0.1:4173' && request.method()==='GET' ? req.continue() : req.abort();
       });
       await page.goto(route.path);
-      const cards = page.locator('a.quote-price-card');
+      const intents=['service=brand&brand_duration=brand60','service=brand&brand_duration=brand120','service=fine-art&art_type=performer','service=event'];
+      await expect(page.locator('.quote-price-cards, .plan-picker, .location-cards')).toHaveCount(0);
       const toggle = page.locator('#quote-calculator > summary');
       const panel = page.locator('#quote-calculator');
       const count = page.locator('[name="retouched_images"]');
       const recap = page.locator('[data-quote-selection]');
       for (const i of [0, 1, 3, 2]) {
-        await cards.nth(i).click();
+        await page.goto(route.path+'?'+intents[i]+'#quote-calculator');
         await expect(panel).toHaveJSProperty('open', true);
         await expect(count).toHaveValue(expectedCounts[i]);
         await expect(gross(page)).toHaveValue(String(base[i]));
@@ -470,7 +471,7 @@ for (const [locale, route] of prefillRoutes.entries()) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
         await toggle.click();
         await expect(panel).toHaveJSProperty('open', false);
-        await cards.nth(i).click();
+        await toggle.press('Enter');
         await expect(panel).toHaveJSProperty('open', true);
         await expect(count).toHaveValue(expectedCounts[i]);
         if (i<2) {
@@ -589,7 +590,7 @@ for (const locale of routes) {
     let posts = 0;
     await mockFormPost(page, route => { posts++; return route.abort(); });
     await page.goto(locale.path);
-    await page.locator('#quote-calculator > summary').click();
+    await expect(page.locator('#quote-calculator')).toHaveJSProperty('open',true);
     await expect(page.locator('[data-pricing-ready="true"]')).toHaveCount(1);
     const form = page.locator('form[data-smart-quote]');
     const submit = form.locator('button[type="submit"]');

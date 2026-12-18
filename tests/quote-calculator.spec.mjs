@@ -381,7 +381,7 @@ for (const route of routes) {
       await expect(form.locator('[data-pricing-clarity="individual"]')).toBeVisible();
       const styles = await page.evaluate(() => {
         const selectors = [
-          '.quote-hero .structural-prose > p', '.quote-price-card > p', '.quote-calculator-note',
+          '.quote-hero .structural-prose > p',
           '.quote-intro > p', '.quote-decision-guide li', '.category-card > span > em',
           '[data-pricing-clarity="individual"]', '#individual_mode-headshotcv + span', '.form-data-note'
         ];
@@ -462,8 +462,10 @@ for (const [index, route] of routes.entries()) {
       const calculator = page.locator('#quote-calculator');
       const summary = calculator.locator(':scope > summary');
       const surface = calculator.locator(':scope > section[data-surface="soft"]');
-      await expect(surface).toBeHidden();
+      await expect(surface).toBeVisible();
       await summary.focus();
+      await summary.press('Enter');
+      await expect(surface).toBeHidden();
       await summary.press('Enter');
       await expect(surface).toBeVisible();
       await expect(surface).toHaveCSS('background-color', 'rgb(245, 245, 247)');
