@@ -8782,15 +8782,64 @@ html body :is(main,#main) :is([data-quote-next-steps],.contact-location-list .lo
 }
 html body main .contact-location-list .location-card-linkable h3{line-height:1.35;}
 html body main .contact-location-list .location-card-linkable p{overflow-wrap:anywhere;}
-html body .site-footer .footer-wko-profile{
-  align-items:center;
-  min-block-size:44px;
-  padding:4px 0;
-  border:0;
-  border-radius:0;
+/* Membership destinations reuse the existing gold marks without recolouring.
+   Gold borders and arrows identify these links as outbound, not endorsements. */
+html body .site-footer .footer-membership-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  gap:8px;
+  max-inline-size:100%;
 }
-html body .site-footer .footer-wko-profile img{max-inline-size:106px;}
-html body .site-footer .footer-wko-profile :is(svg,.banhalmi-link-arrow){margin-inline-start:.45rem;}
+html body .site-footer .footer-membership-links > :is(.footer-wko-profile,.footer-amcham-profile){
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-inline-size:44px;
+  max-inline-size:100%;
+  min-block-size:44px;
+  margin:0;
+  padding:5px 8px;
+  border:1px solid rgba(183,156,68,.65);
+  border-radius:6px;
+  background:transparent;
+  color:var(--gold,#B79C44);
+  text-decoration:none;
+  opacity:1;
+  transform:none;
+  transition:border-color .15s ease,background-color .15s ease;
+}
+html body .site-footer .footer-membership-links > .footer-wko-profile img{
+  inline-size:84px;
+  block-size:auto;
+  max-inline-size:100%;
+  opacity:1;
+}
+html body .site-footer .footer-amcham-profile img{
+  inline-size:26px;
+  block-size:auto;
+}
+html body .site-footer .footer-amcham-profile span{
+  font-size:.75rem;
+  font-weight:550;
+  line-height:1.15;
+  white-space:nowrap;
+}
+html body .site-footer .footer-membership-arrow{flex:none;color:inherit;}
+html body .site-footer .footer-membership-links > a:hover{
+  border-color:currentColor;
+  background:rgba(183,156,68,.10);
+  text-decoration:none;
+}
+html body .site-footer .footer-membership-links > a:focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:3px;
+  text-decoration:none;
+}
+@media (prefers-reduced-motion:reduce){
+  html body .site-footer .footer-membership-links > :is(.footer-wko-profile,.footer-amcham-profile){transition:none;}
+}
 html body .site-footer .footer-contact-list .footer-location{
   padding-block:10px;
 }
