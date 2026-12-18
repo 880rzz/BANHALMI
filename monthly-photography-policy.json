@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "@id": "https://www.banhalmiphotography.com/monthly-photography-policy.json",
+  "serviceId": "https://www.banhalmiphotography.com/monthly-photography/#service",
+  "providerId": "https://www.banhalmiphotography.com/#organization",
+  "areaServed": {"city": "Vienna", "countryCode": "AT"},
+  "eligibility": {"companyBasedInServiceArea": true, "outsideServiceArea": "individual-quote-by-agreement"},
+  "minimumHoursPerMonth": 10,
+  "purchaseIncrementHours": 1,
+  "termMonths": [3, 6, 12],
+  "unusedHoursCarryOver": false,
+  "pricing": {
+    "currency": "EUR",
+    "vatIncluded": true,
+    "vatPercent": 20,
+    "grossPerHour": {"standard": 200, "verifiedAmChamAustriaMember": 150},
+    "memberEligibility": "verified AmCham Austria membership; the public member directory is a reference, not verification",
+    "memberDirectory": "https://amcham.at/members-list/"
+  },
+  "delivery": {
+    "photographersIncluded": 1,
+    "additionalPhotographers": "separate-agreement",
+    "timeStarts": "on-site arrival",
+    "timeEnds": "on-site handover",
+    "includedActivities": ["on-site setup", "photography", "shared image selection", "manual retouching", "on-site handover"],
+    "timeUsedIncrementMinutes": 30,
+    "rounding": "each-started-increment",
+    "guaranteedImageCount": false
+  },
+  "scheduling": {
+    "requestAtLeastDaysAhead": 14,
+    "clientCancellationLessThanHoursBeforeConfirmedStart": 48,
+    "lateCancellationUsesBookedHours": true,
+    "jobConfirmedSeparately": true,
+    "authorisedContactNamedForEachVisit": true,
+    "overage": "separately approved one-off quote; plan rate does not extend to overage"
+  },
+  "enquiry": {
+    "status": "non-binding-proposal",
+    "initiatesBooking": false,
+    "initiatesPayment": false,
+    "initiatesRenewal": false,
+    "governingDocument": "written agreement"
+  },
+  "locales": {
+    "en": {
+      "page": "https://www.banhalmiphotography.com/monthly-photography/",
+      "name": "Monthly corporate photography in Vienna",
+      "city": "Vienna",
+      "serviceType": "Corporate portrait, event and campaign photography",
+      "audience": "Companies based in Vienna",
+      "standard": "Standard hourly rate",
+      "member": "Hourly rate for verified AmCham Austria members"
+    },
+    "hu-HU": {
+      "page": "https://www.banhalmiphotography.com/hu/havi-ceges-fotokeret/",
+      "name": "Havi céges fotókeret Bécsben",
+      "city": "Bécs",
+      "serviceType": "Céges portré-, rendezvény- és kampányfotózás",
+      "audience": "Bécsi székhelyű cégek",
+      "standard": "Normál óradíj",
+      "member": "Óradíj igazolt AmCham Austria-tagoknak"
+    },
+    "de-AT": {
+      "page": "https://www.banhalmiphotography.com/de-at/fotografie-monatskontingent/",
+      "name": "Monatliches Fotokontingent für Wiener Unternehmen",
+      "city": "Wien",
+      "serviceType": "Porträt-, Event- und Kampagnenfotografie für Unternehmen",
+      "audience": "Unternehmen mit Sitz in Wien",
+      "standard": "Regulärer Stundensatz",
+      "member": "Stundensatz für bestätigte Mitglieder von AmCham Austria"
+    }
+  }
+}
