@@ -110,33 +110,9 @@
     else if (desktopFooter.addListener) desktopFooter.addListener(syncFooterMode);
   }
 
-  // Scroll reveal (respects reduced motion)
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var items = document.querySelectorAll(".reveal");
-  if (!reduce && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    // Register below-fold reveal targets in small frame batches instead of
-    // one startup loop. This preserves the visual behavior while keeping the
-    // initial main-thread task short on mobile CPUs.
-    var revealIndex = 0;
-    function observeRevealBatch() {
-      var end = Math.min(revealIndex + 8, items.length);
-      while (revealIndex < end) {
-        io.observe(items[revealIndex]);
-        revealIndex += 1;
-      }
-      if (revealIndex < items.length) window.requestAnimationFrame(observeRevealBatch);
-    }
-    if (items.length) window.requestAnimationFrame(observeRevealBatch);
-  } else {
-    items.forEach(function (el) { el.classList.add("in"); });
+  // Keep form feedback independent from the decorative entrance observer.
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
 
   // Versioned cookie/optional-service consent gate.
@@ -780,7 +756,7 @@
           pendingInvalidField = null;
           if (!firstInvalid || firstInvalid.validity.valid) return;
           firstInvalid.focus({preventScroll:true});
-          firstInvalid.scrollIntoView({behavior:reduce ? 'auto' : 'smooth',block:'center'});
+          firstInvalid.scrollIntoView({behavior:prefersReducedMotion() ? 'auto' : 'smooth',block:'center'});
         });
       }, true);
       function clearCorrectedField(event) {
@@ -882,7 +858,7 @@
           note.textContent = text || message('success');
           note.dataset.state = isError ? 'error' : 'success';
           note.style.color = isError? '#8a2f18': 'var(--gold-deep)';
-          note.scrollIntoView({ behavior: reduce? "auto": "smooth", block: "center" });
+          note.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
         }
       }
       function openMailFallback() {
@@ -1119,98 +1095,35 @@
     }
   }
 
-  // Apple-inspired motion system — restrained, accessible and performance-safe.
+  // Editorial entrance: animate only the block that enters the viewport.
+  // Never pre-hide its text, move children independently, or put focusable UI
+  // inside a moving form, hero or overlay. No scroll listener is needed.
   (function () {
-    // Mobile visitors get the finished content immediately. The editorial motion
-    // layer is decorative and its full-DOM scan is not worth blocking the main
-    // thread on compact/mobile CPUs. Desktop keeps the original motion system.
-    var compactViewport = window.matchMedia && window.matchMedia("(max-width: 680px)").matches;
-    if (compactViewport) return;
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var canObserve = "IntersectionObserver" in window;
-    var rootElement = document.documentElement;
-    var skipSelector = "form, nav, footer, .nav-links, .cookie, .universal-lightbox, .age-verification-dialog, [data-no-motion]";
-
-    function shouldSkip(element) {
-      return !element || !!element.closest(skipSelector);
-    }
-
-    var textNodes = Array.prototype.slice.call(document.querySelectorAll(
-      "main h1, main h2, main h3, main h4, main .lead, main .eyebrow, main p, main li, main blockquote, main dt, main dd"
+    if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: no-preference)").matches ||
+        !("IntersectionObserver" in window)) return;
+    var skip = ".hero, .hero-copy-only, .hero-visual-only, nav, form, details, [data-smart-quote], [data-no-motion], [role=dialog], .universal-lightbox";
+    var nodes = Array.from(document.querySelectorAll(
+      "main .section-head, main .prose, main .cards, main .archive-cards, main .vipach-relationship .structural-prose, footer.site-footer .footer-brand-col"
     )).filter(function (element) {
-      return !shouldSkip(element);
+      return !element.closest(skip) &&
+        !element.parentElement.closest(".section-head, .prose, .cards, .archive-cards") &&
+        element.getBoundingClientRect().top > window.innerHeight;
     });
-
-    var parentCounts = new WeakMap();
-    textNodes.forEach(function (element) {
-      element.classList.add("text-reveal");
-      var parent = element.parentElement || document.body;
-      var count = parentCounts.get(parent) || 0;
-      element.style.setProperty("--motion-delay", Math.min(count, 4) * 38 + "ms");
-      parentCounts.set(parent, count + 1);
-    });
-
-    var mediaNodes = Array.prototype.slice.call(document.querySelectorAll([
-      ".editorial-image",
-      ".service-hero-image",
-      ".case-study-hero-image",
-      ".pf-item",
-      ".collage-gallery figure",
-      ".service-lower-gallery-item",
-      ".banhalmi-gallery-item",
-      ".banhalmi-fine-art-gallery-item",
-      ".hero-figure",
-      ".person-profile-hero-media",
-      ".amcham-profile-media",
-      ".about-portrait-split figure",
-      ".oeuvre-teaser figure",
-      ".archive-card figure",
-      ".image-open"
-    ].join(","))).filter(function (element) {
-      return !shouldSkip(element) && !element.closest(".universal-lightbox");
-    });
-
-    mediaNodes.forEach(function (element, index) {
-      element.classList.add("apple-media", "media-reveal");
-      element.style.setProperty("--motion-delay", Math.min(index % 4, 3) * 42 + "ms");
-    });
-
-    // CSS only hides enhanced elements after this class is present, so content remains visible if JS fails.
-    rootElement.classList.add("motion-ready");
-
-    function revealImmediately() {
-      textNodes.forEach(function (element) { element.classList.add("is-visible"); });
-      mediaNodes.forEach(function (element) { element.classList.add("is-motion-visible"); });
-    }
-
-    if (reduceMotion || !canObserve) {
-      revealImmediately();
-      return;
-    }
-
-    var textObserver = new IntersectionObserver(function (entries) {
+    if (!nodes.length) return;
+    var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        textObserver.unobserve(entry.target);
+        observer.unobserve(entry.target);
+        if (!entry.target.matches(":focus-within")) entry.target.classList.add("editorial-entered");
       });
-    }, { threshold: 0.08, rootMargin: "0px 0px -7% 0px" });
-
-    var mediaObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-motion-visible");
-        mediaObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
-
-    textNodes.forEach(function (element) { textObserver.observe(element); });
-    mediaNodes.forEach(function (element) { mediaObserver.observe(element); });
-
-    // Safety net: if an observer callback is ever missed (fast programmatic
-    // scroll, tab throttling, browser quirk), force full visibility so
-    // content can never be left stuck below full opacity.
-    setTimeout(revealImmediately, 1800);
+    }, { threshold: 0, rootMargin: "0px 0px -24px 0px" });
+    var cursor = 0;
+    function observeBatch() {
+      var end = Math.min(cursor + 12, nodes.length);
+      while (cursor < end) observer.observe(nodes[cursor++]);
+      if (cursor < nodes.length) window.requestAnimationFrame(observeBatch);
+    }
+    window.requestAnimationFrame(observeBatch);
   })();
 
   // Hero remains static by design: no scroll-linked layout reads or parallax writes.
