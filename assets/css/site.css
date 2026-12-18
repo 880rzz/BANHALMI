@@ -65,10 +65,10 @@ body{
 
 img{max-width:100%;display:block;}
 a{color:var(--navy);text-decoration:none;}
-/* Contextual service links must remain identifiable in running text without colour alone. */
+/* Running-text links use the unified link treatment below. */
 .service-search-context a,
 .service-gallery-section .section-head p a{
-  text-decoration:underline;
+  text-decoration:none;
   text-decoration-thickness:1px;
   text-underline-offset:.16em;
 }
@@ -1515,7 +1515,7 @@ button.card:hover,
   background:transparent;
   color:inherit;
   font:inherit;
-  text-decoration:underline;
+  text-decoration:none;
   text-underline-offset:3px;
   cursor:pointer;
   padding:0;
@@ -1840,7 +1840,7 @@ main strong.semantic-emphasis{
 }
 main a.editorial-inline-link{
   color:inherit;
-  text-decoration:underline;
+  text-decoration:none;
   text-decoration-thickness:1px;
   text-underline-offset:.18em;
   text-decoration-color:rgba(32,37,48,.38);
@@ -1881,7 +1881,7 @@ main a.editorial-inline-link:hover{
 .timeline-entry{display:grid;grid-template-columns:110px 1fr;gap:22px;padding:28px 0;border-bottom:1px solid var(--line);}.timeline-year{font-weight:650;color:var(--gold-deep)}.timeline-entry p{margin:0;}
 .exhibition-list{border-top:1px solid var(--line);}.exhibition-entry{display:grid;grid-template-columns:210px minmax(260px,.9fr) minmax(300px,1.4fr) auto;gap:28px;align-items:start;padding:34px 0;border-bottom:1px solid var(--line);}.exhibition-meta{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:.86rem}.exhibition-entry h3{margin:0;font-size:clamp(1.2rem,1.6vw,1.55rem)}.exhibition-entry p{margin:0;line-height:1.65}.exhibition-entry .btn-link{white-space:nowrap;}
 .books-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.book-authors{font-size:.92rem;color:var(--muted);}
-.media-index{list-style:none;padding:0;margin:0 0 30px;border-top:1px solid var(--line);}.media-index li{display:grid;grid-template-columns:80px 1fr;gap:20px;padding:17px 0;border-bottom:1px solid var(--line);}.media-index span{color:var(--gold-deep);font-weight:600}.media-index a{text-decoration:none}.media-index a:hover{text-decoration:underline}.two-reading-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.archive-actions{margin-top:42px;}
+.media-index{list-style:none;padding:0;margin:0 0 30px;border-top:1px solid var(--line);}.media-index li{display:grid;grid-template-columns:80px 1fr;gap:20px;padding:17px 0;border-bottom:1px solid var(--line);}.media-index span{color:var(--gold-deep);font-weight:600}.media-index a{text-decoration:none}.media-index a:hover{text-decoration:none}.two-reading-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.archive-actions{margin-top:42px;}
 .archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.archive-grid .card{min-height:260px;display:flex;flex-direction:column}.archive-return{margin-top:40px}.about-portrait-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:clamp(40px,8vw,120px);align-items:center;}
 @media (max-width:1050px){.service-process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exhibition-entry{grid-template-columns:150px 1fr 1.5fr}.exhibition-entry .btn-link{grid-column:2/-1}.books-grid{grid-template-columns:1fr}}
 @media (max-width:760px){.service-uses,.oeuvre-teaser,.about-portrait-split{grid-template-columns:1fr}.timeline-grid{grid-template-columns:1fr}.exhibition-entry{grid-template-columns:1fr;gap:12px}.exhibition-entry .btn-link{grid-column:auto}.archive-cards,.archive-grid,.two-reading-grid{grid-template-columns:1fr}.oeuvre-jump{top:62px}.universal-lightbox-prev{left:8px}.universal-lightbox-next{right:8px}.universal-lightbox-close{top:10px;right:10px}}
@@ -3070,7 +3070,7 @@ input,select,textarea,button{font-size:max(16px,1rem);}
 /* Text-bearing reference cards share the logo grid, with readable longform and source links. */
 html body main article.partner-card{align-items:flex-start;text-align:left;justify-content:flex-start;}
 html body main article.partner-card :is(h3,p,small){color:#f3f3f0;}
-html body main article.partner-card a{color:#f3f3f0;text-decoration:underline;text-underline-offset:.18em;}
+html body main article.partner-card a{color:#f3f3f0;text-decoration:none;text-underline-offset:.18em;}
 html body main article.partner-card a:is(:hover,:focus-visible){color:#ead390;}
 html body main article.partner-card .partner-reference-links{display:grid;justify-items:start;gap:.32rem;margin:0;padding:0;text-align:start;}
 html body main article.partner-card .partner-reference-links a{margin:0;padding:0;text-align:start;}
@@ -3084,7 +3084,7 @@ html body main article.partner-card .partner-logo{align-self:center;}
 @media (prefers-reduced-motion:reduce){.partner-card{transition:none}.partner-card:hover,.partner-card:focus-visible{transform:none}}
 
 /* BANHALMI_OFFICIAL_ECOSYSTEM */
-.banhalmi-ecosystem{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem 1.25rem;margin:1.6rem auto 0;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.16);font-size:.78rem;line-height:1.5}.banhalmi-ecosystem a{color:inherit;text-decoration:none;opacity:.76}.banhalmi-ecosystem a:hover,.banhalmi-ecosystem a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:.2em}.banhalmi-ecosystem a[aria-current="page"]{opacity:1;font-weight:600}@media(max-width:640px){.banhalmi-ecosystem{align-items:center;flex-direction:column;gap:.55rem}}
+.banhalmi-ecosystem{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem 1.25rem;margin:1.6rem auto 0;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.16);font-size:.78rem;line-height:1.5}.banhalmi-ecosystem a{color:inherit;text-decoration:none;opacity:.76}.banhalmi-ecosystem a:hover,.banhalmi-ecosystem a:focus-visible{opacity:1;text-decoration:none;text-underline-offset:.2em}.banhalmi-ecosystem a[aria-current="page"]{opacity:1;font-weight:600}@media(max-width:640px){.banhalmi-ecosystem{align-items:center;flex-direction:column;gap:.55rem}}
 
 /* Trust Center and legacy layout normalization — 2026-08-03.
    Some audited pages use the newer container/card-grid names. Keep both
@@ -3342,7 +3342,7 @@ html body main .trust-proof .event-ref-item p{
 html body main .trust-proof .event-ref-item p + p{margin-top:12px}
 html body main .trust-proof .event-ref-item a{
   color:#ead67f;
-  text-decoration:underline;
+  text-decoration:none;
   text-underline-offset:.16em;
 }
 html body main .trust-proof .event-ref-item .event-report-langs{
@@ -3378,7 +3378,7 @@ html body main .service-evidence-ssr .event-ref-prose p{
 html body main .service-evidence-ssr .event-ref-prose strong{font-weight:650;color:var(--navy)}
 html body main .service-evidence-ssr .event-ref-prose a{
   color:var(--navy);
-  text-decoration:underline;
+  text-decoration:none;
   text-underline-offset:.16em;
 }
 html body main .service-evidence-ssr .event-ref-prose a:hover,
@@ -3507,7 +3507,7 @@ main .card,.next-step-selector .card,main details{box-shadow:none;}
 /* STAGE69-FINE-ART-PATH:START */
 .fp-art-path{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .75rem;margin-top:1.35rem;color:#656b75;font-size:.95rem;line-height:1.45;}
 .fp-art-path a{color:#1d1d1f;font-weight:650;text-decoration:none;text-underline-offset:.2em;}
-.fp-art-path a:hover{text-decoration:underline;}
+.fp-art-path a:hover{text-decoration:none;}
 .fp-art-path a:focus-visible{outline:3px solid #8A681F;outline-offset:3px;border-radius:6px;}
 @media(max-width:620px){.fp-art-path{display:block;margin-top:1.15rem;}.fp-art-path span{display:block;margin-bottom:.35rem;}.fp-art-path a{display:inline-block;min-height:44px;padding-block:.65rem;}}
 /* STAGE69-FINE-ART-PATH:END */
@@ -3565,7 +3565,7 @@ main :is(h1,h2) .bn-heading-accent{color:#8b6f18;-webkit-text-fill-color:current
   color:var(--bn-menu-gold);
 }
 .bn-mega-link.active,.bn-mega-link[aria-current="page"]{
-  text-decoration-line:underline;
+  text-decoration-line:none;
   text-decoration-thickness:1px;
   text-underline-offset:.22em;
 }
@@ -3621,7 +3621,7 @@ body.bn-mega-open .lang-switch a.active{color:var(--bn-menu-gold)}
 @media (hover:none) and (pointer:coarse){
   .bn-mega-link:focus-visible{
     outline:0;border-radius:0;
-    text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:.22em;
+    text-decoration-line:none;text-decoration-thickness:2px;text-underline-offset:.22em;
   }
 }
 @media(prefers-reduced-motion:reduce){.bn-mega-menu{animation:none;opacity:1;transform:none}.bn-mega-link{transition:none}}
@@ -3745,7 +3745,7 @@ html body a.nav-cta::after{font-size:var(--action-label-size);font-weight:500;li
 .quote-validation-summary h2{margin:0 0 8px;font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.25;color:#7b1111}
 .quote-validation-summary p{margin:0 0 12px;color:#541010}
 .quote-validation-summary ul{margin:0 0 14px;padding-left:1.25rem}
-.quote-validation-summary a{color:#7b1111;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.quote-validation-summary a{color:#7b1111;font-weight:700;text-decoration:none;text-underline-offset:3px}
 .quote-validation-summary button{min-height:44px}
 [data-smart-quote] .is-invalid-field{border-color:#a32020;outline:3px solid rgba(163,32,32,.18);outline-offset:2px;background-color:#fff8f7}
 [data-smart-quote] .is-invalid-group{border:2px solid #a32020;border-radius:14px;box-shadow:0 0 0 4px rgba(163,32,32,.10)}
@@ -4016,7 +4016,7 @@ html body [data-surface="dark"] .section-head :is(h1,h2,h3){color:#F5F5F7;}
 html body [data-surface="dark"] .section-head :is(.eyebrow,.label,.kicker){color:var(--gold);}
 html body .site-footer .brand .brand-word{color:var(--gold);}
 html body main :is(.section,.section-band) p a:not(.btn):not(.btn-link){
-  text-decoration:underline;
+  text-decoration:none;
   text-underline-offset:.18em;
   text-decoration-thickness:max(1px,.07em);
 }
@@ -4286,7 +4286,7 @@ html body .site-footer .footer-accordion>summary{display:flex;align-items:center
 .banhalmi-contact-sep{height:1px;background:rgba(29,29,31,.10);margin:12px 0 10px}
 .banhalmi-contact-label{margin:0 0 6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.10em;color:#6e6e73}
 .banhalmi-contact-fallback{display:none;margin:10px 0 0;font-size:13px;line-height:1.4}
-.banhalmi-contact-fallback a{color:#111;text-decoration:underline}
+.banhalmi-contact-fallback a{color:#111;text-decoration:none}
 .banhalmi-contact-action:focus-visible,.banhalmi-contact-studio:focus-visible,.banhalmi-contact-trigger:focus-visible,.banhalmi-contact-close:focus-visible{outline:2px solid #9b7a34;outline-offset:3px}
 @media(max-width:640px){.banhalmi-contact-dock{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}.banhalmi-contact-trigger{margin-left:auto;display:block}.banhalmi-contact-panel{position:fixed;left:12px;right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 56px);width:auto;max-height:none;overflow:visible;border-radius:20px;padding:14px 12px;box-shadow:0 18px 54px rgba(0,0,0,.16)}}
 /* The runtime adds .is-compact only if the open panel would exceed the viewport.
@@ -4873,7 +4873,7 @@ html body .bn-mega-menu .bn-mega-link[aria-current="page"]{
   background:transparent;
   box-shadow:none;
   transform:none;
-  text-decoration-line:underline;
+  text-decoration-line:none;
   text-decoration-thickness:1px;
   text-underline-offset:.24em;
   text-decoration-color:currentColor;
@@ -7007,7 +7007,7 @@ html body main[data-homepage-redesign] > section[data-surface="dark"] + section[
 /* /HOMEPAGE_LEAN_SEPARATORS_V1 */
 /* HOMEPAGE_ART_PRIVATE_BRIDGE_V1 */
 html body main .homepage-art-private-bridge{margin:clamp(12px,1.4vw,18px) 0 0;max-width:46ch;color:#6e6e73;font-size:clamp(.92rem,.8vw,1.02rem);line-height:1.55}
-html body main .homepage-art-private-bridge a{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:0.18em}
+html body main .homepage-art-private-bridge a{color:inherit;white-space:nowrap;text-decoration:none;text-underline-offset:0.18em}
 /* /HOMEPAGE_ART_PRIVATE_BRIDGE_V1 */
 
 
@@ -7328,7 +7328,7 @@ body.bn-mega-open .site-header .menu-btn span:nth-child(3){transform:rotate(-45d
 .trustindex-evidence{padding:clamp(32px,4vw,56px) 0;background:#f5f5f7;border-block:1px solid rgba(29,29,31,.1)}
 .trustindex-evidence .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px}
 .trustindex-evidence__label{margin:0;color:#1d1d1f;font-size:clamp(1rem,1.2vw,1.18rem);font-weight:600}
-.trustindex-evidence a{color:#424245;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.trustindex-evidence a{color:#424245;text-decoration:none;text-underline-offset:.2em;overflow-wrap:anywhere}
 .trustindex-evidence a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 
 /* Canonical BANHALMI Photography wordmark: compact, with a lighter descriptor. */
@@ -7411,7 +7411,7 @@ html body main .contact-profile-contact :is(a,button[data-contact-reveal]){
 html body main .contact-profile-contact :is(a:not([data-banhalmi-link-arrow]),button[data-contact-reveal]):hover strong,
 html body main .contact-profile-contact :is(a:not([data-banhalmi-link-arrow]),button[data-contact-reveal]):focus-visible strong{
   color:var(--navy);
-  text-decoration:underline;
+  text-decoration:none;
   text-underline-offset:.16em;
 }
 html body main .contact-profile-contact :is(a,button[data-contact-reveal]):focus-visible{
@@ -7891,7 +7891,7 @@ html body main .contact-intro{padding-block:clamp(20px,4vw,48px)}
 html body main .contact-intro h1{margin-block:0 10px}
 html body main .contact-intro .contact-response{margin:0;color:var(--ink)}
 .contact-path-links{display:flex;flex-wrap:wrap;column-gap:22px;row-gap:0;margin-block-start:12px}
-.contact-path-links a,.contact-sidebar .map-card-link,.contact-profiles a{display:inline-flex;align-items:center;min-block-size:44px;text-decoration:underline;text-underline-offset:.2em}
+.contact-path-links a,.contact-sidebar .map-card-link,.contact-profiles a{display:inline-flex;align-items:center;min-block-size:44px;text-decoration:none;text-underline-offset:.2em}
 .contact-path-links small{display:block;color:#575c66;font-size:.875rem;line-height:1.35}
 html body main .contact-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start;gap:clamp(20px,3vw,48px);padding-block:clamp(22px,4vw,44px)}
 html body main .contact-form-panel{min-inline-size:0;margin:0}
@@ -7908,7 +7908,7 @@ html body main .contact-sidebar .contact-urgent-block{margin-block:0 16px}
 .contact-location-list h3{font-size:1rem}
 .contact-sidebar .contact-profiles{margin-block:10px 0}
 @media (max-width:760px){html body main .contact-layout{grid-template-columns:minmax(0,1fr)}}
-.contact-sidebar a.contact-wa{display:inline-flex;align-items:center;min-block-size:44px;font-size:1rem;text-decoration:underline;text-underline-offset:.2em}
+.contact-sidebar a.contact-wa{display:inline-flex;align-items:center;min-block-size:44px;font-size:1rem;text-decoration:none;text-underline-offset:.2em}
 
 /* Editorial disclosures: reserve a soft surface for substantial opened content. */
 main .quote-calculator-disclosure[open] > section[data-surface="soft"]{
@@ -7990,7 +7990,7 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
 .ro-card p{line-height:1.58;margin:0 0 .9rem}
 .ro-notes{background:linear-gradient(145deg,#fcfbf7,#f3f5ef)}
 .ro-notes .ro-other{border-top:1px solid #d8ded2;padding-top:1rem;margin:1.2rem 0 0}
-.ro-shell a,.ro-footer a{color:#264c43;text-decoration:underline;text-underline-offset:.2em}
+.ro-shell a,.ro-footer a{color:#264c43;text-decoration:none;text-underline-offset:.2em}
 .ro-field{display:grid;gap:.36rem;margin:0 0 .9rem;min-width:0}
 .ro-field label{font-size:.92rem;line-height:1.35;font-weight:630;overflow-wrap:anywhere}
 .ro-field small,.ro-minor{font-size:.83rem;color:#414d49;font-weight:400}
@@ -8265,4 +8265,57 @@ html body.retainer-order-page .ro-footer{
 }
 @media (forced-colors:active){
   html body.retainer-order-page .ro-footer{background-image:none;}
+}
+
+
+/* Link hierarchy: text references are identifiable by shape, not colour alone.
+   Real controls, menu items, cards and media keep their own visual affordance.
+   The external-link SVG already carries the off-site cue; do not stack frames. */
+html body :where(p,li,dt,dd,figcaption,small,address,label,.contact-path-links,
+  .contact-profiles,.quote-validation-summary,.banhalmi-contact-fallback,.ro-footer)
+  a[href]:not(:is(.btn,.btn-primary,.btn-secondary,.btn-ghost,.nav-cta,.brand,.card,.archive-card,
+    .partner-card,.contact-wa,.banhalmi-contact-action,.banhalmi-contact-studio,.bn-mega-link,
+    .footer-wko-profile,[role="button"],[data-banhalmi-link-arrow],:has(img,picture,svg,video))):is(
+    [href]:not([href=""],[href*=":"],[href^="//"]),
+    [href^="https://www.banhalmiphotography.com/" i],[href^="https://banhalmiphotography.com/" i],
+    [href="https://www.banhalmiphotography.com" i],[href="https://banhalmiphotography.com" i],
+    [href^="mailto:" i],[href^="tel:" i]){
+  text-decoration:none;
+  font-style:normal;
+  border:solid var(--bn-inline-link-edge,currentColor);
+  border-width:0 1px 1px;
+  border-radius:0 0 .28em .28em;
+  padding-inline:.18em;
+  padding-block-end:.06em;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+html body :is(.bn-mega-menu,.site-header,.site-footer) a[aria-current="page"]{
+  font-weight:720;
+}
+html body :is(main,#main,.site-header,.site-footer,#bn-mega-menu,.banhalmi-contact-dock) a[href]:focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
+@media (forced-colors:active){
+  html body :is(main,#main,.site-header,.site-footer,#bn-mega-menu,.banhalmi-contact-dock) a[href]:focus-visible{
+    outline-color:Highlight;
+  }
+}
+
+/* The generous phone hit area does not make the little link mark taller. */
+html body .contact-path-links > a[href]:not([data-banhalmi-link-arrow]){
+  position:relative;
+  --bn-inline-link-edge:transparent;
+}
+html body .contact-path-links > a[href]:not([data-banhalmi-link-arrow])::before{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  inset-inline:0;
+  inset-block-end:max(.3em,calc((100% - 1.65em) / 2));
+  block-size:.35em;
+  border:solid currentColor;
+  border-width:0 1px 1px;
+  border-radius:0 0 .28em .28em;
 }
