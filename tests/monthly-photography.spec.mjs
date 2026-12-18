@@ -1,0 +1,60 @@
+import { test, expect } from '@playwright/test';
+
+const routes = [
+  ['/monthly-photography/','/requestaquote/','/client-orders/'],
+  ['/hu/havi-ceges-fotokeret/','/hu/ajanlatkeres/','/hu/szerzodeses-megrendeles/'],
+  ['/de-at/fotografie-monatskontingent/','/de-at/anfrage/','/de-at/auftragsportal/'],
+];
+for (const [plan,quote,portal] of routes) for (const width of [320,390,1440]) {
+  test(plan + ' ' + width, async ({page}) => {
+    await page.setViewportSize({width,height:900});
+    let sends = 0, mode = 'ok';
+    await page.route(/banhalmi-form-gateway.*\/api\/banhalmi-form/, async r => {
+      if (r.request().method()==='GET') return r.fulfill({json:{turnstile:{required:false,action:'banhalmi_form'}}});
+      sends++;
+      const payload = r.request().postDataJSON();
+      expect(payload.formType).toBe('contact');
+      expect(payload.sendCopy).toBe(true);
+      expect(payload.privacyAcknowledged).toBe(true);
+      expect(payload.message).toMatch(/Example Vienna GmbH/);
+      expect(payload.message.replace(/\s/g,'')).toMatch(/1[,.]?950/);
+      return r.fulfill({json:mode==='ok' ? {ok:true,adminEmailSent:true,customerEmailSent:true} : {ok:true,adminEmailSent:false,customerEmailSent:false}});
+    });
+    await page.goto(quote);
+    const picker = page.locator('.plan-picker');
+    await picker.locator('a[href="#quote-calculator"]').click();
+    await expect(page.locator('details#quote-calculator')).toHaveJSProperty('open',true);
+    await picker.locator('a[href="'+plan+'"]').click();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://www.banhalmiphotography.com'+plan);
+    await expect(page.locator('main a[href="'+portal+'"]')).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const fill = async () => {
+      await page.locator('#membership').selectOption('member');
+      await page.locator('#hours').fill('13');
+      await page.locator('#term').selectOption('3');
+      await page.locator('#people').fill('6');
+      await page.locator('#images').fill('3');
+      await expect(page.locator('[data-total="compare"]')).toHaveText(/1[ ,.\u00a0]?008/);
+      await expect(page.locator('[data-total="total"]')).toHaveText(/1[ ,.\u00a0]?950/);
+      await expect(page.locator('[data-total="commit"]')).toHaveText(/5[ ,.\u00a0]?850/);
+      await page.locator('#company').fill('Example Vienna GmbH');
+      await page.locator('#address').fill('Wien 1010');
+      await page.locator('#name').fill('QA Example');
+      await page.locator('#email').fill('qa@example.invalid');
+      await page.locator('#privacy').check();
+    };
+    await expect(page.locator('#company-options option').first()).toBeAttached();
+    await fill();
+    const [download] = await Promise.all([page.waitForEvent('download'),page.locator('[data-plan-download]').click()]);
+    expect(download.suggestedFilename()).toBe('BANHALMI-draft.txt');
+    const form = page.locator('form[data-monthly-plan]');
+    mode='fail';
+    await form.locator('button[type="submit"]').click();
+    await expect(form.locator('[data-plan-note]')).toHaveText(await form.getAttribute('data-copy-fail'));
+    await expect(page.locator('#email')).toHaveValue('qa@example.invalid');
+    mode='ok';
+    await form.locator('button[type="submit"]').click();
+    await expect(form.locator('[data-plan-note]')).toHaveText(await form.getAttribute('data-copy-received'));
+    expect(sends).toBe(2);
+  });
+}

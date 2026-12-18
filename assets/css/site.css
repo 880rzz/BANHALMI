@@ -8048,3 +8048,27 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   html body .site-header .brand-word{font-size:.76rem;letter-spacing:.065em;}
   html body .site-header .brand-word>span{display:none;}
 }
+
+/* Monthly business photography catalogue and quote-path picker. */
+.plan-picker{margin-block:1.75rem .4rem}
+.plan-picker h2{font-size:clamp(1.24rem,2.4vw,1.66rem);margin-block:0 .9rem}
+.plan-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,2vw,1rem)}
+.plan-paths>div{border:1px solid #e4e0d6;padding:clamp(.8rem,2vw,1.2rem);border-radius:10px;background:#fff;min-width:0}
+.plan-paths p{margin-block:.45rem .7rem;max-width:60ch}
+.monthly-photography .ro-card{border-color:#e4e0d6}
+.monthly-photography .ro-notes{background:#faf9f5}
+.monthly-photography .ro-button{background:#191918;border-color:#191918;color:#fff;max-width:100%;white-space:normal}
+.monthly-photography .ro-field select{font:inherit;min-height:44px;width:100%;min-width:0;border:1px solid #aeb9af;border-radius:8px;background:#fff;color:#191918;padding:.62rem .75rem}
+.plan-details{margin-block:1rem}
+.plan-details summary{cursor:pointer;min-height:44px;align-content:center;font-weight:650}
+.plan-details[open] summary{margin-bottom:.75rem}
+.plan-details li+li{margin-block-start:.65rem}
+.plan-results{margin-block:1rem}
+.plan-results>div{display:flex;align-items:baseline;justify-content:space-between;gap:.45rem .8rem;flex-wrap:wrap;border-top:1px solid #e4e0d6;padding-block:.55rem}
+.plan-results dd{margin:0;font-variant-numeric:tabular-nums;font-weight:660}
+.plan-comparison{padding-top:.75rem;border-top:1px solid #e4e0d6}
+.plan-privacy{display:flex;gap:.55rem;align-items:baseline;margin-block:.6rem 1rem}
+.monthly-photography [data-plan-note]:not(:empty){margin-block:1rem 0}
+.monthly-photography [data-plan-note]:empty{display:none}
+.monthly-photography :is(a,button,summary,input,select,textarea):focus-visible{outline:2px solid #765720;outline-offset:3px}
+@media(max-width:40rem){.plan-paths{grid-template-columns:1fr}}
