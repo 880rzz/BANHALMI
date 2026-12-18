@@ -8211,23 +8211,8 @@ html body.retainer-order-page .ro-footer{
   html body.retainer-order-page .ro-footer{background-image:none;}
 }
 
-/* Hero editions: one static SVG per rendered route, behind the introductory
-   content, never over the lead photograph. Existing color and layout remain. */
-html body main[data-homepage-redesign] > .hero-copy-only[data-bn-hero-edition],
-html body main [data-bn-hero-edition]{
-  background-image:var(--bn-local-hero-edition,none);
-  background-repeat:no-repeat;
-  background-position:right top;
-  background-size:clamp(170px,37vw,510px) auto;
-}
-@media (max-width:680px){
-  html body main[data-homepage-redesign] > .hero-copy-only[data-bn-hero-edition],
-html body main [data-bn-hero-edition]{background-size:clamp(148px,50vw,230px) auto;}
-}
-@media(forced-colors:active),print{
-  html body main[data-homepage-redesign] > .hero-copy-only[data-bn-hero-edition],
-html body main [data-bn-hero-edition]{background-image:none;}
-}
+/* Hero artwork mapping: one local static SVG per rendered route.
+   The editorial hero contract below owns its placement and visible surface. */
 [data-bn-hero-edition="signature-8a5edab28"]{--bn-local-hero-edition:url("/assets/img/hero-editions/signature-8a5edab28.svg");}
 [data-bn-hero-edition="paper-846c879e1"]{--bn-local-hero-edition:url("/assets/img/hero-editions/paper-846c879e1.svg");}
 [data-bn-hero-edition="portrait-4f10f17be"]{--bn-local-hero-edition:url("/assets/img/hero-editions/portrait-4f10f17be.svg");}
@@ -8345,12 +8330,6 @@ html body main[data-homepage-redesign="stage76"] > .hero-visual-only .hero-signa
 }
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   @media screen and (forced-colors:none){
-    html body :is(main,#main) [data-bn-hero-edition] h1:not(:is(
-      [data-surface="dark"] *,.cta-band *,.dark-band *,.section-dark *,.trust-proof *,.event-hero--dark *,.artist-cta *,.hero-visual-only *)){
-      --bn-heading-bg:var(--bn-heading-navy-sheen);
-      --bn-heading-clip:text;
-      --bn-heading-fill:transparent;
-    }
     html body :is(main,#main) :is(h1,h2) :is(.bn-heading-accent,.title-accent,.semantic-emphasis):not(:is(
       [data-surface="dark"] *,.cta-band *,.dark-band *,.section-dark *,.trust-proof *,.event-hero--dark *,.artist-cta *,.hero-visual-only *)){
       background-image:var(--bn-heading-navy-sheen);
@@ -8667,23 +8646,34 @@ html body #bn-mega-menu .bn-mega-desc{padding-inline-start:15px;}
   }
 }
 
-/* Editorial page composition: local artwork introduces the page; navy marks
-   action and location panels, while forms, galleries and reading stay light. */
+/* Editorial hero contract: the same dark copy surface introduces every
+   content route; the local artwork is a background, not a foreground layer. */
 :root{
   --bn-editorial-rule:#af955b;
-  --bn-hero-paper:linear-gradient(112deg,#fff 27%,#f8f8f7 70%,#eeeff0);
   --bn-hero-navy:linear-gradient(130deg,#102037,#1b314d 75%,#243c58);
 }
-html body main [data-bn-hero-edition]:not([data-surface="dark"],.event-hero--dark){
-  background-color:#f8f8f7;
-  background-image:var(--bn-local-hero-edition,none),var(--bn-hero-paper);
+html body :is(main,#main) [data-bn-hero-edition]{
+  --bn-hero-ink:#f4f6fb;
+  --bn-hero-secondary:#dfe8f3;
+  --bn-hero-gold:#e5cc91;
+  --bn-hero-focus:#f3d9a1;
+  --bn-prose-action-ink:var(--bn-hero-ink);
+  color:var(--bn-hero-ink);
+  background-color:#102037;
+  background-image:var(--bn-local-hero-edition,none),var(--bn-hero-navy);
   background-repeat:no-repeat;
   background-position:right top,center;
   background-size:clamp(235px,50vw,720px) auto,100% 100%;
-  border-block-end:1px solid #dcd9d0;
+  border-block-end:1px solid #425874;
 }
 html body main > .hero[data-bn-hero-edition]:not(.hero-copy-only,.event-hero--dark){
-  padding-block:clamp(24px,4.2vw,62px);
+  padding-block:clamp(29px,4.2vw,65px);
+}
+html body main > [data-bn-hero-edition]:is(.quote-hero,.service-editorial-hero,.oeuvre-hero,.case-study-hero,.partner-hero){
+  padding-block:clamp(38px,5vw,76px);
+}
+html body main > [data-bn-hero-edition]:is(.contact-intro,.trust-hero){
+  padding-block:clamp(26px,3.8vw,52px);
 }
 html body main > .hero.service-editorial-hero[data-bn-hero-edition] > .wrap{
   padding-block:0;
@@ -8708,29 +8698,75 @@ html body :is(main,#main) [data-bn-hero-edition] :is(.lead,.lede):not(.next-step
 html body main .hero[data-bn-hero-edition] :is(h1,.lead){border-inline-start:0;padding-inline-start:0;}
 html body main .hero[data-bn-hero-edition] > .wrap > :is(p,.prose,.hero-actions):last-child{margin-block-end:0;}
 html body main .hero[data-bn-hero-edition] > .wrap > .prose > p:last-child{margin-block-end:0;}
-html body main :is([data-bn-hero-edition].ro-intro){
-  padding:clamp(18px,3.8vw,42px);
-  border:1px solid #dcd9d0;
+html body main [data-bn-hero-edition].ro-intro{
+  max-inline-size:100%;
+  padding:clamp(23px,4vw,48px);
+  border:1px solid #425874;
   border-radius:12px;
 }
-html body main :is(.hero.quote-hero[data-bn-hero-edition],[data-quote-next-steps]){
-  --bn-prose-action-ink:#e7eef9;
-  background-color:#102037;
-  background-image:var(--bn-local-hero-edition,none),var(--bn-hero-navy);
-  background-position:right top,center;
-  background-repeat:no-repeat;
-  color:#f4f6fb;
-}
-html body main :is(.hero.quote-hero[data-bn-hero-edition],[data-quote-next-steps])
-  :is(h1,h2,h3,p,strong,li,a[href]:not(.btn-primary,.btn-ghost)){
-  color:#f4f6fb;
-  -webkit-text-fill-color:currentColor;
-}
-html body :is(main,#main) .hero.quote-hero[data-bn-hero-edition] h1{
+html body :is(main,#main) [data-bn-hero-edition] :is(h1,h2,h3):not(.next-step-selector .card:first-child h3){
   --bn-heading-bg:none;
   --bn-heading-clip:border-box;
   --bn-heading-fill:currentColor;
+  color:var(--bn-hero-ink);
+}
+html body :is(main,#main) [data-bn-hero-edition] :is(h1,h2,h3) :is(.bn-heading-accent,.title-accent,.semantic-emphasis){
+  color:var(--bn-hero-ink);
+  background:none;
+  -webkit-text-fill-color:currentColor;
+}
+html body :is(main,#main) [data-bn-hero-edition] :is(p,li,blockquote,figcaption,small,address,dt,dd,.lead,.lede,.contact-response){
+  color:var(--bn-hero-secondary);
+  -webkit-text-fill-color:currentColor;
+}
+html body :is(main,#main) [data-bn-hero-edition] :is(.eyebrow,.ro-kicker,.hero-location-line,.kicker){
+  color:var(--bn-hero-gold);
+  -webkit-text-fill-color:currentColor;
+}
+html body :is(main,#main) [data-bn-hero-edition] :is(p,strong,li,figcaption) :is(.bn-heading-accent,.title-accent,.semantic-emphasis){
+  color:inherit;
+  -webkit-text-fill-color:currentColor;
+}
+html body :is(main,#main) [data-bn-hero-edition] a[href]:not(:is(.btn-primary,.btn-ghost,.btn-secondary)){
+  color:var(--bn-hero-ink);
+  -webkit-text-fill-color:currentColor;
+}
+html body :is(main,#main) [data-bn-hero-edition] :is(a[href],button):focus-visible{
+  outline:2px solid var(--bn-hero-focus);
+  outline-offset:3px;
+}
+html body :is(main,#main) [data-bn-hero-edition] .btn-primary{
+  color:#14283f;
+  background:#f4f6fb var(--bn-action-paper);
+  border-color:#f4f6fb;
+}
+html body :is(main,#main) [data-bn-hero-edition] .btn-primary:hover{
+  color:#14283f;
+  background:#e5ebf3;
+  border-color:#e5ebf3;
+}
+html body :is(main,#main) [data-bn-hero-edition] :is(.btn-ghost,.btn-secondary){
+  color:var(--bn-hero-ink);
+  background:transparent;
+  border-color:#b4c3d4;
+}
+html body :is(main,#main) [data-bn-hero-edition] :is(.btn-ghost,.btn-secondary):hover{
+  color:var(--bn-hero-ink);
+  background:#304b66;
+  border-color:#dfe8f3;
+}
+/* The quote's closing action is independent of the hero art and photo. */
+html body main [data-quote-next-steps]{
+  --bn-prose-action-ink:#e7eef9;
+  background-color:#102037;
+  background-image:var(--bn-hero-navy);
+  background-position:center;
+  background-repeat:no-repeat;
   color:#f4f6fb;
+}
+html body main [data-quote-next-steps] :is(h1,h2,h3,p,strong,li,a[href]:not(.btn-primary,.btn-ghost)){
+  color:#f4f6fb;
+  -webkit-text-fill-color:currentColor;
 }
 html body main [data-quote-next-steps] :is(.btn-ghost,.btn-secondary){
   color:#183352;
@@ -8897,7 +8933,7 @@ html body .site-footer .footer-contact-list .footer-location-link{
 }
 @media (max-width:760px){
   html body main > .wrap > .crumb{padding-block:16px 8px;}
-  html body main [data-bn-hero-edition]:not([data-surface="dark"],.event-hero--dark){
+  html body :is(main,#main) [data-bn-hero-edition]{
     background-size:clamp(210px,77vw,440px) auto,100% 100%;
   }
   html body main .hero[data-bn-hero-edition] :is(.hero-actions,.service-hero-actions){gap:8px;}
@@ -8908,14 +8944,30 @@ html body .site-footer .footer-contact-list .footer-location-link{
   html body .site-footer .footer-grid > details.footer-accordion{border-color:#6f6147;}
 }
 @media (forced-colors:active),print{
-  html body main [data-bn-hero-edition],
-  html body main .hero.quote-hero[data-bn-hero-edition],
+  html body :is(main,#main) [data-bn-hero-edition]{
+    --bn-hero-ink:CanvasText;
+    --bn-hero-secondary:CanvasText;
+    --bn-hero-gold:CanvasText;
+    --bn-hero-focus:Highlight;
+    --bn-prose-action-ink:LinkText;
+    background:Canvas;
+    color:CanvasText;
+    border-color:CanvasText;
+  }
+  html body :is(main,#main) [data-bn-hero-edition] a[href]:not(:is(.btn-primary,.btn-ghost,.btn-secondary)){
+    color:LinkText;
+  }
+  html body :is(main,#main) [data-bn-hero-edition] :is(.btn-primary,.btn-ghost,.btn-secondary){
+    background:Canvas;
+    color:LinkText;
+    border-color:LinkText;
+  }
   html body main [data-quote-next-steps],
   html body main .contact-location-list .location-card-linkable:nth-child(odd){
     background:Canvas;
     color:CanvasText;
   }
-  html body :is(main,#main) :is(.hero.quote-hero[data-bn-hero-edition],[data-quote-next-steps],
+  html body :is(main,#main) :is([data-quote-next-steps],
     .contact-location-list .location-card-linkable:nth-child(odd)) :is(h1,h2,h3,p,strong,li,a):not(.next-step-selector .card:first-child h3){
     color:CanvasText;
     -webkit-text-fill-color:currentColor;
