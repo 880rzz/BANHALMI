@@ -285,7 +285,9 @@ for(const width of requiredResponsiveWidths){
           if(Math.abs(state.hero.pseudoHeight-ruleHeight)>.5) issues.push(`mobile curved sweep height ${state.hero.pseudoHeight.toFixed(1)}px != ${ruleHeight}px`);
           if(Math.abs(state.hero.pseudoBorderTopWidth-ruleBorder)>.5) issues.push(`mobile gold border width ${state.hero.pseudoBorderTopWidth.toFixed(1)}px != ${ruleBorder}px`);
           if(state.hero.pseudoBorderTopColor!=='rgb(183, 156, 68)') issues.push(`mobile gold border color ${state.hero.pseudoBorderTopColor}`);
-          if(state.hero.pseudoBackground!=='rgb(255, 255, 255)') issues.push(`mobile curved sweep background ${state.hero.pseudoBackground}`);
+          const seamColor=authority.visualGeometry?.homepageHeroMedia?.mobileGoldRuleBackground||'#ffffff';
+          const seamRGB=`rgb(${seamColor.slice(1).match(/.{2}/g).map(channel=>parseInt(channel,16)).join(', ')})`;
+          if(state.hero.pseudoBackground!==seamRGB) issues.push(`mobile curved sweep background ${state.hero.pseudoBackground} != ${seamRGB}`);
           if(!state.hero.pseudoBorderRadius||state.hero.pseudoBorderRadius==='0px') issues.push('mobile curved sweep lost border radius');
         }
       }

@@ -10,6 +10,8 @@
     "protectedOverlay": "https://www.banhalmiphotography.com/llm-canonical-overlay.json"
   },
   "services": {
+    "monthlyPhotographyPolicy": "https://www.banhalmiphotography.com/monthly-photography-policy.json",
+    "monthlyPhotographyRouting": "Separate non-binding plan for Vienna-based companies. Do not apply Budapest or international one-off service coverage, or the one-off price calculator, to this plan.",
     "canonicalSource": "https://www.banhalmiphotography.com/services.json",
     "principal": [
       "Portrait Photography — professional headshot, executive portrait, C-level business portrait, leadership and corporate team photography",
