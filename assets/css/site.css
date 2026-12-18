@@ -1902,7 +1902,6 @@ main a.editorial-inline-link:hover{
 @media (max-width:720px){.entity-facts{grid-template-columns:1fr}.entity-facts dt{padding-bottom:4px;border-bottom:0}.entity-facts dd{padding-top:0}}
 
 /* Social profile footer — text links only; no third-party embeds or tracking. */
-[data-social-footer] a[target="_blank"]::after{content:" ↗";font-size:.72em;opacity:.55;}
 [data-social-footer] a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px;}
 
 /* Official positioning line and location context */
@@ -6661,31 +6660,42 @@ html body .sr-only{
 
 
 /* GLOBAL-TEXT-LINK-ARROW-V2-20261101
-   Mirrors the footer LinkedIn ↗ treatment without changing accessible link names.
-   The glyph must stay glued to the final word: never as a flex-column sibling of
-   .more / .partner-name, and never free to wrap after a breakable space. */
+   A small SVG replaces the decorative font glyph. Keep it with the last word
+   and within the trailing text label of flex-column cards. */
 html body a[data-banhalmi-link-arrow]::after{content:none;display:none;}
 html body a[data-banhalmi-link-arrow]{
   overflow-wrap:normal;
   word-break:normal;
 }
+html body a[href][data-banhalmi-link-arrow]:not(.banhalmi-contact-action),
+html body :is(main,#main,.site-header,.site-footer,#bn-mega-menu) a[href][data-banhalmi-link-arrow]:not(.banhalmi-contact-action){
+  font-style:italic;
+  /* Scoped to runtime-classified external text: override legacy prose and menu states. */
+  text-decoration-line:none;
+}
+html body a[href][data-banhalmi-link-arrow]:not(.banhalmi-contact-action):focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
 html body a[data-banhalmi-link-arrow] .banhalmi-link-arrow{
-  display:inline;
-  margin-inline-start:0;
-  font-size:.72em;
-  line-height:1;
-  font-weight:inherit;
-  opacity:.55;
-  vertical-align:.12em;
-  text-decoration:none;
-  transform:none;
-  white-space:nowrap;
+  display:inline-block;
+  inline-size:.72em;
+  block-size:.72em;
+  flex:none;
+  margin-inline-start:.04em;
+  vertical-align:.02em;
+  opacity:.75;
+  pointer-events:none;
 }
 html body a[data-banhalmi-link-arrow] :is(.more,.partner-name):has(> .banhalmi-link-arrow){
   white-space:nowrap;
 }
 html body a[data-banhalmi-link-arrow]:hover .banhalmi-link-arrow,
-html body a[data-banhalmi-link-arrow]:focus-visible .banhalmi-link-arrow{opacity:.9;}
+html body a[data-banhalmi-link-arrow]:focus-visible .banhalmi-link-arrow{opacity:1;}
+@media (forced-colors:active){
+  html body a[data-banhalmi-link-arrow] .banhalmi-link-arrow{opacity:1;}
+  html body a[href][data-banhalmi-link-arrow]:not(.banhalmi-contact-action):focus-visible{outline-color:Highlight;}
+}
 /* The relocated pricing disclosure is the final content block; do not reserve
    the generic below-fold intrinsic height after its collapsed state. */
 html body main>.service-pricing-section--end{
@@ -7398,8 +7408,8 @@ html body main .contact-profile-contact :is(a,button[data-contact-reveal]){
   color:inherit;
   text-decoration:none;
 }
-html body main .contact-profile-contact :is(a,button[data-contact-reveal]):hover strong,
-html body main .contact-profile-contact :is(a,button[data-contact-reveal]):focus-visible strong{
+html body main .contact-profile-contact :is(a:not([data-banhalmi-link-arrow]),button[data-contact-reveal]):hover strong,
+html body main .contact-profile-contact :is(a:not([data-banhalmi-link-arrow]),button[data-contact-reveal]):focus-visible strong{
   color:var(--navy);
   text-decoration:underline;
   text-underline-offset:.16em;
@@ -7562,11 +7572,11 @@ main :is(.event-reading-fold,.service-reading-fold)[open]>summary::after{transfo
 
 /* Editorial body scale: meaning comes from weight and a rule, not display-size text.
    One end-of-sheet policy covers every existing page family and locale. */
-:root{--bn-editorial-text-size:1.0625rem;--bn-editorial-rule:#a48632}
+:root{--bn-editorial-text-size:1.0625rem;--bn-editorial-heading-size:1rem;--bn-editorial-rule:#a48632}
 html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6,blockquote,.lead,.lede,.compact-lead,.fp-decision-lead,.service-context-lead):not(.next-step-selector .card:first-child h3),
 html body main[data-homepage-redesign] #services :is(.section-head h2,.card h3){
   font-family:var(--font,system-ui,sans-serif);
-  font-size:var(--bn-editorial-text-size);
+  font-size:var(--bn-editorial-heading-size);
   font-weight:700;
   letter-spacing:normal;
   line-height:1.55;
@@ -7578,9 +7588,16 @@ html body main[data-homepage-redesign] #services :is(.section-head h2,.card h3){
   padding-inline-start:.72em;
   box-sizing:border-box;
 }
+/* Keep the editorial hierarchy in weight and whitespace rather than scale.
+   Lead paragraphs retain their original reading size. */
+html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6):not(.next-step-selector .card:first-child h3),
+html body main[data-homepage-redesign] #services :is(.section-head h2,.card h3){
+  line-height:1.46;
+}
 html body :is(main,#main) h1,
 html body main[data-homepage-redesign] .hero-copy-only h1{
   max-inline-size:min(100%,65ch);
+  font-weight:720;
 }
 html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6) :is(.title-accent,.semantic-emphasis,.bn-heading-accent){
   font-size:inherit;
@@ -7593,6 +7610,7 @@ html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6) :is(.title-accent,.semantic-emp
 /* Introductory copy and pull quotes are prose, not headings. Keep the
    editorial rule and scale, with emphasis only on inline keywords. */
 html body :is(main,#main) :is(blockquote,.lead,.lede,.compact-lead,.fp-decision-lead,.service-context-lead):not(.next-step-selector .card:first-child h3):where(:not(h1,h2,h3,h4,h5,h6)){
+  font-size:var(--bn-editorial-text-size);
   font-weight:400;
 }
 html body :is(main,#main) blockquote > p{font:inherit}
@@ -7600,7 +7618,7 @@ html body :is(main,#main) :is(p,blockquote,.lead,.lede,.compact-lead,.fp-decisio
 /* Proof cards retain light surfaces on dark editorial sections. */
 html body :is(main,#main) .trust-proof[data-surface="dark"] .grid-3 > .card h3{color:#1d1d1f;}
 html body .next-step-selector .card:first-child h3::after{
-  font-size:var(--bn-editorial-text-size);
+  font-size:var(--bn-editorial-heading-size);
   font-weight:700;
   line-height:1.55;
   letter-spacing:normal;

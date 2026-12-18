@@ -143,10 +143,11 @@ for(const h of document.querySelectorAll('h1,h2,h3')){if(!visible(h))continue;co
 // The shared editorial contract and event hero must hold at the rendered geometry.
 for(const heading of document.querySelectorAll('main h1,main .section-head h2,main .hero .lead,main blockquote')){
   if(!visible(heading))continue;
-  const css=getComputedStyle(heading), size=1.0625*parseFloat(getComputedStyle(document.documentElement).fontSize);
-  const title=heading.matches('h1,h2,h3,h4,h5,h6'), weight=Number(css.fontWeight);
+  const title=heading.matches('h1,h2,h3,h4,h5,h6');
+  const css=getComputedStyle(heading), size=(title?1:1.0625)*parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const weight=Number(css.fontWeight);
   if(Math.abs(parseFloat(css.fontSize)-size)>.3 || (title?weight<650:weight>500) || parseFloat(css.borderInlineStartWidth)<1)
-    badOverlap.push(`${tag(heading)}: expected body scale, an inline rule, and ${title?'heading hierarchy':'regular prose weight'}`);
+    badOverlap.push(`${tag(heading)}: expected quiet editorial scale, an inline rule, and ${title?'heading hierarchy':'regular prose weight'}`);
 }
 const eventHero=document.querySelector('[data-event-hero]');
 if(eventHero){
