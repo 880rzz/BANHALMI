@@ -82,6 +82,16 @@ for (const [plan,quote] of routes) for (const width of [820,1024]) {
     });
     expect(geometry.paragraphOffset).toBeLessThan(2);
     expect(new Set(geometry.panels).size).toBe(2);
+    for (const card of ['.ro-card-main','.ro-notes']) {
+      const layers = await page.locator(card).first().evaluate(node=>getComputedStyle(node).backgroundImage);
+      expect(layers).toMatch(/editorial-card-contour\.svg/);
+      expect(layers).toMatch(/linear-gradient/);
+    }
+    const asset = await page.request.get('/assets/img/brand/editorial-card-contour.svg');
+    expect(asset.ok()).toBe(true);
+    await page.emulateMedia({forcedColors:'active'});
+    await expect(page.locator('.ro-card.ro-notes')).toHaveCSS('background-image','none');
+    await page.emulateMedia({forcedColors:'none'});
     if(width===820) expect(geometry.panelRow).toBeGreaterThan(0);
     else {
       expect(geometry.panelRow).toBeLessThan(2);
