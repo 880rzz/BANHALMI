@@ -8641,3 +8641,28 @@ html body :is(main,#main,.site-header,.site-footer,#bn-mega-menu,.banhalmi-conta
 @media (prefers-reduced-motion:reduce){
   html body :is(.btn,.quote-pdf-button,.ro-button,.ro-quiet,.banhalmi-contact-trigger){transition:none;}
 }
+
+/* Quiet navigation markers; decorative only, with the caption on the same rail. */
+html body #bn-mega-menu :is(.bn-mega-link,.bn-mega-journal-summary){
+  position:relative;
+  padding-inline-start:15px;
+}
+html body #bn-mega-menu :is(.bn-mega-link,.bn-mega-journal-summary)::before{
+  content:"";
+  position:absolute;
+  inset-inline-start:1px;
+  inset-block-start:50%;
+  inline-size:5px;
+  block-size:5px;
+  border-radius:50%;
+  background:#b79c44;
+  transform:translateY(-50%);
+  pointer-events:none;
+}
+html body #bn-mega-menu .bn-mega-desc{padding-inline-start:15px;}
+@media (forced-colors:active){
+  html body #bn-mega-menu :is(.bn-mega-link,.bn-mega-journal-summary)::before{
+    background:CanvasText;
+    forced-color-adjust:none;
+  }
+}
