@@ -396,6 +396,8 @@ for (const fixture of guidedQuotes) {
     await expect(receipt).toContainText(fixture.duration);
     await expect(receipt).toContainText(fixture.count);
     await expect(receipt).toContainText(fixture.amount);
+    expect((await receipt.textContent()).match(/20\s*%/g)).toHaveLength(1);
+    if (fixture.lang === 'HU') await expect(receipt).toContainText('1 EUR = 400 Ft');
     await expect(receipt).not.toContainText('guided60');
   });
 }
