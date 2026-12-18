@@ -25,8 +25,8 @@ for(const route of routes){
     let excluded=a.matches('.brand,.footer-wko-profile,.btn,.btn-primary,.btn-secondary,.btn-ghost,.nav-cta,.banhalmi-contact-studio,[role="button"]')
       || !!a.querySelector('img,picture,svg,video');
     if(a.matches('.banhalmi-contact-action')){
-      // Booking keeps one decorative external glyph; WhatsApp and other dock actions do not.
-      excluded=a.getAttribute('data-contact-role')!=='booking';
+      // Booking and News open external pages; WhatsApp and other dock actions stay arrow-free.
+      excluded=!['booking','news'].includes(a.getAttribute('data-contact-role'));
     }
     const text=(a.textContent||'').replace(/\u2197/g,'').trim();
     const expected=offsite&&!excluded&&!!text;
@@ -185,4 +185,50 @@ for(const route of ['/contact/','/hu/kapcsolat/','/de-at/kontakt/']){
   // Two columns on desktop: cards should not stack with zero gap.
   expect(metrics.columns.split(' ').filter(Boolean).length).toBeGreaterThanOrEqual(2);
  });
+}
+
+const companyNewsUrl='https://www.linkedin.com/company/banhalmi';
+for(const [route,title] of [['/','News'],['/hu/','Hírek'],['/de-at/','Aktuelles']]){
+  for(const [width,height] of [[320,568],[390,844],[768,1024],[844,390],[1440,900]]){
+    test('News in both navigations: '+route+' at '+width+'×'+height,async({page})=>{
+      const requests=[];
+      page.on('request',req=>{if(new URL(req.url()).hostname.endsWith('linkedin.com')) requests.push(req.url());});
+      await page.setViewportSize({width,height});
+      await page.goto(route);
+      const decline=page.locator('[data-decline]');
+      if(await decline.isVisible())await decline.click();
+      const menuButton=page.locator('.site-header .menu-btn');
+      await expect(menuButton).toHaveAttribute('aria-controls','bn-mega-menu');
+      await menuButton.focus();
+      await page.keyboard.press('Enter');
+      const menuNews=page.locator('#bn-mega-menu .bn-mega-footer a[href="'+companyNewsUrl+'"]');
+      await expect(menuNews).toHaveAccessibleName(title);
+      await menuNews.focus();
+      await expect(menuNews).toBeFocused();
+      await expect(menuNews.locator('.banhalmi-link-arrow')).toHaveCount(1);
+      await page.keyboard.press('Escape');
+      await expect(menuButton).toBeFocused();
+      await expect(menuNews).not.toBeVisible();
+      const dockButton=page.locator('.banhalmi-contact-trigger');
+      await dockButton.focus();
+      await page.keyboard.press('Enter');
+      const panel=page.locator('#banhalmi-contact-panel');
+      const dockNews=panel.locator('[data-contact-role="news"]');
+      await expect(dockNews).toHaveAccessibleName(title+' LinkedIn');
+      await expect(dockNews).toHaveAttribute('href',companyNewsUrl);
+      await expect(dockNews).toHaveAttribute('target','_blank');
+      await expect(dockNews).toHaveAttribute('rel',/\bnoopener\b/);
+      await expect(dockNews.locator('.banhalmi-link-arrow')).toHaveCount(1);
+      await expect(dockNews).toBeInViewport({ratio:1});
+      const box=await panel.boundingBox();
+      expect(box.y).toBeGreaterThanOrEqual(0);
+      expect(box.y+box.height).toBeLessThanOrEqual(height);
+      for(const key of ['Tab','Tab','Tab'])await page.keyboard.press(key);
+      await expect(dockNews).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(dockButton).toBeFocused();
+      await expect(panel).not.toBeVisible();
+      expect(requests).toEqual([]);
+    });
+  }
 }

@@ -1325,26 +1325,27 @@
   var quotePath = locale === "hu" ? "/hu/ajanlatkeres/" : (locale === "de" ? "/de-at/anfrage/" : "/requestaquote/");
   var contactPath = locale === "hu" ? "/hu/kapcsolat/" : (locale === "de" ? "/de-at/kontakt/" : "/contact/");
   var bookingHref = "https://meet.bookipi.com/zk5ly35r";
+  var newsHref = "https://www.linkedin.com/company/banhalmi";
   var copy = {
     en: {
       contact:"Contact", close:"Close contact panel", email:"Email", whatsapp:"WhatsApp", revealEmail:"Show email", revealPhone:"Show phone number", openWhatsApp:"Open WhatsApp",
       phone:"Call", studios:"Studios", budapest:"Budapest studio", vienna:"Vienna studio", directions:"Directions",
       booking:"Online consultation", bookingHint:"Book an appointment", quote:"Request a quote", quoteHint:"Indicative estimate",
-      moreContact:"Full contact page",
+      moreContact:"Full contact page", news:"News",
       wa:"Hello Norbert, I am contacting you from the BANHALMI website regarding a photography project."
     },
     de: {
       contact:"Kontakt", close:"Kontaktfenster schließen", email:"E-Mail", whatsapp:"WhatsApp", revealEmail:"E-Mail anzeigen", revealPhone:"Telefonnummer anzeigen", openWhatsApp:"WhatsApp öffnen",
       phone:"Anrufen", studios:"Studios", budapest:"Studio Budapest", vienna:"Studio Wien", directions:"Route",
       booking:"Online-Gespräch", bookingHint:"Termin buchen", quote:"Angebot anfragen", quoteHint:"Unverbindliche Kalkulation",
-      moreContact:"Zur Kontaktseite",
+      moreContact:"Zur Kontaktseite", news:"Aktuelles",
       wa:"Hallo Norbert, ich kontaktiere Sie über die BANHALMI Website wegen eines Fotoprojekts."
     },
     hu: {
       contact:"Kapcsolat", close:"Kapcsolati panel bezárása", email:"E-mail", whatsapp:"WhatsApp", revealEmail:"E-mail megjelenítése", revealPhone:"Telefonszám megjelenítése", openWhatsApp:"WhatsApp megnyitása",
       phone:"Hívás", studios:"Stúdiók", budapest:"Budapesti stúdió", vienna:"Bécsi stúdió", directions:"Útvonal",
       booking:"Online egyeztetés", bookingHint:"Időpontfoglalás", quote:"Árajánlat kérése", quoteHint:"Tájékoztató kalkuláció",
-      moreContact:"Teljes kapcsolati oldal",
+      moreContact:"Teljes kapcsolati oldal", news:"Hírek",
       wa:"Kedves Norbert, a BANHALMI weboldalról keresem egy fotózással kapcsolatban."
     }
   }[locale];
@@ -1360,6 +1361,7 @@
       '<div class="banhalmi-contact-primary">'+
         '<a class="banhalmi-contact-action" data-contact-role="booking" href="'+bookingHref+'" target="_blank" rel="noopener noreferrer"><strong>'+copy.booking+'</strong><span>'+copy.bookingHint+'</span></a>'+
         '<a class="banhalmi-contact-action" data-contact-role="quote" href="'+quotePath+'"><strong>'+copy.quote+'</strong><span>'+copy.quoteHint+'</span></a>'+
+        '<a class="banhalmi-contact-action" data-contact-role="news" href="'+newsHref+'" target="_blank" rel="external noopener noreferrer"><strong>'+copy.news+'</strong><span>LinkedIn</span></a>'+
       '</div>'+
       '<div class="banhalmi-contact-sep"></div>'+
       '<div class="banhalmi-contact-secondary banhalmi-contact-list">'+
@@ -1536,8 +1538,8 @@
   function actionOrMedia(a){
     if(a.matches('.brand,.footer-wko-profile,.btn,.btn-primary,.btn-secondary,.btn-ghost,.nav-cta,[role="button"],.banhalmi-contact-studio')) return true;
     if(a.matches('.banhalmi-contact-action')){
-      // Booking keeps one decorative external glyph; WhatsApp and other dock actions do not.
-      return a.getAttribute('data-contact-role')!=='booking';
+      // Booking and News open external pages; WhatsApp and other dock actions stay arrow-free.
+      return !['booking','news'].includes(a.getAttribute('data-contact-role'));
     }
     return !!a.querySelector("img,picture,svg,video");
   }
