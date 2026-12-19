@@ -35,7 +35,7 @@ if(!css.includes(':is(.more,.partner-name):has(> .banhalmi-link-arrow)')||!css.i
 for(const [route,phrases] of [
   ['index.html',['Portrait photography','Brand Photography','Event Photography','Artists &amp; Performers']],
   ['hu/index.html',['Portréfotózás','Brandfotózás','Rendezvényfotózás','Művészek és előadók']],
-  ['de-at/index.html',['Portraitfotografie','Brandfotografie','Eventfotografie','Kunstschaffende &amp; Performer:innen']]
+  ['de-at/index.html',['Porträtfotografie','Brandfotografie','Eventfotografie','Kunstschaffende &amp; Performer:innen']]
 ]){
   const html=fs.readFileSync(route,'utf8');
   const services=html.match(/<section id="services"[\s\S]*?<\/section>/i)?.[0];
