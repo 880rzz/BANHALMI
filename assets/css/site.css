@@ -9273,15 +9273,15 @@ html body > .banhalmi-contact-dock .banhalmi-contact-panel{
   overflow:auto;
   overscroll-behavior:contain;
   padding:clamp(12px,3vw,16px);
-  background:#f6f7f9;
-  border-color:#c5cfdb;
-  color:#182b43;
+  background:#14243b linear-gradient(45deg,#14243b,#223852);
+  border-color:#5b7089;
+  color:#f4f6fb;
 }
 html body > .banhalmi-contact-dock .banhalmi-contact-head{
   margin-block-end:10px;
 }
 html body > .banhalmi-contact-dock .banhalmi-contact-head strong{
-  color:#182b43;
+  color:#f4f6fb;
 }
 html body > .banhalmi-contact-dock .banhalmi-contact-close{
   flex:none;
@@ -9302,9 +9302,9 @@ html body > .banhalmi-contact-dock :is(.banhalmi-contact-primary,.banhalmi-conta
 html body > .banhalmi-contact-dock .banhalmi-contact-primary{
   margin:0;
   padding:7px;
-  border:1px solid #364b65;
+  border:1px solid #647991;
   border-radius:12px;
-  background:linear-gradient(125deg,#142439,#233950);
+  background:rgb(219 231 248 / .07);
 }
 html body > .banhalmi-contact-dock :is(.banhalmi-contact-action,.banhalmi-contact-studio){
   box-sizing:border-box;
@@ -9327,14 +9327,8 @@ html body > .banhalmi-contact-dock :is(.banhalmi-contact-action,.banhalmi-contac
 }
 html body > .banhalmi-contact-dock .banhalmi-contact-primary > .banhalmi-contact-action{
   min-height:44px;
-  background:#20344c;
-  border-color:#52657f;
-}
-html body > .banhalmi-contact-dock .banhalmi-contact-primary .banhalmi-contact-action > strong{
-  color:#f4f6fb;
-}
-html body > .banhalmi-contact-dock .banhalmi-contact-primary .banhalmi-contact-action > span{
-  color:#dce5f2;
+  background:#f4f6fb;
+  border-color:#d6dfea;
 }
 html body > .banhalmi-contact-dock .banhalmi-contact-secondary > .banhalmi-contact-action{
   min-height:44px;
@@ -9348,20 +9342,17 @@ html body > .banhalmi-contact-dock .banhalmi-contact-studio{
 }
 html body > .banhalmi-contact-dock .banhalmi-contact-sep{
   margin-block:11px 9px;
-  background:linear-gradient(to right,#a58748 0 34px,#d8dfe8 34px 100%);
+  background:linear-gradient(to right,#c4a665 0 34px,#71849b 34px 100%);
 }
 html body > .banhalmi-contact-dock .banhalmi-contact-label{
-  color:#46556a;
+  color:#e3eaf3;
 }
 html body > .banhalmi-contact-dock .banhalmi-contact-panel.is-compact :is(.banhalmi-contact-secondary,.banhalmi-contact-list.banhalmi-contact-studios){display:grid;}
 html body > .banhalmi-contact-dock .banhalmi-contact-panel.is-compact :is(.banhalmi-contact-sep.banhalmi-contact-studios,.banhalmi-contact-label.banhalmi-contact-studios){display:block;}
 html body > .banhalmi-contact-dock .banhalmi-contact-panel.is-compact .banhalmi-contact-fallback{display:none;}
-html body > .banhalmi-contact-dock .banhalmi-contact-panel :is(.banhalmi-contact-close,.banhalmi-contact-action,.banhalmi-contact-studio):focus-visible{
-  outline:2px solid #816425;
+html body > .banhalmi-contact-dock #banhalmi-contact-panel :is(.banhalmi-contact-close,.banhalmi-contact-action,.banhalmi-contact-studio):focus-visible{
+  outline:2px solid #f3d9a1;
   outline-offset:2px;
-}
-html body > .banhalmi-contact-dock .banhalmi-contact-primary .banhalmi-contact-action:focus-visible{
-  outline-color:#edd5a0;
 }
 @media (max-width:720px){
   html body > .banhalmi-contact-dock .banhalmi-contact-panel{
@@ -9372,7 +9363,7 @@ html body > .banhalmi-contact-dock .banhalmi-contact-primary .banhalmi-contact-a
 }
 @media (hover:hover){
   html body > .banhalmi-contact-dock .banhalmi-contact-close:hover{background:#e9eef4;}
-  html body > .banhalmi-contact-dock .banhalmi-contact-primary > .banhalmi-contact-action:hover{background:#2b4665;}
+  html body > .banhalmi-contact-dock .banhalmi-contact-primary > .banhalmi-contact-action:hover{background:#e5edf7;}
   html body > .banhalmi-contact-dock .banhalmi-contact-secondary > .banhalmi-contact-action:hover{background:#dce5ef;}
   html body > .banhalmi-contact-dock .banhalmi-contact-studio:hover{border-color:#a58748;}
 }
@@ -9381,8 +9372,9 @@ html body > .banhalmi-contact-dock .banhalmi-contact-primary .banhalmi-contact-a
     background:Canvas;
     border-color:CanvasText;
   }
+  html body > .banhalmi-contact-dock :is(.banhalmi-contact-head strong,.banhalmi-contact-label,.banhalmi-contact-close){color:CanvasText;}
   html body > .banhalmi-contact-dock .banhalmi-contact-sep{background:CanvasText;}
-  html body > .banhalmi-contact-dock .banhalmi-contact-panel :is(.banhalmi-contact-close,.banhalmi-contact-action,.banhalmi-contact-studio):focus-visible{outline-color:Highlight;}
+  html body > .banhalmi-contact-dock #banhalmi-contact-panel :is(.banhalmi-contact-close,.banhalmi-contact-action,.banhalmi-contact-studio):focus-visible{outline-color:Highlight;}
 }
 
 /* Rolling gross preview stays visible only within the monthly calculator. */
