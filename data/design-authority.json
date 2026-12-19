@@ -305,7 +305,7 @@
       "mobileStartsBelowHeader": true,
       "mobileDescriptionsHidden": false,
       "mobileDescriptionTreatment": "brief-visible-localized",
-      "mobileShortViewportOverflow": "contained-scroll",
+      "mobileShortViewportOverflow": "compact-labels-before-contained-scroll",
       "mobileSectionSpacingCompact": true,
       "mobileTextOnly": true,
       "desktopFullViewport": true,
