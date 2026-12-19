@@ -60,8 +60,8 @@ if ([390,1440].includes(width) && ['/contact/','/hu/kapcsolat/','/de-at/kontakt/
       failures.push(`${width}px ${pathname}: production brief link must open both disclosures`);
   } finally { await probe.close(); }
 }
-// The localized mobile overlay uses available height for short, real item descriptions.
-if (width<=860 && ['/','/hu/','/de-at/'].includes(pathname)) {
+// Verify actual collapsed and expanded navigation at every release width.
+if (['/','/hu/','/de-at/'].includes(pathname)) {
   const menuPage=await context.newPage();
   try {
     await menuPage.emulateMedia({reducedMotion:'reduce'});
@@ -72,28 +72,29 @@ if (width<=860 && ['/','/hu/','/de-at/'].includes(pathname)) {
     await trigger.click();
     const geometry=await overlay.evaluate(menu=>{
       const display=(node)=>!!node?.getClientRects().length&&getComputedStyle(node).visibility!=='hidden'&&getComputedStyle(node).display!=='none';
-      const entries=[...menu.querySelectorAll('.bn-mega-item > .bn-mega-link')].filter(link=>!link.closest('details:not([open])'));
+      const root=[...menu.querySelectorAll('.bn-mega-row')].filter(display).map(element=>element.getBoundingClientRect());
       const portal=menu.getBoundingClientRect(), header=document.querySelector('.site-header').getBoundingClientRect();
       return {
-        allDescribed:entries.length===13&&entries.every(link=>{
-          const desc=document.getElementById(link.getAttribute('aria-describedby'));
-          const short=desc?.querySelector('.bn-mega-desc-compact'),full=desc?.querySelector('.bn-mega-desc-full');
-          const rect=link.getBoundingClientRect();
-          return display(short) && !display(full) && short.textContent.trim() && rect.width>=43.5 && rect.height>=43.5 && desc.scrollWidth<=desc.clientWidth+1;
-        }),
-        mobileViewport:Math.abs(portal.top-header.bottom)<=2&&Math.abs(portal.bottom-innerHeight)<=1&&menu.scrollWidth<=menu.clientWidth+1,
+        allFit:root.length===6&&root.every((r,i)=>r.width>=43.5&&r.height>=43.5&&Math.abs(r.left-root[0].left)<=1&&r.bottom<=portal.bottom+1&&(!i||r.top>=root[i-1].bottom-1)),
+        viewport:Math.abs(portal.top-header.bottom)<=2&&(innerWidth>860||Math.abs(portal.bottom-innerHeight)<=1)&&menu.scrollWidth<=menu.clientWidth+1&&menu.scrollHeight<=menu.clientHeight+1,
         launcherHidden:!display(document.querySelector('.banhalmi-contact-dock'))
       };
     });
-    if(!geometry.allDescribed || !geometry.mobileViewport || !geometry.launcherHidden)
-      failures.push(`${width}px ${pathname}: mobile menu descriptions, modal fit or floating contact exclusion failed`);
-    const journal=overlay.locator('.bn-mega-journal');
-    await journal.locator('summary').press('Enter');
-    if(await journal.locator('.bn-mega-desc-compact:visible').count()!==5)
-      failures.push(`${width}px ${pathname}: expanded mobile journal descriptions are missing`);
+    if(!geometry.allFit || !geometry.viewport || !geometry.launcherHidden || await overlay.locator('[data-menu-direct]:visible').count()!==2)
+      failures.push(`${width}px ${pathname}: single-column collapsed menu, direct actions or overlay geometry failed`);
+    for(const [group,count] of [['services',5],['work',2],['journal',5],['about',4]]){
+      const chapter=overlay.locator('[data-menu-group="'+group+'"]');
+      await chapter.locator('summary').press('Enter');
+      const described=await chapter.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{
+        const desc=document.getElementById(a.getAttribute('aria-describedby')), r=a.getBoundingClientRect();
+        return r.height>=43.5&&desc?.textContent.trim()&&desc.getClientRects().length&&desc.scrollWidth<=desc.clientWidth+1;
+      }));
+      if(!described || await overlay.locator('details[open]').count()!==1 || await chapter.locator('.bn-mega-desc:visible').count()!==count)
+        failures.push(`${width}px ${pathname}: menu group ${group} lost a touch target, local description or disclosure state`);
+    }
     await menuPage.keyboard.press('Escape');
     if(!await overlay.isHidden() || !await trigger.evaluate(el=>document.activeElement===el))
-      failures.push(`${width}px ${pathname}: mobile nav focus could not be restored`);
+      failures.push(`${width}px ${pathname}: navigation focus could not be restored`);
   } finally { await menuPage.close(); }
 }
 const expectedFolds=new Map([

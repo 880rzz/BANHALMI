@@ -134,7 +134,7 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
   }
 });
 
-test('mobile menu fits a short viewport in every locale, including the journal view', {timeout: 35000}, async () => {
+test('single-column menu fits a short viewport and expanded routes scroll in every locale', {timeout: 35000}, async () => {
   const app = http.createServer(async (req,res) => {
     try {
       const url = new URL(req.url,'http://127.0.0.1');
@@ -165,13 +165,24 @@ test('mobile menu fits a short viewport in every locale, including the journal v
           const r=n.getBoundingClientRect();return r.height<43.5||r.bottom>panel.bottom+1||r.right>panel.right+1||r.left<panel.left-1;
         }).map(n=>n.textContent)};
       });
-      assert.deepEqual(await size(),{overflow:0,touches:14,clipped:[]},home+' main screen');
-      await menu.locator('summary').click();
-      assert.deepEqual(await size(),{overflow:0,touches:6,clipped:[]},home+' journal screen');
+      const fitted={overflow:0,touches:6,clipped:[]};
+      assert.deepEqual(await size(),fitted,home+' collapsed menu fits');
+      assert.equal(await menu.locator('[data-menu-direct]:visible').count(),2,home+' pricing and contact are direct');
+      for(const [group,count] of [['services',5],['work',2],['journal',5],['about',4]]){
+        const chapter=menu.locator('[data-menu-group="'+group+'"]');
+        await chapter.locator('summary').press('Enter');
+        assert.equal(await menu.locator('details[open]').count(),1,home+' single open group');
+        assert.equal(await chapter.locator('.bn-mega-desc:visible').count(),count,home+' localized route descriptions');
+        const last=chapter.locator('a').last();
+        await last.focus();
+        const rect=await last.boundingBox(),portal=await menu.boundingBox();
+        assert.ok(rect.height>=43.5&&rect.y+rect.height<=portal.y+portal.height+1,home+' last expanded route remains reachable');
+      }
       await page.keyboard.press('Escape');
       assert.equal(await trigger.getAttribute('aria-expanded'),'false');
+      assert.equal(await trigger.evaluate(n=>document.activeElement===n),true);
       await trigger.click();
-      assert.deepEqual(await size(),{overflow:0,touches:14,clipped:[]},home+' reopened main screen');
+      assert.deepEqual(await size(),fitted,home+' reopened clean and fits');
       await page.close();
     }
   } finally {if(browser)await browser.close();await new Promise(resolve=>app.close(resolve));}

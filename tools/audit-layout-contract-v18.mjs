@@ -5,7 +5,8 @@ const boot=fs.readFileSync('assets/js/fluid-rhythm-boot.js','utf8');
 const mainRuntime=fs.readFileSync('assets/js/main.js','utf8');
 const fluid=fs.readFileSync('assets/css/site.css','utf8').split('/* BANHALMI-CANONICAL-FLUID-COMPONENTS-20261016 */')[1]||'';
 const site=fs.readFileSync('assets/css/site.css','utf8').split('/* BANHALMI-CANONICAL-FLUID-COMPONENTS-20261016 */')[0];
-const menuHarmony='MEGA-MENU-HARMONY-V31-20260917'+((fluid.split('MEGA-MENU-HARMONY-V31-20260917')[1]||'').split('TYPOGRAPHY-INTEGRITY-V33-20260917')[0]||'');
+const newNavCSS=fs.readFileSync('assets/css/site.css','utf8');
+const menuHarmony=newNavCSS.split('/* NAVIGATION-SINGLE-COLUMN-V32: the one responsive overlay authority. */')[1]?.split('/* NAVIGATION-SINGLE-COLUMN-V32:END */')[0]||'';
 const optimizer=fs.readFileSync('tools/optimize-production-artifact.mjs','utf8');
 const hardener=fs.readFileSync('tools/harden-production-artifact.mjs','utf8');
 const authority=JSON.parse(fs.readFileSync('data/design-authority.json','utf8'));
@@ -63,7 +64,9 @@ must(!/service-lower-gallery-grid\s*\{[^}]*grid-template-columns/s.test(site),'l
 must(!/collage-gallery\{column-count:[456]/.test(fluid),'legacy 4/5/6-column gallery density override returned');
 
 const menuAuthority=authority.navigation?.megaMenu||{};
-must(menuAuthority.contractVersion==='v31','mega menu authority must be v31');
+must(menuAuthority.contractVersion==='v32','mega menu authority must be v32');
+must(menuAuthority.desktopColumns===1&&menuAuthority.mobileColumns===1&&menuAuthority.exclusiveExpandedGroups===true,'navigation must use one column and one expanded group');
+must(menuAuthority.collapsedDirectActions.join(',')==='pricing,contact','pricing and contact must not be hidden in disclosures');
 must(menuAuthority.desktopOverlayBelowHeader===true&&menuAuthority.mobileStartsBelowHeader===true,'mega menu must begin below the real header at every viewport');
 must(menuAuthority.duplicateBrandIntroHidden===true&&menuAuthority.duplicateTailHidden===true,'duplicated BANHALMI intro/tail must remain hidden');
 must(menuAuthority.desktopDescriptionsHidden===false&&menuAuthority.mobileDescriptionsHidden===false,'desktop mega-menu descriptions must remain visible while mobile stays compact');
@@ -71,19 +74,10 @@ must(menuAuthority.visualTile===false&&menuAuthority.sloganTile===false,'mega me
 must(menuAuthority.decorativeSectionArrows===false,'non-functional section arrows must remain disabled');
 must(menuAuthority.mobileTextOnly===true,'mobile mega menu must remain text-first');
 must(!boot.includes('mega-menu-harmony-v31.css'),'separate menu harmony stylesheet loader returned');
-must(menuHarmony.includes('MEGA-MENU-HARMONY-V31-20260917'),'menu harmony stylesheet authority marker missing');
-must(menuHarmony.includes('.bn-mega-grid::after{content:none;display:none;}'),'menu visual/slogan pseudo-tile suppression missing');
-must(menuHarmony.includes('.bn-mega-section-head::after{content:none;display:none;}'),'non-functional mobile arrows are not explicitly suppressed');
-must(menuHarmony.includes('inset:var(--header-h,72px) 0 auto 0'),'desktop menu must start below header');
-must(menuHarmony.includes('grid-template-columns:repeat(3,minmax(0,1fr))'),'desktop ART-parity three-column menu geometry missing');
-must(menuHarmony.includes('html body .bn-mega-desc{')&&menuHarmony.includes('display:block'),'desktop menu descriptions must remain visible like BANHALMI ART');
-must(menuHarmony.includes('color:#e3c552'),'desktop menu title gold treatment missing');
-must(menuHarmony.includes('inset:var(--header-h,64px) 0 0 0'),'mobile menu must start below header');
-must(!menuHarmony.includes('hero-signature-'),'v31 menu must not embed hero media');
-must(!menuHarmony.includes('PHOTOGRAPHY FOR CLEAR COMMUNICATION'),'v31 menu must not embed the homepage slogan');
-must(!menuHarmony.includes("content:'›'")&&!menuHarmony.includes('content:"›"'),'v31 menu must not render decorative disclosure arrows');
-must(!menuHarmony.includes('height:100dvh'),'v31 menu must not reintroduce a full-viewport desktop panel');
-
+must(menuHarmony && menuHarmony.includes('grid-template-columns:minmax(0,1fr)') && !menuHarmony.includes('repeat(2') && !menuHarmony.includes('repeat(3'),'active navigation must have only one responsive column');
+must(menuHarmony.includes('inset:var(--header-h,72px) 0 auto 0') && menuHarmony.includes('inset:var(--header-h,64px) 0 0 0'),'navigation must begin below the header on every viewport');
+must(menuHarmony.includes('.bn-mega-group:not([open]) .bn-mega-submenu{display:none}') && menuHarmony.includes('overflow-y:auto'),'collapsed groups are hidden and expanded content remains scrollable');
+must(!/hero-signature-|bn-mega-intro|bn-mega-tail|PHOTOGRAPHY FOR CLEAR COMMUNICATION/.test(menuHarmony),'navigation must not contain duplicate hero or branding');
 must(!fs.existsSync('assets/css/layout-contract-v18.css'),'layout recovery must not introduce a third stylesheet authority');
 must(!fs.existsSync('assets/js/layout-contract-v18.js'),'layout recovery must not introduce a second geometry runtime');
 
