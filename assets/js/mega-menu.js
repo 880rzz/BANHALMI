@@ -1,4 +1,4 @@
-/* BANHALMI single-column navigation: direct pricing/contact and described groups.
+/* BANHALMI single-column navigation: described groups with a direct Contact link.
    One runtime; no nested loader or click replay. */
 (function(){'use strict';
 var C={
@@ -10,9 +10,9 @@ var EDITORIAL={en:{heading:'Further reading from the BANHALMI journal',intro:'Se
 function lang(){var l=String(document.documentElement.lang||'en').toLowerCase();return l.indexOf('hu')===0?'hu':l.indexOf('de')===0?'de':'en';}
 // One concise description for each submenu item, localized at every width.
 var COMPACT={
-  en:{services:['Leadership portraits & headshots.','Image libraries for brands and teams.','Sport, politics, business, charity & galas.','Portfolios for casting and press.'],pricing:['One-off prices and quotes.','Planned photo hours for Vienna teams.'],work:['Selected photographs.','Works and exhibitions.','Memberships and partners.','Original partner posts and photo albums.'],journalTitle:'Articles & practical guides.',journal:['Planning photo portfolios.','Editorial styling for shoots.','Portrait tips and practice.','Context and creative process.','Insights from photo practice.'],support:['Norbert’s work since 1999.','Process, delivery and rights.','Based in Vienna; also available in Budapest.','Updates on LinkedIn.']},
-  hu:{services:['Vezetői portrék és üzleti profilképek.','Egységes képi világ cégeknek.','Sport, politika, üzlet, jótékonyság és gálák.','Portfólió castinghoz és sajtóhoz.'],pricing:['Alkalmi árak és ajánlatkérés.','Tervezhető fotózás bécsi cégeknek.'],work:['Válogatott fotográfiák.','Művek és kiállítások.','Tagságok és együttműködések.','Partnereink eredeti posztjai és fotóalbumai.'],journalTitle:'Cikkek és gyakorlati útmutatók.',journal:['Portfóliók megtervezése.','Styling fotózásokhoz.','Portréfotós tippek és gyakorlat.','Háttér és alkotói folyamat.','Szakmai fotós tapasztalatok.'],support:['Norbert munkái 1999 óta.','Folyamat, átadás és jogok.','Bécsi bázis, fotózás Budapesten is.','Hírek a LinkedInen.']},
-  de:{services:['Führungskräfteporträts und Headshots.','Einheitliche Bilder für Marken.','Sport, Politik, Firmen, Benefiz und Galas.','Portfolios für Casting und Presse.'],pricing:['Einmalige Preise und Angebote.','Planbare Fotostunden für Wiener Firmen.'],work:['Ausgewählte Fotografien.','Werke und Ausstellungen.','Mitgliedschaften und Partner.','Originalbeiträge und Fotoalben unserer Partner.'],journalTitle:'Artikel und praktische Leitfäden.',journal:['Fotografie-Portfolios planen.','Styling für Fotoshootings.','Tipps für Porträtfotografie.','Hintergrund und Gestaltung.','Einblicke in die Fotopraxis.'],support:['Norberts Arbeit seit 1999.','Ablauf, Lieferung und Rechte.','Standort Wien; Fotografie auch in Budapest.','Neuigkeiten auf LinkedIn.']}
+  en:{services:['Leadership portraits & headshots.','Image libraries for brands and teams.','Sport, politics, business, charity & galas.','Portfolios for casting and press.'],pricing:['Starting prices and a quote for a single shoot.','Planned photo hours for Vienna teams.'],work:['Selected photographs.','Works and exhibitions.','Memberships and partners.','Original partner posts and photo albums.'],journalTitle:'Articles & practical guides.',journal:['Planning photo portfolios.','Editorial styling for shoots.','Portrait tips and practice.','Context and creative process.','Insights from photo practice.'],support:['Norbert’s work since 1999.','Process, delivery and rights.','Based in Vienna; also available in Budapest.','Updates on LinkedIn.']},
+  hu:{services:['Vezetői portrék és üzleti profilképek.','Egységes képi világ cégeknek.','Sport, politika, üzlet, jótékonyság és gálák.','Portfólió castinghoz és sajtóhoz.'],pricing:['Induló árak és ajánlat egy fotózásra.','Tervezhető fotózás bécsi cégeknek.'],work:['Válogatott fotográfiák.','Művek és kiállítások.','Tagságok és együttműködések.','Partnereink eredeti posztjai és fotóalbumai.'],journalTitle:'Cikkek és gyakorlati útmutatók.',journal:['Portfóliók megtervezése.','Styling fotózásokhoz.','Portréfotós tippek és gyakorlat.','Háttér és alkotói folyamat.','Szakmai fotós tapasztalatok.'],support:['Norbert munkái 1999 óta.','Folyamat, átadás és jogok.','Bécsi bázis, fotózás Budapesten is.','Hírek a LinkedInen.']},
+  de:{services:['Führungskräfteporträts und Headshots.','Einheitliche Bilder für Marken.','Sport, Politik, Firmen, Benefiz und Galas.','Portfolios für Casting und Presse.'],pricing:['Startpreise und Angebot für ein einzelnes Shooting.','Planbare Fotostunden für Wiener Firmen.'],work:['Ausgewählte Fotografien.','Werke und Ausstellungen.','Mitgliedschaften und Partner.','Originalbeiträge und Fotoalben unserer Partner.'],journalTitle:'Artikel und praktische Leitfäden.',journal:['Fotografie-Portfolios planen.','Styling für Fotoshootings.','Tipps für Porträtfotografie.','Hintergrund und Gestaltung.','Einblicke in die Fotopraxis.'],support:['Norberts Arbeit seit 1999.','Ablauf, Lieferung und Rechte.','Standort Wien; Fotografie auch in Budapest.','Neuigkeiten auf LinkedIn.']}
 };
 var descriptionId=0;
 function makeLink(d, cls){
@@ -79,20 +79,20 @@ function build(initialOpen){
   var menu=document.createElement('nav');
   menu.className='bn-mega-stack';
   menu.setAttribute('aria-label',t.label);
-  var quote=l==='hu'?'/hu/ajanlatkeres/':l==='de'?'/de-at/anfrage/':'/requestaquote/';
-  var monthly=l==='hu'?['/hu/havi-ceges-fotokeret/','Havi céges fotókeret']:
-    l==='de'?['/de-at/fotografie-monatskontingent/','Monatliches Fotokontingent']:
-      ['/monthly-photography/','Monthly corporate photography'];
+  var pricing={
+    en:{title:'Prices',links:[['/requestaquote/','One-off quote'],['/monthly-photography/','Monthly photography']]},
+    hu:{title:'Árak',links:[['/hu/ajanlatkeres/','Alkalmi ajánlatkérés'],['/hu/havi-ceges-fotokeret/','Havi fotócsomag']]},
+    de:{title:'Preise',links:[['/de-at/anfrage/','Einmaliges Angebot'],['/de-at/fotografie-monatskontingent/','Monatliches Fotokontingent']]}
+  }[l];
   var about={en:'About & resources',hu:'Rólunk és tudnivalók',de:'Über uns & Wissenswertes'};
   var groups=[
-    menuGroup(t.servicesTitle,'services',t.services.concat([monthly]),compact.services.concat([compact.pricing[1]])),
+    menuGroup(t.servicesTitle,'services',t.services,compact.services),
+    menuGroup(pricing.title,'prices',pricing.links,compact.pricing),
     menuGroup(t.workTitle,'work',[t.primary[0],t.primary[1],t.primary[3]],[compact.work[0],compact.work[1],compact.work[3]]),
     menuGroup(t.journalTitle,'journal',t.journal,compact.journal),
     menuGroup(about[l],'about',[t.support[0],t.primary[2],t.support[1],t.support[3]],
       [compact.support[0],compact.work[2],compact.support[1],compact.support[3]])
   ];
-  var pricing=makeLink([quote,t.cta],'bn-mega-row bn-mega-direct bn-mega-pricing');
-  pricing.dataset.menuDirect='pricing';
   var contact=makeLink(t.support[2],'bn-mega-row bn-mega-direct');
   contact.dataset.menuDirect='contact';
   var cities=document.createElement('p');
@@ -100,7 +100,7 @@ function build(initialOpen){
   cities.id='bn-mega-cities';
   cities.textContent=t.foot;
   contact.setAttribute('aria-describedby',cities.id);
-  menu.append(groups[0],pricing,groups[1],groups[2],groups[3],contact);
+  menu.append(...groups,contact);
   panel.append(menu,cities);
   o.append(panel);
   markCurrent(o);

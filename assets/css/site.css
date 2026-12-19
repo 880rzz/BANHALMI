@@ -3427,7 +3427,7 @@ html body #bn-mega-menu .bn-mega-row{
   gap:20px;
   min-block-size:44px;
   padding-block:clamp(8px,1.5dvh,16px);
-  padding-inline:6px;
+  padding-inline:31px 6px;
   cursor:pointer;
   color:inherit;
   list-style:none;
@@ -3440,7 +3440,26 @@ html body #bn-mega-menu .bn-mega-row{
   overflow-wrap:break-word;
 }
 html body #bn-mega-menu summary::-webkit-details-marker{display:none}
-html body #bn-mega-menu summary.bn-mega-row::before{content:none;}
+/* Decorative vectors use existing row semantics; labels stay plain text. */
+html body #bn-mega-menu .bn-mega-row::before{
+  content:"";
+  position:absolute;
+  inset-inline-start:6px;
+  inset-block-start:50%;
+  inline-size:14px;
+  block-size:14px;
+  transform:translateY(-50%);
+  pointer-events:none;
+  background-color:var(--bn-nav-gold);
+  -webkit-mask:var(--bn-menu-row-icon,none) center/contain no-repeat;
+  mask:var(--bn-menu-row-icon,none) center/contain no-repeat;
+}
+html body #bn-mega-menu [data-menu-group="services"] > summary{--bn-menu-row-icon:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M3.3%207.5h4l1.5-2.1h6.4l1.5%202.1h4v11.2H3.3z%20M15.5%2013a3.5%203.5%200%201%201-7%200%203.5%203.5%200%200%201%207%200z'/%3E%3C/svg%3E");}
+html body #bn-mega-menu [data-menu-group="prices"] > summary{--bn-menu-row-icon:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4%205h8l8%208-7%207-9-9z%20M7.5%208.5h.02'/%3E%3C/svg%3E");}
+html body #bn-mega-menu [data-menu-group="work"] > summary{--bn-menu-row-icon:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4%204.5h16v15H4z%20M4%2017l4.4-4.4%203.4%203.4%204.7-5%203.5%203.5%20M9%208.4h.02'/%3E%3C/svg%3E");}
+html body #bn-mega-menu [data-menu-group="journal"] > summary{--bn-menu-row-icon:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M12%206.5C9.5%204.8%206.8%204.5%203.8%205.2v13c3-.6%205.8-.4%208.2%201.4%202.4-1.8%205.2-2%208.2-1.4v-13c-3-.7-5.7-.4-8.2%201.3z%20M12%206.6v13'/%3E%3C/svg%3E");}
+html body #bn-mega-menu [data-menu-group="about"] > summary{--bn-menu-row-icon:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M15.3%208a3.3%203.3%200%201%201-6.6%200%203.3%203.3%200%200%201%206.6%200z%20M5.4%2019.5v-1a4.6%204.6%200%200%201%204.7-4.6h3.8a4.6%204.6%200%200%201%204.7%204.6v1'/%3E%3C/svg%3E");}
+html body #bn-mega-menu [data-menu-direct="contact"]{--bn-menu-row-icon:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M3.8%205.7h16.4v12.6H3.8z%20M4%206l8%207%208-7'/%3E%3C/svg%3E");}
 html body #bn-mega-menu .bn-mega-group > summary.bn-mega-row::after{
   position:static;
   content:"";
@@ -3458,7 +3477,7 @@ html body #bn-mega-menu .bn-mega-group > summary.bn-mega-row::after{
 }
 html body #bn-mega-menu .bn-mega-group[open] > summary.bn-mega-row::after{transform:rotate(225deg)}
 html body #bn-mega-menu .bn-mega-direct{border-block-end:1px solid var(--bn-nav-rule);}
-html body #bn-mega-menu :is(.bn-mega-pricing,a[aria-current="page"],[data-current-group="true"] > summary){
+html body #bn-mega-menu :is([data-menu-group="prices"] > summary,a[aria-current="page"],[data-current-group="true"] > summary){
   color:var(--bn-nav-gold);
 }
 html body #bn-mega-menu .bn-mega-submenu{
@@ -3541,6 +3560,7 @@ html body.bn-mega-open .banhalmi-contact-dock{display:none}
 }
 @media (forced-colors:active){
   html body #bn-mega-menu{background:Canvas;color:CanvasText;--bn-nav-rule:CanvasText;--bn-nav-gold:LinkText;--bn-nav-muted:CanvasText;}
+  html body #bn-mega-menu .bn-mega-row::before{background-color:CanvasText;forced-color-adjust:none;}
   html body #bn-mega-menu :is(a,summary,button):focus-visible{outline-color:Highlight;}
 }
 /* NAVIGATION-SINGLE-COLUMN-V32:END */

@@ -319,9 +319,9 @@
       "reference": "Single-column customer navigation with localized submenus",
       "mobileColumns": 1,
       "collapsedDirectActions": [
-        "pricing",
         "contact"
       ],
+      "pricingGroupChildCount": 2,
       "exclusiveExpandedGroups": true
     }
   },
