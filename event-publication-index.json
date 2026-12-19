@@ -1,0 +1,734 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": "https://www.banhalmiphotography.com/event-publication-index.json",
+  "url": "https://www.banhalmiphotography.com/event-publication-index.json",
+  "name": [
+    {
+      "@value": "Published event references",
+      "@language": "en"
+    },
+    {
+      "@value": "Veröffentlichte Eventreferenzen",
+      "@language": "de-AT"
+    },
+    {
+      "@value": "Megjelent rendezvényreferenciák",
+      "@language": "hu-HU"
+    }
+  ],
+  "itemListOrder": "https://schema.org/ItemListOrderDescending",
+  "numberOfItems": 11,
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "url": "https://www.banhalmiphotography.com/event-photography/#event-references",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://www.banhalmiphotography.com/de-at/eventfotografie/#event-references",
+      "inLanguage": "de-AT"
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/#event-references",
+      "inLanguage": "hu-HU"
+    }
+  ],
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "CreativeWork",
+        "@id": "https://www.banhalmiphotography.com/event-publication-index.json#golin-ketchum-christmas-2026",
+        "name": [
+          {
+            "@value": "Golin Ketchum Austria Christmas party",
+            "@language": "en"
+          },
+          {
+            "@value": "Weihnachtsfeier von Golin Ketchum Austria",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "A Golin Ketchum Austria karácsonyi estje",
+            "@language": "hu-HU"
+          }
+        ],
+        "description": [
+          {
+            "@value": "A team celebration at the end of the year. The photographs catch the conversations, shared laughs and the moment everyone came together for the group picture.",
+            "@language": "en"
+          },
+          {
+            "@value": "Ein Fest zum Jahresausklang. Die Bilder halten Gespräche, gemeinsames Lachen und den Moment fest, in dem alle fürs Gruppenfoto zusammenkamen.",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "Évzáró ünnep a csapattal. A képeken a beszélgetések, a közös nevetések és az a pillanat is ott van, amikor mindenki összeállt a csoportképhez.",
+            "@language": "hu-HU"
+          }
+        ],
+        "temporalCoverage": "2026-12-17",
+        "creditText": "BANHALMI Photography",
+        "contentLocation": {
+          "@type": "City",
+          "name": "Vienna",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Austria"
+          }
+        },
+        "citation": [
+          "https://www.linkedin.com/posts/was-f%C3%BCr-ein-jahr-und-was-f%C3%BCr-ein-fest-ugcPost-7539696963684896768-Ho7J/"
+        ],
+        "subjectOf": [
+          {
+            "@type": "SocialMediaPosting",
+            "url": "https://www.linkedin.com/posts/was-f%C3%BCr-ein-jahr-und-was-f%C3%BCr-ein-fest-ugcPost-7539696963684896768-Ho7J/",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Golin Ketchum Austria"
+            },
+            "datePublished": "2026-12-18"
+          },
+          {
+            "@type": "ImageGallery",
+            "url": "https://www.flickr.com/photos/vipach/albums/72177720337426265"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "CreativeWork",
+        "@id": "https://www.banhalmiphotography.com/event-publication-index.json#amcham-retail-battleground",
+        "name": [
+          {
+            "@value": "AmCham Talks: Retail Battleground",
+            "@language": "en"
+          },
+          {
+            "@value": "AmCham Talks: Retail Battleground",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "AmCham Talks: Retail Battleground",
+            "@language": "hu-HU"
+          }
+        ],
+        "description": [
+          {
+            "@value": "At the Hilton Vienna Plaza, Jutta Rasel of WKO spoke about Black Friday and discounting. The photo story follows the talk and the conversations around the business breakfast.",
+            "@language": "en"
+          },
+          {
+            "@value": "Im Hilton Vienna Plaza sprach Jutta Rasel von der WKO über Black Friday und Rabattaktionen. Die Bildstrecke zeigt den Vortrag und die Gespräche beim Business Breakfast.",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "Jutta Rasel, a WKO szakértője a Black Fridayről és az árengedményekről beszélt a Hilton Vienna Plazában. A képsor az előadást és az üzleti reggeli beszélgetéseit követi.",
+            "@language": "hu-HU"
+          }
+        ],
+        "temporalCoverage": "2026-11-27",
+        "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+        "contentLocation": {
+          "@type": "City",
+          "name": "Vienna",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Austria"
+          }
+        },
+        "citation": [
+          "https://www.linkedin.com/posts/retail-battlegroundblack-friday-discount-ugcPost-7533255901676486656-7tHA/"
+        ],
+        "subjectOf": [
+          {
+            "@type": "SocialMediaPosting",
+            "url": "https://www.linkedin.com/posts/retail-battlegroundblack-friday-discount-ugcPost-7533255901676486656-7tHA/",
+            "publisher": {
+              "@type": "Organization",
+              "name": "AmCham Austria"
+            }
+          },
+          {
+            "@type": "ImageGallery",
+            "url": "https://www.flickr.com/photos/vipach/albums/72177720337275719"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "CreativeWork",
+        "@id": "https://www.banhalmiphotography.com/event-publication-index.json#hungarian-school-centenary",
+        "name": [
+          {
+            "@value": "100 years of the Hungarian School Association in Vienna",
+            "@language": "en"
+          },
+          {
+            "@value": "100 Jahre Ungarischer Schulverein in Wien",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "Százéves a Bécsi Magyar Iskolaegyesület",
+            "@language": "hu-HU"
+          }
+        ],
+        "description": [
+          {
+            "@value": "The Hungarian School Association marked its centenary at the Hungarian Embassy. The picture story captures the celebration and the community that has kept Hungarian education alive in Vienna.",
+            "@language": "en"
+          },
+          {
+            "@value": "Der Ungarische Schulverein feierte sein hundertjähriges Bestehen in der ungarischen Botschaft. Die Bildstrecke zeigt die Feier und die Gemeinschaft, die den ungarischsprachigen Unterricht in Wien trägt.",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "A Bécsi Magyar Iskolaegyesület a magyar nagykövetségen ünnepelte alapításának századik évfordulóját. A képek az ünnepséget és a bécsi magyar oktatást életben tartó közösséget mutatják.",
+            "@language": "hu-HU"
+          }
+        ],
+        "temporalCoverage": "2026-11-09",
+        "creditText": "Norbert Bánhalmi",
+        "contentLocation": {
+          "@type": "City",
+          "name": "Vienna",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Austria"
+          }
+        },
+        "citation": [
+          "https://www.facebook.com/share/p/1RsLBTp2Kq/?mibextid=wwXIfr",
+          "https://volksgruppen.orf.at/magyarok/stories/3371298/"
+        ],
+        "subjectOf": [
+          {
+            "@type": "SocialMediaPosting",
+            "url": "https://www.facebook.com/share/p/1RsLBTp2Kq/?mibextid=wwXIfr",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Botschaft von Ungarn in Wien / Magyarország Bécsi Nagykövetsége"
+            }
+          },
+          {
+            "@type": "ImageGallery",
+            "url": "https://flic.kr/s/aHBqjDbbcr"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "CreativeWork",
+        "@id": "https://www.banhalmiphotography.com/event-publication-index.json#vienna-1956-wreath-laying",
+        "name": [
+          {
+            "@value": "1956 remembrance: wreath-laying in Vienna",
+            "@language": "en"
+          },
+          {
+            "@value": "Gedenken an 1956: Kranzniederlegung in Wien",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "1956-os megemlékezés: koszorúzás Bécsben",
+            "@language": "hu-HU"
+          }
+        ],
+        "description": [
+          {
+            "@value": "Vienna and Budapest’s mayors laid a wreath at the memorial stone in Weghuberpark, near Palais Trautson. This is a separate occasion from the embassy’s October discussion about freedom.",
+            "@language": "en"
+          },
+          {
+            "@value": "Wiens und Budapests Bürgermeister legten am Gedenkstein im Weghuberpark beim Palais Trautson einen Kranz nieder. Es handelt sich nicht um das Gesprächsprogramm der Botschaft im Oktober.",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "Bécs és Budapest főpolgármestere a Palais Trautson közelében, a Weghuberpark emlékkövénél helyezett el koszorút. Ez külön esemény volt az októberi nagykövetségi beszélgetéstől.",
+            "@language": "hu-HU"
+          }
+        ],
+        "temporalCoverage": "2026-11-09",
+        "creditText": "Norbert Bánhalmi",
+        "contentLocation": {
+          "@type": "City",
+          "name": "Vienna",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Austria"
+          }
+        },
+        "citation": [
+          "https://www.facebook.com/share/p/1RoKCXdWAu/?mibextid=wwXIfr",
+          "https://www.wien.gv.at/en/politics/international-activities-historical-ties-vienna-budapest"
+        ],
+        "subjectOf": [
+          {
+            "@type": "SocialMediaPosting",
+            "url": "https://www.facebook.com/share/p/1RoKCXdWAu/?mibextid=wwXIfr",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Botschaft von Ungarn in Wien / Magyarország Bécsi Nagykövetsége"
+            }
+          },
+          {
+            "@type": "ImageGallery",
+            "url": "https://www.flickr.com/photos/vipach/albums/72177720336659851/"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "CreativeWork",
+        "@id": "https://www.banhalmiphotography.com/event-publication-index.json#freiheit-ungarn-1956",
+        "name": [
+          {
+            "@value": "Freiheit – Ungarn – 1956",
+            "@language": "en"
+          },
+          {
+            "@value": "Freiheit – Ungarn – 1956",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "Szabadság – Magyarország – 1956",
+            "@language": "hu-HU"
+          }
+        ],
+        "description": [
+          {
+            "@value": "Young people discussed what freedom meant in 1956 and what it means today. Hungary’s embassy published a bilingual account of the Vienna programme with a named photo credit.",
+            "@language": "en"
+          },
+          {
+            "@value": "Junge Menschen diskutierten darüber, was Freiheit 1956 bedeutete und was sie heute bedeutet. Die ungarische Botschaft veröffentlichte einen zweisprachigen Bericht mit namentlichem Fotocredit.",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "Fiatalok beszélgettek arról, mit jelentett a szabadság 1956-ban, és mit jelent ma. A magyar nagykövetség magyarul és németül számolt be a bécsi programról, a fotóst név szerint feltüntetve.",
+            "@language": "hu-HU"
+          }
+        ],
+        "temporalCoverage": "2026-10-20",
+        "creditText": "Norbert Bánhalmi",
+        "contentLocation": {
+          "@type": "City",
+          "name": "Vienna",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Austria"
+          }
+        },
+        "citation": [
+          "https://www.facebook.com/HunEmbassy.Becs/posts/pfbid02Me9xLbZy2eBJiPVTFyicCavQJdYVvmvhtNV2uaekFZaQnPT326mUjfnxG514Dc3Hl",
+          "https://culture.hu/hu/wien/hirek/70-jahre-ungarnaufstand-1956-2-2"
+        ],
+        "subjectOf": [
+          {
+            "@type": "SocialMediaPosting",
+            "url": "https://www.facebook.com/HunEmbassy.Becs/posts/pfbid02Me9xLbZy2eBJiPVTFyicCavQJdYVvmvhtNV2uaekFZaQnPT326mUjfnxG514Dc3Hl",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Botschaft von Ungarn in Wien / Magyarország Bécsi Nagykövetsége"
+            },
+            "datePublished": "2026-10-28"
+          },
+          {
+            "@type": "ImageGallery",
+            "url": "https://www.flickr.com/photos/vipach/albums/72177720336279769/"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+        "@type": "CreativeWork",
+        "@id": "https://www.banhalmiphotography.com/event-publication-index.json#amcham-empowerus-launch",
+        "name": [
+          {
+            "@value": "AmCham EmpowerUs: season opening",
+            "@language": "en"
+          },
+          {
+            "@value": "AmCham EmpowerUs: Saisonauftakt",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "AmCham EmpowerUs: évadnyitó",
+            "@language": "hu-HU"
+          }
+        ],
+        "description": [
+          {
+            "@value": "The 2026/27 season opened at Webster Vienna Private University. The images document the launch, the people taking part and the connections made during the evening.",
+            "@language": "en"
+          },
+          {
+            "@value": "Die Saison 2026/27 begann an der Webster Vienna Private University. Die Fotos zeigen den Auftakt, die Teilnehmenden und ihre Begegnungen im Laufe des Abends.",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "A 2026/27-es évad a Webster Vienna Private Universityn indult. A fotókon az évadnyitó, a résztvevők és az este találkozásai jelennek meg.",
+            "@language": "hu-HU"
+          }
+        ],
+        "temporalCoverage": "2026-09-30",
+        "creditText": "Vikó Speier, Norbert Bánhalmi / BANHALMI Photography",
+        "contentLocation": {
+          "@type": "City",
+          "name": "Vienna",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Austria"
+          }
+        },
+        "citation": [
+          "https://www.linkedin.com/posts/amcham-austria_%F0%9D%97%95%F0%9D%97%BF%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4-%F0%9D%98%81%F0%9D%97%AE%F0%9D%97%B9%F0%9D%97%B2%F0%9D%97%BB%F0%9D%98%81-%F0%9D%98%81%F0%9D%97%BC%F0%9D%97%B4%F0%9D%97%B2%F0%9D%98%81%F0%9D%97%B5%F0%9D%97%B2%F0%9D%97%BF-activity-7511692754351968256-ozbT"
+        ],
+        "subjectOf": [
+          {
+            "@type": "SocialMediaPosting",
+            "url": "https://www.linkedin.com/posts/amcham-austria_%F0%9D%97%95%F0%9D%97%BF%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4-%F0%9D%98%81%F0%9D%97%AE%F0%9D%97%B9%F0%9D%97%B2%F0%9D%97%BB%F0%9D%98%81-%F0%9D%98%81%F0%9D%97%BC%F0%9D%97%B4%F0%9D%97%B2%F0%9D%98%81%F0%9D%97%B5%F0%9D%97%B2%F0%9D%97%BF-activity-7511692754351968256-ozbT",
+            "publisher": {
+              "@type": "Organization",
+              "name": "AmCham Austria"
+            }
+          },
+          {
+            "@type": "ImageGallery",
+            "url": "https://www.flickr.com/photos/vipach/albums/72177720335921052"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "CreativeWork",
+        "@id": "https://www.banhalmiphotography.com/event-publication-index.json#amcham-cybersecurity-breakfast",
+        "name": [
+          {
+            "@value": "AmCham Special Talk: Cybersecurity Breakfast",
+            "@language": "en"
+          },
+          {
+            "@value": "AmCham Special Talk: Cybersecurity Breakfast",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "AmCham Special Talk: Cybersecurity Breakfast",
+            "@language": "hu-HU"
+          }
+        ],
+        "description": [
+          {
+            "@value": "A discussion about cybersecurity for smaller businesses at Vienna’s Amerika Haus. The photographs cover the speakers and the exchanges around the discussion.",
+            "@language": "en"
+          },
+          {
+            "@value": "Im Amerika Haus in Wien ging es um Cybersicherheit für kleinere Unternehmen. Die Fotos zeigen die Vortragenden und den Austausch rund um die Diskussion.",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "A bécsi Amerika Hausban a kisebb vállalkozások kiberbiztonságáról beszélgettek. A képek az előadókat és a vita körüli szakmai találkozásokat mutatják.",
+            "@language": "hu-HU"
+          }
+        ],
+        "temporalCoverage": "2026-09-18",
+        "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+        "contentLocation": {
+          "@type": "City",
+          "name": "Vienna",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Austria"
+          }
+        },
+        "citation": [
+          "https://www.linkedin.com/posts/amcham-austria_cybersecurity-smes-mandiant-activity-7507716549127069696-471X"
+        ],
+        "subjectOf": [
+          {
+            "@type": "SocialMediaPosting",
+            "url": "https://www.linkedin.com/posts/amcham-austria_cybersecurity-smes-mandiant-activity-7507716549127069696-471X",
+            "publisher": {
+              "@type": "Organization",
+              "name": "AmCham Austria"
+            }
+          },
+          {
+            "@type": "ImageGallery",
+            "url": "https://www.flickr.com/photos/vipach/albums/72177720335691211"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+        "@type": "CreativeWork",
+        "@id": "https://www.banhalmiphotography.com/event-publication-index.json#selectusa-investors-luncheon",
+        "name": [
+          {
+            "@value": "SelectUSA Investors Luncheon",
+            "@language": "en"
+          },
+          {
+            "@value": "SelectUSA Investors Luncheon",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "SelectUSA Investors Luncheon",
+            "@language": "hu-HU"
+          }
+        ],
+        "description": [
+          {
+            "@value": "A Vienna luncheon on transatlantic investment. The photographs follow the exchange between Austrian businesses and U.S. representatives. Ken Walsh names Norbert Bánhalmi in the LinkedIn thread.",
+            "@language": "en"
+          },
+          {
+            "@value": "Ein Mittagstermin in Wien zum Thema transatlantische Investitionen. Die Fotos zeigen den Austausch zwischen österreichischen Unternehmen und US-Vertreter:innen. Ken Walsh nennt Norbert Bánhalmi im LinkedIn-Thread.",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "Bécsi üzleti ebéd a transzatlanti befektetésekről. A képek az osztrák vállalatok és az amerikai képviselők találkozását mutatják. Ken Walsh a LinkedIn-bejegyzés alatt nevezte meg Bánhalmi Norbertet.",
+            "@language": "hu-HU"
+          }
+        ],
+        "temporalCoverage": "2026-09",
+        "creditText": "Norbert Bánhalmi",
+        "contentLocation": {
+          "@type": "City",
+          "name": "Vienna",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Austria"
+          }
+        },
+        "citation": [
+          "https://www.linkedin.com/posts/kwwalsh_selectusasummit-ugcPost-7505169409309782017-uTXl"
+        ],
+        "subjectOf": [
+          {
+            "@type": "SocialMediaPosting",
+            "url": "https://www.linkedin.com/posts/kwwalsh_selectusasummit-ugcPost-7505169409309782017-uTXl",
+            "publisher": {
+              "@type": "Person",
+              "name": "Ken Walsh"
+            }
+          },
+          {
+            "@type": "ImageGallery",
+            "url": "https://www.flickr.com/photos/vipach/albums/72177720335539057"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "item": {
+        "@type": "CreativeWork",
+        "@id": "https://www.banhalmiphotography.com/event-publication-index.json#amcham-power-of-art",
+        "name": [
+          {
+            "@value": "AmCham Talks: The Power of Art",
+            "@language": "en"
+          },
+          {
+            "@value": "AmCham Talks: The Power of Art",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "AmCham Talks: The Power of Art",
+            "@language": "hu-HU"
+          }
+        ],
+        "description": [
+          {
+            "@value": "Kunsthistorisches Museum director Jonathan Fine spoke with AmCham’s Annette Trawnicek about what museums do beyond exhibiting art, and how culture shapes international relations.",
+            "@language": "en"
+          },
+          {
+            "@value": "KHM-Direktor Jonathan Fine sprach mit AmCham-Vizepräsidentin Annette Trawnicek darüber, was Museen über das Ausstellen hinaus leisten und welche Rolle Kunst in internationalen Beziehungen spielt.",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "Jonathan Fine, a Kunsthistorisches Museum igazgatója Annette Trawnicekkel beszélgetett arról, mi a múzeumok szerepe a kiállításokon túl, és hogyan kapcsol össze országokat a művészet.",
+            "@language": "hu-HU"
+          }
+        ],
+        "temporalCoverage": "2026-03-20",
+        "creditText": "Norbert Bánhalmi",
+        "contentLocation": {
+          "@type": "City",
+          "name": "Vienna",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Austria"
+          }
+        },
+        "citation": [
+          "https://www.linkedin.com/posts/amcham-austria_the-power-of-art-the-cultural-ties-remain-activity-7440773944644853760-Zzn9",
+          "https://amcham.at/event/amcham-talks-march-2026/"
+        ],
+        "subjectOf": [
+          {
+            "@type": "SocialMediaPosting",
+            "url": "https://www.linkedin.com/posts/amcham-austria_the-power-of-art-the-cultural-ties-remain-activity-7440773944644853760-Zzn9",
+            "publisher": {
+              "@type": "Organization",
+              "name": "AmCham Austria"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "item": {
+        "@type": "CreativeWork",
+        "@id": "https://www.banhalmiphotography.com/event-publication-index.json#destination-usa-vienna",
+        "name": [
+          {
+            "@value": "Destination USA: Smart Investment Strategies",
+            "@language": "en"
+          },
+          {
+            "@value": "Destination USA: Smart Investment Strategies",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "Destination USA: Smart Investment Strategies",
+            "@language": "hu-HU"
+          }
+        ],
+        "description": [
+          {
+            "@value": "The U.S. Embassy’s Vienna roadshow brought Austrian businesses together with representatives from U.S. states and regions. The embassy’s recap names Norbert Bánhalmi in the photo credit alongside its own team and VIPACH.",
+            "@language": "en"
+          },
+          {
+            "@value": "Beim Wiener Investitionssymposium der US-Botschaft trafen österreichische Unternehmen auf Vertreter:innen von US-Bundesstaaten und -Regionen. Im Rückblick nennt die Botschaft neben ihrem Team und VIPACH auch Norbert Bánhalmi im Fotocredit.",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "Az amerikai nagykövetség bécsi befektetési fórumán osztrák cégek találkoztak amerikai államok és régiók képviselőivel. A nagykövetség posztja a saját csapata és a VIPACH mellett Bánhalmi Norbertet is feltüntette a fotós kreditben.",
+            "@language": "hu-HU"
+          }
+        ],
+        "temporalCoverage": "2026-01-27",
+        "creditText": "U.S. Embassy in Austria / VIPACH · Norbert Bánhalmi",
+        "contentLocation": {
+          "@type": "City",
+          "name": "Vienna",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Austria"
+          }
+        },
+        "citation": [
+          "https://www.linkedin.com/posts/us-embassy-vienna_thank-you-to-everyone-who-joined-activity-7422226435219607553-sk0f",
+          "https://www.linkedin.com/posts/us-embassy-vienna_we-are-honored-to-welcome-dr-heimo-scheuch-activity-7420021288141746176-qLtz"
+        ],
+        "subjectOf": [
+          {
+            "@type": "SocialMediaPosting",
+            "url": "https://www.linkedin.com/posts/us-embassy-vienna_thank-you-to-everyone-who-joined-activity-7422226435219607553-sk0f",
+            "publisher": {
+              "@type": "Organization",
+              "name": "U.S. Embassy Vienna"
+            }
+          },
+          {
+            "@type": "ImageGallery",
+            "url": "https://www.flickr.com/photos/vipach/albums/72177720331699246/"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "item": {
+        "@type": "CreativeWork",
+        "@id": "https://www.banhalmiphotography.com/event-publication-index.json#amcham-future-of-trust-2025",
+        "name": [
+          {
+            "@value": "AmCham Talks: The Future of Trust",
+            "@language": "en"
+          },
+          {
+            "@value": "AmCham Talks: The Future of Trust",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "AmCham Talks: The Future of Trust",
+            "@language": "hu-HU"
+          }
+        ],
+        "description": [
+          {
+            "@value": "An AmCham discussion about cybersecurity and trust in digital payments. Michael Brönner thanked Norbert Bánhalmi for the photographs in his own LinkedIn recap.",
+            "@language": "en"
+          },
+          {
+            "@value": "Ein AmCham-Gespräch über Cybersicherheit und Vertrauen in digitale Zahlungen. Michael Brönner bedankte sich in seinem LinkedIn-Rückblick bei Norbert Bánhalmi für die Fotos.",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "Az AmCham eseményén a kiberbiztonságról és a digitális fizetésbe vetett bizalomról beszélgettek. Michael Brönner saját LinkedIn-beszámolójában köszönte meg Bánhalmi Norbert fotóit.",
+            "@language": "hu-HU"
+          }
+        ],
+        "temporalCoverage": "2025-10-24",
+        "creditText": "Norbert Bánhalmi",
+        "contentLocation": {
+          "@type": "City",
+          "name": "Vienna",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Austria"
+          }
+        },
+        "citation": [
+          "https://www.linkedin.com/posts/michael-broenner_the-future-of-trust-how-cybersecurity-activity-7388473288043225088-c2BM",
+          "https://amcham.at/event/amcham-talks-october-2025/"
+        ],
+        "subjectOf": [
+          {
+            "@type": "SocialMediaPosting",
+            "url": "https://www.linkedin.com/posts/michael-broenner_the-future-of-trust-how-cybersecurity-activity-7388473288043225088-c2BM",
+            "publisher": {
+              "@type": "Person",
+              "name": "Michael Brönner"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

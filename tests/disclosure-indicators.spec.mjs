@@ -115,9 +115,13 @@ for (const path of ['/event-photography/', '/hu/rendezvenyfotozas/', '/de-at/eve
     for (const selector of ['main h1', '.service-hero-actions', '#selected-work', '.service-pricing-section', '#next-step']) {
       await expect(page.locator(selector).first()).toBeVisible();
     }
+    const heroFilm = page.locator('[data-event-hero] #event-film');
+    await expect(heroFilm).toBeVisible();
+    await expect(page.locator('.event-page-index a[href="#event-references"]')).toBeVisible();
+    await expect(page.locator('#event-references .event-publication-timeline li').first()).toBeVisible();
     const archive = page.locator('[data-event-disclosure="archive"]');
     await archive.locator('summary').press('Enter');
-    await expect(archive.locator('#event-film')).toBeVisible();
+    await expect(archive.locator('figure[data-youtube-id]')).toHaveCount(0);
     await expect(page.locator('details[data-event-disclosure][open]')).toHaveCount(1);
     const price = page.locator('[data-event-disclosure="price"]');
     await price.locator('summary').press('Enter');

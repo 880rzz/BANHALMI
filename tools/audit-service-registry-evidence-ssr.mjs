@@ -171,3 +171,16 @@ if (failures.length) {
   process.exit(1);
 }
 console.log('audit-service-registry-evidence-ssr passed');
+
+const sync = await import('node:child_process');
+sync.execFileSync(process.execPath, ['tools/sync-event-publications.mjs', '--check'], {stdio:'inherit'});
+for (const file of ['event-photography/index.html', 'de-at/eventfotografie/index.html', 'hu/rendezvenyfotozas/index.html']) {
+  const page = fs.readFileSync(file, 'utf8');
+  const film = page.split('data-event-hero')[1]?.split('</section>')[0] || '';
+  if (!film.includes('id="event-film"') || !film.includes('src="/assets/img/events/event-film-youtube-poster.jpg"') || /<iframe/i.test(film))
+    throw Error(file+': move the click-to-load, first-party film poster into the real hero');
+  const ids = [...page.matchAll(/\bid="event-film"/g)];
+  if (ids.length!==1) throw Error(file+': retain one stable event-film fragment');
+  if (/<(?:script|iframe|img)[^>]+src="https:\/\/(?:[^/"]*\.)?(?:youtube(?:-nocookie)?\.com|ytimg\.com|linkedin\.com|facebook\.com|flickr\.com)\//i.test(page))
+    throw Error(file+': no third-party media auto-load for film or reference publications');
+}
