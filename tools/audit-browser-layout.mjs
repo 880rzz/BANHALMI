@@ -60,6 +60,42 @@ if ([390,1440].includes(width) && ['/contact/','/hu/kapcsolat/','/de-at/kontakt/
       failures.push(`${width}px ${pathname}: production brief link must open both disclosures`);
   } finally { await probe.close(); }
 }
+// The localized mobile overlay uses available height for short, real item descriptions.
+if (width<=860 && ['/','/hu/','/de-at/'].includes(pathname)) {
+  const menuPage=await context.newPage();
+  try {
+    await menuPage.emulateMedia({reducedMotion:'reduce'});
+    await menuPage.goto(new URL(pathname,base).href,{waitUntil:'domcontentloaded'});
+    const trigger=menuPage.locator('.site-header .menu-btn');
+    const overlay=menuPage.locator('#bn-mega-menu');
+    await overlay.waitFor({state:'attached'});
+    await trigger.click();
+    const geometry=await overlay.evaluate(menu=>{
+      const display=(node)=>!!node?.getClientRects().length&&getComputedStyle(node).visibility!=='hidden'&&getComputedStyle(node).display!=='none';
+      const entries=[...menu.querySelectorAll('.bn-mega-item > .bn-mega-link')].filter(link=>!link.closest('details:not([open])'));
+      const portal=menu.getBoundingClientRect(), header=document.querySelector('.site-header').getBoundingClientRect();
+      return {
+        allDescribed:entries.length===13&&entries.every(link=>{
+          const desc=document.getElementById(link.getAttribute('aria-describedby'));
+          const short=desc?.querySelector('.bn-mega-desc-compact'),full=desc?.querySelector('.bn-mega-desc-full');
+          const rect=link.getBoundingClientRect();
+          return display(short) && !display(full) && short.textContent.trim() && rect.width>=43.5 && rect.height>=43.5 && desc.scrollWidth<=desc.clientWidth+1;
+        }),
+        mobileViewport:Math.abs(portal.top-header.bottom)<=2&&Math.abs(portal.bottom-innerHeight)<=1&&menu.scrollWidth<=menu.clientWidth+1,
+        launcherHidden:!display(document.querySelector('.banhalmi-contact-dock'))
+      };
+    });
+    if(!geometry.allDescribed || !geometry.mobileViewport || !geometry.launcherHidden)
+      failures.push(`${width}px ${pathname}: mobile menu descriptions, modal fit or floating contact exclusion failed`);
+    const journal=overlay.locator('.bn-mega-journal');
+    await journal.locator('summary').press('Enter');
+    if(await journal.locator('.bn-mega-desc-compact:visible').count()!==5)
+      failures.push(`${width}px ${pathname}: expanded mobile journal descriptions are missing`);
+    await menuPage.keyboard.press('Escape');
+    if(!await overlay.isHidden() || !await trigger.evaluate(el=>document.activeElement===el))
+      failures.push(`${width}px ${pathname}: mobile nav focus could not be restored`);
+  } finally { await menuPage.close(); }
+}
 const expectedFolds=new Map([
   ['/portrait/',6],['/de-at/portrait/',6],['/hu/portre/',6],
   ['/lifestyle/',7],['/de-at/brand/',7],['/hu/brand/',7],
