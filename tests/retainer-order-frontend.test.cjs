@@ -27,6 +27,11 @@ const ROUTES = [
   ]
 ];
 const legacyPaths = new Set(ROUTES.map(row => row[1]));
+const overviews = new Map([
+  ['/', '/services-2027/'],
+  ['/hu/', '/hu/szolgaltatasok-2027/'],
+  ['/de-at/', '/de-at/leistungen-2027/']
+]);
 
 test('old client portal links lead to e-mail, with no public portal entry', {timeout: 95000}, async () => {
   const app = http.createServer(async (req,res) => {
@@ -48,12 +53,37 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
       assert.match(source, /name="robots" content="noindex, follow"/);
       assert.match(source, /http-equiv="refresh"/);
       assert.ok(!/<script|<form|retainer-order(?:-config)?\.js/i.test(source), 'old page contains no runnable portal');
-      for (const width of [320,390,1440]) {
+      for (const width of [320,390,768,1024,1440,1920]) {
         const page = await browser.newPage({viewport:{width,height:900}});
         const retiredRequests = [];
         page.on('request',req=>{ if(/workers\.dev\/api\/retainer|retainer-order(?:-config)?\.js/.test(req.url())) retiredRequests.push(req.url()); });
         await page.route('**/*', req => req.request().url().startsWith(front) ? req.continue() : req.abort());
         await page.goto(front + home,{waitUntil:'domcontentloaded'});
+        const panel = page.locator('.hero-copy-only[data-bn-hero-edition]');
+        const overview = panel.locator('.home-hero-service-band .btn');
+        const quote = panel.locator('.btn-primary');
+        assert.equal(await overview.getAttribute('href'),overviews.get(home));
+        assert.ok(await overview.isVisible(),lang+' overview action is visible');
+        const [headingBox,quoteBox,overviewBox] = await Promise.all([
+          panel.locator('h1').boundingBox(),quote.boundingBox(),overview.boundingBox()
+        ]);
+        assert.ok(Math.abs(headingBox.x-overviewBox.x)<=1&&Math.abs(quoteBox.x-overviewBox.x)<=1,lang+' aligned action at '+width);
+        assert.ok(overviewBox.height>=44,lang+' overview touch target');
+        assert.match(await panel.evaluate(el=>getComputedStyle(el).backgroundImage),/linear-gradient|url\(/);
+        if (width === 390 || width === 1024 || width === 1440) {
+          const cards = page.locator('#services .cards > a.card');
+          assert.equal(await cards.count(),5,lang+' service entry count');
+          for (const card of await cards.all()) {
+            const photo = card.locator('[data-home-service-image] img');
+            assert.equal(await photo.count(),1,lang+' one photo per card');
+            assert.equal(await photo.getAttribute('loading'),'lazy');
+            await photo.scrollIntoViewIfNeeded();
+            await photo.evaluate(img => img.decode());
+            const [frame, image] = await Promise.all([card.boundingBox(),photo.boundingBox()]);
+            assert.ok(image.width > 0 && image.x >= frame.x && image.x+image.width <= frame.x+frame.width+1,lang+' image fits card at '+width);
+          }
+          await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
+        }
         await page.locator('.menu-btn').first().click({timeout:3000});
         const destinations = await page.locator('#bn-mega-menu a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
         assert.ok(!destinations.some(href=>legacyPaths.has(href)),lang+' navigation');
