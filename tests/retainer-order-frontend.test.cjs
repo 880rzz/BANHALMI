@@ -92,7 +92,19 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
             assert.equal(await photo.count(),1,lang+' one photo per card');
             assert.equal(await photo.getAttribute('loading'),'lazy');
             await photo.scrollIntoViewIfNeeded();
-            await photo.evaluate(img => img.decode());
+            const size = await photo.evaluate(async img => {
+              await img.decode();
+              const picture = img.parentElement;
+              const card = picture.parentElement;
+              const cs = getComputedStyle(card);
+              const inner = card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+              return {inner, pictureWidth:picture.getBoundingClientRect().width, imageWidth:img.getBoundingClientRect().width,
+                imageHeight:img.getBoundingClientRect().height, ratio:img.naturalWidth/img.naturalHeight,
+                objectFit:getComputedStyle(img).objectFit};
+            });
+            assert.ok(Math.abs(size.inner-size.pictureWidth)<=1,lang+' photo fills the shared card width at '+width);
+            assert.ok(Math.abs(size.imageWidth/size.ratio-size.imageHeight)<=1,lang+' the source ratio is preserved at '+width);
+            assert.equal(size.objectFit,'contain',lang+' the picture is not cropped');
             const [frame, image] = await Promise.all([card.boundingBox(),photo.boundingBox()]);
             assert.ok(image.width > 0 && image.x >= frame.x && image.x+image.width <= frame.x+frame.width+1,lang+' image fits card at '+width);
           }

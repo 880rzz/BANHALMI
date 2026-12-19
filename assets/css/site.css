@@ -6911,6 +6911,14 @@ html body .site-footer details.footer-accordion>summary::before{content:none;dis
 }
 
 /* HOMEPAGE_SERVICES_QUOTE_CTA_V1 */
+/* Use the card's content width, not the picture source's intrinsic width. */
+html body main[data-homepage-redesign] #services .card > picture[data-home-service-image]{
+  box-sizing:border-box;align-self:stretch;inline-size:100%;min-inline-size:0;
+}
+html body main[data-homepage-redesign] #services .card > picture[data-home-service-image] > img{
+  display:block;inline-size:100%;block-size:auto;object-fit:contain;
+}
+
 html body main[data-homepage-redesign] #services .cards{align-items:stretch}
 html body main[data-homepage-redesign] #services .card{
   display:flex;flex-direction:column;align-items:flex-start;gap:0;
