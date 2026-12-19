@@ -7376,8 +7376,9 @@ html body #bn-mega-menu :is(.bn-mega-desc-compact,.bn-mega-journal-compact){disp
   html body #bn-mega-menu .bn-mega-panel{
     padding-block:6px max(8px,env(safe-area-inset-bottom));
   }
-  html body #bn-mega-menu .bn-mega-column{padding-block:7px;}
-  html body #bn-mega-menu .bn-mega-pricing-section{padding-block-start:7px;margin-block-start:3px;}
+  html body #bn-mega-menu .bn-mega-column{padding-block:5px;}
+  html body #bn-mega-menu .bn-mega-footer{padding-block-end:0;}
+  html body #bn-mega-menu .bn-mega-pricing-section{padding-block-start:6px;margin-block-start:3px;}
   html body #bn-mega-menu :is(.bn-mega-services,.bn-mega-primary,.bn-mega-pricing-section,.bn-mega-journal-list,.bn-mega-footer){
     row-gap:2px;
   }
