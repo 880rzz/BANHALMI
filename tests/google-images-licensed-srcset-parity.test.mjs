@@ -41,3 +41,20 @@ for (const [home,page] of [
  assert.ok(gallery[0].includes('src="'+race+'.webp"'),page+': gallery opens the same old photo it shows');
  assert.ok(!pageHtml.includes('data-lightbox-src="'+panel+'.webp"'),page+': selected photo no longer duplicated in the gallery');
 }
+
+// Share previews identify the same photograph actually rendered by the service hero.
+for(const rel of routes){
+ const html=fs.readFileSync(rel,'utf8');
+ const figure=html.match(/<figure[^>]+(?:service-hero-image|editorial-hero)[^>]*>[\s\S]*?<\/figure>/)?.[0];
+ const img=figure?.match(/<img\b[^>]*>/)?.[0];
+ const src=img?.match(/\bsrc="([^"]+)"/)?.[1];
+ assert.ok(src,rel+': a local hero photograph exists');
+ const metadata=new Map([...html.matchAll(/<meta\b[^>]*>/g)].map(([tag])=>{
+  const key=tag.match(/\b(?:property|name)="([^"]+)"/)?.[1];
+  return [key,tag.match(/\bcontent="([^"]*)"/)?.[1]];
+ }));
+ const address='https://www.banhalmiphotography.com'+src;
+ assert.equal(metadata.get('og:image'),address,rel+': Open Graph uses current hero');
+ assert.equal(metadata.get('twitter:image'),address,rel+': X preview uses current hero');
+ assert.ok(metadata.get('og:image:alt')?.length>10,rel+': descriptive image alternative');
+}
