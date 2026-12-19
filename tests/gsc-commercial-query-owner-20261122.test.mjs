@@ -27,4 +27,14 @@ for (const [path, route, terms, links] of cases) {
   assert.ok(html.includes('"@id":"https://www.banhalmiphotography.com/#organization"'), path + ': Professional organization authority changed');
   assert.ok(html.includes('"@type":"Service"'), path + ': service schema missing');
 }
-console.log('GSC commercial query owner contract PASS (9 localized service pages, no ranking claim)');
+const localHome = fs.readFileSync('de-at/index.html', 'utf8');
+const commercialContext = localHome.match(/<p data-production-capability>([\s\S]*?)<\/p>/)?.[1];
+assert.ok(commercialContext?.includes('href="/de-at/eventfotografie/">Konferenzen und Firmenevents als Fotoreportage'));
+assert.ok(commercialContext?.includes('href="/de-at/portrait/">Business-Porträts für Führungskräfte und Teams'));
+const viennaEvent = fs.readFileSync('de-at/eventfotografie/index.html', 'utf8');
+assert.ok(viennaEvent.includes('href="#linkedin-amcham-austria-retail-battleground-20261127">AmCham Business Breakfast im Hilton Vienna Plaza'));
+assert.ok(viennaEvent.includes('id="linkedin-amcham-austria-retail-battleground-20261127"'));
+const viennaPortrait = fs.readFileSync('de-at/portrait/index.html', 'utf8');
+assert.ok(viennaPortrait.includes('Wiener Studio am Schwedenplatz'));
+assert.ok(viennaPortrait.includes('https://viennafamilynetwork.com/about-us/'));
+console.log('GSC commercial query owner contract PASS (localized service pages and documented Vienna contexts, no ranking claim)');
