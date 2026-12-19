@@ -87,8 +87,8 @@
   const endpoint = window.BANHALMI_CONFIG?.formEndpoint;
   const verification = window.BANHALMI_FORM_VERIFICATION;
   function show(state) {
-    note.textContent = form.dataset['copy'+state];
-    if (fallback) fallback.hidden = state !== 'Fail';
+    note.textContent = state === 'RateLimit' ? verification.rateLimitMessage(form) : form.dataset['copy'+state];
+    if (fallback) fallback.hidden = state !== 'Fail' && state !== 'RateLimit';
   }
   if (!endpoint || !verification) { show('Fail'); return; }
   button.disabled = false;
@@ -149,8 +149,9 @@
       show('Busy');
       const response = await fetch(endpoint,{method:'POST',credentials:'omit',mode:'cors',
         headers:{'Content-Type':'text/plain;charset=utf-8','Accept':'application/json'},body:JSON.stringify(payload)});
-      const result = await response.json();
-      if (!response.ok || result.ok !== true || result.adminEmailSent !== true || result.unverified === true) throw new Error('not confirmed');
+      const result = await response.json().catch(() => null);
+      if (verification.isRateLimited?.(response.status, result)) { show('RateLimit'); return; }
+      if (!response.ok || !result || result.ok !== true || result.adminEmailSent !== true || result.unverified === true) throw new Error('not confirmed');
       show(result.customerEmailSent === true ? 'Received' : 'Partial');
       form.reset();
       paint();

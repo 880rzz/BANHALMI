@@ -170,3 +170,17 @@ test('starting remains fail closed and explains a second configuration failure b
   assert.match(x.startup(), /CF: CONFIG/);
   await assert.rejects(x.api.token(x.form, '/fixture'), { code: 'CONFIG' });
 });
+
+test('delivery cooldown is recognized without turning unknown outcomes into a success or retry', () => {
+  const { form, api } = fixture([]);
+  assert.equal(api.isRateLimited(429, null), true);
+  assert.equal(api.isRateLimited(400, {ok:false, code:'rate_limited'}), true);
+  assert.equal(api.isRateLimited(400, {ok:false, error:'Please wait before trying again.'}), true);
+  assert.equal(api.isRateLimited(502, {ok:false, error:'The form service is temporarily unavailable.'}), false);
+  assert.equal(api.isRateLimited(200, {ok:true, error:'Please wait before trying again.'}), false);
+  assert.match(api.rateLimitMessage(form), /beírt adatok megmaradtak/);
+  form.dataset.lang = 'de';
+  assert.match(api.rateLimitMessage(form), /Ihre Eingaben sind noch da/);
+  form.dataset.lang = 'en';
+  assert.match(api.rateLimitMessage(form), /Your details are still here/);
+});
