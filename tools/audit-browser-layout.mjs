@@ -163,6 +163,29 @@ for(const heading of document.querySelectorAll('main h1,main .section-head h2,ma
   if(heroTitle && hero.matches('.quote-hero') && css.webkitTextFillColor!=='rgb(244, 246, 251)')
     badOverlap.push('quote hero title must remain readable on navy');
 }
+// Keep homepage amounts readable but quieter than service titles; keep real air after each photo.
+const homeServices=document.querySelector('main[data-homepage-redesign] > #services');
+if(homeServices){
+  const media=[...homeServices.querySelectorAll('.card > picture[data-home-service-image]')];
+  const prices=[...homeServices.querySelectorAll('.card > .home-service-price')];
+  if(media.length!==4 || prices.length!==5)
+    badOverlap.push('homepage service photos or price lines missing');
+  const rootSize=parseFloat(getComputedStyle(document.documentElement).fontSize);
+  for(const image of media){
+    const first=image.nextElementSibling;
+    if(!first?.matches('.home-service-price') || first.getBoundingClientRect().top-image.getBoundingClientRect().bottom < .875*rootSize-.5)
+      badOverlap.push('homepage photo: insufficient space before price');
+  }
+  for(const price of prices){
+    const box=price.getBoundingClientRect(), card=price.parentElement.getBoundingClientRect();
+    const font=parseFloat(getComputedStyle(price).fontSize), title=parseFloat(getComputedStyle(price.parentElement.querySelector('h3')).fontSize);
+    if(!visible(price) || font<.75*rootSize-.5 || font>=title || box.left<card.left-1 || box.right>card.right+1 || price.scrollWidth>price.clientWidth+1)
+      badOverlap.push('homepage price: unreadable scale or overflowing card');
+    const before=price.previousElementSibling;
+    if(before?.matches('.home-service-price') && box.top-before.getBoundingClientRect().bottom < .1875*rootSize-.5)
+      badOverlap.push('homepage stacked prices must have a small separation');
+  }
+}
 const eventHero=document.querySelector('[data-event-hero]');
 if(eventHero){
   const photo=eventHero.querySelector('.service-hero-image');
