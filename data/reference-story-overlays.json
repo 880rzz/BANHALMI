@@ -77,5 +77,35 @@
       "Im Wiener Stephansdom gehört der Raum selbst zur Geschichte. Beim Gedenken an 1956 haben wir neben den Menschen auch den Innenraum fotografiert. Dieses Bild führt über den Ort in das Album ein, statt den Anlass auf ein einziges Gesicht zu verkürzen.",
       "A bécsi Stephansdomban maga a tér is része a történetnek. Az 1956-os megemlékezésen az egybegyűltek mellett a templombelsőt is megmutattuk. Ezzel a képpel a helyszín felől nyílik meg az album: az alkalom többről szólt, mint egyetlen arcról."
     ]
+  },
+  {
+    "url": "https://www.instagram.com/p/DhGvONAFD58/",
+    "title": "Bring Out the Woman in You",
+    "story": [
+      "We set aside three sessions in Vienna for mothers to spend a little time in front of the camera for themselves. Norbert Bánhalmi photographed the portraits with the VIPACH team and the Vienna Family Network. The portrait series and Neta Arubas’s separate Halloween photography fundraiser together raised €1,325 for MOMO, which supports seriously ill children and their families.",
+      "Bei drei Terminen in Wien hatten Mütter Zeit für ein Porträt, bei dem es einmal um sie selbst ging. Norbert Bánhalmi fotografierte die Serie mit dem VIPACH-Team und dem Vienna Family Network. Zusammen mit der separaten Halloween-Fotoaktion von Neta Arubas kamen 1.325 Euro für MOMO zusammen. MOMO begleitet schwerkranke Kinder und ihre Familien.",
+      "Három bécsi alkalmat szántunk arra, hogy az anyukák egy kis időre magukra figyelhessenek. A portrékat Bánhalmi Norbert fotózta a VIPACH csapatával és a Vienna Family Networkkel. A portrésorozat és Neta Arubas külön halloweeni fotós akciója együtt 1 325 eurót gyűjtött a súlyosan beteg gyerekeket és családjaikat segítő MOMO-nak."
+    ]
+  },
+  {
+    "url": "https://smartmigrate.eu/sources",
+    "story": [
+      "A portrait from Hősök tere in Budapest found a second life in a study guide. SmartMigrate uses Norbert Bánhalmi’s 15 March 2026 portrait of Péter Magyar in its chapter on Hungary’s Fundamental Law. Its source list identifies the EUFÓRIA photograph, credits the photographer and records that the image was resized under CC BY-SA 4.0. This is documented educational reuse, not a commission.",
+      "Ein Porträt vom Budapester Heldenplatz fand seinen Weg in ein Lernmaterial. SmartMigrate nutzt Norbert Bánhalmis Aufnahme von Péter Magyar vom 15. März 2026 im Kapitel über das ungarische Grundgesetz. Das Quellenverzeichnis nennt das EUFÓRIA-Foto, den Fotografen und die für das Web verkleinerte Fassung unter CC BY-SA 4.0. Es handelt sich um eine dokumentierte Nachnutzung, nicht um einen Auftrag.",
+      "A Hősök terén készült portré egy tananyagban kapott új szerepet. A SmartMigrate Magyarország Alaptörvényéről szóló fejezetében használja Bánhalmi Norbert 2026. március 15-i Magyar Péter-portréját. A forrásjegyzék az EUFÓRIA-képet, a fotóst és a webre kicsinyített változat CC BY-SA 4.0 licencét is megjelöli. Ez dokumentált oktatási felhasználás, nem fotós megbízás."
+    ],
+    "commonsPhoto": {
+      "path": "/assets/img/events/reference-covers/peter-magyar-commons-reference.webp",
+      "width": 640,
+      "height": 853,
+      "creditText": "Bánhalmi Norbert",
+      "originalPhoto": "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alts": [
+        "Péter Magyar in a traditional jacket with a national cockade, Budapest",
+        "Péter Magyar in traditioneller Jacke mit ungarischer Kokarde in Budapest",
+        "Magyar Péter bocskai viseletben és kokárdával a budapesti Hősök terén"
+      ]
+    }
   }
 ]
