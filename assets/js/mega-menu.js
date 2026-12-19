@@ -57,6 +57,7 @@ function open(v,keyboard){
   btn.setAttribute('aria-expanded',v?'true':'false');
   btn.setAttribute('aria-label',v?t.close:t.menu);
   hideBackground(v);
+  if(!v&&journal)journal.open=false;
   if(v)panel.focus({preventScroll:true});
   if(v&&keyboard)requestAnimationFrame(function(){
     if(!o.hidden&&document.activeElement===panel)focusEdge(false);

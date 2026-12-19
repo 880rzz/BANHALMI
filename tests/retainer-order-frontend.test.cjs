@@ -133,3 +133,46 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
     await new Promise(resolve=>app.close(resolve));
   }
 });
+
+test('mobile menu fits a short viewport in every locale, including the journal view', {timeout: 35000}, async () => {
+  const app = http.createServer(async (req,res) => {
+    try {
+      const url = new URL(req.url,'http://127.0.0.1');
+      const target = path.join(ROOT,url.pathname,url.pathname.endsWith('/') ? 'index.html' : '');
+      const ext = path.extname(target);
+      res.setHeader('content-type',({'.html':'text/html;charset=utf-8','.css':'text/css;charset=utf-8','.js':'text/javascript;charset=utf-8'})[ext] || 'application/octet-stream');
+      res.end(await fs.readFile(target));
+    } catch {res.statusCode = 404;res.end();}
+  });
+  await new Promise(resolve => app.listen(0,'127.0.0.1',resolve));
+  let browser;
+  try {
+    browser = await chromium.launch({...(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM} : {}), args:['--no-sandbox']});
+    const origin='http://127.0.0.1:' + app.address().port;
+    for(const [home] of ROUTES){
+      const page=await browser.newPage({viewport:{width:320,height:480},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+      await page.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
+      await page.goto(origin+home);
+      const reject=page.locator('.cookie.show [data-decline]');
+      if(await reject.isVisible())await reject.click();
+      const trigger=page.locator('.menu-btn');
+      await trigger.click();
+      const menu=page.locator('#bn-mega-menu');
+      const size=()=>menu.evaluate(el=>{
+        const panel=el.getBoundingClientRect();
+        const active=Array.from(el.querySelectorAll('a,summary')).filter(n=>n.getClientRects().length&&(!n.closest('details:not([open])')||n.tagName==='SUMMARY'));
+        return {overflow:el.scrollHeight-el.clientHeight,touches:active.length,clipped:active.filter(n=>{
+          const r=n.getBoundingClientRect();return r.height<43.5||r.bottom>panel.bottom+1||r.right>panel.right+1||r.left<panel.left-1;
+        }).map(n=>n.textContent)};
+      });
+      assert.deepEqual(await size(),{overflow:0,touches:14,clipped:[]},home+' main screen');
+      await menu.locator('summary').click();
+      assert.deepEqual(await size(),{overflow:0,touches:6,clipped:[]},home+' journal screen');
+      await page.keyboard.press('Escape');
+      assert.equal(await trigger.getAttribute('aria-expanded'),'false');
+      await trigger.click();
+      assert.deepEqual(await size(),{overflow:0,touches:14,clipped:[]},home+' reopened main screen');
+      await page.close();
+    }
+  } finally {if(browser)await browser.close();await new Promise(resolve=>app.close(resolve));}
+});

@@ -7170,7 +7170,7 @@ html body .bn-mega-section-head::after{content:none;display:none;}
     max-width:none;
     min-height:0;
     height:auto;
-    padding:16px 20px max(32px,env(safe-area-inset-bottom));
+    padding:6px clamp(14px,4vw,24px) max(10px,env(safe-area-inset-bottom));
     justify-content:flex-start;
   }
   html body .bn-mega-grid{
@@ -7181,13 +7181,14 @@ html body .bn-mega-section-head::after{content:none;display:none;}
     padding:0;
   }
   html body .bn-mega-column{
-    padding:20px 0 16px;
+    padding:8px 0 7px;
     border-bottom:1px solid rgba(227,197,82,.18);
   }
   html body .bn-mega-column:last-child{border-bottom:0;}
   html body .bn-mega-section-head{
-    margin:0 0 10px;
-    padding:0 0 8px;
+    grid-column:1 / -1;
+    margin:0;
+    padding:0 0 2px;
     border-bottom:0;
   }
   html body .bn-mega-section-head>span{color:#e3c552;font-size:.74rem;}
@@ -7198,9 +7199,9 @@ html body .bn-mega-section-head::after{content:none;display:none;}
     align-items:center;
     min-height:44px;
     min-block-size:44px;
-    padding:6px 0;
+    padding-block:3px;
     color:#f4f1ea;
-    font-size:1.14rem;
+    font-size:clamp(.875rem,2.1vw,1.05rem);
     font-weight:560;
     line-height:1.25;
   }
@@ -7211,16 +7212,39 @@ html body .bn-mega-section-head::after{content:none;display:none;}
   html body .bn-mega-intro p,
   html body .bn-mega-tail{display:none;}
   html body .bn-mega-item{margin:0;padding:0;}
-  html body .bn-mega-item+.bn-mega-item{margin-top:2px;}
+  html body .bn-mega-item+.bn-mega-item{margin-top:0;}
+  /* Fold the root menu into two readable columns without shrinking touch targets. */
+  html body #bn-mega-menu :is(.bn-mega-services,.bn-mega-primary,.bn-mega-pricing-section,.bn-mega-journal-list){
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+    gap:0 12px;
+  }
+  html body #bn-mega-menu .bn-mega-pricing-section{
+    grid-column:1 / -1;
+    margin-top:1px;
+    padding-top:2px;
+  }
+  html body #bn-mega-menu .bn-mega-item,
+  html body #bn-mega-menu .bn-mega-journal{min-inline-size:0;}
+  html body #bn-mega-menu :is(.bn-mega-link,.bn-mega-journal-summary){
+    overflow-wrap:anywhere;
+  }
+  html body #bn-mega-menu .bn-mega-journal{margin:0;padding:0;border:0;}
+  html body #bn-mega-menu .bn-mega-journal[open]{grid-column:1 / -1;}
+  html body #bn-mega-menu .bn-mega-journal-desc{display:none;}
+  html body #bn-mega-menu .bn-mega-journal > summary{
+    font-size:clamp(.875rem,2.1vw,1.05rem);
+    letter-spacing:normal;
+  }
 }
 
-@media (max-width:430px){
-  html body .bn-mega-panel{padding-inline:18px;padding-top:14px;}
-  html body .bn-mega-link,
-  html body .bn-mega-service .bn-mega-link,
-  html body .bn-mega-footer .bn-mega-link{
-    min-height:44px;
-    font-size:1.1rem;
+
+/* Short screens show the expanded journal as a second view, not a long menu. */
+@media (max-width:860px) and (max-height:640px){
+  html body #bn-mega-menu .bn-mega-grid:has(.bn-mega-journal[open]) > :is(.bn-mega-services,.bn-mega-footer),
+  html body #bn-mega-menu .bn-mega-primary:has(.bn-mega-journal[open]) > :not(.bn-mega-journal){
+    display:none;
   }
 }
 
