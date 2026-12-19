@@ -40,7 +40,8 @@
       "Business breakfast",
       "Business Breakfast",
       "Üzleti reggeli"
-    ]
+    ],
+    "anchor": "linkedin-amcham-austria-retail-battleground-20261127"
   },
   {
     "slug": "freiheit-ungarn-1956",
@@ -238,6 +239,31 @@
       "Professional discussion",
       "Fachgespräch",
       "Szakmai beszélgetés"
+    ]
+  },
+  {
+    "slug": "peter-bence-mvm-dome",
+    "anchor": "concert-photography-reference",
+    "publicationKind": "portfolio",
+    "album": "https://www.flickr.com/photos/vipach/albums/72177720336086811",
+    "date": "2026-10-10",
+    "cityName": "Budapest",
+    "countryName": "Hungary",
+    "name": [
+      "Péter Bence at the MVM Dome",
+      "Péter Bence im MVM Dome",
+      "Péter Bence az MVM Dome-ban"
+    ],
+    "description": [
+      "A concert photo story from the MVM Dome in Budapest, where Péter Bence performed at the grand piano.",
+      "Eine Konzertreportage aus dem Budapester MVM Dome mit Péter Bence am Flügel.",
+      "Fotóriport a budapesti MVM Dome-ból, ahol Péter Bence hangversenyzongorán játszott."
+    ],
+    "credit": "Norbert Bánhalmi / BANHALMI Photography",
+    "type": [
+      "Concert",
+      "Konzert",
+      "Koncert"
     ]
   }
 ]
