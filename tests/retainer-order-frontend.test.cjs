@@ -73,6 +73,22 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
         if (width === 390 || width === 1024 || width === 1440) {
           const cards = page.locator('#services .cards > a.card');
           assert.equal(await cards.count(),5,lang+' service entry count');
+          const surface = await page.locator('#services').evaluate(el=>getComputedStyle(el).backgroundImage);
+          assert.match(surface,/135deg/,lang+' diagonal paper field');
+          for (const card of await cards.all()) {
+            const shape = await card.evaluate(el=>({
+              parent:getComputedStyle(el).clipPath,
+              parentColor:getComputedStyle(el).backgroundColor,
+              parentImage:getComputedStyle(el).backgroundImage,
+              decoration:getComputedStyle(el,'::before').clipPath,
+              hiddenCopy:[...el.querySelectorAll('p strong')].some(node=>getComputedStyle(node).display==='none')
+            }));
+            assert.equal(shape.parent,'none',lang+' keyboard hit area is not clipped');
+            assert.match(shape.decoration,/^polygon\(/,lang+' diagonal decorative corners');
+            assert.equal(shape.parentColor,'rgba(0, 0, 0, 0)',lang+' card corners reveal the paper');
+            assert.equal(shape.parentImage,'none',lang+' the painted background is only on the beveled layer');
+            assert.equal(shape.hiddenCopy,false,lang+' emphasized copy stays visible');
+          }
           for (const card of await cards.all()) {
             const photo = card.locator('[data-home-service-image] img');
             assert.equal(await photo.count(),1,lang+' one photo per card');
