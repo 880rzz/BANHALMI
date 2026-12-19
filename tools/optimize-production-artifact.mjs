@@ -51,7 +51,7 @@ function renderExecutivePositioningCopy(rel, html) {
   return out;
 }
 
-const homeMegaMenuLoader = `<script data-banhalmi-mega-menu="" defer src="/assets/js/mega-menu.js?v=20261219-mobile-menu-descriptions-v1"></script>`;
+const homeMegaMenuLoader = `<script data-banhalmi-mega-menu="" defer src="/assets/js/mega-menu.js?v=20261219-mobile-menu-spacing-v2"></script>`;
 
 const homeRuntimeLoader = `<script defer src="/assets/js/main.js?v=20261101-contact-dock-overlay-v1"></script>`;
 
