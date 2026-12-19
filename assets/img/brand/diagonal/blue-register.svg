@@ -4,4 +4,9 @@
 <path fill="#7894af" opacity=".27" d="M782 0H840V342L623 125 748 0z"/>
 <path fill="#142a43" d="M761 290H840V430H621z"/>
 <path fill="none" stroke="#bb9e61" stroke-opacity=".64" d="M520 0 744 224H840"/>
+<g id="gold-accents">
+  <path d="M743 250h58l-11 11h-36z" fill="#c4a46a" opacity=".085"/>
+  <path d="M565 18l70 70m90 104 33 33h38" fill="none" stroke="#c4a46a" stroke-width="1" stroke-opacity=".50" vector-effect="non-scaling-stroke"/>
+  <path d="M750 238h16m12 0h13" fill="none" stroke="#c4a46a" stroke-width="1" stroke-opacity=".58" vector-effect="non-scaling-stroke"/>
+</g>
 </svg>
