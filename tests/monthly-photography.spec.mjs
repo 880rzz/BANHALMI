@@ -98,7 +98,7 @@ for (const [plan,quote] of routes) for (const width of [820,1024]) {
     expect(new Set(geometry.panels).size).toBe(2);
     for (const card of ['.ro-card-main','.ro-notes']) {
       const layers = await page.locator(card).first().evaluate(node=>getComputedStyle(node).backgroundImage);
-      expect(layers).toMatch(card === '.ro-notes' ? /navy-ink\/parallax\.svg/ : /editorial-card-contour\.svg/);
+      expect(layers).toMatch(card === '.ro-notes' ? /diagonal\/blue-index\.svg/ : /editorial-card-contour\.svg/);
       expect(layers).toMatch(/linear-gradient/);
     }
     const asset = await page.request.get('/assets/img/brand/editorial-card-contour.svg');
@@ -216,16 +216,18 @@ for (const [plan, quote] of routes) for (const width of [320, 390, 820, 1440]) {
     const draws=[
       ['.plan-running-total','calibration'],
       ['.ro-card-main > h2','cadence'],
-      ['.ro-notes','parallax'],
+      ['.ro-intro','blue-register'],
+      ['.monthly-quote-workbench','paper-counter'],
+      ['.ro-notes','blue-index'],
       ['.ro-notes > h2','arc'],
       ['details.plan-details:nth-of-type(1) > summary','ledger'],
       ['details.plan-details:nth-of-type(2) > summary','fold'],
       ['[aria-labelledby="plan-enquiry"] > h2','frame'],
-      ['body > .site-footer','confluence'],
+      ['body > .site-footer','blue-index'],
     ];
     for (const [sel, motif] of draws) {
       const css=await page.locator(sel).evaluate(el=>getComputedStyle(el).backgroundImage);
-      expect(css).toContain('/navy-ink/'+motif+'.svg');
+      expect(css).toContain((/^(blue|paper)-/.test(motif) ? '/diagonal/' : '/navy-ink/')+motif+'.svg');
       expect(css).toContain('linear-gradient');
     }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
