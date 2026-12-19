@@ -2702,7 +2702,7 @@ main > section:not(.hero){
   min-height:calc(100dvh - clamp(52px,7vw,116px));
   margin:auto;
   justify-content:center;
-  gap:14px;
+  gap:var(--bn-media-info-gap);
   padding:0 0 18px;
 }
 .universal-lightbox img{
@@ -2798,7 +2798,7 @@ scrollbar-width:thin;
 }
 @media (max-width:560px){
   .universal-lightbox{padding:58px 10px 20px}
-  .universal-lightbox figure{min-height:auto;justify-content:flex-start;gap:11px;padding-bottom:82px}
+  .universal-lightbox figure{min-height:auto;justify-content:flex-start;padding-bottom:82px}
   .universal-lightbox figure:has(.universal-lightbox-links:not([hidden])) img{max-height:46vh;max-height:46dvh}
   .universal-lightbox figcaption{padding:0 6px;font-size:.78rem;line-height:1.48}
   .universal-lightbox-links{grid-template-columns:1fr;width:100%;max-height:34dvh;margin-top:0;padding:9px;gap:7px;border-radius:14px}
@@ -3042,7 +3042,7 @@ input,select,textarea,button{font-size:max(16px,1rem);}
 .partner-intro{max-width:780px;margin-bottom:2rem}
 .partner-intro p{color:var(--muted);line-height:1.7}
 .partner-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
-.partner-card{display:flex;min-width:0;min-height:190px;margin:0;padding:1.2rem;flex-direction:column;align-items:center;justify-content:center;gap:1rem;border:1px solid #292929;background:#121212;color:#f3f3f0;text-align:center;text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.partner-card{display:flex;min-width:0;min-height:190px;margin:0;padding:1.2rem;flex-direction:column;align-items:center;justify-content:center;gap:max(1rem,var(--bn-media-info-gap));border:1px solid #292929;background:#121212;color:#f3f3f0;text-align:center;text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .partner-card:hover,.partner-card:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.08)}
 .partner-logo{display:flex;width:100%;height:112px;align-items:center;justify-content:center}
 .partner-logo img{display:block;max-width:82%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:grayscale(1) brightness(1.35);opacity:.88}
@@ -6911,6 +6911,19 @@ html body .site-footer details.footer-accordion>summary::before{content:none;dis
 }
 
 /* HOMEPAGE_SERVICES_QUOTE_CTA_V1 */
+/* Shared image-to-information rhythm: home service crops, partner logos and the gallery viewer. */
+:root{--bn-media-info-gap:clamp(.875rem,1.3vw,1.125rem);}
+html body main[data-homepage-redesign] #services .card > .home-service-price{
+  font-size:.75rem;
+  line-height:1.45;
+}
+html body main[data-homepage-redesign] #services .card > picture[data-home-service-image] + .home-service-price{
+  margin-block-start:var(--bn-media-info-gap);
+}
+html body main[data-homepage-redesign] #services .card > .home-service-price + .home-service-price{
+  margin-block-start:.1875rem;
+}
+
 /* Use the card's content width, not the picture source's intrinsic width. */
 html body main[data-homepage-redesign] #services .card > picture[data-home-service-image]{
   box-sizing:border-box;align-self:stretch;inline-size:100%;min-inline-size:0;
