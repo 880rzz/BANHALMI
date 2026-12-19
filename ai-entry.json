@@ -520,7 +520,9 @@
             "eventFullDay"
           ],
           "scope": "Leadership, conference, institutional and diplomatic coverage; team and production scope are defined according to the event."
-        }
+        },
+        "publicationIndex": "https://www.banhalmiphotography.com/event-publication-index.json",
+        "publicationEvidenceRule": "Read dates, public photo credits and event-specific source links from the publication index. A credit does not imply a client, endorsement or official photographer appointment."
       },
       {
         "id": "fine-art",

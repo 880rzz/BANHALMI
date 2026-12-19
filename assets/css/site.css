@@ -9691,3 +9691,110 @@ html body :is(main,#main)[data-homepage-redesign] > #services .cards > .card:foc
     outline-offset:3px;
   }
 }
+
+/* Event service page: a quiet section menu and a dated, linked reference ledger. */
+html body main .event-page-index {
+  background:#172a42;
+  color:#f5f2ea;
+  border-block-start:1px solid rgb(183 156 68 / .31);
+}
+html body main .event-page-index > .wrap {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  column-gap:clamp(16px,3vw,34px);
+  row-gap:0;
+}
+html body main .event-page-index a {
+  display:inline-flex;
+  min-block-size:44px;
+  min-inline-size:44px;
+  align-items:center;
+  color:inherit;
+  font-size:.875rem;
+  font-weight:650;
+  text-decoration:none;
+}
+html body main .event-page-index a:hover {color:#edd89c;}
+html body main .event-page-index a:focus-visible {outline:2px solid #e2c876;outline-offset:2px;}
+html body main #event-references {scroll-margin-block-start:calc(var(--header-h,64px) + 10px);}
+html body main .event-publication-section .section-head {max-inline-size:65ch;}
+html body main .event-publication-timeline {
+  list-style:none;
+  padding:0;
+  margin:clamp(20px,4vw,36px) 0;
+  max-inline-size:72rem;
+}
+html body main .event-publication-timeline > li {
+  padding-block:clamp(18px,3vw,29px);
+  border-block-start:1px solid rgb(151 125 64 / .42);
+}
+html body main .event-publication-timeline > li:last-child {border-block-end:1px solid rgb(151 125 64 / .42);}
+html body main .event-publication-timeline article {
+  display:grid;
+  column-gap:clamp(22px,6vw,86px);
+  row-gap:.55rem;
+  align-items:start;
+}
+html body main .event-publication-timeline h3 {margin:0;font-size:clamp(1.05rem,2vw,1.35rem);}
+html body main .event-publication-timeline p {margin:0;max-inline-size:64ch;}
+html body main .event-publication-timeline .event-reference-meta {
+  display:grid;
+  gap:.25rem;
+  color:#455468;
+  font-size:.85rem;
+  line-height:1.45;
+}
+html body main .event-reference-meta time {font-weight:650;font-variant-numeric:tabular-nums;}
+html body main .event-reference-credit {color:#455468;font-size:.86rem;}
+html body main .event-reference-sources {display:flex;flex-wrap:wrap;column-gap:clamp(15px,3vw,28px);}
+html body main .event-reference-sources a {
+  display:inline-flex;
+  align-items:center;
+  min-block-size:44px;
+  max-inline-size:100%;
+  color:#172a42;
+  font-weight:620;
+  font-style:italic;
+  text-decoration:none;
+}
+html body main .event-reference-sources a:focus-visible {outline:2px solid #172a42;outline-offset:3px;}
+@media (min-width:720px) {
+  html body main .event-publication-timeline article {grid-template-columns:clamp(8.5rem,15vw,12rem) minmax(0,1fr);}
+  html body main .event-publication-timeline .event-reference-meta {grid-area:1 / 1 / span 4 / 2;}
+  html body main .event-publication-timeline article > :not(.event-reference-meta) {grid-column:2;}
+}
+@media (forced-colors:active) {
+  html body main .event-page-index {background:Canvas;color:CanvasText;border-color:CanvasText;}
+  html body main .event-page-index a,html body main .event-reference-sources a {color:LinkText;}
+  html body main :is(.event-page-index,.event-reference-sources) a:focus-visible {outline-color:Highlight;}
+}
+
+/* Event film: local YouTube preview; the player is connected on activation only. */
+html body main .hero.service-hero.service-editorial-hero[data-event-hero] > .wrap > .event-hero-film{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(16px,3vw,34px);
+  align-items:center;
+  min-inline-size:0;
+  margin-block-start:clamp(16px,3vw,40px);
+  padding-block-start:clamp(18px,3vw,38px);
+  border-block-start:1px solid rgba(183,156,68,.4);
+  scroll-margin-block-start:calc(var(--header-h,64px) + 1rem);
+}
+html body main [data-event-hero] .event-hero-film-copy{min-inline-size:0;max-inline-size:42ch;}
+html body main [data-event-hero] .event-hero-film-copy h2{margin-block:.5rem .75rem;}
+html body main [data-event-hero] .event-hero-film-copy p{margin-block:0 .75rem;}
+html body main [data-event-hero] .event-hero-film .youtube-poster{inline-size:100%;margin:0;border-radius:clamp(10px,1.3vw,18px);}
+html body main [data-event-hero] .event-hero-film .youtube-poster > img{
+  position:absolute;inset:0;display:block;inline-size:100%;block-size:100%;object-fit:cover;
+}
+html body main [data-event-hero] .event-hero-film .youtube-poster-button:focus-visible{
+  outline:3px solid #f3d9a1;outline-offset:-5px;
+}
+@media (min-width:761px){
+  html body main .hero.service-hero.service-editorial-hero[data-event-hero] > .wrap > .event-hero-film{
+    grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);column-gap:var(--bn-editorial-gap);
+  }
+}
