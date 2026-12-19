@@ -29,26 +29,21 @@ for (const [pathname, locale] of Object.entries(locales)) {
     pathname + ' keeps four existing service cards');
 
 
-  const cvQuotes = {
-    '/': ['/requestaquote/', '€120', '10 minutes'],
-    '/hu/': ['/hu/ajanlatkeres/', '48 000 Ft', '10 perc'],
-    '/de-at/': ['/de-at/anfrage/', '120 €', '10 Minuten']
-  };
-  const [cvQuote, cvPrice, cvTime] = cvQuotes[pathname];
-  const cvLink = cvQuote + '?service=portrait&portrait_mode=headshotcv#top';
-  const cvCard = serviceSection.match(/<div class="cards reveal">(<a class="card reveal home-cv-package"[\s\S]*?<\/a>)/)?.[1];
-  assert.ok(cvCard, pathname + ' CV package is the first service card');
-  assert.ok(cvCard.includes('href="' + cvLink.replace('&', '&amp;') + '"'), pathname + ' CV card opens the localized preselected package');
-  assert.ok(cvCard.includes(cvPrice) && cvCard.includes(cvTime), pathname + ' CV price and duration are visible');
-
+  assert.doesNotMatch(serviceSection, /home-cv-package|portrait_mode=headshotcv/, 'one localized portrait entry covers both offerings');
+  const portraitPath = Object.keys(locale.paths)[0];
+  const portrait = serviceSection.match(/<div class="cards reveal">(<a class="card reveal"[\s\S]*?<\/a>)/)?.[1];
+  assert.ok(portrait?.includes('href="' + portraitPath + '"'), 'the combined portrait card goes to the service page top');
+  assert.match(portrait, /cv-homepage-portrait-960\.webp[^>]+width="960" height="960"/);
   const expectedPrices = {
-    '/': ['€120', 'From €499', 'From €790', 'From €490', 'From €690'],
-    '/hu/': ['48 000 Ft', '199 600 Ft-tól', '316 000 Ft-tól', '196 000 Ft-tól', '276 000 Ft-tól'],
-    '/de-at/': ['120 €', 'Ab 499 €', 'Ab 790 €', 'Ab 490 €', 'Ab 690 €']
+    '/': ['CV / Headshot: €120', 'Executive: from €499', 'From €790', 'From €490', 'From €690'],
+    '/hu/': ['CV / Headshot: 120 €', 'Vezetői portré: 499 €-tól', '790 €-tól', '490 €-tól', '690 €-tól'],
+    '/de-at/': ['Bewerbungsfoto / Headshot: 120 €', 'Executive-Porträt: ab 499 €', 'Ab 790 €', 'Ab 490 €', 'Ab 690 €']
   };
-  const renderedPrices = Array.from(serviceSection.matchAll(/<\/picture><small class="home-service-price"><strong>([^<]+)<\/strong>/g), match => match[1]);
-  assert.deepEqual(renderedPrices, expectedPrices[pathname], pathname + ' shows the published price of each service');
-  assert.match(readFileSync(cvQuote.slice(1) + 'index.html', 'utf8'), /<body id="top"/);
+  const renderedPrices = Array.from(serviceSection.matchAll(/<small class="home-service-price"><strong>([^<]+)<\/strong>/g), match => match[1]);
+  assert.deepEqual(renderedPrices, expectedPrices[pathname], pathname + ' shows each price in EUR');
+  if (pathname === '/hu/') {
+    assert.equal((serviceSection.match(/Ft(?:-tól)?, tájékoztató ár/g) || []).length, 5);
+  }
 
   let onClick;
   let consent = false;
@@ -97,7 +92,7 @@ for (const [pathname, locale] of Object.entries(locales)) {
   }
   consent = true;
   click('/requestaquote/');
-  click(cvLink); // The quote route is not a service landing-page analytics target.
+  click('/requestaquote/?service=portrait&portrait_mode=headshotcv#quote-calculator');
   click('/portrait/', false);
   assert.equal(calls.length, 0, 'only the exact four cards can be counted');
   window.BANHALMI_ANALYTICS = null;
