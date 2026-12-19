@@ -9444,7 +9444,7 @@ html body.monthly-photography > main.ro-shell > .monthly-quote-workbench{
 }
 
 
-/* Homepage editorial cards: bevel the artwork, not the hit area or focus ring. */
+/* Homepage services: two 45-degree bevels and one continuous paper field. */
 html body :is(main,#main)[data-homepage-redesign] > #services{
   --bn-services-paper-cuts:linear-gradient(135deg,transparent 11%,rgb(30 55 84 / .035) 11% 22%,transparent 22% 43%,rgb(30 55 84 / .028) 43% 59%,transparent 59% 79%,rgb(173 145 87 / .042) 79% 90%,transparent 90%);
   background-image:var(--bn-section-diagonal),var(--bn-services-paper-cuts),var(--bn-diagonal-paper);
@@ -9454,28 +9454,23 @@ html body :is(main,#main)[data-homepage-redesign] > #services{
 }
 html body :is(main,#main)[data-homepage-redesign] > #services .cards > .card{
   --bn-service-card-cut:clamp(12px,1.8vw,25px);
-  position:relative;
-  isolation:isolate;
-  border-color:transparent;
   border-radius:0;
-  background:transparent;
   box-shadow:none;
-}
-html body :is(main,#main)[data-homepage-redesign] > #services .cards > .card::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background:var(--bn-panel-ink,var(--bn-ink-frame)) right top / min(74%,272px) auto no-repeat,var(--bn-panel-navy-sheen) center / 100% 100% no-repeat;
-  background-color:var(--bn-panel-navy);
   clip-path:polygon(var(--bn-service-card-cut) 0,100% 0,100% calc(100% - var(--bn-service-card-cut)),calc(100% - var(--bn-service-card-cut)) 100%,0 100%,0 var(--bn-service-card-cut));
+}
+html body :is(main,#main)[data-homepage-redesign] > #services .cards > .card:focus-visible{
+  outline:2px solid #f3d9a1;
+  outline-offset:-6px;
 }
 @media (forced-colors:active),print{
   html body :is(main,#main)[data-homepage-redesign] > #services{background-image:none;}
   html body :is(main,#main)[data-homepage-redesign] > #services .cards > .card{
     border-color:CanvasText;
     background:Canvas;
+    clip-path:none;
   }
-  html body :is(main,#main)[data-homepage-redesign] > #services .cards > .card::before{display:none;}
+  html body :is(main,#main)[data-homepage-redesign] > #services .cards > .card:focus-visible{
+    outline-color:Highlight;
+    outline-offset:3px;
+  }
 }

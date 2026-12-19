@@ -80,13 +80,11 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
               parent:getComputedStyle(el).clipPath,
               parentColor:getComputedStyle(el).backgroundColor,
               parentImage:getComputedStyle(el).backgroundImage,
-              decoration:getComputedStyle(el,'::before').clipPath,
               hiddenCopy:[...el.querySelectorAll('p strong')].some(node=>getComputedStyle(node).display==='none')
             }));
-            assert.equal(shape.parent,'none',lang+' keyboard hit area is not clipped');
-            assert.match(shape.decoration,/^polygon\(/,lang+' diagonal decorative corners');
-            assert.equal(shape.parentColor,'rgba(0, 0, 0, 0)',lang+' card corners reveal the paper');
-            assert.equal(shape.parentImage,'none',lang+' the painted background is only on the beveled layer');
+            assert.match(shape.parent,/^polygon\(/,lang+' diagonal corners');
+            assert.notEqual(shape.parentColor,'rgba(0, 0, 0, 0)',lang+' accessible painted background behind the card copy');
+            assert.notEqual(shape.parentImage,'none',lang+' navy artwork is preserved');
             assert.equal(shape.hiddenCopy,false,lang+' emphasized copy stays visible');
           }
           for (const card of await cards.all()) {
