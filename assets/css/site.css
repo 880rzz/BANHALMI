@@ -3395,7 +3395,10 @@ html body #bn-mega-menu{
   overflow-y:auto;
   overscroll-behavior:contain;
   scroll-padding-block:12px;
-  background:linear-gradient(165deg,#203752 0%,#182b44 58%,#12243c 100%);
+  background:
+    linear-gradient(135deg,transparent 58%,rgba(223,206,171,.045) 58.2%,transparent 58.55%),
+    linear-gradient(135deg,transparent 67%,rgba(179,202,225,.055) 67.2%,rgba(179,202,225,.035) 76%,transparent 76.2%),
+    linear-gradient(165deg,#203752 0%,#182b44 58%,#12243c 100%);
   color:var(--bn-nav-ink);
 }
 html body #bn-mega-menu .bn-mega-panel{
@@ -8924,6 +8927,95 @@ html body main.partner-reference-page .event-reference-card-copy {
   gap:.65rem;
   padding:clamp(16px,3vw,28px);
   min-inline-size:0;
+}
+/* Visually separate the curated album topics and chronological groups without changing heading levels. */
+html body main.partner-reference-page :is(.reference-theme,.public-reference-group) {
+  --reference-surface-ink:#182c45;
+  --reference-surface-link:#244965;
+  --reference-surface-meta:#43576b;
+  --reference-surface-rule:rgba(38,64,90,.18);
+  background:
+    linear-gradient(135deg,transparent 68%,rgba(85,109,135,.06) 68.3%,transparent 68.7%),
+    linear-gradient(140deg,#fff,#edf0f4);
+  border:1px solid var(--reference-surface-rule);
+  border-radius:7px;
+  color:var(--reference-surface-ink);
+  margin-block:clamp(16px,3vw,30px);
+  padding:clamp(14px,3.8vw,32px);
+  min-inline-size:0;
+}
+html body main.partner-reference-page :is(.reference-theme,.public-reference-group):nth-of-type(even) {
+  --reference-surface-ink:#f6f2e9;
+  --reference-surface-link:#f0d79f;
+  --reference-surface-meta:#d5deea;
+  --reference-surface-rule:rgba(225,204,154,.25);
+  background:
+    linear-gradient(135deg,transparent 61%,rgba(238,212,154,.10) 61.2%,transparent 61.6%),
+    linear-gradient(135deg,transparent 65%,rgba(184,206,230,.065) 65.2%,rgba(184,206,230,.035) 78%,transparent 78.3%),
+    linear-gradient(150deg,#142740,#23435f);
+}
+html body main.partner-reference-page #curated-event-albums .reference-theme h3 {
+  margin:0 0 16px;
+  color:var(--reference-surface-ink);
+}
+html body main.partner-reference-page #curated-event-albums .reference-theme .event-ref-prose :is(p,strong),
+html body main.partner-reference-page :is(.reference-theme,.public-reference-group) :is(p,strong,li,summary,time) {
+  color:var(--reference-surface-ink);
+}
+html body main.partner-reference-page #curated-event-albums .reference-theme .event-ref-prose a,
+html body main.partner-reference-page #public-reference-catalog .public-reference-group a {
+  color:var(--reference-surface-link);
+}
+html body main.partner-reference-page :is(.reference-theme,.public-reference-group) :is(a,summary):focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
+html body main.partner-reference-page .reference-theme .event-ref-prose-list {
+  border-color:var(--reference-surface-rule);
+  margin:0;
+}
+html body main.partner-reference-page .reference-theme .event-ref-prose {
+  border-color:var(--reference-surface-rule);
+}
+html body main.partner-reference-page .public-reference-group summary {
+  font-weight:650;
+  min-block-size:44px;
+}
+html body main.partner-reference-page .public-reference-group .public-reference-count {
+  margin-inline-start:.6em;
+  color:var(--reference-surface-meta);
+}
+html body main.partner-reference-page .public-reference-group :is(.event-reference-meta,.event-reference-credit,figcaption) {
+  color:var(--reference-surface-meta);
+}
+@media (forced-colors:active) {
+  html body main.partner-reference-page :is(.reference-theme,.public-reference-group):nth-of-type(n) {
+    --reference-surface-ink:CanvasText;
+    --reference-surface-link:LinkText;
+    --reference-surface-meta:CanvasText;
+    --reference-surface-rule:CanvasText;
+    background:Canvas;
+  }
+}
+/* Source stories use original proportions; credit remains visible on small screens. */
+html body main.partner-reference-page .event-reference-story-figure {
+  max-inline-size:min(100%,36rem);
+  margin:16px 0 12px;
+}
+html body main.partner-reference-page .event-reference-story-figure img {
+  display:block;
+  inline-size:100%;
+  block-size:auto;
+}
+html body main.partner-reference-page .event-reference-story-figure figcaption {
+  margin-block-start:8px;
+  color:#455468;
+  font-size:.86rem;
+  overflow-wrap:anywhere;
+}
+html body main.partner-reference-page .event-reference-story {
+  max-inline-size:66ch;
+  margin-block:12px 20px;
 }
 html body main.partner-reference-page .event-reference-sources {margin-block-start:auto;}
 html body main.partner-reference-page .event-reference-sources a:focus-visible {outline-offset:1px;}
