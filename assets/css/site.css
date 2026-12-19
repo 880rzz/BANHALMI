@@ -7997,6 +7997,15 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   --bn-paper-edge:#dfe4eb;
   --bn-panel-gap:clamp(20px,2.7vw,38px);
   --bn-panel-inset:clamp(20px,2.85vw,40px);
+  --bn-diagonal-blue-fold:url("/assets/img/brand/diagonal/blue-fold.svg");
+  --bn-diagonal-blue-register:url("/assets/img/brand/diagonal/blue-register.svg");
+  --bn-diagonal-blue-index:url("/assets/img/brand/diagonal/blue-index.svg");
+  --bn-diagonal-paper-fold:url("/assets/img/brand/diagonal/paper-fold.svg");
+  --bn-diagonal-paper-counter:url("/assets/img/brand/diagonal/paper-counter.svg");
+  --bn-diagonal-paper-mount:url("/assets/img/brand/diagonal/paper-mount.svg");
+  --bn-diagonal-paper:linear-gradient(115deg,#fcfcfc,#f1f2f4 88%);
+  --bn-diagonal-size:clamp(470px,74vw,1320px) auto;
+  --bn-diagonal-placement:right top;
   --bn-ink-cadence:url("/assets/img/brand/navy-ink/cadence.svg");
   --bn-ink-parallax:url("/assets/img/brand/navy-ink/parallax.svg");
   --bn-ink-frame:url("/assets/img/brand/navy-ink/frame.svg");
@@ -8193,10 +8202,10 @@ html body main :where(.prose,.structural-prose,.about-longform,.section-head,.ca
    geometry, touch targets, consent controls or legal/contact links. */
 html body .site-footer{
   background-color:#202530;
-  background-image:var(--bn-ink-confluence),linear-gradient(126deg,#101d31 8%,#15243a 62%,#20334c 100%);
+  background-image:var(--bn-diagonal-blue-index),linear-gradient(126deg,#101d31 8%,#15243a 62%,#20334c 100%);
   background-repeat:no-repeat;
   background-position:right top,center;
-  background-size:clamp(155px,26vw,420px) auto,100% 100%;
+  background-size:clamp(200px,43vw,550px) auto,100% 100%;
   border-block-start:1px solid #6f6147;
 }
 html body .site-footer .footer-bottom,
@@ -8371,7 +8380,11 @@ html body main :is(.quote-decision-guide,.category-card):not([data-surface="dark
    Alternate placement/contour in card collections; keep the gradient under both. */
 html body main :is(.archive-card,.trust-card){--bn-panel-ink:var(--bn-ink-ledger);}
 html body main :is(.quote-price-card,.plan-paths > div){--bn-panel-ink:var(--bn-ink-calibration);}
-html body main .ro-card.ro-notes{--bn-panel-ink:var(--bn-ink-parallax);}
+html body main .ro-card.ro-notes{
+  --bn-panel-ink:var(--bn-diagonal-blue-index);
+  --bn-panel-ink-size:min(100%,520px) auto;
+  --bn-panel-ink-position:right top;
+}
 html body main .contact-urgent-block{--bn-panel-ink:var(--bn-ink-confluence);}
 html body main :is(.fp-choice,.cards > .card,.archive-card,.trust-card,.quote-price-card,.plan-paths > div):nth-child(4n+2){--bn-panel-ink:var(--bn-ink-arc);}
 html body main :is(.fp-choice,.cards > .card,.archive-card,.trust-card,.quote-price-card,.plan-paths > div):nth-child(4n+3){--bn-panel-ink:var(--bn-ink-fold);}
@@ -8382,8 +8395,8 @@ html body :is(main,#main) :is(.archive-cards > .archive-card,.quote-price-card,
   [data-homepage-redesign] .fp-choice, [data-homepage-redesign] #services .cards > .card){
   background-color:var(--bn-panel-navy);
   background-image:var(--bn-panel-ink,var(--bn-ink-frame)),var(--bn-panel-navy-sheen);
-  background-position:right top,center;
-  background-size:min(74%,272px) auto,100% 100%;
+  background-position:var(--bn-panel-ink-position,right top),center;
+  background-size:var(--bn-panel-ink-size,min(74%,272px) auto),100% 100%;
   background-repeat:no-repeat;
   border-color:#536b84;
   color:var(--bn-panel-navy-text);
@@ -8684,10 +8697,10 @@ html body :is(main,#main) [data-bn-hero-edition]{
   --bn-prose-action-ink:var(--bn-hero-ink);
   color:var(--bn-hero-ink);
   background-color:#102037;
-  background-image:var(--bn-local-hero-edition,none),var(--bn-hero-navy);
+  background-image:var(--bn-hero-backdrop,var(--bn-local-hero-edition,none)),var(--bn-hero-navy);
   background-repeat:no-repeat;
-  background-position:right top,center;
-  background-size:clamp(235px,50vw,720px) auto,100% 100%;
+  background-position:var(--bn-hero-backdrop-position,right top),center;
+  background-size:var(--bn-hero-backdrop-size,clamp(235px,50vw,720px) auto),100% 100%;
   border-block-end:1px solid #425874;
 }
 html body main > .hero[data-bn-hero-edition]:not(.hero-copy-only,.event-hero--dark){
@@ -8733,6 +8746,7 @@ html body main > [data-bn-hero-edition].ro-intro.quote-hero{
 }
 html body main > .monthly-quote-workbench{
   padding-block:clamp(24px,4vw,54px);
+  --bn-section-diagonal:var(--bn-diagonal-paper-counter);
 }
 html body :is(main,#main) [data-bn-hero-edition] :is(h1,h2,h3):not(.next-step-selector .card:first-child h3){
   --bn-heading-bg:none;
@@ -9352,4 +9366,39 @@ html body main .section-dark{--bn-band-ink:var(--bn-ink-frame);}
     --bn-heading-bg:none;
     background-image:none;
   }
+}
+
+/* DIAGONÁL. These are editorial background compositions, not clipped
+   components. Do not apply to images, controls, navigation, or legal copy. */
+html body main :is(.hero-copy-only,.service-editorial-hero,.service-hero,.quote-hero)[data-bn-hero-edition]{
+  --bn-hero-backdrop-size:var(--bn-diagonal-size);
+  --bn-hero-backdrop-position:var(--bn-diagonal-placement);
+}
+html body main .hero-copy-only[data-bn-hero-edition]{--bn-hero-backdrop:var(--bn-diagonal-blue-fold);}
+html body main :is(.service-editorial-hero,.service-hero)[data-bn-hero-edition]{--bn-hero-backdrop:var(--bn-diagonal-blue-index);}
+html body main .quote-hero[data-bn-hero-edition]{--bn-hero-backdrop:var(--bn-diagonal-blue-register);}
+html body main[data-homepage-redesign] > #services{--bn-section-diagonal:var(--bn-diagonal-paper-fold);}
+html body main[data-homepage-redesign] > #editorial-publication{--bn-section-diagonal:var(--bn-diagonal-paper-counter);}
+html body main :is(.service-gallery-section,#selected-work){--bn-section-diagonal:var(--bn-diagonal-paper-mount);}
+html body main .next-step-selector{--bn-section-diagonal:var(--bn-diagonal-paper-counter);}
+html body main[data-homepage-redesign] > section:is(#services,#editorial-publication),
+html body main > :is(.service-gallery-section,#selected-work,.next-step-selector),
+html body.monthly-photography > main.ro-shell > .monthly-quote-workbench{
+  background-image:var(--bn-section-diagonal),var(--bn-diagonal-paper);
+  background-repeat:no-repeat;
+  background-position:var(--bn-diagonal-placement),center;
+  background-size:var(--bn-diagonal-size),100% 100%;
+}
+/* The dark and light fields stay outside the content rail at narrow widths. */
+@media (max-width:620px){
+  :root{--bn-diagonal-size:380px auto;--bn-diagonal-placement:right -52px top;}
+  html body main :is(.hero-copy-only,.service-editorial-hero,.service-hero,.quote-hero)[data-bn-hero-edition]{--bn-hero-backdrop-position:right -110px top;}
+  html body main .ro-card.ro-notes{--bn-panel-ink-size:250px auto;--bn-panel-ink-position:right -75px top;}
+}
+@media (forced-colors:active),print{
+  html body main :is(.hero-copy-only,.service-editorial-hero,.service-hero,.quote-hero)[data-bn-hero-edition],
+  html body main[data-homepage-redesign] > section:is(#services,#editorial-publication),
+  html body main > :is(.service-gallery-section,#selected-work,.next-step-selector),
+  html body.monthly-photography > main.ro-shell > .monthly-quote-workbench,
+  html body .site-footer{background-image:none;}
 }

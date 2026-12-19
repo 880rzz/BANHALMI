@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="430" viewBox="0 0 840 430">
+<path fill="#e1e4e9" d="M597 0H840V430H477L577 330 422 175z"/>
+<path fill="#edf0f3" d="M627 0H840V430H571L690 311 503 124z"/>
+<path fill="#fafafa" d="M777 0H840V430H622L789 263 587 61z"/>
+<path fill="#d6dde4" opacity=".75" d="M812 242H840V430H624z"/>
+<path fill="none" stroke="#9e8a61" stroke-opacity=".5" d="M537 430 713 254 594 135"/>
+<g id="gold-accents">
+  <path d="M752 327h61l-11 11h-61z" fill="#9b7c43" opacity=".085"/>
+  <path d="M583 396l56-56m91-108-31-31h-31" fill="none" stroke="#9b7c43" stroke-width="1" stroke-opacity=".50" vector-effect="non-scaling-stroke"/>
+  <path d="M710 243v10m11 2h13" fill="none" stroke="#9b7c43" stroke-width="1" stroke-opacity=".58" vector-effect="non-scaling-stroke"/>
+</g>
+</svg>
