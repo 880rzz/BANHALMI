@@ -5,34 +5,34 @@
   "url": "https://www.banhalmiphotography.com/event-publication-index.json",
   "name": [
     {
-      "@value": "Published event references",
+      "@value": "References from original posts",
       "@language": "en"
     },
     {
-      "@value": "Veröffentlichte Eventreferenzen",
+      "@value": "Referenzen aus Originalbeiträgen",
       "@language": "de-AT"
     },
     {
-      "@value": "Megjelent rendezvényreferenciák",
+      "@value": "Referenciák az eredeti posztokból",
       "@language": "hu-HU"
     }
   ],
   "itemListOrder": "https://schema.org/ItemListOrderDescending",
-  "numberOfItems": 12,
+  "numberOfItems": 11,
   "subjectOf": [
     {
       "@type": "WebPage",
-      "url": "https://www.banhalmiphotography.com/event-photography/#event-references",
+      "url": "https://www.banhalmiphotography.com/event-references/#event-references",
       "inLanguage": "en"
     },
     {
       "@type": "WebPage",
-      "url": "https://www.banhalmiphotography.com/de-at/eventfotografie/#event-references",
+      "url": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#event-references",
       "inLanguage": "de-AT"
     },
     {
       "@type": "WebPage",
-      "url": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/#event-references",
+      "url": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#event-references",
       "inLanguage": "hu-HU"
     }
   ],
@@ -73,6 +73,12 @@
         ],
         "temporalCoverage": "2026-12-17",
         "creditText": "BANHALMI Photography",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/golin-ketchum-christmas-2026.jpg",
+          "creditText": "BANHALMI Photography",
+          "isBasedOn": "https://www.flickr.com/photos/vipach/albums/72177720337426265"
+        },
         "contentLocation": {
           "@type": "City",
           "name": "Vienna",
@@ -137,6 +143,12 @@
         ],
         "temporalCoverage": "2026-11-27",
         "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-amcham-breakfast-speaker.webp",
+          "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+          "isBasedOn": "https://www.flickr.com/photos/vipach/55677782267"
+        },
         "contentLocation": {
           "@type": "City",
           "name": "Vienna",
@@ -265,6 +277,12 @@
         ],
         "temporalCoverage": "2026-11-09",
         "creditText": "Norbert Bánhalmi",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-palais-trautson-remembrance.webp",
+          "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+          "isBasedOn": "https://www.flickr.com/photos/vipach/55643546741"
+        },
         "contentLocation": {
           "@type": "City",
           "name": "Vienna",
@@ -363,59 +381,6 @@
       "position": 6,
       "item": {
         "@type": "CreativeWork",
-        "@id": "https://www.banhalmiphotography.com/event-publication-index.json#peter-bence-mvm-dome",
-        "name": [
-          {
-            "@value": "Péter Bence at the MVM Dome",
-            "@language": "en"
-          },
-          {
-            "@value": "Péter Bence im MVM Dome",
-            "@language": "de-AT"
-          },
-          {
-            "@value": "Péter Bence az MVM Dome-ban",
-            "@language": "hu-HU"
-          }
-        ],
-        "description": [
-          {
-            "@value": "A concert photo story from the MVM Dome in Budapest, where Péter Bence performed at the grand piano.",
-            "@language": "en"
-          },
-          {
-            "@value": "Eine Konzertreportage aus dem Budapester MVM Dome mit Péter Bence am Flügel.",
-            "@language": "de-AT"
-          },
-          {
-            "@value": "Fotóriport a budapesti MVM Dome-ból, ahol Péter Bence hangversenyzongorán játszott.",
-            "@language": "hu-HU"
-          }
-        ],
-        "temporalCoverage": "2026-10-10",
-        "creditText": "Norbert Bánhalmi / BANHALMI Photography",
-        "contentLocation": {
-          "@type": "City",
-          "name": "Budapest",
-          "containedInPlace": {
-            "@type": "Country",
-            "name": "Hungary"
-          }
-        },
-        "citation": [],
-        "subjectOf": [
-          {
-            "@type": "ImageGallery",
-            "url": "https://www.flickr.com/photos/vipach/albums/72177720336086811"
-          }
-        ]
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "item": {
-        "@type": "CreativeWork",
         "@id": "https://www.banhalmiphotography.com/event-publication-index.json#amcham-empowerus-launch",
         "name": [
           {
@@ -447,6 +412,12 @@
         ],
         "temporalCoverage": "2026-09-30",
         "creditText": "Vikó Speier, Norbert Bánhalmi / BANHALMI Photography",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/amcham-empowerus-launch.jpg",
+          "creditText": "Vikó Speier, Norbert Bánhalmi / BANHALMI Photography",
+          "isBasedOn": "https://www.flickr.com/photos/vipach/55563609239"
+        },
         "contentLocation": {
           "@type": "City",
           "name": "Vienna",
@@ -476,7 +447,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 7,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.banhalmiphotography.com/event-publication-index.json#amcham-cybersecurity-breakfast",
@@ -510,6 +481,12 @@
         ],
         "temporalCoverage": "2026-09-18",
         "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/amcham-cybersecurity-breakfast.jpg",
+          "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+          "isBasedOn": "https://www.flickr.com/photos/vipach/55537115289"
+        },
         "contentLocation": {
           "@type": "City",
           "name": "Vienna",
@@ -539,7 +516,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 8,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.banhalmiphotography.com/event-publication-index.json#selectusa-investors-luncheon",
@@ -573,6 +550,12 @@
         ],
         "temporalCoverage": "2026-09",
         "creditText": "Norbert Bánhalmi",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/selectusa-investors-luncheon.jpg",
+          "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+          "isBasedOn": "https://www.flickr.com/photos/vipach/55519954690/in/album-72177720335539057"
+        },
         "contentLocation": {
           "@type": "City",
           "name": "Vienna",
@@ -602,7 +585,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 9,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.banhalmiphotography.com/event-publication-index.json#amcham-power-of-art",
@@ -662,7 +645,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 10,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.banhalmiphotography.com/event-publication-index.json#destination-usa-vienna",
@@ -726,7 +709,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 11,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.banhalmiphotography.com/event-publication-index.json#amcham-future-of-trust-2025",

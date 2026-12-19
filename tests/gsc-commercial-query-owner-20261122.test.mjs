@@ -32,8 +32,8 @@ const commercialContext = localHome.match(/<p data-production-capability>([\s\S]
 assert.ok(commercialContext?.includes('href="/de-at/eventfotografie/">Konferenzen und Firmenevents als Fotoreportage'));
 assert.ok(commercialContext?.includes('href="/de-at/portrait/">Business-Porträts für Führungskräfte und Teams'));
 const viennaEvent = fs.readFileSync('de-at/eventfotografie/index.html', 'utf8');
-assert.ok(viennaEvent.includes('href="#linkedin-amcham-austria-retail-battleground-20261127">AmCham Business Breakfast im Hilton Vienna Plaza'));
-assert.ok(viennaEvent.includes('id="linkedin-amcham-austria-retail-battleground-20261127"'));
+assert.ok(viennaEvent.includes('href="/de-at/eventreferenzen/#linkedin-amcham-austria-retail-battleground-20261127">AmCham Business Breakfast im Hilton Vienna Plaza'));
+assert.ok(fs.readFileSync('de-at/eventreferenzen/index.html','utf8').includes('id="linkedin-amcham-austria-retail-battleground-20261127"'));
 const viennaPortrait = fs.readFileSync('de-at/portrait/index.html', 'utf8');
 assert.ok(viennaPortrait.includes('Wiener Studio am Schwedenplatz'));
 assert.ok(viennaPortrait.includes('https://viennafamilynetwork.com/about-us/'));

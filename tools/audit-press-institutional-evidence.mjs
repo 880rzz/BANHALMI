@@ -70,7 +70,7 @@ const usAlbum='https://www.flickr.com/photos/vipach/albums/72177720331699246/';
 const honvedUrl='https://honvedelem.hu/hirek/ismet-tekert-a-sereg.html';
 const honvedAlbum='https://www.flickr.com/photos/vipach/albums/72177720334092675/';
 
-for (const page of ['event-photography/index.html','hu/rendezvenyfotozas/index.html','de-at/eventfotografie/index.html']) {
+for (const page of ['event-references/index.html','hu/rendezvenyreferenciak/index.html','de-at/eventreferenzen/index.html']) {
   const html=fs.readFileSync(page,'utf8');
   const section=html.match(/<section class="section-band service-evidence-ssr"[\s\S]*?<\/section>/)?.[0]||'';
   requireContract(section.includes(embassyPost) && section.includes(embassyAlbum),`Embassy sources absent from ${page}`);

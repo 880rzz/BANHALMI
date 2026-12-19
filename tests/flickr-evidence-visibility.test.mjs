@@ -34,17 +34,22 @@ for (const [index,record] of legacyRecords.entries()) {
   } else assert.match(record.attributionStatus, /team-level/);
   assert.match(record.relationshipGuardrail, /endorsement/);
 }
-for (const path of ["event-photography/index.html","hu/rendezvenyfotozas/index.html","de-at/eventfotografie/index.html"]) {
-  const html = readFileSync(path, "utf8");
-  assert.doesNotMatch(html, /id="event-flickr-gallery"/);
-  assert.doesNotMatch(html, /href="#event-flickr-gallery"/);
-  assert.doesNotMatch(html, /external-proof-card/);
+for (const [path, destination] of [
+  ["event-photography/index.html","event-references/index.html"],
+  ["hu/rendezvenyfotozas/index.html","hu/rendezvenyreferenciak/index.html"],
+  ["de-at/eventfotografie/index.html","de-at/eventreferenzen/index.html"],
+]) {
+  const event = readFileSync(path, "utf8");
+  const html = readFileSync(destination, "utf8");
+  assert.doesNotMatch(event, /id="event-flickr-gallery"/);
+  assert.doesNotMatch(event, /href="#event-flickr-gallery"/);
+  assert.doesNotMatch(event, /external-proof-card/);
   assert.match(
-    html,
+    event,
     /data-service-hero-actions="stage22"><a class="btn btn-ghost" href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/
   );
-  assert.doesNotMatch(html, /data-service-hero-actions="stage22"[\s\S]*?href="#selected-work"/);
-  assert.match(html, /href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/);
+  assert.doesNotMatch(event, /data-service-hero-actions="stage22"[\s\S]*?href="#selected-work"/);
+  assert.match(event, /href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/);
   assert.ok(html.includes("/albums/" + ids[0]), path + " must link the embassy-credit album");
   assert.ok(html.includes("/albums/" + ids[1]), path + " must link the AMAPED-credit album");
   assert.ok(html.includes("https://flic.kr/s/aHBqjDbbcr"), path + " must link the Embassy school-centenary gallery");

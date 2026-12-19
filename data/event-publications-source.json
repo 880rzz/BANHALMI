@@ -19,7 +19,14 @@
       "Firmenfeier",
       "Céges ünnepség"
     ],
-    "album": "https://www.flickr.com/photos/vipach/albums/72177720337426265"
+    "album": "https://www.flickr.com/photos/vipach/albums/72177720337426265",
+    "cover": {
+      "url": "/assets/img/events/reference-covers/golin-ketchum-christmas-2026.jpg",
+      "width": 1024,
+      "height": 768,
+      "source": "https://www.flickr.com/photos/vipach/albums/72177720337426265",
+      "credit": "BANHALMI Photography"
+    }
   },
   {
     "slug": "amcham-retail-battleground",
@@ -41,7 +48,15 @@
       "Business Breakfast",
       "Üzleti reggeli"
     ],
-    "anchor": "linkedin-amcham-austria-retail-battleground-20261127"
+    "anchor": "linkedin-amcham-austria-retail-battleground-20261127",
+    "cover": {
+      "url": "/assets/img/events/gallery/vienna-amcham-breakfast-speaker.webp",
+      "srcset": "/assets/img/events/gallery/vienna-amcham-breakfast-speaker-480w.webp 480w, /assets/img/events/gallery/vienna-amcham-breakfast-speaker-800w.webp 800w, /assets/img/events/gallery/vienna-amcham-breakfast-speaker.webp 1440w",
+      "width": 1440,
+      "height": 1080,
+      "source": "https://www.flickr.com/photos/vipach/55677782267",
+      "credit": "Norbert Bánhalmi / BANHALMI Photography"
+    }
   },
   {
     "slug": "freiheit-ungarn-1956",
@@ -63,7 +78,8 @@
       "Diplomatie und Kultur",
       "Diplomáciai és kulturális esemény"
     ],
-    "dateSource": "https://culture.hu/hu/wien/hirek/70-jahre-ungarnaufstand-1956-2-2"
+    "dateSource": "https://culture.hu/hu/wien/hirek/70-jahre-ungarnaufstand-1956-2-2",
+    "evidenceMarker": "hunembassy-freiheit-1956-report"
   },
   {
     "slug": "amcham-empowerus-launch",
@@ -84,7 +100,14 @@
       "Business and community event",
       "Wirtschaft und Vernetzung",
       "Üzleti és közösségi esemény"
-    ]
+    ],
+    "cover": {
+      "url": "/assets/img/events/reference-covers/amcham-empowerus-launch.jpg",
+      "width": 499,
+      "height": 333,
+      "source": "https://www.flickr.com/photos/vipach/55563609239",
+      "credit": "Vikó Speier, Norbert Bánhalmi / BANHALMI Photography"
+    }
   },
   {
     "slug": "amcham-cybersecurity-breakfast",
@@ -105,7 +128,14 @@
       "Professional discussion",
       "Fachgespräch",
       "Szakmai beszélgetés"
-    ]
+    ],
+    "cover": {
+      "url": "/assets/img/events/reference-covers/amcham-cybersecurity-breakfast.jpg",
+      "width": 499,
+      "height": 333,
+      "source": "https://www.flickr.com/photos/vipach/55537115289",
+      "credit": "Norbert Bánhalmi / BANHALMI Photography"
+    }
   },
   {
     "slug": "hungarian-school-centenary",
@@ -149,7 +179,15 @@
       "Diplomatic commemoration",
       "Diplomatisches Gedenken",
       "Diplomáciai megemlékezés"
-    ]
+    ],
+    "cover": {
+      "url": "/assets/img/events/gallery/vienna-palais-trautson-remembrance.webp",
+      "srcset": "/assets/img/events/gallery/vienna-palais-trautson-remembrance-480w.webp 480w, /assets/img/events/gallery/vienna-palais-trautson-remembrance-800w.webp 800w, /assets/img/events/gallery/vienna-palais-trautson-remembrance.webp 1440w",
+      "width": 1440,
+      "height": 1080,
+      "source": "https://www.flickr.com/photos/vipach/55643546741",
+      "credit": "Norbert Bánhalmi / BANHALMI Photography"
+    }
   },
   {
     "slug": "amcham-power-of-art",
@@ -194,7 +232,8 @@
       "Diplomatic and business event",
       "Diplomatie und Wirtschaft",
       "Diplomáciai és üzleti esemény"
-    ]
+    ],
+    "evidenceMarker": "us-embassy-destination-usa"
   },
   {
     "slug": "selectusa-investors-luncheon",
@@ -216,7 +255,14 @@
       "Business luncheon",
       "Business-Lunch",
       "Üzleti ebéd"
-    ]
+    ],
+    "cover": {
+      "url": "/assets/img/events/reference-covers/selectusa-investors-luncheon.jpg",
+      "width": 499,
+      "height": 333,
+      "source": "https://www.flickr.com/photos/vipach/55519954690/in/album-72177720335539057",
+      "credit": "Norbert Bánhalmi / BANHALMI Photography"
+    }
   },
   {
     "slug": "amcham-future-of-trust-2025",

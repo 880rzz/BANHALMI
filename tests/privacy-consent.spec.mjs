@@ -88,3 +88,26 @@ for (const route of routes) {
     });
   });
 }
+
+for (const route of ['/event-photography/', '/hu/rendezvenyfotozas/', '/de-at/eventfotografie/']) {
+  test(`reviews do not reopen declined cookie settings on ${route}`, async ({ page }) => {
+    await page.route(/elfsight|trustindex|google-analytics|googletagmanager|clarity\.ms/i, route => route.abort());
+    const beforeConsent = [];
+    page.on('request', request=>{if(optionalHost.test(request.url()))beforeConsent.push(request.url());});
+    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    const cookie = page.locator('.cookie');
+    await expect(cookie).toHaveClass(/show/);
+    await cookie.locator('[data-decline]').click();
+    await expect(cookie).not.toHaveClass(/show/);
+    const reviews = page.locator('[data-third-party-reviews="true"] details').first();
+    const summary = reviews.locator('summary');
+    await summary.focus();
+    await summary.press('Enter');
+    await expect(reviews.locator('.reviews-consent-note')).toBeVisible();
+    await expect(cookie).not.toHaveClass(/show/);
+    await expect(summary).toBeFocused();
+    expect(beforeConsent).toEqual([]);
+    await reviews.locator('.reviews-consent-note button').click();
+    await expect(cookie).toHaveClass(/show/);
+  });
+}

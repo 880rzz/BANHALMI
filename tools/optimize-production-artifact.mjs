@@ -51,9 +51,9 @@ function renderExecutivePositioningCopy(rel, html) {
   return out;
 }
 
-const homeMegaMenuLoader = `<script data-banhalmi-mega-menu="" defer src="/assets/js/mega-menu.js?v=20261219-navigation-single-column-v32"></script>`;
+const homeMegaMenuLoader = `<script data-banhalmi-mega-menu="" defer src="/assets/js/mega-menu.js?v=20261219-navigation-partner-references-v1"></script>`;
 
-const homeRuntimeLoader = `<script defer src="/assets/js/main.js?v=20261101-contact-dock-overlay-v1"></script>`;
+const homeRuntimeLoader = `<script defer src="/assets/js/main.js?v=20261219-explicit-review-settings-v1"></script>`;
 
 function quoteRuntimeLoader(src) {
   const runtimeControls = '.menu-btn,[data-cookie-settings],.info-tip[data-tooltip]';
@@ -73,7 +73,7 @@ for (const file of htmlFiles) {
   html = renderExecutivePositioningCopy(rel, html);
 
   // Canonicalize the shared runtime cache key on every page before page-specific transformations.
-  html = html.replace(mainScriptSrcRe, function(_match, prefix){ return prefix + '20261101-contact-dock-overlay-v1'; });
+  html = html.replace(mainScriptSrcRe, function(_match, prefix){ return prefix + '20261219-explicit-review-settings-v1'; });
 
   /* Layout CSS is intentionally render-blocking. Deferring the canonical
      stylesheet painted service pages without their base geometry and then
@@ -113,7 +113,7 @@ for (const file of htmlFiles) {
     html = html.replace(/aria-label="Studio Budapest" class="map-card-link"/g, 'aria-label="Maps – Studio Budapest" class="map-card-link"');
   }
 
-  if (/\/assets\/js\/main\.js\?v=(?!20261101-contact-dock-overlay-v1)[^\"']+/.test(html)) throw new Error(`Non-canonical main.js cache token remained in ${rel}`);
+  if (/\/assets\/js\/main\.js\?v=(?!20261219-explicit-review-settings-v1)[^\"']+/.test(html)) throw new Error(`Non-canonical main.js cache token remained in ${rel}`);
   fs.writeFileSync(file, html);
 }
 

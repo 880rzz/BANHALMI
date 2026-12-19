@@ -9,9 +9,9 @@ const blog = {
 const onsoranje = "https://www.onsoranje.nl/node/79207";
 
 const pages = [
-  ["event-photography/index.html", blog.en, "Event photography report", "Dutch national football team · EURO 2020 Budapest"],
-  ["de-at/eventfotografie/index.html", blog.de, "Eventfotografie-Bericht", "Niederländische Fußballnationalmannschaft · EURO 2020 Budapest"],
-  ["hu/rendezvenyfotozas/index.html", blog.hu, "Rendezvényfotós beszámoló", "Holland labdarúgó-válogatott · EURO 2020 Budapest"],
+  ["event-references/index.html", blog.en, "Event photography report", "Dutch national football team · EURO 2020 Budapest"],
+  ["de-at/eventreferenzen/index.html", blog.de, "Eventfotografie-Bericht", "Niederländische Fußballnationalmannschaft · EURO 2020 Budapest"],
+  ["hu/rendezvenyreferenciak/index.html", blog.hu, "Rendezvényfotós beszámoló", "Holland labdarúgó-válogatott · EURO 2020 Budapest"],
 ];
 
 for (const [path, primaryBlog, reportLabel, title] of pages) {
