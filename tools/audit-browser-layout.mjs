@@ -91,7 +91,9 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
         '/de-at/':['/de-at/anfrage/','/de-at/fotografie-monatskontingent/']
       };
     const references={'/':'/event-references/','/hu/':'/hu/rendezvenyreferenciak/','/de-at/':'/de-at/eventreferenzen/'};
-    for(const [group,count] of [['services',4],['prices',2],['work',2],['journal',5],['about',5]]){
+    const partners={'/':'/partners/','/hu/':'/hu/partnerek/','/de-at/':'/de-at/partner/'};
+    const referenceLabels={'/':'References','/hu/':'Referenciák','/de-at/':'Referenzen'};
+    for(const [group,count] of [['services',4],['prices',2],['work',4],['journal',5],['about',3]]){
       const chapter=overlay.locator('[data-menu-group="'+group+'"]');
       await chapter.locator('summary').press('Enter');
       const described=await chapter.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{
@@ -106,10 +108,13 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
         if(shown.join('|')!==expected.join('|') || (await Promise.all(expected.map(href=>overlay.locator('a[href="'+href+'"]').count()))).some(n=>n!==1))
           failures.push(`${width}px ${pathname}: Prices must show exactly one of each localized quote route`);
       }
-      if(group==='about'){
-        const destination='a[href="'+references[pathname]+'"]';
-        if(await chapter.locator(destination+':visible').count()!==1 || await overlay.locator(destination).count()!==1)
-          failures.push(`${width}px ${pathname}: localized partner references must appear once under About`);
+      if(group==='work'){
+        const expected=[references[pathname],partners[pathname]];
+        const shown=await chapter.locator('a:visible').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+        if((await chapter.locator('summary').textContent()).trim()!==referenceLabels[pathname] ||
+           shown.slice(0,2).join('|')!==expected.join('|') ||
+           (await Promise.all(expected.map(href=>overlay.locator('a[href="'+href+'"]').count()))).some(n=>n!==1))
+          failures.push(`${width}px ${pathname}: References must contain unique localized archive and partners links`);
       }
     }
     await menuPage.keyboard.press('Escape');

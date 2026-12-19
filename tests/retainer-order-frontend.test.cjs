@@ -179,15 +179,18 @@ test('single-column menu fits a short viewport and expanded routes scroll in eve
         '/hu/': '/hu/rendezvenyreferenciak/',
         '/de-at/': '/de-at/eventreferenzen/'
       };
-      for(const [group,count] of [['services',4],['prices',2],['work',2],['journal',5],['about',5]]){
+      for(const [group,count] of [['services',4],['prices',2],['work',4],['journal',5],['about',3]]){
         const chapter=menu.locator('[data-menu-group="'+group+'"]');
         await chapter.locator('summary').press('Enter');
         assert.equal(await menu.locator('details[open]').count(),1,home+' single open group');
         assert.equal(await chapter.locator('.bn-mega-desc:visible').count(),count,home+' localized route descriptions');
-        if(group==='about'){
-          const destination='a[href="'+references[home]+'"]';
-          assert.equal(await chapter.locator(destination+':visible').count(),1,home+' localized References belong under About');
-          assert.equal(await menu.locator(destination).count(),1,home+' no duplicate References link');
+        if(group==='work'){
+          const partners={'/':'/partners/','/hu/':'/hu/partnerek/','/de-at/':'/de-at/partner/'};
+          const labels={'/':'References','/hu/':'Referenciák','/de-at/':'Referenzen'};
+          const expected=[references[home],partners[home]];
+          assert.equal((await chapter.locator('summary').textContent()).trim(),labels[home]);
+          assert.deepEqual((await chapter.locator('a:visible').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')))).slice(0,2),expected);
+          for(const href of expected)assert.equal(await menu.locator('a[href="'+href+'"]').count(),1,home+' unique References destination');
         }
         if(group==='prices'){
           assert.deepEqual(await chapter.locator('a:visible').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),pricingRoutes[home]);

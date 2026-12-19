@@ -3542,10 +3542,17 @@ html body.bn-mega-open .banhalmi-contact-dock{display:none}
     inset:var(--header-h,64px) 0 0 0;
     max-block-size:none;
   }
+  html body #bn-mega-menu .bn-mega-panel{
+    padding-block:clamp(10px,2.1dvh,18px) max(13px,env(safe-area-inset-bottom));
+  }
+  html body #bn-mega-menu .bn-mega-stack{row-gap:clamp(4px,.75dvh,7px);}
+  html body #bn-mega-menu .bn-mega-row{padding-block:clamp(7px,1.05dvh,11px);}
+  html body #bn-mega-menu .bn-mega-submenu{gap:6px;margin-block-end:9px;}
+  html body #bn-mega-menu .bn-mega-cities{margin-block-start:clamp(11px,2dvh,18px);}
 }
 @media (max-width:860px) and (min-height:700px) and (orientation:portrait){
   html body #bn-mega-menu .bn-mega-panel:not(:has(.bn-mega-group[open])){
-    min-block-size:min(100%,42rem);
+    min-block-size:min(100%,36rem);
     display:grid;
     grid-template-rows:1fr auto;
   }
@@ -8858,13 +8865,27 @@ html body main.partner-reference-page .event-reference-site-hero :is(h1,.lead) {
 }
 html body main.partner-reference-page .event-reference-site-hero .lead {max-inline-size:59ch;}
 html body main.partner-reference-page .event-reference-site-hero .eyebrow {color:#edd89c;}
-html body main.partner-reference-page .event-reference-site-hero a {
+html body main.partner-reference-page .event-reference-site-hero .btn {
   margin-block-start:18px;
   min-block-size:44px;
   color:#f5f2ea;
   border-color:#c8ab68;
 }
-html body main.partner-reference-page .event-reference-site-hero a:hover {color:#edd89c;}
+html body main.partner-reference-page .event-reference-site-hero .btn-ghost {
+  margin-inline-end:12px;
+  background:#182b44;
+  background-image:var(--bn-action-dark-trace,none);
+  border:1px solid #c8ab68;
+}
+html body main.partner-reference-page .event-reference-site-hero .btn:hover {color:#edd89c;}
+html body main.partner-reference-page .event-reference-site-hero .btn-ghost:hover {
+  background:#284660;
+  background-image:var(--bn-action-dark-trace,none);
+}
+html body main.partner-reference-page .event-reference-site-hero .btn:focus-visible {
+  outline:2px solid #edd89c;
+  outline-offset:3px;
+}
 html body main.partner-reference-page .event-publication-section {
   background-image:var(--bn-diagonal-paper-mount),var(--bn-services-paper-cuts);
 }
