@@ -35,11 +35,20 @@ for (const [pathname, locale] of Object.entries(locales)) {
     '/de-at/': ['/de-at/anfrage/', '120 €', '10 Minuten']
   };
   const [cvQuote, cvPrice, cvTime] = cvQuotes[pathname];
-  const cvLink = cvQuote + '?service=portrait&portrait_mode=headshotcv#quote-calculator';
+  const cvLink = cvQuote + '?service=portrait&portrait_mode=headshotcv#top';
   const cvCard = serviceSection.match(/<div class="cards reveal">(<a class="card reveal home-cv-package"[\s\S]*?<\/a>)/)?.[1];
   assert.ok(cvCard, pathname + ' CV package is the first service card');
   assert.ok(cvCard.includes('href="' + cvLink.replace('&', '&amp;') + '"'), pathname + ' CV card opens the localized preselected package');
   assert.ok(cvCard.includes(cvPrice) && cvCard.includes(cvTime), pathname + ' CV price and duration are visible');
+
+  const expectedPrices = {
+    '/': ['€120', 'From €499', 'From €790', 'From €490', 'From €690'],
+    '/hu/': ['48 000 Ft', '199 600 Ft-tól', '316 000 Ft-tól', '196 000 Ft-tól', '276 000 Ft-tól'],
+    '/de-at/': ['120 €', 'Ab 499 €', 'Ab 790 €', 'Ab 490 €', 'Ab 690 €']
+  };
+  const renderedPrices = Array.from(serviceSection.matchAll(/<\/picture><small class="home-service-price"><strong>([^<]+)<\/strong>/g), match => match[1]);
+  assert.deepEqual(renderedPrices, expectedPrices[pathname], pathname + ' shows the published price of each service');
+  assert.match(readFileSync(cvQuote.slice(1) + 'index.html', 'utf8'), /<body id="top"/);
 
   let onClick;
   let consent = false;

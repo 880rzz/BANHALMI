@@ -371,11 +371,13 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
     var disclosure=document.getElementById('quote-calculator');
     if(!disclosure)return;
     var wantsService=!!requestedServiceContext();
-    var wantsHash=false;
-    try{wantsHash=(window.location.hash||'')==='#quote-calculator';}catch(_){}
+    var hash=window.location.hash||'';
+    var wantsHash=hash==='#quote-calculator';
     if(!wantsService&&!wantsHash)return;
-    try{if('scrollRestoration' in window.history)window.history.scrollRestoration='manual';}catch(_){}
     disclosure.open=true;
+    // Homepage visitors get the preselected package without skipping the introduction.
+    if(hash==='#top')return;
+    try{if('scrollRestoration' in window.history)window.history.scrollRestoration='manual';}catch(_){}
     try{
       var url=new URL(window.location.href);
       if(wantsService&&url.hash!=='#quote-calculator'){
