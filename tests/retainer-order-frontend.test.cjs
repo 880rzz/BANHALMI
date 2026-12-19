@@ -167,18 +167,32 @@ test('single-column menu fits a short viewport and expanded routes scroll in eve
       });
       const fitted={overflow:0,touches:6,clipped:[]};
       assert.deepEqual(await size(),fitted,home+' collapsed menu fits');
-      assert.equal(await menu.locator('[data-menu-direct]:visible').count(),2,home+' pricing and contact are direct');
+      assert.equal(await menu.locator('[data-menu-direct="contact"]:visible').count(),1,home+' Contact is direct');
+      assert.equal(await menu.locator('[data-menu-direct]:visible').count(),1);
+      const pricingRoutes={
+        '/':['/requestaquote/','/monthly-photography/'],
+        '/hu/':['/hu/ajanlatkeres/','/hu/havi-ceges-fotokeret/'],
+        '/de-at/':['/de-at/anfrage/','/de-at/fotografie-monatskontingent/']
+      };
       const references = {
         '/': '/event-references/',
         '/hu/': '/hu/rendezvenyreferenciak/',
         '/de-at/': '/de-at/eventreferenzen/'
       };
-      for(const [group,count] of [['services',5],['work',3],['journal',5],['about',4]]){
+      for(const [group,count] of [['services',4],['prices',2],['work',2],['journal',5],['about',5]]){
         const chapter=menu.locator('[data-menu-group="'+group+'"]');
         await chapter.locator('summary').press('Enter');
         assert.equal(await menu.locator('details[open]').count(),1,home+' single open group');
         assert.equal(await chapter.locator('.bn-mega-desc:visible').count(),count,home+' localized route descriptions');
-        if(group==='work')assert.equal(await chapter.locator('a[href="'+references[home]+'"]:visible').count(),1,home+' localized partner references remain reachable');
+        if(group==='about'){
+          const destination='a[href="'+references[home]+'"]';
+          assert.equal(await chapter.locator(destination+':visible').count(),1,home+' localized References belong under About');
+          assert.equal(await menu.locator(destination).count(),1,home+' no duplicate References link');
+        }
+        if(group==='prices'){
+          assert.deepEqual(await chapter.locator('a:visible').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),pricingRoutes[home]);
+          for(const href of pricingRoutes[home])assert.equal(await menu.locator('a[href="'+href+'"]').count(),1,home+' pricing route appears once');
+        }
         const last=chapter.locator('a').last();
         await last.focus();
         const rect=await last.boundingBox(),portal=await menu.boundingBox();

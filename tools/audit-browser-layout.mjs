@@ -72,17 +72,26 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
     await trigger.click();
     const geometry=await overlay.evaluate(menu=>{
       const display=(node)=>!!node?.getClientRects().length&&getComputedStyle(node).visibility!=='hidden'&&getComputedStyle(node).display!=='none';
-      const root=[...menu.querySelectorAll('.bn-mega-row')].filter(display).map(element=>element.getBoundingClientRect());
+      const rows=[...menu.querySelectorAll('.bn-mega-row')].filter(display);
+      const root=rows.map(element=>element.getBoundingClientRect());
+      const icons=rows.map(element=>getComputedStyle(element,'::before'));
       const portal=menu.getBoundingClientRect(), header=document.querySelector('.site-header').getBoundingClientRect();
       return {
+        iconsFit:icons.length===6&&new Set(icons.map(icon=>icon.maskImage)).size===6&&icons.every(icon=>icon.content==='""'&&icon.width==='14px'&&icon.height==='14px'&&icon.backgroundColor==='rgb(227, 197, 82)'&&icon.pointerEvents==='none'),
         allFit:root.length===6&&root.every((r,i)=>r.width>=43.5&&r.height>=43.5&&Math.abs(r.left-root[0].left)<=1&&r.bottom<=portal.bottom+1&&(!i||r.top>=root[i-1].bottom-1)),
         viewport:Math.abs(portal.top-header.bottom)<=2&&(innerWidth>860||Math.abs(portal.bottom-innerHeight)<=1)&&menu.scrollWidth<=menu.clientWidth+1&&menu.scrollHeight<=menu.clientHeight+1,
         launcherHidden:!display(document.querySelector('.banhalmi-contact-dock'))
       };
     });
-    if(!geometry.allFit || !geometry.viewport || !geometry.launcherHidden || await overlay.locator('[data-menu-direct]:visible').count()!==2)
+    if(!geometry.iconsFit || !geometry.allFit || !geometry.viewport || !geometry.launcherHidden || (await overlay.locator('[data-menu-direct]:visible').count()!==1 || await overlay.locator('[data-menu-direct="contact"]:visible').count()!==1))
       failures.push(`${width}px ${pathname}: single-column collapsed menu, direct actions or overlay geometry failed`);
-    for(const [group,count] of [['services',5],['work',2],['journal',5],['about',4]]){
+    const pricingRoutes={
+        '/':['/requestaquote/','/monthly-photography/'],
+        '/hu/':['/hu/ajanlatkeres/','/hu/havi-ceges-fotokeret/'],
+        '/de-at/':['/de-at/anfrage/','/de-at/fotografie-monatskontingent/']
+      };
+    const references={'/':'/event-references/','/hu/':'/hu/rendezvenyreferenciak/','/de-at/':'/de-at/eventreferenzen/'};
+    for(const [group,count] of [['services',4],['prices',2],['work',2],['journal',5],['about',5]]){
       const chapter=overlay.locator('[data-menu-group="'+group+'"]');
       await chapter.locator('summary').press('Enter');
       const described=await chapter.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{
@@ -91,6 +100,17 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
       }));
       if(!described || await overlay.locator('details[open]').count()!==1 || await chapter.locator('.bn-mega-desc:visible').count()!==count)
         failures.push(`${width}px ${pathname}: menu group ${group} lost a touch target, local description or disclosure state`);
+      if(group==='prices'){
+        const expected=pricingRoutes[pathname];
+        const shown=await chapter.locator('a:visible').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+        if(shown.join('|')!==expected.join('|') || (await Promise.all(expected.map(href=>overlay.locator('a[href="'+href+'"]').count()))).some(n=>n!==1))
+          failures.push(`${width}px ${pathname}: Prices must show exactly one of each localized quote route`);
+      }
+      if(group==='about'){
+        const destination='a[href="'+references[pathname]+'"]';
+        if(await chapter.locator(destination+':visible').count()!==1 || await overlay.locator(destination).count()!==1)
+          failures.push(`${width}px ${pathname}: localized partner references must appear once under About`);
+      }
     }
     await menuPage.keyboard.press('Escape');
     if(!await overlay.isHidden() || !await trigger.evaluate(el=>document.activeElement===el))

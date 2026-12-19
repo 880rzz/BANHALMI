@@ -66,7 +66,7 @@ must(!/collage-gallery\{column-count:[456]/.test(fluid),'legacy 4/5/6-column gal
 const menuAuthority=authority.navigation?.megaMenu||{};
 must(menuAuthority.contractVersion==='v32','mega menu authority must be v32');
 must(menuAuthority.desktopColumns===1&&menuAuthority.mobileColumns===1&&menuAuthority.exclusiveExpandedGroups===true,'navigation must use one column and one expanded group');
-must(menuAuthority.collapsedDirectActions.join(',')==='pricing,contact','pricing and contact must not be hidden in disclosures');
+must(menuAuthority.collapsedDirectActions.join(',')==='contact'&&menuAuthority.pricingGroupChildCount===2,'Contact stays direct; Prices must show two described sublinks');
 must(menuAuthority.desktopOverlayBelowHeader===true&&menuAuthority.mobileStartsBelowHeader===true,'mega menu must begin below the real header at every viewport');
 must(menuAuthority.duplicateBrandIntroHidden===true&&menuAuthority.duplicateTailHidden===true,'duplicated BANHALMI intro/tail must remain hidden');
 must(menuAuthority.desktopDescriptionsHidden===false&&menuAuthority.mobileDescriptionsHidden===false,'desktop mega-menu descriptions must remain visible while mobile stays compact');
