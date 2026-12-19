@@ -37,7 +37,7 @@ const homes = [
     title: 'BANHALMI | Portrait & brand photography | Vienna–Budapest',
     routes: ["/portrait/","/lifestyle/","/event-photography/","/fine-art/"],
     anchors: [
-      'Portrait photography for leaders in Vienna &amp; Budapest ›',
+      'Portrait photography in Vienna &amp; Budapest ›',
       'Personal branding in Vienna &amp; Budapest ›',
       'Event photography in Vienna &amp; Budapest ›',
       'Artist portfolio photography ›'
@@ -48,7 +48,7 @@ const homes = [
     title: 'BANHALMI | Portréfotózás és brandfotózás | Bécs–Budapest',
     routes: ["/hu/portre/","/hu/brand/","/hu/rendezvenyfotozas/","/hu/muveszi-fotografia/"],
     anchors: [
-      'Portréfotózás vezetőknek Bécsben és Budapesten ›',
+      'Portréfotózás Bécsben és Budapesten ›',
       'Personal branding fotózás Bécsben és Budapesten ›',
       'Rendezvényfotózás Bécsben és Budapesten ›',
       'Portfóliófotózás művészeknek ›'
@@ -59,7 +59,7 @@ const homes = [
     title: 'BANHALMI | Porträt- & Brandfotografie | Wien–Budapest',
     routes: ["/de-at/portrait/","/de-at/brand/","/de-at/eventfotografie/","/de-at/fine-art/"],
     anchors: [
-      'Portraitfotografie in Wien &amp; Budapest ›',
+      'Porträtfotografie in Wien &amp; Budapest ›',
       'Personal Branding in Wien &amp; Budapest ›',
       'Eventfotografie &amp; Reportage in Wien &amp; Budapest ›',
       'Portfoliofotografie für Kunstschaffende ›'

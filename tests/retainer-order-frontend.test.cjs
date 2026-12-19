@@ -72,7 +72,7 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
         assert.match(await panel.evaluate(el=>getComputedStyle(el).backgroundImage),/linear-gradient|url\(/);
         if (width === 390 || width === 1024 || width === 1440) {
           const cards = page.locator('#services .cards > a.card');
-          assert.equal(await cards.count(),5,lang+' service entry count');
+          assert.equal(await cards.count(),4,lang+' service entry count');
           const surface = await page.locator('#services').evaluate(el=>getComputedStyle(el).backgroundImage);
           assert.match(surface,/135deg/,lang+' diagonal paper field');
           for (const card of await cards.all()) {

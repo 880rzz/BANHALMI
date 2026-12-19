@@ -6,19 +6,19 @@ import { readFileSync } from 'node:fs';
 // homepages. This preserves owners while clarifying anchor phrases.
 const sites = [
   { path: 'index.html', labels: [
-    ['/portrait/', 'Executive Portraits'],
+    ['/portrait/', 'Portrait Photography'],
     ['/lifestyle/', 'Brand Photography'],
     ['/event-photography/', 'Event Photography'],
     ['/fine-art/', 'Artists &amp; Performers Photography']
   ]},
   { path: 'hu/index.html', labels: [
-    ['/hu/portre/', 'Vezetői portré'],
+    ['/hu/portre/', 'Portréfotózás'],
     ['/hu/brand/', 'Brandfotózás'],
     ['/hu/rendezvenyfotozas/', 'Rendezvényfotózás'],
     ['/hu/muveszi-fotografia/', 'Művészek és előadók fotózása']
   ]},
   { path: 'de-at/index.html', labels: [
-    ['/de-at/portrait/', 'Executive-Porträts'],
+    ['/de-at/portrait/', 'Porträtfotografie'],
     ['/de-at/brand/', 'Brandfotografie'],
     ['/de-at/eventfotografie/', 'Eventfotografie'],
     ['/de-at/fine-art/', 'Fotografie für Kunstschaffende &amp; Performer:innen']
