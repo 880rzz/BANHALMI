@@ -47,7 +47,7 @@ must(mega.contractVersion==='v31','BANHALMI mega-menu authority must remain v31'
 must(Number(mega.panelMaxPx)===1440,'BANHALMI v31 ART-parity menu canvas must remain 1440px');
 must(mega.desktopOverlayBelowHeader===true&&mega.mobileStartsBelowHeader===true,'BANHALMI menu must stay below the real header');
 must(mega.duplicateBrandIntroHidden===true&&mega.duplicateTailHidden===true,'BANHALMI duplicate menu branding/tail must remain suppressed');
-must(mega.desktopDescriptionsHidden===false&&mega.mobileDescriptionsHidden===true,'BANHALMI desktop menu descriptions must remain visible while mobile stays compact');
+must(mega.desktopDescriptionsHidden===false&&mega.mobileDescriptionsHidden===false,'BANHALMI desktop and mobile menu descriptions must remain visible');
 must(mega.visualTile===false&&mega.sloganTile===false,'BANHALMI menu must remain free of hero/slogan tiles');
 must(mega.decorativeSectionArrows===false,'BANHALMI menu must not reintroduce decorative section arrows');
 must(mega.mobileTextOnly===true,'BANHALMI mobile menu must remain text-first');
