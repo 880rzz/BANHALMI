@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="192" viewBox="0 0 420 192">
+  <defs>
+    <linearGradient id="veil"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <mask id="fade"><rect width="420" height="192" fill="url(#veil)"/></mask>
+  </defs>
+  <g mask="url(#fade)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25">
+    <path d="M116 162 215 36l157 94 49-41M150 167 237 61l133 83 51-31M214 174l56-88 110 75" stroke="#bfd8ef" opacity=".19"/>
+    <path d="M243 72h34m-17-17v34m86 50h32m-16-16v32" stroke="#dec28a" opacity=".20"/>
+  </g>
+</svg>
