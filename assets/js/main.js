@@ -1343,16 +1343,11 @@
 /* BANHALMI-CONTACT-DOCK-V1:START */
 (function () {
   "use strict";
-  if (!document.querySelector("main") || document.querySelector(".banhalmi-contact-dock, #contact-phone")) return;
-  /* Quote pages already own a sticky bottom summary in the same corner.
-     Mounting Contact there covers price and VAT — skip the dock entirely. */
-  if (document.querySelector("form[data-smart-quote], [data-quote-summary]")) return;
-
   var root = document.documentElement;
   var lang = String(root.lang || "en").toLowerCase();
   var locale = lang.indexOf("hu") === 0 ? "hu" : (lang.indexOf("de") === 0 ? "de" : "en");
   var quotePath = locale === "hu" ? "/hu/ajanlatkeres/" : (locale === "de" ? "/de-at/anfrage/" : "/requestaquote/");
-  var contactPath = locale === "hu" ? "/hu/kapcsolat/" : (locale === "de" ? "/de-at/kontakt/" : "/contact/");
+  var contactFormHref = {en:"/contact/#contact-form",hu:"/hu/kapcsolat/#kapcsolatfelveteli-urlap",de:"/de-at/kontakt/#kontaktformular"}[locale];
   var bookingHref = "https://meet.bookipi.com/zk5ly35r";
   var newsHref = "https://www.linkedin.com/company/banhalmi";
   var copy = {
@@ -1360,27 +1355,42 @@
       contact:"Contact", close:"Close contact panel", email:"Email", whatsapp:"WhatsApp", revealEmail:"Show email", revealPhone:"Show phone number", openWhatsApp:"Open WhatsApp",
       phone:"Call", studios:"Studios", budapest:"Budapest studio", vienna:"Vienna studio", directions:"Directions",
       booking:"Online consultation", bookingHint:"Book an appointment", quote:"Request a quote", quoteHint:"Indicative estimate",
-      moreContact:"Full contact page", news:"News",
+      moreContact:"Contact form", formHint:"Send us a message", news:"News",
       wa:"Hello Norbert, I am contacting you from the BANHALMI website regarding a photography project."
     },
     de: {
       contact:"Kontakt", close:"Kontaktfenster schließen", email:"E-Mail", whatsapp:"WhatsApp", revealEmail:"E-Mail anzeigen", revealPhone:"Telefonnummer anzeigen", openWhatsApp:"WhatsApp öffnen",
       phone:"Anrufen", studios:"Studios", budapest:"Studio Budapest", vienna:"Studio Wien", directions:"Route",
       booking:"Online-Gespräch", bookingHint:"Termin buchen", quote:"Angebot anfragen", quoteHint:"Unverbindliche Kalkulation",
-      moreContact:"Zur Kontaktseite", news:"Aktuelles",
+      moreContact:"Kontaktformular", formHint:"Nachricht senden", news:"Aktuelles",
       wa:"Hallo Norbert, ich kontaktiere Sie über die BANHALMI Website wegen eines Fotoprojekts."
     },
     hu: {
       contact:"Kapcsolat", close:"Kapcsolati panel bezárása", email:"E-mail", whatsapp:"WhatsApp", revealEmail:"E-mail megjelenítése", revealPhone:"Telefonszám megjelenítése", openWhatsApp:"WhatsApp megnyitása",
       phone:"Hívás", studios:"Stúdiók", budapest:"Budapesti stúdió", vienna:"Bécsi stúdió", directions:"Útvonal",
       booking:"Online egyeztetés", bookingHint:"Időpontfoglalás", quote:"Árajánlat kérése", quoteHint:"Tájékoztató kalkuláció",
-      moreContact:"Teljes kapcsolati oldal", news:"Hírek",
+      moreContact:"Kapcsolatfelvételi űrlap", formHint:"Küldjön üzenetet", news:"Hírek",
       wa:"Kedves Norbert, a BANHALMI weboldalról keresem egy fotózással kapcsolatban."
     }
   }[locale];
   var viennaPhoneHref = locale === "hu" ? "+4367761655592" : "+4367764733262";
   var viennaPhoneDisplay = locale === "hu" ? "+43 677 616 55592" : "+43 677 647 332 62";
   var whatsappHref = "+4367761655592";
+  var whatsappUrl = "https://wa.me/" + whatsappHref.slice(1) + "?text=" + encodeURIComponent(copy.wa);
+  // One source for the Contact submenu and the corner panel, including pages
+  // where the panel itself is suppressed (contact forms and sticky quotes).
+  window.BANHALMI_CONTACT_ACTIONS = Object.freeze([
+    Object.freeze([bookingHref,copy.booking,copy.bookingHint,"booking"]),
+    Object.freeze([contactFormHref,copy.moreContact,copy.formHint,"form"]),
+    Object.freeze([whatsappUrl,copy.whatsapp,copy.openWhatsApp,"whatsapp"]),
+    Object.freeze(["tel:"+viennaPhoneHref,copy.phone,viennaPhoneDisplay,"phone"])
+  ]);
+  document.dispatchEvent(new Event("banhalmi-contact-actions-ready"));
+
+  if (!document.querySelector("main") || document.querySelector(".banhalmi-contact-dock, #contact-phone")) return;
+  /* Quote pages already own a sticky bottom summary in the same corner.
+     Mounting Contact there covers price and VAT — skip the dock entirely. */
+  if (document.querySelector("form[data-smart-quote], [data-quote-summary]")) return;
 
   var wrap = document.createElement("div");
   wrap.className = "banhalmi-contact-dock";
@@ -1394,7 +1404,7 @@
       '</div>'+
       '<div class="banhalmi-contact-sep"></div>'+
       '<div class="banhalmi-contact-secondary banhalmi-contact-list">'+
-        '<a class="banhalmi-contact-action" data-contact-role="whatsapp" href="https://wa.me/'+whatsappHref.slice(1)+'?text='+encodeURIComponent(copy.wa)+'" target="_blank" rel="noopener noreferrer"><strong>'+copy.whatsapp+'</strong><span>'+copy.openWhatsApp+'</span></a>'+
+        '<a class="banhalmi-contact-action" data-contact-role="whatsapp" href="'+whatsappUrl+'" target="_blank" rel="noopener noreferrer"><strong>'+copy.whatsapp+'</strong><span>'+copy.openWhatsApp+'</span></a>'+
         '<button class="banhalmi-contact-action banhalmi-contact-reveal" type="button" data-contact-kind="email"><strong>'+copy.email+'</strong><span>'+copy.revealEmail+'</span></button>'+
         '<button class="banhalmi-contact-action banhalmi-contact-reveal" type="button" data-contact-kind="phone"><strong>'+copy.phone+'</strong><span>'+copy.revealPhone+'</span></button>'+
       '</div>'+
@@ -1403,7 +1413,7 @@
         '<a class="banhalmi-contact-studio" href="https://maps.app.goo.gl/QsMeDA8Bgq5yKxAo8" target="_blank" rel="noopener noreferrer"><strong>'+copy.vienna+'</strong><span>Schwedenplatz 2 · 1010 Wien</span></a>'+
         '<a class="banhalmi-contact-studio" href="https://maps.app.goo.gl/nEvcjbCA1wmgQtXJA" target="_blank" rel="noopener noreferrer"><strong>'+copy.budapest+'</strong><span>Lágymányosi u. 15 · 1111 Budapest</span></a>'+
       '</div>'+
-      '<p class="banhalmi-contact-fallback"><a href="'+contactPath+'">'+copy.moreContact+'</a></p>'+
+      '<p class="banhalmi-contact-fallback"><a href="'+contactFormHref+'">'+copy.moreContact+'</a></p>'+
     '</div>'+
     '<button class="banhalmi-contact-trigger" type="button" aria-expanded="false" aria-controls="banhalmi-contact-panel">'+copy.contact+'</button>';
 

@@ -167,8 +167,12 @@ test('single-column menu fits a short viewport and expanded routes scroll in eve
       });
       const fitted={overflow:0,touches:6,clipped:[]};
       assert.deepEqual(await size(),fitted,home+' collapsed menu fits');
-      assert.equal(await menu.locator('[data-menu-direct="contact"]:visible').count(),1,home+' Contact is direct');
-      assert.equal(await menu.locator('[data-menu-direct]:visible').count(),1);
+      assert.equal(await menu.locator('[data-menu-direct]').count(),0);
+      assert.equal(await menu.locator('.bn-mega-cities').count(),0);
+      const seal=menu.locator('.bn-mega-seal');
+      assert.ok(await seal.isVisible(),home+' closed menu shows the gold seal');
+      const spacing=await menu.evaluate(el=>el.querySelector('summary').getBoundingClientRect().top-el.getBoundingClientRect().top);
+      assert.ok(spacing>=15,home+' header separation');
       const pricingRoutes={
         '/':['/requestaquote/','/monthly-photography/'],
         '/hu/':['/hu/ajanlatkeres/','/hu/havi-ceges-fotokeret/'],
@@ -179,7 +183,7 @@ test('single-column menu fits a short viewport and expanded routes scroll in eve
         '/hu/': '/hu/rendezvenyreferenciak/',
         '/de-at/': '/de-at/eventreferenzen/'
       };
-      for(const [group,count] of [['services',4],['prices',2],['work',4],['journal',5],['about',3]]){
+      for(const [group,count] of [['services',4],['prices',2],['work',4],['journal',5],['about',3],['contact',4]]){
         const chapter=menu.locator('[data-menu-group="'+group+'"]');
         await chapter.locator('summary').press('Enter');
         assert.equal(await menu.locator('details[open]').count(),1,home+' single open group');
@@ -196,16 +200,33 @@ test('single-column menu fits a short viewport and expanded routes scroll in eve
           assert.deepEqual(await chapter.locator('a:visible').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),pricingRoutes[home]);
           for(const href of pricingRoutes[home])assert.equal(await menu.locator('a[href="'+href+'"]').count(),1,home+' pricing route appears once');
         }
+        assert.ok(!(await seal.isVisible()),home+' expanded menu hides decorative seal');
         const last=chapter.locator('a').last();
         await last.focus();
         const rect=await last.boundingBox(),portal=await menu.boundingBox();
         assert.ok(rect.height>=43.5&&rect.y+rect.height<=portal.y+portal.height+1,home+' last expanded route remains reachable');
       }
+      const contactPaths={'/':'/contact/#contact-form','/hu/':'/hu/kapcsolat/#kapcsolatfelveteli-urlap','/de-at/':'/de-at/kontakt/#kontaktformular'};
+      const contact=menu.locator('[data-menu-group="contact"]');
+      const menuContact=await contact.locator('[data-menu-contact-role]').evaluateAll(nodes=>Object.fromEntries(nodes.map(el=>[el.dataset.menuContactRole,el.getAttribute('href')])));
+      assert.equal(menuContact.form,contactPaths[home]);
+      assert.match(menuContact.phone,/^tel:\+43/);
+      assert.match(menuContact.whatsapp,/^https:\/\/wa\.me\//);
+      assert.equal(await contact.locator('a').count(),4);
       await page.keyboard.press('Escape');
       assert.equal(await trigger.getAttribute('aria-expanded'),'false');
       assert.equal(await trigger.evaluate(n=>document.activeElement===n),true);
       await trigger.click();
       assert.deepEqual(await size(),fitted,home+' reopened clean and fits');
+      assert.ok(await seal.isVisible());
+      await page.keyboard.press('Escape');
+      const dock=page.locator('.banhalmi-contact-dock');
+      await dock.locator('.banhalmi-contact-trigger').click();
+      assert.equal(menuContact.booking,await dock.locator('[data-contact-role="booking"]').getAttribute('href'));
+      assert.equal(menuContact.whatsapp,await dock.locator('[data-contact-role="whatsapp"]').getAttribute('href'));
+      assert.equal(menuContact.form,await dock.locator('.banhalmi-contact-fallback a').getAttribute('href'));
+      await dock.locator('[data-contact-kind="phone"]').click();
+      assert.equal(menuContact.phone,await dock.locator('a[href^="tel:"]').getAttribute('href'));
       await page.close();
     }
   } finally {if(browser)await browser.close();await new Promise(resolve=>app.close(resolve));}

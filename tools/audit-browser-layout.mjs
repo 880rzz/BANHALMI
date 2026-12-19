@@ -80,11 +80,13 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
         iconsFit:icons.length===6&&new Set(icons.map(icon=>icon.maskImage)).size===6&&icons.every(icon=>icon.content==='""'&&icon.width==='14px'&&icon.height==='14px'&&icon.backgroundColor==='rgb(227, 197, 82)'&&icon.pointerEvents==='none'),
         allFit:root.length===6&&root.every((r,i)=>r.width>=43.5&&r.height>=43.5&&Math.abs(r.left-root[0].left)<=1&&r.bottom<=portal.bottom+1&&(!i||r.top>=root[i-1].bottom-1)),
         viewport:Math.abs(portal.top-header.bottom)<=2&&(innerWidth>860||Math.abs(portal.bottom-innerHeight)<=1)&&menu.scrollWidth<=menu.clientWidth+1&&menu.scrollHeight<=menu.clientHeight+1,
-        launcherHidden:!display(document.querySelector('.banhalmi-contact-dock'))
+        launcherHidden:!display(document.querySelector('.banhalmi-contact-dock')),
+        seal:display(menu.querySelector('.bn-mega-seal')),
+        headerGap:root[0]?.top-header.bottom
       };
     });
-    if(!geometry.iconsFit || !geometry.allFit || !geometry.viewport || !geometry.launcherHidden || (await overlay.locator('[data-menu-direct]:visible').count()!==1 || await overlay.locator('[data-menu-direct="contact"]:visible').count()!==1))
-      failures.push(`${width}px ${pathname}: single-column collapsed menu, direct actions or overlay geometry failed`);
+    if(!geometry.iconsFit || !geometry.allFit || !geometry.viewport || !geometry.launcherHidden || !geometry.seal || geometry.headerGap<15 || await overlay.locator('[data-menu-group="contact"] > summary:visible').count()!==1)
+      failures.push(`${width}px ${pathname}: single-column collapsed menu, seal or overlay geometry failed`);
     const pricingRoutes={
         '/':['/requestaquote/','/monthly-photography/'],
         '/hu/':['/hu/ajanlatkeres/','/hu/havi-ceges-fotokeret/'],
@@ -93,20 +95,26 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
     const references={'/':'/event-references/','/hu/':'/hu/rendezvenyreferenciak/','/de-at/':'/de-at/eventreferenzen/'};
     const partners={'/':'/partners/','/hu/':'/hu/partnerek/','/de-at/':'/de-at/partner/'};
     const referenceLabels={'/':'References','/hu/':'Referenciák','/de-at/':'Referenzen'};
-    for(const [group,count] of [['services',4],['prices',2],['work',4],['journal',5],['about',3]]){
+    for(const [group,count] of [['services',4],['prices',2],['work',4],['journal',5],['about',3],['contact',4]]){
       const chapter=overlay.locator('[data-menu-group="'+group+'"]');
       await chapter.locator('summary').press('Enter');
       const described=await chapter.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{
         const desc=document.getElementById(a.getAttribute('aria-describedby')), r=a.getBoundingClientRect();
         return r.height>=43.5&&desc?.textContent.trim()&&desc.getClientRects().length&&desc.scrollWidth<=desc.clientWidth+1;
       }));
-      if(!described || await overlay.locator('details[open]').count()!==1 || await chapter.locator('.bn-mega-desc:visible').count()!==count)
+      if(!described || await overlay.locator('.bn-mega-seal').isVisible() || await overlay.locator('details[open]').count()!==1 || await chapter.locator('.bn-mega-desc:visible').count()!==count)
         failures.push(`${width}px ${pathname}: menu group ${group} lost a touch target, local description or disclosure state`);
       if(group==='prices'){
         const expected=pricingRoutes[pathname];
         const shown=await chapter.locator('a:visible').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
         if(shown.join('|')!==expected.join('|') || (await Promise.all(expected.map(href=>overlay.locator('a[href="'+href+'"]').count()))).some(n=>n!==1))
           failures.push(`${width}px ${pathname}: Prices must show exactly one of each localized quote route`);
+      }
+      if(group==='contact'){
+        const forms={'/':'/contact/#contact-form','/hu/':'/hu/kapcsolat/#kapcsolatfelveteli-urlap','/de-at/':'/de-at/kontakt/#kontaktformular'};
+        const hrefs=await chapter.locator('[data-menu-contact-role]').evaluateAll(nodes=>Object.fromEntries(nodes.map(el=>[el.dataset.menuContactRole,el.getAttribute('href')])));
+        if(hrefs.form!==forms[pathname] || !hrefs.booking?.startsWith('https://meet.bookipi.com/') || !hrefs.whatsapp?.startsWith('https://wa.me/') || !hrefs.phone?.startsWith('tel:+43'))
+          failures.push(`${width}px ${pathname}: menu Contact must offer booking, form, WhatsApp and the localized phone`);
       }
       if(group==='work'){
         const expected=[references[pathname],partners[pathname]];
