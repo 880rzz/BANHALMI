@@ -3542,10 +3542,17 @@ html body.bn-mega-open .banhalmi-contact-dock{display:none}
     inset:var(--header-h,64px) 0 0 0;
     max-block-size:none;
   }
+  html body #bn-mega-menu .bn-mega-panel{
+    padding-block:clamp(10px,2.1dvh,18px) max(13px,env(safe-area-inset-bottom));
+  }
+  html body #bn-mega-menu .bn-mega-stack{row-gap:clamp(4px,.75dvh,7px);}
+  html body #bn-mega-menu .bn-mega-row{padding-block:clamp(7px,1.05dvh,11px);}
+  html body #bn-mega-menu .bn-mega-submenu{gap:6px;margin-block-end:9px;}
+  html body #bn-mega-menu .bn-mega-cities{margin-block-start:clamp(11px,2dvh,18px);}
 }
 @media (max-width:860px) and (min-height:700px) and (orientation:portrait){
   html body #bn-mega-menu .bn-mega-panel:not(:has(.bn-mega-group[open])){
-    min-block-size:min(100%,42rem);
+    min-block-size:min(100%,36rem);
     display:grid;
     grid-template-rows:1fr auto;
   }
