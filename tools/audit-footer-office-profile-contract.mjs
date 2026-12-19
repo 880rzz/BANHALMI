@@ -20,7 +20,7 @@ for(const file of htmlFiles){
   if(/class="[^"]*\bfooter-location-profile\b/.test(html))failures.push(`${file}: office-specific company profile link remains`);
   if(!/class="[^"]*\bfooter-office\b[^>]*>[\s\S]*?<a\b[^>]*class="[^"]*footer-location-link/.test(html))failures.push(`${file}: office location link was removed with its profile link`);
 }
-if(officePages!==64)failures.push(`expected the 64 localized/source office footer pages, found ${officePages}`);
+if(officePages!==67)failures.push(`expected the 67 localized/source office footer pages, found ${officePages}`);
 
 const css=fs.readFileSync('assets/css/site.css','utf8');
 const footerGenerator=fs.readFileSync('tools/normalize-executive-footer.mjs','utf8');

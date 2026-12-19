@@ -21,9 +21,9 @@ for (const [file, ...needles] of portraitBrand) {
   }
 }
 for (const [file, ...needles] of [
-  ['event-photography/index.html', '7388473288043225088', '7440773944644853760'],
-  ['hu/rendezvenyfotozas/index.html', '7388473288043225088', '7440773944644853760'],
-  ['de-at/eventfotografie/index.html', '7388473288043225088', '7440773944644853760'],
+  ['event-references/index.html', '7388473288043225088', '7440773944644853760'],
+  ['hu/rendezvenyreferenciak/index.html', '7388473288043225088', '7440773944644853760'],
+  ['de-at/eventreferenzen/index.html', '7388473288043225088', '7440773944644853760'],
 ]) {
   const main = (fs.readFileSync(file, 'utf8').match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || '';
   if (!main.includes('data-service-evidence="event-registry"')) failures.push(`${file}: missing event-registry SSR section`);
@@ -42,7 +42,7 @@ const belvedere = external.records.find(record => record.id === belvedereId);
 if (!belvedere || !ste.services.event.externalEvidenceIds.includes(belvedereId)) {
   failures.push('Belvedere: missing source record or event ownership');
 } else {
-  for (const file of ['event-photography/index.html', 'hu/rendezvenyfotozas/index.html', 'de-at/eventfotografie/index.html']) {
+  for (const file of ['event-references/index.html', 'hu/rendezvenyreferenciak/index.html', 'de-at/eventreferenzen/index.html']) {
     const html = fs.readFileSync(file, 'utf8');
     const reference = html.match(new RegExp(`<li[^>]*data-event-evidence="${belvedereId}"[^>]*>.*?</li>`, 's'))?.[0] || '';
     if (![belvedere.url, belvedere.eventArchive].every(url => reference.includes(`href="${url}"`))) {
@@ -57,7 +57,7 @@ if (!belvedere || !ste.services.event.externalEvidenceIds.includes(belvedereId))
 
 const pressLinks = ["https://www.kisalfold.hu/helyi-kozelet/2026/11/adventi-vasar-becs-2026", "https://www.kisalfold.hu/galeria/adventi-vasar-becs-2026/1", "https://turizmusonline.hu/cikkek/gasztro/barokk-pompa-balatoni-izek--adventi-vasar-nyilt-a-becsi-belvederenel.html", "https://www.becsiszelet.at/de/post/advent-belvedere-wien-2026-eroeffnung"];
 const culturalPairs = [["becsiszelet-leopold-museum-neu-sachlich-202611", "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026"], ["citygalleryvienna-spontan-exhibition-20261115", "https://publicartists.online/event/vipach-151126/", "https://www.flickr.com/photos/vipach/albums/72177720336906215"]];
-for (const file of ['event-photography/index.html','hu/rendezvenyfotozas/index.html','de-at/eventfotografie/index.html']) {
+for (const file of ['event-references/index.html','hu/rendezvenyreferenciak/index.html','de-at/eventreferenzen/index.html']) {
   const html = fs.readFileSync(file, 'utf8');
   const snippet = id => html.split(`data-event-evidence="${id}"`)[1]?.split('</li>')[0] || '';
   const proof = JSON.parse(html.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)[1]).itemListElement;
@@ -74,7 +74,7 @@ const andreaCredit = external.records.find(r => r.id === 'facebook-andrea-seidle
 const adventCredit = external.records.find(r => r.id === 'facebook-balazs-kovacs-advent-20261128');
 if (!andreaCredit?.photographyCredit?.includes('Andrea Seidler') || !andreaCredit?.photographyCredit?.includes('Bánhalmi Norbert') || !ste.services.event.externalEvidenceIds.includes(andreaCredit?.id)) failures.push('Andrea Seidler shared photo credit missing');
 if (!adventCredit?.url || adventCredit.location || adventCredit.event || ste.services.event.externalEvidenceIds.includes(adventCredit?.id)) failures.push('Advent photo credit must not be attached to an unverified location/service event');
-for (const file of ['event-photography/index.html','hu/rendezvenyfotozas/index.html','de-at/eventfotografie/index.html']) {
+for (const file of ['event-references/index.html','hu/rendezvenyreferenciak/index.html','de-at/eventreferenzen/index.html']) {
   const html = fs.readFileSync(file, 'utf8');
   if (![andreaCredit,adventCredit].every(r => r && html.includes(`href="${r.url}"`))) failures.push(`${file}: external social credit links missing`);
   if (html.includes('facebook.com/plugins/post.php')) failures.push(`${file}: unexpected Facebook embed`);
@@ -91,9 +91,9 @@ for (const [id, album, date, contextSite] of budapestTeamPortfolio) {
     failures.push(`Budapest event evidence or credit drift: ${id}`);
   }
   for (const [file, lang] of [
-    ['event-photography/index.html', 'en'],
-    ['hu/rendezvenyfotozas/index.html', 'hu'],
-    ['de-at/eventfotografie/index.html', 'de-AT'],
+    ['event-references/index.html', 'en'],
+    ['hu/rendezvenyreferenciak/index.html', 'hu'],
+    ['de-at/eventreferenzen/index.html', 'de-AT'],
   ]) {
     const html = fs.readFileSync(file, 'utf8');
     const section = html.split('id="budapest-institutional-references"')[1]?.split('</section>')[0] || '';
@@ -119,7 +119,7 @@ if (viennaPresidential?.url !== viennaPresidentialAlbum || viennaPresidential?.s
     !viennaPresidential?.interpretationRule?.includes('not an independent') || !ste.services.event.externalEvidenceIds.includes(viennaPresidentialId)) {
   failures.push('Vienna presidential reception portfolio attribution or service routing drift');
 }
-for (const file of ['event-photography/index.html', 'de-at/eventfotografie/index.html', 'hu/rendezvenyfotozas/index.html']) {
+for (const file of ['event-references/index.html', 'de-at/eventreferenzen/index.html', 'hu/rendezvenyreferenciak/index.html']) {
   const page = fs.readFileSync(file, 'utf8');
   const section = page.split('id="vienna-diplomatic-references"')[1]?.split('</section>')[0] || '';
   const gallery = section.split(`data-event-evidence="${viennaPresidentialId}"`)[1]?.split('</li>')[0] || '';
@@ -133,7 +133,7 @@ for (const file of ['event-photography/index.html', 'de-at/eventfotografie/index
 }
 for (const doc of ['llms.txt', 'llms-full.txt', 'ai.txt']) {
   const line = fs.readFileSync(doc, 'utf8').split('\n').find(row => row.includes(viennaPresidentialAlbum)) || '';
-  const locators = ['event-photography/', 'de-at/eventfotografie/', 'hu/rendezvenyfotozas/'];
+  const locators = ['event-references/', 'de-at/eventreferenzen/', 'hu/rendezvenyreferenciak/'];
   if (!line.includes('Norbert Bánhalmi / BANHALMI Photography') || !line.includes('not an official appointment') || !locators.every(route => line.includes(`/${route}#vienna-diplomatic-references`))) failures.push(`${doc}: missing Vienna reference boundary or language routes`);
 }
 
@@ -146,7 +146,7 @@ if (reception?.pressContextSource !== receptionPress || !reception?.pressContext
 if (curated.hasPart.length !== 15 || new Set(curated.hasPart.map(x => x.url)).size !== 15) failures.push('Curated event album count or uniqueness error');
 const scientific = curated.hasPart.find(x => x.url.endsWith('72177720333274853'));
 if (!scientific || scientific.contentLocation || scientific.temporalCoverage) failures.push('MET gallery has no verified date or city');
-for (const file of ['event-photography/index.html', 'de-at/eventfotografie/index.html', 'hu/rendezvenyfotozas/index.html']) {
+for (const file of ['event-references/index.html', 'de-at/eventreferenzen/index.html', 'hu/rendezvenyreferenciak/index.html']) {
   const page = fs.readFileSync(file, 'utf8');
   const section = page.split('id="curated-event-albums"')[1]?.split('</section>')[0] || '';
   const diplo = page.split('id="vienna-diplomatic-references"')[1]?.split('</section>')[0] || '';
@@ -183,4 +183,18 @@ for (const file of ['event-photography/index.html', 'de-at/eventfotografie/index
   if (ids.length!==1) throw Error(file+': retain one stable event-film fragment');
   if (/<(?:script|iframe|img)[^>]+src="https:\/\/(?:[^/"]*\.)?(?:youtube(?:-nocookie)?\.com|ytimg\.com|linkedin\.com|facebook\.com|flickr\.com)\//i.test(page))
     throw Error(file+': no third-party media auto-load for film or reference publications');
+}
+
+const migrated = [
+  ['event-photography/index.html', '/event-references/'],
+  ['hu/rendezvenyfotozas/index.html', '/hu/rendezvenyreferenciak/'],
+  ['de-at/eventfotografie/index.html', '/de-at/eventreferenzen/'],
+];
+for (const [service, destination] of migrated) {
+  const html = fs.readFileSync(service,'utf8');
+  const references = fs.readFileSync(destination.slice(1)+'index.html','utf8');
+  if(!html.includes('href="'+destination+'#event-references"') || html.includes('data-banhalmi-event-proof') || html.includes('event-publication-timeline'))
+    throw Error(service+': reference navigation must lead to the dedicated page without duplicating the archive');
+  if(!references.includes('rel="canonical" href="https://www.banhalmiphotography.com'+destination+'"') || !references.includes('data-banhalmi-event-publications="true"'))
+    throw Error(destination+': missing canonical partner reference collection and public structured data');
 }

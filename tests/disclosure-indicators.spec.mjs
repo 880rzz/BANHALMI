@@ -105,23 +105,29 @@ for (const path of pages) {
   }
 }
 
-for (const path of ['/event-photography/', '/hu/rendezvenyfotozas/', '/de-at/eventfotografie/']) {
+for (const [path, referencePath] of [['/event-photography/', '/event-references/'], ['/hu/rendezvenyfotozas/', '/hu/rendezvenyreferenciak/'], ['/de-at/eventfotografie/', '/de-at/eventreferenzen/']]) {
   test(`event reading sections stay closed and preserve native navigation: ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(path);
     const folds = page.locator('details[data-event-disclosure]');
-    await expect(folds).toHaveCount(3);
+    await expect(folds).toHaveCount(2);
     await expect(page.locator('details[data-event-disclosure][open]')).toHaveCount(0);
     for (const selector of ['main h1', '.service-hero-actions', '#selected-work', '.service-pricing-section', '#next-step']) {
       await expect(page.locator(selector).first()).toBeVisible();
     }
     const heroFilm = page.locator('[data-event-hero] #event-film');
     await expect(heroFilm).toBeVisible();
-    await expect(page.locator('.event-page-index a[href="#event-references"]')).toBeVisible();
-    await expect(page.locator('#event-references .event-publication-timeline li').first()).toBeVisible();
+    const references = page.locator('.event-page-index a[href="'+referencePath+'#event-references"]');
+    await expect(references).toBeVisible();
+    await expect(page.locator('.event-publication-timeline')).toHaveCount(0);
+    const work = page.locator('details[data-event-work-fold]');
+    await expect(work).toHaveJSProperty('open', false);
+    await work.locator('summary').click();
+    await expect(work).toHaveJSProperty('open', true);
+    await work.locator('summary').press('Enter');
+    await expect(work).toHaveJSProperty('open', false);
     await expect(page.locator('[data-event-disclosure="archive"], [data-event-disclosure="vienna-stories"]')).toHaveCount(0);
-    await expect(page.locator('#event-references #concert-photography-reference')).toBeVisible();
-    await expect(page.locator('#event-references #linkedin-amcham-austria-retail-battleground-20261127')).toBeVisible();
+    await expect(page.locator('#selected-work #concert-photography-reference')).toBeVisible();
     await expect(page.locator('figure[data-youtube-id]')).toHaveCount(1);
     const price = page.locator('[data-event-disclosure="price"]');
     await price.locator('summary').press('Enter');
@@ -132,6 +138,8 @@ for (const path of ['/event-photography/', '/hu/rendezvenyfotozas/', '/de-at/eve
     await expect(pricePanel).toHaveCSS('background-color', 'rgb(13, 27, 46)');
     await expect(pricePanel.locator('h2')).toHaveCSS('color', 'rgb(245, 245, 247)');
     await page.goto(`${path}#budapest-institutional-references`);
+    await page.waitForURL(`**${referencePath}#budapest-institutional-references`);
     await expect(page.locator('#budapest-institutional-references')).toBeVisible();
+    await expect(page.locator('#event-references #linkedin-amcham-austria-retail-battleground-20261127')).toBeVisible();
   });
 }

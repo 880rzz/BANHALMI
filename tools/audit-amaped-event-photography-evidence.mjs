@@ -35,19 +35,19 @@ assert.match(pressRecord.guardrail, /do not establish commission.*client.*partne
 
 const pages = [
   [
-    'event-photography/index.html',
+    'event-references/index.html',
     'The screenshot of the AMAPED post dated 22 October 2026',
     'Foto (c) Norbert Bánhalmi / BANHALMI Photography',
     'joint 1956 commemorative programme at Collegium Hungaricum',
   ],
   [
-    'hu/rendezvenyfotozas/index.html',
+    'hu/rendezvenyreferenciak/index.html',
     '2026. október 22-i AMAPED-bejegyzés',
     'Foto (c) Norbert Bánhalmi / BANHALMI Photography',
     'Collegium Hungaricumban tartott közös 1956-os megemlékező programot',
   ],
   [
-    'de-at/eventfotografie/index.html',
+    'de-at/eventreferenzen/index.html',
     'Screenshot des AMAPED-Beitrags vom 22. Oktober 2026',
     'Foto (c) Norbert Bánhalmi / BANHALMI Photography',
     'gemeinsames 1956er Gedenkprogramm im Collegium Hungaricum',

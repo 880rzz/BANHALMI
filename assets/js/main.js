@@ -269,7 +269,6 @@
       if (readChoice() === "all") loadReviewScripts();
       else {
         showReviewConsentNote(reviewDetails);
-        openCookieSettings();
       }
     };
     reviewDetails.addEventListener("toggle", reviewDetailsHandler);
