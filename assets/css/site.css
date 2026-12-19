@@ -6977,20 +6977,6 @@ html body main .hero-copy-only h1,
 html body main[data-homepage-redesign] .hero-copy-only h1{
   max-width:min(100%,22ch);
 }
-html body main .eyebrow[data-service-owner-links],
-html body main .hero-copy-only .eyebrow[data-service-owner-links]{
-  max-width:none;
-  white-space:normal;
-}
-/* Each localized service label is one semantic phrase; wrap only between links. */
-html body main .eyebrow[data-service-owner-links] > a{
-  white-space:nowrap;
-}
-@media (min-width:1100px){
-  html body main .eyebrow[data-service-owner-links]{
-    white-space:nowrap;
-  }
-}
 html body main .service-grid .card p,
 html body main .contact-routing .card p,
 html body main .cards .card p,
@@ -8517,6 +8503,33 @@ html body.monthly-photography main .plan-details > :is(.ro-button,.plan-download
 
 /* BANHALMI action hierarchy: compact solid actions, quiet outlines, distinct
    textual destinations. Navigation active/focus states are not button styles. */
+/* Fine editorial traces for prominent destinations only. Form inputs,
+   submit buttons, inline links and navigation icons stay untouched. */
+html body :is(main a:is(.btn-primary,.fp-primary-action,.ro-button,.btn-ghost,.btn-secondary,.ro-quiet),
+  button.banhalmi-contact-trigger):not([aria-disabled="true"]){
+  --bn-action-dark-trace:linear-gradient(132deg,transparent 71%,#a7c3df10 71% 86%,transparent 86%),
+    linear-gradient(132deg,transparent 79%,#c4a5612b 79% 79.6%,transparent 79.6%);
+  --bn-action-light-trace:linear-gradient(132deg,transparent 70%,#4064870a 70% 91%,transparent 91%),
+    linear-gradient(132deg,transparent 77%,#8a681f25 77% 77.5%,transparent 77.5%);
+}
+html body main a:is(.btn-ghost,.ro-quiet):not([aria-disabled="true"]){
+  --bn-action-dark-trace:linear-gradient(48deg,transparent 72%,#a7c3df12 72% 91%,transparent 91%),
+    linear-gradient(48deg,transparent 82%,#c4a56128 82% 82.6%,transparent 82.6%);
+  --bn-action-light-trace:linear-gradient(48deg,transparent 73%,#4064870a 73% 90%,transparent 90%),
+    linear-gradient(48deg,transparent 83%,#8a681f25 83% 83.5%,transparent 83.5%);
+}
+html body main a.btn-secondary:not([aria-disabled="true"]){
+  --bn-action-light-trace:linear-gradient(151deg,transparent 80%,#4064870f 80% 92%,transparent 92%),
+    linear-gradient(151deg,transparent 87%,#8a681f22 87% 87.6%,transparent 87.6%);
+}
+@media (forced-colors:active),print{
+  html body :is(main a:is(.btn-primary,.fp-primary-action,.ro-button,.btn-ghost,.btn-secondary,.ro-quiet),
+    button.banhalmi-contact-trigger):not([aria-disabled="true"]),
+  html body main a:is(.btn-ghost,.ro-quiet,.btn-secondary):not([aria-disabled="true"]){
+    --bn-action-dark-trace:none;
+    --bn-action-light-trace:none;
+  }
+}
 :root{
   --bn-action-radius:7px;
   --bn-action-ink:#192e48;
@@ -8537,12 +8550,14 @@ html body :is(.btn-primary,.fp-primary-action,.ro-button,.banhalmi-contact-trigg
 html body main :is(.btn-primary,.fp-primary-action,.ro-button){
   color:#fff;
   background:#192e48 var(--bn-action-solid);
+  background-image:var(--bn-action-dark-trace,none),var(--bn-action-solid);
   border:1px solid #172b43;
 }
 html body :is(.btn-primary,.fp-primary-action,.ro-button,.banhalmi-contact-trigger):hover,
 html body main :is(.btn-primary,.fp-primary-action,.ro-button):hover{
   color:#fff;
   background:#223e5c var(--bn-action-solid-hover);
+  background-image:var(--bn-action-dark-trace,none),var(--bn-action-solid-hover);
   border-color:#294966;
   transform:none;
   box-shadow:none;
@@ -8551,12 +8566,14 @@ html body :is(.btn-ghost,.btn-secondary,.quote-pdf-button,.ro-quiet),
 html body main :is(.btn-ghost,.btn-secondary,.quote-pdf-button,.ro-quiet){
   color:var(--bn-action-ink);
   background:#f8fafc var(--bn-action-paper);
+  background-image:var(--bn-action-light-trace,none),var(--bn-action-paper);
   border:1px solid var(--bn-action-edge);
 }
 html body :is(.btn-ghost,.btn-secondary,.quote-pdf-button,.ro-quiet):hover,
 html body main :is(.btn-ghost,.btn-secondary,.quote-pdf-button,.ro-quiet):hover{
   color:#102840;
   background:#e8eef4;
+  background-image:var(--bn-action-light-trace,none);
   border-color:#61758c;
   transform:none;
   box-shadow:none;
@@ -8784,21 +8801,25 @@ html body :is(main,#main) [data-bn-hero-edition] :is(a[href],button):focus-visib
 html body :is(main,#main) [data-bn-hero-edition] .btn-primary{
   color:#14283f;
   background:#f4f6fb var(--bn-action-paper);
+  background-image:var(--bn-action-light-trace,none),var(--bn-action-paper);
   border-color:#f4f6fb;
 }
 html body :is(main,#main) [data-bn-hero-edition] .btn-primary:hover{
   color:#14283f;
   background:#e5ebf3;
+  background-image:var(--bn-action-light-trace,none);
   border-color:#e5ebf3;
 }
 html body :is(main,#main) [data-bn-hero-edition] :is(.btn-ghost,.btn-secondary){
   color:var(--bn-hero-ink);
   background:transparent;
+  background-image:var(--bn-action-dark-trace,none);
   border-color:#b4c3d4;
 }
 html body :is(main,#main) [data-bn-hero-edition] :is(.btn-ghost,.btn-secondary):hover{
   color:var(--bn-hero-ink);
   background:#304b66;
+  background-image:var(--bn-action-dark-trace,none);
   border-color:#dfe8f3;
 }
 /* The quote's closing action is independent of the hero art and photo. */
@@ -9023,6 +9044,29 @@ html body .site-footer .footer-contact-list .footer-location-link{
   }
 }
 
+/* Keep the 2027 overview an entry point, while the actual plan, prices and
+   terms live in the localized monthly photography pages. */
+html body main[data-services-overview-2027] .overview-monthly-option{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px 28px;
+  margin-block-start:clamp(24px,3vw,42px);
+  padding-block:clamp(17px,2.4vw,25px);
+  border-block-start:1px solid var(--gold-line);
+}
+html body main[data-services-overview-2027] .overview-monthly-option > div{
+  flex:1 1 24rem;
+  min-inline-size:0;
+}
+html body main[data-services-overview-2027] .overview-monthly-option :is(h3,p){margin-block:0;}
+html body main[data-services-overview-2027] .overview-monthly-option p{margin-block-start:8px;}
+html body main[data-services-overview-2027] .overview-monthly-option > .btn{
+  flex:0 1 auto;
+  max-inline-size:100%;
+  white-space:normal;
+}
 /* NAVY-CONTINUATION-20261218: home, the mobile support links and quote disclosures. */
 html body main[data-homepage-redesign="stage76"] > .hero-copy-only[data-bn-hero-edition]{
   padding-block:clamp(34px,4vw,68px) clamp(30px,3.8vw,56px);
@@ -9045,10 +9089,6 @@ html body main[data-homepage-redesign="stage76"] .home-hero-service-band p{
   margin-block:0;
   color:inherit;
 }
-html body main[data-homepage-redesign="stage76"] .home-hero-service-band [data-service-owner-links],
-html body main[data-homepage-redesign="stage76"] .home-hero-service-band [data-service-owner-links] > a{
-  color:inherit;
-}
 html body main[data-homepage-redesign="stage76"] .home-hero-service-band a[href]{
   display:inline-flex;
   min-block-size:44px;
@@ -9059,6 +9099,7 @@ html body main[data-homepage-redesign="stage76"] .home-hero-service-band a.btn-g
   margin-block-start:8px;
   color:#edf2f8;
   background:transparent;
+  background-image:var(--bn-action-dark-trace,none);
   border:1px solid #a48b56;
 }
 html body main[data-homepage-redesign="stage76"] .home-hero-service-band a[href]:hover{
