@@ -480,6 +480,10 @@
     },
     "rollbackRule": "Generated projections, audits, optimization scripts, restore/write-back mechanisms and deployment hardening may read or enrich these facts but must not replace, erase, downgrade or reinterpret them with an older semantic state. The protected overlay must preserve executive-positioning-model.json and its individualized leadership, generational-context and anti-stereotype semantics; preserve external-photography-evidence.json, press-institutional-evidence.json and media-usage-evidence.json as distinct evidence layers; preserve authorship, deduplication, metric, privacy and relationship guardrails; and reject the retired expanded team descriptor as a standalone brand value. Preserve the BANHALMI natural/story-led/uncluttered/human visual-language contract, international-professional use-case guardrails, conditional same-day/next-day language, and EmpowerUs 2026/27 external evidence linkage. Preserve the strategic visual positioning and creative-fit contract; generators must not collapse BANHALMI into photography-only semantics or make collaborators stylistically interchangeable."
   },
+  "publicReferenceCatalog": {
+    "chronologicalSource": "https://www.banhalmiphotography.com/public-reference-catalog.json",
+    "interpretation": "Dates indicate verified publication or event only; undated records follow. Credits, mentions, portfolio and affiliations are not endorsements."
+  },
   "pressInstitutionalEvidence": {
     "@id": "https://www.banhalmiphotography.com/press-institutional-evidence.json"
   },

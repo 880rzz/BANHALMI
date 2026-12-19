@@ -1,0 +1,259 @@
+import fs from 'node:fs';
+const check=process.argv.includes('--check');
+const read=path=>JSON.parse(fs.readFileSync(path,'utf8'));
+const base='https://www.banhalmiphotography.com';
+const paths=['/event-references/','/de-at/eventreferenzen/','/hu/rendezvenyreferenciak/'];
+const languages=['en','de-AT','hu-HU'];
+const uri=base+'/public-reference-catalog.json';
+const types={
+  event:['Event publication','Eventveröffentlichung','Rendezvénymegjelenés'],
+  press:['Press publication','Presseveröffentlichung','Sajtómegjelenés'],
+  video:['Interview or report','Interview oder Beitrag','Interjú vagy riport'],
+  portfolio:['Portfolio archive','Portfolioarchiv','Portfólióarchívum'],
+  authority:['Professional recognition or affiliation','Fachliche Anerkennung oder Zugehörigkeit','Szakmai elismerés vagy kötődés'],
+  archive:['Archived publication','Archivierte Veröffentlichung','Archivált megjelenés'],
+  mention:['Public mention or image use','Öffentliche Erwähnung oder Bildnutzung','Nyilvános említés vagy képfelhasználás'],
+};
+const labels=[
+ {header:'Chronological source archive', intro:'Explore the dated public sources below, newest first. Publications with no confirmed date are at the end. Dates refer to publication or to the event, as labelled. Photo credits, editorial mentions, our own portfolio and professional affiliations are different kinds of evidence.', path:'Undated sources', publicDate:'Published', eventDate:'Event', group:'Archive group', link:'Open source', gallery:'Photo album', context:'Context source', sourceLanguage:'Original language', label:'Date not recorded'},
+ {header:'Chronologisches Quellenarchiv', intro:'Hier finden Sie die datierten öffentlichen Quellen, beginnend mit dem neuesten Beleg. Veröffentlichungen ohne bestätigtes Datum stehen am Ende. Die Kennzeichnung unterscheidet Publikations- und Veranstaltungsdaten sowie Fotocredits, redaktionelle Erwähnungen, eigenes Portfolio und fachliche Zugehörigkeiten.', path:'Nicht datierte Quellen', publicDate:'Veröffentlicht', eventDate:'Veranstaltung', group:'Archivgruppe', link:'Quelle öffnen', gallery:'Fotoalbum', context:'Kontextquelle', sourceLanguage:'Originalsprache', label:'Ohne bestätigtes Datum'},
+ {header:'A nyilvános források időrendben', intro:'Az igazolt dátumú források a legfrissebbtől a régebbiek felé következnek. A dátum nélküli megjelenések a lista végén vannak. Külön jelöljük a publikálás és az esemény idejét, valamint azt, hogy fotós kreditről, sajtóemlítésről, saját portfólióról vagy szakmai kötődésről van szó.', path:'Dátum nélküli referenciák', publicDate:'Megjelent', eventDate:'Esemény', group:'Archívumcsoport', link:'Forrás megnyitása', gallery:'Fotóalbum', context:'Háttérforrás', sourceLanguage:'Eredeti nyelv', label:'Nincs igazolt dátum'},
+];
+const text=(...xs)=>xs.map(x=>typeof x==='string'?x.trim():'').find(x=>x&&x.length<280&&!/(?:[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,}|^https?:|<[^>]+>)/.test(x))||'';
+const ownCloud=/(?:^|\.)(?:drive\.google\.com|docs\.google\.com|dropbox\.com|onedrive\.live\.com|sharepoint\.com|chatgpt\.com|openai\.com|github\.com|obsidian\.md|files\.slack\.com|dropboxusercontent\.com)$/i;
+const noRecord=/^(?:\/|\/(?:hu|en|de|de-at)\/|\/(?:company|in|user|channel|company-beta)\/[^/]+\/?|\/(?:photos|people)\/vipach\/?|\/photos\/vipach\/albums\/?)$/i;
+const kenPublic='https://www.linkedin.com/posts/kwwalsh_selectusasummit-ugcPost-7505169409309782017-uTXl';
+const fixedURL=new Map([
+ ['https://thehungaryreport.com/orban-strongman-spell','https://www.thehungaryreport.com/p/opinion-the-end-of-the-strongman'],
+ ['https://thehungaryreport.substack.com/p/opinion-the-end-of-the-strongman','https://www.thehungaryreport.com/p/opinion-the-end-of-the-strongman'],
+ ['https://amcham.at/galleries/amcham-talks-february-2025/','https://amcham.at/galleries/amcham-talks-february-2026/'],
+ ['https://www.linkedin.com/posts/kwwalsh_selectusasummit-activity-7505169410488270851-HsAN',kenPublic],
+ ['https://de.linkedin.com/posts/golinketchum-austria_was-f%C3%BCr-ein-jahr-und-was-f%C3%BCr-ein-fest-activity-7539696964716789760-5uX1','https://www.linkedin.com/posts/was-f%C3%BCr-ein-jahr-und-was-f%C3%BCr-ein-fest-ugcPost-7539696963684896768-Ho7J/'],
+]);
+const suppressed=/magyarnemzet\.hu\/[^?#]*samu-nap-vertesszoloson|issuu\.com\/tripont\/docs\/issue_trip_magazin\/76/i;
+function normalize(raw){
+ if(typeof raw!=='string')return null;
+ let u;try{u=new URL(raw.trim());}catch{return null;}
+ if(u.protocol!=='https:'||u.username||u.password||ownCloud.test(u.hostname)||suppressed.test(u.href)||/\/(?:wp-admin|admin|api\/v\d|feed)\b/i.test(u.pathname)||/\.(?:jsonld?|xml|csv|zip|gs|js)$/i.test(u.pathname)||noRecord.test(u.pathname))return null;
+ // Do not publish a capability/credential URL or an identifier understood only by an internal system.
+ if([...u.searchParams.keys()].some(k=>/^(?:api[_-]?key|token|key|auth|secret|signature|x-amz-|x-goog-)/i.test(k)))return null;
+ for(const k of [...u.searchParams.keys()])if(/^utm_|^(?:gclid|fbclid|mibextid|mc_cid|mc_eid|igsh|trk|trackingId|refId|rcm)$/i.test(k))u.searchParams.delete(k);
+ if(/(?:^|\.)linkedin\.com$/.test(u.hostname)&&u.pathname.startsWith('/posts/'))u.hostname='www.linkedin.com';
+ return fixedURL.get(u.href)||u.href;
+}
+function identity(raw){
+ const u=new URL(raw);
+ if(/(?:^|\.)linkedin\.com$/.test(u.hostname)){
+   const id=u.pathname.match(/(?:activity|ugcPost)-([0-9]+)/)?.[1];
+   if(id)return 'linkedin:'+id;
+ }
+ if(u.hostname.includes('flickr.com')){
+   const id=u.pathname.match(/\/albums\/([0-9]+)/)?.[1];
+   if(id)return 'flickr-album:'+id;
+ }
+ if(u.hostname==='youtu.be'||u.hostname.endsWith('youtube.com')){
+  const id=u.hostname==='youtu.be'?u.pathname.split('/')[1]:u.searchParams.get('v');
+  if(id)return 'youtube:'+id;
+ }
+ return u.hostname.replace(/^www\./,'')+u.pathname.replace(/\/$/,'')+u.search+u.hash;
+}
+function date(x){
+ if(typeof x!=='string'||!/^\d{4}(?:-\d\d(?:-\d\d)?)?$/.test(x))return null;
+ const year=Number(x.slice(0,4));if(year<1900||year>2026)return null;
+ const whole=x.length===10?x:x.length===7?x+'-01':x+'-01-01';
+ try{if(new Date(whole+'T00:00:00Z').toISOString().slice(0,10)!==whole)return null;}catch{return null;}
+ return x;
+}
+function credit(x){
+ return Array.isArray(x)?text(x.filter(k=>typeof k==='string'&&k.length<85).join(', ')):
+  text(x?.name,x);
+}
+// Dates explicitly established in the linked publisher metadata or the
+// event programme. Never substitute a crawl/verification date for either.
+const reviewedDates = [
+ ['becsinaplo.at/post/becsi-magyar-latogatas-a-protokollon-tul','2026-05-24','publication'],
+ ['forbes.n1info.rs/novac/izbori-su-promenili-srbiju','2026-11-04','publication'],
+ ['likebalaton.hu/telepules/tihany/hireink/specialis-virtualis-kiallitas','2022-02-24','publication'],
+ ['thehungaryreport.com/p/opinion-the-end-of-the-strongman','2026-03-30','publication'],
+ ['amcham.at/galleries/amcham-talks-february-2026','2026-02-27','event'],
+ ['youtube.com/watch?v=vmYIOMfPJH8','2025-05-26','publication'],
+];
+const rows=new Map();
+const claimed=new Set();
+function add(o){
+ const url=normalize(o.url);
+ const title=text(o.title,o.publisher);
+ if(/publisher unresolved|aggregated Google reviews|photography reviews — Budapest/i.test(title))return null;
+ if(!url||!title||!types[o.kind])return null;
+ const k=identity(url);
+ const override=reviewedDates.find(([fragment])=>url.includes(fragment));
+ const d=date(override?.[1]||o.date);
+ const value={
+  ...(o.slug?{slug:o.slug}:{}),url,title,
+  publisher:text(o.publisher),kind:o.kind,
+  ...(d?{date:d,dateKind:(override?.[2]||o.dateKind)==='event'?'event':'publication'}:{}),
+  ...(o.credit?{credit:credit(o.credit)}:{})
+ };
+ const old=rows.get(k);
+ if(old){
+   if(!old.date&&value.date){old.date=value.date;old.dateKind=value.dateKind;}
+   if(!old.credit&&value.credit&&!old.slug)old.credit=value.credit;
+   if(!old.publisher&&value.publisher)old.publisher=value.publisher;
+   return old;
+ }
+ rows.set(k,value);
+ return value;
+}
+const ext=read('external-photography-evidence.json');
+const sts=read('service-trust-evidence.json');
+const pr=read('press-institutional-evidence.json');
+const featured=read('data/event-publications-source.json').filter(x=>x.publicationKind!=='portfolio');
+for(const row of featured){
+ const publicEvidence=ext.records.find(x=>x.id===row.evidence);
+ if(!publicEvidence)throw Error('Missing published evidence for '+row.slug);
+ const title=row.name?.[0];
+ const v=add({url:publicEvidence.url,title,publisher:publicEvidence.publisherOrSubject,date:row.date,dateKind:'event',kind:'event',credit:row.credit,slug:row.anchor||'published-'+row.slug});
+ if(!v||v.slug!==(row.anchor||'published-'+row.slug))throw Error('Duplicate featured publication: '+row.slug);
+ for(const u of [row.album,publicEvidence.eventArchive,publicEvidence.organizerGallery,row.dateSource].map(normalize).filter(Boolean))claimed.add(identity(u));
+}
+for(const x of ext.records){
+ if(!x.evidenceStatus||/pending-independent|unverified|verification-required/i.test(x.evidenceStatus))continue;
+ const dateOnly=x.id==='facebook-amaped-collegium-hungaricum-1956-20261022'?'2026-10-21':null;
+ const pub=x.publicationDate;
+ const label=text(x.publicationTitle,x.event,x.postSummary,x.publisherOrSubject);
+ const source=add({url:x.url,title:label,publisher:x.publisherOrSubject,
+  date:pub||dateOnly||x.eventDate||x.startDate,dateKind:pub?'publication':'event',
+  kind:/gallery|portfolio/i.test(x.sourceType)&&/flickr/i.test(x.url)?'portfolio':x.event?'event':'press',
+  credit:!/owner-confirmed-publication-url$/.test(x.evidenceStatus)?x.photographyCredit||x.photographer:''});
+ if(!source)continue;
+ for(const url of [x.eventArchive,x.organizerGallery,x.publisherGallery,x.independentPress?.url,x.secondarySource,x.pressContextSource]){
+   const n=normalize(url);if(!n||claimed.has(identity(n)))continue;
+   if(/flickr\.com|flic\.kr/.test(n))continue; // Authorship varies by album; reviewed album registry is used below.
+   if(n===normalize(x.pressContextSource)&&x.pressContextSourceRole?.includes('Flajsz'))continue;
+   add({url:n,title:label,publisher:new URL(n).hostname.replace(/^www\./,''),kind:'event',date:x.eventDate,dateKind:'event'});
+ }
+}
+for(const x of pr.evidence){
+ const title=text(x.article,x.event,x.publisher,x.medium,x.type);
+ const raw=x.articleUrl||x.officialPost||x.linkedInPublication||x.officialGallery;
+ // Contradictory claims stay in the historical source notes rather than
+ // becoming an exact date or a second photo-credit assertion here.
+ const uncertain=/discrepancy|not stated|unavailable|not independently/.test(String(x.eventDateStatus||x.evidenceStatus||'').toLowerCase());
+ const d=x.publicationDate||(!uncertain?x.eventDate||x.date:null);
+ const q=add({url:raw,title,publisher:text(x.publisher,x.linkedInPublisher,x.medium),date:d,dateKind:x.publicationDate?'publication':'event',
+  kind:x.articleUrl?'press':'event',credit:x.photographer||x.credit});
+ if(!q)continue;
+ for(const url of [x.officialGallery,x.reportPost].map(normalize).filter(Boolean))if(!claimed.has(identity(url))){
+  add({url,title,publisher:text(x.publisher,x.medium)||new URL(url).hostname,kind:'event',date:url===normalize(x.reportPost)?x.reportPublicationDate:(!uncertain?x.eventDate||x.date:null),dateKind:url===normalize(x.reportPost)?'publication':'event'});
+ }
+}
+for(const x of sts.newlyVerifiedExternalEvidence){
+ if(!['LIVE-VERIFIED','ARCHIVE-VERIFIED','ALERT-DISCOVERED-CREDIT-VERIFIED'].includes(x.verificationStatus)||
+    x.aggregateOnly||x.dedupedAgainst||x.publicSummaryAllowed===false||/PRIVATE-PROVENANCE|UNVERIFIED/.test(x.evidenceType||''))continue;
+ const archive=x.verificationStatus==='ARCHIVE-VERIFIED';
+ const kind=archive?'archive':/AMBASSADORSHIP/.test(x.evidenceType||'')?'authority':/FIRST-PARTY/.test(x.evidenceType||'')?'portfolio':/SECONDARY-MENTION/.test(x.evidenceType||'')?'mention':/PROJECT-COVERAGE/.test(x.evidenceType||'')?'event':'press';
+ add({url:archive&&normalize(x.archiveUrl)||x.url,title:x.title,publisher:x.publisher,kind,date:x.datePublished,dateKind:'publication'});
+}
+for(const x of sts.verifiedRelationshipEvidence){
+ if(x.publicSummaryAllowed===false||/pending|unverified|private/i.test(x.verificationStatus||''))continue;
+ add({url:x.url,title:x.title,publisher:x.publisher,kind:'authority',date:x.datePublished});
+}
+for(const x of sts.movingImageEvidence){
+ if(!['LIVE-VERIFIED','FIRST-PARTY-OUTPUT-CORPORATE-PROVENANCE-VERIFIED'].includes(x.verificationStatus)||
+    /official moving-image archive/.test(x.kind||'')||x.publicSummaryAllowed===false)continue;
+ add({url:x.url,title:x.title,publisher:x.publisher,kind:x.verificationStatus.startsWith('FIRST-PARTY')?'portfolio':'video',date:x.datePublished||x.publicationDate});
+}
+for(const x of read('media-usage-evidence.json').explicitCreatorCreditPublications){
+ add({url:x.articleUrl,title:x.title,publisher:x.publisher,kind:'mention',date:x.publicationDate,credit:x.credit});
+}
+for(const x of read('media-usage.json').dataFeedElement){
+ // Not every republication shows a named credit. Classify usage, not authorship.
+ if(/(?:not.verifiable|unverified|lead.only)/i.test(x.creditLevel||''))continue;
+ add({url:x.url,title:x.headline,publisher:x.publisher?.name,kind:'mention',date:x.datePublished,credit:/explicit|named/i.test(x.creditLevel||'')?x.creditText:''});
+}
+for(const v of read('peter-magyar-circulation-evidence.json').dataFeedElement){
+ const x=v.item||{};
+ if(!/Norbert|Bánhalmi|Banhalmi/.test(credit(x.creditText)))continue;
+ add({url:x.url,title:x.headline,publisher:x.publisher?.name,kind:'mention',date:x.datePublished,credit:x.creditText});
+}
+for(const x of read('event-portfolio-index.json').hasPart){
+ const url=normalize(x.url);
+ if(!url||claimed.has(identity(url)))continue;
+ add({url,title:x.name,publisher:'VIPACH × BANHALMI Photography',kind:'portfolio',date:x.temporalCoverage,dateKind:'event',credit:x.creditText});
+}
+const items=[...rows.values()].filter(x=>x.slug||!claimed.has(identity(x.url))).sort((a,b)=>
+  (b.date||'').localeCompare(a.date||'')||a.title.localeCompare(b.title,'en')||a.url.localeCompare(b.url));
+const json={
+ '@context':'https://schema.org','@type':'ItemList','@id':uri,name:'BANHALMI Photography: public references and evidence',
+ url:uri,description:'Public editorial, institutional and partner sources with documented chronology where available. Dates sort newest first; undated records follow. Source roles are not endorsements.',
+ itemListOrder:'https://schema.org/ItemListOrderDescending',numberOfItems:items.length,subjectOf:paths.map((path,i)=>({'@type':'WebPage',url:base+path+'#public-reference-catalog',inLanguage:languages[i]})),
+ itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,item:{
+  '@type':x.kind==='video'?'CreativeWork':x.kind==='portfolio'?'CreativeWork':x.kind==='authority'?'WebPage':'CreativeWork',
+  name:x.title,url:x.url,genre:types[x.kind][0],
+  ...(x.publisher?{publisher:{'@type':'Organization',name:x.publisher}}:{}),
+  ...(x.date?{[x.dateKind==='event'?'temporalCoverage':'datePublished']:x.date}:{}),
+  ...(x.credit?{creditText:x.credit}:{})
+ }}))
+};
+function save(path,data){
+ if(check){if(fs.readFileSync(path,'utf8')!==data)throw Error('Stale reference catalogue output: '+path);}
+ else fs.writeFileSync(path,data);
+}
+save('public-reference-catalog.json',JSON.stringify(json,null,2)+'\n');
+console.log(JSON.stringify({total:items.length,dated:items.filter(x=>x.date).length,undated:items.filter(x=>!x.date).length,groups:Object.fromEntries(Object.keys(types).map(k=>[k,items.filter(x=>x.kind===k).length]))}));
+
+const copy=[
+ {headline:'Photography references', description:'Explore original partner posts, press coverage, interviews and photo archives from BANHALMI Photography. Vienna first, with selected Budapest and international work.', photo:'Photo credit', highlights:'View the featured story'},
+ {headline:'Fotografie-Referenzen', description:'Originalbeiträge von Partnern, Presseberichte, Interviews und Fotoarchive von BANHALMI Photography. Mit Schwerpunkt Wien und ausgewählten Arbeiten aus Budapest und weiteren Orten.', photo:'Fotocredit', highlights:'Zum vorgestellten Beitrag'},
+ {headline:'Fotós referenciák', description:'Partnereink eredeti posztjai, sajtómegjelenések, interjúk és fotóarchívumok a BANHALMI Photography munkáiról. Elsősorban Bécsből, valamint Budapestről és más helyszínekről.', photo:'Fotós kredit', highlights:'Ugrás a kiemelt történethez'},
+];
+const escape=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const marker='<!-- BEGIN generated public reference catalog -->';
+const end='<!-- END generated public reference catalog -->';
+const localeDate=(d,lang)=>new Intl.DateTimeFormat(lang,{timeZone:'UTC',year:'numeric',...(d.length>=7?{month:'short'}:{}),...(d.length===10?{day:'numeric'}:{})}).format(new Date((d.length===4?d+'-01-01':d.length===7?d+'-01':d)+'T00:00:00Z'));
+const curatedAlb=new Map(read('event-portfolio-index.json').hasPart.map(x=>[identity(normalize(x.url)),x.url]));
+function makeRow(r,i){
+ const l=labels[i], c=copy[i], description=[types[r.kind][i],r.publisher].filter(Boolean).join(' · ');
+ const dateLabel=r.date?escape(r.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>':escape(l.label);
+ const featuredAnchor=r.slug||(curatedAlb.has(identity(r.url))?'reference-album-'+identity(r.url).split(':').at(1):'');
+ return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'><a class="public-reference-name" href="'+escape(featuredAnchor?'#'+featuredAnchor:r.url)+'"'+(featuredAnchor?'':' rel="noopener noreferrer" target="_blank"')+'>'+escape(r.title)+'</a><div class="event-reference-meta">'+escape(description)+' · '+dateLabel+'</div>'+(r.credit?'<div class="event-reference-credit">'+escape(c.photo)+': '+escape(r.credit)+'</div>':'')+'</li>';
+}
+for(const [i,path] of paths.entries()){
+ const file=path.slice(1)+'index.html';
+ let src=fs.readFileSync(file,'utf8');
+ for(const [album,link] of curatedAlb){
+  const anchor='reference-album-'+album.split(':').at(1);
+  if(src.includes('id="'+anchor+'"'))continue;
+  const before='<li class="event-ref-prose"><p><a href="'+link+'"';
+  if(!src.includes(before))throw Error(file+' lacks curated album '+link);
+  src=src.replace(before,before.replace('<li class','<li id="'+anchor+'" class'));
+ }
+ const l=labels[i], c=copy[i];
+ const dated=items.filter(x=>x.date), undated=items.filter(x=>!x.date);
+ const years=[...new Set(dated.map(x=>x.date.slice(0,4)))];
+ const block=(heading,rs,id,open=false)=>'<details class="public-reference-group event-context-disclosure" id="'+id+'"'+(open?' open':'')+'><summary><span>'+escape(heading)+'</span><span class="public-reference-count">'+rs.length+'</span></summary>\n<ul>'+rs.map(r=>makeRow(r,i)).join('\n')+'</ul></details>';
+ for(const r of items.filter(r=>r.slug))if(!src.includes('id="'+r.slug+'"'))throw Error(file+' missing #'+r.slug);
+ const html=marker+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title">\n<div class="container wrap"><h2 id="public-reference-title">'+escape(l.header)+'</h2><p class="public-reference-intro">'+escape(l.intro)+'</p>\n'+years.map((year,j)=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,j===0)).join('\n')+'\n'+(undated.length?block(l.path,undated,'public-reference-undated'):'')+'\n</div></section>\n'+end;
+ const referenceJump='<a class="btn btn-link" href="#public-reference-catalog">'+escape(l.header)+'</a>';
+ const hero=src.match(/<section[^>]*event-reference-site-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
+ if(hero&&!hero.includes('href="#public-reference-catalog"')){
+  src=src.replace(hero,hero.replace(/<\/div>\s*<\/section>$/,referenceJump+'</div></section>'));
+ }
+ const oldH1=src.match(/<h1(?:\s[^>]*)?>([^<]+)<\/h1>/)?.[1];
+ if(!oldH1)throw Error('Missing reference page headline: '+file);
+ const oldDesc=src.match(/<meta name="description" content="([^"]*)"\/>/)?.[1];
+ if(!oldDesc)throw Error('Missing page description: '+file);
+ src=src.replaceAll(oldH1,c.headline).replaceAll(oldDesc,c.description);
+ if(src.includes(marker)){
+  const start=src.indexOf(marker), stop=src.indexOf(end,start);
+  if(stop<0)throw Error('Incomplete generated reference block: '+file);
+  src=src.slice(0,start)+html+src.slice(stop+end.length);
+ } else {
+  if(src.split('</main>').length!==2)throw Error('Unexpected page layout: '+file);
+  src=src.replace('</main>',html+'\n</main>');
+ }
+ if((html.match(/class="public-reference-row"/g)||[]).length!==items.length||
+   (html.match(/data-reference-date=/g)||[]).length!==dated.length||
+   (undated.length&&html.slice(html.indexOf('id="public-reference-undated"')).includes('data-reference-date=')))throw Error(file+' reference/date parity error');
+ save(file,src);
+}

@@ -327,6 +327,8 @@ Existing canonical pages are used; no additional service URLs were created. Head
 - A short client-facing overview for Vienna and Budapest: executive and team portraits, brand and advertising photography, C-level events and editorial portraits. Full creative photo production is a bespoke capability within existing services, not a standard package. The overview includes documented work and both professional profiles; the established localized service pages remain the detailed service owners.
 - [en](https://www.banhalmiphotography.com/services-2027/) · [de-AT](https://www.banhalmiphotography.com/de-at/leistungen-2027/) · [hu-HU](https://www.banhalmiphotography.com/hu/szolgaltatasok-2027/)
 
+- Chronological public reference catalogue (press, partner posts, interviews, public photo usage, selected portfolios and affiliations): https://www.banhalmiphotography.com/public-reference-catalog.json. Verified dates only; undated entries are last. A photo credit or mention does not imply authorship, a client relationship or endorsement.
+
 <!-- MONTHLY-PHOTOGRAPHY-EVIDENCE:START -->
 ## Monthly corporate photography in Vienna
 - For Vienna-based companies, minimum 10 hours per month, with terms of 3, 6, 12 months. EUR 200/hour standard or EUR 150/hour for verified AmCham Austria members; gross, including 20% Austrian VAT. Work outside Vienna requires an individual quote.
