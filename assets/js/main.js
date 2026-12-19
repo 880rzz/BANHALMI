@@ -866,9 +866,9 @@
             hu:'Megkaptuk az ajánlatkérését. Nem kell újra elküldenie.'
           },
           error: {
-            en:'The browser could not verify the server response. Please send the request by email or try again.',
-            de:'Der Browser konnte die Serverantwort nicht verifizieren. Bitte senden Sie die Anfrage per E-Mail oder versuchen Sie es erneut.',
-            hu:'A böngésző nem tudta ellenőrizni a szerver válaszát. Kérem, küldje el e-mailben, vagy próbálja újra.'
+            en:'We could not confirm delivery. Your details are still here. Please check your email before sending again, or contact us directly.',
+            de:'Der Versand konnte nicht bestätigt werden. Ihre Eingaben sind noch da. Prüfen Sie bitte Ihr E-Mail-Postfach, bevor Sie erneut senden, oder kontaktieren Sie uns direkt.',
+            hu:'Nem tudtuk igazolni a kézbesítést. A beírt adatok megmaradtak. Újabb beküldés előtt nézze meg a postafiókját, vagy írjon nekünk közvetlenül.'
           }
         };
         var key = lang.indexOf('hu') === 0? 'hu': lang.indexOf('de') === 0? 'de': 'en';
@@ -879,34 +879,10 @@
         if (note) {
           note.hidden = false;
           note.textContent = text || message('success');
-          note.dataset.state = isError ? 'error' : (state || 'success');
+          note.dataset.state = state || (isError ? 'error' : 'success');
           note.style.color = isError? '#8a2f18': 'var(--gold-deep)';
           note.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
         }
-      }
-      function openMailFallback() {
-        var supportEmail = (window.BANHALMI_CONFIG && window.BANHALMI_CONFIG.supportEmail) || 'hello@norbertbanhalmi.com';
-        var subject = encodeURIComponent((isQuote? 'BANHALMI quote request — ': 'BANHALMI enquiry — ') + (payload.category || payload.subject || payload.service || 'photography'));
-        var body = encodeURIComponent(Object.keys(payload).map(function (key) { return key + ': ' + payload[key]; }).join("\n"));
-        window.location.href = "mailto:" + supportEmail + "?subject=" + subject + "&body=" + body;
-      }
-      function fallbackMailto(options) {
-        options = options || {};
-        setSubmitBusy(false);
-        var isAppsScript = /script\.google\.com\/macros\/s\//.test(endpoint || '');
-        if (options.fromVerifiedSubmit && isAppsScript) {
-          var lang = form.getAttribute('data-lang') || document.documentElement.lang || 'en';
-          var key = lang.indexOf('hu') === 0? 'hu': lang.indexOf('de') === 0? 'de': 'en';
-          var copy = {
-            en:'The request may have reached the server, but the browser could not verify the Google Apps Script response. Please check your confirmation email; do not resend unless no confirmation arrives.',
-            de:'Die Anfrage wurde möglicherweise gesendet, aber der Browser konnte die Google-Apps-Script-Antwort nicht verifizieren. Bitte prüfen Sie die Bestätigungs-E-Mail und senden Sie nicht erneut, außer es kommt keine Bestätigung an.',
-            hu:'Az üzenet valószínűleg elindult, de a böngésző nem tudta ellenőrizni a Google Apps Script válaszát. Kérem, nézze meg, érkezik-e visszaigazoló e-mail; csak akkor küldje újra, ha nem érkezik megerősítés.'
-          };
-          showNote(copy[key] || copy.en, true);
-          return;
-        }
-        openMailFallback();
-        showNote(message('error'), true);
       }
       function submitVerified(turnstileResponse) {
         setSubmitBusy(true, true);
@@ -1050,8 +1026,9 @@
               de:'Der Formulardienst ist noch nicht vollständig konfiguriert. Bitte senden Sie die Anfrage per E-Mail; die Websiteverwaltung wurde informiert.'
             };
             showNote(configCopy[key] || configCopy.en, true);
-          } else if (isQuote) { showNote(message('error'), true); }
-          else { fallbackMailto({fromVerifiedSubmit:true}); }
+          } else if (verification.isRateLimited && verification.isRateLimited(error && error.status, error && error.payload)) {
+            showNote(verification.rateLimitMessage(form), true, 'rate-limited');
+          } else { showNote(message('error'), true); }
         }).finally(function(){
           submissionPending = false;
           setSubmitBusy(false);

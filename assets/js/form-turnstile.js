@@ -229,6 +229,21 @@
     } finally { remove(form); }
   }
   window.BANHALMI_FORM_VERIFICATION = {
+    isRateLimited: function (status, data) {
+      if (status === 429) return true;
+      if (!data || data.ok !== false) return false;
+      var code = String(data.code || '').toLowerCase();
+      var error = String(data.error || '').trim();
+      return /^(rate_limit|rate_limited|too_many_requests)$/.test(code) ||
+        /^(?:error:\s*)?please wait before trying again[.!]?$/i.test(error);
+    },
+    rateLimitMessage: function (form) {
+      return {
+        en: 'Too many requests in a short time. Your details are still here. Please wait before trying again, or contact us by email.',
+        hu: 'Rövid időn belül túl sok kérés érkezett. A beírt adatok megmaradtak. Kérjük, várjon az újabb próbával, vagy írjon nekünk e-mailt.',
+        de: 'Zu viele Anfragen in kurzer Zeit. Ihre Eingaben sind noch da. Bitte warten Sie vor einem erneuten Versuch oder schreiben Sie uns eine E-Mail.'
+      }[language(form)];
+    },
     token: async function (form, endpoint) {
       failures.delete(form);
       try { return await run(form, endpoint); }
