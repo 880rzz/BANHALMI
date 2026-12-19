@@ -874,11 +874,19 @@
         var key = lang.indexOf('hu') === 0? 'hu': lang.indexOf('de') === 0? 'de': 'en';
         return (copy[type] && copy[type][key]) || copy[type].en;
       }
+      function openMailFallback() {
+        // Explicit visitor action only; do not put submitted data in a mailto URL.
+        var link = document.createElement('a');
+        link.href = 'mailto:hello@norbertbanhalmi.com';
+        link.textContent = { en:'Email BANHALMI', de:'E-Mail an BANHALMI', hu:'E-mail a BANHALMI-nak' }[formLanguage()];
+        return link;
+      }
       function showNote(text, isError, state) {
         setSubmitBusy(false);
         if (note) {
           note.hidden = false;
           note.textContent = text || message('success');
+          if (isError) note.append(' ', openMailFallback());
           note.dataset.state = state || (isError ? 'error' : 'success');
           note.style.color = isError? '#8a2f18': 'var(--gold-deep)';
           note.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
