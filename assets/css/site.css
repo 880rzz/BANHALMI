@@ -9444,14 +9444,31 @@ html body.monthly-photography > main.ro-shell > .monthly-quote-workbench{
 }
 
 
-/* Homepage services: two 45-degree bevels and one continuous paper field. */
-html body :is(main,#main)[data-homepage-redesign] > #services{
+/* Light editorial surfaces share a continuous 45-degree paper field.
+   Dark heroes, navigation, controls and inset cards keep their own surface. */
+:root{
   --bn-services-paper-cuts:linear-gradient(135deg,transparent 11%,rgb(30 55 84 / .035) 11% 22%,transparent 22% 43%,rgb(30 55 84 / .028) 43% 59%,transparent 59% 79%,rgb(173 145 87 / .042) 79% 90%,transparent 90%);
+}
+html body :is(main,#main):not([data-surface="dark"],[data-bn-hero-edition]){
+  background-image:var(--bn-services-paper-cuts);
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:100% 100%;
+}
+html body :is(main,#main) > section:is([data-surface="white"],[data-surface="soft"],.section-band:not([data-surface])):where(:not([data-bn-hero-edition],.hero-visual-only,.cta-band,.artist-cta,.trust-proof,.section-dark,.dark-band,.event-hero--dark)),
+html body :is(main,#main) :is(.service-reading-fold__body,.event-reading-fold__body,.quote-deep-details,.quote-calculator-disclosure) > section:is([data-surface="white"],[data-surface="soft"]):where(:not([data-bn-hero-edition],.hero-visual-only,.cta-band,.artist-cta,.trust-proof,.section-dark,.dark-band,.event-hero--dark)){
+  background-image:var(--bn-section-diagonal,var(--bn-diagonal-paper-fold)),var(--bn-services-paper-cuts);
+  background-repeat:no-repeat;
+  background-position:var(--bn-diagonal-placement),center;
+  background-size:var(--bn-diagonal-size),100% 100%;
+}
+html body :is(main,#main)[data-homepage-redesign] > #services{
   background-image:var(--bn-section-diagonal),var(--bn-services-paper-cuts),var(--bn-diagonal-paper);
   background-repeat:no-repeat;
   background-position:var(--bn-diagonal-placement),center,center;
   background-size:var(--bn-diagonal-size),100% 100%,100% 100%;
 }
+/* The bevel belongs only to the five homepage service cards. */
 html body :is(main,#main)[data-homepage-redesign] > #services .cards > .card{
   --bn-service-card-cut:clamp(12px,1.8vw,25px);
   border-radius:0;
@@ -9463,6 +9480,9 @@ html body :is(main,#main)[data-homepage-redesign] > #services .cards > .card:foc
   outline-offset:-6px;
 }
 @media (forced-colors:active),print{
+  html body :is(main,#main):not([data-surface="dark"],[data-bn-hero-edition]),
+  html body :is(main,#main) > section:is([data-surface="white"],[data-surface="soft"],.section-band:not([data-surface])):where(:not([data-bn-hero-edition],.hero-visual-only,.cta-band,.artist-cta,.trust-proof,.section-dark,.dark-band,.event-hero--dark)),
+  html body :is(main,#main) :is(.service-reading-fold__body,.event-reading-fold__body,.quote-deep-details,.quote-calculator-disclosure) > section:is([data-surface="white"],[data-surface="soft"]):where(:not([data-bn-hero-edition],.hero-visual-only,.cta-band,.artist-cta,.trust-proof,.section-dark,.dark-band,.event-hero--dark)),
   html body :is(main,#main)[data-homepage-redesign] > #services{background-image:none;}
   html body :is(main,#main)[data-homepage-redesign] > #services .cards > .card{
     border-color:CanvasText;
