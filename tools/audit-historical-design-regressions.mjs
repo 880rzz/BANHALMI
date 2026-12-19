@@ -13,7 +13,7 @@ const legacyRuntime=fs.readFileSync('js/main.js','utf8');
 const fluid=fs.readFileSync('assets/css/site.css','utf8').split('/* BANHALMI-CANONICAL-FLUID-COMPONENTS-20261016 */')[1]||'';
 const menuCore=fs.readFileSync('assets/js/mega-menu.js','utf8');
 const newNavCSS=fs.readFileSync('assets/css/site.css','utf8');
-const menuHarmony=newNavCSS.split('/* NAVIGATION-SINGLE-COLUMN-V32: the one responsive overlay authority. */')[1]?.split('/* NAVIGATION-SINGLE-COLUMN-V32:END */')[0]||'';
+const menuHarmony=newNavCSS.split('/* NAVIGATION-SINGLE-COLUMN-V33: the one responsive overlay authority. */')[1]?.split('/* NAVIGATION-SINGLE-COLUMN-V33:END */')[0]||'';
 const must=(ok,msg)=>{if(!ok)failures.push(msg)};
 
 must(Number(authority.pageMaxPx)===1280,'BANHALMI canonical standard canvas must remain 1280px');
@@ -44,7 +44,7 @@ must(Number(authority.layout?.footer?.tabletGapPx)===14,'BANHALMI tablet footer 
 must(authority.navigation?.activeState==='text-only','BANHALMI active navigation must remain text-only');
 must(authority.navigation?.activeFill==='none'&&authority.navigation?.activeBorder==='none'&&authority.navigation?.activeBoxShadow==='none','BANHALMI active navigation may not regain box styling');
 const mega=authority.navigation?.megaMenu||{};
-must(mega.contractVersion==='v32','BANHALMI mega-menu authority must remain v32');
+must(mega.contractVersion==='v33','BANHALMI mega-menu authority must remain v33');
 must(Number(mega.panelMaxPx)===576 && mega.desktopColumns===1 && mega.mobileColumns===1,'BANHALMI navigation must remain one constrained column at all widths');
 must(mega.desktopOverlayBelowHeader===true&&mega.mobileStartsBelowHeader===true,'BANHALMI menu must stay below the real header');
 must(mega.duplicateBrandIntroHidden===true&&mega.duplicateTailHidden===true,'BANHALMI duplicate menu branding/tail must remain suppressed');
@@ -100,7 +100,7 @@ must(!menuCore.includes("document.createElement('script')"),'mega-menu runtime m
 must(!menuCore.includes('mega-menu-harmony-v31.css'),'separate v31 menu stylesheet loader returned');
 must(mega.singleStageRuntime===true&&mega.nestedLoaderAllowed===false,'design authority must lock single-stage mega-menu runtime');
 must(menuHarmony && menuHarmony.includes('grid-template-columns:minmax(0,1fr)') && !menuHarmony.includes('repeat(2') && !menuHarmony.includes('repeat(3'),'active navigation must have only one responsive column');
-must(menuHarmony.includes('inset:var(--header-h,72px) 0 auto 0') && menuHarmony.includes('inset:var(--header-h,64px) 0 0 0'),'navigation must begin below the header on every viewport');
+must(menuHarmony.includes('inset:var(--header-h,72px) 0 0 0'),'navigation must begin below the header on every viewport');
 must(menuHarmony.includes('.bn-mega-group:not([open]) .bn-mega-submenu{display:none}') && menuHarmony.includes('overflow-y:auto'),'collapsed groups are hidden and expanded content remains scrollable');
 must(!/hero-signature-|bn-mega-intro|bn-mega-tail|PHOTOGRAPHY FOR CLEAR COMMUNICATION/.test(menuHarmony),'navigation must not contain duplicate hero or branding');
 must(menuCore.includes("open(!document.body.classList.contains('bn-mega-open'),e.detail===0)"),'mega-menu pointer/keyboard modality guard missing');
@@ -109,4 +109,4 @@ must(!audit.includes('pageMaxPx=1200'),'stale 1200px canvas may not return to ex
 must(!audit.includes('pageMaxPx=1500'),'stale 1500px canvas may not return to exhaustive audit');
 
 if(failures.length){console.error(`BANHALMI historical design regression guard failed (${failures.length}):`);for(const f of failures)console.error(`- ${f}`);process.exit(1)}
-console.log('BANHALMI historical design regression guard passed: canonical canvases, V43 unified responsive footer authority, single-column v32 navigation, 1440/1920/2560/4K pixel gates and overflow protections are locked.');
+console.log('BANHALMI historical design regression guard passed: canonical canvases, V43 unified responsive footer authority, single-column v33 navigation, 1440/1920/2560/4K pixel gates and overflow protections are locked.');

@@ -292,7 +292,7 @@
       "focusStyle": "visible-outline",
       "pointerAutofocus": false,
       "pricingTreatment": "gold-text",
-      "contractVersion": "v32",
+      "contractVersion": "v33",
       "desktopOverlayBelowHeader": true,
       "desktopColumns": 1,
       "desktopMaxHeightPx": null,
@@ -306,9 +306,9 @@
       "mobileDescriptionsHidden": false,
       "mobileDescriptionTreatment": "brief-in-expanded-group",
       "mobileShortViewportOverflow": "collapsed-fit-expanded-scroll",
-      "mobileSectionSpacingCompact": false,
+      "mobileSectionSpacingCompact": true,
       "mobileTextOnly": true,
-      "desktopFullViewport": false,
+      "desktopFullViewport": true,
       "mobileBottomSafetyPx": 0,
       "firstPointerActivationMustOpen": true,
       "mobileBackgroundFillsViewport": true,
@@ -318,9 +318,9 @@
       "parserDiscoveredOnHome": true,
       "reference": "Single-column customer navigation with localized submenus",
       "mobileColumns": 1,
-      "collapsedDirectActions": [
-        "contact"
-      ],
+      "collapsedDirectActions": [],
+      "contactGroupChildCount": 4,
+      "decorativeSealOnlyWhenCollapsed": true,
       "pricingGroupChildCount": 2,
       "exclusiveExpandedGroups": true
     }
