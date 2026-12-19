@@ -727,6 +727,8 @@
   });
 
   document.querySelectorAll("[data-contact-form]").forEach(function (form) {
+    // The monthly workbook owns its payload, validation and receipt handler.
+    if (form.hasAttribute("data-monthly-plan")) return;
     var submissionPending = false;
     var fieldsCopy = { en:'Please check the required fields before sending.', de:'Bitte prüfen Sie die Pflichtfelder vor dem Senden.', hu:'Kérjük, küldés előtt ellenőrizze a kötelező mezőket.' };
     function formLanguage() {

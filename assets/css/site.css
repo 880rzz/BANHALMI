@@ -7997,6 +7997,14 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   --bn-paper-edge:#dfe4eb;
   --bn-panel-gap:clamp(20px,2.7vw,38px);
   --bn-panel-inset:clamp(20px,2.85vw,40px);
+  --bn-ink-cadence:url("/assets/img/brand/navy-ink/cadence.svg");
+  --bn-ink-parallax:url("/assets/img/brand/navy-ink/parallax.svg");
+  --bn-ink-frame:url("/assets/img/brand/navy-ink/frame.svg");
+  --bn-ink-arc:url("/assets/img/brand/navy-ink/arc.svg");
+  --bn-ink-fold:url("/assets/img/brand/navy-ink/fold.svg");
+  --bn-ink-ledger:url("/assets/img/brand/navy-ink/ledger.svg");
+  --bn-ink-confluence:url("/assets/img/brand/navy-ink/confluence.svg");
+  --bn-ink-calibration:url("/assets/img/brand/navy-ink/calibration.svg");
   --bn-card-etch:url("/assets/img/brand/editorial-card-contour.svg?v=quiet-paper-v1");
   --bn-card-border:#d8dfe8;
   --bn-card-border-cool:#d2dbe8;
@@ -8185,7 +8193,7 @@ html body main :where(.prose,.structural-prose,.about-longform,.section-head,.ca
    geometry, touch targets, consent controls or legal/contact links. */
 html body .site-footer{
   background-color:#202530;
-  background-image:var(--bn-card-etch),linear-gradient(126deg,#101d31 8%,#15243a 62%,#20334c 100%);
+  background-image:var(--bn-ink-confluence),linear-gradient(126deg,#101d31 8%,#15243a 62%,#20334c 100%);
   background-repeat:no-repeat;
   background-position:right top,center;
   background-size:clamp(155px,26vw,420px) auto,100% 100%;
@@ -8197,7 +8205,7 @@ html body .site-footer .footer-grid > details.footer-accordion{
 }
 html body .site-footer .banhalmi-ecosystem{
   background-color:#252a33;
-  background-image:linear-gradient(130deg,#18283e,#20334c);
+  background:var(--bn-ink-arc) right top / min(45%,270px) auto no-repeat,linear-gradient(130deg,#18283e,#20334c);
   border-color:#4b4850;
 }
 @media (forced-colors:active){
@@ -8359,13 +8367,23 @@ html body main :is(.quote-decision-guide,.category-card):not([data-surface="dark
   --bn-panel-navy-text:#f2f5fa;
   --bn-panel-navy-secondary:#e0e8f2;
 }
+/* Low-opacity contour drawings follow the purpose of each navy surface.
+   Alternate placement/contour in card collections; keep the gradient under both. */
+html body main :is(.archive-card,.trust-card){--bn-panel-ink:var(--bn-ink-ledger);}
+html body main :is(.quote-price-card,.plan-paths > div){--bn-panel-ink:var(--bn-ink-calibration);}
+html body main .ro-card.ro-notes{--bn-panel-ink:var(--bn-ink-parallax);}
+html body main .contact-urgent-block{--bn-panel-ink:var(--bn-ink-confluence);}
+html body main :is(.fp-choice,.cards > .card,.archive-card,.trust-card,.quote-price-card,.plan-paths > div):nth-child(4n+2){--bn-panel-ink:var(--bn-ink-arc);}
+html body main :is(.fp-choice,.cards > .card,.archive-card,.trust-card,.quote-price-card,.plan-paths > div):nth-child(4n+3){--bn-panel-ink:var(--bn-ink-fold);}
+html body main :is(.fp-choice,.cards > .card,.archive-card,.trust-card,.quote-price-card,.plan-paths > div):nth-child(4n+4){--bn-panel-ink:var(--bn-ink-cadence);}
+html body main :is(.fp-choice,.cards > .card,.archive-card,.trust-card,.quote-price-card):nth-child(4n+5){--bn-panel-ink:var(--bn-ink-confluence);}
 html body :is(main,#main) :is(.archive-cards > .archive-card,.quote-price-card,
   .plan-paths > div,.ro-card.ro-notes,.contact-urgent-block,.trust-card,
   [data-homepage-redesign] .fp-choice, [data-homepage-redesign] #services .cards > .card){
   background-color:var(--bn-panel-navy);
-  background-image:var(--bn-card-etch),var(--bn-panel-navy-sheen);
+  background-image:var(--bn-panel-ink,var(--bn-ink-frame)),var(--bn-panel-navy-sheen);
   background-position:right top,center;
-  background-size:min(40%,170px) auto,100% 100%;
+  background-size:min(74%,272px) auto,100% 100%;
   background-repeat:no-repeat;
   border-color:#536b84;
   color:var(--bn-panel-navy-text);
@@ -8771,8 +8789,9 @@ html body :is(main,#main) [data-bn-hero-edition] :is(.btn-ghost,.btn-secondary):
 html body main [data-quote-next-steps]{
   --bn-prose-action-ink:#e7eef9;
   background-color:#102037;
-  background-image:var(--bn-hero-navy);
-  background-position:center;
+  background-image:var(--bn-ink-confluence),var(--bn-hero-navy);
+  background-position:right top,center;
+  background-size:min(58%,480px) auto,100% 100%;
   background-repeat:no-repeat;
   color:#f4f6fb;
 }
@@ -8803,10 +8822,11 @@ html body main .quote-calculator-disclosure[open] > section[data-surface="soft"]
 html body :is(main,#main) .smart-quote-layout [data-smart-quote] > .quote-step:nth-child(even of .quote-step) > h3:first-child,
 html body main .smart-quote-layout .pricing-logic-card > summary,
 html body.monthly-photography :is(main,#main).ro-shell :is(.ro-card-main,.ro-notes,[aria-labelledby="plan-enquiry"]) > h2:first-child{
-  --bn-heading-bg:linear-gradient(112deg,#15263c,#233b55);
+  --bn-chapter-gradient:linear-gradient(112deg,#15263c,#233b55);
+  --bn-heading-bg:var(--bn-chapter-gradient);
   --bn-heading-clip:border-box;
   --bn-heading-fill:currentColor;
-  background:linear-gradient(112deg,#15263c,#233b55);
+  background:var(--bn-chapter-ink,var(--bn-ink-cadence)) right center / min(58%,245px) auto no-repeat,var(--bn-chapter-gradient);
   color:#f4f6fb;
   -webkit-text-fill-color:currentColor;
   border-radius:8px;
@@ -8824,7 +8844,7 @@ html body.monthly-photography > main.ro-shell{
 html body.monthly-photography .ro-shell .plan-details > summary{
   padding:.56rem .82rem;
   border-radius:8px;
-  background:linear-gradient(112deg,#15263c,#233b55);
+  background:var(--bn-chapter-ink,var(--bn-ink-ledger)) right center / min(58%,245px) auto no-repeat,linear-gradient(112deg,#15263c,#233b55);
   color:#f4f6fb;
 }
 html body main [data-quote-next-steps]{padding-block:clamp(23px,3.3vw,48px);}
@@ -8836,7 +8856,7 @@ html body main:has(> .quote-deep-details) > .quote-deep-details:last-child{
 }
 html body main > .quote-deep-details:last-child > summary{
   color:#f4f6fb;
-  background-color:#142439;
+  background:var(--bn-ink-fold) right center / min(50%,280px) auto no-repeat,linear-gradient(112deg,#142439,#233b55);
   -webkit-text-fill-color:currentColor;
   padding-inline-start:var(--bn-page-gutter,16px);
 }
@@ -8858,7 +8878,8 @@ html body main .contact-location-list .location-card-linkable{
 }
 html body main .contact-location-list .location-card-linkable:nth-child(odd){
   --bn-prose-action-ink:#e7eef9;
-  background:#192d46 var(--bn-hero-navy);
+  background:var(--bn-location-ink,var(--bn-ink-frame)) right top / min(64%,250px) auto no-repeat,var(--bn-hero-navy);
+  background-color:#192d46;
   border-color:#425874;
   border-block-start-color:var(--bn-editorial-rule);
 }
@@ -9275,7 +9296,8 @@ html body.monthly-photography .plan-running-total{
   padding:.65rem clamp(14px,2.4vw,27px);
   margin-block-end:clamp(14px,2.2vw,24px);
   min-block-size:48px;
-  background:#172a42;
+  background:var(--bn-ink-calibration) right center / min(45%,220px) auto no-repeat,linear-gradient(110deg,#14243b,#25415f);
+  background-color:#172a42;
   color:#f4f6fb;
   border:1px solid #495d76;
   border-inline-start:2px solid #a68b51;
@@ -9299,5 +9321,35 @@ html body.monthly-photography [data-monthly-plan] :is(input,select,textarea,butt
     background:Canvas;
     color:CanvasText;
     border-color:CanvasText;
+  }
+}
+
+/* Each chapter gets its own drawing, rather than a single repeating texture. */
+html body.monthly-photography .ro-card.ro-notes{--bn-chapter-ink:var(--bn-ink-arc);}
+html body.monthly-photography .ro-card[aria-labelledby="plan-enquiry"]{--bn-chapter-ink:var(--bn-ink-frame);}
+html body.monthly-photography .ro-card.plan-details:nth-of-type(2){--bn-chapter-ink:var(--bn-ink-fold);}
+html body main .smart-quote-layout .pricing-logic-card{--bn-chapter-ink:var(--bn-ink-ledger);}
+html body main .smart-quote-layout .quote-step:nth-child(4n of .quote-step){--bn-chapter-ink:var(--bn-ink-parallax);}
+html body main .smart-quote-layout .quote-step:nth-child(6n of .quote-step){--bn-chapter-ink:var(--bn-ink-arc);}
+html body main .contact-location-list .location-card-linkable:nth-child(3n){--bn-location-ink:var(--bn-ink-parallax);}
+html body main :is(.cta-band,.artist-cta,.dark-band,.section-dark,.trust-proof):not([data-bn-hero-edition]){
+  background-image:var(--bn-band-ink,var(--bn-ink-ledger)),var(--bn-hero-navy);
+  background-repeat:no-repeat;
+  background-position:right top,center;
+  background-size:min(63%,490px) auto,100% 100%;
+}
+html body main .artist-cta{--bn-band-ink:var(--bn-ink-fold);}
+html body main .trust-proof{--bn-band-ink:var(--bn-ink-calibration);}
+html body main .section-dark{--bn-band-ink:var(--bn-ink-frame);}
+@media (forced-colors:active),print{
+  html body main :is([data-quote-next-steps],.contact-location-list .location-card-linkable:nth-child(odd),.cta-band,.artist-cta,.dark-band,.section-dark,.trust-proof):not([data-bn-hero-edition]),
+  html body main > .quote-deep-details:last-child > summary,
+  html body.monthly-photography .ro-shell .plan-details > summary,
+  html body.monthly-photography .plan-running-total,
+  html body.monthly-photography :is(main,#main).ro-shell :is(.ro-card-main,.ro-notes,[aria-labelledby="plan-enquiry"]) > h2:first-child,
+  html body :is(main,#main) .smart-quote-layout [data-smart-quote] > .quote-step:nth-child(even of .quote-step) > h3:first-child,
+  html body main .smart-quote-layout .pricing-logic-card > summary{
+    --bn-heading-bg:none;
+    background-image:none;
   }
 }

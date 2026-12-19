@@ -98,7 +98,7 @@ for (const [plan,quote] of routes) for (const width of [820,1024]) {
     expect(new Set(geometry.panels).size).toBe(2);
     for (const card of ['.ro-card-main','.ro-notes']) {
       const layers = await page.locator(card).first().evaluate(node=>getComputedStyle(node).backgroundImage);
-      expect(layers).toMatch(/editorial-card-contour\.svg/);
+      expect(layers).toMatch(card === '.ro-notes' ? /navy-ink\/parallax\.svg/ : /editorial-card-contour\.svg/);
       expect(layers).toMatch(/linear-gradient/);
     }
     const asset = await page.request.get('/assets/img/brand/editorial-card-contour.svg');
@@ -188,5 +188,50 @@ for (const [plan] of routes) for (const width of [320,390,1440]) {
     await submit.click();
     expect(attempts).toBe(0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
+
+for (const [plan, quote] of routes) for (const width of [320, 390, 820, 1440]) {
+  test('localized full footer and navy art: '+plan+' '+width, async ({page}) => {
+    await page.setViewportSize({width,height:900});
+    await page.goto(plan);
+    const footer=page.locator('body > footer.site-footer');
+    await expect(footer).toHaveCount(1);
+    await expect(page.locator('.ro-footer')).toHaveCount(0);
+    await expect(footer.locator('.footer-wko-profile img')).toBeVisible();
+    await expect(footer.locator('.footer-amcham-profile')).toHaveAttribute('href','https://amcham.at/members-list/');
+    await expect(footer.locator('.footer-location')).toHaveCount(3);
+    const disclosure=footer.locator('details.footer-accordion').first();
+    await expect(disclosure).toHaveJSProperty('open',width>=721);
+    if(width<721){
+      await disclosure.locator('summary').click();
+      await expect(disclosure).toHaveJSProperty('open',true);
+    }
+    await expect(disclosure.locator('a[href="'+quote+'"]')).toBeVisible();
+    const consent = page.locator('.cookie');
+    if(await consent.isVisible()) await consent.locator('[data-decline]').click();
+    await footer.locator('[data-cookie-settings]').click();
+    await expect(consent).toBeVisible();
+    await consent.locator('[data-decline]').click();
+    const draws=[
+      ['.plan-running-total','calibration'],
+      ['.ro-card-main > h2','cadence'],
+      ['.ro-notes','parallax'],
+      ['.ro-notes > h2','arc'],
+      ['details.plan-details:nth-of-type(1) > summary','ledger'],
+      ['details.plan-details:nth-of-type(2) > summary','fold'],
+      ['[aria-labelledby="plan-enquiry"] > h2','frame'],
+      ['body > .site-footer','confluence'],
+    ];
+    for (const [sel, motif] of draws) {
+      const css=await page.locator(sel).evaluate(el=>getComputedStyle(el).backgroundImage);
+      expect(css).toContain('/navy-ink/'+motif+'.svg');
+      expect(css).toContain('linear-gradient');
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+    await page.emulateMedia({forcedColors:'active'});
+    await expect(footer).toHaveCSS('background-image','none');
+    await expect(page.locator('.plan-running-total')).toHaveCSS('background-image','none');
+    await expect(page.locator('[aria-labelledby="plan-enquiry"] > h2')).toHaveCSS('background-image','none');
   });
 }
