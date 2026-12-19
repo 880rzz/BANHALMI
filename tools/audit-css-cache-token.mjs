@@ -24,10 +24,10 @@ for(const file of files){
 console.log('Canonical CSS source audit passed: one site.css, '+files.length+' HTML pages with one versioned CSS link each.');
 
 // Homepage service names are owned by the service section, not the brand hero.
-// Verify each service card is linked and the CSS still protects intact phrases.
+// The service cards are the only article-level owner map on each homepage.
 const css=fs.readFileSync('assets/css/site.css','utf8');
-if(!/\.eyebrow\[data-service-owner-links\]\s*>\s*a\s*\{\s*white-space:\s*nowrap\s*;\s*\}/.test(css))
-  throw Error('Legacy phrase-integrity rule unexpectedly removed');
+if(css.includes('data-service-owner-links'))
+  throw Error('Retired quick-link strip CSS remains in the canonical sheet');
 if(!css.includes('GLOBAL-TEXT-LINK-ARROW-V2-20261101'))
   throw Error('External-link arrow nowrap authority missing');
 if(!css.includes(':is(.more,.partner-name):has(> .banhalmi-link-arrow)')||!css.includes('white-space:nowrap'))

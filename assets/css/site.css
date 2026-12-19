@@ -6977,20 +6977,6 @@ html body main .hero-copy-only h1,
 html body main[data-homepage-redesign] .hero-copy-only h1{
   max-width:min(100%,22ch);
 }
-html body main .eyebrow[data-service-owner-links],
-html body main .hero-copy-only .eyebrow[data-service-owner-links]{
-  max-width:none;
-  white-space:normal;
-}
-/* Each localized service label is one semantic phrase; wrap only between links. */
-html body main .eyebrow[data-service-owner-links] > a{
-  white-space:nowrap;
-}
-@media (min-width:1100px){
-  html body main .eyebrow[data-service-owner-links]{
-    white-space:nowrap;
-  }
-}
 html body main .service-grid .card p,
 html body main .contact-routing .card p,
 html body main .cards .card p,
@@ -9101,10 +9087,6 @@ html body main[data-homepage-redesign="stage76"] > .home-hero-service-band > .wr
 }
 html body main[data-homepage-redesign="stage76"] .home-hero-service-band p{
   margin-block:0;
-  color:inherit;
-}
-html body main[data-homepage-redesign="stage76"] .home-hero-service-band [data-service-owner-links],
-html body main[data-homepage-redesign="stage76"] .home-hero-service-band [data-service-owner-links] > a{
   color:inherit;
 }
 html body main[data-homepage-redesign="stage76"] .home-hero-service-band a[href]{

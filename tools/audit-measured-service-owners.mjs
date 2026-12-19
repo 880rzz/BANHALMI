@@ -7,12 +7,13 @@ const read=p=>fs.readFileSync(p,'utf8');
 const clean=s=>s.replace(/<[^>]+>/g,'').replaceAll('&amp;','&');
 for(const [locale,home] of [['en','index.html'],['hu','hu/index.html'],['de','de-at/index.html']]){
  const html=read(home);
- const links=html.match(/<p class="eyebrow" data-service-owner-links="20261015">([\s\S]*?)<\/p>/)?.[1];
- assert.ok(links,`${home}: early service links missing`);
- assert.equal((links.match(/<a\b/g)||[]).length,4);
- assert.ok(clean(links).length<=100,`${home}: service navigator must remain a compact eyebrow, not tracked prose`);
+ const block=html.match(/<section id="services"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+ assert.ok(block,`${home}: service cards missing`);
+ assert.doesNotMatch(html,/<p[^>]+data-service-owner-links\b/,`${home}: repeated quick links must stay removed`);
+ const links=[...block.matchAll(/<a class="card reveal" href="([^"]+)"><h3>/g)].map(m=>m[1]);
+ assert.equal(links.length,4);
  for(const owner of routing.owners){
-  const route=owner.routes[locale];assert.ok(links.includes(`href="${route}"`),`${home}: missing ${owner.service}`);
+  const route=owner.routes[locale];assert.ok(links.includes(route),`${home}: missing ${owner.service}`);
   const target=read(route.slice(1)+'index.html');
   assert.ok(target.includes(`href="https://www.banhalmiphotography.com${route}" rel="canonical"`));
   const scripts=[...target.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
@@ -31,4 +32,4 @@ for(const [locale,home] of [['en','index.html'],['hu','hu/index.html'],['de','de
  }
 }
 assert.ok(read('llms.txt').includes('https://www.banhalmiphotography.com/service-owner-routing.json'));
-console.log('Measured service-owner audit PASS: localized early links, live targets, self-canonicals, six explicit H1/headline pairs and nine Service alias sets.');
+console.log('Measured service-owner audit PASS: localized service-card links, live targets, self-canonicals, six explicit H1/headline pairs and nine Service alias sets.');
