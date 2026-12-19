@@ -212,11 +212,58 @@ const marker='<!-- BEGIN generated public reference catalog -->';
 const end='<!-- END generated public reference catalog -->';
 const localeDate=(d,lang)=>new Intl.DateTimeFormat(lang,{timeZone:'UTC',year:'numeric',...(d.length>=7?{month:'short'}:{}),...(d.length===10?{day:'numeric'}:{})}).format(new Date((d.length===4?d+'-01-01':d.length===7?d+'-01':d)+'T00:00:00Z'));
 const curatedAlb=new Map(read('event-portfolio-index.json').hasPart.map(x=>[identity(normalize(x.url)),x.url]));
+const storyByUrl=new Map();
+const ownedImages=new Map(read('data/image-catalog.json').dataFeedElement
+ .map(x=>x.item||x).filter(x=>typeof x.contentUrl==='string').map(x=>[x.contentUrl,x]));
+for(const row of read('data/reference-story-overlays.json')){
+ const url=normalize(row.url);
+ if(!url||storyByUrl.has(identity(url))||!items.some(candidate=>identity(candidate.url)===identity(url))||
+    !Array.isArray(row.story)||row.story.length!==3||!row.story.every(x=>typeof x==='string'&&x.length>130))throw Error('Invalid public reference story: '+row.url);
+ const published=row.publishedPhoto;
+ const path=published?.path || (row.asset&&'/assets/img/events/gallery/'+row.asset+'.webp');
+ const creditEvidence=published&&pr.evidence.find(x=>x.id===published.evidenceId);
+ if(published&&(!creditEvidence||normalize(creditEvidence.articleUrl)!==url||
+   creditEvidence.photographer!=='Bánhalmi Norbert'||!creditEvidence.photoCredits?.some(x=>x.scope==='Lead photograph only')||
+   !/^https:\/\/rolunk\.at\/wp-content\/uploads\//.test(published.originalPhoto)||!published.rights))
+    throw Error('Published cover lacks exact credit or source: '+row.url);
+ const image=published||(path&&ownedImages.get(base+path));
+ if(path&&(!image||!fs.existsSync(path.slice(1))||!image.width||!image.height||
+   (!published&&image.copyrightHolder?.name!=='Bánhalmi Norbert')||!image.creditText))throw Error('Unverified gallery image: '+path);
+ storyByUrl.set(identity(url),{...row,path,image});
+}
+const coverByAlbum=new Map();
+for(const cover of read('data/flickr-reference-covers.json')){
+ const url=normalize(cover.albumUrl), key=url&&identity(url);
+ if(!key||!curatedAlb.has(key)||coverByAlbum.has(key)||
+    !/^https:\/\/www\.flickr\.com\/photos\/vipach\/\d+\/$/.test(cover.photoUrl)||
+    !/^\/assets\/img\/events\/reference-covers\/flickr-album-\d+\.webp$/.test(cover.image)||
+    !fs.existsSync(cover.image.slice(1))||!cover.width||!cover.height||!cover.credit)throw Error('Invalid Flickr fallback: '+cover.albumUrl);
+ coverByAlbum.set(key,cover);
+}
+function albumCoverMarkup(cover,i,title){
+ const tag=['Flickr album cover','Titelbild des Flickr-Albums','A Flickr-album borítóképe'][i];
+ const credit=['Album credit','Fotocredit des Albums','Az album fotós kreditje'][i];
+ return '<figure class="event-reference-story-figure" data-flickr-cover-fallback><img src="'+escape(cover.image)+'" width="'+cover.width+'" height="'+cover.height+'" loading="lazy" decoding="async" alt="'+escape(tag+' · '+title)+'"><figcaption>'+escape(credit)+': '+escape(cover.credit)+' · <a href="'+escape(cover.photoUrl)+'" rel="noopener noreferrer" target="_blank">'+escape(tag)+'</a></figcaption></figure>';
+}
+function renderStory(r,i){
+ const story=storyByUrl.get(identity(r.url));
+ if(!story)return '';
+ const coverCaption=[
+  'Photograph from the referenced event','Foto von der dokumentierten Veranstaltung','Fotó a hivatkozott eseményről'
+ ][i];
+ const caption=story.publishedPhoto?[
+ 'Lead photograph published by Rólunk.at','Aufmacherfoto im Originalbeitrag von Rólunk.at','A Rólunk.at cikkében megjelent nyitókép'
+ ][i]:coverCaption;
+ const alt={en:'Event documented by BANHALMI Photography', 'de-AT':'Von BANHALMI Photography dokumentierte Veranstaltung','hu-HU':'A BANHALMI Photography által dokumentált esemény'};
+ const quote=story.image?'<figure class="event-reference-story-figure"><img src="'+escape(story.path)+'" width="'+story.image.width+'" height="'+story.image.height+'" loading="lazy" decoding="async" alt="'+escape((story.title||r.title)+' · '+alt[languages[i]])+'"><figcaption>'+escape(caption)+' · '+escape(story.image.creditText)+'</figcaption></figure>':'';
+ return quote+'<p class="event-reference-story">'+escape(story.story[i])+'</p>';
+}
 function makeRow(r,i){
+ const story=storyByUrl.get(identity(r.url));
  const l=labels[i], c=copy[i], description=[types[r.kind][i],r.publisher].filter(Boolean).join(' · ');
  const dateLabel=r.date?escape(r.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>':escape(l.label);
  const featuredAnchor=r.slug||(curatedAlb.has(identity(r.url))?'reference-album-'+identity(r.url).split(':').at(1):'');
- return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'><a class="public-reference-name" href="'+escape(featuredAnchor?'#'+featuredAnchor:r.url)+'"'+(featuredAnchor?'':' rel="noopener noreferrer" target="_blank"')+'>'+escape(r.title)+'</a><div class="event-reference-meta">'+escape(description)+' · '+dateLabel+'</div>'+(r.credit?'<div class="event-reference-credit">'+escape(c.photo)+': '+escape(r.credit)+'</div>':'')+'</li>';
+ return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'><a class="public-reference-name" href="'+escape(featuredAnchor?'#'+featuredAnchor:r.url)+'"'+(featuredAnchor?'':' rel="noopener noreferrer" target="_blank"')+'>'+escape(story?.title||r.title)+'</a><div class="event-reference-meta">'+escape(description)+' · '+dateLabel+'</div>'+(r.credit?'<div class="event-reference-credit">'+escape(c.photo)+': '+escape(r.credit)+'</div>':'')+renderStory(r,i)+'</li>';
 }
 for(const [i,path] of paths.entries()){
  const file=path.slice(1)+'index.html';
@@ -228,6 +275,25 @@ for(const [i,path] of paths.entries()){
   if(!src.includes(before))throw Error(file+' lacks curated album '+link);
   src=src.replace(before,before.replace('<li class','<li id="'+anchor+'" class'));
  }
+ const albumStart=src.indexOf('id="curated-event-albums"'), albumEnd=src.indexOf('</section>',albumStart);
+ if(albumStart<0||albumEnd<0)throw Error('Missing themed album section '+file);
+ const oldAlbums=src.slice(albumStart,albumEnd);
+ const bareAlbums=oldAlbums.replace(/<figure class="event-reference-story-figure" data-flickr-cover-fallback>[\s\S]*?<\/figure>/g,'')
+  .replace(/<div class="reference-theme">(<h3[^>]*>[^<]+<\/h3><ul[^>]*>[\s\S]*?<\/ul>)<\/div>/g,'$1');
+ const illustrated=bareAlbums.replace(/(<li[^>]* id="reference-album-(\d+)"[^>]*>)(<p><a[^>]*>)([^<]+)(<\/a>)/g,(match,li,album,start,title,stop)=>{
+  const key='flickr-album:'+album;
+  const cover=coverByAlbum.get(key);
+  if(!cover)return match;
+  const plain=title.replaceAll('&amp;','&').replaceAll('&quot;','"');
+  return li+albumCoverMarkup(cover,i,plain)+start+title+stop;
+ });
+ let groups=0;
+ const themes=illustrated.replace(/(<h3[^>]*>[^<]+<\/h3><ul[^>]*>[\s\S]*?<\/ul>)/g,(_,group)=>{
+  groups++;
+  return '<div class="reference-theme">'+group+'</div>';
+ });
+ if(groups!==4)throw Error('Expected four distinct reference themes: '+file);
+ src=src.slice(0,albumStart)+themes+src.slice(albumEnd);
  const l=labels[i], c=copy[i];
  const dated=items.filter(x=>x.date), undated=items.filter(x=>!x.date);
  const years=[...new Set(dated.map(x=>x.date.slice(0,4)))];
