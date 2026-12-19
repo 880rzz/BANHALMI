@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="430" viewBox="0 0 840 430">
+<g opacity=".24">
 <path fill="#e7e5df" d="M607 0H840V430H347L549 228 464 143z"/>
 <path fill="#dfE3e9" d="M771 0H840V430H501L684 247 604 167z"/>
 <path fill="#fafafa" d="M755 280H840V430H605z"/>
@@ -8,5 +9,6 @@
   <path d="M737 340h53l-11 11h-53z" fill="#a08047" opacity=".085"/>
   <path d="M529 404l56-56m82-104-32-32" fill="none" stroke="#a08047" stroke-width="1" stroke-opacity=".50" vector-effect="non-scaling-stroke"/>
   <path d="M650 247h13m9 0h10" fill="none" stroke="#a08047" stroke-width="1" stroke-opacity=".58" vector-effect="non-scaling-stroke"/>
+</g>
 </g>
 </svg>

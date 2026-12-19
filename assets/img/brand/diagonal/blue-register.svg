@@ -1,12 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="430" viewBox="0 0 840 430">
-<path fill="#253f60" d="M476 0H840V430H516L668 278 454 64z"/>
-<path fill="#365472" d="M661 0H840V430H649L784 295 585 96z"/>
-<path fill="#7894af" opacity=".27" d="M782 0H840V342L623 125 748 0z"/>
-<path fill="#142a43" d="M761 290H840V430H621z"/>
-<path fill="none" stroke="#bb9e61" stroke-opacity=".64" d="M520 0 744 224H840"/>
-<g id="gold-accents">
-  <path d="M743 250h58l-11 11h-36z" fill="#c4a46a" opacity=".085"/>
-  <path d="M565 18l70 70m90 104 33 33h38" fill="none" stroke="#c4a46a" stroke-width="1" stroke-opacity=".50" vector-effect="non-scaling-stroke"/>
-  <path d="M750 238h16m12 0h13" fill="none" stroke="#c4a46a" stroke-width="1" stroke-opacity=".58" vector-effect="non-scaling-stroke"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" preserveAspectRatio="none">
+<path fill="#9ab9d4" fill-opacity=".027" d="M0 225 225 0h101L0 326z"/>
+<path fill="#a5c1d9" fill-opacity=".046" d="M98 430 528 0h127L225 430z"/>
+<path fill="#6f9bc1" fill-opacity=".056" d="M473 430 840 63v168L641 430z"/>
+<path fill="none" stroke="#a9c5df" stroke-opacity=".105" vector-effect="non-scaling-stroke" d="M0 273 273 0M162 430 592 0M553 430 840 143"/>
+<g id="gold-accents" fill="none" stroke="#cfb580" stroke-opacity=".21">
+  <path vector-effect="non-scaling-stroke" d="M91 183l55-55m173 137 55-55m282 118 51-51"/>
+  <path vector-effect="non-scaling-stroke" d="M140 123h11m-5-5v10m555 270h12m-6-5v10"/>
 </g>
 </svg>
