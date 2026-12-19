@@ -91,7 +91,7 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
         '/de-at/':['/de-at/anfrage/','/de-at/fotografie-monatskontingent/']
       };
     const references={'/':'/event-references/','/hu/':'/hu/rendezvenyreferenciak/','/de-at/':'/de-at/eventreferenzen/'};
-    for(const [group,count] of [['services',4],['prices',2],['work',3],['journal',5],['about',4]]){
+    for(const [group,count] of [['services',4],['prices',2],['work',2],['journal',5],['about',5]]){
       const chapter=overlay.locator('[data-menu-group="'+group+'"]');
       await chapter.locator('summary').press('Enter');
       const described=await chapter.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{
@@ -106,8 +106,11 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
         if(shown.join('|')!==expected.join('|') || (await Promise.all(expected.map(href=>overlay.locator('a[href="'+href+'"]').count()))).some(n=>n!==1))
           failures.push(`${width}px ${pathname}: Prices must show exactly one of each localized quote route`);
       }
-      if(group==='work' && await chapter.locator('a[href="'+references[pathname]+'"]:visible').count()!==1)
-        failures.push(`${width}px ${pathname}: localized partner references missing from Work menu`);
+      if(group==='about'){
+        const destination='a[href="'+references[pathname]+'"]';
+        if(await chapter.locator(destination+':visible').count()!==1 || await overlay.locator(destination).count()!==1)
+          failures.push(`${width}px ${pathname}: localized partner references must appear once under About`);
+      }
     }
     await menuPage.keyboard.press('Escape');
     if(!await overlay.isHidden() || !await trigger.evaluate(el=>document.activeElement===el))

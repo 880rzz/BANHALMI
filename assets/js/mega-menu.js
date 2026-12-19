@@ -88,10 +88,10 @@ function build(initialOpen){
   var groups=[
     menuGroup(t.servicesTitle,'services',t.services,compact.services),
     menuGroup(pricing.title,'prices',pricing.links,compact.pricing),
-    menuGroup(t.workTitle,'work',[t.primary[0],t.primary[1],t.primary[3]],[compact.work[0],compact.work[1],compact.work[3]]),
+    menuGroup(t.workTitle,'work',t.primary.slice(0,2),compact.work.slice(0,2)),
     menuGroup(t.journalTitle,'journal',t.journal,compact.journal),
-    menuGroup(about[l],'about',[t.support[0],t.primary[2],t.support[1],t.support[3]],
-      [compact.support[0],compact.work[2],compact.support[1],compact.support[3]])
+    menuGroup(about[l],'about',[t.support[0],t.primary[3],t.primary[2],t.support[1],t.support[3]],
+      [compact.support[0],compact.work[3],compact.work[2],compact.support[1],compact.support[3]])
   ];
   var contact=makeLink(t.support[2],'bn-mega-row bn-mega-direct');
   contact.dataset.menuDirect='contact';
