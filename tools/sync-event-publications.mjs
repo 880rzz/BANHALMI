@@ -7,7 +7,7 @@ const save=(path,text)=>{
 const load=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const records=load('external-photography-evidence.json').records;
 const rows=load('data/event-publications-source.json').map(row=>{
-  const source=records.find(item=>item.id===row.evidence);
+  const source=row.publicationKind==='portfolio'?{eventArchive:row.album}:records.find(item=>item.id===row.evidence);
   if(!source || (source.eventDate&&row.date!==source.eventDate)) throw Error('Unmatched evidence: '+row.slug);
   return {...row,source};
 }).sort((a,b)=>b.date.localeCompare(a.date)||a.slug.localeCompare(b.slug));
@@ -17,9 +17,9 @@ const sitePages=['/event-photography/','/de-at/eventfotografie/','/hu/rendezveny
 const locale=['en','de-AT','hu-HU'];
 const city={en:'Vienna','de-AT':'Wien','hu-HU':'Bécs'};
 const meta=[
- { nav:'On this page',film:'Event film',title:'Published event references',intro:'See how we photograph business, diplomatic and community events in Vienna. Each story links to the original post and to a matching public photo album when available.',original:'Original post',album:'Flickr album',other:'More galleries and references',source:'Programme and date',credit:'Photo credit',boundary:'A publication or photo credit confirms the work shown here, not an endorsement or an official appointment.' },
- { nav:'Auf dieser Seite',film:'Eventfilm',title:'Veröffentlichte Eventreferenzen',intro:'So begleiten wir Wirtschaftsveranstaltungen, diplomatische Anlässe und Gemeindeveranstaltungen in Wien. Zu jeder Geschichte gibt es den Originalbeitrag und, wenn vorhanden, das passende öffentliche Fotoalbum.',original:'Originalbeitrag',album:'Flickr-Album',other:'Weitere Galerien und Referenzen',source:'Programm und Datum',credit:'Fotocredit',boundary:'Ein Beitrag oder Fotocredit belegt die hier gezeigte Arbeit, keine Empfehlung oder offizielle Beauftragung.' },
- { nav:'Ezen az oldalon',film:'Rendezvényfilm',title:'Megjelent rendezvényreferenciák',intro:'Így fotózunk üzleti, diplomáciai és közösségi eseményeket Bécsben. Minden történethez ott az eredeti poszt és, ahol van ilyen, az esemény nyilvános fotóalbuma.',original:'Eredeti poszt',album:'Flickr-album',other:'További galériák és referenciák',source:'Program és dátum',credit:'Fotós kredit',boundary:'A megjelenés vagy a fotós kredit az itt bemutatott munkát igazolja, nem jelent ajánlást vagy hivatalos kinevezést.' }
+ { nav:'On this page',film:'Event film',title:'Published event references',intro:'See how we photograph business, diplomatic and cultural events, primarily in Vienna and also in Budapest. See the original posts, photo credits and available albums.',original:'Original post',official:'Organizer gallery',album:'Flickr album',other:'More galleries and references',source:'Programme and date',credit:'Photo credit',boundary:'A publication or photo credit confirms the work shown here, not an endorsement or an official appointment. VIPACH and BANHALMI Photography are separate entities.' },
+ { nav:'Auf dieser Seite',film:'Eventfilm',title:'Veröffentlichte Eventreferenzen',intro:'So begleiten wir Wirtschaftsveranstaltungen, diplomatische und kulturelle Anlässe vor allem in Wien und auch in Budapest. Hier finden Sie Originalbeiträge, Fotocredits und verfügbare Alben.',original:'Originalbeitrag',official:'Galerie des Veranstalters',album:'Flickr-Album',other:'Weitere Galerien und Referenzen',source:'Programm und Datum',credit:'Fotocredit',boundary:'Ein Beitrag oder Fotocredit belegt die hier gezeigte Arbeit, keine Empfehlung oder offizielle Beauftragung. VIPACH und BANHALMI Photography sind getrennte Entitäten.' },
+ { nav:'Ezen az oldalon',film:'Rendezvényfilm',title:'Megjelent rendezvényreferenciák',intro:'Így fotózunk üzleti, diplomáciai és kulturális eseményeket, elsősorban Bécsben, valamint Budapesten. Itt találja az eredeti posztokat, a fotós krediteket és az elérhető albumokat.',original:'Eredeti poszt',official:'A szervező galériája',album:'Flickr-album',other:'További galériák és referenciák',source:'Program és dátum',credit:'Fotós kredit',boundary:'A megjelenés vagy a fotós kredit az itt bemutatott munkát igazolja, nem jelent ajánlást vagy hivatalos kinevezést. A VIPACH és a BANHALMI Photography két külön entitás.' }
 ];
 const languageList=a=>a.map((text,i)=>({'@value':text,'@language':locale[i]}));
 if(new Set(rows.map(x=>x.slug)).size!==rows.length)throw Error('Duplicate event publication key');
@@ -29,7 +29,7 @@ for(const row of rows){
   if(new URL(url).protocol!=='https:')throw Error('Non-HTTPS event-publication URL');
  }
 }
-const citations=row=>[row.source.url,...(row.dateSource?[row.dateSource]:[])];
+const citations=row=>[row.source.url,row.dateSource,row.source.organizerGallery].filter(Boolean);
 const graph={
  '@context':'https://schema.org','@type':'ItemList','@id':id,url:id,name:languageList(meta.map(x=>x.title)),
  itemListOrder:'https://schema.org/ItemListOrderDescending',numberOfItems:rows.length,
@@ -38,9 +38,9 @@ const graph={
    '@type':'CreativeWork','@id':id+'#'+row.slug,
    name:languageList(row.name),description:languageList(row.description),
    temporalCoverage:row.date,creditText:row.credit,
-   ...(row.city===false?{}:{contentLocation:{'@type':'City',name:'Vienna',containedInPlace:{'@type':'Country',name:'Austria'}}}),
+   ...(row.city===false?{}:{contentLocation:{'@type':'City',name:row.cityName||'Vienna',containedInPlace:{'@type':'Country',name:row.countryName||'Austria'}}}),
    citation:citations(row),
-   subjectOf:[{'@type':'SocialMediaPosting',url:row.source.url,publisher:{'@type':row.publisherType||'Organization',name:row.source.publisherOrSubject},...(row.source.publicationDate?{datePublished:row.source.publicationDate}:{})}, ...(row.source.eventArchive||row.album?[{'@type':'ImageGallery',url:row.album||row.source.eventArchive}]:[])]
+   subjectOf:[...(row.source.url?[{'@type':'SocialMediaPosting',url:row.source.url,publisher:{'@type':row.publisherType||'Organization',name:row.source.publisherOrSubject},...(row.source.publicationDate?{datePublished:row.source.publicationDate}:{})}]:[]), ...(row.source.eventArchive||row.album?[{'@type':'ImageGallery',url:row.album||row.source.eventArchive}]:[])]
  }}))
 };
 const write=(p,x)=>save(p,JSON.stringify(x,null,2)+'\n');
@@ -55,8 +55,8 @@ for(let i=0;i<sitePages.length;i++){
  const formatDate=date=>new Intl.DateTimeFormat(l,{...(date.length===10?{day:'numeric'}:{}),month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(date.length===10?date:date+'-01'));
  const nav='<nav class="event-page-index" aria-label="'+escape(m.nav)+'"><div class="wrap"><a href="#event-film">'+escape(m.film)+'</a><a href="#event-references">'+escape(m.title)+'</a></div></nav>';
  const entries=rows.map(row=>{
-   const label=row.source.url.includes('linkedin')?'LinkedIn':'Facebook';
-   return '<li><article id="published-'+row.slug+'"><p class="event-reference-meta"><time datetime="'+row.date+'">'+escape(formatDate(row.date))+'</time><span>'+escape([row.city===false?'':city[l],row.type[i]].filter(Boolean).join(' · '))+'</span></p><h3>'+escape(row.name[i])+'</h3><p>'+escape(row.description[i])+'</p><p class="event-reference-credit">'+escape(m.credit)+': <strong>'+escape(row.credit)+'</strong></p><div class="event-reference-sources">'+link(row.source.url,m.original+' · '+label)+(row.album||row.source.eventArchive?link(row.album||row.source.eventArchive,m.album):'')+(row.dateSource?link(row.dateSource,m.source):'')+'</div></article></li>';
+   const label=row.source.url?.includes('linkedin')?'LinkedIn':'Facebook';
+   return '<li><article id="'+escape(row.anchor||('published-'+row.slug))+'"><p class="event-reference-meta"><time datetime="'+row.date+'">'+escape(formatDate(row.date))+'</time><span>'+escape([row.city===false?'':(row.cityName||city[l]),row.type[i]].filter(Boolean).join(' · '))+'</span></p><h3>'+escape(row.name[i])+'</h3><p>'+escape(row.description[i])+'</p><p class="event-reference-credit">'+escape(m.credit)+': <strong>'+escape(row.credit)+'</strong></p><div class="event-reference-sources">'+(row.source.url?link(row.source.url,m.original+' · '+label):'')+(row.album||row.source.eventArchive?link(row.album||row.source.eventArchive,m.album):'')+(row.dateSource?link(row.dateSource,m.source):'')+(row.source.organizerGallery?link(row.source.organizerGallery,m.official):'')+'</div></article></li>';
  }).join('');
  const section='<section class="section-band event-publication-section" data-surface="soft" id="event-references" aria-labelledby="event-references-title"><div class="wrap"><div class="section-head"><h2 id="event-references-title">'+escape(m.title)+'</h2><p>'+escape(m.intro)+'</p></div><ol class="event-publication-timeline" role="list" reversed>'+entries+'</ol><p class="event-reference-credit">'+escape(m.boundary)+'</p></div></section>';
  const markerStart='<!-- EVENT-PAGE-INDEX:START -->', markerEnd='<!-- EVENT-PAGE-INDEX:END -->';
@@ -91,7 +91,7 @@ for(let i=0;i<sitePages.length;i++){
  else {if(!html.includes('</head>'))throw Error('Missing head');html=html.replace('</head>',between('','EVENT-PUBLICATION-SCHEMA',script)+'</head>');}
  save(path,html);
 }
-const machine='- Published event references: [chronological publication index]('+id+') lists event dates, original LinkedIn or Facebook publications, photo credits and matching Flickr albums where confirmed. Vienna examples are linked from '+sitePages.map(route=>base+route+'#event-references').join(', ')+'. Publication and photo attribution do not establish endorsement or official appointment.';
+const machine='- Published event references: [chronological publication index]('+id+') lists event dates, original LinkedIn or Facebook publications, photo credits and matching Flickr albums where confirmed. Vienna-first examples and selected Budapest coverage are linked from '+sitePages.map(route=>base+route+'#event-references').join(', ')+'. Publication and photo attribution do not establish endorsement or official appointment.';
 for(const path of ['llms.txt','llms-full.txt','ai.txt']){
  let data=fs.readFileSync(path,'utf8');
  if(data.includes('- Published event references: ')) data=data.replace(/^- Published event references: .+$/m,machine);

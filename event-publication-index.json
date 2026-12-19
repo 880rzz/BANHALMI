@@ -18,7 +18,7 @@
     }
   ],
   "itemListOrder": "https://schema.org/ItemListOrderDescending",
-  "numberOfItems": 11,
+  "numberOfItems": 12,
   "subjectOf": [
     {
       "@type": "WebPage",
@@ -146,7 +146,8 @@
           }
         },
         "citation": [
-          "https://www.linkedin.com/posts/retail-battlegroundblack-friday-discount-ugcPost-7533255901676486656-7tHA/"
+          "https://www.linkedin.com/posts/retail-battlegroundblack-friday-discount-ugcPost-7533255901676486656-7tHA/",
+          "https://amcham.at/galleries/registered-amcham-talks-business-breakfast-november/"
         ],
         "subjectOf": [
           {
@@ -362,6 +363,59 @@
       "position": 6,
       "item": {
         "@type": "CreativeWork",
+        "@id": "https://www.banhalmiphotography.com/event-publication-index.json#peter-bence-mvm-dome",
+        "name": [
+          {
+            "@value": "Péter Bence at the MVM Dome",
+            "@language": "en"
+          },
+          {
+            "@value": "Péter Bence im MVM Dome",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "Péter Bence az MVM Dome-ban",
+            "@language": "hu-HU"
+          }
+        ],
+        "description": [
+          {
+            "@value": "A concert photo story from the MVM Dome in Budapest, where Péter Bence performed at the grand piano.",
+            "@language": "en"
+          },
+          {
+            "@value": "Eine Konzertreportage aus dem Budapester MVM Dome mit Péter Bence am Flügel.",
+            "@language": "de-AT"
+          },
+          {
+            "@value": "Fotóriport a budapesti MVM Dome-ból, ahol Péter Bence hangversenyzongorán játszott.",
+            "@language": "hu-HU"
+          }
+        ],
+        "temporalCoverage": "2026-10-10",
+        "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+        "contentLocation": {
+          "@type": "City",
+          "name": "Budapest",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Hungary"
+          }
+        },
+        "citation": [],
+        "subjectOf": [
+          {
+            "@type": "ImageGallery",
+            "url": "https://www.flickr.com/photos/vipach/albums/72177720336086811"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "CreativeWork",
         "@id": "https://www.banhalmiphotography.com/event-publication-index.json#amcham-empowerus-launch",
         "name": [
           {
@@ -422,7 +476,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 8,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.banhalmiphotography.com/event-publication-index.json#amcham-cybersecurity-breakfast",
@@ -485,7 +539,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 9,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.banhalmiphotography.com/event-publication-index.json#selectusa-investors-luncheon",
@@ -548,7 +602,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 10,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.banhalmiphotography.com/event-publication-index.json#amcham-power-of-art",
@@ -608,7 +662,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 11,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.banhalmiphotography.com/event-publication-index.json#destination-usa-vienna",
@@ -672,7 +726,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 12,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.banhalmiphotography.com/event-publication-index.json#amcham-future-of-trust-2025",
