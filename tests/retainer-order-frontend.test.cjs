@@ -70,6 +70,20 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
         assert.ok(Math.abs(headingBox.x-overviewBox.x)<=1&&Math.abs(quoteBox.x-overviewBox.x)<=1,lang+' aligned action at '+width);
         assert.ok(overviewBox.height>=44,lang+' overview touch target');
         assert.match(await panel.evaluate(el=>getComputedStyle(el).backgroundImage),/linear-gradient|url\(/);
+        if (width === 390 || width === 1024 || width === 1440) {
+          const cards = page.locator('#services .cards > a.card');
+          assert.equal(await cards.count(),5,lang+' service entry count');
+          for (const card of await cards.all()) {
+            const photo = card.locator('[data-home-service-image] img');
+            assert.equal(await photo.count(),1,lang+' one photo per card');
+            assert.equal(await photo.getAttribute('loading'),'lazy');
+            await photo.scrollIntoViewIfNeeded();
+            await photo.evaluate(img => img.decode());
+            const [frame, image] = await Promise.all([card.boundingBox(),photo.boundingBox()]);
+            assert.ok(image.width > 0 && image.x >= frame.x && image.x+image.width <= frame.x+frame.width+1,lang+' image fits card at '+width);
+          }
+          await page.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
+        }
         await page.locator('.menu-btn').first().click({timeout:3000});
         const destinations = await page.locator('#bn-mega-menu a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
         assert.ok(!destinations.some(href=>legacyPaths.has(href)),lang+' navigation');
