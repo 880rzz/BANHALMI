@@ -73,6 +73,20 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
         if (width === 390 || width === 1024 || width === 1440) {
           const cards = page.locator('#services .cards > a.card');
           assert.equal(await cards.count(),5,lang+' service entry count');
+          const surface = await page.locator('#services').evaluate(el=>getComputedStyle(el).backgroundImage);
+          assert.match(surface,/135deg/,lang+' diagonal paper field');
+          for (const card of await cards.all()) {
+            const shape = await card.evaluate(el=>({
+              parent:getComputedStyle(el).clipPath,
+              parentColor:getComputedStyle(el).backgroundColor,
+              parentImage:getComputedStyle(el).backgroundImage,
+              hiddenCopy:[...el.querySelectorAll('p strong')].some(node=>getComputedStyle(node).display==='none')
+            }));
+            assert.match(shape.parent,/^polygon\(/,lang+' diagonal corners');
+            assert.notEqual(shape.parentColor,'rgba(0, 0, 0, 0)',lang+' accessible painted background behind the card copy');
+            assert.notEqual(shape.parentImage,'none',lang+' navy artwork is preserved');
+            assert.equal(shape.hiddenCopy,false,lang+' emphasized copy stays visible');
+          }
           for (const card of await cards.all()) {
             const photo = card.locator('[data-home-service-image] img');
             assert.equal(await photo.count(),1,lang+' one photo per card');
