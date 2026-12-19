@@ -8865,13 +8865,27 @@ html body main.partner-reference-page .event-reference-site-hero :is(h1,.lead) {
 }
 html body main.partner-reference-page .event-reference-site-hero .lead {max-inline-size:59ch;}
 html body main.partner-reference-page .event-reference-site-hero .eyebrow {color:#edd89c;}
-html body main.partner-reference-page .event-reference-site-hero a {
+html body main.partner-reference-page .event-reference-site-hero .btn {
   margin-block-start:18px;
   min-block-size:44px;
   color:#f5f2ea;
   border-color:#c8ab68;
 }
-html body main.partner-reference-page .event-reference-site-hero a:hover {color:#edd89c;}
+html body main.partner-reference-page .event-reference-site-hero .btn-ghost {
+  margin-inline-end:12px;
+  background:#182b44;
+  background-image:var(--bn-action-dark-trace,none);
+  border:1px solid #c8ab68;
+}
+html body main.partner-reference-page .event-reference-site-hero .btn:hover {color:#edd89c;}
+html body main.partner-reference-page .event-reference-site-hero .btn-ghost:hover {
+  background:#284660;
+  background-image:var(--bn-action-dark-trace,none);
+}
+html body main.partner-reference-page .event-reference-site-hero .btn:focus-visible {
+  outline:2px solid #edd89c;
+  outline-offset:3px;
+}
 html body main.partner-reference-page .event-publication-section {
   background-image:var(--bn-diagonal-paper-mount),var(--bn-services-paper-cuts);
 }
