@@ -285,8 +285,8 @@ for(const row of read('data/reference-story-overlays.json')){
    !Array.isArray(commons.alts)||commons.alts.length!==3||!commons.alts.every(a=>typeof a==='string'&&a.length>20)))
     throw Error('Commons reference lacks exact source, credit or license: '+row.url);
  const team=row.teamPhoto;
- if(team&&(url!=='https://ungarball.at/'||team.path!=='/assets/img/events/reference-covers/st-stephens-ball-2026-source.webp'||
-   team.originalPhoto!=='https://www.flickr.com/photos/vipach/55098172992/in/album-72177720332071419'||
+ if(team&&(url!=='https://ungarball.at/'||team.path!=='/assets/img/events/reference-covers/flickr-cover-55098179077.webp'||
+   team.originalPhoto!=='https://www.flickr.com/photos/vipach/55098179077/in/album-72177720332071419'||
    !selectedByUrl.get(url)?.sources.includes('https://www.flickr.com/photos/vipach/albums/72177720332071419/')||
    !Array.isArray(team.alts)||team.alts.length!==3||!team.alts.every(a=>typeof a==='string'&&a.length>20)))
     throw Error('Team photo lacks verified album provenance: '+row.url);
@@ -334,9 +334,8 @@ function renderNemanjaSources(i){
   ['The Recursive · LinkedIn','https://www.linkedin.com/posts/nemanjalazendic_strong-banking-sector-can-still-leave-a-financing-activity-7503011271332773888-kuQv']
  ];
  const list=records=>'<ul>'+records.map(([t,u,n])=>'<li><a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(t)+'</a>'+(n?' <small>'+escape(n[i])+'</small>':'')+'</li>').join('')+'</ul>';
- const cover='/assets/img/events/reference-covers/amcham-empowerus-launch.jpg';
- const album='https://www.flickr.com/photos/vipach/albums/72177720335921052/';
- return '<section class="section event-publication-section portrait-source-guide" id="nemanja-lazendic-references" aria-labelledby="nemanja-references-title"><div class="container wrap"><h2 id="nemanja-references-title">'+escape(h)+'</h2><p>'+escape(intro)+'</p><h3>'+escape(['Press coverage','Presseberichte','Sajtómegjelenések'][i])+'</h3>'+list(articles)+'<h3>'+escape(['Original LinkedIn posts','Originalbeiträge auf LinkedIn','Eredeti LinkedIn-posztok'][i])+'</h3>'+list(social)+'<figure class="event-reference-story-figure"><img src="'+cover+'" width="499" height="333" loading="lazy" decoding="async" alt="EmpowerUs / MentorUs, Vienna"><figcaption>EmpowerUs / MentorUs · Vikó Speier, Norbert Bánhalmi / BANHALMI Photography · <a href="'+album+'" target="_blank" rel="noopener noreferrer">Flickr</a></figcaption></figure></div></section>';
+ const cover=coverByAlbum.get('flickr-album:72177720335921052');
+ return '<section class="section event-publication-section portrait-source-guide" id="nemanja-lazendic-references" aria-labelledby="nemanja-references-title"><div class="container wrap"><h2 id="nemanja-references-title">'+escape(h)+'</h2><p>'+escape(intro)+'</p><h3>'+escape(['Press coverage','Presseberichte','Sajtómegjelenések'][i])+'</h3>'+list(articles)+'<h3>'+escape(['Original LinkedIn posts','Originalbeiträge auf LinkedIn','Eredeti LinkedIn-posztok'][i])+'</h3>'+list(social)+albumCoverMarkup(cover,i,'EmpowerUs / MentorUs, Vienna')+'</div></section>';
 }
 function renderPortraitSources(i){
  const canon='https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg';
@@ -414,7 +413,10 @@ function makeRow(r,i){
  const directPost=r.date?.startsWith('2026')&&featuredAnchor&&/^(www\.)?linkedin\.com$/.test(new URL(r.url).hostname)
   ?'<p class="public-reference-direct-post"><a href="'+escape(r.url)+'" rel="noopener noreferrer" target="_blank">'+escape(['Original LinkedIn post','Originalbeitrag auf LinkedIn','Eredeti LinkedIn-poszt'][i])+'</a></p>':'';
 
- const sameEventCover=r.url.includes('7467929437817462784')?albumCoverMarkup(coverByAlbum.get('flickr-album:72177720333954919'),i,['May business breakfast only','Nur das Business Breakfast im Mai','Csak a májusi üzleti reggeli'][i]):'';
+ const linkedAlbumSlug=r.url.includes('7534142063668326401')?'amcham-retail-battleground':r.url.includes('7440776079557939200')?'amcham-power-of-art':r.url.includes('7511696380088700929')||r.url.includes('report.at/markt/amerikanische-handelskammer-start-von-talente-programm')?'amcham-empowerus-launch':'';
+ const linkedAlbum=featured.find(x=>x.slug===linkedAlbumSlug);
+ const verifiedRelated=linkedAlbum?.cover?.albumCover?{image:linkedAlbum.cover.url,photoUrl:linkedAlbum.cover.source,width:linkedAlbum.cover.width,height:linkedAlbum.cover.height,credit:linkedAlbum.cover.credit}:null;
+ const sameEventCover=verifiedRelated?albumCoverMarkup(verifiedRelated,i,linkedAlbum.name[i]):r.url.includes('7467929437817462784')?albumCoverMarkup(coverByAlbum.get('flickr-album:72177720333954919'),i,['May business breakfast only','Nur das Business Breakfast im Mai','Csak a májusi üzleti reggeli'][i]):'';
  const contextLinks=selectedByUrl.get(r.url)?.spotlight?'':(selectedByUrl.get(r.url)?.sources||[]).map(u=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(u.includes('flickr.com')?l.gallery:l.context)+'</a>').join(' ');
  return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'><a class="public-reference-name" href="'+escape(featuredAnchor?'#'+featuredAnchor:r.url)+'"'+(featuredAnchor?'':' rel="noopener noreferrer" target="_blank"')+'>'+escape(selectedByUrl.get(r.url)?.titles[i]||reviewByUrl.get(r.url)?.titles[i]||story?.title||r.title)+'</a><div class="event-reference-meta">'+escape(description)+' · '+dateLabel+'</div>'+(r.credit?'<div class="event-reference-credit">'+escape(c.photo)+': '+escape(r.credit)+'</div>':'')+(selectedByUrl.get(r.url)?.spotlight?'':renderStory(r,i))+sameEventCover+(contextLinks?'<p class="event-reference-sources">'+contextLinks+'</p>':'')+directPost+'</li>';
 }

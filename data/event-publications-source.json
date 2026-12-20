@@ -19,13 +19,20 @@
       "Firmenfeier",
       "Céges ünnepség"
     ],
-    "album": "https://www.flickr.com/photos/vipach/albums/72177720337426265",
+    "album": "https://www.flickr.com/photos/vipach/albums/72177720337426265/",
     "cover": {
       "url": "/assets/img/events/reference-covers/golin-ketchum-christmas-2026.jpg",
       "width": 1024,
       "height": 768,
-      "source": "https://www.flickr.com/photos/vipach/albums/72177720337426265",
-      "credit": "BANHALMI Photography"
+      "source": "https://www.flickr.com/photos/vipach/55715853713/",
+      "credit": "BANHALMI Photography",
+      "identifyCover": true,
+      "albumCover": true,
+      "alts": [
+        "Flickr album cover: Golin Ketchum Austria Christmas party",
+        "Flickr-Albumtitelbild: Weihnachtsfeier von Golin Ketchum Austria",
+        "A Flickr-album borítója: A Golin Ketchum Austria karácsonyi estje"
+      ]
     }
   },
   {
@@ -50,12 +57,18 @@
     ],
     "anchor": "linkedin-amcham-austria-retail-battleground-20261127",
     "cover": {
-      "url": "/assets/img/events/gallery/vienna-amcham-breakfast-speaker.webp",
-      "srcset": "/assets/img/events/gallery/vienna-amcham-breakfast-speaker-480w.webp 480w, /assets/img/events/gallery/vienna-amcham-breakfast-speaker-800w.webp 800w, /assets/img/events/gallery/vienna-amcham-breakfast-speaker.webp 1440w",
-      "width": 1440,
-      "height": 1080,
-      "source": "https://www.flickr.com/photos/vipach/55677782267",
-      "credit": "Norbert Bánhalmi / BANHALMI Photography"
+      "url": "/assets/img/events/reference-covers/flickr-cover-55678787326.webp",
+      "width": 900,
+      "height": 675,
+      "source": "https://www.flickr.com/photos/vipach/55678787326/",
+      "credit": "Norbert Bánhalmi / BANHALMI Photography",
+      "identifyCover": true,
+      "albumCover": true,
+      "alts": [
+        "Flickr album cover: AmCham Talks: Retail Battleground",
+        "Flickr-Albumtitelbild: AmCham Talks: Retail Battleground",
+        "A Flickr-album borítója: AmCham Talks: Retail Battleground"
+      ]
     },
     "relatedPosts": [
       {
@@ -73,7 +86,8 @@
           "a WKO szakértője, előadó"
         ]
       ]
-    ]
+    ],
+    "album": "https://www.flickr.com/photos/vipach/albums/72177720337275719/"
   },
   {
     "slug": "freiheit-ungarn-1956",
@@ -103,12 +117,13 @@
       "height": 667,
       "source": "https://www.flickr.com/photos/vipach/55602884716/",
       "credit": "Norbert Bánhalmi / BANHALMI Photography",
+      "identifyCover": true,
+      "albumCover": true,
       "alts": [
-        "A speaker addresses the audience at the 1956 discussion at the Hungarian Embassy",
-        "Ein Redner spricht beim Gespräch über 1956 in der ungarischen Botschaft zum Publikum",
-        "Az 1956-ról szóló beszélgetés egyik előadója a magyar nagykövetségen"
-      ],
-      "identifyCover": true
+        "Flickr album cover: Freiheit – Ungarn – 1956",
+        "Flickr-Albumtitelbild: Freiheit – Ungarn – 1956",
+        "A Flickr-album borítója: Szabadság – Magyarország – 1956"
+      ]
     },
     "people": [
       [
@@ -127,7 +142,8 @@
           "a Habsburg Ottó Alapítvány igazgatója"
         ]
       ]
-    ]
+    ],
+    "album": "https://www.flickr.com/photos/vipach/albums/72177720336279769/"
   },
   {
     "slug": "amcham-empowerus-launch",
@@ -150,11 +166,18 @@
       "Üzleti és közösségi esemény"
     ],
     "cover": {
-      "url": "/assets/img/events/reference-covers/amcham-empowerus-launch.jpg",
-      "width": 499,
-      "height": 333,
-      "source": "https://www.flickr.com/photos/vipach/55563609239",
-      "credit": "Vikó Speier, Norbert Bánhalmi / BANHALMI Photography"
+      "url": "/assets/img/events/reference-covers/flickr-album-72177720335921052.webp",
+      "width": 720,
+      "height": 480,
+      "source": "https://www.flickr.com/photos/vipach/55563552313/",
+      "credit": "Vikó Speier, Norbert Bánhalmi / BANHALMI Photography",
+      "identifyCover": true,
+      "albumCover": true,
+      "alts": [
+        "Flickr album cover: AmCham EmpowerUs: season opening",
+        "Flickr-Albumtitelbild: AmCham EmpowerUs: Saisonauftakt",
+        "A Flickr-album borítója: AmCham EmpowerUs: évadnyitó"
+      ]
     },
     "people": [
       [
@@ -181,7 +204,8 @@
           "a Webster University házigazdája"
         ]
       ]
-    ]
+    ],
+    "album": "https://www.flickr.com/photos/vipach/albums/72177720335921052/"
   },
   {
     "slug": "amcham-cybersecurity-breakfast",
@@ -204,11 +228,18 @@
       "Szakmai beszélgetés"
     ],
     "cover": {
-      "url": "/assets/img/events/reference-covers/amcham-cybersecurity-breakfast.jpg",
-      "width": 499,
-      "height": 333,
-      "source": "https://www.flickr.com/photos/vipach/55537115289",
-      "credit": "Norbert Bánhalmi / BANHALMI Photography"
+      "url": "/assets/img/events/reference-covers/flickr-album-72177720335691211.webp",
+      "width": 720,
+      "height": 480,
+      "source": "https://www.flickr.com/photos/vipach/55537345555/",
+      "credit": "BANHALMI Photography",
+      "identifyCover": true,
+      "albumCover": true,
+      "alts": [
+        "Flickr album cover: AmCham Special Talk: Cybersecurity Breakfast",
+        "Flickr-Albumtitelbild: AmCham Special Talk: Cybersecurity Breakfast",
+        "A Flickr-album borítója: AmCham Special Talk: Cybersecurity Breakfast"
+      ]
     },
     "people": [
       [
@@ -219,7 +250,8 @@
           "vendégelőadó, a Mandiant Intelligence (Google Cloud) vezető elemzőjének helyettese"
         ]
       ]
-    ]
+    ],
+    "album": "https://www.flickr.com/photos/vipach/albums/72177720335691211/"
   },
   {
     "slug": "hungarian-school-centenary",
@@ -248,12 +280,13 @@
       "height": 750,
       "source": "https://www.flickr.com/photos/vipach/55644390694/",
       "credit": "Bánhalmi Norbert / Embassy of Hungary in Vienna",
+      "identifyCover": true,
+      "albumCover": true,
       "alts": [
-        "Ambassador Edit Szilágyiné Bátorfi at the Hungarian School Association centenary",
-        "Botschafterin Edit Szilágyiné Bátorfi beim Jubiläum des Ungarischen Schulvereins",
-        "Szilágyiné Bátorfi Edit nagykövet a Bécsi Magyar Iskolaegyesület centenáriumán"
-      ],
-      "identifyCover": true
+        "Flickr album cover: 100 years of the Hungarian School Association in Vienna",
+        "Flickr-Albumtitelbild: 100 Jahre Ungarischer Schulverein in Wien",
+        "A Flickr-album borítója: Százéves a Bécsi Magyar Iskolaegyesület"
+      ]
     },
     "people": [
       [
@@ -264,7 +297,8 @@
           "Magyarország akkori ausztriai nagykövete"
         ]
       ]
-    ]
+    ],
+    "album": "https://www.flickr.com/photos/vipach/albums/72177720336845983/"
   },
   {
     "slug": "vienna-1956-wreath-laying",
@@ -288,12 +322,18 @@
       "Diplomáciai megemlékezés"
     ],
     "cover": {
-      "url": "/assets/img/events/gallery/vienna-palais-trautson-remembrance.webp",
-      "srcset": "/assets/img/events/gallery/vienna-palais-trautson-remembrance-480w.webp 480w, /assets/img/events/gallery/vienna-palais-trautson-remembrance-800w.webp 800w, /assets/img/events/gallery/vienna-palais-trautson-remembrance.webp 1440w",
-      "width": 1440,
-      "height": 1080,
-      "source": "https://www.flickr.com/photos/vipach/55643546741",
-      "credit": "Norbert Bánhalmi / BANHALMI Photography"
+      "url": "/assets/img/events/reference-covers/flickr-cover-55643687928.webp",
+      "width": 900,
+      "height": 675,
+      "source": "https://www.flickr.com/photos/vipach/55643687928/",
+      "credit": "Norbert Bánhalmi / BANHALMI Photography",
+      "identifyCover": true,
+      "albumCover": true,
+      "alts": [
+        "Flickr album cover: 1956 remembrance: wreath-laying in Vienna",
+        "Flickr-Albumtitelbild: Gedenken an 1956: Kranzniederlegung in Wien",
+        "A Flickr-album borítója: 1956-os megemlékezés: koszorúzás Bécsben"
+      ]
     },
     "people": [
       [
@@ -319,7 +359,8 @@
         "name": "Stadt Wien",
         "credit": ""
       }
-    ]
+    ],
+    "album": "https://www.flickr.com/photos/vipach/albums/72177720336659851/"
   },
   {
     "slug": "amcham-power-of-art",
@@ -343,17 +384,18 @@
       "Kulturális és üzleti esemény"
     ],
     "cover": {
-      "url": "/assets/img/events/reference-covers/amcham-power-of-art-source.webp",
-      "width": 1000,
-      "height": 666,
-      "source": "https://www.linkedin.com/posts/amcham-austria_the-power-of-art-the-cultural-ties-remain-activity-7440773944644853760-Zzn9",
-      "credit": "Norbert Bánhalmi / BANHALMI Photography",
+      "url": "/assets/img/events/reference-covers/flickr-cover-55158452595.webp",
+      "width": 900,
+      "height": 600,
+      "source": "https://www.flickr.com/photos/vipach/55158452595/",
+      "credit": "Vikó Speier / BANHALMI Photography",
+      "identifyCover": true,
+      "albumCover": true,
       "alts": [
-        "Annette Trawnicek and Jonathan Fine in conversation at AmCham Austria",
-        "Annette Trawnicek und Jonathan Fine im Gespräch bei AmCham Austria",
-        "Annette Trawnicek és Jonathan Fine beszélget az AmCham Austria rendezvényén"
-      ],
-      "identifyCover": true
+        "Flickr album cover: AmCham Talks: The Power of Art",
+        "Flickr-Albumtitelbild: AmCham Talks: The Power of Art",
+        "A Flickr-album borítója: AmCham Talks: The Power of Art"
+      ]
     },
     "people": [
       [
@@ -379,7 +421,8 @@
         "name": "Petra Gabriel · LinkedIn",
         "credit": "Norbert Bánhalmi and private photographs"
       }
-    ]
+    ],
+    "album": "https://www.flickr.com/photos/vipach/albums/72177720332654549/"
   },
   {
     "slug": "destination-usa-vienna",
@@ -409,13 +452,14 @@
       "width": 1000,
       "height": 667,
       "source": "https://www.flickr.com/photos/vipach/55063729307/",
-      "credit": "Viko Speier / BANHALMI Photography · U.S. Embassy in Austria",
+      "credit": "Vikó Speier / BANHALMI Photography · U.S. Embassy in Austria",
+      "identifyCover": true,
+      "albumCover": true,
       "alts": [
-        "A speaker at the Vienna Destination USA forum, with U.S. and Austrian flags",
-        "Ein Redner beim Wiener Destination-USA-Forum vor der US-amerikanischen und österreichischen Flagge",
-        "A bécsi Destination USA fórum egyik előadója az amerikai és osztrák zászló előtt"
-      ],
-      "identifyCover": true
+        "Flickr album cover: Destination USA: Smart Investment Strategies",
+        "Flickr-Albumtitelbild: Destination USA: Smart Investment Strategies",
+        "A Flickr-album borítója: Destination USA: Smart Investment Strategies"
+      ]
     },
     "people": [
       [
@@ -450,11 +494,18 @@
       "Üzleti ebéd"
     ],
     "cover": {
-      "url": "/assets/img/events/reference-covers/selectusa-investors-luncheon.jpg",
-      "width": 499,
-      "height": 333,
-      "source": "https://www.flickr.com/photos/vipach/55519954690/in/album-72177720335539057",
-      "credit": "Norbert Bánhalmi / BANHALMI Photography"
+      "url": "/assets/img/events/reference-covers/flickr-cover-55519731044.webp",
+      "width": 900,
+      "height": 600,
+      "source": "https://www.flickr.com/photos/vipach/55519731044/",
+      "credit": "Norbert Bánhalmi / BANHALMI Photography",
+      "identifyCover": true,
+      "albumCover": true,
+      "alts": [
+        "Flickr album cover: SelectUSA Investors Luncheon",
+        "Flickr-Albumtitelbild: SelectUSA Investors Luncheon",
+        "A Flickr-album borítója: SelectUSA Investors Luncheon"
+      ]
     },
     "people": [
       [
@@ -473,7 +524,8 @@
           "Ausztria egyesült államokbeli nagykövete"
         ]
       ]
-    ]
+    ],
+    "album": "https://www.flickr.com/photos/vipach/albums/72177720335539057/"
   },
   {
     "slug": "amcham-future-of-trust-2025",
