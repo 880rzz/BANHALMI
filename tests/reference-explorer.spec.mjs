@@ -74,9 +74,11 @@ for (const [route, service, eventLink] of pages) {
         await expect(film).toContainText('2026-10-28');
         await expect(year(2026).locator('[data-archive-film="'+video+'"]')).toHaveCount(0);
       }
-      const supplement=page.locator('.reference-supplement');
-      await supplement.locator(':scope > summary').click();
-      await fill(supplement).toBe('rgb(20, 39, 64)');
+      await expect(page.locator('.reference-supplement')).toHaveCount(0);
+      await page.goto(route+'#historical-film-archive',{waitUntil:'domcontentloaded'});
+      const filmArchive=catalog.locator('article').filter({has:page.locator('#historical-film-archive')});
+      await expect(filmArchive).toBeFocused();
+      await expect(filmArchive.locator('a[href*="playlist?list="]')).toBeVisible();
       await page.locator('.event-reference-site-hero a[href="#wikipedia-uses"]').click();
       const portraits=page.locator('#wikipedia-uses');
       await expect(portraits).toBeVisible();
@@ -213,9 +215,11 @@ for (const [route, service, eventLink] of pages) {
     await expect(wreath.locator('time[datetime="2026-11-09"]')).toBeVisible();
     await expect(wreath.locator('strong').filter({hasText:'Michael Ludwig'})).toBeVisible();
     await expect(wreath.locator('strong').filter({hasText:'Karácsony'})).toBeVisible();
-    const october=catalog.locator('#public-reference-2026 .reference-work-list > li').filter({has:page.locator('a[href*="pfbid0HsjDoV8ASs1oUX1"]')});
+    const october=catalog.locator('#published-freiheit-ungarn-1956');
     await expect(october.locator('time[datetime="2026-10-20"]')).toBeVisible();
-    await expect(october.locator('#published-vienna-1956-wreath-laying')).toHaveCount(0);
+    await expect(october.locator('a[href*="pfbid02Me9xLb"]')).toHaveCount(1);
+    await expect(catalog.locator('a[href*="pfbid0HsjDoV8ASs1oUX1"]')).toHaveCount(0);
+    await expect(wreath.locator('a[href*="pfbid02Me9xLb"]')).toHaveCount(0);
     await expect(catalog.locator('[data-project-story]')).toHaveCount(9);
     await vienna.locator('.reference-project-story > summary').click();
     await expect(vienna.locator('.reference-project-story')).toContainText('Christian Stocker');
@@ -233,14 +237,15 @@ for (const [route, service, eventLink] of pages) {
   test(`source index and original portrait evidence stay distinct: ${route}`,async({page})=>{
     await page.setViewportSize({width:390,height:900});
     await page.goto(route,{waitUntil:'domcontentloaded'});
-    const nar=page.locator('#reference-source-archive');
-    await expect(nar.locator('details')).toHaveCount(0);
-    await nar.locator(':scope > summary').click();
-    await expect(nar.locator('nav a')).toHaveCount(6);
-    await expect(nar.locator('[data-service-evidence="event-registry"]')).toBeHidden();
-    await nar.locator('a[href="#curated-event-albums"]').click();
-    await expect(nar.locator('#curated-event-albums')).toBeVisible();
-    await expect(nar.locator('#historical-film-archive')).toBeHidden();
+    const catalog=page.locator('#public-reference-catalog');
+    await expect(page.locator('.reference-supplement,.reference-source-index')).toHaveCount(0);
+    await page.goto(route+'#reference-source-archive',{waitUntil:'domcontentloaded'});
+    await expect(catalog.locator('#public-reference-title')).toBeFocused();
+    await page.goto(route+'#reference-album-72177720333284169',{waitUntil:'domcontentloaded'});
+    const balassi=catalog.locator('article').filter({has:page.locator('#reference-album-72177720333284169')});
+    await expect(balassi).toBeFocused();
+    await expect(catalog.locator('#public-reference-2025')).toHaveAttribute('open','');
+    await expect(balassi.locator('a[href*="55225912788"]')).toBeVisible();
     await page.goto(route,{waitUntil:'domcontentloaded'});
     await page.locator('#public-reference-catalog select').selectOption('2025');
     const origin=page.locator('.reference-origin-copy a');
@@ -269,7 +274,8 @@ for (const [route, service, eventLink] of pages) {
     await sports.locator('.reference-project-story > summary').click();
     await expect(sports.locator('.reference-project-story')).toContainText('Guzi');
     await expect(sports.locator('[data-reference-slot="sources"] a[href*="a-katonasport-legjobbjait-dijaztak"]')).toBeVisible();
-    await expect(sports.locator('img')).toHaveCount(0);
+    await expect(sports.locator('figure[data-source-text-excerpt] img')).toHaveAttribute('src','/assets/img/references/media/flickr-military-sports-awards-source-text.webp');
+    await expect(sports.locator('figure[data-source-text-excerpt] figcaption')).toContainText('Halász-Kovács Kevin');
     await page.locator('#public-reference-catalog select').selectOption('2025');
     const montage=page.locator('#public-reference-2025 li').filter({has:page.locator('img[src="/assets/img/references/media/rolunk-as-i-like-it-exhibition-montage.webp"]')});
     await expect(montage.locator('img')).toHaveAttribute('src','/assets/img/references/media/rolunk-as-i-like-it-exhibition-montage.webp');

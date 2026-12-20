@@ -77,6 +77,7 @@ const productionLabels={
 const sourceFilmURL=id=>'https://www.youtube.com/watch?v='+id;
 export function historicalFilmGroups(excludedIds){
  const years=new Map(), seen=new Set(excludedIds);
+ const representative=new Set();
  for(const collection of archiveFilms){
   for(const video of collection.videos){
    if(seen.has(video.id))continue;
@@ -85,14 +86,16 @@ export function historicalFilmGroups(excludedIds){
    const date=validDate(video.eventDate)?video.eventDate:validDate(video.listedDate)?video.listedDate:validDate(video.uploadDate)?video.uploadDate:null;
    const year=date?.slice(0,4)||(/^\d{4}$/.test(collection.period||'')?collection.period:'undated');
    if(!years.has(year))years.set(year,[]);
-   years.get(year).push({collection,video,date});
+   const carriesPlaylist=!representative.has(collection.id);
+   representative.add(collection.id);
+   years.get(year).push({collection,video,date,carriesPlaylist});
   }
  }
  for(const records of years.values())records.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  return years;
 }
 const names=[['Archival films','Archivfilme','Archív filmek'],['Project period','Projektzeitraum','A projekt időszaka']];
-export function renderHistoricalFilm({collection,video:v,date:timelineDate},i,e){
+export function renderHistoricalFilm({collection,video:v,date:timelineDate,carriesPlaylist},i,e){
  const l=labels[i],prefix=['','/de-at','/hu'][i];
  const link=(u,t)=>'<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(t)+'</a>';
    const brand=v.brands.length?v.brands.join(' · '):l.unknown;
@@ -106,13 +109,11 @@ export function renderHistoricalFilm({collection,video:v,date:timelineDate},i,e)
    const meta='<p class="event-reference-meta">'+e(names[0][i])+(eventDate?' · '+eventDate:'')+(date?' · '+date:'')+'</p>'+
     (v.brands.length?'<p><strong>'+e(l.brand)+':</strong> '+e(brand)+'</p>':'')+'<p>'+e(l.uploader+': '+v.uploader)+'</p>';
    const summary='<p class="event-reference-story">'+e(productionLabels[v.production][i])+'</p>';
+   const playlistContext=carriesPlaylist?'<p>'+e(descriptions[collection.id][i])+'</p>':'';
    const details=v.otherCredit?'<details class="reference-publication-links project-story"><summary>'+e(['Project details','Projektdetails','A projekt részletei'][i])+'</summary><p>'+e(l.other+': '+v.otherCredit)+'</p></details>':'';
    const card=renderReferenceCard({variant:'film',media,title:e(v.title),meta,summary,details,label:referenceSourceLabel[i],
-    primary:[link(sourceFilmURL(v.id),['Original video','Originalvideo','Eredeti videó'][i]),link(collection.url,collection.title),p]});
+    primary:[link(sourceFilmURL(v.id),['Original video','Originalvideo','Eredeti videó'][i]),carriesPlaylist?link(collection.url,collection.title):'',p],
+    sources:playlistContext,
+    aliases:carriesPlaylist&&collection.id==='hipstudio'?'<span data-reference-legacy id="historical-film-archive" tabindex="-1"></span><span data-reference-legacy id="historical-film-heading" tabindex="-1"></span>':''});
    return '<li class="historical-film-card" data-archive-film="'+e(v.id)+'"'+(validDate(timelineDate)?' data-timeline-date="'+e(timelineDate)+'"':'')+'>'+card+'</li>';
-}
-export function renderHistoricalFilms(i,e){
- const l=labels[i];
- const links=archiveFilms.map(c=>'<li><a href="'+e(c.url)+'" target="_blank" rel="noopener noreferrer">'+e(c.title)+'</a><p>'+e(descriptions[c.id][i])+'</p></li>').join('');
- return '<section class="section event-publication-section historical-films" id="historical-film-archive" aria-labelledby="historical-film-heading"><div class="wrap"><h2 id="historical-film-heading">'+e(l.heading)+'</h2><p>'+e(l.intro)+'</p><ul>'+links+'</ul></div></section>';
 }

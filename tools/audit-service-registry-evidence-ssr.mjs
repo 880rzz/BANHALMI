@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {referenceEvidenceCard} from './integrated-reference-evidence.mjs';
 import fs from 'node:fs';
 
 const failures = [];
@@ -44,8 +45,8 @@ if (!belvedere || !ste.services.event.externalEvidenceIds.includes(belvedereId))
 } else {
   for (const file of ['event-references/index.html', 'hu/rendezvenyreferenciak/index.html', 'de-at/eventreferenzen/index.html']) {
     const html = fs.readFileSync(file, 'utf8');
-    const reference = html.match(new RegExp(`<li[^>]*data-event-evidence="${belvedereId}"[^>]*>.*?</li>`, 's'))?.[0] || '';
-    if (![belvedere.url, belvedere.eventArchive].every(url => reference.includes(`href="${url}"`))) {
+    const reference = referenceEvidenceCard(html,'data-event-evidence',belvedereId);
+    if (![belvedere.url, belvedere.eventArchive].every(url => (reference.includes(`href="${url}"`)||reference.includes(`href="${url}/"`)))) {
       failures.push(`${file}: Belvedere must pair press and gallery in visible event evidence`);
     }
     const evidenceJson = html.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)?.[1];
@@ -59,7 +60,7 @@ const pressLinks = ["https://www.kisalfold.hu/helyi-kozelet/2026/11/adventi-vasa
 const culturalPairs = [["becsiszelet-leopold-museum-neu-sachlich-202611", "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026"], ["citygalleryvienna-spontan-exhibition-20261115", "https://publicartists.online/event/vipach-151126/", "https://www.flickr.com/photos/vipach/albums/72177720336906215"]];
 for (const file of ['event-references/index.html','hu/rendezvenyreferenciak/index.html','de-at/eventreferenzen/index.html']) {
   const html = fs.readFileSync(file, 'utf8');
-  const snippet = id => html.split(`data-event-evidence="${id}"`)[1]?.split('</li>')[0] || '';
+  const snippet = id => referenceEvidenceCard(html,'data-event-evidence',id);
   const proof = JSON.parse(html.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)[1]).itemListElement;
   const citations = proof.find(item => item.url === belvedere?.url)?.citation || [];
   if (!pressLinks.every(link => snippet(belvedereId).includes(link) && citations.includes(link))) failures.push(`${file}: missing Belvedere source parity`);
@@ -96,11 +97,10 @@ for (const [id, album, date, contextSite] of budapestTeamPortfolio) {
     ['de-at/eventreferenzen/index.html', 'de-AT'],
   ]) {
     const html = fs.readFileSync(file, 'utf8');
-    const section = html.split('id="budapest-institutional-references"')[1]?.split('</section>')[0] || '';
-    const visible = section.split(`data-event-evidence="${id}"`)[1]?.split('</li>')[0] || '';
+    const visible = referenceEvidenceCard(html,'data-event-evidence',id);
     const list = JSON.parse(html.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)[1]).itemListElement;
     const matches = list.filter(entry => entry.url === albumURL);
-    if (!visible.includes('Halász Kevin | BANHALMI Photography') || !visible.includes(albumURL) || !visible.includes(record?.eventContextSource)) failures.push(`${file}: wrong visible Budapest evidence for ${id}`);
+    if (!((/Halász(?:-Kovács)? Kevin/.test(visible))&&visible.includes('BANHALMI Photography')) || !visible.includes(albumURL) || !visible.includes(record?.eventContextSource)) failures.push(`${file}: wrong visible Budapest evidence for ${id}`);
     const item = matches[0]?.item;
     if (matches.length !== 1 || item?.creator?.name !== 'Halász Kevin' || item?.contentLocation?.name !== 'Budapest' || item?.inLanguage !== 'en' || item?.citation !== record?.eventContextSource) failures.push(`${file}: wrong structured Budapest evidence for ${id}`);
   }
@@ -121,15 +121,14 @@ if (viennaPresidential?.url !== viennaPresidentialAlbum || viennaPresidential?.s
 }
 for (const file of ['event-references/index.html', 'de-at/eventreferenzen/index.html', 'hu/rendezvenyreferenciak/index.html']) {
   const page = fs.readFileSync(file, 'utf8');
-  const section = page.split('id="vienna-diplomatic-references"')[1]?.split('</section>')[0] || '';
-  const gallery = section.split(`data-event-evidence="${viennaPresidentialId}"`)[1]?.split('</li>')[0] || '';
+  const gallery = referenceEvidenceCard(page,'data-event-evidence',viennaPresidentialId);
   const proof = JSON.parse(page.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)[1]);
   const matches = proof.itemListElement.filter(entry => entry.url === viennaPresidentialAlbum);
   const item = matches[0]?.item;
   if (!gallery.includes(`href="${viennaPresidentialAlbum}"`) || !/Norbert Bánhalmi|Bánhalmi Norbert/.test(gallery) || gallery.includes('<iframe')) failures.push(`${file}: Vienna evidence is not a visible credited gallery link`);
   if (matches.length !== 1 || item?.['@type'] !== 'CreativeWork' || item?.creator?.['@id'] !== 'https://www.banhalmi.art/#about' ||
       item?.temporalCoverage !== '2026-12-03' || item?.contentLocation?.name !== 'Vienna' ||
-      item?.contentLocation?.containedInPlace?.name !== 'Austria' || !gallery.includes(item?.description)) failures.push(`${file}: Vienna structured proof disagrees with visible evidence`);
+      item?.contentLocation?.containedInPlace?.name !== 'Austria' || !/2026-12-03/.test(gallery) || !gallery.includes('data-reference-slot="details"')) failures.push(`${file}: Vienna structured proof disagrees with visible evidence`);
 }
 for (const doc of ['llms.txt', 'llms-full.txt', 'ai.txt']) {
   const line = fs.readFileSync(doc, 'utf8').split('\n').find(row => row.includes(viennaPresidentialAlbum)) || '';
@@ -148,15 +147,15 @@ const scientific = curated.hasPart.find(x => x.url.endsWith('72177720333274853')
 if (!scientific || scientific.contentLocation || scientific.temporalCoverage) failures.push('MET gallery has no verified date or city');
 for (const file of ['event-references/index.html', 'de-at/eventreferenzen/index.html', 'hu/rendezvenyreferenciak/index.html']) {
   const page = fs.readFileSync(file, 'utf8');
-  const section = page.split('id="curated-event-albums"')[1]?.split('</section>')[0] || '';
-  const diplo = page.split('id="vienna-diplomatic-references"')[1]?.split('</section>')[0] || '';
+  const diplo = referenceEvidenceCard(page,'data-event-evidence',viennaPresidentialId);
   const proof = JSON.parse(page.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)[1]);
   if (!diplo.includes(receptionPress) || proof.itemListElement.find(x => x.url === viennaPresidentialAlbum)?.item?.citation !== receptionPress)
     failures.push(`${file}: reception press-context parity gap`);
-  if (!page.includes('href="/event-portfolio-index.json"') || !section || section.includes('<iframe')) failures.push(`${file}: portfolio index discovery or presentation problem`);
+  if (!page.includes('href="/event-portfolio-index.json"') || /class="reference-supplement\b/.test(page) || !page.includes('id="curated-event-albums"')) failures.push(`${file}: portfolio index discovery or presentation problem`);
   for (const album of curated.hasPart) {
+    const card=referenceEvidenceCard(page,'id','reference-album-'+album.url.split('/').filter(Boolean).at(-1));
     const matches = proof.itemListElement.filter(x => x.url === album.url);
-    if (!section.includes(`href="${album.url}"`) || matches.length !== 1 || matches[0].item?.creditText !== album.creditText ||
+    if (!(card.includes(`href="${album.url}"`)||card.includes(`href="${album.url}/"`)) || matches.length !== 1 || matches[0].item?.creditText !== album.creditText ||
         matches[0].item?.contentLocation?.name !== album.contentLocation?.name) failures.push(`${file}: album evidence mismatch ${album.url}`);
   }
 }

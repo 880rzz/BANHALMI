@@ -1,3 +1,4 @@
+import {referenceEvidenceCard} from './integrated-reference-evidence.mjs';
 import fs from 'node:fs';
 
 const registry = JSON.parse(fs.readFileSync('press-institutional-evidence.json','utf8'));
@@ -62,7 +63,7 @@ const amaped=evidence.find(item=>item.id==='amaped-collegium-hungaricum-1956-202
 const amapedPost='https://www.facebook.com/permalink.php?story_fbid=pfbid0FqThBkyrTS3sxkhAYt3YxoiuzYEYPpRRGU2j22QmcxAVpYVJj6HkWbvrdfNtCQnhl&id=100076361554158';
 const amapedAlbum='https://www.flickr.com/photos/vipach/albums/72177720336267626/';
 requireContract(amaped?.officialPost===amapedPost && amaped?.flickrAlbum===amapedAlbum,'AMAPED photo-credit sources lost');
-requireContract(amaped.eventDate==='2026-10-22' && amaped.photographer==='Bánhalmi Norbert','AMAPED event attribution drift');
+requireContract(amaped.eventDate==='2026-10-21' && amaped.publicationDate==='2026-10-22' && amaped.photographer==='Bánhalmi Norbert','AMAPED event attribution drift');
 requireContract(/do not establish commission.*client.*partnership.*endorsement/i.test(amaped.guardrail),'AMAPED relationship guardrail lost');
 
 const usLi='https://www.linkedin.com/posts/us-embassy-vienna_thank-you-to-everyone-who-joined-activity-7422226435219607553-sk0f';
@@ -72,16 +73,18 @@ const honvedAlbum='https://www.flickr.com/photos/vipach/albums/72177720334092675
 
 for (const page of ['event-references/index.html','hu/rendezvenyreferenciak/index.html','de-at/eventreferenzen/index.html']) {
   const html=fs.readFileSync(page,'utf8');
-  const section=html.match(/<section class="section-band service-evidence-ssr"[\s\S]*?<\/section>/)?.[0]||'';
-  requireContract(section.includes(embassyPost) && section.includes(embassyAlbum),`Embassy sources absent from ${page}`);
-  requireContract(section.includes(embassyReport),`Embassy report post absent from ${page}`);
-  requireContract(section.includes(amapedPost) && section.includes(amapedAlbum),`AMAPED sources absent from ${page}`);
+  const section=html.match(/<section class="public-reference-catalog[^>]*>[\s\S]*?<\/section>/)?.[0]||'';
+  // The documented pfbid aliases resolve to one identical canonical Embassy post.
+  const embassyCard=referenceEvidenceCard(section,'id','published-freiheit-ungarn-1956');
+  requireContract(!section.includes(embassyPost) && embassyCard.includes(embassyReport) && embassyCard.includes(embassyAlbum) &&
+    embassyCard.includes('datetime="2026-10-20"'),`Oct20 Embassy ownership or duplicate alias drift in ${page}`);
+  requireContract(section.includes(amapedPost.replaceAll('&','&amp;')) && section.includes(amapedAlbum),`AMAPED sources absent from ${page}`);
   requireContract(section.includes(usLi) && section.includes(usAlbum),`U.S. Embassy Destination USA sources absent from ${page}`);
   requireContract(section.includes(honvedUrl) && section.includes(honvedAlbum),`Honvédelem sources absent from ${page}`);
   requireContract(!section.includes('<iframe'),`Third-party iframe added to ${page}`);
-  const editorialRef=section.match(new RegExp('<li[^>]+id="'+rolunkId+'"[^>]*>[^]*?</li>'))?.[0]||'';
-  requireContract(editorialRef.includes('href="'+rolunkUrl+'" hreflang="hu"') && editorialRef.includes('Gazdik Anna') && editorialRef.includes('Bánhalmi Norbert') && editorialRef.includes('2026-12-17'),`Rólunk publication is not discoverable from the localized ${page} event evidence`);
-  requireContract(!/<(?:img|iframe)|src=/i.test(editorialRef),`Do not reuse Rólunk imagery: ${page}`);
+  const editorialRef=referenceEvidenceCard(section,'id',rolunkId);
+  requireContract(editorialRef.includes('href="'+rolunkUrl+'"') && editorialRef.includes('Gazdik Anna') && editorialRef.includes('Bánhalmi Norbert') && editorialRef.includes('2026-12-17'),`Rólunk publication is not discoverable from the localized ${page} event evidence`);
+  requireContract(!/<iframe|src="https:/i.test(editorialRef),`Do not embed third-party Rólunk assets: ${page}`);
   const itemList=JSON.parse(html.match(/<script data-banhalmi-event-proof="true" type="application\/ld\+json">([^]*?)<\/script>/)?.[1]||'{}');
   const matches=itemList.itemListElement?.filter(x=>x.url===rolunkUrl)||[];
   requireContract(matches.length===1 && matches[0]?.item?.author?.name===rolunk.articleAuthor && matches[0]?.item?.datePublished===publisherArticle.datePublished && !matches[0]?.item?.image,`Localized Rólunk Article schema must preserve author, date, single source and no reused image: ${page}`);

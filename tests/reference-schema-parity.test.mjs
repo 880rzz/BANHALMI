@@ -92,7 +92,7 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
  assert.equal(visit.subjectOf[1].publisher.name,'Bécsi Napló');
  const novIndex=html.indexOf('id="published-vienna-1956-wreath-laying"');
  assert.ok(novIndex>0&&html.slice(novIndex,html.indexOf('</article>',novIndex)).includes('datetime="2026-11-09"'));
- const octoberIndex=html.indexOf('href="https://www.facebook.com/HunEmbassy.Becs/posts/pfbid0HsjDoV8ASs1oUX1',html.indexOf('id="public-reference-catalog"'));
- const octoberStart=html.lastIndexOf('<li class="public-reference-row"',octoberIndex);
- assert.ok(octoberIndex>0&&octoberStart>0&&html.slice(octoberStart,html.indexOf('</li>',octoberIndex)).includes('datetime="2026-10-20"'));
+ const octoberIndex=html.indexOf('id="published-freiheit-ungarn-1956"');
+ const october=html.slice(octoberIndex,html.indexOf('</article>',octoberIndex));
+ assert.ok(octoberIndex>0&&october.includes('datetime="2026-10-20"')&&october.includes('pfbid02Me9xLb')&&!october.includes('pfbid0HsjDoV8ASs1oUX1'));
 });
