@@ -110,6 +110,32 @@
       "position": 6,
       "item": {
         "@type": "CreativeWork",
+        "name": "Among the market stalls: Kiskegyed",
+        "url": "https://www.kiskegyed.hu/eletmod/advent-becs/cqmz6w8",
+        "genre": "Event publication",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Kiskegyed"
+        },
+        "datePublished": "2026-11-29",
+        "creditText": "Bánhalmi Norbert",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/belvedere-press-kiskegyed.webp",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          },
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "isBasedOn": "https://image.kiskegyed.hu/1/5F7k9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy9lMjEyY2UwMTgwZWM0MmFlY2ZmY2VkMDM3YTg1OWI0My5wbmeRlQLNA1IAwsPeAAGhMAE"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "CreativeWork",
         "name": "1956 elmesélve – Egy forradalom kultúrtörténete",
         "url": "https://www.facebook.com/andrea.seidler/posts/pfbid02CvQxTFEwwQrcovzP4w1kf2gk91k4Y89jP5CYkZmy63jQ6WjhQRv1t2ka5msyuhWPl",
         "genre": "Event publication",
@@ -123,10 +149,10 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 8,
       "item": {
         "@type": "CreativeWork",
-        "name": "Official opening of the K&K Christmas Market at the Upper Belvedere",
+        "name": "Blue hour at the Belvedere in Turizmus.com",
         "url": "https://turizmus.com/cikk/business-travel/visitbalaton365-becs-egyuttmukodes-advent-esemenymarketing",
         "genre": "Event publication",
         "publisher": {
@@ -134,15 +160,25 @@
           "name": "Turizmus.com"
         },
         "datePublished": "2026-11-28",
-        "creditText": "Bánhalmi Norbert"
+        "creditText": "Bánhalmi Norbert",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/belvedere-press-turizmus-com.webp",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          },
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "isBasedOn": "https://turizmus.com/userfiles/myResource/articles/20261128/karacsonyi.png"
+        }
       }
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 9,
       "item": {
         "@type": "CreativeWork",
-        "name": "Official opening of the K&K Christmas Market at the Upper Belvedere",
+        "name": "The opening programme in Turizmus Online",
         "url": "https://turizmusonline.hu/cikkek/gasztro/barokk-pompa-balatoni-izek--adventi-vasar-nyilt-a-becsi-belvederenel.html",
         "genre": "Event publication",
         "publisher": {
@@ -150,12 +186,22 @@
           "name": "Turizmus Online"
         },
         "datePublished": "2026-11-28",
-        "creditText": "Bánhalmi Norbert"
+        "creditText": "Bánhalmi Norbert",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/belvedere-press-turizmus-online.webp",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          },
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "isBasedOn": "https://turizmusonline.hu/i/9/4/f/7/b/f/2/1/9/f/a/e/0/e/f/e/a/f/8/c/a-fagyos-minuszokra-valo-tekintettel-a-nyitoprogram-musorvezetoje-gyorsan-atadja-a-szot-szilagyine-batorfi-editnek-magyarorszag-becsi-nagykovetenek_lgc.png"
+        }
       }
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 10,
       "item": {
         "@type": "CreativeWork",
         "name": "Official opening of the K&K Christmas Market at the Upper Belvedere",
@@ -171,10 +217,10 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 11,
       "item": {
         "@type": "CreativeWork",
-        "name": "Official opening of the K&K Christmas Market at the Upper Belvedere",
+        "name": "The Belvedere Advent market in Kisalföld",
         "url": "https://www.kisalfold.hu/helyi-kozelet/2026/11/adventi-vasar-becs-2026",
         "genre": "Event publication",
         "publisher": {
@@ -182,12 +228,22 @@
           "name": "Kisalföld"
         },
         "datePublished": "2026-11-28",
-        "creditText": "Bánhalmi Norbert"
+        "creditText": "Bánhalmi Norbert",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/belvedere-press-kisalfold.webp",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          },
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "isBasedOn": "https://cdn.kisalfold.hu/2026/11/uiKbwTjzTHmAAvkgfzq2a9NwvfbSS9YvtBVKHnaX-O4/fit/1200/900/no/1/aHR0cHM6Ly9jbXNjZG4uYXBwLmNvbnRlbnQucHJpdmF0ZS9jb250ZW50LzYxMTk1MDdhZTFjNzRhYTE4NGZlZDc5YzNjODAzYmVh.jpg"
+        }
       }
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 12,
       "item": {
         "@type": "CreativeWork",
         "name": "19th Hungarian–Serbian Generals’ Football Match",
@@ -203,7 +259,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 13,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: Retail Battleground",
@@ -219,7 +275,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 14,
       "item": {
         "@type": "CreativeWork",
         "name": "Official opening of the K&K Christmas Market at the Upper Belvedere",
@@ -230,22 +286,6 @@
           "name": "kisalfold.hu"
         },
         "temporalCoverage": "2026-11-27"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 14,
-      "item": {
-        "@type": "CreativeWork",
-        "name": "Official opening of the K&K Christmas Market at the Upper Belvedere",
-        "url": "https://www.kiskegyed.hu/eletmod/advent-becs/cqmz6w8",
-        "genre": "Event publication",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Kiskegyed"
-        },
-        "temporalCoverage": "2026-11-27",
-        "creditText": "Bánhalmi Norbert"
       }
     },
     {
