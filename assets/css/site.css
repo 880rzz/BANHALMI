@@ -9192,6 +9192,36 @@ html body main.partner-reference-page .reference-legacy-card figcaption {
   margin-block-start: .45rem;
 }
 
+/* The portrait shortcut is a focused view, not an archive category filter. */
+html body main.partner-reference-page .wiki-portrait-index:not(:target),
+html body main.partner-reference-page:has(.wiki-portrait-index:target) > :is(#public-reference-catalog,.reference-supplement) {
+  display: none;
+}
+html body main.partner-reference-page .wiki-portrait-index {
+  scroll-margin-block-start: 7rem;
+  padding-block: clamp(24px,4vw,56px);
+}
+html body main.partner-reference-page .wiki-portrait-index ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+html body main.partner-reference-page .wiki-portrait-index li {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+  gap: clamp(16px,4vw,38px);
+  align-items: start;
+  border-block-start: 1px solid #c6b790;
+  padding-block: clamp(18px,3.8vw,42px);
+}
+html body main.partner-reference-page .wiki-portrait-index figure { margin: 0; min-inline-size: 0; }
+html body main.partner-reference-page .wiki-portrait-index img { display: block; inline-size: 100%; block-size: auto; }
+html body main.partner-reference-page .wiki-portrait-index figcaption { margin-top: .55rem; font-size: .82rem; }
+html body main.partner-reference-page .wiki-portrait-index h3 { margin: 0 0 .65rem; }
+html body main.partner-reference-page .wiki-portrait-index a { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  html body main.partner-reference-page .wiki-portrait-index li { grid-template-columns: minmax(0,1fr); }
+}
 /* References: one discovery rhythm for every year, using the existing navy and paper surfaces. */
 html body main.partner-reference-page #public-reference-catalog {
   padding-block: clamp(24px, 4vw, 56px);

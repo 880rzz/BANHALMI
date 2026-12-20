@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {referenceDate as date} from './reference-date.mjs';
 import {renderEventReferenceCards,meta as eventMeta} from './event-reference-cards.mjs';
-import {renderWikiEntry,wikiGallerySchema,wikiRecords,wikiPublicationLinks} from './wiki-reference-gallery.mjs';
+import {renderWikiEntry,renderWikiPortraitIndex,wikiGallerySchema,wikiRecords,wikiPublicationLinks,wikiPortraitTitle} from './wiki-reference-gallery.mjs';
 import {mediaRows, projects, mediumLabels, visualLabels, videoPlaylist, artLinks} from './reference-media.mjs';
 import {historicalFilmGroups,renderHistoricalFilm,renderHistoricalFilms} from './reference-historical-films.mjs';
 const check=process.argv.includes('--check');
@@ -608,17 +608,17 @@ for(const [i,path] of paths.entries()){
  const yearLabel=['Jump to year','Zum Jahr wechseln','Ugrás egy évhez'][i];
  const yearOptions=years.map(y=>'<option value="'+y+'"'+(y==='2026'?' selected':'')+'>'+y+'</option>').join('')+(undated.length||filmYears.has('undated')?'<option value="undated">'+escape(l.path)+'</option>':'');
  const yearPicker='<label class="reference-year-picker" hidden>'+escape(yearLabel)+' <select data-reference-year-select><option value="" disabled>'+escape(yearLabel)+'</option>'+yearOptions+'</select></label>';
- const html=marker+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title">\n'+
+ const html=marker+'\n'+renderWikiPortraitIndex(i,escape)+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title">\n'+
    '<div class="container wrap"><h2 id="public-reference-title">'+escape(f.title)+'</h2><p class="public-reference-intro">'+escape(f.intro)+'</p>'+
    yearPicker+'\n'+years.map(year=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,filmYears.get(year)||[],year==='2026')).join('\n')+'\n'+(undated.length||filmYears.has('undated')?block(l.path,undated,'public-reference-undated',filmYears.get('undated')||[]):'')+
    '\n<p class="event-reference-credit">'+escape(eventMeta[i].boundary)+'</p></div></section>\n'+wikiSchema+'\n<script src="/assets/js/reference-explorer.js?v=timeline-20261220" defer></script>\n'+end;
- const referenceJump='<a class="btn btn-link" href="#public-reference-catalog">'+escape(f.title)+'</a>';
+ const referenceJump='<a class="btn btn-link" href="#wikipedia-uses">'+escape(wikiPortraitTitle[i])+'</a>';
  const hero=src.match(/<section[^>]*event-reference-site-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
  if(hero){
   // The archive offers its own jump, not a second link back to the event service.
   let revised=hero.replace(/<a\b[^>]*href="\/(?:event-photography|de-at\/eventfotografie|hu\/rendezvenyfotozas)\/"[^>]*>[^<]*<\/a>/g,'');
-  revised=revised.replace(/<a class="btn btn-link" href="#public-reference-catalog">[^<]*<\/a>/,referenceJump);
-  if(!revised.includes('href="#public-reference-catalog"'))
+  revised=revised.replace(/<a class="btn btn-link" href="#(?:public-reference-catalog|wikipedia-uses)">[^<]*<\/a>/,referenceJump);
+  if(!revised.includes('href="#wikipedia-uses"'))
     revised=revised.replace(/<\/div>\s*<\/section>$/,referenceJump+'</div></section>');
   src=src.replace(hero,revised);
  }

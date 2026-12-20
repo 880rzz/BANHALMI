@@ -19,6 +19,21 @@ for(const entry of records){
  for(const x of entry.captures) if(!wiki.test(x.url)||!/^\/assets\/img\/references\/media\/wiki-[a-zA-Z0-9_-]+\.webp$/.test(x.path)||(x.revision&&(!wiki.test(x.revision)||new URL(x.revision).hostname!==new URL(x.url).hostname||!/^\d+$/.test(new URL(x.revision).searchParams.get('oldid')||'')))||!fs.existsSync(x.path.slice(1))||!Number.isInteger(x.width)||!Number.isInteger(x.height)||x.label.length!==3)throw Error('Invalid Wikimedia image: '+entry.id);
  for(const group of entry.sourceIndex) if(!commons.test(group.url)||group.links.some(([name,url])=>!name||!wiki.test(url)))throw Error('Invalid Commons index: '+entry.id);
 }
+export const wikiPortraitTitle=['Wikipedia portraits','Wikipedia-Porträts','Portrék a Wikipédián'];
+function portraitPreview(r){
+ if(r.id==='magyar')return r.captures.find(c=>c.url.endsWith('/2026_April_13'));
+ return r.captures[0];
+}
+export function renderWikiPortraitIndex(i,escape){
+ const back=['Back to all references','Zurück zu allen Referenzen','Vissza az összes referenciához'][i];
+ const detail=['All publications for this photo','Alle Veröffentlichungen zu diesem Foto','A fotó további megjelenései'][i];
+ const photos=records.filter(r=>r.id!=='azahriah').map(r=>{
+  const c=portraitPreview(r), license=r.photoLicense===by?'CC BY 4.0':'CC BY-SA 4.0';
+  if(!c)throw Error('Missing selected Wikipedia portrait '+r.id);
+  return '<li><figure><img src="'+escape(c.path)+'" width="'+c.width+'" height="'+c.height+'" alt="'+escape(r.name[i]+' · '+c.label[i])+'" loading="lazy" decoding="async"><figcaption>'+escape(labels[i].photo+': '+r.credits)+' · <a href="'+escape(r.photoLicense)+'" rel="license">'+license+'</a><br>'+escape(labels[i].article)+' · <a href="'+sa+'" rel="license">CC BY-SA 4.0</a></figcaption></figure><div><h3>'+escape(r.name[i])+'</h3><p><a href="'+escape(c.url)+'" target="_blank" rel="noopener noreferrer">'+escape(c.label[i])+'</a></p><p><a href="#wikipedia-'+r.id+'">'+escape(detail)+'</a></p></div></li>';
+ }).join('');
+ return '<section class="section wiki-portrait-index" id="'+wikiId+'" aria-labelledby="wiki-portrait-title"><div class="container wrap"><h2 id="wiki-portrait-title">'+escape(wikiPortraitTitle[i])+'</h2><p><a class="btn btn-link" href="#public-reference-catalog">'+escape(back)+'</a></p><ul>'+photos+'</ul></div></section>';
+}
 export function renderWikiEntry(r,i,escape,dateText,portraitSources=''){
  const L=labels[i];
  const external=(u,t,extra='')=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer'+extra+'">'+escape(t)+'</a>';
@@ -35,9 +50,9 @@ export function renderWikiEntry(r,i,escape,dateText,portraitSources=''){
  const timestamp='<p class="event-reference-meta">'+escape(upload)+': <a href="'+escape(r.source+'#filehistory')+'" target="_blank" rel="noopener noreferrer"><time datetime="'+r.uploadDate+'">'+escape(dateText)+'</time></a></p>';
  const title='<h3 class="reference-card-title">'+escape(r.id==='magyar'?r.name[i]:r.name[i]+' · '+wikiTitle[i])+'</h3>';
  const attribution='<small class="event-reference-meta">'+escape(L.image)+' · '+escape(L.article)+' ('+external(sa,'CC BY-SA 4.0',' license')+').</small>';
- const captures=r.captures.map((c,n)=>item(r,c,n)).join('');
- const primary=r===records[0]?' id="'+wikiId+'"':'';
- return '<article class="reference-media-project wiki-timeline-entry" id="wikipedia-'+r.id+'"><div'+primary+'>'+title+timestamp+'</div>'+portraitSources+captures+attribution+'</article>';
+ const shown=r.id==='magyar'?[portraitPreview(r)]:r.captures;
+ const captures=shown.map((c,n)=>item(r,c,r.id==='magyar'?r.captures.length-1:n)).join('');
+ return '<article class="reference-media-project wiki-timeline-entry" id="wikipedia-'+r.id+'"><div>'+title+timestamp+'</div>'+portraitSources+captures+attribution+'</article>';
 }
 export function wikiPublicationLinks(record,i){
  const labels=['Archived or permanent version','Archivierte oder dauerhafte Version','Archivált vagy rögzített változat'];
