@@ -2,6 +2,7 @@ import fs from 'node:fs';
 const expected=new Map([['hipstudio',14],['werk',14],['rise',9],['snow',9],['roxy',16],['monster',19],['coke',49]]);
 export const archiveFilms=JSON.parse(fs.readFileSync('data/reference-historical-films.json','utf8'));
 const id=/^[0-9A-Za-z_-]{11}$/;
+const validDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value);
 const knownProduction=new Set(['studio-record','credited-video','current-archive','studio-upload','mixed-source']);
 const seen=new Set();
 for(const collection of archiveFilms){
@@ -16,7 +17,8 @@ for(const collection of archiveFilms){
      v.thumb.source!=='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'||
      v.thumb.path!=='/assets/img/references/film-archive/yt-'+v.id+'.webp'||
      !fs.existsSync(v.thumb.path.slice(1))||v.thumb.width<400||v.thumb.height<260||
-     v.art&&!/^[a-z0-9-]+$/.test(v.art))
+     v.art&&!/^[a-z0-9-]+$/.test(v.art)||
+     v.eventDate&&(!validDate(v.eventDate)||!/^https:\/\//.test(v.eventDateSource)||v.uploadDate&&v.eventDate>v.uploadDate))
    throw Error('A historical film is missing a source, role or verified image: '+v.id);
   videos.add(v.id);
  }
@@ -72,7 +74,6 @@ const productionLabels={
  'mixed-source':['Archive selection from another uploader; individual authorship not claimed','Archivauswahl eines anderen Kanals; keine individuelle Urheberschaft beansprucht','Más csatorna archív felvétele; nem állítunk egyéni szerzőséget']
 };
 const sourceFilmURL=id=>'https://www.youtube.com/watch?v='+id;
-const validDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value);
 export function historicalFilmGroups(excludedIds){
  const years=new Map(), seen=new Set(excludedIds);
  for(const collection of archiveFilms){
@@ -80,7 +81,7 @@ export function historicalFilmGroups(excludedIds){
    if(seen.has(video.id))continue;
    seen.add(video.id);
    // An exact one-year project may supply grouping, but does not date a video upload.
-   const date=validDate(video.listedDate)?video.listedDate:validDate(video.uploadDate)?video.uploadDate:null;
+   const date=validDate(video.eventDate)?video.eventDate:validDate(video.listedDate)?video.listedDate:validDate(video.uploadDate)?video.uploadDate:null;
    const year=date?.slice(0,4)||(/^\d{4}$/.test(collection.period||'')?collection.period:'undated');
    if(!years.has(year))years.set(year,[]);
    years.get(year).push({collection,video,date});
@@ -90,26 +91,15 @@ export function historicalFilmGroups(excludedIds){
  return years;
 }
 const names=[['Archival films','Archivfilme','Archív filmek'],['Project period','Projektzeitraum','A projekt időszaka']];
-export function renderHistoricalFilmYear(records,i,e,id,badges){
+export function renderHistoricalFilm({collection,video:v,date:timelineDate},i,e){
  const l=labels[i],prefix=['','/de-at','/hu'][i];
  const link=(u,t)=>'<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(t)+'</a>';
- const grouped=new Map();
- for(const x of records){if(!grouped.has(x.collection.id))grouped.set(x.collection.id,[]);grouped.get(x.collection.id).push(x);}
- return [...grouped.values()].map((group)=>{
-  const collection=group[0].collection, titleId=id+'-historical-'+collection.id;
-  const html=group.map(({video:v})=>{
    const brand=v.brands.length?v.brands.join(' · '):l.unknown;
+   const eventLabel=['Exhibition opening','Ausstellungseröffnung','Kiállításmegnyitó'][i];
+   const eventDate=v.eventDate?link(v.eventDateSource,eventLabel)+' <time datetime="'+e(v.eventDate)+'">'+e(new Intl.DateTimeFormat(['en','de-AT','hu-HU'][i],{dateStyle:'long',timeZone:'UTC'}).format(new Date(v.eventDate+'T00:00:00Z')))+'</time>':'';
    const date=v.listedDate?l.dated+': '+v.listedDate:v.uploadDate?l.uploaded+': '+v.uploadDate:collection.period?names[1][i]+': '+collection.period:'';
    const p=v.art?link('https://www.banhalmi.art'+prefix+'/exhibitions/'+v.art+'.html',l.art)+(v.art==='ebredes'?' · '+link('https://www.banhalmi.art'+prefix+'/books/book-ebredes.html',l.book):''):'';
-   const cats = v.art||/exhibition|kiállítás|könyvbemutató/i.test(v.title)?'art':
-    /címlapfotó|stáb fotózás|divat és portfólió|ruha kollekció|image movie|\bpromo\b/i.test(v.title)?'portraits-brand':
-    ['snow','coke','monster'].includes(collection.id)?'events':
-    /\bevent\b|snowattack|festival|party|stúdiója|premier|dell partner awards|worldskills/i.test(v.title)?'events':
-    /interjú|interview|riport|reportage/i.test(v.title)?'press':'archive';
-   return '<li class="historical-film-card" data-reference-category="'+cats+'" data-archive-film="'+e(v.id)+'"><figure><img src="'+e(v.thumb.path)+'" width="'+v.thumb.width+'" height="'+v.thumb.height+'" alt="'+e(l.thumbnail+': '+v.title)+'" loading="lazy" decoding="async"><figcaption>'+link(v.thumb.source,l.thumbnail)+'</figcaption></figure><div>'+badges(cats,i)+'<h4>'+link(sourceFilmURL(v.id),v.title)+'</h4><p><strong>'+e(l.brand)+':</strong> '+e(brand)+'</p><p>'+e(l.uploader+': '+v.uploader+(date?' · '+date:''))+'</p><p>'+e(productionLabels[v.production][i])+'</p>'+(v.otherCredit?'<p>'+e(l.other+': '+v.otherCredit)+'</p>':'')+(p?'<p>'+p+'</p>':'')+'</div></li>';
-  }).join('\n');
-  return '<section class="historical-film-playlist" aria-labelledby="'+titleId+'"><h3 id="'+titleId+'">'+e(names[0][i]+' · '+collection.title)+'</h3><div class="historical-film-context"><p>'+link(collection.url,l.playlist)+'</p></div><ul>'+html+'</ul></section>';
- }).join('\n');
+   return '<li class="historical-film-card" data-archive-film="'+e(v.id)+'"'+(validDate(timelineDate)?' data-timeline-date="'+e(timelineDate)+'"':'')+'><figure><img src="'+e(v.thumb.path)+'" width="'+v.thumb.width+'" height="'+v.thumb.height+'" alt="'+e(l.thumbnail+': '+v.title)+'" loading="lazy" decoding="async"><figcaption>'+link(v.thumb.source,l.thumbnail)+'</figcaption></figure><div><h3 class="reference-card-title">'+link(sourceFilmURL(v.id),v.title)+'</h3><p class="event-reference-meta">'+link(collection.url,collection.title)+(eventDate?' · '+eventDate:'')+(date?' · '+e(date):'')+'</p><p><strong>'+e(l.brand)+':</strong> '+e(brand)+'</p><p>'+e(l.uploader+': '+v.uploader)+'</p><p>'+e(productionLabels[v.production][i])+'</p>'+(v.otherCredit?'<p>'+e(l.other+': '+v.otherCredit)+'</p>':'')+(p?'<p>'+p+'</p>':'')+'</div></li>';
 }
 export function renderHistoricalFilms(i,e){
  const l=labels[i];

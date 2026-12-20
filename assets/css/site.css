@@ -8988,7 +8988,7 @@ html body main.partner-reference-page :is(.reference-theme,.public-reference-gro
   padding:clamp(14px,3.8vw,32px);
   min-inline-size:0;
 }
-html body main.partner-reference-page :is(.reference-theme,.public-reference-group):nth-of-type(even) {
+html body main.partner-reference-page :is(.reference-theme:nth-of-type(even),.public-reference-group[open],.reference-supplement[open]) {
   --reference-surface-ink:#f6f2e9;
   --reference-surface-link:#f0d79f;
   --reference-surface-meta:#d5deea;
@@ -9049,7 +9049,7 @@ html body main.partner-reference-page .public-reference-group :is(.event-referen
   color:var(--reference-surface-meta);
 }
 @media (forced-colors:active) {
-  html body main.partner-reference-page :is(.reference-theme,.public-reference-group):nth-of-type(n) {
+  html body main.partner-reference-page :is(.reference-theme,.public-reference-group,.reference-supplement):nth-of-type(n) {
     --reference-surface-ink:CanvasText;
     --reference-surface-link:LinkText;
     --reference-surface-meta:CanvasText;
@@ -9140,24 +9140,6 @@ html body main.partner-reference-page .reference-media-project h3 { color:var(--
 
 /* Historical film references: use the existing typography and readable,
    shrinkable tracks. No third-party player or thumbnail request on load. */
-html body main.partner-reference-page .historical-film-playlist {
-  margin-block: 1rem;
-  padding: clamp(14px,3vw,26px);
-  border: 1px solid rgba(75,102,128,.27);
-  border-radius: 7px;
-  min-inline-size: 0;
-  background: linear-gradient(140deg,#fff,#edf0f4);
-  color: #182c45;
-}
-html body main.partner-reference-page .historical-film-playlist > summary {
-  font-weight: 650;
-  min-block-size: 44px;
-}
-html body main.partner-reference-page .historical-film-playlist > ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
 html body main.partner-reference-page .historical-film-card {
   display: grid;
   grid-template-columns: minmax(0,12rem) minmax(0,1fr);
@@ -9186,17 +9168,6 @@ html body main.partner-reference-page .historical-film-card a:focus-visible { ou
 }
 
 /* Year drawers use the same picture-first rhythm as the current references. */
-html body main.partner-reference-page .historical-film-playlist > h3 {
-  margin: 0 0 .65rem;
-  font-size: clamp(1.05rem,2vw,1.3rem);
-  line-height: 1.28;
-}
-html body main.partner-reference-page .historical-film-card h4 {
-  margin: 0;
-  min-inline-size: 0;
-  font-size: 1.02rem;
-  line-height: 1.32;
-}
 html body main.partner-reference-page .reference-legacy-card .event-reference-story-figure {
   margin: 0;
   min-inline-size: 0;
@@ -9221,51 +9192,42 @@ html body main.partner-reference-page .reference-legacy-card figcaption {
   margin-block-start: .45rem;
 }
 
+/* The portrait shortcut is a focused view, not an archive category filter. */
+html body main.partner-reference-page .wiki-portrait-index:not(:target),
+html body main.partner-reference-page:has(.wiki-portrait-index:target) > :is(#public-reference-catalog,.reference-supplement) {
+  display: none;
+}
+html body main.partner-reference-page .wiki-portrait-index {
+  scroll-margin-block-start: 7rem;
+  padding-block: clamp(24px,4vw,56px);
+}
+html body main.partner-reference-page .wiki-portrait-index ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+html body main.partner-reference-page .wiki-portrait-index li {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+  gap: clamp(16px,4vw,38px);
+  align-items: start;
+  border-block-start: 1px solid #c6b790;
+  padding-block: clamp(18px,3.8vw,42px);
+}
+html body main.partner-reference-page .wiki-portrait-index figure { margin: 0; min-inline-size: 0; }
+html body main.partner-reference-page .wiki-portrait-index img { display: block; inline-size: 100%; block-size: auto; }
+html body main.partner-reference-page .wiki-portrait-index figcaption { margin-top: .55rem; font-size: .82rem; }
+html body main.partner-reference-page .wiki-portrait-index h3 { margin: 0 0 .65rem; }
+html body main.partner-reference-page .wiki-portrait-index a { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  html body main.partner-reference-page .wiki-portrait-index li { grid-template-columns: minmax(0,1fr); }
+}
 /* References: one discovery rhythm for every year, using the existing navy and paper surfaces. */
 html body main.partner-reference-page #public-reference-catalog {
   padding-block: clamp(24px, 4vw, 56px);
 }
-.partner-reference-page .reference-filters:not([hidden]) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .55rem;
-  margin: 1.4rem 0 .7rem;
-}
-.partner-reference-page .reference-filters button {
-  min-block-size: 44px;
-  min-inline-size: 44px;
-  max-inline-size: 100%;
-  border: 1px solid #c5cdd7;
-  border-radius: 6px;
-  padding: .55rem .85rem;
-  background: #f7f8fa;
-  color: #172f49;
-  font: inherit;
-  font-size: .88rem;
-  line-height: 1.3;
-  text-align: start;
-  cursor: pointer;
-}
-.partner-reference-page .reference-filters button[aria-pressed="true"] {
-  border-color: #9c7d42;
-  background: linear-gradient(135deg,#102640,#234560);
-  color: #fff;
-}
-.partner-reference-page .reference-filters button:hover {
-  border-color: #846224;
-}
-.partner-reference-page .reference-filters button:focus-visible,
-.partner-reference-page .reference-supplement > summary:focus-visible {
-  outline: 2px solid #786127;
-  outline-offset: 3px;
-}
-.partner-reference-page .reference-results:not(.reference-results-ready) { margin: 0; }
-.partner-reference-page .reference-results-ready { color: #42556a; font-size: .85rem; }
-.partner-reference-page :is(.public-reference-group,.reference-supplement,[data-reference-category],[data-legacy-anchor]) {
+.partner-reference-page :is(.public-reference-group,.reference-supplement,.wiki-timeline-entry,[data-legacy-anchor],#wikipedia-uses) {
   scroll-margin-block-start: 7rem;
-}
-html body main.partner-reference-page #public-reference-catalog :is(.public-reference-group,.reference-filters,.reference-empty,.historical-film-playlist,[data-reference-category])[hidden] {
-  display: none;
 }
 html body main.partner-reference-page #public-reference-catalog .public-reference-group {
   margin-block: .85rem;
@@ -9278,20 +9240,6 @@ html body main.partner-reference-page #public-reference-catalog .public-referenc
   gap: .5rem;
   margin: 0;
   padding-block: .25rem;
-}
-.partner-reference-page .reference-category-labels {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .3rem .6rem;
-  margin: 0 0 .7rem;
-  font-size: .76rem;
-  font-weight: 650;
-  line-height: 1.35;
-  color: var(--reference-surface-meta,#42556a);
-}
-.partner-reference-page .reference-category-labels span {
-  border-inline-start: 1px solid #a68a58;
-  padding-inline-start: .45rem;
 }
 html body main.partner-reference-page #public-reference-catalog .reference-work-list {
   list-style: none;
@@ -9329,12 +9277,12 @@ html body main.partner-reference-page #public-reference-catalog .public-referenc
 html body main.partner-reference-page #public-reference-catalog .public-reference-group .public-reference-name {
   overflow-wrap: anywhere;
 }
-html body main.partner-reference-page #public-reference-catalog .public-reference-group > [data-reference-category] {
+html body main.partner-reference-page #public-reference-catalog .public-reference-group > .portrait-source-guide {
   margin-block: 0;
   padding-block: clamp(18px, 3vw, 32px);
   border-block-start: 1px solid var(--reference-surface-rule);
 }
-html body main.partner-reference-page #public-reference-catalog .public-reference-group > [data-reference-category] > .wrap {
+html body main.partner-reference-page #public-reference-catalog .public-reference-group > .portrait-source-guide > .wrap {
   inline-size: 100%;
   max-inline-size: none;
   padding-inline: 0;
@@ -9342,13 +9290,48 @@ html body main.partner-reference-page #public-reference-catalog .public-referenc
 html body main.partner-reference-page .reference-supplement {
   padding: 0 0 2rem;
 }
+html body main.partner-reference-page .reference-supplement > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-publication-links {
+  --reference-source-indent: clamp(16px, 2.7vw, 24px);
+  margin-block: 1.15rem .4rem;
+  padding-inline: clamp(12px,2.4vw,25px);
+  border: 1px solid var(--reference-surface-rule);
+  border-radius: 6px;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-publication-links > summary {
+  display: list-item;
+  cursor: pointer;
+  padding-block: .7rem;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-publication-links > ul {
+  padding-inline-start: var(--reference-source-indent);
+}
+html body main.partner-reference-page #public-reference-catalog .reference-publication-links > :is(h4,.portrait-source-caution) {
+  margin-inline-start: var(--reference-source-indent);
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-publication-links li {
+  margin-block: .45rem;
+  overflow-wrap: anywhere;
+}
+html body main.partner-reference-page #public-reference-catalog .wiki-timeline-entry .portrait-source-guide {
+  padding: .8rem 0 0;
+  color: var(--reference-surface-ink);
+}
+html body main.partner-reference-page #public-reference-catalog .public-reference-group :is(.wiki-reference-capture figcaption,.event-reference-story-figure figcaption) {
+  color: var(--reference-surface-meta);
+}
 html body main.partner-reference-page .reference-supplement > summary {
   min-block-size: 44px;
   margin-inline: auto;
   padding: .65rem 1rem;
   inline-size: min(calc(100% - 2rem), 68rem);
   border-block-start: 1px solid #c6b790;
-  color: #233d56;
+  color: var(--reference-surface-ink,#233d56);
   font-size: .9rem;
   cursor: pointer;
 }
@@ -9356,7 +9339,6 @@ html body main.partner-reference-page .reference-supplement > summary {
   html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-media-row {
     grid-template-columns: minmax(0, 1fr);
   }
-  .partner-reference-page .reference-filters:not([hidden]) { gap: .4rem; }
 }
 .partner-reference-page .reference-year-picker:not([hidden]) {
   display: inline-flex;
