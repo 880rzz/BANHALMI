@@ -48,7 +48,7 @@ must(!main.includes('list.style.removeProperty("display")'),'footer runtime must
 must(footer.compactInteractiveDisclosureRequired===true&&footer.compactNativeDisclosureRequired===true&&footer.runtimeDisclosureMode==='desktop-open-mobile-native-disclosures','footer must open on desktop and use native disclosures at mobile widths');
 must(footer.inlineVisibilityMutationAllowed===false,'footer runtime must not regain inline visibility ownership');
 must(main.includes('data-footer-disclosure-runtime')&&main.includes('details.open = desktopFooter.matches')&&main.includes('addEventListener("toggle"'),'footer runtime must initialize desktop-open/mobile-closed state and observe native toggles');
-must(main.includes('data-artineris-participation')&&main.includes('budapest.artineris.com/en/artists/?codice=FMRAXT'),'shared footer must expose verified Budapest Artineris artist participation');
+must(main.includes('data-artineris-participation')&&main.includes('/writing.html#budapest-artineris'),'shared footer must expose verified Budapest Artineris artist participation');
 must(!/footerAccordions|syncFooterGroups|syncFooterAccordions/.test(boot),'fluid rhythm boot must not own footer disclosure state');
 must(main.includes('window.matchMedia("(min-width: 721px)")')&&main.includes('desktopFooter.addEventListener("change", syncFooterMode)'),'desktop footer must open on desktop and retain native mobile interaction');
 must(!/footerAccordions|syncFooterGroups|syncFooterAccordions/.test(legacyMain),'legacy js/main.js must not own footer disclosure state');

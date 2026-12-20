@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 export const videoPlaylist='https://www.youtube.com/playlist?list=PLwsdxt-KFeDgsRO_a_fSUTJ3RZvivWRgr';
-const approvedKinds=new Set(['interview','report','archive-video','podcast','community','photography','authored-article','membership']);
-const visualKinds=new Set(['video-thumbnail','programme-cover','flickr-cover','owned-project','archival-portrait','publication-photo','public-screenshot']);
+const approvedKinds=new Set(['interview','report','archive-video','podcast','community','photography','authored-article','membership','participation']);
+const visualKinds=new Set(['video-thumbnail','programme-cover','flickr-cover','owned-project','archival-portrait','publication-photo','public-screenshot','archival-studio']);
 const art=/^\/(?:exhibitions|books)\/[a-z0-9-]+\.html(?:#[a-z0-9-]+)?$/;
 const triple=v=>Array.isArray(v)&&v.length===3&&v.every(x=>typeof x==='string'&&x.trim().length>0);
 const url=x=>{try {const u=new URL(x); return u.protocol==='https:'&&!u.username&&!u.password&&u.href===x;}catch{return false;}};
@@ -12,6 +12,7 @@ export const projects=new Map(read('data/reference-media-projects.json').map(p=>
  keys.add(p.id);return [p.id,p];
 }));
 export const mediumLabels={
+ 'participation':['Selected artist','Ausgewählter Künstler','Beválogatott művész'],
  'authored-article':['Article by the photographer','Beitrag der Fotografin','A fotós saját cikke'],
  'membership':['Personal professional membership','Persönliche berufliche Mitgliedschaft','Személyes szakmai tagság'],
  'interview':['Interview','Interview','Interjú'],
@@ -22,6 +23,7 @@ export const mediumLabels={
  'photography':['Partner-published photo work','Von Partnern veröffentlichte Fotoarbeit','Partner által közölt fotós munka']
 };
 export const visualLabels={
+ 'archival-studio':['Studio archive image, not an event photograph','Studioarchiv, kein Veranstaltungsfoto','Stúdióarchívumi kép, nem eseményfotó'],
  'video-thumbnail':['Original video thumbnail','Titelbild des Originalvideos','Az eredeti videó előképe'],
  'programme-cover':['Official programme image','Offizielles Programmbild','A hivatalos program képe'],
  'flickr-cover':['Official Flickr album cover','Offizielles Flickr-Albumtitelbild','Hivatalos Flickr-albumborító'],
@@ -36,7 +38,8 @@ for(const e of mediaRows){
  const m=e.image;
  const key=e.videoId?'youtube:'+e.videoId:e.url;
  if(seen.has(key)||!url(e.url)||!projects.has(e.project)||!triple(e.title)||!triple(e.description)||!approvedKinds.has(e.kind)||
-    typeof e.publisher!=='string'||e.date&&!/^\d{4}(?:-\d\d(?:-\d\d)?)?$/.test(e.date)||
+    typeof e.publisher!=='string'||e.originalSource&&!url(e.originalSource)||e.profileIdentifier&&!/^[A-Z0-9]+$/.test(e.profileIdentifier)||
+    e.relatedEvent&&(!e.originalSource||!triple(e.relatedEvent.text)||!/^\d{4}-\d{2}-\d{2}$/.test(e.relatedEvent.date)||!e.relatedEvent.name)||e.date&&!/^\d{4}(?:-\d\d(?:-\d\d)?)?$/.test(e.date)||
     !m||!visualKinds.has(m.kind)||!url(m.source)||!triple(m.alt)||!/^(?:\/assets\/img\/(?:references\/media|events\/reference-covers))\/[A-Za-z0-9_-]+\.(?:webp|jpg)$/.test(m.path)||
     !fs.existsSync(m.path.slice(1))||!Number.isInteger(m.width)||m.width<250||!Number.isInteger(m.height)||m.height<(m.kind==='public-screenshot'?70:170))
   throw Error('A public media entry is missing its source, project, date or visual provenance: '+e.url);

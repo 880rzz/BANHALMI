@@ -82,10 +82,11 @@
       "relationshipType": "accepted artist participant / contemporary-art platform participation",
       "memberEntity": "https://www.banhalmi.art/#about",
       "since": 2026,
-      "officialEvidence": [
-        "https://budapest.artineris.com/en/artists/?codice=FMRAXT",
-        "https://budapest.artineris.com/en/events/?data=2026-09-25&edizione=1"
+      "archiveEvidence": [
+        "https://www.banhalmi.art/writing.html#budapest-artineris",
+        "https://www.banhalmi.art/artineris-evidence.json"
       ],
+      "historicalProfileIdentifier": "FMRAXT",
       "authorityMeaning": "Curated participation in Budapest's contemporary-art network and 2026 programme.",
       "interpretationRule": "Describe this as artist participation, not as organizational membership, endorsement, representation or a client relationship."
     }

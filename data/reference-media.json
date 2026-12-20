@@ -1612,5 +1612,81 @@
     "related": [
       "https://www.flickr.com/photos/vipach/albums/72177720335803138/"
     ]
+  },
+  {
+    "url": "https://www.kozpontiszovetseg.at/post/tokfesztival",
+    "title": [
+      "Pumpkin Festival on Schwedenplatz",
+      "Kürbisfest am Schwedenplatz",
+      "Tökfesztivál a Schwedenplatzon"
+    ],
+    "description": [
+      "The Központi Szövetség published a report about the community festival on Schwedenplatz in Vienna and credited this photo to Bánhalmi / WeAreBrandArt. The detail crop shows the craft materials, not the people in the photograph.",
+      "Der Központi Szövetség berichtete über das Gemeinschaftsfest am Wiener Schwedenplatz und nennt Bánhalmi / WeAreBrandArt als Fotocredit. Der Ausschnitt zeigt die Bastelmaterialien, nicht die Personen des Originalfotos.",
+      "A Központi Szövetség beszámolója a bécsi Schwedenplatz közösségi programjáról Bánhalmi / WeAreBrandArt kredittel közölte a fotót. A képkivágás a kézműves program kellékeit mutatja, a szereplők nélkül."
+    ],
+    "publisher": "Központi Szövetség · Zentralverband",
+    "date": "2024-10-23",
+    "dateKind": "publication",
+    "kind": "photography",
+    "project": "zentralverband",
+    "credit": "Bánhalmi | @WeAreBrandArt",
+    "image": {
+      "path": "/assets/img/references/media/zentralverband-pumpkin-detail.webp",
+      "width": 840,
+      "height": 433,
+      "kind": "publication-photo",
+      "source": "https://www.kozpontiszovetseg.at/post/tokfesztival",
+      "alt": [
+        "Pumpkins and carving materials at the Schwedenplatz festival",
+        "Kürbisse und Schnitzwerkzeug beim Fest am Schwedenplatz",
+        "Tökök és faragóeszközök a Schwedenplatz fesztiválján"
+      ]
+    }
+  },
+  {
+    "url": "https://www.banhalmi.art/hu/writing.html#budapest-artineris",
+    "originalSource": "https://budapest.artineris.com/hu/events/?acode=MMEMR",
+    "title": [
+      "Selected artist · Budapest Artineris 2026",
+      "Ausgewählter Künstler · Budapest Artineris 2026",
+      "Beválogatott művész · Budapest Artineris 2026"
+    ],
+    "description": [
+      "Norbert Bánhalmi was selected as an artist for the first edition of Budapest Artineris. The organiser reviews applications before admitting artists and assigning an official profile. His inclusion in the artist directory under the name BANHALMI documents that selection; the profile content is maintained by the artist.",
+      "Norbert Bánhalmi wurde als Künstler für die erste Ausgabe von Budapest Artineris ausgewählt. Der Veranstalter prüft die Bewerbungen, bevor er Künstler aufnimmt und ihnen ein offizielles Profil zuweist. Der Eintrag unter BANHALMI im Künstlerverzeichnis dokumentiert die Aufnahme. Die Profilinhalte pflegt der Künstler selbst.",
+      "Bánhalmi Norbertet beválogatták a Budapest Artineris első, 2026-os kiadásának művészei közé. A szervező elbírálja a jelentkezéseket, és a felvett művészeknek hivatalos profilt ad. A beválogatást a BANHALMI néven szereplő bejegyzés igazolja; a profil tartalmát maga a művész gondozza."
+    ],
+    "publisher": "Budapest Artineris",
+    "date": "2026",
+    "dateKind": "edition",
+    "kind": "participation",
+    "project": "artineris",
+    "image": {
+      "path": "/assets/img/references/media/artineris-banhalmi-archive.webp",
+      "width": 800,
+      "height": 623,
+      "kind": "archival-studio",
+      "source": "https://www.banhalmiphotography.com/assets/img/curated/books-exhibitions-studio-archive-800w.webp",
+      "alt": [
+        "Photobooks and prints from the BANHALMI studio archive",
+        "Fotobücher und Abzüge aus dem BANHALMI-Studioarchiv",
+        "Fotókönyvek és nyomatok a BANHALMI stúdióarchívumából"
+      ],
+      "credit": "BANHALMI"
+    },
+    "related": [
+      "https://www.banhalmi.art/artineris-evidence.json"
+    ],
+    "relatedEvent": {
+      "name": "Open Studio BANHALMI",
+      "date": "2026-09-25",
+      "text": [
+        "As part of the programme, BANHALMI opened its Budapest studio to visitors for a portrait session with on-site retouching. BANHALMI hosted the event; Budapest Artineris published it in its programme.",
+        "Im Rahmen des Programms öffnete BANHALMI sein Budapester Studio für Porträts mit Retusche vor Ort. BANHALMI war Gastgeber; Budapest Artineris führte den Termin im Programm.",
+        "A program részeként a BANHALMI megnyitotta budapesti stúdióját: a látogatók a kamera elé állhattak, és a portré helyben kapta meg a retust. A házigazda a BANHALMI volt, az eseményt a Budapest Artineris tette közzé a programjában."
+      ]
+    },
+    "profileIdentifier": "FMRAXT"
   }
 ]

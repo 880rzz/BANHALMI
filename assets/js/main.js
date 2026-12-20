@@ -71,10 +71,10 @@
     var artinerisLink = document.createElement("a");
     var footerLang = (document.documentElement.lang || "en").toLowerCase();
     artinerisItem.setAttribute("data-artineris-participation", "artist");
-    artinerisLink.href = "https://budapest.artineris.com/en/artists/?codice=FMRAXT";
+    artinerisLink.href = "https://www.banhalmi.art" + (footerLang.indexOf("hu") === 0 ? "/hu" : footerLang.indexOf("de") === 0 ? "/de-at" : "") + "/writing.html#budapest-artineris";
     artinerisLink.target = "_blank";
-    artinerisLink.rel = "me noopener noreferrer";
-    artinerisLink.textContent = footerLang.indexOf("hu") === 0 ? "Budapest Artineris — művész résztvevő" : footerLang.indexOf("de") === 0 ? "Budapest Artineris — Künstler-Teilnahme" : "Budapest Artineris — Artist participant";
+    artinerisLink.rel = "noopener noreferrer";
+    artinerisLink.textContent = footerLang.indexOf("hu") === 0 ? "Budapest Artineris — beválogatott művész" : footerLang.indexOf("de") === 0 ? "Budapest Artineris — ausgewählter Künstler" : "Budapest Artineris — selected artist";
     artinerisItem.appendChild(artinerisLink);
     membershipFooter.appendChild(artinerisItem);
   }

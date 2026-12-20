@@ -1,0 +1,2436 @@
+[
+  {
+    "id": "hipstudio",
+    "url": "https://www.youtube.com/playlist?list=PLwsdxt-KFeDjGPgMlJKejkflY5xTf2FIT",
+    "title": "HIPStudio | Referencia filmek | 2006–2020",
+    "period": "2006–2020",
+    "role": "studio",
+    "brands": [],
+    "videos": [
+      {
+        "id": "oIPHuW3RRTk",
+        "title": "B - 3 Racing Official trailer",
+        "uploader": "HIPStudio • Kommunikációs Ügynökség",
+        "uploadDate": "2020-11-18",
+        "art": null,
+        "brands": [
+          "B-3 Racing"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-record",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-oIPHuW3RRTk.webp",
+          "source": "https://i.ytimg.com/vi/oIPHuW3RRTk/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "v_ZXeTURNFc",
+        "title": "Apollo Tennis Team Short Film",
+        "uploader": "HIPStudio • Kommunikációs Ügynökség",
+        "uploadDate": "2020-11-18",
+        "art": null,
+        "brands": [
+          "Apollo Tennis Team"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-record",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-v_ZXeTURNFc.webp",
+          "source": "https://i.ytimg.com/vi/v_ZXeTURNFc/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "5dO3g7lculM",
+        "title": "BME Audi TT based vehicle simulator system PROMO",
+        "uploader": "HIPStudio • Kommunikációs Ügynökség",
+        "uploadDate": "2020-11-18",
+        "art": null,
+        "brands": [
+          "Budapesti Műszaki és Gazdaságtudományi Egyetem (BME)",
+          "Audi TT (a szimulátor alapja)"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-record",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-5dO3g7lculM.webp",
+          "source": "https://i.ytimg.com/vi/5dO3g7lculM/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "KsIfME9_Euw",
+        "title": "BP RG EB EVENT FILM 2017",
+        "uploader": "HIPStudio • Kommunikációs Ügynökség",
+        "uploadDate": "2020-11-18",
+        "art": null,
+        "brands": [
+          "Ritmikus gimnasztika Európa-bajnokság, Budapest"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-record",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-KsIfME9_Euw.webp",
+          "source": "https://i.ytimg.com/vi/KsIfME9_Euw/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "RVE_xd3w85k",
+        "title": "Dell Partner Awards",
+        "uploader": "HIPStudio • Kommunikációs Ügynökség",
+        "uploadDate": "2020-11-18",
+        "art": null,
+        "brands": [
+          "Dell"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-record",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-RVE_xd3w85k.webp",
+          "source": "https://i.ytimg.com/vi/RVE_xd3w85k/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "JYCrX-lnQ0Y",
+        "title": "HUMORTECHNIKUM PROMO 2013",
+        "uploader": "HIPStudio • Kommunikációs Ügynökség",
+        "uploadDate": "2020-11-18",
+        "art": null,
+        "brands": [
+          "Humortechnikum"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-record",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-JYCrX-lnQ0Y.webp",
+          "source": "https://i.ytimg.com/vi/JYCrX-lnQ0Y/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "KctuwhkvE38",
+        "title": "Raktár BáR | Bazilika, Hercegprímás u. 12.",
+        "uploader": "HIPStudio • Kommunikációs Ügynökség",
+        "uploadDate": "2020-11-18",
+        "art": null,
+        "brands": [
+          "Raktár BáR"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-record",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-KctuwhkvE38.webp",
+          "source": "https://i.ytimg.com/vi/KctuwhkvE38/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "oCM2EoJVa4E",
+        "title": "Ferrari California test",
+        "uploader": "HIPStudio • Kommunikációs Ügynökség",
+        "uploadDate": "2020-11-16",
+        "art": null,
+        "brands": [
+          "Ferrari California"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-record",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-oCM2EoJVa4E.webp",
+          "source": "https://i.ytimg.com/vi/oCM2EoJVa4E/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "sy16XGwzMQM",
+        "title": "Olympus Milc Club bemutatja - Most vagy Soha - fotópályázat és kiállítás",
+        "uploader": "HIPStudio • Kommunikációs Ügynökség",
+        "uploadDate": "2020-11-16",
+        "art": null,
+        "brands": [
+          "Olympus",
+          "MILC Club"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-record",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-sy16XGwzMQM.webp",
+          "source": "https://i.ytimg.com/vi/sy16XGwzMQM/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "KeLVKz1jmgg",
+        "title": "WorldSkills Kazan 2019 Összefoglaló",
+        "uploader": "HIPStudio • Kommunikációs Ügynökség",
+        "uploadDate": "2020-05-27",
+        "art": null,
+        "brands": [
+          "WorldSkills"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-record",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-KeLVKz1jmgg.webp",
+          "source": "https://i.ytimg.com/vi/KeLVKz1jmgg/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "tcbCjjPgV2E",
+        "title": "Snowattack 2019 - Non Official After Movie - #shotoniphonexs",
+        "uploader": "HIPStudio • Kommunikációs Ügynökség",
+        "uploadDate": "2019-02-03",
+        "art": null,
+        "brands": [
+          "Snowattack 2019"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-record",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-tcbCjjPgV2E.webp",
+          "source": "https://i.ytimg.com/vi/tcbCjjPgV2E/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "5aL6x-ghEpI",
+        "title": "FDF image Movie 2017",
+        "uploader": "HIPStudio • Kommunikációs Ügynökség",
+        "uploadDate": "2019-01-20",
+        "art": null,
+        "brands": [
+          "FDF"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-record",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-5aL6x-ghEpI.webp",
+          "source": "https://i.ytimg.com/vi/5aL6x-ghEpI/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "nuH93Lys9vo",
+        "title": "BURN Yard BUDAPEST",
+        "uploader": "HIPStudio • Kommunikációs Ügynökség",
+        "uploadDate": "2019-01-20",
+        "art": null,
+        "brands": [
+          "BURN"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-record",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-nuH93Lys9vo.webp",
+          "source": "https://i.ytimg.com/vi/nuH93Lys9vo/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "39eDdbkde7c",
+        "title": "Cross Fit film 2016",
+        "uploader": "HIPStudio • Kommunikációs Ügynökség",
+        "uploadDate": "2019-01-20",
+        "art": null,
+        "brands": [
+          "CrossFit (sportág)"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-record",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-39eDdbkde7c.webp",
+          "source": "https://i.ytimg.com/vi/39eDdbkde7c/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      }
+    ]
+  },
+  {
+    "id": "werk",
+    "url": "https://www.youtube.com/playlist?list=PLwsdxt-KFeDhlLtaX00oKHK_jMQF57N9G",
+    "title": "Werkfilmek",
+    "period": null,
+    "role": "archive",
+    "brands": [],
+    "videos": [
+      {
+        "id": "cGXUqKWcRFY",
+        "title": "TOUCH — Photography Exhibition in Munich, Germany | Norbert Bánhalmi",
+        "uploader": "BANHALMI Photography",
+        "uploadDate": "2026-10-28",
+        "art": "touch-wien",
+        "brands": [
+          "TOUCH"
+        ],
+        "brandRole": "related-project",
+        "production": "current-archive",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-cGXUqKWcRFY.webp",
+          "source": "https://i.ytimg.com/vi/cGXUqKWcRFY/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "c-C5g2l_gLE",
+        "title": "TOUCH — Photography Exhibition | Vienna, Austria",
+        "uploader": "BANHALMI Photography",
+        "uploadDate": "2026-10-28",
+        "art": "touch-wien",
+        "brands": [
+          "TOUCH"
+        ],
+        "brandRole": "related-project",
+        "production": "current-archive",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-c-C5g2l_gLE.webp",
+          "source": "https://i.ytimg.com/vi/c-C5g2l_gLE/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "V8ukNSqlFQU",
+        "title": "BP RG EB EVENT Photography | Bánhalmi Norbert",
+        "uploader": "BANHALMI Photography",
+        "uploadDate": "2026-02-21",
+        "art": "",
+        "brands": [
+          "Ritmikus gimnasztika Európa-bajnokság, Budapest"
+        ],
+        "brandRole": "related-project",
+        "production": "current-archive",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-V8ukNSqlFQU.webp",
+          "source": "https://i.ytimg.com/vi/V8ukNSqlFQU/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "Jv9G9URQXlI",
+        "title": "Budapesti fotósviadal a zsűri szemszögéből",
+        "uploader": "BANHALMI Photography",
+        "uploadDate": "2025-01-02",
+        "art": "",
+        "brands": [
+          "Budapesti Fotósviadal"
+        ],
+        "brandRole": "related-project",
+        "production": "current-archive",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-Jv9G9URQXlI.webp",
+          "source": "https://i.ytimg.com/vi/Jv9G9URQXlI/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "KAhKsLnSO_c",
+        "title": "Én a Nő fotókiállítás | Bécs",
+        "uploader": "BANHALMI Photography",
+        "uploadDate": "2025-01-01",
+        "art": "enano",
+        "brands": [
+          "Én a Nő"
+        ],
+        "brandRole": "related-project",
+        "production": "current-archive",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-KAhKsLnSO_c.webp",
+          "source": "https://i.ytimg.com/vi/KAhKsLnSO_c/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "0-snau_-Rlo",
+        "title": "Balerina Project kiállítás | New York",
+        "uploader": "BANHALMI Photography",
+        "uploadDate": "2025-01-01",
+        "art": "balerina-project-new-york",
+        "brands": [
+          "Ballerina Project New York"
+        ],
+        "brandRole": "related-project",
+        "production": "current-archive",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-0-snau_-Rlo.webp",
+          "source": "https://i.ytimg.com/vi/0-snau_-Rlo/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "9SFMwYpgr8A",
+        "title": "Első fotókiállításom New York-ban",
+        "uploader": "BANHALMI Photography",
+        "uploadDate": "2025-01-01",
+        "art": "fotokiallitas3",
+        "brands": [
+          "Magyar nők New Yorkban"
+        ],
+        "brandRole": "related-project",
+        "production": "current-archive",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-9SFMwYpgr8A.webp",
+          "source": "https://i.ytimg.com/vi/9SFMwYpgr8A/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "3jmljUgMxSk",
+        "title": "Nőnapi fotókiállítás – Stefánia Palota | Budapest",
+        "uploader": "BANHALMI Photography",
+        "uploadDate": "2025-01-01",
+        "art": "",
+        "brands": [
+          "Stefánia Palota"
+        ],
+        "brandRole": "related-project",
+        "production": "current-archive",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-3jmljUgMxSk.webp",
+          "source": "https://i.ytimg.com/vi/3jmljUgMxSk/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "emvkvn4kKr8",
+        "title": "PIN UP és Vintage stílusú fotókiállítás",
+        "uploader": "BANHALMI Photography",
+        "uploadDate": "2025-01-01",
+        "art": "fotokiallitas2",
+        "brands": [
+          "Régi csibészes idők"
+        ],
+        "brandRole": "related-project",
+        "production": "current-archive",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-emvkvn4kKr8.webp",
+          "source": "https://i.ytimg.com/vi/emvkvn4kKr8/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "YU2MrmE3jIg",
+        "title": "Színfalak mögött – Divat és Portfólió fotózás werk film",
+        "uploader": "BANHALMI Photography",
+        "uploadDate": "2024-12-30",
+        "art": "",
+        "brands": [],
+        "brandRole": "not-identified",
+        "production": "current-archive",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-YU2MrmE3jIg.webp",
+          "source": "https://i.ytimg.com/vi/YU2MrmE3jIg/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "MgOnS3eE1w0",
+        "title": "Portréfotózás New York-ban a Times Squaren",
+        "uploader": "BANHALMI Photography",
+        "uploadDate": "2022-09-14",
+        "art": "",
+        "brands": [],
+        "brandRole": "not-identified",
+        "production": "current-archive",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-MgOnS3eE1w0.webp",
+          "source": "https://i.ytimg.com/vi/MgOnS3eE1w0/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "A8q0vhCg9Ds",
+        "title": "Cocktail Sport, 2018-as Fitness ruha kollekció fotózás",
+        "uploader": "BANHALMI Photography",
+        "uploadDate": "2018-01-22",
+        "art": "",
+        "brands": [
+          "Cocktail Sport"
+        ],
+        "brandRole": "related-project",
+        "production": "current-archive",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-A8q0vhCg9Ds.webp",
+          "source": "https://i.ytimg.com/vi/A8q0vhCg9Ds/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "i8v_7xEp_go",
+        "title": "Ébredés – Stefánia Palota megnyitó",
+        "uploader": "BANHALMI Photography",
+        "uploadDate": "2017-11-04",
+        "art": "ebredes",
+        "brands": [
+          "Ébredés"
+        ],
+        "brandRole": "related-project",
+        "production": "current-archive",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-i8v_7xEp_go.webp",
+          "source": "https://i.ytimg.com/vi/i8v_7xEp_go/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "beVLw0zzKNM",
+        "title": "Ébredés – Noszvaj, Csendülő könyvbemutató",
+        "uploader": "BANHALMI Photography",
+        "uploadDate": "2017-05-20",
+        "art": "ebredes",
+        "brands": [
+          "Csendülő · Ébredés"
+        ],
+        "brandRole": "related-project",
+        "production": "current-archive",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-beVLw0zzKNM.webp",
+          "source": "https://i.ytimg.com/vi/beVLw0zzKNM/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      }
+    ]
+  },
+  {
+    "id": "rise",
+    "url": "https://www.youtube.com/playlist?list=PLwsdxt-KFeDi4sDzgr8vLToa-vmGBcQlp",
+    "title": "Rise FM | 2009–2011",
+    "period": "2009–2011",
+    "role": "historical-photo",
+    "brands": [
+      "Rise FM"
+    ],
+    "videos": [
+      {
+        "id": "kL5Wjj1lCa8",
+        "title": "RISE FM műsorvezetők címlapfotózása  |  www.hipstudio.hu",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:10",
+        "brands": [
+          "Rise FM"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-kL5Wjj1lCa8.webp",
+          "source": "https://i.ytimg.com/vi/kL5Wjj1lCa8/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "JWx9eY9vib8",
+        "title": "2010.05.01. Rise FM TWILIGHT Party and NiteForce @ Flört Club",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "4:25",
+        "brands": [
+          "Rise FM",
+          "Flört Club",
+          "NiteForce"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2010-05-01",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-JWx9eY9vib8.webp",
+          "source": "https://i.ytimg.com/vi/JWx9eY9vib8/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "sj7-HjzGi50",
+        "title": "Niterise Beachball Party 2010.06.25 @ Balatonfüred, Annagora Aquapark",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "7:30",
+        "brands": [
+          "Rise FM",
+          "Annagora Aquapark"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2010-06-25",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-sj7-HjzGi50.webp",
+          "source": "https://i.ytimg.com/vi/sj7-HjzGi50/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "HCqSqDs-V04",
+        "title": "2010.06.25. Niterise Beachball Party @ Balatonfüred | Utcai Táncosok bemutatója és fellépése",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:13",
+        "brands": [
+          "Rise FM"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2010-06-25",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-HCqSqDs-V04.webp",
+          "source": "https://i.ytimg.com/vi/HCqSqDs-V04/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "0R48jdVF18A",
+        "title": "RISE FM NiteRise Beachball Party - 2009.08.20. Double Night  slideshow",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:38",
+        "brands": [
+          "Rise FM"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2009-08-20",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-0R48jdVF18A.webp",
+          "source": "https://i.ytimg.com/vi/0R48jdVF18A/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "qv2NUsOT5SY",
+        "title": "NiteRise Beachball Party Syke 'N Sugarstarr / Inusa Dawuda 2009.07.25.",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:46",
+        "brands": [
+          "Rise FM"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2009-07-25",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-qv2NUsOT5SY.webp",
+          "source": "https://i.ytimg.com/vi/qv2NUsOT5SY/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "mzJBT5SLM6U",
+        "title": "NiteRise Beachball Party 2009.06.27. Chicane LIVE | Nite Rise",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:35",
+        "brands": [
+          "Rise FM"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2009-06-27",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-mzJBT5SLM6U.webp",
+          "source": "https://i.ytimg.com/vi/mzJBT5SLM6U/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "VWqsL62QXNg",
+        "title": "NiteRise Beachball Party Syke 'N Sugarstarr / Inusa Dawuda 2009.07.25.",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:46",
+        "brands": [
+          "Rise FM"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2009-07-25",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-VWqsL62QXNg.webp",
+          "source": "https://i.ytimg.com/vi/VWqsL62QXNg/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "vsevPLXJPNg",
+        "title": "2010.04.03. Rise FM TWILIGHT Party and NiteForce @ STUDIO",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:19",
+        "brands": [
+          "Rise FM",
+          "NiteForce"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2010-04-03",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-vsevPLXJPNg.webp",
+          "source": "https://i.ytimg.com/vi/vsevPLXJPNg/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      }
+    ]
+  },
+  {
+    "id": "snow",
+    "url": "https://www.youtube.com/playlist?list=PLwsdxt-KFeDj84yRBGMBcbhQSsIjk6kdt",
+    "title": "Snowattack | 2011",
+    "period": "2011",
+    "role": "historical-photo",
+    "brands": [
+      "Snowattack",
+      "Fundango",
+      "Red Bull"
+    ],
+    "videos": [
+      {
+        "id": "-Qw4q_j4v-s",
+        "title": "Fundango Snowattack 2011 - Spot (HD)",
+        "uploader": "CityTakeover",
+        "length": "1:04",
+        "brands": [
+          "Snowattack",
+          "Fundango",
+          "Red Bull"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt--Qw4q_j4v-s.webp",
+          "source": "https://i.ytimg.com/vi/-Qw4q_j4v-s/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "gfE5Nrh5dGg",
+        "title": "FUNDANGO SNOWATTACK 2011 | DAY 1",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "5:33",
+        "brands": [
+          "Snowattack",
+          "Fundango",
+          "Red Bull"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-gfE5Nrh5dGg.webp",
+          "source": "https://i.ytimg.com/vi/gfE5Nrh5dGg/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "KSYhBoHQ7hw",
+        "title": "FUNDANGO SNOWATTACK 2011 | DAY 2",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:49",
+        "brands": [
+          "Snowattack",
+          "Fundango",
+          "Red Bull"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-KSYhBoHQ7hw.webp",
+          "source": "https://i.ytimg.com/vi/KSYhBoHQ7hw/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "dx6xcZWW59M",
+        "title": "FUNDANGO SNOWATTACK 2011 | DAY 3",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "4:41",
+        "brands": [
+          "Snowattack",
+          "Fundango",
+          "Red Bull"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-dx6xcZWW59M.webp",
+          "source": "https://i.ytimg.com/vi/dx6xcZWW59M/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "zlN28C7rS-c",
+        "title": "FUNDANGO SNOWATTACK 2011 | DAY 4",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "5:16",
+        "brands": [
+          "Snowattack",
+          "Fundango",
+          "Red Bull"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-zlN28C7rS-c.webp",
+          "source": "https://i.ytimg.com/vi/zlN28C7rS-c/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "4NyM_I_0sUI",
+        "title": "FUNDANGO SNOWATTACK 2011 | DAY 5",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "5:00",
+        "brands": [
+          "Snowattack",
+          "Fundango",
+          "Red Bull"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-4NyM_I_0sUI.webp",
+          "source": "https://i.ytimg.com/vi/4NyM_I_0sUI/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "gk6KYVSruDQ",
+        "title": "FUNDANGO SNOWATTACK 2011 | DAY 6",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:51",
+        "brands": [
+          "Snowattack",
+          "Fundango",
+          "Red Bull"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-gk6KYVSruDQ.webp",
+          "source": "https://i.ytimg.com/vi/gk6KYVSruDQ/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "zLvKYRWDmdw",
+        "title": "FUNDANGO SNOWATTACK 2011 | DAY 7",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "4:13",
+        "brands": [
+          "Snowattack",
+          "Fundango",
+          "Red Bull"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-zLvKYRWDmdw.webp",
+          "source": "https://i.ytimg.com/vi/zLvKYRWDmdw/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "4DJFlpwRTgo",
+        "title": "SunnyJunkie : FUNDANGO SNOWATTACK 2011 D'n'B mix ( official )",
+        "uploader": "DjSunnyJunkie",
+        "length": "5:15",
+        "brands": [
+          "Snowattack",
+          "Fundango",
+          "Red Bull"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-4DJFlpwRTgo.webp",
+          "source": "https://i.ytimg.com/vi/4DJFlpwRTgo/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      }
+    ]
+  },
+  {
+    "id": "roxy",
+    "url": "https://www.youtube.com/playlist?list=PLwsdxt-KFeDjKpk_5xMYnog6VOfgXojJY",
+    "title": "96.4 Roxy Rádió | 2010–2011",
+    "period": "2010–2011",
+    "role": "historical-photo",
+    "brands": [
+      "96.4 Roxy Rádió"
+    ],
+    "videos": [
+      {
+        "id": "XbYEqSck8cY",
+        "title": "Elindult a 96.4 ROXY Rádió látványstúdiója, a budapesti Aréna Plázában",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "1:59",
+        "brands": [
+          "96.4 Roxy Rádió",
+          "Aréna Plaza"
+        ],
+        "brandRole": "named-context",
+        "production": "credited-video",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-XbYEqSck8cY.webp",
+          "source": "https://i.ytimg.com/vi/XbYEqSck8cY/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "ssIa8LFioqU",
+        "title": "ROXY RÁDIÓ Stáb fotózás a HIPStudio fotóstúdiójában",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "4:50",
+        "brands": [
+          "96.4 Roxy Rádió"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-ssIa8LFioqU.webp",
+          "source": "https://i.ytimg.com/vi/ssIa8LFioqU/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "fTw8aRSr0r4",
+        "title": "Palace Dance Club vs. ROXY Rádió Party",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:09",
+        "brands": [
+          "96.4 Roxy Rádió",
+          "Palace Dance Club"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-fTw8aRSr0r4.webp",
+          "source": "https://i.ytimg.com/vi/fTw8aRSr0r4/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "xCZgF8gOlyI",
+        "title": "2010.07.17. ROXY AIRLINES PARTY @ Palace Dance Club Siófok",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "6:36",
+        "brands": [
+          "96.4 Roxy Rádió",
+          "Palace Dance Club"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2010-07-17",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-xCZgF8gOlyI.webp",
+          "source": "https://i.ytimg.com/vi/xCZgF8gOlyI/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "bv5GRK9xP5c",
+        "title": "ROXY LIVE LOLLIPOP PARTY @ Bed Beach",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:41",
+        "brands": [
+          "96.4 Roxy Rádió",
+          "Bed Beach"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-bv5GRK9xP5c.webp",
+          "source": "https://i.ytimg.com/vi/bv5GRK9xP5c/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "ofqtrYdQNk4",
+        "title": "ROXY LIVE Fashion Party @UP! The Club",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:59",
+        "brands": [
+          "96.4 Roxy Rádió",
+          "UP! The Club"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-ofqtrYdQNk4.webp",
+          "source": "https://i.ytimg.com/vi/ofqtrYdQNk4/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "a75AwUZ4bNw",
+        "title": "Sandy Rivera @ UP! The Club",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:34",
+        "brands": [
+          "96.4 Roxy Rádió",
+          "UP! The Club"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-a75AwUZ4bNw.webp",
+          "source": "https://i.ytimg.com/vi/a75AwUZ4bNw/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "PK5k_79-3aE",
+        "title": "ROXY LIVE HALLOWEEN PARTY @ UP ! The Club",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:45",
+        "brands": [
+          "96.4 Roxy Rádió",
+          "UP! The Club"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-PK5k_79-3aE.webp",
+          "source": "https://i.ytimg.com/vi/PK5k_79-3aE/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "MASqsSYIcoU",
+        "title": "2010.05.15. ROXY Live Szezonzáró party @ UP! The Club",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:13",
+        "brands": [
+          "96.4 Roxy Rádió",
+          "UP! The Club"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2010-05-15",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-MASqsSYIcoU.webp",
+          "source": "https://i.ytimg.com/vi/MASqsSYIcoU/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "bbDNGf9XmSU",
+        "title": "2010.03.19. ROXY AIRLINES @ STUDIO",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "4:14",
+        "brands": [
+          "96.4 Roxy Rádió"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2010-03-19",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-bbDNGf9XmSU.webp",
+          "source": "https://i.ytimg.com/vi/bbDNGf9XmSU/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "52PTZvgdS1s",
+        "title": "2010.03.19. ROXY AIRLINES @ STUDIO, Devergo divatbemutató, a BAD BOYZ -al",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:45",
+        "brands": [
+          "96.4 Roxy Rádió",
+          "Devergo"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2010-03-19",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-52PTZvgdS1s.webp",
+          "source": "https://i.ytimg.com/vi/52PTZvgdS1s/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "CSRsaYCsQhw",
+        "title": "2010.06.16. ROXY Classic Party @ Dokk Beach",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:06",
+        "brands": [
+          "96.4 Roxy Rádió",
+          "Dokk Beach"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2010-06-16",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-CSRsaYCsQhw.webp",
+          "source": "https://i.ytimg.com/vi/CSRsaYCsQhw/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "OzsJgYlwWAU",
+        "title": "2010 -es Playmate jelöltek a ROXY LIVE -ban",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "1:35",
+        "brands": [
+          "96.4 Roxy Rádió"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-OzsJgYlwWAU.webp",
+          "source": "https://i.ytimg.com/vi/OzsJgYlwWAU/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "l5aUdwRizJA",
+        "title": "Apple iPhone 4 premier, T - Mobile, Aréna Pláza",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:11",
+        "brands": [
+          "96.4 Roxy Rádió",
+          "Aréna Plaza",
+          "Apple",
+          "T-Mobile"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-l5aUdwRizJA.webp",
+          "source": "https://i.ytimg.com/vi/l5aUdwRizJA/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "ujWBH9-Pvew",
+        "title": "A 96.4 ROXY Rádió adásának utolsó percei. (official )",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:12",
+        "brands": [
+          "96.4 Roxy Rádió"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-ujWBH9-Pvew.webp",
+          "source": "https://i.ytimg.com/vi/ujWBH9-Pvew/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "SfaarkDQdXY",
+        "title": "ROXY Weekend 2010 Balaton",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:37",
+        "brands": [
+          "96.4 Roxy Rádió"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-SfaarkDQdXY.webp",
+          "source": "https://i.ytimg.com/vi/SfaarkDQdXY/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster",
+    "url": "https://www.youtube.com/playlist?list=PLwsdxt-KFeDiz0XtlTi50PPYgaTsLQ5EE",
+    "title": "Monster Fridge Festival | 2011",
+    "period": "2011",
+    "role": "historical-media",
+    "brands": [
+      "Monster Energy",
+      "Fridge Festival"
+    ],
+    "videos": [
+      {
+        "id": "NYlOTbqBZbI",
+        "title": "FRIDGE TV | 1.",
+        "uploader": "FridgeTVofficial",
+        "length": "6:14",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "credited-video",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-NYlOTbqBZbI.webp",
+          "source": "https://i.ytimg.com/vi/NYlOTbqBZbI/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "m-6ZLfC6I7U",
+        "title": "FRIDGE TV | 2.",
+        "uploader": "FridgeTVofficial",
+        "length": "3:57",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-m-6ZLfC6I7U.webp",
+          "source": "https://i.ytimg.com/vi/m-6ZLfC6I7U/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "8WRDTIfBnsA",
+        "title": "FRIDGE TV | 3.",
+        "uploader": "FridgeTVofficial",
+        "length": "4:39",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-8WRDTIfBnsA.webp",
+          "source": "https://i.ytimg.com/vi/8WRDTIfBnsA/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "qDUCH6yZHSg",
+        "title": "FRIDGE TV | 4.",
+        "uploader": "FridgeTVofficial",
+        "length": "3:12",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-qDUCH6yZHSg.webp",
+          "source": "https://i.ytimg.com/vi/qDUCH6yZHSg/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "PayPcc4ywag",
+        "title": "FRIDGE TV | 5.",
+        "uploader": "FridgeTVofficial",
+        "length": "2:24",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-PayPcc4ywag.webp",
+          "source": "https://i.ytimg.com/vi/PayPcc4ywag/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "duwzvMMe72Y",
+        "title": "Fridge Tehetségkutató előzetes",
+        "uploader": "FridgeTVofficial",
+        "length": "0:36",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-duwzvMMe72Y.webp",
+          "source": "https://i.ytimg.com/vi/duwzvMMe72Y/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "hygGEBc5aUo",
+        "title": "FRIDGE TV | 7.",
+        "uploader": "FridgeTVofficial",
+        "length": "6:59",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-hygGEBc5aUo.webp",
+          "source": "https://i.ytimg.com/vi/hygGEBc5aUo/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "MqAKWNlJFvc",
+        "title": "FRIDGE TV | 8.",
+        "uploader": "FridgeTVofficial",
+        "length": "6:33",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-MqAKWNlJFvc.webp",
+          "source": "https://i.ytimg.com/vi/MqAKWNlJFvc/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "_5DWqX29V7k",
+        "title": "FRIDGE TV | 9.",
+        "uploader": "FridgeTVofficial",
+        "length": "5:08",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-_5DWqX29V7k.webp",
+          "source": "https://i.ytimg.com/vi/_5DWqX29V7k/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "EwDSp9v1gd0",
+        "title": "FRIDGE TV | 10.",
+        "uploader": "FridgeTVofficial",
+        "length": "2:14",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-EwDSp9v1gd0.webp",
+          "source": "https://i.ytimg.com/vi/EwDSp9v1gd0/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "ZcuWEzz-K6Y",
+        "title": "FRIDGE TV | 11.",
+        "uploader": "FridgeTVofficial",
+        "length": "1:38",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-ZcuWEzz-K6Y.webp",
+          "source": "https://i.ytimg.com/vi/ZcuWEzz-K6Y/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "WgJ-VKdfGaM",
+        "title": "FRIDGE TV | 12.",
+        "uploader": "FridgeTVofficial",
+        "length": "4:57",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-WgJ-VKdfGaM.webp",
+          "source": "https://i.ytimg.com/vi/WgJ-VKdfGaM/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "_toQviL1_nc",
+        "title": "FRIDGE TV | 13.",
+        "uploader": "FridgeTVofficial",
+        "length": "2:44",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-_toQviL1_nc.webp",
+          "source": "https://i.ytimg.com/vi/_toQviL1_nc/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "Uq7ltmlW2X0",
+        "title": "FRIDGE TV | 14.",
+        "uploader": "FridgeTVofficial",
+        "length": "2:42",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-Uq7ltmlW2X0.webp",
+          "source": "https://i.ytimg.com/vi/Uq7ltmlW2X0/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "j8bzioOPZtM",
+        "title": "FRIDGE TV | 15.",
+        "uploader": "FridgeTVofficial",
+        "length": "1:21",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-j8bzioOPZtM.webp",
+          "source": "https://i.ytimg.com/vi/j8bzioOPZtM/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "IjQjU0tRYR4",
+        "title": "FRIDGE TV | 16.",
+        "uploader": "FridgeTVofficial",
+        "length": "1:58",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-IjQjU0tRYR4.webp",
+          "source": "https://i.ytimg.com/vi/IjQjU0tRYR4/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "hYe5sJEVsdY",
+        "title": "FRIDGE TV | 17.",
+        "uploader": "FridgeTVofficial",
+        "length": "2:01",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-hYe5sJEVsdY.webp",
+          "source": "https://i.ytimg.com/vi/hYe5sJEVsdY/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "eHz1sRXHz3o",
+        "title": "FRIDGE TV | 18.",
+        "uploader": "FridgeTVofficial",
+        "length": "3:39",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-eHz1sRXHz3o.webp",
+          "source": "https://i.ytimg.com/vi/eHz1sRXHz3o/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "kZMh8UoC1sc",
+        "title": "XBOX 360 a Monster Energy Fridge Festival -on.",
+        "uploader": "FridgeTVofficial",
+        "length": "3:08",
+        "brands": [
+          "Monster Energy",
+          "Fridge Festival",
+          "Xbox 360"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-kZMh8UoC1sc.webp",
+          "source": "https://i.ytimg.com/vi/kZMh8UoC1sc/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      }
+    ]
+  },
+  {
+    "id": "coke",
+    "url": "https://www.youtube.com/playlist?list=PLwsdxt-KFeDiXfxb2_mKQLcaNhQAvxUQW",
+    "title": "Coke Club Siófok | 2008–2011",
+    "period": "2008–2011",
+    "role": "historical-photo",
+    "brands": [
+      "Coke Club Siófok"
+    ],
+    "videos": [
+      {
+        "id": "1xiQGpn2NyQ",
+        "title": "MTV IKON EDDA Coke Club",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "5:05",
+        "brands": [
+          "Coke Club Siófok",
+          "MTV"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "otherCredit": "JSZV PROmotion Kft.",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-1xiQGpn2NyQ.webp",
+          "source": "https://i.ytimg.com/vi/1xiQGpn2NyQ/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "gFGISk9yV_c",
+        "title": "MTV IKON DEMJÉN Coke Club",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "4:09",
+        "brands": [
+          "Coke Club Siófok",
+          "MTV"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-gFGISk9yV_c.webp",
+          "source": "https://i.ytimg.com/vi/gFGISk9yV_c/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "VBNuAZRMvws",
+        "title": "MTV IKON HUNGÁRIA Coke Club",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:08",
+        "brands": [
+          "Coke Club Siófok",
+          "MTV"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-VBNuAZRMvws.webp",
+          "source": "https://i.ytimg.com/vi/VBNuAZRMvws/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "nn0aA08aaqA",
+        "title": "Coke Club Cinetrip 72h | 2009.08.20.",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "5:15",
+        "brands": [
+          "Coke Club Siófok",
+          "Cinetrip"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2009-08-20",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-nn0aA08aaqA.webp",
+          "source": "https://i.ytimg.com/vi/nn0aA08aaqA/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "Cb-mKUvtQeY",
+        "title": "2010.07.03. Megnyitotta kapuit, a Coke Club Siófokon.",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "1:20",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2010-07-03",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-Cb-mKUvtQeY.webp",
+          "source": "https://i.ytimg.com/vi/Cb-mKUvtQeY/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "rEUviejY-v8",
+        "title": "A Coke Club bemutatta: Mark Knight (UK), Michel Cleis (CH), Poli",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "7:43",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-rEUviejY-v8.webp",
+          "source": "https://i.ytimg.com/vi/rEUviejY-v8/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "n9ufxJ8Qos0",
+        "title": "Dob + Basszus, Ákos @ CokeClub Siófok",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "4:52",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-n9ufxJ8Qos0.webp",
+          "source": "https://i.ytimg.com/vi/n9ufxJ8Qos0/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "f-4qkJ9sjD8",
+        "title": "MTV ICON Ákos @ CokeClub Siófok",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "5:20",
+        "brands": [
+          "Coke Club Siófok",
+          "MTV"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-f-4qkJ9sjD8.webp",
+          "source": "https://i.ytimg.com/vi/f-4qkJ9sjD8/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "pw0dJw2GQkA",
+        "title": "Klubszurkolás: VB döntő meccsnézés a Coke Clubban",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:51",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-pw0dJw2GQkA.webp",
+          "source": "https://i.ytimg.com/vi/pw0dJw2GQkA/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "RWtR7bOA9-g",
+        "title": "2010.07.16. CokeClub Siófok | 15 perc hírnév",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:46",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2010-07-16",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-RWtR7bOA9-g.webp",
+          "source": "https://i.ytimg.com/vi/RWtR7bOA9-g/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "JMXR0-t_XDc",
+        "title": "2010.07.17. Siófok Coke Club | 6 órás freestyle tánctanítás",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "0:44",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2010-07-17",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-JMXR0-t_XDc.webp",
+          "source": "https://i.ytimg.com/vi/JMXR0-t_XDc/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "95Yac7Chloo",
+        "title": "Converse cipő festés @ Coke Club Siófok",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "1:10",
+        "brands": [
+          "Coke Club Siófok",
+          "Converse"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-95Yac7Chloo.webp",
+          "source": "https://i.ytimg.com/vi/95Yac7Chloo/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "GnO9mi7Un20",
+        "title": "O'neill szörfoktatás @ Coke Club Siófok",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "1:43",
+        "brands": [
+          "Coke Club Siófok",
+          "O’Neill"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-GnO9mi7Un20.webp",
+          "source": "https://i.ytimg.com/vi/GnO9mi7Un20/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "PMO1yJbE5DU",
+        "title": "JAMMAL Beatbox Show @ Coke Club Siófok",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:29",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-PMO1yJbE5DU.webp",
+          "source": "https://i.ytimg.com/vi/PMO1yJbE5DU/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "z2Tn4hZLUyg",
+        "title": "It's RITE Freestyle Fest 2010 @ Coke Club Siófok",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "6:38",
+        "brands": [
+          "Coke Club Siófok",
+          "RITE Freestyle Fest"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-z2Tn4hZLUyg.webp",
+          "source": "https://i.ytimg.com/vi/z2Tn4hZLUyg/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "39D2Bb8U6sE",
+        "title": "Coke Club bemutatja: Casino Bangkok vol. 1 - Florian Meindl (AT)",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:20",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-39D2Bb8U6sE.webp",
+          "source": "https://i.ytimg.com/vi/39D2Bb8U6sE/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "mXXGmjsnxsE",
+        "title": "Rise FM NITE RISE Party - Eddie Thoneick (DE) @ CokeClub Siófok",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:35",
+        "brands": [
+          "Coke Club Siófok",
+          "Rise FM"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-mXXGmjsnxsE.webp",
+          "source": "https://i.ytimg.com/vi/mXXGmjsnxsE/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "tjffaCV_dk4",
+        "title": "MTV ICON, Nagy Feró @ Coke Club",
+        "uploader": "Elek Anett",
+        "length": "3:13",
+        "brands": [
+          "Coke Club Siófok",
+          "MTV"
+        ],
+        "brandRole": "named-context",
+        "production": "mixed-source",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-tjffaCV_dk4.webp",
+          "source": "https://i.ytimg.com/vi/tjffaCV_dk4/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "WN1mNEE1RfY",
+        "title": "COSMOPOLITAN Guinness - rekordkísérlet @ Coke Club Siófok",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:46",
+        "brands": [
+          "Coke Club Siófok",
+          "Cosmopolitan"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-WN1mNEE1RfY.webp",
+          "source": "https://i.ytimg.com/vi/WN1mNEE1RfY/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "xhYowyDedAk",
+        "title": "A Coke Club bemutatja: Ferry Corsten (NL)",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:04",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-xhYowyDedAk.webp",
+          "source": "https://i.ytimg.com/vi/xhYowyDedAk/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "QAQ5pldg0A8",
+        "title": "A Coke Club bemutatja: Monitor Special Open air",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:12",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-QAQ5pldg0A8.webp",
+          "source": "https://i.ytimg.com/vi/QAQ5pldg0A8/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "7B9HzRXBLAk",
+        "title": "2010.08.14 -én a Coke Club és a djuice bemutatta: Hairy Day for Night",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "4:41",
+        "brands": [
+          "Coke Club Siófok",
+          "djuice"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2010-08-14",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-7B9HzRXBLAk.webp",
+          "source": "https://i.ytimg.com/vi/7B9HzRXBLAk/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "fZmnEMrEuww",
+        "title": "2010.08.15. vasárnap @ Coke Club Siófok",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "1:49",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2010-08-15",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-fZmnEMrEuww.webp",
+          "source": "https://i.ytimg.com/vi/fZmnEMrEuww/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "7R2v0p7zCBc",
+        "title": "A Coke Club és a Djuice bemutatja odösösz szuperproducer: Hedonisták napja",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:36",
+        "brands": [
+          "Coke Club Siófok",
+          "djuice"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-7R2v0p7zCBc.webp",
+          "source": "https://i.ytimg.com/vi/7R2v0p7zCBc/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "zo6TbJpMcGI",
+        "title": "A Coke Club bemutatja: Casino Bangkok vol. 3 - Fine Cut Bodies + Amb",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:56",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-zo6TbJpMcGI.webp",
+          "source": "https://i.ytimg.com/vi/zo6TbJpMcGI/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "xybbrNusPCI",
+        "title": "Rise FM Nite Rise Party - Thomas Gold (DE) @ Coke Club",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:41",
+        "brands": [
+          "Coke Club Siófok",
+          "Rise FM"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-xybbrNusPCI.webp",
+          "source": "https://i.ytimg.com/vi/xybbrNusPCI/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "xqSY6wYrj9E",
+        "title": "A Coke Club bemutatja: Deadcode & Friends",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:02",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-xqSY6wYrj9E.webp",
+          "source": "https://i.ytimg.com/vi/xqSY6wYrj9E/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "jAwxc6Ao75Q",
+        "title": "Lesz mit mesélned 2010 @ Coke Club Siófok",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "4:11",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-jAwxc6Ao75Q.webp",
+          "source": "https://i.ytimg.com/vi/jAwxc6Ao75Q/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "XwNyloc_7RQ",
+        "title": "2011.07.02. @ Coke Club Siófok | LOCO DICE | tINI | Poli vs. Nora Naughty",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:14",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-07-02",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-XwNyloc_7RQ.webp",
+          "source": "https://i.ytimg.com/vi/XwNyloc_7RQ/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "Ia68razdvVQ",
+        "title": "2011.07.09. @ Coke Club Siófok | TAIO CRUZ | Compact Disco | DJ Revolution & DJ O' Neal",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:43",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-07-09",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-Ia68razdvVQ.webp",
+          "source": "https://i.ytimg.com/vi/Ia68razdvVQ/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "ALFKBkMzojk",
+        "title": "2011.07.09. @ Coke Club Siófok | It's RITE Freestyle Fest",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:12",
+        "brands": [
+          "Coke Club Siófok",
+          "RITE Freestyle Fest"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-07-09",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-ALFKBkMzojk.webp",
+          "source": "https://i.ytimg.com/vi/ALFKBkMzojk/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "73bhFSppyqE",
+        "title": "2011.07.15. @ Coke Club, Siófok | Gringo Sztár Koncert",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "4:13",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-07-15",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-73bhFSppyqE.webp",
+          "source": "https://i.ytimg.com/vi/73bhFSppyqE/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "UjHIxQ6NQj4",
+        "title": "2011.07.16. @ Coke Club, Siófok | Glamour Beach Party",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:21",
+        "brands": [
+          "Coke Club Siófok",
+          "Glamour"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-07-16",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-UjHIxQ6NQj4.webp",
+          "source": "https://i.ytimg.com/vi/UjHIxQ6NQj4/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "EXZB3gz8NOI",
+        "title": "2011.07.16. @ Coke Club, Siófok | NITERISE Special, RAE & NITEFORCE",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:03",
+        "brands": [
+          "Coke Club Siófok",
+          "Rise FM",
+          "NiteForce"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-07-16",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-EXZB3gz8NOI.webp",
+          "source": "https://i.ytimg.com/vi/EXZB3gz8NOI/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "bexC4YAYK3Q",
+        "title": "2011.07.23. @ Coke Club, Siófok | Vodafone presents: Rock the House",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "1:51",
+        "brands": [
+          "Coke Club Siófok",
+          "Vodafone"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-07-23",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-bexC4YAYK3Q.webp",
+          "source": "https://i.ytimg.com/vi/bexC4YAYK3Q/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "GMDKsYn_sPM",
+        "title": "2011.07.22. @ Coke Club, Siófok | Paul van Dyk",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "1:56",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-07-22",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-GMDKsYn_sPM.webp",
+          "source": "https://i.ytimg.com/vi/GMDKsYn_sPM/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "3SXKlqjlfAQ",
+        "title": "2011.07.30. @ Coke Club, Siófok | Magyar Hal Napja",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "1:47",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-07-30",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-3SXKlqjlfAQ.webp",
+          "source": "https://i.ytimg.com/vi/3SXKlqjlfAQ/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "3N1ZPKeRmvM",
+        "title": "2011.08.05. @ Coke Club, Siófok | Monitor Open Air",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:05",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-08-05",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-3N1ZPKeRmvM.webp",
+          "source": "https://i.ytimg.com/vi/3N1ZPKeRmvM/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "_p5L3a8B4KU",
+        "title": "2011.08.06. Coke Club, Siófok | Cosmopolitan Bikini Party Day",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:21",
+        "brands": [
+          "Coke Club Siófok",
+          "Cosmopolitan"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-08-06",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-_p5L3a8B4KU.webp",
+          "source": "https://i.ytimg.com/vi/_p5L3a8B4KU/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "6TKWZEkXZr4",
+        "title": "2011.08.06. Coke Club, Siófok | Tiga, Richard Dorfmeister feat. Ras T-Weed",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:04",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-08-06",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-6TKWZEkXZr4.webp",
+          "source": "https://i.ytimg.com/vi/6TKWZEkXZr4/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "-av7Lf10uck",
+        "title": "2011.08.13. Coke Club, Siófok | Tinikonok Napja",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "1:49",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-08-13",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt--av7Lf10uck.webp",
+          "source": "https://i.ytimg.com/vi/-av7Lf10uck/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "kC6Fj1Tn-CU",
+        "title": "2011.08.18. Coke Club, Siófok | MININITE",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:01",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-08-18",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-kC6Fj1Tn-CU.webp",
+          "source": "https://i.ytimg.com/vi/kC6Fj1Tn-CU/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "GyM0gWMO24s",
+        "title": "2011.08.19. Coke Club, Siófok | Deadcode & Friends",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:04",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-08-19",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-GyM0gWMO24s.webp",
+          "source": "https://i.ytimg.com/vi/GyM0gWMO24s/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "WYwg4Dy9DS8",
+        "title": "2011.08.20. Coke Club, Siófok | Tűzijáték, Görögtűz",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:33",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-08-20",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-WYwg4Dy9DS8.webp",
+          "source": "https://i.ytimg.com/vi/WYwg4Dy9DS8/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "ZQrHprdDgyo",
+        "title": "2011.08.20. Coke Club, Siófok | RiseFM NiteRise Summer Shutdown",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "3:00",
+        "brands": [
+          "Coke Club Siófok",
+          "Rise FM"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-08-20",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-ZQrHprdDgyo.webp",
+          "source": "https://i.ytimg.com/vi/ZQrHprdDgyo/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "EPHtG8nVZaw",
+        "title": "Coke Club 2011 pillanatkép",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:42",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-EPHtG8nVZaw.webp",
+          "source": "https://i.ytimg.com/vi/EPHtG8nVZaw/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "NQWSxEP6VNc",
+        "title": "Coke Club Remember Party @ Coke Club Siófok",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "4:36",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-NQWSxEP6VNc.webp",
+          "source": "https://i.ytimg.com/vi/NQWSxEP6VNc/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "YcKLk8Fzvwc",
+        "title": "2011.08.21. Coke Club, Siófok | Coke Staff és az utolsó percek",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "12:02",
+        "brands": [
+          "Coke Club Siófok"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "listedDate": "2011-08-21",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-YcKLk8Fzvwc.webp",
+          "source": "https://i.ytimg.com/vi/YcKLk8Fzvwc/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      },
+      {
+        "id": "1XIdl98m77c",
+        "title": "Swatch karóra Color Code családjának bemutatója @ Coke Club Siófok",
+        "uploader": "Brand Art X HIPStudio",
+        "length": "2:11",
+        "brands": [
+          "Coke Club Siófok",
+          "Swatch"
+        ],
+        "brandRole": "named-context",
+        "production": "studio-upload",
+        "thumb": {
+          "path": "/assets/img/references/film-archive/yt-1XIdl98m77c.webp",
+          "source": "https://i.ytimg.com/vi/1XIdl98m77c/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        }
+      }
+    ]
+  }
+]
