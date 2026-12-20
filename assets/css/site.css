@@ -9362,6 +9362,42 @@ html body main.partner-reference-page #public-reference-catalog .reference-work-
     background: Canvas;
   }
 }
+html body main.partner-reference-page #public-reference-catalog .project-story {
+  margin-block: 1rem .5rem;
+}
+html body main.partner-reference-page #public-reference-catalog .project-story p {
+  max-inline-size: 72ch;
+  margin-block: .35rem .8rem;
+}
+html body main.partner-reference-page #public-reference-catalog .project-appearance-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+html body main.partner-reference-page #public-reference-catalog .project-appearance-list > li {
+  border-block-start: 1px solid var(--reference-surface-rule);
+  padding-block: clamp(.85rem, 3vw, 1.55rem);
+  scroll-margin-block-start: 7rem;
+}
+html body main.partner-reference-page #public-reference-catalog .project-appearance-list > li:last-child {
+  padding-block-end: .65rem;
+}
+html body main.partner-reference-page #public-reference-catalog .grouped-reference-project {
+  scroll-margin-block-start: 7rem;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-year-project-links {
+  border-block-start: 1px solid var(--reference-surface-rule);
+  padding-block: .6rem .5rem;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-year-project-links ul {
+  padding-inline-start: 1.05rem;
+  margin-block: .35rem 0;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-source-date {
+  display: inline-block;
+  color: var(--reference-surface-meta);
+  font-size: .88em;
+}
 html body main.partner-reference-page #public-reference-catalog .reference-work-list .event-reference-card-copy { padding: 0; }
 html body main.partner-reference-page #public-reference-catalog .public-reference-group :is(h2,h3,h4) {
   color: var(--reference-surface-ink);

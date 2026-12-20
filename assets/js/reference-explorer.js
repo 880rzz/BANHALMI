@@ -21,7 +21,13 @@
     if (group) showYear(group);
     for (let details = target.parentElement?.closest('details'); details; details = details.parentElement?.closest('details')) details.open = true;
     syncYear();
-    requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+    requestAnimationFrame(() => {
+      if (target.closest('.grouped-reference-project')) {
+        target.tabIndex = -1;
+        target.focus({preventScroll:true});
+      }
+      target.scrollIntoView({block:'start'});
+    });
   }
   for (const year of years) {
     year.addEventListener('toggle', () => {

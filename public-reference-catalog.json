@@ -804,7 +804,7 @@
       "position": 41,
       "item": {
         "@type": "CreativeWork",
-        "name": "Magyarék nekifutnak a világnak",
+        "name": "Anita Orbán during the Vienna visit · Bécsi Napló",
         "url": "https://www.becsinaplo.at/post/magyarek-nekifutnak-a-vilagnak",
         "genre": "Press publication",
         "publisher": {
@@ -813,7 +813,18 @@
         },
         "datePublished": "2026-06-16",
         "creditText": "Bánhalmi Norbert",
-        "citation": []
+        "citation": [],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/becsi-naplo-anita-orban-vienna-20260521.webp",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          },
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "isBasedOn": "https://static.wixstatic.com/media/9e4c51_bfec8795ab9941308b1ca4db5893929b~mv2.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
       }
     },
     {
