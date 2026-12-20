@@ -38,6 +38,13 @@ for (const [route, service, eventLink] of pages) {
         return Math.abs(h.getBoundingClientRect().left-list.querySelector('a').getBoundingClientRect().left)<1;
       }));
       expect(aligned).toBe(true);
+      const nemanja=year(2026).locator('#nemanja-lazendic-references');
+      await expect(nemanja.locator('img')).toHaveAttribute('src','/assets/img/references/media/nemanja-forbes-portrait.webp');
+      await expect(nemanja.locator('.reference-primary-publication a[href*="forbes.n1info.rs"]')).toBeVisible();
+      await expect(nemanja.locator('.reference-primary-publication a[href*="7523679333165629441"]')).toBeVisible();
+      await nemanja.locator('summary').click();
+      await expect(nemanja.locator('details a[href*="danas.rs"]')).toHaveCount(2);
+      await expect(nemanja.locator('details a[href*="therecursive.com"]')).toBeVisible();
       const belvedere=year(2026).locator('.public-reference-row').filter({has:page.locator('a[href*="advent-a-belvederenel"]')});
       await expect(belvedere).toHaveCount(1);
       await belvedere.locator('.reference-related-links summary').click();

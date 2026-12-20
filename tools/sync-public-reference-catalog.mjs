@@ -249,6 +249,11 @@ for(const row of read('data/verified-press-reference-stories.json')){
  reviewByUrl.set(url,row); reviewSources.add(source); reviewPhotos.add(photo.path);
 }
 const selectedImages=new Map(read('data/reference-story-overlays.json').filter(r=>r.commonsPhoto&&selectedByUrl.has(r.url)).map(r=>[r.url,r.commonsPhoto]));
+const nemanjaForbes={
+ url:'https://forbes.n1info.rs/novac/izbori-su-promenili-srbiju-hoce-li-promeniti-i-njenu-ekonomsku-buducnost/',
+ image:'/assets/img/references/media/nemanja-forbes-portrait.webp',
+ source:'https://forbes.n1info.rs/wp-content/uploads/2026/11/Nemanja-Lazendic-1.jpg'
+};
 const json={
  '@context':'https://schema.org','@type':'ItemList','@id':uri,name:'BANHALMI Photography: public references and evidence',
  url:uri,description:'Public editorial, institutional and partner sources with documented chronology where available. Dates sort newest first; undated records follow. Source roles are not endorsements.',
@@ -265,6 +270,7 @@ const json={
     creator:{'@type':'Person',name:'Bánhalmi Norbert'},creditText:reviewByUrl.get(x.url).photo.publishedCredit||reviewByUrl.get(x.url).photo.creditText,
     isBasedOn:reviewByUrl.get(x.url).photo.source,
     ...(reviewByUrl.get(x.url).photo.license?{license:reviewByUrl.get(x.url).photo.license}:{})}}:{}),
+  ...(x.url===nemanjaForbes.url?{image:{'@type':'ImageObject',contentUrl:base+nemanjaForbes.image,isBasedOn:nemanjaForbes.source,width:764,height:501,creditText:'BANHALMI Photography'}}:{}),
   ...(selectedImages.has(x.url)&&!mediaEntry(x)?{image:{'@type':'ImageObject',contentUrl:base+selectedImages.get(x.url).path,
     creator:{'@type':'Person',name:'Bánhalmi Norbert'},license:selectedImages.get(x.url).license,creditText:selectedImages.get(x.url).creditText}}:{})
  }}))
@@ -332,8 +338,8 @@ function albumCoverMarkup(cover,i,title){
  const credit=['Album credit','Fotocredit des Albums','Az album fotós kreditje'][i];
  return '<figure class="event-reference-story-figure" data-flickr-cover-fallback><img src="'+escape(cover.image)+'" width="'+cover.width+'" height="'+cover.height+'" loading="lazy" decoding="async" alt="'+escape(tag+' · '+title)+'"><figcaption>'+escape(credit)+': '+escape(cover.credit)+' · <a href="'+escape(cover.photoUrl)+'" rel="noopener noreferrer" target="_blank">'+escape(tag)+'</a></figcaption></figure>';
 }
-function renderNemanjaSources(i){
- const h=['Nemanja Lazendić: editorial and event photographs','Nemanja Lazendić: Presse- und Veranstaltungsfotos','Nemanja Lazendić: sajtó- és rendezvényfotók'][i];
+function renderNemanjaSources(r,i){
+ const h=['Nemanja Lazendić · Forbes Srbija','Nemanja Lazendić · Forbes Srbija','Nemanja Lazendić · Forbes Srbija'][i];
  const intro=[
    'A portrait can also become part of a public conversation. Here are the articles that credit BANHALMI Photography, along with Nemanja’s own LinkedIn posts. His MentorUs post comes from a separate event; the programme photo carries the joint Vikó Speier and Norbert Bánhalmi credit.',
    'Ein Porträt kann auch Teil eines öffentlichen Gesprächs werden. Hier stehen die Pressebeiträge mit Fotocredit neben Nemanja Lazendićs eigenen Beiträgen. Sein MentorUs-Beitrag gehört zu einer getrennten Veranstaltung; für die Veranstaltungsfotos sind Vikó Speier und Norbert Bánhalmi gemeinsam genannt.',
@@ -341,7 +347,6 @@ function renderNemanjaSources(i){
  ][i];
  const articles=[
   ['Danas · 25 Nov 2026','https://www.danas.rs/vesti/ekonomija/ai-kompanije-izlaze-na-berzu-nova-prilika-za-investitore-ili-prebacivanja-rizika-na-trziste/', ['Embedded photo, not lead image','Foto im Beitrag, nicht das Aufmacherbild','A cikkbe ágyazott kép, nem a nyitókép']],
-  ['Forbes Srbija · 4 Nov 2026','https://forbes.n1info.rs/novac/izbori-su-promenili-srbiju-hoce-li-promeniti-i-njenu-ekonomsku-buducnost/', ['Embedded portrait, not Reuters lead image','Porträt im Beitrag, nicht das Reuters-Aufmacherbild','A cikkben szereplő portré, nem a Reuters nyitóképe']],
   ['Danas · 10 Oct 2026','https://www.danas.rs/vesti/ekonomija/lekcije-za-zapadni-balkan-zasto-neke-zemlje-sustizu-zapad-a-druge-ostaju-zarobljene-u-tranziciji/', ['Credited lead portrait','Namentlich gekennzeichnetes Aufmacherporträt','Fotókredittel jelölt nyitóportré']],
   ['The Recursive · 7 Sep 2026','https://www.therecursive.com/liquidity-alone-wont-scale-the-western-balkans/', ['Composite image credited to BANHALMI Photography and Canva','Montage mit Credit für BANHALMI Photography und Canva','Összetett illusztráció, BANHALMI Photography és Canva kredittel']]
  ];
@@ -350,9 +355,12 @@ function renderNemanjaSources(i){
   ['MentorUs · LinkedIn','https://www.linkedin.com/posts/nemanjalazendic_mentorus-empowerus-mentorus-ugcPost-7511696380088700929-2jdk/'],
   ['The Recursive · LinkedIn','https://www.linkedin.com/posts/nemanjalazendic_strong-banking-sector-can-still-leave-a-financing-activity-7503011271332773888-kuQv']
  ];
- const list=records=>'<ul>'+records.map(([t,u,n])=>'<li><a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(t)+'</a>'+(n?' <small>'+escape(n[i])+'</small>':'')+'</li>').join('')+'</ul>';
- const cover=coverByAlbum.get('flickr-album:72177720335921052');
- return '<section class="section event-publication-section portrait-source-guide" id="nemanja-lazendic-references" aria-labelledby="nemanja-references-title"><div class="container wrap"><h2 id="nemanja-references-title">'+escape(h)+'</h2><p>'+escape(intro)+'</p><h3>'+escape(['Press coverage','Presseberichte','Sajtómegjelenések'][i])+'</h3>'+list(articles)+'<h3>'+escape(['Original LinkedIn posts','Originalbeiträge auf LinkedIn','Eredeti LinkedIn-posztok'][i])+'</h3>'+list(social)+albumCoverMarkup(cover,i,'EmpowerUs / MentorUs, Vienna')+'</div></section>';
+ const list=records=>'<ul>'+records.map(([t,u,n])=>'<li>'+externalMedia(u,t)+(n?' <small>'+escape(n[i])+'</small>':'')+'</li>').join('')+'</ul>';
+ const ownLinkedIn=['Nemanja’s own LinkedIn post about the Forbes article','Nemanja über den Forbes-Beitrag auf seinem LinkedIn-Profil','Nemanja saját LinkedIn-posztja a Forbes-cikkről'][i];
+ const caption=['Portrait from the article, not the Reuters cover photograph','Porträt aus dem Beitrag, nicht das Reuters-Titelfoto','A cikkben szereplő portré, nem a Reuters nyitóképe'][i];
+ const album='https://www.flickr.com/photos/vipach/albums/72177720335921052/';
+ const more=['Other publications and links','Weitere Veröffentlichungen und Links','További megjelenések és linkek'][i];
+ return '<li class="public-reference-row" data-reference-date="'+r.date+'"><article class="reference-media-row" id="nemanja-lazendic-references" aria-labelledby="nemanja-references-title"><figure><img src="'+nemanjaForbes.image+'" width="764" height="501" loading="lazy" decoding="async" alt="Nemanja Lazendić · Forbes Srbija"><figcaption>'+escape(caption)+' · '+escape(copy[i].photo)+': BANHALMI Photography · '+externalMedia(nemanjaForbes.source,['Published image','Veröffentlichtes Foto','A megjelent fotó'][i])+'</figcaption></figure><div class="reference-media-text"><h3 class="reference-card-title" id="nemanja-references-title">'+escape(h)+'</h3><time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time><p>'+escape(intro)+'</p><p class="reference-primary-publication">'+externalMedia(r.url,['Original Forbes article','Originalbeitrag bei Forbes','Eredeti Forbes-cikk'][i])+' · '+externalMedia(social[0][1],ownLinkedIn)+'</p><details class="reference-publication-links"><summary>'+escape(more)+'</summary>'+list([...articles,...social.slice(1),[eventMeta[i].album+' · MentorUs',album]])+'</details></div></article></li>';
 }
 function renderPortraitSources(i){
  const canon='https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg';
@@ -473,12 +481,19 @@ for(const url of [
  'https://www.becsinaplo.at/post/becsi-magyar-latogatas-a-protokollon-tul',
  'https://www.banhalmi.art/exhibitions/euforia.html'
 ])portraitSources.delete(identity(url));
-const omitFromTimeline=new Set([...groupedSources,...items.filter(r=>portraitSources.has(identity(r.url))).map(r=>r.url)]);
+const nemanjaSecondary=[
+ 'https://www.danas.rs/vesti/ekonomija/ai-kompanije-izlaze-na-berzu-nova-prilika-za-investitore-ili-prebacivanja-rizika-na-trziste/',
+ 'https://www.danas.rs/vesti/ekonomija/lekcije-za-zapadni-balkan-zasto-neke-zemlje-sustizu-zapad-a-druge-ostaju-zarobljene-u-tranziciji/',
+ 'https://www.therecursive.com/liquidity-alone-wont-scale-the-western-balkans/',
+ 'https://www.linkedin.com/posts/nemanjalazendic_strong-banking-sector-can-still-leave-a-financing-activity-7503011271332773888-kuQv'
+].map(identity);
+const omitFromTimeline=new Set([...groupedSources,...items.filter(r=>portraitSources.has(identity(r.url))||nemanjaSecondary.includes(identity(r.url))).map(r=>r.url)]);
 const timelineItems=items.filter(r=>!omitFromTimeline.has(r.url)).map(r=>{
  const eventDate=timelineGroups.get(r.url)?.eventDate;
  return eventDate?{...r,date:eventDate,dateKind:'event'}:r;
 });
 function archiveRow(r,i,illustrated){
+ if(r.url===nemanjaForbes.url)return renderNemanjaSources(r,i);
  let body=illustrated.has(r.slug)?'<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'>'+illustrated.get(r.slug)+'</li>':
   mediaEntry(r)?makeMediaRow(r,i,mediaEntry(r)):makeRow(r,i);
  const group=timelineGroups.get(r.url);
@@ -601,9 +616,8 @@ for(const [i,path] of paths.entries()){
     ...films.map(r=>({date:r.date||'',html:renderHistoricalFilm(r,i,escape)})),
     ...wikis.map(r=>({date:r.primaryDate||r.uploadDate,html:'<li class="wiki-timeline-row" data-timeline-date="'+(r.primaryDate||r.uploadDate)+'">'+renderWikiEntry(r,i,escape,localeDate(r.uploadDate,languages[i]),r.id==='magyar'?renderPortraitSources(i):'')+'</li>'}))
    ].sort((a,b)=>b.date.localeCompare(a.date));
-   const companion=open?renderNemanjaSources(i):'';
-   return '<details class="public-reference-group event-context-disclosure" name="reference-year" id="'+id+'"'+(open?' open':'')+'><summary><span>'+escape(heading)+'</span> <span aria-hidden="true">•</span> <span class="public-reference-count">'+(timeline.length+Boolean(companion))+'</span></summary>\n'+
-     '<ul class="reference-work-list">'+timeline.map(r=>r.html).join('\n')+'</ul>'+companion+'</details>';
+   return '<details class="public-reference-group event-context-disclosure" name="reference-year" id="'+id+'"'+(open?' open':'')+'><summary><span>'+escape(heading)+'</span> <span aria-hidden="true">•</span> <span class="public-reference-count">'+timeline.length+'</span></summary>\n'+
+     '<ul class="reference-work-list">'+timeline.map(r=>r.html).join('\n')+'</ul></details>';
  };
  const yearLabel=['Jump to year','Zum Jahr wechseln','Ugrás egy évhez'][i];
  const yearOptions=years.map(y=>'<option value="'+y+'"'+(y==='2026'?' selected':'')+'>'+y+'</option>').join('')+(undated.length||filmYears.has('undated')?'<option value="undated">'+escape(l.path)+'</option>':'');
