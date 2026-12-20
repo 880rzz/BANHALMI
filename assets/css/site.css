@@ -9021,6 +9021,23 @@ html body main.partner-reference-page .reference-theme .event-ref-prose-list {
 html body main.partner-reference-page .reference-theme .event-ref-prose {
   border-color:var(--reference-surface-rule);
 }
+@media (min-width:761px) {
+  /* Put an illustrated archive row on two non-intrinsic tracks. A landscape
+     cover must never consume the full row and leave the caption at 0px. */
+  html body main.partner-reference-page #curated-event-albums .reference-theme .event-ref-prose:has(> [data-flickr-cover-fallback]) {
+    display:grid;
+    grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);
+    gap:clamp(12px,2.4vw,25px);
+    align-items:start;
+  }
+  html body main.partner-reference-page #curated-event-albums .reference-theme .event-ref-prose:has(> [data-flickr-cover-fallback]) > :is(figure,p) {
+    min-inline-size:0;
+    max-inline-size:100%;
+  }
+  html body main.partner-reference-page #curated-event-albums .reference-theme .event-ref-prose:has(> [data-flickr-cover-fallback]) > p a {
+    overflow-wrap:anywhere;
+  }
+}
 html body main.partner-reference-page .public-reference-group summary {
   font-weight:650;
   min-block-size:44px;
