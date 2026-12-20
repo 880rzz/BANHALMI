@@ -102,10 +102,12 @@ for (const [route, service, eventLink] of pages) {
         const title=el.querySelector('h1'), lead=el.querySelector('.lead');
         return [title.getBoundingClientRect().left,lead.getBoundingClientRect().left,
           Number.parseFloat(getComputedStyle(title,'::before').insetInlineStart),
-          Number.parseFloat(getComputedStyle(lead,'::before').insetInlineStart)];
+          Number.parseFloat(getComputedStyle(lead,'::before').insetInlineStart),
+          Number.parseFloat(getComputedStyle(title).paddingInlineStart)];
       });
       expect(Math.abs(heroGeometry[0]-heroGeometry[1])).toBeLessThan(1);
-      expect(heroGeometry.slice(2)).toEqual([0,0]);
+      expect(heroGeometry[2]).toBeLessThan(0);
+      expect(heroGeometry.slice(3)).toEqual([0,0]);
       const row=page.locator('.reference-work-list > li').filter({has:page.locator('img[src$="/culture-gallery-baka.webp"]')});
       await expect(row).toHaveCount(1);
       const palette=await row.evaluate(el=>{

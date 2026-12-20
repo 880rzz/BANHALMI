@@ -8921,13 +8921,13 @@ html body main.partner-reference-page .wiki-reference-return .btn {
   white-space: normal;
 }
 html body main.partner-reference-page .wiki-reference-return:last-child { margin-block: 1rem 0; }
-/* These rails begin at their shared content edge, not in the outer gutter. */
+/* Local rails align with card copy. The top-level title keeps its shared editorial gutter. */
 html body main#main.partner-reference-page :is(.event-reference-site-hero,.wiki-portrait-index,#public-reference-catalog)
-  :is(h1,h2,h3,h4,.lead):not(.reference-publication-links > h4) {
+  :is(h2,h3,h4,.lead):not(.reference-publication-links > h4) {
   padding-inline-start: .72rem;
 }
 html body main#main.partner-reference-page :is(.event-reference-site-hero,.wiki-portrait-index,#public-reference-catalog)
-  :is(h1,h2,h3,h4,.lead):not(.reference-publication-links > h4)::before {
+  :is(h2,h3,h4,.lead):not(.reference-publication-links > h4)::before {
   inset-inline-start: 0;
 }
 html body main.partner-reference-page .event-reference-site-hero .btn {
