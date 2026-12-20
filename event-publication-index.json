@@ -159,7 +159,28 @@
         },
         "citation": [
           "https://www.linkedin.com/posts/retail-battlegroundblack-friday-discount-ugcPost-7533255901676486656-7tHA/",
-          "https://amcham.at/galleries/registered-amcham-talks-business-breakfast-november/"
+          "https://amcham.at/galleries/registered-amcham-talks-business-breakfast-november/",
+          "https://www.linkedin.com/posts/christian-reischl_meine-premiere-beim-amcham-business-breakfast-activity-7534142063668326401-X0VR"
+        ],
+        "mentions": [
+          {
+            "@type": "Person",
+            "name": "Jutta Rasel",
+            "description": [
+              {
+                "@value": "WKO expert and speaker",
+                "@language": "en"
+              },
+              {
+                "@value": "WKO-Expertin und Referentin",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "a WKO szakértője, előadó",
+                "@language": "hu-HU"
+              }
+            ]
+          }
         ],
         "subjectOf": [
           {
@@ -213,6 +234,12 @@
         ],
         "temporalCoverage": "2026-11-09",
         "creditText": "Norbert Bánhalmi",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/hungarian-school-centenary-source.webp",
+          "creditText": "Bánhalmi Norbert / Embassy of Hungary in Vienna",
+          "isBasedOn": "https://www.flickr.com/photos/vipach/55644390694/"
+        },
         "contentLocation": {
           "@type": "City",
           "name": "Vienna",
@@ -224,6 +251,26 @@
         "citation": [
           "https://www.facebook.com/share/p/1RsLBTp2Kq/?mibextid=wwXIfr",
           "https://volksgruppen.orf.at/magyarok/stories/3371298/"
+        ],
+        "mentions": [
+          {
+            "@type": "Person",
+            "name": "Edit Szilágyiné Bátorfi",
+            "description": [
+              {
+                "@value": "Hungary’s ambassador to Austria at the time",
+                "@language": "en"
+              },
+              {
+                "@value": "damalige ungarische Botschafterin in Österreich",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "Magyarország akkori ausztriai nagykövete",
+                "@language": "hu-HU"
+              }
+            ]
+          }
         ],
         "subjectOf": [
           {
@@ -293,7 +340,46 @@
         },
         "citation": [
           "https://www.facebook.com/share/p/1RoKCXdWAu/?mibextid=wwXIfr",
+          "https://www.wien.gv.at/en/politics/international-activities-historical-ties-vienna-budapest",
           "https://www.wien.gv.at/en/politics/international-activities-historical-ties-vienna-budapest"
+        ],
+        "mentions": [
+          {
+            "@type": "Person",
+            "name": "Michael Ludwig",
+            "description": [
+              {
+                "@value": "Vienna mayor and governor",
+                "@language": "en"
+              },
+              {
+                "@value": "Wiener Bürgermeister und Landeshauptmann",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "Bécs polgármestere és tartományfőnöke",
+                "@language": "hu-HU"
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "name": "Gergely Karácsony",
+            "description": [
+              {
+                "@value": "Budapest mayor",
+                "@language": "en"
+              },
+              {
+                "@value": "Budapester Oberbürgermeister",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "Budapest főpolgármestere",
+                "@language": "hu-HU"
+              }
+            ]
+          }
         ],
         "subjectOf": [
           {
@@ -347,6 +433,12 @@
         ],
         "temporalCoverage": "2026-10-20",
         "creditText": "Norbert Bánhalmi",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/freiheit-ungarn-1956-source.webp",
+          "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+          "isBasedOn": "https://www.flickr.com/photos/vipach/55602884716/"
+        },
         "contentLocation": {
           "@type": "City",
           "name": "Vienna",
@@ -358,6 +450,44 @@
         "citation": [
           "https://www.facebook.com/HunEmbassy.Becs/posts/pfbid02Me9xLbZy2eBJiPVTFyicCavQJdYVvmvhtNV2uaekFZaQnPT326mUjfnxG514Dc3Hl",
           "https://culture.hu/hu/wien/hirek/70-jahre-ungarnaufstand-1956-2-2"
+        ],
+        "mentions": [
+          {
+            "@type": "Person",
+            "name": "Wolfgang Schüssel",
+            "description": [
+              {
+                "@value": "former Austrian Federal Chancellor",
+                "@language": "en"
+              },
+              {
+                "@value": "ehemaliger österreichischer Bundeskanzler",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "volt osztrák szövetségi kancellár",
+                "@language": "hu-HU"
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "name": "Gergely Prőhle",
+            "description": [
+              {
+                "@value": "director of the Otto von Habsburg Foundation",
+                "@language": "en"
+              },
+              {
+                "@value": "Direktor der Otto-von-Habsburg-Stiftung",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "a Habsburg Ottó Alapítvány igazgatója",
+                "@language": "hu-HU"
+              }
+            ]
+          }
         ],
         "subjectOf": [
           {
@@ -429,6 +559,62 @@
         "citation": [
           "https://www.linkedin.com/posts/amcham-austria_%F0%9D%97%95%F0%9D%97%BF%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4-%F0%9D%98%81%F0%9D%97%AE%F0%9D%97%B9%F0%9D%97%B2%F0%9D%97%BB%F0%9D%98%81-%F0%9D%98%81%F0%9D%97%BC%F0%9D%97%B4%F0%9D%97%B2%F0%9D%98%81%F0%9D%97%B5%F0%9D%97%B2%F0%9D%97%BF-activity-7511692754351968256-ozbT"
         ],
+        "mentions": [
+          {
+            "@type": "Person",
+            "name": "Marco Porak",
+            "description": [
+              {
+                "@value": "AmCham Austria president and IBM Austria country general manager",
+                "@language": "en"
+              },
+              {
+                "@value": "Präsident der AmCham Austria und Country General Manager von IBM Österreich",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "az AmCham Austria elnöke, az IBM Austria országigazgatója",
+                "@language": "hu-HU"
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "name": "Kami Witmer",
+            "description": [
+              {
+                "@value": "Deputy Chief of Mission at the U.S. Embassy in Vienna",
+                "@language": "en"
+              },
+              {
+                "@value": "Stellvertretende Missionschefin der US-Botschaft in Wien",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "a bécsi amerikai nagykövetség misszióvezető-helyettese",
+                "@language": "hu-HU"
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "name": "Samuel R. Schubert",
+            "description": [
+              {
+                "@value": "Webster University host",
+                "@language": "en"
+              },
+              {
+                "@value": "Gastgeber der Webster University",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "a Webster University házigazdája",
+                "@language": "hu-HU"
+              }
+            ]
+          }
+        ],
         "subjectOf": [
           {
             "@type": "SocialMediaPosting",
@@ -497,6 +683,26 @@
         },
         "citation": [
           "https://www.linkedin.com/posts/amcham-austria_cybersecurity-smes-mandiant-activity-7507716549127069696-471X"
+        ],
+        "mentions": [
+          {
+            "@type": "Person",
+            "name": "Luke McNamara",
+            "description": [
+              {
+                "@value": "guest speaker, deputy chief analyst at Mandiant Intelligence (Google Cloud)",
+                "@language": "en"
+              },
+              {
+                "@value": "Gastredner, Deputy Chief Analyst bei Mandiant Intelligence (Google Cloud)",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "vendégelőadó, a Mandiant Intelligence (Google Cloud) vezető elemzőjének helyettese",
+                "@language": "hu-HU"
+              }
+            ]
+          }
         ],
         "subjectOf": [
           {
@@ -567,6 +773,44 @@
         "citation": [
           "https://www.linkedin.com/posts/kwwalsh_selectusasummit-ugcPost-7505169409309782017-uTXl"
         ],
+        "mentions": [
+          {
+            "@type": "Person",
+            "name": "Art Fisher",
+            "description": [
+              {
+                "@value": "U.S. ambassador to Austria and host",
+                "@language": "en"
+              },
+              {
+                "@value": "US-Botschafter in Österreich und Gastgeber",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "az Egyesült Államok ausztriai nagykövete, házigazda",
+                "@language": "hu-HU"
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "name": "Petra Schneebauer",
+            "description": [
+              {
+                "@value": "Austrian ambassador to the United States",
+                "@language": "en"
+              },
+              {
+                "@value": "österreichische Botschafterin in den USA",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "Ausztria egyesült államokbeli nagykövete",
+                "@language": "hu-HU"
+              }
+            ]
+          }
+        ],
         "subjectOf": [
           {
             "@type": "SocialMediaPosting",
@@ -619,6 +863,12 @@
         ],
         "temporalCoverage": "2026-03-20",
         "creditText": "Norbert Bánhalmi",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/amcham-power-of-art-source.webp",
+          "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+          "isBasedOn": "https://www.linkedin.com/posts/amcham-austria_the-power-of-art-the-cultural-ties-remain-activity-7440773944644853760-Zzn9"
+        },
         "contentLocation": {
           "@type": "City",
           "name": "Vienna",
@@ -629,7 +879,46 @@
         },
         "citation": [
           "https://www.linkedin.com/posts/amcham-austria_the-power-of-art-the-cultural-ties-remain-activity-7440773944644853760-Zzn9",
-          "https://amcham.at/event/amcham-talks-march-2026/"
+          "https://amcham.at/event/amcham-talks-march-2026/",
+          "https://www.linkedin.com/posts/petra-gabriel_amchamaustria-solventum-kunsthistorischesmuseum-ugcPost-7440776079557939200-tQ6t/"
+        ],
+        "mentions": [
+          {
+            "@type": "Person",
+            "name": "Jonathan Fine",
+            "description": [
+              {
+                "@value": "director of the Kunsthistorisches Museum Vienna",
+                "@language": "en"
+              },
+              {
+                "@value": "Direktor des Kunsthistorischen Museums Wien",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "a bécsi Kunsthistorisches Museum igazgatója",
+                "@language": "hu-HU"
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "name": "Annette Trawnicek",
+            "description": [
+              {
+                "@value": "AmCham Austria vice-president and moderator",
+                "@language": "en"
+              },
+              {
+                "@value": "Vizepräsidentin der AmCham Austria und Moderatorin",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "az AmCham Austria alelnöke és a beszélgetés moderátora",
+                "@language": "hu-HU"
+              }
+            ]
+          }
         ],
         "subjectOf": [
           {
@@ -679,6 +968,12 @@
         ],
         "temporalCoverage": "2026-01-27",
         "creditText": "U.S. Embassy in Austria / VIPACH · Norbert Bánhalmi",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/destination-usa-vienna-source.webp",
+          "creditText": "Viko Speier / BANHALMI Photography · U.S. Embassy in Austria",
+          "isBasedOn": "https://www.flickr.com/photos/vipach/55063729307/"
+        },
         "contentLocation": {
           "@type": "City",
           "name": "Vienna",
@@ -690,6 +985,26 @@
         "citation": [
           "https://www.linkedin.com/posts/us-embassy-vienna_thank-you-to-everyone-who-joined-activity-7422226435219607553-sk0f",
           "https://www.linkedin.com/posts/us-embassy-vienna_we-are-honored-to-welcome-dr-heimo-scheuch-activity-7420021288141746176-qLtz"
+        ],
+        "mentions": [
+          {
+            "@type": "Person",
+            "name": "Heimo Scheuch",
+            "description": [
+              {
+                "@value": "wienerberger CEO and advertised keynote speaker",
+                "@language": "en"
+              },
+              {
+                "@value": "wienerberger-CEO und angekündigter Keynote-Sprecher",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "a wienerberger vezérigazgatója, a meghirdetett nyitóelőadás előadója",
+                "@language": "hu-HU"
+              }
+            ]
+          }
         ],
         "subjectOf": [
           {
@@ -743,6 +1058,12 @@
         ],
         "temporalCoverage": "2025-10-24",
         "creditText": "Norbert Bánhalmi",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/amcham-future-of-trust-2025-source.webp",
+          "creditText": "Norbert Bánhalmi / BANHALMI Photography",
+          "isBasedOn": "https://www.linkedin.com/posts/michael-broenner_the-future-of-trust-how-cybersecurity-activity-7388473288043225088-c2BM"
+        },
         "contentLocation": {
           "@type": "City",
           "name": "Vienna",

@@ -34,7 +34,7 @@ const suppressed=/magyarnemzet\.hu\/[^?#]*samu-nap-vertesszoloson|issuu\.com\/tr
 function normalize(raw){
  if(typeof raw!=='string')return null;
  let u;try{u=new URL(raw.trim());}catch{return null;}
- if(u.protocol!=='https:'||u.username||u.password||ownCloud.test(u.hostname)||suppressed.test(u.href)||/\/(?:wp-admin|admin|api\/v\d|feed)\b/i.test(u.pathname)||/\.(?:jsonld?|xml|csv|zip|gs|js)$/i.test(u.pathname)||noRecord.test(u.pathname))return null;
+ if(u.protocol!=='https:'||u.username||u.password||ownCloud.test(u.hostname)||suppressed.test(u.href)||/\/(?:wp-admin|admin|api\/v\d|feed)\b/i.test(u.pathname)||/\.(?:jsonld?|xml|csv|zip|gs|js)$/i.test(u.pathname)||(noRecord.test(u.pathname)&&u.href!=='https://ungarball.at/'))return null;
  // Do not publish a capability/credential URL or an identifier understood only by an internal system.
  if([...u.searchParams.keys()].some(k=>/^(?:api[_-]?key|token|key|auth|secret|signature|x-amz-|x-goog-)/i.test(k)))return null;
  for(const k of [...u.searchParams.keys()])if(/^utm_|^(?:gclid|fbclid|mibextid|mc_cid|mc_eid|igsh|trk|trackingId|refId|rcm)$/i.test(k))u.searchParams.delete(k);
@@ -71,6 +71,7 @@ function credit(x){
 // Dates explicitly established in the linked publisher metadata or the
 // event programme. Never substitute a crawl/verification date for either.
 const reviewedDates = [
+ ['danas.rs/vesti/ekonomija/lekcije-za-zapadni','2026-10-10','publication'],
  ['becsinaplo.at/post/becsi-magyar-latogatas-a-protokollon-tul','2026-05-24','publication'],
  ['forbes.n1info.rs/novac/izbori-su-promenili-srbiju','2026-11-04','publication'],
  ['likebalaton.hu/telepules/tihany/hireink/specialis-virtualis-kiallitas','2022-02-24','publication'],
@@ -308,6 +309,70 @@ function albumCoverMarkup(cover,i,title){
  const credit=['Album credit','Fotocredit des Albums','Az album fotós kreditje'][i];
  return '<figure class="event-reference-story-figure" data-flickr-cover-fallback><img src="'+escape(cover.image)+'" width="'+cover.width+'" height="'+cover.height+'" loading="lazy" decoding="async" alt="'+escape(tag+' · '+title)+'"><figcaption>'+escape(credit)+': '+escape(cover.credit)+' · <a href="'+escape(cover.photoUrl)+'" rel="noopener noreferrer" target="_blank">'+escape(tag)+'</a></figcaption></figure>';
 }
+function renderNemanjaSources(i){
+ const h=['Nemanja Lazendić: editorial and event photographs','Nemanja Lazendić: Presse- und Veranstaltungsfotos','Nemanja Lazendić: sajtó- és rendezvényfotók'][i];
+ const intro=[
+   'A portrait can also become part of a public conversation. Here are the articles that credit BANHALMI Photography, along with Nemanja’s own LinkedIn posts. His MentorUs post comes from a separate event; the programme photo carries the joint Vikó Speier and Norbert Bánhalmi credit.',
+   'Ein Porträt kann auch Teil eines öffentlichen Gesprächs werden. Hier stehen die Pressebeiträge mit Fotocredit neben Nemanja Lazendićs eigenen Beiträgen. Sein MentorUs-Beitrag gehört zu einer getrennten Veranstaltung; für die Veranstaltungsfotos sind Vikó Speier und Norbert Bánhalmi gemeinsam genannt.',
+   'Egy portré néha egy nyilvános beszélgetés részévé válik. Itt egymás mellett találhatók a BANHALMI-kredites cikkek és Nemanja saját LinkedIn-posztjai. A MentorUs-bejegyzés egy külön eseményről szól; a rendezvényfotóknál Vikó Speier és Bánhalmi Norbert közösen szerepel a kreditben.'
+ ][i];
+ const articles=[
+  ['Danas · 25 Nov 2026','https://www.danas.rs/vesti/ekonomija/ai-kompanije-izlaze-na-berzu-nova-prilika-za-investitore-ili-prebacivanja-rizika-na-trziste/', ['Embedded photo, not lead image','Foto im Beitrag, nicht das Aufmacherbild','A cikkbe ágyazott kép, nem a nyitókép']],
+  ['Forbes Srbija · 4 Nov 2026','https://forbes.n1info.rs/novac/izbori-su-promenili-srbiju-hoce-li-promeniti-i-njenu-ekonomsku-buducnost/', ['Embedded portrait, not Reuters lead image','Porträt im Beitrag, nicht das Reuters-Aufmacherbild','A cikkben szereplő portré, nem a Reuters nyitóképe']],
+  ['Danas · 10 Oct 2026','https://www.danas.rs/vesti/ekonomija/lekcije-za-zapadni-balkan-zasto-neke-zemlje-sustizu-zapad-a-druge-ostaju-zarobljene-u-tranziciji/', ['Credited lead portrait','Namentlich gekennzeichnetes Aufmacherporträt','Fotókredittel jelölt nyitóportré']],
+  ['The Recursive · 7 Sep 2026','https://www.therecursive.com/liquidity-alone-wont-scale-the-western-balkans/', ['Composite image credited to BANHALMI Photography and Canva','Montage mit Credit für BANHALMI Photography und Canva','Összetett illusztráció, BANHALMI Photography és Canva kredittel']]
+ ];
+ const social=[
+  ['Forbes Srbija · LinkedIn','https://www.linkedin.com/posts/nemanjalazendic_forbesserbia-investment-economy-share-7523679333165629441--Ku5/'],
+  ['MentorUs · LinkedIn','https://www.linkedin.com/posts/nemanjalazendic_mentorus-empowerus-mentorus-ugcPost-7511696380088700929-2jdk/'],
+  ['The Recursive · LinkedIn','https://www.linkedin.com/posts/nemanjalazendic_strong-banking-sector-can-still-leave-a-financing-activity-7503011271332773888-kuQv']
+ ];
+ const list=records=>'<ul>'+records.map(([t,u,n])=>'<li><a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(t)+'</a>'+(n?' <small>'+escape(n[i])+'</small>':'')+'</li>').join('')+'</ul>';
+ const cover='/assets/img/events/reference-covers/amcham-empowerus-launch.jpg';
+ const album='https://www.flickr.com/photos/vipach/albums/72177720335921052/';
+ return '<section class="section event-publication-section portrait-source-guide" id="nemanja-lazendic-references" aria-labelledby="nemanja-references-title"><div class="container wrap"><h2 id="nemanja-references-title">'+escape(h)+'</h2><p>'+escape(intro)+'</p><h3>'+escape(['Press coverage','Presseberichte','Sajtómegjelenések'][i])+'</h3>'+list(articles)+'<h3>'+escape(['Original LinkedIn posts','Originalbeiträge auf LinkedIn','Eredeti LinkedIn-posztok'][i])+'</h3>'+list(social)+'<figure class="event-reference-story-figure"><img src="'+cover+'" width="499" height="333" loading="lazy" decoding="async" alt="EmpowerUs / MentorUs, Vienna"><figcaption>EmpowerUs / MentorUs · Vikó Speier, Norbert Bánhalmi / BANHALMI Photography · <a href="'+album+'" target="_blank" rel="noopener noreferrer">Flickr</a></figcaption></figure></div></section>';
+}
+function renderPortraitSources(i){
+ const canon='https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg';
+ const artist=read('peter-magyar-circulation-evidence.json');
+ const context=read('media-usage.json');
+ const strings=[
+  {title:'Péter Magyar: one portrait, many publications', intro:'Norbert Bánhalmi photographed this portrait at Heroes’ Square, Budapest, on 15 March 2026. A publication or share documents circulation, not political endorsement or a commission.', original:'Original photograph', own:'Péter Magyar’s posts', press:'Media coverage and documented reuse', other:'Other public shares', pending:'Links supplied by the photographer or reported by the press; the image could not be independently rechecked', ownX:'Election-day post on X · 12 April 2026', ownFb:'Election-day Facebook post · 12 April 2026', fbPhoto:'Facebook photo link', fbShare:'Facebook share link', montage:'Includes the portrait in a montage', credit:'Photo: Bánhalmi Norbert. This Commons version was resized and converted to WebP.'},
+  {title:'Péter Magyar: ein Porträt, viele Veröffentlichungen', intro:'Norbert Bánhalmi fotografierte dieses Porträt am 15. März 2026 auf dem Budapester Heldenplatz. Eine Veröffentlichung oder ein geteilter Beitrag belegt die Verbreitung, aber keine politische Unterstützung oder Beauftragung.', original:'Originalaufnahme', own:'Beiträge von Péter Magyar', press:'Medienberichte und dokumentierte Nachnutzung', other:'Weitere öffentliche Teilungen', pending:'Vom Fotografen genannte oder in der Presse belegte Links; das darin verwendete Foto konnte nicht unabhängig nachgeprüft werden', ownX:'Beitrag am Wahltag auf X · 12. April 2026', ownFb:'Facebook-Beitrag am Wahltag · 12. April 2026', fbPhoto:'Facebook-Fotolink', fbShare:'Facebook-Teilungslink', montage:'Verwendet das Porträt in einer Montage', credit:'Foto: Bánhalmi Norbert. Diese Commons-Fassung wurde verkleinert und in WebP umgewandelt.'},
+  {title:'Magyar Péter: egy portré, sok megjelenés', intro:'A portrét Bánhalmi Norbert 2026. március 15-én készítette a budapesti Hősök terén. A megjelenés vagy megosztás a kép útját dokumentálja, nem jelent politikai támogatást vagy megbízást.', original:'Eredeti fénykép', own:'Magyar Péter saját posztjai', press:'Médiamegjelenések és dokumentált felhasználások', other:'További nyilvános megosztások', pending:'A fotóstól vagy sajtóforrásból ismert linkek; az ott szereplő kép külön nem volt újra ellenőrizhető', ownX:'Választásnapi X-poszt · 2026. április 12.', ownFb:'Választásnapi Facebook-poszt · 2026. április 12.', fbPhoto:'Facebook-fotólink', fbShare:'Facebook-megosztási link', montage:'Montázsban használja a portrét', credit:'Fotó: Bánhalmi Norbert. A Commons-változatot kisebbre méreteztük és WebP-formátumba alakítottuk.'}
+ ][i];
+ const seen=new Set(), own=[], other=[], press=[];
+ function put(list,raw,title,note=''){
+  const url=normalize(raw);
+  if(!url||seen.has(identity(url)))return;
+  seen.add(identity(url));list.push({url,title:title||new URL(url).hostname,note});
+ }
+ for(const v of [...artist.dataFeedElement,...context.dataFeedElement]){
+  const item=v.item||v, raw=item.url;
+  if(!raw||raw.includes('banhalmi.art/')||raw.includes('wikimedia.org/'))continue;
+  if(raw.includes('x.com/magyarpeterMP/'))put(own,raw,strings.ownX);
+  else if(raw.includes('x.com/'))put(other,raw,item.headline||['Public X post','Öffentlicher X-Beitrag','Nyilvános X-poszt'][i]);
+  else put(press,raw,item.headline||item.name,raw.includes('kontrast.at/')?strings.montage:'');
+ }
+ for(const [url,name] of [
+  ['https://smartmigrate.eu/sources','SmartMigrate · Picture 38'],
+  ['https://turkicagenda.com/en/kisi/magyar-peter','Turkic Agenda · Magyar Péter'],
+  ['https://www.chartist.org.uk/hungarys-tide-turns-against-populist-right/','Chartist · Hungary’s tide turns against the populist right'],
+  ['https://uno.ba/vijesti/bih/peter-magyar-u-nedjelju-posjecuje-bih-i-madarske-vojnike-u-eufor-u','Uno · Péter Magyar u nedjelju posjećuje BiH']
+ ])put(press,url,name);
+ put(other,'https://x.com/thebearpundit/status/2040270456692129902','@thebearpundit · X',strings.pending);
+ put(other,'https://x.com/JohnCleese/status/2040542879660011613','John Cleese · X',strings.pending);
+ const uncertain=[];
+ put(uncertain,'https://www.facebook.com/peter.magyar.102/posts/pfbid02DRDzcp56KtDLkTMuXZumRFmaE2PL3aVGzKe8mFevNQ6GfjZJayauWYAdod6yUQi1l',strings.ownFb);
+ for(const [j,id] of ['29101409859466752','27215976191343471','27056088127332279'].entries())
+  put(uncertain,'https://www.facebook.com/photo.php?fbid='+id,strings.fbPhoto+' '+(j+1));
+ put(uncertain,artist.pendingPublicSocialEvidence?.sourceUrl,strings.fbShare);
+ const external=(u,t)=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(t)+'</a>';
+ const list=records=>'<ul>'+records.map(x=>'<li>'+external(x.url,x.title)+(x.note?' <small>'+escape(x.note)+'</small>':'')+'</li>').join('')+'</ul>';
+ const imgAlt=['Portrait of Péter Magyar at Heroes’ Square in Budapest','Porträt von Péter Magyar auf dem Budapester Heldenplatz','Magyar Péter portréja a budapesti Hősök terén'][i];
+ return '<section class="section event-publication-section portrait-source-guide" id="peter-magyar-portrait-sources" aria-labelledby="peter-magyar-sources-title"><div class="container wrap"><h2 id="peter-magyar-sources-title">'+escape(strings.title)+'</h2><p>'+escape(strings.intro)+'</p><figure class="event-reference-story-figure"><img src="/assets/img/events/reference-covers/peter-magyar-commons-reference.webp" width="640" height="853" loading="lazy" decoding="async" alt="'+escape(imgAlt)+'"><figcaption>'+escape(strings.credit)+' '+external(canon,strings.original+' · Wikimedia Commons')+' · '+external('https://commons.wikimedia.org/wiki/File:Peter-Magyar-Budapest-15-03-2026.jpg',['Wider frame','Weiterer Ausschnitt','Tágabb képkivágás'][i])+' · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></figcaption></figure>'+
+ '<h3>'+escape(strings.own)+'</h3>'+list(own)+'<p class="portrait-source-caution">'+escape(strings.pending)+':</p>'+list(uncertain)+'<h3>'+escape(strings.press)+'</h3>'+list(press)+'<h3>'+escape(strings.other)+'</h3>'+list(other)+'</div></section>';
+}
 function renderStory(r,i){
  const review=reviewByUrl.get(r.url);
  if(review){
@@ -340,11 +405,17 @@ function makeRow(r,i){
  const l=labels[i], c=copy[i], description=[types[r.kind][i],r.publisher].filter(Boolean).join(' · ');
  const dateLabel=r.date?escape(r.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>':escape(l.label);
  const featuredAnchor=r.slug||(curatedAlb.has(identity(r.url))?'reference-album-'+identity(r.url).split(':').at(1):'');
- return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'><a class="public-reference-name" href="'+escape(featuredAnchor?'#'+featuredAnchor:r.url)+'"'+(featuredAnchor?'':' rel="noopener noreferrer" target="_blank"')+'>'+escape(selectedByUrl.get(r.url)?.titles[i]||reviewByUrl.get(r.url)?.titles[i]||story?.title||r.title)+'</a><div class="event-reference-meta">'+escape(description)+' · '+dateLabel+'</div>'+(r.credit?'<div class="event-reference-credit">'+escape(c.photo)+': '+escape(r.credit)+'</div>':'')+(selectedByUrl.get(r.url)?.spotlight?'':renderStory(r,i))+'</li>';
+ const directPost=r.date?.startsWith('2026')&&featuredAnchor&&/^(www\.)?linkedin\.com$/.test(new URL(r.url).hostname)
+  ?'<p class="public-reference-direct-post"><a href="'+escape(r.url)+'" rel="noopener noreferrer" target="_blank">'+escape(['Original LinkedIn post','Originalbeitrag auf LinkedIn','Eredeti LinkedIn-poszt'][i])+'</a></p>':'';
+
+ const sameEventCover=r.url.includes('7467929437817462784')?albumCoverMarkup(coverByAlbum.get('flickr-album:72177720333954919'),i,['May business breakfast only','Nur das Business Breakfast im Mai','Csak a májusi üzleti reggeli'][i]):'';
+ const contextLinks=selectedByUrl.get(r.url)?.spotlight?'':(selectedByUrl.get(r.url)?.sources||[]).map(u=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(u.includes('flickr.com')?l.gallery:l.context)+'</a>').join(' ');
+ return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'><a class="public-reference-name" href="'+escape(featuredAnchor?'#'+featuredAnchor:r.url)+'"'+(featuredAnchor?'':' rel="noopener noreferrer" target="_blank"')+'>'+escape(selectedByUrl.get(r.url)?.titles[i]||reviewByUrl.get(r.url)?.titles[i]||story?.title||r.title)+'</a><div class="event-reference-meta">'+escape(description)+' · '+dateLabel+'</div>'+(r.credit?'<div class="event-reference-credit">'+escape(c.photo)+': '+escape(r.credit)+'</div>':'')+(selectedByUrl.get(r.url)?.spotlight?'':renderStory(r,i))+sameEventCover+(contextLinks?'<p class="event-reference-sources">'+contextLinks+'</p>':'')+directPost+'</li>';
 }
 for(const [i,path] of paths.entries()){
  const file=path.slice(1)+'index.html';
  let src=fs.readFileSync(file,'utf8');
+ src=src.replace('<details class="event-reading-fold" data-event-disclosure="references">','<details class="event-reading-fold" data-event-disclosure="references" open>');
  for(const [album,link] of curatedAlb){
   const anchor='reference-album-'+album.split(':').at(1);
   if(src.includes('id="'+anchor+'"'))continue;
@@ -357,9 +428,9 @@ for(const [i,path] of paths.entries()){
  const spotlights=selectedReferences.filter(x=>x.spotlight).map(row=>{
    const title=row.titles[i], l=labels[i];
    const sources=[row.url,...row.sources].map((u,j)=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(row.sourceLabels[i][j])+'</a>').join(' <span aria-hidden="true">·</span> ');
-   return '<section class="section event-publication-section"><div class="container wrap"><article class="event-reference-story" id="'+escape(row.spotlight)+'" aria-labelledby="'+escape(row.spotlight)+'-title"><p class="eyebrow">'+escape(['Community project · Vienna, 2026','Gemeinschaftsprojekt · Wien, 2026','Közösségi projekt · Bécs, 2026'][i])+'</p><h2 id="'+escape(row.spotlight)+'-title">'+escape(title)+'</h2>'+renderStory(row,i)+'<p class="event-reference-sources" aria-label="'+escape(l.context)+'">'+sources+'</p></article></div></section>';
+   return '<section class="section event-publication-section"><div class="container wrap"><article class="event-reference-story" id="'+escape(row.spotlight)+'" aria-labelledby="'+escape(row.spotlight)+'-title"><p class="eyebrow">'+escape(row.spotlight==='featured-st-stephens-ball'?['Charity ball · Vienna, 2026','Wohltätigkeitsball · Wien, 2026','Jótékonysági bál · Bécs, 2026'][i]:['Community project · Vienna, 2026','Gemeinschaftsprojekt · Wien, 2026','Közösségi projekt · Bécs, 2026'][i])+'</p><h2 id="'+escape(row.spotlight)+'-title">'+escape(title)+'</h2>'+renderStory(row,i)+'<p class="event-reference-sources" aria-label="'+escape(l.context)+'">'+sources+'</p></article></div></section>';
  }).join('\n');
- const featuredBlock=featuredStart+'\n'+spotlights+'\n'+featuredEnd;
+ const featuredBlock=featuredStart+'\n'+spotlights+'\n'+renderPortraitSources(i)+'\n'+renderNemanjaSources(i)+'\n'+featuredEnd;
  if(src.includes(featuredStart)){
    const start=src.indexOf(featuredStart),end=src.indexOf(featuredEnd,start);
    if(end<0)throw Error('Incomplete reviewed sources block: '+file);
@@ -390,13 +461,17 @@ for(const [i,path] of paths.entries()){
  const l=labels[i], c=copy[i];
  const dated=items.filter(x=>x.date), undated=items.filter(x=>!x.date);
  const years=[...new Set(dated.map(x=>x.date.slice(0,4)))];
- const block=(heading,rs,id,open=false)=>'<details class="public-reference-group event-context-disclosure" id="'+id+'"'+(open?' open':'')+'><summary><span>'+escape(heading)+'</span><span class="public-reference-count">'+rs.length+'</span></summary>\n<ul>'+rs.map(r=>makeRow(r,i)).join('\n')+'</ul></details>';
+ const block=(heading,rs,id,open=false)=>'<details class="public-reference-group event-context-disclosure" id="'+id+'"'+(open?' open':'')+'><summary><span>'+escape(heading)+'</span> <span aria-hidden="true">•</span> <span class="public-reference-count">'+rs.length+'</span></summary>\n<ul>'+rs.map(r=>makeRow(r,i)).join('\n')+'</ul></details>';
  for(const r of items.filter(r=>r.slug))if(!src.includes('id="'+r.slug+'"'))throw Error(file+' missing #'+r.slug);
- const html=marker+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title">\n<div class="container wrap"><h2 id="public-reference-title">'+escape(l.header)+'</h2><p class="public-reference-intro">'+escape(l.intro)+'</p>\n'+years.map((year,j)=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,j===0)).join('\n')+'\n'+(undated.length?block(l.path,undated,'public-reference-undated'):'')+'\n</div></section>\n'+end;
+ const html=marker+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title">\n<div class="container wrap"><h2 id="public-reference-title">'+escape(l.header)+'</h2><p class="public-reference-intro">'+escape(l.intro)+'</p>\n'+years.map((year,j)=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,year==='2026'||j===0)).join('\n')+'\n'+(undated.length?block(l.path,undated,'public-reference-undated'):'')+'\n</div></section>\n'+end;
  const referenceJump='<a class="btn btn-link" href="#public-reference-catalog">'+escape(l.header)+'</a>';
  const hero=src.match(/<section[^>]*event-reference-site-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
- if(hero&&!hero.includes('href="#public-reference-catalog"')){
-  src=src.replace(hero,hero.replace(/<\/div>\s*<\/section>$/,referenceJump+'</div></section>'));
+ if(hero){
+  // The archive offers its own jump, not a second link back to the event service.
+  let revised=hero.replace(/<a\b[^>]*href="\/(?:event-photography|de-at\/eventfotografie|hu\/rendezvenyfotozas)\/"[^>]*>[^<]*<\/a>/g,'');
+  if(!revised.includes('href="#public-reference-catalog"'))
+    revised=revised.replace(/<\/div>\s*<\/section>$/,referenceJump+'</div></section>');
+  src=src.replace(hero,revised);
  }
  const oldH1=src.match(/<h1(?:\s[^>]*)?>([^<]+)<\/h1>/)?.[1];
  if(!oldH1)throw Error('Missing reference page headline: '+file);

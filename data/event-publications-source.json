@@ -56,7 +56,24 @@
       "height": 1080,
       "source": "https://www.flickr.com/photos/vipach/55677782267",
       "credit": "Norbert Bánhalmi / BANHALMI Photography"
-    }
+    },
+    "relatedPosts": [
+      {
+        "url": "https://www.linkedin.com/posts/christian-reischl_meine-premiere-beim-amcham-business-breakfast-activity-7534142063668326401-X0VR",
+        "name": "Christian Reischl · LinkedIn",
+        "credit": "© banhalmi.at / BANHALMI Photography"
+      }
+    ],
+    "people": [
+      [
+        "Jutta Rasel",
+        [
+          "WKO expert and speaker",
+          "WKO-Expertin und Referentin",
+          "a WKO szakértője, előadó"
+        ]
+      ]
+    ]
   },
   {
     "slug": "freiheit-ungarn-1956",
@@ -79,7 +96,38 @@
       "Diplomáciai és kulturális esemény"
     ],
     "dateSource": "https://culture.hu/hu/wien/hirek/70-jahre-ungarnaufstand-1956-2-2",
-    "evidenceMarker": "hunembassy-freiheit-1956-report"
+    "evidenceMarker": "hunembassy-freiheit-1956-report",
+    "cover": {
+      "url": "/assets/img/events/reference-covers/freiheit-ungarn-1956-source.webp",
+      "width": 1000,
+      "height": 667,
+      "source": "https://www.flickr.com/photos/vipach/55602884716/",
+      "credit": "Norbert Bánhalmi / BANHALMI Photography",
+      "alts": [
+        "A speaker addresses the audience at the 1956 discussion at the Hungarian Embassy",
+        "Ein Redner spricht beim Gespräch über 1956 in der ungarischen Botschaft zum Publikum",
+        "Az 1956-ról szóló beszélgetés egyik előadója a magyar nagykövetségen"
+      ],
+      "identifyCover": true
+    },
+    "people": [
+      [
+        "Wolfgang Schüssel",
+        [
+          "former Austrian Federal Chancellor",
+          "ehemaliger österreichischer Bundeskanzler",
+          "volt osztrák szövetségi kancellár"
+        ]
+      ],
+      [
+        "Gergely Prőhle",
+        [
+          "director of the Otto von Habsburg Foundation",
+          "Direktor der Otto-von-Habsburg-Stiftung",
+          "a Habsburg Ottó Alapítvány igazgatója"
+        ]
+      ]
+    ]
   },
   {
     "slug": "amcham-empowerus-launch",
@@ -107,7 +155,33 @@
       "height": 333,
       "source": "https://www.flickr.com/photos/vipach/55563609239",
       "credit": "Vikó Speier, Norbert Bánhalmi / BANHALMI Photography"
-    }
+    },
+    "people": [
+      [
+        "Marco Porak",
+        [
+          "AmCham Austria president and IBM Austria country general manager",
+          "Präsident der AmCham Austria und Country General Manager von IBM Österreich",
+          "az AmCham Austria elnöke, az IBM Austria országigazgatója"
+        ]
+      ],
+      [
+        "Kami Witmer",
+        [
+          "Deputy Chief of Mission at the U.S. Embassy in Vienna",
+          "Stellvertretende Missionschefin der US-Botschaft in Wien",
+          "a bécsi amerikai nagykövetség misszióvezető-helyettese"
+        ]
+      ],
+      [
+        "Samuel R. Schubert",
+        [
+          "Webster University host",
+          "Gastgeber der Webster University",
+          "a Webster University házigazdája"
+        ]
+      ]
+    ]
   },
   {
     "slug": "amcham-cybersecurity-breakfast",
@@ -135,7 +209,17 @@
       "height": 333,
       "source": "https://www.flickr.com/photos/vipach/55537115289",
       "credit": "Norbert Bánhalmi / BANHALMI Photography"
-    }
+    },
+    "people": [
+      [
+        "Luke McNamara",
+        [
+          "guest speaker, deputy chief analyst at Mandiant Intelligence (Google Cloud)",
+          "Gastredner, Deputy Chief Analyst bei Mandiant Intelligence (Google Cloud)",
+          "vendégelőadó, a Mandiant Intelligence (Google Cloud) vezető elemzőjének helyettese"
+        ]
+      ]
+    ]
   },
   {
     "slug": "hungarian-school-centenary",
@@ -157,6 +241,29 @@
       "Community anniversary",
       "Vereinsjubiläum",
       "Közösségi jubileum"
+    ],
+    "cover": {
+      "url": "/assets/img/events/reference-covers/hungarian-school-centenary-source.webp",
+      "width": 1000,
+      "height": 750,
+      "source": "https://www.flickr.com/photos/vipach/55644390694/",
+      "credit": "Bánhalmi Norbert / Embassy of Hungary in Vienna",
+      "alts": [
+        "Ambassador Edit Szilágyiné Bátorfi at the Hungarian School Association centenary",
+        "Botschafterin Edit Szilágyiné Bátorfi beim Jubiläum des Ungarischen Schulvereins",
+        "Szilágyiné Bátorfi Edit nagykövet a Bécsi Magyar Iskolaegyesület centenáriumán"
+      ],
+      "identifyCover": true
+    },
+    "people": [
+      [
+        "Edit Szilágyiné Bátorfi",
+        [
+          "Hungary’s ambassador to Austria at the time",
+          "damalige ungarische Botschafterin in Österreich",
+          "Magyarország akkori ausztriai nagykövete"
+        ]
+      ]
     ]
   },
   {
@@ -187,7 +294,32 @@
       "height": 1080,
       "source": "https://www.flickr.com/photos/vipach/55643546741",
       "credit": "Norbert Bánhalmi / BANHALMI Photography"
-    }
+    },
+    "people": [
+      [
+        "Michael Ludwig",
+        [
+          "Vienna mayor and governor",
+          "Wiener Bürgermeister und Landeshauptmann",
+          "Bécs polgármestere és tartományfőnöke"
+        ]
+      ],
+      [
+        "Gergely Karácsony",
+        [
+          "Budapest mayor",
+          "Budapester Oberbürgermeister",
+          "Budapest főpolgármestere"
+        ]
+      ]
+    ],
+    "relatedPosts": [
+      {
+        "url": "https://www.wien.gv.at/en/politics/international-activities-historical-ties-vienna-budapest",
+        "name": "Stadt Wien",
+        "credit": ""
+      }
+    ]
   },
   {
     "slug": "amcham-power-of-art",
@@ -209,6 +341,44 @@
       "Cultural and business event",
       "Kultur und Wirtschaft",
       "Kulturális és üzleti esemény"
+    ],
+    "cover": {
+      "url": "/assets/img/events/reference-covers/amcham-power-of-art-source.webp",
+      "width": 1000,
+      "height": 666,
+      "source": "https://www.linkedin.com/posts/amcham-austria_the-power-of-art-the-cultural-ties-remain-activity-7440773944644853760-Zzn9",
+      "credit": "Norbert Bánhalmi / BANHALMI Photography",
+      "alts": [
+        "Annette Trawnicek and Jonathan Fine in conversation at AmCham Austria",
+        "Annette Trawnicek und Jonathan Fine im Gespräch bei AmCham Austria",
+        "Annette Trawnicek és Jonathan Fine beszélget az AmCham Austria rendezvényén"
+      ],
+      "identifyCover": true
+    },
+    "people": [
+      [
+        "Jonathan Fine",
+        [
+          "director of the Kunsthistorisches Museum Vienna",
+          "Direktor des Kunsthistorischen Museums Wien",
+          "a bécsi Kunsthistorisches Museum igazgatója"
+        ]
+      ],
+      [
+        "Annette Trawnicek",
+        [
+          "AmCham Austria vice-president and moderator",
+          "Vizepräsidentin der AmCham Austria und Moderatorin",
+          "az AmCham Austria alelnöke és a beszélgetés moderátora"
+        ]
+      ]
+    ],
+    "relatedPosts": [
+      {
+        "url": "https://www.linkedin.com/posts/petra-gabriel_amchamaustria-solventum-kunsthistorischesmuseum-ugcPost-7440776079557939200-tQ6t/",
+        "name": "Petra Gabriel · LinkedIn",
+        "credit": "Norbert Bánhalmi and private photographs"
+      }
     ]
   },
   {
@@ -233,7 +403,30 @@
       "Diplomatie und Wirtschaft",
       "Diplomáciai és üzleti esemény"
     ],
-    "evidenceMarker": "us-embassy-destination-usa"
+    "evidenceMarker": "us-embassy-destination-usa",
+    "cover": {
+      "url": "/assets/img/events/reference-covers/destination-usa-vienna-source.webp",
+      "width": 1000,
+      "height": 667,
+      "source": "https://www.flickr.com/photos/vipach/55063729307/",
+      "credit": "Viko Speier / BANHALMI Photography · U.S. Embassy in Austria",
+      "alts": [
+        "A speaker at the Vienna Destination USA forum, with U.S. and Austrian flags",
+        "Ein Redner beim Wiener Destination-USA-Forum vor der US-amerikanischen und österreichischen Flagge",
+        "A bécsi Destination USA fórum egyik előadója az amerikai és osztrák zászló előtt"
+      ],
+      "identifyCover": true
+    },
+    "people": [
+      [
+        "Heimo Scheuch",
+        [
+          "wienerberger CEO and advertised keynote speaker",
+          "wienerberger-CEO und angekündigter Keynote-Sprecher",
+          "a wienerberger vezérigazgatója, a meghirdetett nyitóelőadás előadója"
+        ]
+      ]
+    ]
   },
   {
     "slug": "selectusa-investors-luncheon",
@@ -262,7 +455,25 @@
       "height": 333,
       "source": "https://www.flickr.com/photos/vipach/55519954690/in/album-72177720335539057",
       "credit": "Norbert Bánhalmi / BANHALMI Photography"
-    }
+    },
+    "people": [
+      [
+        "Art Fisher",
+        [
+          "U.S. ambassador to Austria and host",
+          "US-Botschafter in Österreich und Gastgeber",
+          "az Egyesült Államok ausztriai nagykövete, házigazda"
+        ]
+      ],
+      [
+        "Petra Schneebauer",
+        [
+          "Austrian ambassador to the United States",
+          "österreichische Botschafterin in den USA",
+          "Ausztria egyesült államokbeli nagykövete"
+        ]
+      ]
+    ]
   },
   {
     "slug": "amcham-future-of-trust-2025",
@@ -285,7 +496,20 @@
       "Professional discussion",
       "Fachgespräch",
       "Szakmai beszélgetés"
-    ]
+    ],
+    "cover": {
+      "url": "/assets/img/events/reference-covers/amcham-future-of-trust-2025-source.webp",
+      "width": 800,
+      "height": 450,
+      "source": "https://www.linkedin.com/posts/michael-broenner_the-future-of-trust-how-cybersecurity-activity-7388473288043225088-c2BM",
+      "credit": "Norbert Bánhalmi / BANHALMI Photography",
+      "alts": [
+        "Michael Brönner speaking at the AmCham Business Breakfast",
+        "Michael Brönner spricht beim AmCham Business Breakfast",
+        "Michael Brönner előadást tart az AmCham üzleti reggelijén"
+      ],
+      "identifyCover": true
+    }
   },
   {
     "slug": "peter-bence-mvm-dome",
