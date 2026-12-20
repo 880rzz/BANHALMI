@@ -52,7 +52,7 @@ export function uniqueReferenceLinks(html, page, canonicalize){
     if(isLicence(match[1]))continue; // Legal attribution belongs to each individual image, not the reference list.
     const key=referenceLinkKey(attribute(match[1],'href'),page,canonicalize);
     if(!key)continue;
-    const rank=/\bpublic-reference-name\b/.test(attribute(match[1],'class')||'')?2:1;
+    const rank=/\bdata-reference-primary\b/.test(match[1])?3:/\bpublic-reference-name\b/.test(attribute(match[1],'class')||'')?2:1;
     if(!best.has(key)||rank>best.get(key).rank)best.set(key,{at:match.index,rank});
   }
   let out=html.replace(anchors,(anchor,attrs,content,at)=>{
@@ -75,6 +75,7 @@ export function uniqueReferenceLinks(html, page, canonicalize){
   // If a list item had no evidence beyond the duplicate link, remove the redundant row too.
   out=out.replace(/<li>\s*<span data-repeat-reference>[^<]*<\/span>\s*<\/li>/gi,'')
     .replace(/<ul>\s*<\/ul>/gi,'')
-    .replace(marker,'$1');
+    .replace(marker,'$1')
+    .replace(/<div data-reference-slot="sources"[^>]*>\s*<\/div>/gi,'');
   return out;
 }

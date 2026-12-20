@@ -16,6 +16,13 @@
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
     if (!id) return;
     const target = id === 'event-references' ? root : document.getElementById(id);
+    if (target && (id === 'reference-menu' || id === 'wikipedia-uses')) {
+      requestAnimationFrame(() => {
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start'});
+      });
+      return;
+    }
     if (!target || (!root.contains(target) && !target.closest('.reference-supplement'))) return;
     const group = target.closest('details[name="reference-year"]');
     if (group) showYear(group);

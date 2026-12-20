@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {renderReferenceCard,referenceSourceLabel} from './reference-card-content.mjs';
 const expected=new Map([['hipstudio',14],['werk',14],['rise',9],['snow',9],['roxy',16],['monster',19],['coke',49]]);
 export const archiveFilms=JSON.parse(fs.readFileSync('data/reference-historical-films.json','utf8'));
 const id=/^[0-9A-Za-z_-]{11}$/;
@@ -101,7 +102,14 @@ export function renderHistoricalFilm({collection,video:v,date:timelineDate},i,e)
    const dateValue=v.listedDate||v.uploadDate||collection.period;
    const date=dateLabel?e(dateLabel)+': '+(validDate(dateValue)?'<time datetime="'+e(dateValue)+'">'+e(dateValue)+'</time>':e(dateValue)):'';
    const p=v.art?link('https://www.banhalmi.art'+prefix+'/exhibitions/'+v.art+'.html',l.art)+(v.art==='ebredes'?' · '+link('https://www.banhalmi.art'+prefix+'/books/book-ebredes.html',l.book):''):'';
-   return '<li class="historical-film-card" data-archive-film="'+e(v.id)+'"'+(validDate(timelineDate)?' data-timeline-date="'+e(timelineDate)+'"':'')+'><figure><img src="'+e(v.thumb.path)+'" width="'+v.thumb.width+'" height="'+v.thumb.height+'" alt="'+e(l.thumbnail+': '+v.title)+'" loading="lazy" decoding="async"><figcaption>'+link(v.thumb.source,l.thumbnail)+'</figcaption></figure><div><h3 class="reference-card-title">'+link(sourceFilmURL(v.id),v.title)+'</h3><p class="event-reference-meta">'+link(collection.url,collection.title)+(eventDate?' · '+eventDate:'')+(date?' · '+date:'')+'</p><p><strong>'+e(l.brand)+':</strong> '+e(brand)+'</p><p>'+e(l.uploader+': '+v.uploader)+'</p><p>'+e(productionLabels[v.production][i])+'</p>'+(v.otherCredit?'<p>'+e(l.other+': '+v.otherCredit)+'</p>':'')+(p?'<p>'+p+'</p>':'')+'</div></li>';
+   const media='<figure><img src="'+e(v.thumb.path)+'" width="'+v.thumb.width+'" height="'+v.thumb.height+'" alt="'+e(l.thumbnail+': '+v.title)+'" loading="lazy" decoding="async"><figcaption>'+link(v.thumb.source,l.thumbnail)+'</figcaption></figure>';
+   const meta='<p class="event-reference-meta">'+e(names[0][i])+(eventDate?' · '+eventDate:'')+(date?' · '+date:'')+'</p>'+
+    (v.brands.length?'<p><strong>'+e(l.brand)+':</strong> '+e(brand)+'</p>':'')+'<p>'+e(l.uploader+': '+v.uploader)+'</p>';
+   const summary='<p class="event-reference-story">'+e(productionLabels[v.production][i])+'</p>';
+   const details=v.otherCredit?'<details class="reference-publication-links project-story"><summary>'+e(['Project details','Projektdetails','A projekt részletei'][i])+'</summary><p>'+e(l.other+': '+v.otherCredit)+'</p></details>':'';
+   const card=renderReferenceCard({variant:'film',media,title:e(v.title),meta,summary,details,label:referenceSourceLabel[i],
+    primary:[link(sourceFilmURL(v.id),['Original video','Originalvideo','Eredeti videó'][i]),link(collection.url,collection.title),p]});
+   return '<li class="historical-film-card" data-archive-film="'+e(v.id)+'"'+(validDate(timelineDate)?' data-timeline-date="'+e(timelineDate)+'"':'')+'>'+card+'</li>';
 }
 export function renderHistoricalFilms(i,e){
  const l=labels[i];

@@ -64,7 +64,7 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
  assert.equal(derivative.image.width,1280);
  assert.equal(derivative.image.height,720);
  assert.equal(derivative.image.isBasedOn[0],'https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg');
- assert.match(html,/<article class="reference-media-row" data-member-profile-screenshot[^>]*><figure><img src="\/assets\/img\/references\/media\/mfvsz-member-profile-20261220.webp" width="1302" height="465"/);
+ assert.match(html,/<article class="reference-card reference-media-row"[^>]*data-member-profile-screenshot[^>]*><div data-reference-slot="media"[^>]*><figure><img src="\/assets\/img\/references\/media\/mfvsz-member-profile-20261220.webp" width="1302" height="465"/);
 
 
  const wiki=find('wikipedia-uses');
@@ -93,5 +93,6 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
  const novIndex=html.indexOf('id="published-vienna-1956-wreath-laying"');
  assert.ok(novIndex>0&&html.slice(novIndex,html.indexOf('</article>',novIndex)).includes('datetime="2026-11-09"'));
  const octoberIndex=html.indexOf('href="https://www.facebook.com/HunEmbassy.Becs/posts/pfbid0HsjDoV8ASs1oUX1',html.indexOf('id="public-reference-catalog"'));
- assert.ok(octoberIndex>0&&html.slice(octoberIndex,html.indexOf('</li>',octoberIndex)).includes('datetime="2026-10-20"'));
+ const octoberStart=html.lastIndexOf('<li class="public-reference-row"',octoberIndex);
+ assert.ok(octoberIndex>0&&octoberStart>0&&html.slice(octoberStart,html.indexOf('</li>',octoberIndex)).includes('datetime="2026-10-20"'));
 });
