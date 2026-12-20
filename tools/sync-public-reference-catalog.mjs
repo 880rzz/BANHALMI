@@ -699,8 +699,9 @@ function referenceGraph(path,i,years,undated){
  const canonical=base+path, lang=languages[i];
  const part=(type,id,name)=>({'@type':type,'@id':canonical+'#'+id,url:canonical+'#'+id,name});
  const organization=name=>({'@type':'Organization',name});
+ const photographer=name=>({'@type':'Person','@id':'https://www.banhalmi.art/#about',name});
  const image=(cover,alt)=>({'@type':'ImageObject',contentUrl:base+cover.path,isBasedOn:cover.source,width:cover.width,height:cover.height,
-   caption:alt,creditText:cover.credit||cover.creditText,...(cover.license?{license:cover.license}:{}),...(cover.captureDate?{dateCreated:cover.captureDate}:{})});
+   caption:alt,creditText:cover.credit||cover.creditText,...(cover.license?{license:cover.license,copyrightHolder:photographer('Bánhalmi Norbert')}:{}),...(cover.captureDate?{dateCreated:cover.captureDate}:{})});
  const event=(name,date,source,place)=>({'@type':'Event',name,startDate:date,...(place?{location:{'@type':'Place',name:place}}:{}),url:source});
  const works=curatedProjectGroups.map(p=>({
   ...part('CreativeWork','project-'+p.id,p.title[i]),inLanguage:lang,
@@ -711,7 +712,7 @@ function referenceGraph(path,i,years,undated){
     case 'wiki':{
      const r=s.record, person={'@type':'Person',name:r.name[i]};
      const capture={'@type':'ImageObject',url:r.source,license:r.photoLicense,uploadDate:r.uploadDate,
-      creator:{'@type':'Person',name:r.credits},about:person,...(s.capture?{dateCreated:s.capture}:{})};
+      creator:photographer(r.credits),copyrightHolder:photographer(r.credits),about:person,...(s.capture?{dateCreated:s.capture}:{})};
      return {...part('CreativeWork',s.id,r.name[i]),about:person,image:capture,isBasedOn:[r.source,...wikiPublicationLinks(r,i).map(a=>a.url)]};
     }
     case 'film':{
@@ -750,7 +751,7 @@ function referenceGraph(path,i,years,undated){
   subjectOf:[{'@type':'Article',url:addVisit.url,datePublished:addVisit.primaryPublicationDate,publisher:organization('Bécsi Napló')},
    ...group.illustrated.map(u=>{
     const v=reviewByUrl.get(u),row=group.related.find(x=>x.url===u);
-    return {'@type':'Article',url:u,name:v.titles[i],datePublished:row.date,publisher:organization(v.publisher),image:{...image(v.photo,v.photo.alts[i]),creator:{'@type':'Person',name:'Bánhalmi Norbert'}}};
+    return {'@type':'Article',url:u,name:v.titles[i],datePublished:row.date,publisher:organization(v.publisher),image:{...image(v.photo,v.photo.alts[i]),creator:photographer('Bánhalmi Norbert')}};
    })]};
  const supplements={hasPart:works.map(w=>({'@id':w['@id']})),mentions:{'@id':visitId}};
  return {supplements,graph:{'@context':'https://schema.org','@graph':[chronology,...works,visit]}};

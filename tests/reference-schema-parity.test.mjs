@@ -61,6 +61,8 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
   assert.ok(item.image.about.url.startsWith('https://commons.wikimedia.org/wiki/File:'));
   assert.equal(item.image.license,'https://creativecommons.org/licenses/by-sa/4.0/');
   assert.ok(item.image.about.creator.name.length>6);
+  assert.equal(item.image.copyrightHolder[1].name,'Wikipedia contributors');
+  assert.equal(item.image.about.copyrightHolder.name,item.image.about.creator.name);
  }
  assert.equal(new Set(wiki.itemListElement.map(x=>x.item.name)).size,6);
  const visit=find('story-peter-magyar-official-vienna-visit-2026');
@@ -69,6 +71,7 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
  assert.deepEqual(visit.subjectOf.map(x=>x.datePublished),['2026-05-24','2026-06-16']);
  assert.equal(visit.subjectOf[1].image.dateCreated,'2026-05-21');
  assert.equal(visit.subjectOf[1].image.creator.name,'Bánhalmi Norbert');
+ assert.equal(visit.subjectOf[1].image.copyrightHolder.name,'Bánhalmi Norbert');
  assert.equal(visit.subjectOf[1].publisher.name,'Bécsi Napló');
  const novIndex=html.indexOf('id="published-vienna-1956-wreath-laying"');
  assert.ok(novIndex>0&&html.slice(novIndex,html.indexOf('</article>',novIndex)).includes('datetime="2026-11-09"'));
