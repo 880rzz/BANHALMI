@@ -5,7 +5,7 @@ import {eventReferenceCardModels,meta as eventMeta} from './event-reference-card
 import {renderReferenceCard,referenceSourceLabel} from './reference-card-content.mjs';
 import {renderWikiEntry,renderWikiPortraitIndex,wikiGallerySchema,wikiRecords,wikiPublicationLinks,wikiPortraitTitle} from './wiki-reference-gallery.mjs';
 import {mediaRows, projects, mediumLabels, visualLabels, videoPlaylist, artLinks} from './reference-media.mjs';
-import {historicalFilmGroups,renderHistoricalFilm,renderHistoricalFilms} from './reference-historical-films.mjs';
+import {historicalFilmGroups,renderHistoricalFilm} from './reference-historical-films.mjs';
 const check=process.argv.includes('--check');
 const read=path=>JSON.parse(fs.readFileSync(path,'utf8'));
 const base='https://www.banhalmiphotography.com';
@@ -213,6 +213,9 @@ for(const m of portraitDerivatives){
 }
 const derivativeFor=url=>portraitDerivatives.find(x=>x.url===url);
 
+const sourceTransfer=read('data/reference-archive-transfer.json');
+const newArchiveCase=sourceTransfer.newCase;
+add({url:newArchiveCase.url,title:newArchiveCase.title[0],publisher:'BANHALMI ART Blog',kind:'portfolio',date:newArchiveCase.eventDate,dateKind:'event',credit:newArchiveCase.credit});
 const items=[...rows.values()].filter(x=>x.slug||!claimed.has(identity(x.url))).sort((a,b)=>
   (b.date||'').localeCompare(a.date||'')||a.title.localeCompare(b.title,'en')||a.url.localeCompare(b.url));
 const selectedByUrl=new Map(selectedReferences.map(r=>[r.url,r]));
@@ -310,11 +313,6 @@ const copy=[
  {headline:'Fotós referenciák és médiamegjelenések', description:'Partnereink eredeti posztjai, sajtómegjelenések, interjúk és fotóarchívumok a BANHALMI Photography munkáiról. Elsősorban Bécsből, valamint Budapestről és más helyszínekről.', photo:'Fotós kredit', highlights:'Ugrás a kiemelt történethez'},
 ];
 const escape=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const archiveNavigation=[
- [['#curated-event-albums','Photo albums by topic'],['#historical-film-archive','Film playlists'],['#vienna-diplomatic-references','Diplomatic archive: Vienna'],['#budapest-institutional-references','Institutional archive: Budapest'],['#vienna-cultural-references','Cultural archive: Vienna'],['#other-credited-publications','Other credited publications']],
- [['#curated-event-albums','Fotoalben nach Themen'],['#historical-film-archive','Film-Playlists'],['#vienna-diplomatic-references','Diplomatisches Archiv: Wien'],['#budapest-institutional-references','Institutionelles Archiv: Budapest'],['#vienna-cultural-references','Kulturarchiv: Wien'],['#other-credited-publications','Weitere Veröffentlichungen mit Bildnachweis']],
- [['#curated-event-albums','Fotóalbumok témák szerint'],['#historical-film-archive','Filmes lejátszási listák'],['#vienna-diplomatic-references','Bécsi diplomáciai archívum'],['#budapest-institutional-references','Budapesti intézményi archívum'],['#vienna-cultural-references','Bécsi kulturális archívum'],['#other-credited-publications','További kredites megjelenések']]
-];
 const marker='<!-- BEGIN generated public reference catalog -->';
 const end='<!-- END generated public reference catalog -->';
 const localeDate=(d,lang)=>new Intl.DateTimeFormat(lang,{timeZone:'UTC',year:'numeric',...(d.length>=7?{month:'short'}:{}),...(d.length===10?{day:'numeric'}:{})}).format(new Date((d.length===4?d+'-01-01':d.length===7?d+'-01':d)+'T00:00:00Z'));
@@ -359,6 +357,27 @@ for(const cover of read('data/flickr-reference-covers.json')){
     !/^\/assets\/img\/events\/reference-covers\/flickr-album-\d+\.webp$/.test(cover.image)||
     !fs.existsSync(cover.image.slice(1))||!cover.width||!cover.height||!cover.credit)throw Error('Invalid Flickr fallback: '+cover.albumUrl);
  coverByAlbum.set(key,cover);
+}
+const archiveCases=new Map(), transferredDuplicates=new Set();
+for(const [n,c] of sourceTransfer.cases.entries()){
+ const normalized=normalize(c.url), target=normalized&&items.find(x=>identity(x.url)===identity(normalized));
+ if(!target||archiveCases.has(identity(target.url))||c.eventDate&&(!date(c.eventDate)||!normalize(c.eventDateSource)))
+  throw Error('Unresolved migrated archive owner '+c.url);
+ const cover=c.cover&&coverByAlbum.get('flickr-album:'+c.cover);
+ if(c.cover&&!cover)throw Error('Missing corresponding migrated album cover '+c.cover);
+ if(c.ownedMedia&&(!fs.existsSync(c.ownedMedia.path.slice(1))||!normalize(c.ownedMedia.source)||!c.ownedMedia.width||!c.ownedMedia.height))
+  throw Error('Unverified first-party archive asset '+c.url);
+ if(c.sourceExcerpt&&(!fs.existsSync(c.sourceExcerpt.path.slice(1))||identity(normalize(c.sourceExcerpt.source))!==identity(normalize(c.url))||
+    !c.sourceExcerpt.width||!c.sourceExcerpt.height||c.sourceExcerpt.capturedOn!=='2026-12-20'||
+    !c.sourceExcerpt.title?.every(t=>typeof t==='string'&&t.trim())))
+  throw Error('Invalid original Flickr text capture '+c.url);
+ for(const u of c.omit||[]){
+  const duplicate=normalize(u)&&items.find(x=>identity(x.url)===identity(normalize(u)));
+  if(!duplicate||duplicate===target||transferredDuplicates.has(duplicate.url))throw Error('Ambiguous migrated archive duplicate '+u);
+  transferredDuplicates.add(duplicate.url);
+ }
+ const anchor='transferred-reference-'+(n+1);
+ archiveCases.set(identity(target.url),{...c,cover,anchor});
 }
 function albumCoverMarkup(cover,i,title){
  const tag=['Flickr album cover','Titelbild des Flickr-Albums','A Flickr-album borítóképe'][i];
@@ -567,10 +586,11 @@ const nemanjaSecondary=[
  'https://www.therecursive.com/liquidity-alone-wont-scale-the-western-balkans/',
  'https://www.linkedin.com/posts/nemanjalazendic_strong-banking-sector-can-still-leave-a-financing-activity-7503011271332773888-kuQv'
 ].map(identity);
-const omitFromTimeline=new Set([...groupedSources,...items.filter(r=>portraitSources.has(identity(r.url))||nemanjaSecondary.includes(identity(r.url))).map(r=>r.url)]);
+const omitFromTimeline=new Set([...groupedSources,...transferredDuplicates,...items.filter(r=>portraitSources.has(identity(r.url))||nemanjaSecondary.includes(identity(r.url))).map(r=>r.url)]);
 const timelineItems=items.filter(r=>!omitFromTimeline.has(r.url)).map(r=>{
- const eventDate=timelineGroups.get(r.url)?.eventDate;
- return eventDate?{...r,date:eventDate,dateKind:'event',primaryPublicationDate:r.dateKind==='publication'&&r.date!==eventDate?r.date:null}:r;
+ const eventDate=archiveCases.get(identity(r.url))?.eventDate||timelineGroups.get(r.url)?.eventDate;
+ const datedEvidence=archiveCases.get(identity(r.url));
+ return eventDate?{...r,date:eventDate,dateKind:'event',primaryPublicationDate:datedEvidence?.publicationDate||(r.dateKind==='publication'&&r.date!==eventDate?r.date:null)}:r;
 });
 const consolidatedAttendees=new Map([
  ['report.at/markt/amerikanische-handelskammer-start-von-talente-programm','amcham-empowerus-launch'],
@@ -657,12 +677,61 @@ function applyRelatedAppearances(model,r,i){
  model.aliases=aliases.join('');
  if(detail.length)model.sources=(model.sources||'')+'<details class="reference-publication-links reference-related-links"><summary>'+escape(legend)+'</summary><ul>'+detail.join('')+'</ul></details>';
 }
+function applyTransferredSources(model,r,i) {
+ const t=archiveCases.get(identity(r.url));
+ if(!t)return;
+ const title=t.title?.[i];
+ if(title)model.title=escape(title);
+ if(t.cover&&!model.media?.toString().trim()){
+  const exact=albumCoverMarkup(t.cover,i,title||r.title);
+  // A published photograph remains independent of the contemporaneous album picture.
+  model.media=[model.media||'',exact];
+ }
+ if(t.ownedMedia){
+  const m=t.ownedMedia,caption=['Project archive photograph, not the OnsOranje lead image','Foto aus dem Projektarchiv, nicht das OnsOranje-Aufmacherbild','Projektarchív fotó, nem az OnsOranje nyitóképe'][i];
+  model.media='<figure class="event-reference-story-figure"><img src="'+escape(m.path)+'" width="'+m.width+'" height="'+m.height+'" loading="lazy" decoding="async" alt="'+escape(caption)+'"><figcaption>'+escape(caption+' · '+newArchiveCase.credit)+' · '+externalMedia(m.source,['Original archive photograph','Originales Archivfoto','Eredeti archív fotó'][i])+'</figcaption></figure>';
+ }
+ if(t.sourceExcerpt){
+  const m=t.sourceExcerpt, caption=['Flickr album title, text-only screenshot','Flickr-Albumtitel, reiner Textausschnitt','A Flickr-album címe, szöveges képernyőrészlet'][i];
+  const photo=['Photographer credited in the album','Fotocredit im Originalalbum','Az album feltüntetett fotósa'][i];
+  model.media='<figure class="event-reference-story-figure" data-source-text-excerpt><img src="'+escape(m.path)+'" width="'+m.width+'" height="'+m.height+'" loading="lazy" decoding="async" alt="'+escape(caption+': '+m.title[i])+'"><figcaption>'+externalMedia(m.source,caption)+' · '+escape(photo+': '+m.albumCredit)+'</figcaption></figure>';
+  model.variant='illustrated';
+ }
+ if(t.story){
+  model.summary='<p class="event-reference-story">'+escape(t.story.summary[i])+'</p>';
+  model.details=(model.details||'')+storyDetails(i,'<p>'+escape(t.story.detail[i])+'</p>');
+ }
+ const direct=new Set(citationKeys(renderReferenceCard(model)));
+ const storyDateLink=t.eventDateSource&&!(t.links||[]).some(x=>citationKey(x.url)===citationKey(t.eventDateSource))
+  ?[{url:t.eventDateSource,labels:['Original event record','Veranstaltungsnachweis','Az esemény eredeti forrása']}]:[];
+ const all=[...(t.links||[]),...storyDateLink];
+ const rendered=all.filter(x=>!direct.has(citationKey(x.url))).map(x=>{
+  const label=externalMedia(x.url,x.labels[i]);
+  return x.datePublished?label+' <time datetime="'+escape(x.datePublished)+'">'+escape(localeDate(x.datePublished,languages[i]))+'</time>':label;
+ });
+ if(rendered.length)
+  model.sources=(model.sources||'')+'<ul class="reference-transferred-sources">'+rendered.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+ const belongs=[t.anchor,...(t.aliases||[])];
+ model.aliases=(model.aliases||'')+belongs.map(id=>'<span id="'+escape(id)+'" data-reference-legacy tabindex="-1"></span>').join('');
+}
+const archiveEvidenceMarkers=new Map([
+ ['becsinaplo.at/post/advent-a-belvederenel-csaszarvarosi-karacsony-a-k-k-weihnachtsmarkton','turizmus-belvedere-christmas-market-opening-20261127'],
+ ['becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026','becsiszelet-leopold-museum-neu-sachlich-202611'],
+ ['publicartists.online/event/vipach-151126','citygalleryvienna-spontan-exhibition-20261115'],
+ ['flickr-album:72177720336965411','flickr-budapest-hungarian-serbian-generals-football-20261127'],
+ ['flickr-album:72177720337197802','flickr-budapest-military-sports-awards-20261201'],
+ ['flickr-album:72177720337226963','flickr-vienna-hungarian-presidential-reception-20261203'],
+ ['honvedelem.hu/hirek/ismet-tekert-a-sereg.html','honvedelem-tekerj-a-sereggel']
+]);
 function archiveRow(r,i,illustrated){
  const item=r.url===nemanjaForbes.url?nemanjaModel(r,i):
   illustrated.has(r.slug)?{...illustrated.get(r.slug)}:mediaEntry(r)?mediaModel(r,i,mediaEntry(r)):recordModel(r,i);
  // Add timeline appearances before editorial cross-citations, so a dated appearance remains in its named region.
  applyRelatedAppearances(item,r,i);
  applyProjectStory(item,r,i);
+ applyTransferredSources(item,r,i);
+ const witness=archiveEvidenceMarkers.get(identity(r.url));
+ if(witness)item.attributes=((item.attributes||'')+' data-event-evidence="'+escape(witness)+'"').trim();
  return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'>'+renderReferenceCard(item)+'</li>';
 }
 
@@ -809,8 +878,25 @@ function referenceGraph(path,i,years,undated){
     const v=reviewByUrl.get(u),row=group.related.find(x=>x.url===u);
     return {'@type':'Article',url:u,name:v.titles[i],datePublished:row.date,publisher:organization(v.publisher),image:{...image(v.photo,v.photo.alts[i]),creator:photographer('Bánhalmi Norbert')}};
    })]};
- const supplements={hasPart:works.map(w=>({'@id':w['@id']})),mentions:{'@id':visitId}};
- return {supplements,graph:{'@context':'https://schema.org','@graph':[chronology,...works,visit]}};
+ const transferred=[...archiveCases].map(([key,c])=>{
+  const r=timelineItems.find(x=>identity(x.url)===key);
+  if(!r)throw Error('Missing migrated project in visible chronology '+c.url);
+  const title=c.title?.[i]||r.title;
+  const localMedia=c.ownedMedia||c.sourceExcerpt;
+  const links=[...new Set([r.url,...(c.links||[]).map(x=>x.url),c.eventDateSource].filter(Boolean))];
+  const subject=(c.links||[]).filter(x=>x.datePublished).map(x=>({'@type':'Article',url:x.url,name:x.labels[i],datePublished:x.datePublished}));
+  return {...part('CreativeWork',c.anchor,title),inLanguage:lang,isBasedOn:links,
+   ...(c.story?{description:c.story.summary[i],text:c.story.detail[i]}:{}),
+   ...(c.eventDate&&c.eventDate.length===10?{about:{'@type':'Event',name:title,startDate:c.eventDate,isBasedOn:c.eventDateSource}}:
+      c.eventDate?{temporalCoverage:c.eventDate}:{}),
+   ...(subject.length?{subjectOf:subject}:{}),
+   ...(localMedia?{image:{'@type':'ImageObject',contentUrl:base+localMedia.path,isBasedOn:localMedia.source,width:localMedia.width,
+    height:localMedia.height,
+    ...(c.sourceExcerpt?{name:c.sourceExcerpt.title[i],description:['Text-only excerpt of the public Flickr album, no photograph','Reiner Textausschnitt des öffentlichen Flickr-Albums, kein Foto','Szöveges képernyőrészlet a nyilvános Flickr-albumból, fotó nélkül'][i],
+     dateCreated:c.sourceExcerpt.capturedOn}:{creditText:newArchiveCase.credit,creator:photographer('Bánhalmi Norbert')})}}:{})};
+ });
+ const supplements={hasPart:[...works,...transferred].map(w=>({'@id':w['@id']})),mentions:{'@id':visitId}};
+ return {supplements,graph:{'@context':'https://schema.org','@graph':[chronology,...works,...transferred,visit]}};
 }
 
 function timelineWiki(r,i,capture){
@@ -853,8 +939,10 @@ function recordModel(r,i){
  const story=storyByUrl.get(identity(r.url));
  const l=labels[i], c=copy[i], description=[types[reviewByUrl.get(r.url)?.photo.scope==='embedded'?'press':r.kind][i],r.publisher].filter(Boolean).join(' · ');
  const dateLabel=r.date?escape(r.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>'+(r.primaryPublicationDate?' · '+escape(l.publicDate)+': <time datetime="'+r.primaryPublicationDate+'">'+escape(localeDate(r.primaryPublicationDate,languages[i]))+'</time>':''):'';
- const catalogAlbum=curatedAlb.has(identity(r.url))?'#reference-album-'+identity(r.url).split(':').at(1):'';
- const originalSource=catalogAlbum?'<a href="'+escape(catalogAlbum)+'">'+escape(l.gallery)+'</a>':externalMedia(r.url,l.link);
+ const archiveOwner=archiveCases.get(identity(r.url));
+ const galleryCaption=curatedAlb.has(identity(r.url))?l.gallery:l.link;
+ const languagePrimary=archiveOwner?.ownedMedia&&archiveOwner.links.slice(1)[i]?.url;
+ const originalSource=externalMedia(languagePrimary||r.url,galleryCaption);
  const linkedAlbumSlug=r.url.includes('7534142063668326401')?'amcham-retail-battleground':r.url.includes('7440776079557939200')?'amcham-power-of-art':r.url.includes('7511696380088700929')||r.url.includes('report.at/markt/amerikanische-handelskammer-start-von-talente-programm')?'amcham-empowerus-launch':'';
  const linkedAlbum=featured.find(x=>x.slug===linkedAlbumSlug);
  const verifiedRelated=linkedAlbum?.cover?.albumCover?{image:linkedAlbum.cover.url,photoUrl:linkedAlbum.cover.source,width:linkedAlbum.cover.width,height:linkedAlbum.cover.height,credit:linkedAlbum.cover.credit}:null;
@@ -872,14 +960,6 @@ function recordModel(r,i){
 for(const [i,path] of paths.entries()){
  const file=path.slice(1)+'index.html';
  let src=fs.readFileSync(file,'utf8');
- src=src.replace('<details class="event-reading-fold" data-event-disclosure="references">','<details class="event-reading-fold" data-event-disclosure="references" open>');
- for(const [album,link] of curatedAlb){
-  const anchor='reference-album-'+album.split(':').at(1);
-  if(src.includes('id="'+anchor+'"'))continue;
-  const before='<li class="event-ref-prose"><p><a href="'+link+'"';
-  if(!src.includes(before))throw Error(file+' lacks curated album '+link);
-  src=src.replace(before,before.replace('<li class','<li id="'+anchor+'" class'));
- }
  const featuredStart='<!-- BEGIN reviewed reference spotlights -->';
  const featuredEnd='<!-- END reviewed reference spotlights -->';
  const firstSpot=src.indexOf(featuredStart), lastSpot=src.indexOf(featuredEnd);
@@ -902,25 +982,6 @@ for(const [i,path] of paths.entries()){
   illustrated.set(row.spotlight,model);
  }
  const wikiSchema=schemaTag(wikiGallerySchema(base,path,i));
- const albumStart=src.indexOf('id="curated-event-albums"'), albumEnd=src.indexOf('</section>',albumStart);
- if(albumStart<0||albumEnd<0)throw Error('Missing themed album section '+file);
- const oldAlbums=src.slice(albumStart,albumEnd);
- const bareAlbums=oldAlbums.replace(/<figure class="event-reference-story-figure" data-flickr-cover-fallback>[\s\S]*?<\/figure>/g,'')
-  .replace(/<div class="reference-theme">(<h3[^>]*>[^<]+<\/h3><ul[^>]*>[\s\S]*?<\/ul>)<\/div>/g,'$1');
- const illustratedAlbums=bareAlbums.replace(/(<li[^>]* id="reference-album-(\d+)"[^>]*>)(<p><a[^>]*>)([^<]+)(<\/a>)/g,(match,li,album,start,title,stop)=>{
-  const key='flickr-album:'+album;
-  const cover=coverByAlbum.get(key);
-  if(!cover)return match;
-  const plain=title.replaceAll('&amp;','&').replaceAll('&quot;','"');
-  return li+albumCoverMarkup(cover,i,plain)+start+title+stop;
- });
- let groups=0;
- const themes=illustratedAlbums.replace(/(<h3[^>]*>[^<]+<\/h3><ul[^>]*>[\s\S]*?<\/ul>)/g,(_,group)=>{
-  groups++;
-  return '<div class="reference-theme">'+group+'</div>';
- });
- if(groups!==4)throw Error('Expected four distinct reference themes: '+file);
- src=src.slice(0,albumStart)+themes+src.slice(albumEnd);
  const l=labels[i], c=copy[i];
  const dated=timelineItems.filter(x=>x.date), undated=timelineItems.filter(x=>!x.date);
  const years=[...new Set([...dated.map(x=>x.date.slice(0,4)),...wikiRecords.map(x=>x.uploadDate.slice(0,4)),...filmYears.keys()].filter(x=>x!=='undated'))].sort((a,b)=>b.localeCompare(a));
@@ -952,10 +1013,10 @@ for(const [i,path] of paths.entries()){
  const missingImages=['Where the matching image has not been verified, the original source is linked without a preview.','Wo das passende Bild nicht bestätigt ist, führt ein Link ohne Vorschaubild zur Originalquelle.','Ha a megjelenéshez tartozó kép nem igazolható, előnézet helyett az eredeti forrást linkeljük.'][i];
  const yearOptions=years.map(y=>'<option value="'+y+'"'+(y==='2026'?' selected':'')+'>'+y+'</option>').join('')+(undated.length||filmYears.has('undated')?'<option value="undated">'+escape(l.path)+'</option>':'');
  const yearPicker='<label class="reference-year-picker" hidden>'+escape(yearLabel)+' <select data-reference-year-select><option value="" disabled>'+escape(yearLabel)+'</option>'+yearOptions+'</select></label>';
- const html=marker+'\n'+renderWikiPortraitIndex(i,escape)+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title">\n'+
-   '<div class="container wrap"><h2 id="public-reference-title">'+escape(f.title)+'</h2><p class="public-reference-intro">'+escape(f.intro)+'</p>'+
+ const html=marker+'\n'+renderWikiPortraitIndex(i,escape)+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title" data-service-evidence="event-registry">\n'+
+   '<div class="container wrap"><span id="reference-source-archive" data-reference-legacy tabindex="-1"></span><h2 id="public-reference-title">'+escape(f.title)+'</h2><p class="public-reference-intro">'+escape(f.intro)+'</p>'+
    '<p class="reference-preview-note">'+escape(missingImages)+'</p>'+yearPicker+'\n'+years.map(year=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,filmYears.get(year)||[],year==='2026')).join('\n')+'\n'+(undated.length||filmYears.has('undated')?block(l.path,undated,'public-reference-undated',filmYears.get('undated')||[]):'')+
-   '\n<p class="event-reference-credit">'+escape(eventMeta[i].boundary)+'</p></div></section>\n'+schemaTag(reference.graph)+'\n'+wikiSchema+'\n<script src="/assets/js/reference-explorer.js?v=uniform-20261220" defer></script>\n'+end;
+   '\n<p class="event-reference-credit">'+escape(eventMeta[i].boundary)+'</p></div></section>\n'+schemaTag(reference.graph)+'\n'+wikiSchema+'\n<script src="/assets/js/reference-explorer.js?v=archive-transfer-20261220" defer></script>\n'+end;
  const topics=[
   ['Some moments catch our eye at a business event or during a portrait session; other work finds its audience on a gallery wall. Alongside the images we make for brands, this archive follows where our photographs went next: into the press, onto Wikipedia and into professional archives.',
    ['business event','portrait session','gallery wall']],
@@ -997,35 +1058,18 @@ for(const [i,path] of paths.entries()){
   if(src.split('</main>').length!==2)throw Error('Unexpected page layout: '+file);
 
  }
- const extrasStart='<!-- BEGIN supplementary reference sources -->';
- const currentOpen=src.indexOf(extrasStart);
- const how=['These are shortcuts to the original collections and source lists, not additional projects.',
-  'Hier finden Sie die Originalsammlungen und Quellenlisten, keine weiteren Projekte.',
-  'Ezek az eredeti gyűjteményekhez és forráslistákhoz vezetnek, nem további projektek.'][i];
- const quickNav='<nav class="reference-source-index" aria-label="'+escape(f.extra)+'"><p>'+escape(how)+'</p><ul>'+
-  archiveNavigation[i].map(([href,name])=>'<li><a href="'+href+'">'+escape(name)+'</a></li>').join('')+'</ul></nav>';
- const intro='<details class="reference-supplement section event-publication-section" id="reference-source-archive"><summary>'+escape(f.extra)+'</summary>'+quickNav;
- if(currentOpen>=0)src=src.slice(0,currentOpen)+src.slice(src.indexOf('</summary>',currentOpen)+10);
- src=src.trimEnd().replace(/<!-- END supplementary reference sources -->\s*<\/details>\s*/,'');
- src=src.replace(/<nav class="reference-source-index"[^>]*>[\s\S]*?<\/nav>\s*/,'');
- const nestedArchive=/<details class="event-reading-fold" data-event-disclosure="references"[^>]*><summary>[^<]+<\/summary><div class="event-reading-fold__body">/;
- if(nestedArchive.test(src)){
-  src=src.replace(nestedArchive,'').replace(/<\/section><\/div><\/details><!-- BEGIN historical film archive -->/,'</section><!-- BEGIN historical film archive -->');
+ const startSupplement='<!-- BEGIN supplementary reference sources -->', endSupplement='<!-- END supplementary reference sources -->';
+ const aSupplement=src.indexOf(startSupplement), bSupplement=src.indexOf(endSupplement);
+ if(aSupplement>=0||bSupplement>=0){
+  if(aSupplement<0||bSupplement<aSupplement)throw Error('Incomplete archived source collection: '+file);
+  src=src.slice(0,aSupplement)+src.slice(bSupplement+endSupplement.length).replace(/^\s*<\/details>\s*/,'\n');
  }
- src=src.replace(new RegExp(extrasStart+'\\s+(?=<section class="section-band service-evidence-ssr" data-service-evidence="event-registry")'),extrasStart);
  if(!src.includes(eventStart)||!src.includes(eventEnd))throw Error('Missing publication timeline: '+file);
- src=src.replace(eventEnd,eventEnd+'\n'+html+'\n'+extrasStart+intro);
- src=src.replace('</main>','<!-- END supplementary reference sources --></details>\n</main>');
+ src=src.replace(eventEnd,eventEnd+'\n'+html);
  if((html.match(/class="public-reference-row"/g)||[]).length!==timelineItems.length-projectPrimaryCount||
    (html.match(/data-reference-date=/g)||[]).length!==dated.length-projectPrimaryCount||
    (undated.length&&html.slice(html.indexOf('id="public-reference-undated"')).includes('data-reference-date=')))throw Error(file+' reference/date parity error');
- const filmStart='<!-- BEGIN historical film archive -->', filmEnd='<!-- END historical film archive -->';
  const visibleFilmIds=[...html.matchAll(/data-archive-film="([0-9A-Za-z_-]{11})"/g)].map(m=>m[1]);
  if(visibleFilmIds.length!==[...filmYears.values()].flat().length||new Set(visibleFilmIds).size!==visibleFilmIds.length)throw Error(file+' historical film chronology parity error');
- const film=filmStart+'\n'+renderHistoricalFilms(i,escape)+'\n'+filmEnd;
- const a=src.indexOf(filmStart),b=src.indexOf(filmEnd);
- if(a>=0&&b>a)src=src.slice(0,a)+film+src.slice(b+filmEnd.length);
- else if(a<0&&b<0)src=src.replace('</main>',film+'\n</main>');
- else throw Error('Incomplete historical films archive: '+file);
  save(file,src);
 }

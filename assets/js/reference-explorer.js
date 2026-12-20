@@ -29,11 +29,13 @@
     for (let details = target.parentElement?.closest('details'); details; details = details.parentElement?.closest('details')) details.open = true;
     syncYear();
     requestAnimationFrame(() => {
-      if (target.closest('.grouped-reference-project')) {
-        target.tabIndex = -1;
-        target.focus({preventScroll:true});
+      const legacy=target.hasAttribute('data-reference-legacy');
+      const focusTarget=legacy?(target.closest('[data-reference-card]')||root.querySelector('#public-reference-title')):target;
+      if (legacy || target.closest('.grouped-reference-project')) {
+        focusTarget.tabIndex = -1;
+        focusTarget.focus({preventScroll:true});
       }
-      target.scrollIntoView({block:'start'});
+      focusTarget.scrollIntoView({block:'start'});
     });
   }
   for (const year of years) {

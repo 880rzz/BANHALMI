@@ -6,7 +6,7 @@
   "url": "https://www.banhalmiphotography.com/public-reference-catalog.json",
   "description": "Public editorial, institutional and partner sources with documented chronology where available. Dates sort newest first; undated records follow. Source roles are not endorsements.",
   "itemListOrder": "https://schema.org/ItemListOrderDescending",
-  "numberOfItems": 226,
+  "numberOfItems": 227,
   "subjectOf": [
     {
       "@type": "WebPage",
@@ -2706,6 +2706,22 @@
       "position": 133,
       "item": {
         "@type": "CreativeWork",
+        "name": "The Dutch national team in Budapest · UEFA EURO 2020",
+        "url": "https://blog.banhalmi.art/en/post/smoke-and-laser-the-dutch-are-coming",
+        "genre": "Portfolio archive",
+        "publisher": {
+          "@type": "Organization",
+          "name": "BANHALMI ART Blog"
+        },
+        "temporalCoverage": "2021-06",
+        "creditText": "Bánhalmi Norbert / BANHALMI Photography"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 134,
+      "item": {
+        "@type": "CreativeWork",
         "name": "Bemutatkozik az V. Budapesti Fotósviadal zsűrije: Bánhalmi Norbert",
         "url": "https://www.youtube.com/watch?v=r0pJ8t4PZ7k",
         "genre": "Interview or report",
@@ -2718,7 +2734,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 134,
+      "position": 135,
       "item": {
         "@type": "CreativeWork",
         "name": "Katonasportolók az akadálypálya versenyen",
@@ -2735,7 +2751,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 135,
+      "position": 136,
       "item": {
         "@type": "CreativeWork",
         "name": "Szerelem, szomorúság, Covid",
@@ -2750,7 +2766,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 136,
+      "position": 137,
       "item": {
         "@type": "CreativeWork",
         "name": "Életre keltette az orvosnő a természet szépségeit a tihanyi galériában",
@@ -2765,7 +2781,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 137,
+      "position": 138,
       "item": {
         "@type": "CreativeWork",
         "name": "Talp alatt a város 2020",
@@ -2780,7 +2796,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 138,
+      "position": 139,
       "item": {
         "@type": "CreativeWork",
         "name": "Modellfotózás és retusálás a színfalak mögött",
@@ -2805,7 +2821,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 139,
+      "position": 140,
       "item": {
         "@type": "CreativeWork",
         "name": "Betekintés a portfóliófotózás kulisszái mögé",
@@ -2830,7 +2846,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 140,
+      "position": 141,
       "item": {
         "@type": "WebPage",
         "name": "Olympus Most vagy Soha – fotópályázat és kiállítás 2020",
@@ -2845,7 +2861,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 141,
+      "position": 142,
       "item": {
         "@type": "CreativeWork",
         "name": "Hogyan fotózzunk bámulatos aktot, egy hétköznapi modell és egy „zseblámpa” segítségével?",
@@ -2860,7 +2876,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 142,
+      "position": 143,
       "item": {
         "@type": "CreativeWork",
         "name": "Interjú A Nő világa című könyv kapcsán",
@@ -2885,7 +2901,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 143,
+      "position": 144,
       "item": {
         "@type": "CreativeWork",
         "name": "„Minden, ami egy nővel megtörténhet” – interjú Bánhalmi Norberttel",
@@ -2910,7 +2926,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 144,
+      "position": 145,
       "item": {
         "@type": "CreativeWork",
         "name": "New York-i lányok és sok homok – Tamron 24-70 mm G2 teszt élesben",
@@ -2925,7 +2941,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 145,
+      "position": 146,
       "item": {
         "@type": "CreativeWork",
         "name": "A női lét kilenc fordulópontja – Bánhalmi Norbert: A nő világa",
@@ -2940,7 +2956,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 146,
+      "position": 147,
       "item": {
         "@type": "CreativeWork",
         "name": "A Nő világa – Petőfi TV-interjú",
@@ -2965,7 +2981,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 147,
+      "position": 148,
       "item": {
         "@type": "CreativeWork",
         "name": "Hittel, összefogással meg lehet gyógyulni a rákból",
@@ -2980,7 +2996,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 148,
+      "position": 149,
       "item": {
         "@type": "CreativeWork",
         "name": "Hogyan leszek fotós?",
@@ -2995,7 +3011,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 149,
+      "position": 150,
       "item": {
         "@type": "CreativeWork",
         "name": "Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő",
@@ -3020,7 +3036,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 150,
+      "position": 151,
       "item": {
         "@type": "CreativeWork",
         "name": "Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató",
@@ -3045,7 +3061,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 151,
+      "position": 152,
       "item": {
         "@type": "CreativeWork",
         "name": "Sikítva menekülnék el, ha meghallom, hogy: rák",
@@ -3060,7 +3076,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 152,
+      "position": 153,
       "item": {
         "@type": "CreativeWork",
         "name": "Ébredés – az Új kezdet! Interjú a fotókiállításról",
@@ -3085,7 +3101,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 153,
+      "position": 154,
       "item": {
         "@type": "CreativeWork",
         "name": "Kemoterápia és szex - amire még gondolni is tabu",
@@ -3100,7 +3116,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 154,
+      "position": 155,
       "item": {
         "@type": "CreativeWork",
         "name": "Meztelen test. Rák. Nők. - Egy igazán emberi projekt története",
@@ -3115,7 +3131,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 155,
+      "position": 156,
       "item": {
         "@type": "CreativeWork",
         "name": "Az első és utolsó aktfotózásom - Nem levetkőzni volt nehéz",
@@ -3130,7 +3146,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 156,
+      "position": 157,
       "item": {
         "@type": "CreativeWork",
         "name": "Főzünk, fotózunk, megosztunk, aztán eszünk",
@@ -3145,7 +3161,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 157,
+      "position": 158,
       "item": {
         "@type": "CreativeWork",
         "name": "A férfi, aki a külsődet nézi, de a lelkedet látja",
@@ -3164,7 +3180,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 158,
+      "position": 159,
       "item": {
         "@type": "CreativeWork",
         "name": "Hölgyválasz — IMPULZUS különszám lányoknak 2017/18",
@@ -3179,7 +3195,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 159,
+      "position": 160,
       "item": {
         "@type": "CreativeWork",
         "name": "Szösszenetek",
@@ -3194,7 +3210,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 160,
+      "position": 161,
       "item": {
         "@type": "CreativeWork",
         "name": "Mérföldkövek ’56 – portrék és életutak az amerikai magyar emigrációban",
@@ -3223,7 +3239,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 161,
+      "position": 162,
       "item": {
         "@type": "CreativeWork",
         "name": "Kanadai Magyar Hírlap — Mérföldkövek ’56 project mention",
@@ -3238,7 +3254,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 162,
+      "position": 163,
       "item": {
         "@type": "CreativeWork",
         "name": "Hungarian House of New York Features Milestones, 1956 Immigrant Stories",
@@ -3253,7 +3269,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 163,
+      "position": 164,
       "item": {
         "@type": "CreativeWork",
         "name": "Magyar nők New Yorkban – beszélgetés Bánhalmi Norberttel",
@@ -3272,7 +3288,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 164,
+      "position": 165,
       "item": {
         "@type": "CreativeWork",
         "name": "HIPStudio: Baba fotó kiállítás",
@@ -3287,7 +3303,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 165,
+      "position": 166,
       "item": {
         "@type": "CreativeWork",
         "name": "„Die Menschen wollen ein pro-europäisches, demokratisches Ungarn“: OSZE-Wahlbeobachterin Wieninger über die Wahl",
@@ -3302,7 +3318,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 166,
+      "position": 167,
       "item": {
         "@type": "CreativeWork",
         "name": "1956 commemoration at St. Stephen’s Cathedral",
@@ -3317,7 +3333,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 167,
+      "position": 168,
       "item": {
         "@type": "CreativeWork",
         "name": "A magyar autonómia esélye",
@@ -3331,7 +3347,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 168,
+      "position": 169,
       "item": {
         "@type": "CreativeWork",
         "name": "A magyar fotóművész, aki az aktfotókat az NFT-k világába invitálta",
@@ -3345,7 +3361,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 169,
+      "position": 170,
       "item": {
         "@type": "CreativeWork",
         "name": "A művészet segítségével leplezik le az AI hazugságait",
@@ -3359,7 +3375,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 170,
+      "position": 171,
       "item": {
         "@type": "CreativeWork",
         "name": "A nő ötven árnyalata – magyar nőkről készült fotósorozat",
@@ -3373,7 +3389,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 171,
+      "position": 172,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria",
@@ -3387,7 +3403,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 172,
+      "position": 173,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria",
@@ -3401,7 +3417,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 173,
+      "position": 174,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria",
@@ -3415,7 +3431,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 174,
+      "position": 175,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria / Karim Taga business breakfast context",
@@ -3429,7 +3445,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 175,
+      "position": 176,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria Team — Botond R. Pap portrait credit",
@@ -3443,7 +3459,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 176,
+      "position": 177,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham EmpowerUs ConnectUs 2026",
@@ -3458,7 +3474,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 177,
+      "position": 178,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: Business Breakfast – U.S.–Austria Trade Relations",
@@ -3473,7 +3489,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 178,
+      "position": 179,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: From the Lab to the Marketplace",
@@ -3488,7 +3504,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 179,
+      "position": 180,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: Growth Opportunities Over Panic Attack",
@@ -3503,7 +3519,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 180,
+      "position": 181,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: The New Gold Rush",
@@ -3518,7 +3534,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 181,
+      "position": 182,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: Vienna at the Crossroads of Global Attention",
@@ -3533,7 +3549,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 182,
+      "position": 183,
       "item": {
         "@type": "CreativeWork",
         "name": "Amikor csak egy \"táncpartnered\" van egész estére",
@@ -3547,7 +3563,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 183,
+      "position": 184,
       "item": {
         "@type": "CreativeWork",
         "name": "Az Internetre költöztetik hagyományaikat",
@@ -3561,7 +3577,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 184,
+      "position": 185,
       "item": {
         "@type": "CreativeWork",
         "name": "Balassi Translation Prize: György Buda",
@@ -3576,7 +3592,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 185,
+      "position": 186,
       "item": {
         "@type": "CreativeWork",
         "name": "Balint Ladanyi (LinkedIn author display name)",
@@ -3590,7 +3606,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 186,
+      "position": 187,
       "item": {
         "@type": "CreativeWork",
         "name": "BANHALMI | Executive Portrait & Visual Branding Strategy",
@@ -3604,7 +3620,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 187,
+      "position": 188,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert – Pannon Fényképészkör Egyesület",
@@ -3618,7 +3634,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 188,
+      "position": 189,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert — fotóművész, előadás/workshop",
@@ -3632,7 +3648,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 189,
+      "position": 190,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert | Executive portré és Művészeti fotográfia",
@@ -3646,7 +3662,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 190,
+      "position": 191,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert fotóművész",
@@ -3660,7 +3676,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 191,
+      "position": 192,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert fotóművész — Dr. Jazzy",
@@ -3674,7 +3690,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 192,
+      "position": 193,
       "item": {
         "@type": "CreativeWork",
         "name": "Digital photography exhibition in Tihany",
@@ -3688,7 +3704,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 193,
+      "position": 194,
       "item": {
         "@type": "CreativeWork",
         "name": "Droht nach der Ungarn-Wahl Gewalt?",
@@ -3703,7 +3719,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 194,
+      "position": 195,
       "item": {
         "@type": "CreativeWork",
         "name": "Életeket menthet az új művészeti projekt",
@@ -3717,7 +3733,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 195,
+      "position": 196,
       "item": {
         "@type": "CreativeWork",
         "name": "Fotósviadal Hétvége 2021 — modellfotózás előadás",
@@ -3731,7 +3747,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 196,
+      "position": 197,
       "item": {
         "@type": "CreativeWork",
         "name": "HIPStudio — founder and historical professional role",
@@ -3745,7 +3761,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 197,
+      "position": 198,
       "item": {
         "@type": "WebPage",
         "name": "Hivatalos magyarországi nagykövetek | OM System",
@@ -3759,7 +3775,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 198,
+      "position": 199,
       "item": {
         "@type": "CreativeWork",
         "name": "Honvédfutás: running event at Vérmező",
@@ -3774,7 +3790,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 199,
+      "position": 200,
       "item": {
         "@type": "CreativeWork",
         "name": "Horrorbalesete után történelmi sikert ért el a magyar zsokélány",
@@ -3788,7 +3804,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 200,
+      "position": 201,
       "item": {
         "@type": "CreativeWork",
         "name": "INDIGO & DENIM exhibition opening",
@@ -3803,7 +3819,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 201,
+      "position": 202,
       "item": {
         "@type": "CreativeWork",
         "name": "Indul az év legfontosabb podcastje, amit nem szabad kihagynod",
@@ -3817,7 +3833,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 202,
+      "position": 203,
       "item": {
         "@type": "CreativeWork",
         "name": "Kufstein conference / digitalization and fundraising advice",
@@ -3831,7 +3847,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 203,
+      "position": 204,
       "item": {
         "@type": "CreativeWork",
         "name": "Kultúra és megemlékezés Bécsben",
@@ -3845,7 +3861,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 204,
+      "position": 205,
       "item": {
         "@type": "CreativeWork",
         "name": "Magyar the Savior Is Doing His Best, and the Hungarians Like It So Far",
@@ -3860,7 +3876,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 205,
+      "position": 206,
       "item": {
         "@type": "CreativeWork",
         "name": "Mérföldkövek ’56 — Mandiner New York life-story and portrait series",
@@ -3874,7 +3890,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 206,
+      "position": 207,
       "item": {
         "@type": "CreativeWork",
         "name": "MET Scientific Conference photo archive",
@@ -3889,7 +3905,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 207,
+      "position": 208,
       "item": {
         "@type": "CreativeWork",
         "name": "Mi lett vele? Így él most Rába Tímea",
@@ -3903,7 +3919,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 208,
+      "position": 209,
       "item": {
         "@type": "CreativeWork",
         "name": "Mindenki másképpen más",
@@ -3917,7 +3933,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 209,
+      "position": 210,
       "item": {
         "@type": "CreativeWork",
         "name": "Mit üzensz a képeiddel? — 5 órás workshop",
@@ -3931,7 +3947,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 210,
+      "position": 211,
       "item": {
         "@type": "WebPage",
         "name": "Most Vagy Soha fotópályázat és kiállítás — modellfotózás workshop",
@@ -3945,7 +3961,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 211,
+      "position": 212,
       "item": {
         "@type": "CreativeWork",
         "name": "Nemanja Lazendic",
@@ -3959,7 +3975,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 212,
+      "position": 213,
       "item": {
         "@type": "CreativeWork",
         "name": "Norbert Banhalmi — Visual Artist & Executive Portrait Photographer",
@@ -3973,7 +3989,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 213,
+      "position": 214,
       "item": {
         "@type": "WebPage",
         "name": "Norbert Banhalmi | WKO Firmen A-Z",
@@ -3987,7 +4003,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 214,
+      "position": 215,
       "item": {
         "@type": "CreativeWork",
         "name": "Olympus X Samsung • The Frame - Digitális Fotóművészeti kiállítás - Tihany",
@@ -4001,7 +4017,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 215,
+      "position": 216,
       "item": {
         "@type": "CreativeWork",
         "name": "Összegyűlt: portréfotók egy jó cél érdekében",
@@ -4015,7 +4031,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 216,
+      "position": 217,
       "item": {
         "@type": "CreativeWork",
         "name": "Péter Magyar’s EUFÓRIA portrait in the SmartMigrate study guide",
@@ -4043,7 +4059,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 217,
+      "position": 218,
       "item": {
         "@type": "CreativeWork",
         "name": "Rába Tímea: Ma már egyáltalán nem értem, mi bajom volt magammal",
@@ -4057,7 +4073,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 218,
+      "position": 219,
       "item": {
         "@type": "CreativeWork",
         "name": "Rába Timi: Egy 50 éves nő is megállja a helyét a munkaerőpiacon",
@@ -4071,7 +4087,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 219,
+      "position": 220,
       "item": {
         "@type": "CreativeWork",
         "name": "RGB fotózás az új trend?",
@@ -4085,7 +4101,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 220,
+      "position": 221,
       "item": {
         "@type": "CreativeWork",
         "name": "The Frame – Digitális Fotóművészeti Kiállítás Tihanyban",
@@ -4099,7 +4115,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 221,
+      "position": 222,
       "item": {
         "@type": "CreativeWork",
         "name": "The Frame digital photography exhibition coverage",
@@ -4113,7 +4129,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 222,
+      "position": 223,
       "item": {
         "@type": "CreativeWork",
         "name": "Úton a föld középpontja felé",
@@ -4127,7 +4143,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 223,
+      "position": 224,
       "item": {
         "@type": "CreativeWork",
         "name": "Vienna Family Network",
@@ -4141,7 +4157,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 224,
+      "position": 225,
       "item": {
         "@type": "CreativeWork",
         "name": "Vienna Family Network",
@@ -4156,7 +4172,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 225,
+      "position": 226,
       "item": {
         "@type": "CreativeWork",
         "name": "Visit of Hungarian Prime Minister Péter Magyar to Vienna",
@@ -4171,7 +4187,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 226,
+      "position": 227,
       "item": {
         "@type": "CreativeWork",
         "name": "Wiener Kaiser Wiesn 2026 – Opening Day & Hungarian Lángos at the Wiesn Dorf",

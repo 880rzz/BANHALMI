@@ -29,7 +29,8 @@ const pressRecord = press.evidence.find((item) => item.id === pressId);
 assert.ok(pressRecord, 'AMAPED press/institutional evidence missing');
 assert.equal(pressRecord.officialPost, url);
 assert.equal(pressRecord.flickrAlbum, album);
-assert.equal(pressRecord.eventDate, '2026-10-22');
+assert.equal(pressRecord.eventDate, '2026-10-21');
+assert.equal(pressRecord.publicationDate, '2026-10-22');
 assert.equal(pressRecord.photographer, 'Bánhalmi Norbert');
 assert.match(pressRecord.guardrail, /do not establish commission.*client.*partnership.*endorsement/i);
 
@@ -58,8 +59,8 @@ for (const [path, ...requiredText] of pages) {
   assert.ok(html.includes(url), path + ': source URL missing from visible block / ItemList');
   assert.ok(html.includes(album), path + ': Flickr album missing from visible block');
   for (const text of requiredText) assert.ok(html.includes(text), path + ': visible evidence text mismatch: ' + text);
-  const section = html.match(/<section class="section-band service-evidence-ssr"[\s\S]*?<\/section>/)?.[0] || '';
-  assert.ok(section.includes(url) && section.includes(album), path + ': AMAPED sources absent from published event references');
+  const section = html.match(/<section class="public-reference-catalog[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+  assert.ok(section.includes(url.replaceAll('&','&amp;')) && section.includes(album), path + ': AMAPED sources absent from published event references');
   assert.ok(!section.includes('<iframe'), path + ': third-party iframe must not be embedded');
   const marker = html.indexOf('data-banhalmi-event-proof="true"');
   assert.ok(marker >= 0, path + ': ItemList marker missing');
