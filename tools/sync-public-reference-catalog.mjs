@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {mediaRows, projects, mediumLabels, visualLabels, videoPlaylist, artLinks} from './reference-media.mjs';
 const check=process.argv.includes('--check');
 const read=path=>JSON.parse(fs.readFileSync(path,'utf8'));
 const base='https://www.banhalmiphotography.com';
@@ -192,6 +193,16 @@ for(const row of selectedReferences){
  const item=add({...row,slug:row.spotlight});
  if(!item||item.url!==row.url||row.spotlight&&item.slug!==row.spotlight)throw Error('Missing reviewed reference: '+row.url);
 }
+const mediaByIdentity=new Map();
+for(const m of mediaRows){
+ const u=normalize(m.url), key=u&&identity(u);
+ if(!key||mediaByIdentity.has(key))throw Error('Duplicate chapter/source for '+m.url);
+ const item=add({url:u,title:m.title[0],publisher:m.publisher,kind:m.videoId?'video':m.kind==='community'?'event':'press',date:m.date,dateKind:m.dateKind==='event'?'event':'publication',credit:m.credit});
+ if(!item)throw Error('Rejected reviewed source '+m.url);
+ if(m.date){item.date=m.date;item.dateKind=m.dateKind==='event'?'event':'publication';}
+ mediaByIdentity.set(key,m);
+}
+const mediaEntry=x=>mediaByIdentity.get(identity(x.url));
 const items=[...rows.values()].filter(x=>x.slug||!claimed.has(identity(x.url))).sort((a,b)=>
   (b.date||'').localeCompare(a.date||'')||a.title.localeCompare(b.title,'en')||a.url.localeCompare(b.url));
 const selectedByUrl=new Map(selectedReferences.map(r=>[r.url,r]));
@@ -239,16 +250,17 @@ const json={
  itemListOrder:'https://schema.org/ItemListOrderDescending',numberOfItems:items.length,subjectOf:paths.map((path,i)=>({'@type':'WebPage',url:base+path+'#public-reference-catalog',inLanguage:languages[i]})),
  itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,item:{
   '@type':x.kind==='video'?'CreativeWork':x.kind==='portfolio'?'CreativeWork':x.kind==='authority'?'WebPage':'CreativeWork',
-  name:reviewByUrl.get(x.url)?.titles[0]||x.title,url:x.url,genre:types[x.kind][0],
+  name:mediaEntry(x)?.title[0]||reviewByUrl.get(x.url)?.titles[0]||x.title,url:x.url,genre:mediaEntry(x)?mediumLabels[mediaEntry(x).kind][0]:types[x.kind][0],
+  ...(mediaEntry(x)?{about:{'@type':'CreativeWork',name:projects.get(mediaEntry(x).project).name[0]},image:{'@type':'ImageObject',contentUrl:base+mediaEntry(x).image.path,isBasedOn:mediaEntry(x).image.source,...(mediaEntry(x).image.credit?{creditText:mediaEntry(x).image.credit}:{}),...(mediaEntry(x).image.license?{license:mediaEntry(x).image.license}:{})},...(mediaEntry(x).dateKind==='upload'?{uploadDate:mediaEntry(x).date}:{}),...(mediaEntry(x).related?{citation:mediaEntry(x).related}:{})}:{}),
   ...(x.publisher?{publisher:{'@type':'Organization',name:x.publisher}}:{}),
   ...(x.date?{[x.dateKind==='event'?'temporalCoverage':'datePublished']:x.date}:{}),
   ...(x.credit?{creditText:x.credit}:{}),
   ...(selectedByUrl.has(x.url)?{citation:selectedByUrl.get(x.url).sources}:{}),
-  ...(reviewByUrl.has(x.url)?{image:{'@type':'ImageObject',contentUrl:base+reviewByUrl.get(x.url).photo.path,
+  ...(reviewByUrl.has(x.url)&&!mediaEntry(x)?{image:{'@type':'ImageObject',contentUrl:base+reviewByUrl.get(x.url).photo.path,
     creator:{'@type':'Person',name:'Bánhalmi Norbert'},creditText:reviewByUrl.get(x.url).photo.creditText,
     isBasedOn:reviewByUrl.get(x.url).photo.source,
     ...(reviewByUrl.get(x.url).photo.license?{license:reviewByUrl.get(x.url).photo.license}:{})}}:{}),
-  ...(selectedImages.has(x.url)?{image:{'@type':'ImageObject',contentUrl:base+selectedImages.get(x.url).path,
+  ...(selectedImages.has(x.url)&&!mediaEntry(x)?{image:{'@type':'ImageObject',contentUrl:base+selectedImages.get(x.url).path,
     creator:{'@type':'Person',name:'Bánhalmi Norbert'},license:selectedImages.get(x.url).license,creditText:selectedImages.get(x.url).creditText}}:{})
  }}))
 };
@@ -260,9 +272,9 @@ save('public-reference-catalog.json',JSON.stringify(json,null,2)+'\n');
 console.log(JSON.stringify({total:items.length,dated:items.filter(x=>x.date).length,undated:items.filter(x=>!x.date).length,groups:Object.fromEntries(Object.keys(types).map(k=>[k,items.filter(x=>x.kind===k).length]))}));
 
 const copy=[
- {headline:'Photography references', description:'Explore original partner posts, press coverage, interviews and photo archives from BANHALMI Photography. Vienna first, with selected Budapest and international work.', photo:'Photo credit', highlights:'View the featured story'},
- {headline:'Fotografie-Referenzen', description:'Originalbeiträge von Partnern, Presseberichte, Interviews und Fotoarchive von BANHALMI Photography. Mit Schwerpunkt Wien und ausgewählten Arbeiten aus Budapest und weiteren Orten.', photo:'Fotocredit', highlights:'Zum vorgestellten Beitrag'},
- {headline:'Fotós referenciák', description:'Partnereink eredeti posztjai, sajtómegjelenések, interjúk és fotóarchívumok a BANHALMI Photography munkáiról. Elsősorban Bécsből, valamint Budapestről és más helyszínekről.', photo:'Fotós kredit', highlights:'Ugrás a kiemelt történethez'},
+ {headline:'Photography references and media coverage', description:'Explore original partner posts, press coverage, interviews and photo archives from BANHALMI Photography. Vienna first, with selected Budapest and international work.', photo:'Photo credit', highlights:'View the featured story'},
+ {headline:'Fotografie-Referenzen und Medienberichte', description:'Originalbeiträge von Partnern, Presseberichte, Interviews und Fotoarchive von BANHALMI Photography. Mit Schwerpunkt Wien und ausgewählten Arbeiten aus Budapest und weiteren Orten.', photo:'Fotocredit', highlights:'Zum vorgestellten Beitrag'},
+ {headline:'Fotós referenciák és médiamegjelenések', description:'Partnereink eredeti posztjai, sajtómegjelenések, interjúk és fotóarchívumok a BANHALMI Photography munkáiról. Elsősorban Bécsből, valamint Budapestről és más helyszínekről.', photo:'Fotós kredit', highlights:'Ugrás a kiemelt történethez'},
 ];
 const escape=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const marker='<!-- BEGIN generated public reference catalog -->';
@@ -405,6 +417,29 @@ function renderStory(r,i){
  const quote=story.image?'<figure class="event-reference-story-figure"><img src="'+escape(story.path)+'" width="'+story.image.width+'" height="'+story.image.height+'" loading="lazy" decoding="async" alt="'+escape(story.teamPhoto?.alts[i] || story.commonsPhoto?.alts[i] || (story.title||r.title)+' · '+alt[languages[i]])+'"><figcaption>'+(story.commonsPhoto?escape(story.image.creditText)+' · '+sourceCaption:escape(caption)+' · '+escape(story.image.creditText)+(story.teamPhoto?' · <a href="'+escape(story.teamPhoto.originalPhoto)+'" target="_blank" rel="noopener noreferrer">Flickr</a>':''))+'</figcaption></figure>':'';
  return quote+'<p class="event-reference-story">'+escape(story.story[i])+'</p>';
 }
+const externalMedia=(u,t)=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(t)+'</a>';
+const mediaRefs=['Media appearances','Medienauftritte','Médiamegjelenések'];
+function makeMediaRow(r,i,m){
+ const im=m.image,l=labels[i];
+ const dateline=r.date?(m.kind==='membership'?['Member since','Mitglied seit','Tag ettől az évtől'][i]:m.dateKind==='upload'?['Uploaded','Hochgeladen','Feltöltve'][i]:m.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>':escape(l.label);
+ const extras=(m.related||[]).map(u=>externalMedia(u,['Publisher or event source','Verlag oder Veranstalter','A kiadó vagy szervező forrása'][i])).join(' ');
+ return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'><article class="reference-media-row" data-media-project="'+escape(m.project)+'"><figure><img src="'+escape(im.path)+'" width="'+im.width+'" height="'+im.height+'" loading="lazy" decoding="async" alt="'+escape(im.alt[i])+'"><figcaption>'+externalMedia(im.source,visualLabels[im.kind][i])+(im.credit?' · '+escape(im.credit):'')+(im.license?' · '+externalMedia(im.license,'CC BY-SA 4.0')+' · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'')+'</figcaption></figure><div class="reference-media-text"><a class="public-reference-name" href="'+escape(m.url)+'" target="_blank" rel="noopener noreferrer">'+escape(m.title[i])+'</a><div class="event-reference-meta">'+escape(mediumLabels[m.kind][i]+' · '+m.publisher)+' · '+dateline+'</div><p>'+escape(m.description[i])+'</p>'+(m.credit?'<div class="event-reference-credit">'+escape(copy[i].photo)+': '+escape(m.credit)+'</div>':'')+(extras?'<p class="event-reference-sources">'+extras+'</p>':'')+'</div></article></li>';
+}
+function mediaBlocks(rs,i,id){
+ const groups=new Map();
+ for(const row of rs){
+  const media=mediaEntry(row);if(!media)continue;
+  if(!groups.has(media.project))groups.set(media.project,[]);
+  groups.get(media.project).push(row);
+ }
+ const blocks=[...groups].map(([key,records])=>{
+  const p=projects.get(key),titleId=id+'-media-'+key;
+  const links=artLinks(p,i).map(a=>externalMedia(a.url,a.title)).join(' ');
+  return '<section class="reference-media-project" aria-labelledby="'+titleId+'"><h3 id="'+titleId+'">'+escape(p.name[i])+'</h3>'+(links?'<p class="event-reference-sources">'+links+'</p>':'')+'<ul>'+records.map(r=>makeMediaRow(r,i,mediaEntry(r))).join('\n')+'</ul></section>';
+ }).join('');
+ const work=rs.filter(r=>!mediaEntry(r));
+ return blocks+(work.length?'<ul class="reference-work-list">'+work.map(r=>makeRow(r,i)).join('\n')+'</ul>':'');
+}
 function makeRow(r,i){
  const story=storyByUrl.get(identity(r.url));
  const l=labels[i], c=copy[i], description=[types[r.kind][i],r.publisher].filter(Boolean).join(' · ');
@@ -469,9 +504,9 @@ for(const [i,path] of paths.entries()){
  const l=labels[i], c=copy[i];
  const dated=items.filter(x=>x.date), undated=items.filter(x=>!x.date);
  const years=[...new Set(dated.map(x=>x.date.slice(0,4)))];
- const block=(heading,rs,id,open=false)=>'<details class="public-reference-group event-context-disclosure" id="'+id+'"'+(open?' open':'')+'><summary><span>'+escape(heading)+'</span> <span aria-hidden="true">•</span> <span class="public-reference-count">'+rs.length+'</span></summary>\n<ul>'+rs.map(r=>makeRow(r,i)).join('\n')+'</ul></details>';
+ const block=(heading,rs,id,open=false)=>'<details class="public-reference-group event-context-disclosure" id="'+id+'"'+(open?' open':'')+'><summary><span>'+escape(heading)+'</span> <span aria-hidden="true">•</span> <span class="public-reference-count">'+rs.length+'</span></summary>\n'+mediaBlocks(rs,i,id)+'</details>';
  for(const r of items.filter(r=>r.slug))if(!src.includes('id="'+r.slug+'"'))throw Error(file+' missing #'+r.slug);
- const html=marker+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title">\n<div class="container wrap"><h2 id="public-reference-title">'+escape(l.header)+'</h2><p class="public-reference-intro">'+escape(l.intro)+'</p>\n'+years.map((year,j)=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,year==='2026'||j===0)).join('\n')+'\n'+(undated.length?block(l.path,undated,'public-reference-undated'):'')+'\n</div></section>\n'+end;
+ const html=marker+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title">\n<div class="container wrap"><h2 id="public-reference-title">'+escape(l.header)+'</h2><p class="public-reference-intro">'+escape(l.intro)+'</p><div class="reference-media-index" aria-label="'+escape(mediaRefs[i])+'"><p>'+escape(['Interviews, reports, podcasts and archived footage are grouped by project inside each year. Books and exhibitions link to their separate ART records.','Interviews, Berichte, Podcasts und Archivvideos sind innerhalb jedes Jahres nach Projekt gegliedert. Bücher und Ausstellungen führen zu eigenen ART-Seiten.','Az interjúk, riportok, podcastok és archív videók évenként, projektek szerint vannak rendezve. A könyvek és kiállítások külön ART-oldalra mutatnak.'][i])+'</p><p>'+externalMedia(videoPlaylist,['Complete BANHALMI media playlist','Vollständige BANHALMI-Medienplaylist','A teljes BANHALMI médiamegjelenések lejátszási lista'][i])+'</p></div>\n'+years.map((year,j)=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,year==='2026')).join('\n')+'\n'+(undated.length?block(l.path,undated,'public-reference-undated'):'')+'\n</div></section>\n'+end;
  const referenceJump='<a class="btn btn-link" href="#public-reference-catalog">'+escape(l.header)+'</a>';
  const hero=src.match(/<section[^>]*event-reference-site-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
  if(hero){

@@ -9117,3 +9117,23 @@ html body main > details[data-event-work-fold][open] > summary::after {
   content:"";
   transform:translateY(-35%) rotate(225deg);
 }
+.reference-media-project { padding-block: 1.25rem 1.6rem; }
+.reference-media-project + .reference-media-project { border-block-start: 1px solid rgba(164,132,72,.5); }
+html body main.partner-reference-page .reference-media-project h3 { color:var(--reference-surface-ink); margin: 0 0 .65rem; font-size: clamp(1.13rem,2.1vw,1.42rem); }
+.reference-media-project > .event-reference-sources { margin: 0 0 .9rem; }
+.reference-media-project > ul { list-style: none; padding: 0; margin: 0; }
+.reference-media-project .reference-media-row { display: grid; grid-template-columns: minmax(0,12rem) minmax(0,1fr); align-items: start; gap: .85rem 1.2rem; padding: 1rem 0; }
+.reference-media-project .reference-media-row + .reference-media-row { border-block-start: 1px solid rgba(150,150,150,.36); }
+.reference-media-row figure { margin: 0; max-inline-size: 13rem; }
+.reference-media-row img { display: block; inline-size: 100%; block-size: auto; margin: 0; border-radius: .3rem; }
+.reference-media-row figcaption { margin-top: .35rem; font-size: .79rem; }
+.reference-media-text { min-inline-size: 0; }
+.reference-media-text .public-reference-name { display: inline-block; font-weight: 650; }
+.reference-media-text p { margin: .45rem 0 0; }
+.reference-media-index { margin: 1rem 0 1.6rem; }
+.reference-media-index p { margin: .45rem 0; }
+.reference-work-list { margin-top: 1rem; }
+@media(max-width:550px){
+ .reference-media-project .reference-media-row { grid-template-columns: minmax(0,1fr); }
+ .reference-media-row figure { max-inline-size: min(100%, 20rem); }
+}
