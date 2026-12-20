@@ -192,5 +192,90 @@
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "publishedImage": "https://rolunk.at/wp-content/uploads/2026/06/Peter-Magyar-portrait-2026-768x1024.jpg"
     }
+  },
+  {
+    "url": "https://rolunk.at/magazin/mesterseges-intelligencia-oruljunk-vagy-feljunk-interju-recski-gaborral/",
+    "publisher": "Rólunk.at",
+    "label": "Rólunk.at",
+    "titles": [
+      "Gábor Recski on AI and language",
+      "Gábor Recski über KI und Sprache",
+      "Recski Gábor a mesterséges intelligenciáról és a nyelvről"
+    ],
+    "story": [
+      "For this 2024 interview, Rólunk.at spoke to Gábor Recski about computational linguistics and the limits of AI. The portrait shown here is the one the article credits to Norbert Bánhalmi / Svung; the other photographs have separate credits.",
+      "Rólunk.at sprach 2024 mit Gábor Recski über Computerlinguistik und die Grenzen von KI. Das hier gezeigte Porträt ist im Beitrag Norbert Bánhalmi / Svung zugeordnet; die anderen Bilder tragen eigene Credits.",
+      "A Rólunk.at 2024-es interjújában Recski Gábor a számítógépes nyelvészetről és a mesterséges intelligencia határairól beszélt. A cikk ezt a portrét Bánhalmi Norbert, Svung kredittel közölte; a többi képnek más a készítője."
+    ],
+    "photo": {
+      "scope": "embedded",
+      "path": "/assets/img/events/reference-covers/legacy-recski.webp",
+      "source": "https://rolunk.at/wp-content/uploads/2024/08/gabor-1024x576.jpg",
+      "publishedCredit": "Bánhalmi Norbert, Svung",
+      "width": 840,
+      "height": 473,
+      "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+      "alts": [
+        "Portrait of Gábor Recski published by Rólunk.at",
+        "Bei Rólunk.at veröffentlichtes Porträt von Gábor Recski",
+        "Recski Gábor portréja a Rólunk.at interjújában"
+      ]
+    }
+  },
+  {
+    "url": "https://mandiner.hu/belfold/2024/10/azt-akartam-hogy-ez-vilagga-menjen-harom-hos-new-york-kornyekerol",
+    "publisher": "Mandiner",
+    "label": "Mandiner",
+    "titles": [
+      "Three New York-area stories from 1956",
+      "Drei Geschichten aus dem New Yorker Raum über 1956",
+      "Három New York környéki történet 1956-ról"
+    ],
+    "story": [
+      "In 2024, Mandiner returned to three stories behind Mérföldkövek, the 2016 exhibition at the Hungarian House in New York. The article published this portrait of György Lovas with a separate Norbert Bánhalmi credit.",
+      "Mandiner griff 2024 drei Geschichten aus Mérföldkövek auf, der Ausstellung von 2016 im Ungarischen Haus in New York. Das Porträt von György Lovas veröffentlichte das Magazin mit einem eigenen Credit für Norbert Bánhalmi.",
+      "A Mandiner 2024-ben három történetet idézett fel a Mérföldkövek című, 2016-os New York-i magyar házbeli kiállítás hátteréből. Lovas György itt látható portréját a lap külön, Bánhalmi Norbert saját fotójaként közölte."
+    ],
+    "photo": {
+      "scope": "embedded",
+      "path": "/assets/img/events/reference-covers/legacy-lovas.webp",
+      "source": "https://mandiner.hu/kepek/4f/4fd8fb2b84584286825e81a3aeccd5f7.jpg",
+      "width": 560,
+      "height": 840,
+      "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+      "alts": [
+        "Portrait of György Lovas published in Mandiner",
+        "Bei Mandiner veröffentlichtes Porträt von György Lovas",
+        "Lovas György Bánhalmi Norbert által készített portréja"
+      ]
+    }
+  },
+  {
+    "url": "https://epa.oszk.hu/02900/02964/00054/pdf/EPA02964_gramofon_2024_02.pdf",
+    "publisher": "Gramofon – Klasszikus és Jazz",
+    "label": "Gramofon",
+    "titles": [
+      "Zádory Édua on the Gramofon cover",
+      "Édua Zádory auf dem Gramofon-Titel",
+      "Zádory Édua a Gramofon címlapján"
+    ],
+    "story": [
+      "Gramofon placed this portrait of violinist Édua Zádory on the cover of its summer 2024 issue. The printed contents page credits the photograph to Norbert Bánhalmi; here the photo is shown without the magazine masthead.",
+      "Gramofon wählte dieses Porträt der Geigerin Édua Zádory für die Sommerausgabe 2024. Das gedruckte Inhaltsverzeichnis nennt Norbert Bánhalmi als Fotografen; hier ist das Foto ohne Magazin-Schriftzug zu sehen.",
+      "A Gramofon 2024-es nyári számának címlapjára ez a Zádory Édua-portré került. Az impresszum Bánhalmi Norbertet nevezi meg fotósként; itt az eredeti címlapfotót mutatjuk, a magazin feliratai nélkül."
+    ],
+    "photo": {
+      "scope": "issue-cover",
+      "path": "/assets/img/events/reference-covers/legacy-gramofon-zadory.webp",
+      "source": "https://epa.oszk.hu/02900/02964/00054/pdf/EPA02964_gramofon_2024_02.pdf#page=1",
+      "width": 618,
+      "height": 840,
+      "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+      "alts": [
+        "Édua Zádory with her violin in the Gramofon cover photograph",
+        "Édua Zádory mit ihrer Geige auf dem Foto für Gramofon",
+        "Zádory Édua hegedűvel a Gramofon eredeti címlapfotóján"
+      ]
+    }
   }
 ]

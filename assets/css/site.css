@@ -9184,3 +9184,39 @@ html body main.partner-reference-page .historical-film-card a:focus-visible { ou
   html body main.partner-reference-page .historical-film-card { grid-template-columns: minmax(0,1fr); }
   html body main.partner-reference-page .historical-film-card figure { max-inline-size:min(100%,20rem); }
 }
+
+/* Year drawers use the same picture-first rhythm as the current references. */
+html body main.partner-reference-page .historical-film-playlist > h3 {
+  margin: 0 0 .65rem;
+  font-size: clamp(1.05rem,2vw,1.3rem);
+  line-height: 1.28;
+}
+html body main.partner-reference-page .historical-film-card h4 {
+  margin: 0;
+  min-inline-size: 0;
+  font-size: 1.02rem;
+  line-height: 1.32;
+}
+html body main.partner-reference-page .reference-legacy-card .event-reference-story-figure {
+  margin: 0;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+html body main.partner-reference-page .reference-legacy-card img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+html body main.partner-reference-page .reference-legacy-card .event-reference-story {
+  margin-inline: 0;
+}
+html body main.partner-reference-page .reference-legacy-card {
+  padding: clamp(.65rem, 1.8vw, 1.2rem);
+  margin-block: .3rem;
+  background: linear-gradient(145deg, #fff 20%, #edf0f4);
+  border: 1px solid rgba(75,102,128,.22);
+  border-radius: 7px;
+}
+html body main.partner-reference-page .reference-legacy-card figcaption {
+  margin-block-start: .45rem;
+}
