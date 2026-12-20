@@ -71,17 +71,43 @@ const productionLabels={
  'current-archive':['BANHALMI Photography archive, no blanket HIPStudio credit','BANHALMI-Photography-Archiv, kein pauschaler HIPStudio-Credit','BANHALMI Photography-archívum, nem automatikus HIPStudio-kredit'],
  'mixed-source':['Archive selection from another uploader; individual authorship not claimed','Archivauswahl eines anderen Kanals; keine individuelle Urheberschaft beansprucht','Más csatorna archív felvétele; nem állítunk egyéni szerzőséget']
 };
-export function renderHistoricalFilms(i,e){
+const sourceFilmURL=id=>'https://www.youtube.com/watch?v='+id;
+const validDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value);
+export function historicalFilmGroups(excludedIds){
+ const years=new Map(), seen=new Set(excludedIds);
+ for(const collection of archiveFilms){
+  for(const video of collection.videos){
+   if(seen.has(video.id))continue;
+   seen.add(video.id);
+   // An exact one-year project may supply grouping, but does not date a video upload.
+   const date=validDate(video.listedDate)?video.listedDate:validDate(video.uploadDate)?video.uploadDate:null;
+   const year=date?.slice(0,4)||(/^\d{4}$/.test(collection.period||'')?collection.period:'undated');
+   if(!years.has(year))years.set(year,[]);
+   years.get(year).push({collection,video,date});
+  }
+ }
+ for(const records of years.values())records.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ return years;
+}
+const names=[['Archival films','Archivfilme','Archív filmek'],['Project period','Projektzeitraum','A projekt időszaka']];
+export function renderHistoricalFilmYear(records,i,e,id){
  const l=labels[i],prefix=['','/de-at','/hu'][i];
  const link=(u,t)=>'<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(t)+'</a>';
- const rows=(v)=>{
-  const o='https://www.youtube.com/watch?v='+v.id;
-  const brand=v.brands.length?v.brands.join(' · '):l.unknown;
-  const date=v.listedDate?l.dated+': '+v.listedDate:v.uploadDate?l.uploaded+': '+v.uploadDate:'';
-  const p=v.art?link('https://www.banhalmi.art'+prefix+'/exhibitions/'+v.art+'.html',l.art)+(v.art==='ebredes'?' · '+link('https://www.banhalmi.art'+prefix+'/books/book-ebredes.html',l.book):''):'';
-  return '<li class="historical-film-card"><figure><img src="'+e(v.thumb.path)+'" width="'+v.thumb.width+'" height="'+v.thumb.height+'" alt="'+e(l.thumbnail+': '+v.title)+'" loading="lazy" decoding="async"><figcaption>'+link(v.thumb.source,l.thumbnail)+'</figcaption></figure><div><h3>'+link(o,v.title)+'</h3><p><strong>'+e(l.brand)+':</strong> '+e(brand)+'</p><p>'+e(l.uploader+': '+v.uploader+(date?' · '+date:''))+'</p><p>'+e(productionLabels[v.production][i])+'</p>'+(v.otherCredit?'<p>'+e(l.other+': '+v.otherCredit)+'</p>':'')+(p?'<p>'+p+'</p>':'')+'</div></li>';
- };
- const playlist=(c,videos,suffix='',open=false)=>'<details class="historical-film-playlist" id="historical-films-'+c.id+suffix+'"'+(open?' open':'')+'><summary>'+e(c.title+(suffix?' · 2026':c.id==='werk'?[' · Earlier uploads',' · Ältere Uploads',' · Korábbi feltöltések'][i]:''))+' <span aria-hidden="true">·</span> '+videos.length+'</summary><div class="historical-film-context"><p>'+e(suffix?['Three videos added to the 2026 BANHALMI Photography archive, including the TOUCH exhibition films. The upload year is not a production date.','Drei neue Uploads im BANHALMI-Photography-Archiv 2026, darunter die TOUCH-Ausstellungsfilme. Das Uploaddatum ist kein Produktionsdatum.','A BANHALMI Photography 2026-os feltöltései: három videó, köztük a TOUCH kiállítási filmjei. A feltöltés éve nem a készítés dátuma.'][i]:descriptions[c.id][i])+'</p><p>'+link(c.url,l.playlist)+'</p></div><ul>'+videos.map(rows).join('\n')+'</ul></details>';
- const body=archiveFilms.map(c=>c.id==='werk'?playlist(c,c.videos.filter(v=>v.uploadDate?.startsWith('2026')),'-2026',true)+playlist(c,c.videos.filter(v=>!v.uploadDate?.startsWith('2026'))):playlist(c,c.videos)).join('\n');
- return '<section class="section event-publication-section historical-films" id="historical-film-archive" aria-labelledby="historical-film-heading"><div class="wrap"><h2 id="historical-film-heading">'+e(l.heading)+'</h2><p>'+e(l.intro)+'</p>'+body+'</div></section>';
+ const grouped=new Map();
+ for(const x of records){if(!grouped.has(x.collection.id))grouped.set(x.collection.id,[]);grouped.get(x.collection.id).push(x);}
+ return [...grouped.values()].map((group)=>{
+  const collection=group[0].collection, titleId=id+'-historical-'+collection.id;
+  const html=group.map(({video:v})=>{
+   const brand=v.brands.length?v.brands.join(' · '):l.unknown;
+   const date=v.listedDate?l.dated+': '+v.listedDate:v.uploadDate?l.uploaded+': '+v.uploadDate:collection.period?names[1][i]+': '+collection.period:'';
+   const p=v.art?link('https://www.banhalmi.art'+prefix+'/exhibitions/'+v.art+'.html',l.art)+(v.art==='ebredes'?' · '+link('https://www.banhalmi.art'+prefix+'/books/book-ebredes.html',l.book):''):'';
+   return '<li class="historical-film-card" data-archive-film="'+e(v.id)+'"><figure><img src="'+e(v.thumb.path)+'" width="'+v.thumb.width+'" height="'+v.thumb.height+'" alt="'+e(l.thumbnail+': '+v.title)+'" loading="lazy" decoding="async"><figcaption>'+link(v.thumb.source,l.thumbnail)+'</figcaption></figure><div><h4>'+link(sourceFilmURL(v.id),v.title)+'</h4><p><strong>'+e(l.brand)+':</strong> '+e(brand)+'</p><p>'+e(l.uploader+': '+v.uploader+(date?' · '+date:''))+'</p><p>'+e(productionLabels[v.production][i])+'</p>'+(v.otherCredit?'<p>'+e(l.other+': '+v.otherCredit)+'</p>':'')+(p?'<p>'+p+'</p>':'')+'</div></li>';
+  }).join('\n');
+  return '<section class="historical-film-playlist" aria-labelledby="'+titleId+'"><h3 id="'+titleId+'">'+e(names[0][i]+' · '+collection.title)+'</h3><div class="historical-film-context"><p>'+link(collection.url,l.playlist)+'</p></div><ul>'+html+'</ul></section>';
+ }).join('\n');
+}
+export function renderHistoricalFilms(i,e){
+ const l=labels[i];
+ const links=archiveFilms.map(c=>'<li><a href="'+e(c.url)+'" target="_blank" rel="noopener noreferrer">'+e(c.title)+'</a><p>'+e(descriptions[c.id][i])+'</p></li>').join('');
+ return '<section class="section event-publication-section historical-films" id="historical-film-archive" aria-labelledby="historical-film-heading"><div class="wrap"><h2 id="historical-film-heading">'+e(l.heading)+'</h2><p>'+e(l.intro)+'</p><ul>'+links+'</ul></div></section>';
 }

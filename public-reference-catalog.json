@@ -167,7 +167,7 @@
         "@type": "CreativeWork",
         "name": "Blue hour at the Belvedere in Turizmus.com",
         "url": "https://turizmus.com/cikk/business-travel/visitbalaton365-becs-egyuttmukodes-advent-esemenymarketing",
-        "genre": "Event publication",
+        "genre": "Press publication",
         "publisher": {
           "@type": "Organization",
           "name": "Turizmus.com"
@@ -193,7 +193,7 @@
         "@type": "CreativeWork",
         "name": "The opening programme in Turizmus Online",
         "url": "https://turizmusonline.hu/cikkek/gasztro/barokk-pompa-balatoni-izek--adventi-vasar-nyilt-a-becsi-belvederenel.html",
-        "genre": "Event publication",
+        "genre": "Press publication",
         "publisher": {
           "@type": "Organization",
           "name": "Turizmus Online"
@@ -1945,14 +1945,24 @@
       "position": 99,
       "item": {
         "@type": "CreativeWork",
-        "name": "Azt akartam, hogy ez világgá menjen! – három hős New York környékéről",
+        "name": "Three New York-area stories from 1956",
         "url": "https://mandiner.hu/belfold/2024/10/azt-akartam-hogy-ez-vilagga-menjen-harom-hos-new-york-kornyekerol",
-        "genre": "Event publication",
+        "genre": "Press publication",
         "publisher": {
           "@type": "Organization",
           "name": "Mandiner"
         },
-        "datePublished": "2024-10-23"
+        "datePublished": "2024-10-23",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/legacy-lovas.webp",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          },
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "isBasedOn": "https://mandiner.hu/kepek/4f/4fd8fb2b84584286825e81a3aeccd5f7.jpg"
+        }
       }
     },
     {
@@ -2033,7 +2043,7 @@
       "position": 103,
       "item": {
         "@type": "CreativeWork",
-        "name": "Interjú Recski Gáborral",
+        "name": "Gábor Recski on AI and language",
         "url": "https://rolunk.at/magazin/mesterseges-intelligencia-oruljunk-vagy-feljunk-interju-recski-gaborral/",
         "genre": "Press publication",
         "publisher": {
@@ -2042,7 +2052,17 @@
         },
         "datePublished": "2024-08-19",
         "creditText": "Bánhalmi Norbert",
-        "citation": []
+        "citation": [],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/legacy-recski.webp",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          },
+          "creditText": "Bánhalmi Norbert, Svung",
+          "isBasedOn": "https://rolunk.at/wp-content/uploads/2024/08/gabor-1024x576.jpg"
+        }
       }
     },
     {
@@ -2106,14 +2126,24 @@
       "position": 107,
       "item": {
         "@type": "CreativeWork",
-        "name": "Gramofon 2024 nyár — Zádory Édua címlap",
+        "name": "Zádory Édua on the Gramofon cover",
         "url": "https://epa.oszk.hu/02900/02964/00054/pdf/EPA02964_gramofon_2024_02.pdf",
         "genre": "Press publication",
         "publisher": {
           "@type": "Organization",
           "name": "Gramofon – Klasszikus és Jazz"
         },
-        "datePublished": "2024"
+        "datePublished": "2024",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/legacy-gramofon-zadory.webp",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          },
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "isBasedOn": "https://epa.oszk.hu/02900/02964/00054/pdf/EPA02964_gramofon_2024_02.pdf#page=1"
+        }
       }
     },
     {
