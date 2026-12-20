@@ -32,11 +32,11 @@ const amount = page => page.locator('[data-estimate-gross] [data-currency="EUR"]
 
 for (const [home,portrait,brand,event,art,quote,month] of locales) {
   const journeys = [
-    [portrait,'headshotcv','individual_mode','.service-decision-list a[href*="portrait_mode="]'],
+    [portrait,'headshotcv','individual_mode','.service-decision a[href*="portrait_mode="]'],
     [portrait,'brand60','brand_duration','.service-decision .btn-primary'],
     [brand,'brand120','brand_duration','.service-decision .btn-primary'],
     [event,'eventBusiness','event_duration','.service-decision .btn-primary'],
-    [event,'event60','event_duration','.service-decision-list a[href*="event_duration="]'],
+    [event,'event60','event_duration','.service-decision a[href*="event_duration="]'],
     [art,'art60','art_duration','.service-decision .btn-primary'],
   ];
   for (const [route,code,field,selector] of journeys) {
