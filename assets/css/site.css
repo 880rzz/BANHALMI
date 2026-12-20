@@ -8893,8 +8893,45 @@ html body main.partner-reference-page .event-reference-site-hero :is(h1,.lead) {
 }
 html body main.partner-reference-page .event-reference-site-hero .lead {max-inline-size:59ch;}
 html body main.partner-reference-page .event-reference-site-hero .eyebrow {color:#edd89c;}
+html body main.partner-reference-page .reference-topic-copy {
+  max-inline-size: 64ch;
+  margin-block: .8rem 0;
+  color: #f5f2ea;
+  line-height: 1.65;
+}
+html body main.partner-reference-page .reference-menu,
+html body main.partner-reference-page .wiki-reference-return {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-block: .85rem 0;
+}
+html body main.partner-reference-page .reference-menu,
+html body main.partner-reference-page #public-reference-catalog {
+  scroll-margin-block-start: max(7rem, calc(var(--header-h,64px) + 1rem));
+}
+html body main.partner-reference-page .wiki-reference-return .btn {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  color: #233d56;
+  background: #f4f6f8;
+  border: 1px solid #8794a2;
+  padding-inline: .85rem;
+  text-align: start;
+  white-space: normal;
+}
+html body main.partner-reference-page .wiki-reference-return:last-child { margin-block: 1rem 0; }
+/* These rails begin at their shared content edge, not in the outer gutter. */
+html body main#main.partner-reference-page :is(.event-reference-site-hero,.wiki-portrait-index,#public-reference-catalog)
+  :is(h1,h2,h3,h4,.lead):not(.reference-publication-links > h4) {
+  padding-inline-start: .72rem;
+}
+html body main#main.partner-reference-page :is(.event-reference-site-hero,.wiki-portrait-index,#public-reference-catalog)
+  :is(h1,h2,h3,h4,.lead):not(.reference-publication-links > h4)::before {
+  inset-inline-start: 0;
+}
 html body main.partner-reference-page .event-reference-site-hero .btn {
-  margin-block-start:18px;
+  margin: 0;
   min-block-size:44px;
   color:#f5f2ea;
   border-color:#c8ab68;
@@ -8941,8 +8978,8 @@ html body main.partner-reference-page .event-publication-timeline article {
 html body main.partner-reference-page .event-reference-cover {
   display:block;
   inline-size:100%;
-  aspect-ratio:4/3;
-  object-fit:cover;
+  block-size:auto;
+  object-fit:contain;
   background:#e9edf3;
 }
 html body main.partner-reference-page .event-reference-cover-figure{
@@ -8950,7 +8987,6 @@ html body main.partner-reference-page .event-reference-cover-figure{
   min-inline-size:0;
 }
 html body main.partner-reference-page .event-reference-cover-figure .event-reference-cover{
-  aspect-ratio:auto;
   block-size:auto;
   object-fit:contain;
 }
@@ -9181,13 +9217,6 @@ html body main.partner-reference-page .reference-legacy-card img {
 html body main.partner-reference-page .reference-legacy-card .event-reference-story {
   margin-inline: 0;
 }
-html body main.partner-reference-page .reference-legacy-card {
-  padding: clamp(.65rem, 1.8vw, 1.2rem);
-  margin-block: .3rem;
-  background: linear-gradient(145deg, #fff 20%, #edf0f4);
-  border: 1px solid rgba(75,102,128,.22);
-  border-radius: 7px;
-}
 html body main.partner-reference-page .reference-legacy-card figcaption {
   margin-block-start: .45rem;
 }
@@ -9243,32 +9272,95 @@ html body main.partner-reference-page #public-reference-catalog .public-referenc
 }
 html body main.partner-reference-page #public-reference-catalog .reference-work-list {
   list-style: none;
-  padding-inline-start: 0;
-  margin-block: 0;
-}
-html body main.partner-reference-page #public-reference-catalog .reference-work-list > li {
-  border-block-start: 1px solid var(--reference-surface-rule);
-  padding-block: clamp(18px, 3.2vw, 32px);
-  margin: 0;
-  min-inline-size: 0;
-}
-html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-media-row {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr);
-  align-items: start;
-  gap: clamp(14px, 2.8vw, 30px);
+  gap: clamp(.85rem, 2.4vw, 1.6rem);
+  padding-inline-start: 0;
+  margin-block: .65rem 1rem;
 }
-html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-media-row > * { min-inline-size: 0; }
-html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-media-row > figure {
+/* The open year remains navy. Each record is a light surface with its
+   own ink, links and metadata instead of inheriting the surrounding white. */
+html body main.partner-reference-page #public-reference-catalog .reference-work-list > li {
+  --reference-surface-ink: #1d2c3d;
+  --reference-surface-link: #245373;
+  --reference-surface-meta: #435368;
+  --reference-surface-rule: #c4ced7;
+  --reference-media-width: min(41%, 30rem);
+  --reference-card-gap: clamp(.8rem, 2.5vw, 1.65rem);
+  min-inline-size: 0;
   margin: 0;
-  max-inline-size: none;
+  padding: clamp(.9rem, 2.6vw, 1.55rem);
+  border: 1px solid var(--reference-surface-rule);
+  border-radius: 7px;
+  color: var(--reference-surface-ink);
+  background: linear-gradient(140deg, #fff 22%, #f0f3f6) #f7f8fa;
+  overflow-wrap: anywhere;
 }
-html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-media-row > :is(img,figure img) {
+html body main.partner-reference-page #public-reference-catalog .reference-work-list :is(.reference-media-row,.historical-film-card) {
+  display: grid;
+  grid-template-columns: var(--reference-media-width) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--reference-card-gap);
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-media-row:not(:has(> figure)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list > .historical-film-card {
+  grid-template-columns: var(--reference-media-width) minmax(0, 1fr);
+  gap: var(--reference-card-gap);
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list :is(.reference-media-row,.historical-film-card) > * { min-inline-size: 0; }
+html body main.partner-reference-page #public-reference-catalog .reference-work-list :is(figure,.event-reference-cover-figure) {
+  margin: 0;
+  max-inline-size: var(--reference-media-width);
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list :is(.reference-media-row,.historical-film-card) > figure {
+  max-inline-size: 100%;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list figure img {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  aspect-ratio: auto;
   object-fit: contain;
+  border-radius: .32rem;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list :is(.reference-media-project,.event-reference-story) {
+  padding: 0;
+  margin: 0;
+  max-inline-size: none;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list p.event-reference-story {
+  max-inline-size: 68ch;
+  margin-block: .75rem 0;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list :is(.event-reference-meta,.event-reference-credit,figcaption) {
+  line-height: 1.55;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list figcaption {
+  margin-block-start: .4rem;
+  padding: 0;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list :is(.event-reference-meta,.event-reference-credit,.reference-attendees) {
+  margin-block-start: .45rem;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list .event-reference-sources {
+  margin-block: .35rem 0;
+  row-gap: .15rem;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-related-links {
+  margin-block: .85rem 0;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list .wiki-reference-capture,
+html body main.partner-reference-page #public-reference-catalog .reference-work-list .event-reference-story > figure {
+  margin-block: .7rem;
+}
+@media (forced-colors:active) {
+  html body main.partner-reference-page #public-reference-catalog .reference-work-list > li {
+    --reference-surface-ink: CanvasText;
+    --reference-surface-link: LinkText;
+    --reference-surface-meta: CanvasText;
+    --reference-surface-rule: CanvasText;
+    background: Canvas;
+  }
 }
 html body main.partner-reference-page #public-reference-catalog .reference-work-list .event-reference-card-copy { padding: 0; }
 html body main.partner-reference-page #public-reference-catalog .public-reference-group :is(h2,h3,h4) {
@@ -9314,6 +9406,7 @@ html body main.partner-reference-page #public-reference-catalog .reference-publi
   padding-inline-start: 0;
   border-inline-start: 0;
 }
+html body main#main.partner-reference-page #public-reference-catalog .reference-publication-links > h4::before { content: none; }
 html body main.partner-reference-page #public-reference-catalog .reference-publication-links li {
   margin-block: .45rem;
   overflow-wrap: anywhere;
@@ -9336,7 +9429,10 @@ html body main.partner-reference-page .reference-supplement > summary {
   cursor: pointer;
 }
 @media (max-width: 720px) {
-  html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-media-row {
+  html body main.partner-reference-page #public-reference-catalog .reference-work-list > li {
+    --reference-media-width: 100%;
+  }
+  html body main.partner-reference-page #public-reference-catalog .reference-work-list :is(.reference-media-row,.historical-film-card) {
     grid-template-columns: minmax(0, 1fr);
   }
 }

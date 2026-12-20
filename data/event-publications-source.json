@@ -33,7 +33,23 @@
         "Flickr-Albumtitelbild: Weihnachtsfeier von Golin Ketchum Austria",
         "A Flickr-album borítója: A Golin Ketchum Austria karácsonyi estje"
       ]
-    }
+    },
+    "people": [
+      [
+        "Saskia Wallner",
+        [
+          "CEO of Golin Ketchum Austria",
+          "CEO von Golin Ketchum Austria",
+          "a Golin Ketchum Austria vezérigazgatója"
+        ]
+      ]
+    ],
+    "relatedPosts": [
+      {
+        "url": "https://newsroom.ketchum.at/news-bbdo-wien-und-ddb-wien-werden-supergut?id=252448&l=deutsch&menueid=27370&tab=1",
+        "name": "Golin Ketchum Austria: Saskia Wallner"
+      }
+    ]
   },
   {
     "slug": "amcham-retail-battleground",
@@ -75,15 +91,19 @@
         "url": "https://www.linkedin.com/posts/christian-reischl_meine-premiere-beim-amcham-business-breakfast-activity-7534142063668326401-X0VR",
         "name": "Christian Reischl · LinkedIn",
         "credit": "© banhalmi.at / BANHALMI Photography"
+      },
+      {
+        "url": "https://www.wko.at/employee/19183",
+        "name": "WKO: Jutta Rasel"
       }
     ],
     "people": [
       [
         "Jutta Rasel",
         [
-          "WKO expert and speaker",
-          "WKO-Expertin und Referentin",
-          "a WKO szakértője, előadó"
+          "guest expert, WKO Federal Trade Division",
+          "Gast-Expertin und Referentin der Bundessparte Handel, WKO",
+          "vendégszakértő, a WKO kereskedelmi tagozatának referense"
         ]
       ]
     ],
@@ -199,9 +219,17 @@
       [
         "Samuel R. Schubert",
         [
-          "Webster University host",
-          "Gastgeber der Webster University",
-          "a Webster University házigazdája"
+          "host and Chief Academic Officer, Webster Vienna",
+          "Gastgeber und Chief Academic Officer der Webster Vienna",
+          "házigazda, a Webster Vienna tanulmányi vezetője"
+        ]
+      ],
+      [
+        "Michael Lackner",
+        [
+          "keynote speaker and managing director, Dr. Sasse Facility Management",
+          "Keynote-Sprecher und Geschäftsführer, Dr. Sasse Facility Management",
+          "kiemelt előadó, a Dr. Sasse Facility Management ügyvezetője"
         ]
       ]
     ],
@@ -296,9 +324,47 @@
           "damalige ungarische Botschafterin in Österreich",
           "Magyarország akkori ausztriai nagykövete"
         ]
+      ],
+      [
+        "Gerhard Baumgartner",
+        [
+          "president of the Hungarian School Association",
+          "Präsident des Ungarischen Schulvereins",
+          "a Bécsi Magyar Iskolaegyesület elnöke"
+        ]
+      ],
+      [
+        "Zoltán Tarr",
+        [
+          "Hungary’s minister for social relations and culture",
+          "ungarischer Minister für gesellschaftliche Beziehungen und Kultur",
+          "Magyarország társadalmi kapcsolatokért és kultúráért felelős minisztere"
+        ]
+      ],
+      [
+        "Marietta Kókayné Lányi",
+        [
+          "Hungary’s state secretary for general education",
+          "ungarische Staatssekretärin für allgemeine Bildung",
+          "Magyarország köznevelésért felelős államtitkára"
+        ]
+      ],
+      [
+        "Márton Méhes",
+        [
+          "director of Collegium Hungaricum Vienna",
+          "Direktor des Collegium Hungaricum Wien",
+          "a bécsi Collegium Hungaricum igazgatója"
+        ]
       ]
     ],
-    "album": "https://www.flickr.com/photos/vipach/albums/72177720336845983/"
+    "album": "https://www.flickr.com/photos/vipach/albums/72177720336845983/",
+    "relatedPosts": [
+      {
+        "url": "https://rolunk.at/nepcsoportunk/unnepelt-a-bmie/",
+        "name": "Rólunk.at"
+      }
+    ]
   },
   {
     "slug": "vienna-1956-wreath-laying",
@@ -522,6 +588,22 @@
           "Austrian ambassador to the United States",
           "österreichische Botschafterin in den USA",
           "Ausztria egyesült államokbeli nagykövete"
+        ]
+      ],
+      [
+        "Michael Otter",
+        [
+          "head of ADVANTAGE AUSTRIA",
+          "Leiter von ADVANTAGE AUSTRIA",
+          "az ADVANTAGE AUSTRIA vezetője"
+        ]
+      ],
+      [
+        "Karin Zeltner",
+        [
+          "executive director of AmCham Austria",
+          "Geschäftsführerin der AmCham Austria",
+          "az AmCham Austria ügyvezető igazgatója"
         ]
       ]
     ],

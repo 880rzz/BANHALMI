@@ -25,14 +25,16 @@ function portraitPreview(r){
  return r.captures[0];
 }
 export function renderWikiPortraitIndex(i,escape){
- const back=['Back to all references','Zurück zu allen Referenzen','Vissza az összes referenciához'][i];
+ const back=['Back to the reference menu','Zurück zum Referenzmenü','Vissza a referenciamenühöz'][i];
+ const all=['Browse by year','Nach Jahr ansehen','Böngészés évenként'][i];
+ const navigation=()=>'<nav class="wiki-reference-return" aria-label="'+escape(back)+'"><a class="btn btn-link" href="#reference-menu">'+escape(back)+'</a><a class="btn btn-link" href="#public-reference-catalog">'+escape(all)+'</a></nav>';
  const detail=['All publications for this photo','Alle Veröffentlichungen zu diesem Foto','A fotó további megjelenései'][i];
- const photos=records.filter(r=>r.id!=='azahriah').map(r=>{
+ const photos=records.map(r=>{
   const c=portraitPreview(r), license=r.photoLicense===by?'CC BY 4.0':'CC BY-SA 4.0';
   if(!c)throw Error('Missing selected Wikipedia portrait '+r.id);
   return '<li><figure><img src="'+escape(c.path)+'" width="'+c.width+'" height="'+c.height+'" alt="'+escape(r.name[i]+' · '+c.label[i])+'" loading="lazy" decoding="async"><figcaption>'+escape(labels[i].photo+': '+r.credits)+' · <a href="'+escape(r.photoLicense)+'" rel="license">'+license+'</a><br>'+escape(labels[i].article)+' · <a href="'+sa+'" rel="license">CC BY-SA 4.0</a></figcaption></figure><div><h3>'+escape(r.name[i])+'</h3><p><a href="'+escape(c.url)+'" target="_blank" rel="noopener noreferrer">'+escape(c.label[i])+'</a></p><p><a href="#wikipedia-'+r.id+'">'+escape(detail)+'</a></p></div></li>';
  }).join('');
- return '<section class="section wiki-portrait-index" id="'+wikiId+'" aria-labelledby="wiki-portrait-title"><div class="container wrap"><h2 id="wiki-portrait-title">'+escape(wikiPortraitTitle[i])+'</h2><p><a class="btn btn-link" href="#public-reference-catalog">'+escape(back)+'</a></p><ul>'+photos+'</ul></div></section>';
+ return '<section class="section wiki-portrait-index" id="'+wikiId+'" aria-labelledby="wiki-portrait-title"><div class="container wrap"><h2 id="wiki-portrait-title">'+escape(wikiPortraitTitle[i])+'</h2>'+navigation()+'<ul>'+photos+'</ul>'+navigation()+'</div></section>';
 }
 export function renderWikiEntry(r,i,escape,dateText,portraitSources=''){
  const L=labels[i];
