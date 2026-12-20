@@ -12,7 +12,7 @@ export const projects=new Map(read('data/reference-media-projects.json').map(p=>
  keys.add(p.id);return [p.id,p];
 }));
 export const mediumLabels={
- 'participation':['Artist participation','Künstlerische Teilnahme','Művészeti részvétel'],
+ 'participation':['Selected artist','Ausgewählter Künstler','Beválogatott művész'],
  'authored-article':['Article by the photographer','Beitrag der Fotografin','A fotós saját cikke'],
  'membership':['Personal professional membership','Persönliche berufliche Mitgliedschaft','Személyes szakmai tagság'],
  'interview':['Interview','Interview','Interjú'],
@@ -38,7 +38,8 @@ for(const e of mediaRows){
  const m=e.image;
  const key=e.videoId?'youtube:'+e.videoId:e.url;
  if(seen.has(key)||!url(e.url)||!projects.has(e.project)||!triple(e.title)||!triple(e.description)||!approvedKinds.has(e.kind)||
-    typeof e.publisher!=='string'||e.originalSource&&!url(e.originalSource)||e.date&&!/^\d{4}(?:-\d\d(?:-\d\d)?)?$/.test(e.date)||
+    typeof e.publisher!=='string'||e.originalSource&&!url(e.originalSource)||e.originalProfile&&!url(e.originalProfile)||
+    e.relatedEvent&&(!e.originalSource||!triple(e.relatedEvent.text)||!/^\d{4}-\d{2}-\d{2}$/.test(e.relatedEvent.date)||!e.relatedEvent.name)||e.date&&!/^\d{4}(?:-\d\d(?:-\d\d)?)?$/.test(e.date)||
     !m||!visualKinds.has(m.kind)||!url(m.source)||!triple(m.alt)||!/^(?:\/assets\/img\/(?:references\/media|events\/reference-covers))\/[A-Za-z0-9_-]+\.(?:webp|jpg)$/.test(m.path)||
     !fs.existsSync(m.path.slice(1))||!Number.isInteger(m.width)||m.width<250||!Number.isInteger(m.height)||m.height<(m.kind==='public-screenshot'?70:170))
   throw Error('A public media entry is missing its source, project, date or visual provenance: '+e.url);

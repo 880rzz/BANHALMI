@@ -589,31 +589,6 @@
       "position": 31,
       "item": {
         "@type": "CreativeWork",
-        "name": "Open Studio BANHALMI · Budapest Artineris 2026",
-        "url": "https://www.banhalmi.art/hu/writing.html",
-        "genre": "Artist participation",
-        "about": {
-          "@type": "CreativeWork",
-          "name": "Budapest Artineris · Artist participation"
-        },
-        "image": {
-          "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/artineris-banhalmi-archive.webp",
-          "isBasedOn": "https://www.banhalmiphotography.com/assets/img/curated/books-exhibitions-studio-archive-800w.webp",
-          "creditText": "BANHALMI"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Budapest Artineris · BANHALMI"
-        },
-        "temporalCoverage": "2026-09-25"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 32,
-      "item": {
-        "@type": "CreativeWork",
         "name": "Balaton meets Vienna at the Wiener Kaiser Wiesn",
         "url": "https://www.good-deal.at/balaton-trifft-wien/",
         "genre": "Partner-published photo work",
@@ -640,7 +615,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 32,
       "item": {
         "@type": "CreativeWork",
         "name": "Wiener Kaiser Wiesn opening day",
@@ -656,7 +631,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 33,
       "item": {
         "@type": "CreativeWork",
         "name": "Wiener Kaiser Wiesn opening day",
@@ -672,7 +647,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 34,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Special Talk: Cybersecurity Breakfast",
@@ -688,7 +663,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 35,
       "item": {
         "@type": "CreativeWork",
         "name": "Liquidity Alone Won’t Scale the Western Balkans",
@@ -705,7 +680,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 36,
       "item": {
         "@type": "CreativeWork",
         "name": "SelectUSA Investors Luncheon",
@@ -721,7 +696,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 37,
       "item": {
         "@type": "CreativeWork",
         "name": "Tiszavirág-életű lesz a Tisza?",
@@ -736,7 +711,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 38,
       "item": {
         "@type": "CreativeWork",
         "name": "Magyarék nekifutnak a világnak",
@@ -753,7 +728,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 39,
       "item": {
         "@type": "CreativeWork",
         "name": "A photograph as a teaching example in Rólunk.at",
@@ -780,7 +755,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 40,
       "item": {
         "@type": "CreativeWork",
         "name": "Hungarian Defence Forces / HOSOSZ — Tekerj a sereggel!",
@@ -796,7 +771,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 41,
       "item": {
         "@type": "CreativeWork",
         "name": "Hungary Tables the Anti-Graft Law Meant to Unlock the Billions Orban Froze",
@@ -811,7 +786,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 42,
       "item": {
         "@type": "CreativeWork",
         "name": "Tarcsai Helga (1970–2026)",
@@ -828,7 +803,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 43,
       "item": {
         "@type": "CreativeWork",
         "name": "Syntropic at AmCham Austria",
@@ -848,7 +823,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 44,
       "item": {
         "@type": "CreativeWork",
         "name": "Elhunyt Tarcsai Helga",
@@ -865,7 +840,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 45,
       "item": {
         "@type": "CreativeWork",
         "name": "The Hungarian Spring",
@@ -881,7 +856,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 46,
       "item": {
         "@type": "CreativeWork",
         "name": "A Magyar Péterről készült fotó nemzetközi megjelenései",
@@ -908,7 +883,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 47,
       "item": {
         "@type": "CreativeWork",
         "name": "Official visit of Hungarian Prime Minister Péter Magyar to Vienna",
@@ -924,7 +899,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 48,
       "item": {
         "@type": "CreativeWork",
         "name": "Prime Minister Magyar stops Hungary's withdrawal from the ICC",
@@ -939,7 +914,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 49,
       "item": {
         "@type": "CreativeWork",
         "name": "Régi telefonok új élete – Digitális újrahasznosítás",
@@ -954,7 +929,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 50,
       "item": {
         "@type": "CreativeWork",
         "name": "Destination Vienna meets Song Contest",
@@ -973,7 +948,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
+      "position": 51,
       "item": {
         "@type": "CreativeWork",
         "name": "Silvia Sulciová · Leadership is art",
@@ -1002,7 +977,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 53,
+      "position": 52,
       "item": {
         "@type": "CreativeWork",
         "name": "Hungary in the news",
@@ -1018,7 +993,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 53,
       "item": {
         "@type": "CreativeWork",
         "name": "Hungary: A Thorny Transition After The Election",
@@ -1034,7 +1009,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 54,
       "item": {
         "@type": "CreativeWork",
         "name": "A New Dawn for Hungary: The Election That Ended the 16-Year Orbán Era",
@@ -1050,7 +1025,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 56,
+      "position": 55,
       "item": {
         "@type": "CreativeWork",
         "name": "Orban Surrenders: A Lesson for Russia, Europe and America",
@@ -1066,7 +1041,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 57,
+      "position": 56,
       "item": {
         "@type": "CreativeWork",
         "name": "Peter Magyar is the second cousin of the former president of Hungary and the grandson of a judge",
@@ -1081,7 +1056,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 58,
+      "position": 57,
       "item": {
         "@type": "CreativeWork",
         "name": "SOTA — editorial reuse of Bánhalmi portrait",
@@ -1097,7 +1072,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 59,
+      "position": 58,
       "item": {
         "@type": "CreativeWork",
         "name": "#309 Bánhalmi Norbert",
@@ -1112,7 +1087,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 60,
+      "position": 59,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert az Apple Store-ban – MÓKA Podcast #309",
@@ -1140,7 +1115,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 61,
+      "position": 60,
       "item": {
         "@type": "CreativeWork",
         "name": "Vil stanse Viktor Orbán – lover maks to perioder som statsminister",
@@ -1156,7 +1131,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 62,
+      "position": 61,
       "item": {
         "@type": "CreativeWork",
         "name": "Ein talentierter Schlawiner",
@@ -1171,7 +1146,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 63,
+      "position": 62,
       "item": {
         "@type": "CreativeWork",
         "name": "The Hungary Report — Wikimedia portrait reuse",
@@ -1187,7 +1162,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 64,
+      "position": 63,
       "item": {
         "@type": "CreativeWork",
         "name": "American Thinker — Wikimedia portrait reuse",
@@ -1203,7 +1178,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 65,
+      "position": 64,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: The Power of Art",
@@ -1219,7 +1194,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 66,
+      "position": 65,
       "item": {
         "@type": "CreativeWork",
         "name": "The Power of Art",
@@ -1236,7 +1211,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 67,
+      "position": 66,
       "item": {
         "@type": "CreativeWork",
         "name": "Sankt Stephan Ball 2026",
@@ -1255,7 +1230,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 68,
+      "position": 67,
       "item": {
         "@type": "CreativeWork",
         "name": "EUFÓRIA – a Jelenlét anatómiája",
@@ -1270,7 +1245,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 69,
+      "position": 68,
       "item": {
         "@type": "CreativeWork",
         "name": "A kétnyelvűség ajándék",
@@ -1287,7 +1262,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 70,
+      "position": 69,
       "item": {
         "@type": "CreativeWork",
         "name": "Amikor a fotográfia közösséget teremt",
@@ -1302,7 +1277,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 71,
+      "position": 70,
       "item": {
         "@type": "CreativeWork",
         "name": "Destination USA: Smart Investment Strategies",
@@ -1318,7 +1293,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 72,
+      "position": 71,
       "item": {
         "@type": "CreativeWork",
         "name": "Az aranyrózsa – a SVUNG új előadása",
@@ -1335,7 +1310,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 73,
+      "position": 72,
       "item": {
         "@type": "CreativeWork",
         "name": "„Sokan mondják, hogy a magyarok nem összetartóak, szeretném bebizonyítani, hogy ez nem így van”",
@@ -1350,7 +1325,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 74,
+      "position": 73,
       "item": {
         "@type": "CreativeWork",
         "name": "Bring Out the Woman in You",
@@ -1368,7 +1343,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 75,
+      "position": 74,
       "item": {
         "@type": "CreativeWork",
         "name": "EmpowerUs, the perspective of a mentor",
@@ -1385,7 +1360,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 76,
+      "position": 75,
       "item": {
         "@type": "WebPage",
         "name": "MFVSZ membership since 2026",
@@ -1406,6 +1381,50 @@
         "publisher": {
           "@type": "Organization",
           "name": "Magyar Fotóművészek Világszövetsége"
+        },
+        "temporalCoverage": "2026"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 76,
+      "item": {
+        "@type": "WebPage",
+        "name": "Selected artist · Budapest Artineris 2026",
+        "url": "https://www.banhalmi.art/hu/writing.html",
+        "genre": "Selected artist",
+        "about": {
+          "@type": "CreativeWork",
+          "name": "Budapest Artineris · Artist participation"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/artineris-banhalmi-archive.webp",
+          "isBasedOn": "https://www.banhalmiphotography.com/assets/img/curated/books-exhibitions-studio-archive-800w.webp",
+          "creditText": "BANHALMI"
+        },
+        "citation": [
+          "https://budapest.artineris.com/en/artists/?codice=FMRAXT",
+          "https://budapest.artineris.com/en/artists/",
+          "https://budapest.artineris.com/en/regulations/"
+        ],
+        "subjectOf": {
+          "@type": "Event",
+          "name": "Open Studio BANHALMI",
+          "startDate": "2026-09-25",
+          "url": "https://budapest.artineris.com/hu/events/?acode=MMEMR",
+          "organizer": {
+            "@type": "Organization",
+            "name": "BANHALMI"
+          },
+          "location": {
+            "@type": "Place",
+            "name": "Studio BANHALMI, Budapest"
+          }
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Budapest Artineris"
         },
         "temporalCoverage": "2026"
       }

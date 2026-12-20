@@ -1648,18 +1648,18 @@
     "url": "https://www.banhalmi.art/hu/writing.html",
     "originalSource": "https://budapest.artineris.com/hu/events/?acode=MMEMR",
     "title": [
-      "Open Studio BANHALMI · Budapest Artineris 2026",
-      "Open Studio BANHALMI · Budapest Artineris 2026",
-      "Open Studio BANHALMI · Budapest Artineris 2026"
+      "Selected artist · Budapest Artineris 2026",
+      "Ausgewählter Künstler · Budapest Artineris 2026",
+      "Beválogatott művész · Budapest Artineris 2026"
     ],
     "description": [
-      "Budapest Artineris listed Norbert Bánhalmi’s open studio in its 2026 programme. The idea was simple: walk into the Budapest studio, step in front of the camera and leave with a personally retouched portrait. BANHALMI hosted the session; Budapest Artineris featured it in the programme. The image is from the BANHALMI studio archive, not from the event.",
-      "Budapest Artineris führte Norbert Bánhalmis offenes Studio im Programm 2026. Die Idee war einfach: ins Budapester Studio kommen, vor die Kamera treten und ein persönlich retuschiertes Porträt mitnehmen. BANHALMI organisierte den Termin; Budapest Artineris nahm ihn ins Programm auf. Das Bild stammt aus dem BANHALMI-Studioarchiv, nicht von der Veranstaltung.",
-      "A Budapest Artineris 2026-os programjában Bánhalmi Norbert megnyitotta budapesti stúdióját. Az ötlet egyszerű volt: aki betér, a kamera elé állhat, és egy helyben retusált portréval mehet haza. A házigazda a BANHALMI volt, a programot a Budapest Artineris közölte. A kép a BANHALMI stúdióarchívumából való, nem az eseményen készült."
+      "Norbert Bánhalmi was selected as an artist for the first edition of Budapest Artineris. The organiser reviews applications before admitting artists and assigning an official profile. His inclusion in the artist directory under the name BANHALMI documents that selection; the profile content is maintained by the artist.",
+      "Norbert Bánhalmi wurde als Künstler für die erste Ausgabe von Budapest Artineris ausgewählt. Der Veranstalter prüft die Bewerbungen, bevor er Künstler aufnimmt und ihnen ein offizielles Profil zuweist. Der Eintrag unter BANHALMI im Künstlerverzeichnis dokumentiert die Aufnahme. Die Profilinhalte pflegt der Künstler selbst.",
+      "Bánhalmi Norbertet beválogatták a Budapest Artineris első, 2026-os kiadásának művészei közé. A szervező elbírálja a jelentkezéseket, és a felvett művészeknek hivatalos profilt ad. A beválogatást a BANHALMI néven szereplő bejegyzés igazolja; a profil tartalmát maga a művész gondozza."
     ],
-    "publisher": "Budapest Artineris · BANHALMI",
-    "date": "2026-09-25",
-    "dateKind": "event",
+    "publisher": "Budapest Artineris",
+    "date": "2026",
+    "dateKind": "edition",
     "kind": "participation",
     "project": "artineris",
     "image": {
@@ -1674,6 +1674,21 @@
         "Fotókönyvek és nyomatok a BANHALMI stúdióarchívumából"
       ],
       "credit": "BANHALMI"
+    },
+    "originalProfile": "https://budapest.artineris.com/en/artists/?codice=FMRAXT",
+    "related": [
+      "https://budapest.artineris.com/en/artists/?codice=FMRAXT",
+      "https://budapest.artineris.com/en/artists/",
+      "https://budapest.artineris.com/en/regulations/"
+    ],
+    "relatedEvent": {
+      "name": "Open Studio BANHALMI",
+      "date": "2026-09-25",
+      "text": [
+        "As part of the programme, BANHALMI opened its Budapest studio to visitors for a portrait session with on-site retouching. BANHALMI hosted the event; Budapest Artineris published it in its programme.",
+        "Im Rahmen des Programms öffnete BANHALMI sein Budapester Studio für Porträts mit Retusche vor Ort. BANHALMI war Gastgeber; Budapest Artineris führte den Termin im Programm.",
+        "A program részeként a BANHALMI megnyitotta budapesti stúdióját: a látogatók a kamera elé állhattak, és a portré helyben kapta meg a retust. A házigazda a BANHALMI volt, az eseményt a Budapest Artineris tette közzé a programjában."
+      ]
     }
   }
 ]
