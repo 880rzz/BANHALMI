@@ -372,11 +372,6 @@
           "@type": "CreativeWork",
           "name": "’56 Through the Eyes of the Future"
         },
-        "image": {
-          "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/vipach-1956-project-cover.webp",
-          "isBasedOn": "https://vipach.at/1956-a-jovo-szemevel.html"
-        },
         "citation": [
           "https://www.facebook.com/share/p/1HuJAN4bnK/",
           "https://www.kozpontiszovetseg.at/post/1956-ujra-elmeselve-oius-konferencia-becs",
@@ -1477,12 +1472,6 @@
           "@type": "CreativeWork",
           "name": "Budapest Artineris · Artist participation"
         },
-        "image": {
-          "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/artineris-banhalmi-archive.webp",
-          "isBasedOn": "https://www.banhalmiphotography.com/assets/img/curated/books-exhibitions-studio-archive-800w.webp",
-          "creditText": "BANHALMI"
-        },
         "citation": [
           "https://www.banhalmi.art/artineris-evidence.json"
         ],
@@ -1570,12 +1559,6 @@
         "about": {
           "@type": "CreativeWork",
           "name": "VIPACH team exhibitions"
-        },
-        "image": {
-          "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/vipach-as-i-like-it-poster.webp",
-          "isBasedOn": "https://www.vipach.at/asilikeit",
-          "creditText": "VIPACH"
         },
         "publisher": {
           "@type": "Organization",
@@ -1806,13 +1789,6 @@
           "@type": "CreativeWork",
           "name": "Interviews and profiles"
         },
-        "image": {
-          "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/norbert-banhalmi-archival-portrait.webp",
-          "isBasedOn": "https://commons.wikimedia.org/wiki/File:B%C3%A1nhalmi_Norbert.jpg",
-          "creditText": "Ádám Bernadett",
-          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
-        },
         "publisher": {
           "@type": "Organization",
           "name": "Kiskegyed"
@@ -1831,13 +1807,6 @@
         "about": {
           "@type": "CreativeWork",
           "name": "Interviews and profiles"
-        },
-        "image": {
-          "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/norbert-banhalmi-archival-portrait.webp",
-          "isBasedOn": "https://commons.wikimedia.org/wiki/File:B%C3%A1nhalmi_Norbert.jpg",
-          "creditText": "Ádám Bernadett",
-          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
         },
         "publisher": {
           "@type": "Organization",
@@ -2131,11 +2100,6 @@
         "about": {
           "@type": "CreativeWork",
           "name": "Interviews with Vikó Speier"
-        },
-        "image": {
-          "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/viko-author-portrait.webp",
-          "isBasedOn": "https://www.vikospeier.com/en/media"
         },
         "publisher": {
           "@type": "Organization",
@@ -2484,11 +2448,6 @@
           "@type": "CreativeWork",
           "name": "Interviews with Vikó Speier"
         },
-        "image": {
-          "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/viko-author-portrait.webp",
-          "isBasedOn": "https://www.vikospeier.com/en/media"
-        },
         "publisher": {
           "@type": "Organization",
           "name": "MÓKA Podcast"
@@ -2621,13 +2580,6 @@
           "@type": "CreativeWork",
           "name": "Interviews and profiles"
         },
-        "image": {
-          "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/norbert-banhalmi-archival-portrait.webp",
-          "isBasedOn": "https://commons.wikimedia.org/wiki/File:B%C3%A1nhalmi_Norbert.jpg",
-          "creditText": "Ádám Bernadett",
-          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
-        },
         "publisher": {
           "@type": "Organization",
           "name": "Záridő Magazin"
@@ -2647,13 +2599,6 @@
           "@type": "CreativeWork",
           "name": "Interviews and profiles"
         },
-        "image": {
-          "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/norbert-banhalmi-archival-portrait.webp",
-          "isBasedOn": "https://commons.wikimedia.org/wiki/File:B%C3%A1nhalmi_Norbert.jpg",
-          "creditText": "Ádám Bernadett",
-          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
-        },
         "publisher": {
           "@type": "Organization",
           "name": "Záridő Magazin"
@@ -2672,13 +2617,6 @@
         "about": {
           "@type": "CreativeWork",
           "name": "Interviews and profiles"
-        },
-        "image": {
-          "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/norbert-banhalmi-archival-portrait.webp",
-          "isBasedOn": "https://commons.wikimedia.org/wiki/File:B%C3%A1nhalmi_Norbert.jpg",
-          "creditText": "Ádám Bernadett",
-          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
         },
         "publisher": {
           "@type": "Organization",
@@ -3171,13 +3109,6 @@
           "@type": "CreativeWork",
           "name": "Interviews and profiles"
         },
-        "image": {
-          "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/norbert-banhalmi-archival-portrait.webp",
-          "isBasedOn": "https://commons.wikimedia.org/wiki/File:B%C3%A1nhalmi_Norbert.jpg",
-          "creditText": "Ádám Bernadett",
-          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
-        },
         "publisher": {
           "@type": "Organization",
           "name": "SHE.hu"
@@ -3285,13 +3216,6 @@
         "about": {
           "@type": "CreativeWork",
           "name": "Hungarian women in New York"
-        },
-        "image": {
-          "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/norbert-banhalmi-archival-portrait.webp",
-          "isBasedOn": "https://commons.wikimedia.org/wiki/File:B%C3%A1nhalmi_Norbert.jpg",
-          "creditText": "Ádám Bernadett",
-          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
         },
         "publisher": {
           "@type": "Organization",

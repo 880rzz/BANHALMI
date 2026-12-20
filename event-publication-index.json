@@ -88,7 +88,28 @@
           }
         },
         "citation": [
-          "https://www.linkedin.com/posts/was-f%C3%BCr-ein-jahr-und-was-f%C3%BCr-ein-fest-ugcPost-7539696963684896768-Ho7J/"
+          "https://www.linkedin.com/posts/was-f%C3%BCr-ein-jahr-und-was-f%C3%BCr-ein-fest-ugcPost-7539696963684896768-Ho7J/",
+          "https://newsroom.ketchum.at/news-bbdo-wien-und-ddb-wien-werden-supergut?id=252448&l=deutsch&menueid=27370&tab=1"
+        ],
+        "mentions": [
+          {
+            "@type": "Person",
+            "name": "Saskia Wallner",
+            "description": [
+              {
+                "@value": "CEO of Golin Ketchum Austria",
+                "@language": "en"
+              },
+              {
+                "@value": "CEO von Golin Ketchum Austria",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "a Golin Ketchum Austria vezérigazgatója",
+                "@language": "hu-HU"
+              }
+            ]
+          }
         ],
         "subjectOf": [
           {
@@ -160,7 +181,8 @@
         "citation": [
           "https://www.linkedin.com/posts/retail-battlegroundblack-friday-discount-ugcPost-7533255901676486656-7tHA/",
           "https://amcham.at/galleries/registered-amcham-talks-business-breakfast-november/",
-          "https://www.linkedin.com/posts/christian-reischl_meine-premiere-beim-amcham-business-breakfast-activity-7534142063668326401-X0VR"
+          "https://www.linkedin.com/posts/christian-reischl_meine-premiere-beim-amcham-business-breakfast-activity-7534142063668326401-X0VR",
+          "https://www.wko.at/employee/19183"
         ],
         "mentions": [
           {
@@ -168,15 +190,15 @@
             "name": "Jutta Rasel",
             "description": [
               {
-                "@value": "WKO expert and speaker",
+                "@value": "guest expert, WKO Federal Trade Division",
                 "@language": "en"
               },
               {
-                "@value": "WKO-Expertin und Referentin",
+                "@value": "Gast-Expertin und Referentin der Bundessparte Handel, WKO",
                 "@language": "de-AT"
               },
               {
-                "@value": "a WKO szakértője, előadó",
+                "@value": "vendégszakértő, a WKO kereskedelmi tagozatának referense",
                 "@language": "hu-HU"
               }
             ]
@@ -250,7 +272,8 @@
         },
         "citation": [
           "https://www.facebook.com/share/p/1RsLBTp2Kq/?mibextid=wwXIfr",
-          "https://volksgruppen.orf.at/magyarok/stories/3371298/"
+          "https://volksgruppen.orf.at/magyarok/stories/3371298/",
+          "https://rolunk.at/nepcsoportunk/unnepelt-a-bmie/"
         ],
         "mentions": [
           {
@@ -267,6 +290,78 @@
               },
               {
                 "@value": "Magyarország akkori ausztriai nagykövete",
+                "@language": "hu-HU"
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "name": "Gerhard Baumgartner",
+            "description": [
+              {
+                "@value": "president of the Hungarian School Association",
+                "@language": "en"
+              },
+              {
+                "@value": "Präsident des Ungarischen Schulvereins",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "a Bécsi Magyar Iskolaegyesület elnöke",
+                "@language": "hu-HU"
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "name": "Zoltán Tarr",
+            "description": [
+              {
+                "@value": "Hungary’s minister for social relations and culture",
+                "@language": "en"
+              },
+              {
+                "@value": "ungarischer Minister für gesellschaftliche Beziehungen und Kultur",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "Magyarország társadalmi kapcsolatokért és kultúráért felelős minisztere",
+                "@language": "hu-HU"
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "name": "Marietta Kókayné Lányi",
+            "description": [
+              {
+                "@value": "Hungary’s state secretary for general education",
+                "@language": "en"
+              },
+              {
+                "@value": "ungarische Staatssekretärin für allgemeine Bildung",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "Magyarország köznevelésért felelős államtitkára",
+                "@language": "hu-HU"
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "name": "Márton Méhes",
+            "description": [
+              {
+                "@value": "director of Collegium Hungaricum Vienna",
+                "@language": "en"
+              },
+              {
+                "@value": "Direktor des Collegium Hungaricum Wien",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "a bécsi Collegium Hungaricum igazgatója",
                 "@language": "hu-HU"
               }
             ]
@@ -601,15 +696,33 @@
             "name": "Samuel R. Schubert",
             "description": [
               {
-                "@value": "Webster University host",
+                "@value": "host and Chief Academic Officer, Webster Vienna",
                 "@language": "en"
               },
               {
-                "@value": "Gastgeber der Webster University",
+                "@value": "Gastgeber und Chief Academic Officer der Webster Vienna",
                 "@language": "de-AT"
               },
               {
-                "@value": "a Webster University házigazdája",
+                "@value": "házigazda, a Webster Vienna tanulmányi vezetője",
+                "@language": "hu-HU"
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "name": "Michael Lackner",
+            "description": [
+              {
+                "@value": "keynote speaker and managing director, Dr. Sasse Facility Management",
+                "@language": "en"
+              },
+              {
+                "@value": "Keynote-Sprecher und Geschäftsführer, Dr. Sasse Facility Management",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "kiemelt előadó, a Dr. Sasse Facility Management ügyvezetője",
                 "@language": "hu-HU"
               }
             ]
@@ -806,6 +919,42 @@
               },
               {
                 "@value": "Ausztria egyesült államokbeli nagykövete",
+                "@language": "hu-HU"
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "name": "Michael Otter",
+            "description": [
+              {
+                "@value": "head of ADVANTAGE AUSTRIA",
+                "@language": "en"
+              },
+              {
+                "@value": "Leiter von ADVANTAGE AUSTRIA",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "az ADVANTAGE AUSTRIA vezetője",
+                "@language": "hu-HU"
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "name": "Karin Zeltner",
+            "description": [
+              {
+                "@value": "executive director of AmCham Austria",
+                "@language": "en"
+              },
+              {
+                "@value": "Geschäftsführerin der AmCham Austria",
+                "@language": "de-AT"
+              },
+              {
+                "@value": "az AmCham Austria ügyvezető igazgatója",
                 "@language": "hu-HU"
               }
             ]
