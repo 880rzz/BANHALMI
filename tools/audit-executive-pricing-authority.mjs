@@ -49,12 +49,13 @@ for(const required of ['Executive Portrait — Professional Presence in Austria:
 
 const quoteChecks={
   'requestaquote/index.html':['Executive Portrait · Professional Presence — from €499','Executive Personal Branding · Positioning — from €790'],
-  'hu/ajanlatkeres/index.html':['Executive Portrait · Professional Presence — 199 600 Ft-tól','Executive Personal Branding · Positioning — 316 000 Ft-tól'],
+  'hu/ajanlatkeres/index.html':['Executive Portrait · Professional Presence — 499 €-tól','Executive Personal Branding · Positioning — 790 €-tól'],
   'de-at/anfrage/index.html':['Executive Portrait · Professional Presence — ab €499','Executive Personal Branding · Positionierung — ab €790']
 };
 for(const [file,tokens] of Object.entries(quoteChecks)){
   const s=read(file);
   for(const token of tokens) if(!s.replace(/<\/?span\b[^>]*>/g,'').includes(token)) fail(file+' missing '+token);
+  if(file.startsWith('hu/') && !/499 €-tól<\/span> <small>\(≈ 199 600 Ft-tól\)<\/small>/.test(s)) fail(file+' must mark the HUF equivalent as secondary.');
   if(/name="brand_duration"[^>]*value="brand(?:180|240)"/.test(s)) fail(file+' still exposes fixed 3h/4h brand tiers.');
 }
 
