@@ -14,6 +14,11 @@ test('The dated-source catalogue has its own scope and accurate 1956 references'
  assert.equal(scope.numberOfItems,records.length);
  assert.equal(records.find(x=>x.url.includes('1RoKCXdWAu')).temporalCoverage,'2026-11-09');
  assert.equal(records.find(x=>x.url.includes('pfbid0HsjDoV8ASs1oUX1')).temporalCoverage,'2026-10-20');
+ assert.match(records.find(x=>x.url.includes('egyeves-a-bmi-fotoklub')).image.contentUrl,/rolunk-as-i-like-it-exhibition-montage\.webp$/);
+ assert.match(records.find(x=>x.url.endsWith('/Horizont.03.Web_.pdf')).image.contentUrl,/horizont-far-away-owner-edition\.webp$/);
+ assert.ok(records.some(x=>x.url==='https://smartmigrate.eu/sources'));
+ assert.ok(!records.find(x=>x.url.includes('72177720337197802')).image);
+
 });
 for(const [path,locale] of files)test('Visible reference and schema anchors agree: '+locale,()=>{
  const html=fs.readFileSync(path.slice(1)+'index.html','utf8'), canonical=base+path;

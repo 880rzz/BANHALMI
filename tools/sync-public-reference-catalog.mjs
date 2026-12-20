@@ -271,7 +271,8 @@ const nemanjaForbes={
 };
 // A related portfolio portrait is not proof of the image in an article.
 const exactMediaImage=m=>m && !['archival-portrait','archival-studio'].includes(m.image.kind) &&
- !m.url.startsWith('https://rolunk.at/kultura/egyeves-a-bmi-fotoklub-') &&
+ (!m.url.startsWith('https://rolunk.at/kultura/egyeves-a-bmi-fotoklub-') ||
+  (m.image.path==='/assets/img/references/media/rolunk-as-i-like-it-exhibition-montage.webp'&&m.image.publicationImage==='https://rolunk.at/wp-content/uploads/2025/11/Bild5.jpg')) &&
  !m.url.includes('/1956-ujra-elmeselve-egy-forradalom-a-tudomany-es-a-kultura-tukreben');
 const json={
  '@context':'https://schema.org','@type':'ItemList','@id':uri,name:'BANHALMI Photography: public references and evidence',
@@ -511,7 +512,7 @@ function makeMediaRow(r,i,m){
  const event=m.relatedEvent?'<h4>'+escape(m.relatedEvent.name)+'</h4><p><time datetime="'+m.relatedEvent.date+'">'+escape(localeDate(m.relatedEvent.date,languages[i]))+'</time> · '+escape(m.relatedEvent.text[i])+'</p>':'';
  const officialProfile=m.kind==='membership'&&im.kind==='public-screenshot'&&im.captureDate&&im.caption;
  const sourceCaption=officialProfile?externalMedia(im.source,im.caption[i])+' · '+escape(['Captured','Aufgenommen','Készült'][i])+': '+portraitDate(i,im.captureDate)+' · '+externalMedia(im.path,['View the full screenshot','Screenshot in voller Größe','A teljes képernyőkép megnyitása'][i]):
-  externalMedia(im.source,visualLabels[im.kind][i])+(im.credit?' · '+escape(im.credit):'')+(im.license?' · '+externalMedia(im.license,'CC BY-SA 4.0')+' · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'');
+  (im.publicationImage?escape(im.caption[i])+' '+externalMedia(m.url,['Original article','Originalbeitrag','Eredeti cikk'][i])+' · '+externalMedia(im.source,['Owner’s original archive image','Original im Archiv des Fotografen','A fotós archív képe'][i]):externalMedia(im.source,visualLabels[im.kind][i]))+(im.credit?' · '+escape(im.credit):'')+(im.license?' · '+externalMedia(im.license,'CC BY-SA 4.0')+' · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'');
  const image=exactMediaImage(m)?'<figure><img src="'+escape(im.path)+'" width="'+im.width+'" height="'+im.height+'" loading="lazy" decoding="async" alt="'+escape(im.alt[i])+'"><figcaption>'+sourceCaption+'</figcaption></figure>':' ';
  return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+ '>'+'<article class="reference-media-row"'+(officialProfile?' data-member-profile-screenshot':'')+' data-media-project="'+escape(m.project)+'">'+image+'<div class="reference-media-text"><h3 class="reference-card-title"><a class="public-reference-name" href="'+escape(localizedUrl)+'" target="_blank" rel="noopener noreferrer">'+escape(m.title[i])+'</a></h3><div class="event-reference-meta">'+escape(mediumLabels[m.kind][i]+' · '+m.publisher)+' · '+dateline+'</div><p>'+escape(m.description[i])+'</p>'+(m.credit?'<div class="event-reference-credit">'+escape(copy[i].photo)+': '+escape(m.credit)+'</div>':'')+(extras?'<p class="event-reference-sources">'+extras+'</p>':'')+event+'</div></article></li>';
 }
@@ -538,6 +539,8 @@ const portraitSourceLinks=()=>new Set([
  ...read('media-usage.json').dataFeedElement
 ].map(v=>(v.item||v).url).map(normalize).filter(Boolean).map(identity));
 const portraitSources=portraitSourceLinks();
+// The study guide is linked under the portrait; its separate machine evidence remains public.
+portraitSources.add(identity('https://smartmigrate.eu/sources'));
 for(const m of portraitDerivatives)portraitSources.add(identity(m.url));
 // Do not absorb unrelated coverage of the official Vienna visit or the ART exhibition.
 for(const url of [
@@ -933,13 +936,15 @@ for(const [i,path] of paths.entries()){
    '<p class="reference-preview-note">'+escape(missingImages)+'</p>'+yearPicker+'\n'+years.map(year=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,filmYears.get(year)||[],year==='2026')).join('\n')+'\n'+(undated.length||filmYears.has('undated')?block(l.path,undated,'public-reference-undated',filmYears.get('undated')||[]):'')+
    '\n<p class="event-reference-credit">'+escape(eventMeta[i].boundary)+'</p></div></section>\n'+schemaTag(reference.graph)+'\n'+wikiSchema+'\n<script src="/assets/js/reference-explorer.js?v=projects-20261220" defer></script>\n'+end;
  const topics=[
-  ['Event photography','Business portraits & branding','Press coverage','Wikipedia use','Art & exhibitions','Professional & archive'],
-  ['Eventfotografie','Businessporträts und Branding','Presseberichte','Wikipedia-Nutzung','Kunst und Ausstellungen','Berufliche Referenzen und Archiv'],
-  ['Rendezvényfotózás','Üzleti portré és brandfotózás','Sajtómegjelenések','Wikipédia-felhasználás','Művészet és kiállítások','Szakmai és archív']
+  ['Some moments catch our eye at a business event or during a portrait session; other work finds its audience on a gallery wall. Alongside the images we make for brands, this archive follows where our photographs went next: into the press, onto Wikipedia and into professional archives.',
+   ['business event','portrait session','gallery wall']],
+  ['Manches fällt uns bei einer Geschäftsveranstaltung oder beim Porträtieren auf, anderes findet sein Publikum erst an einer Galeriewand. Neben unseren Arbeiten für Marken zeigen wir hier, wo unsere Fotografien weitergelebt haben: in der Presse, auf Wikipedia und in Facharchiven.',
+   ['Geschäftsveranstaltung','Porträtieren','Galeriewand']],
+  ['Van, amit egy üzleti eseményen vagy portréfotózáson veszünk észre, és van, aminek a kiállítóteremben jön el az ideje. Itt a márkáknak készült munkák mellett azt is megmutatjuk, hogyan éltek tovább a képeink a sajtóban, a Wikipédián és a szakmai archívumokban.',
+   ['üzleti eseményen','portréfotózáson','kiállítóteremben']]
  ][i];
- const topicLead=['Topics include','Die Themen im Überblick','A referenciák témakörei'][i];
  const menuLabel=['Reference menu','Referenzmenü','Referenciamenü'][i];
- const topicCopy='<p class="reference-topic-copy">'+escape(topicLead)+': '+topics.map(t=>'<strong>'+escape(t)+'</strong>').join(' · ')+'</p>';
+ const topicCopy='<p class="reference-topic-copy">'+topics[1].reduce((copy,term)=>copy.replace(escape(term),'<strong>'+escape(term)+'</strong>'),escape(topics[0]))+'</p>';
  const referenceJump='<nav class="reference-menu" id="reference-menu" aria-label="'+escape(menuLabel)+'"><a class="btn btn-link" href="#public-reference-catalog">'+escape(f.title)+'</a><a class="btn btn-link" href="#wikipedia-uses">'+escape(wikiPortraitTitle[i])+'</a></nav>';
  const origin=[
   ['Our photographs had appeared in many places before, but we had not kept a systematic record. That changed in 2026. ', 'One of our photographs', ' made its way into the international press. It prompted us to bring earlier and newer publications together in one archive.'],

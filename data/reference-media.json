@@ -1365,26 +1365,32 @@
       "Egyéves a BMI Fotóklub – hogyan teremt közösséget a művészet?"
     ],
     "description": [
-      "Rólunk.at looks back at the club’s first year and its exhibition work. The illustration is the exhibition poster supplied by the organiser.",
-      "Rólunk.at blickt auf das erste Jahr des Fotoclubs und seine Ausstellungen zurück. Die Illustration stammt vom Veranstalter.",
-      "A Rólunk.at a fotóklub első évére és kiállításaira tekint vissza. A kártya illusztrációja a szervező tárlati plakátja."
+      "Rólunk.at looks back on the club’s first year and the As I Like It Austria exhibition at CITYgalleryVIENNA. Ayadi Lívia hosted the opening; Dávid Balogh curated the exhibition.",
+      "Rólunk.at blickt auf das erste Jahr des Fotoclubs und die Ausstellung As I Like It Austria in der CITYgalleryVIENNA zurück. Ayadi Lívia führte durch die Eröffnung; Dávid Balogh kuratierte die Ausstellung.",
+      "A Rólunk.at a fotóklub első évére és az As I Like It Austria kiállításra tekint vissza a CITYgalleryVIENNA-ban. A megnyitót Ayadi Lívia vezette, a kiállítás kurátora Balogh Dávid volt."
     ],
     "publisher": "Rólunk.at",
     "date": "2025-12-11",
     "kind": "report",
     "project": "vipach",
     "image": {
-      "path": "/assets/img/references/media/vipach-as-i-like-it-poster.webp",
-      "width": 840,
-      "height": 473,
-      "kind": "programme-cover",
-      "source": "https://www.vipach.at/asilikeit",
-      "alt": [
-        "As I Like It Austria exhibition poster",
-        "Ausstellungsplakat As I Like It Austria",
-        "Az As I Like It Austria kiállítás plakátja"
+      "path": "/assets/img/references/media/rolunk-as-i-like-it-exhibition-montage.webp",
+      "width": 1100,
+      "height": 675,
+      "kind": "publication-photo",
+      "source": "https://static.wixstatic.com/media/b0aee1_85f6dfecbf2c492aa7703d7ad16b88e9~mv2.jpeg",
+      "publicationImage": "https://rolunk.at/wp-content/uploads/2025/11/Bild5.jpg",
+      "credit": "Bánhalmi Norbert",
+      "caption": [
+        "Exhibition montage by Norbert Bánhalmi, reproduced from his own archive and matched to the montage published by Rólunk.at.",
+        "Ausstellungsmontage von Norbert Bánhalmi aus seinem eigenen Archiv, abgeglichen mit der bei Rólunk.at veröffentlichten Montage.",
+        "Bánhalmi Norbert kiállítási montázsa a saját archívumából, egyező a Rólunk.at cikkében megjelent montázzsal."
       ],
-      "credit": "VIPACH"
+      "alt": [
+        "Exhibition montage with the As I Like It Austria exhibitors and two gallery views",
+        "Ausstellungsmontage mit den Mitwirkenden von As I Like It Austria und zwei Galerieansichten",
+        "Montázs az As I Like It Austria kiállítóiról és a kiállítótér két nézetéről"
+      ]
     },
     "dateKind": "publication"
   },
@@ -1919,5 +1925,42 @@
         "A bécsi kulturális program közönsége a Strandbar Herrmann szabadtéri helyszínén"
       ]
     }
+  },
+  {
+    "url": "https://www.stihon.eu/wp-content/uploads/2026/01/Horizont.03.Web_.pdf",
+    "title": [
+      "Amikor a fotográfia közösséget teremt",
+      "Amikor a fotográfia közösséget teremt",
+      "Amikor a fotográfia közösséget teremt"
+    ],
+    "description": [
+      "Nyugat-európai Horizont included this photograph with its feature on photography and community. The image shown here is Norbert Bánhalmi’s framed archive edition of the same work, not a scan of the printed page.",
+      "Nyugat-európai Horizont zeigte die Aufnahme in einem Beitrag über Fotografie und Gemeinschaft. Hier ist Norbert Bánhalmis gerahmte Archivfassung desselben Werks zu sehen, kein Scan der gedruckten Seite.",
+      "A Nyugat-európai Horizont a fotográfia közösségformáló szerepéről szóló cikkében közölte a képet. Itt ugyanannak a műnek Bánhalmi Norbert saját, keretezett archív változata látható, nem a nyomtatott oldal másolata."
+    ],
+    "publisher": "Nyugat-európai Horizont / StiHon",
+    "date": "2026-01-29",
+    "kind": "report",
+    "project": "new-york",
+    "image": {
+      "path": "/assets/img/references/media/horizont-far-away-owner-edition.webp",
+      "width": 1100,
+      "height": 1100,
+      "kind": "owned-project",
+      "source": "https://static.wixstatic.com/media/b0aee1_f37b9018b6e64f02907d8cb9877dfc34~mv2.jpg",
+      "publicationImage": "https://www.stihon.eu/wp-content/uploads/2026/01/Horizont.03.Web_.pdf",
+      "credit": "Bánhalmi Norbert",
+      "caption": [
+        "Far away but still close to the goal (2015) · the photographer’s framed archive edition",
+        "Far away but still close to the goal (2015) · gerahmte Archivfassung des Fotografen",
+        "Far away but still close to the goal (2015) · a fotós keretezett archív változata"
+      ],
+      "alt": [
+        "The photographer’s framed edition of Far away but still close to the goal, New York waterfront",
+        "Gerahmte Fassung von Far away but still close to the goal mit dem New Yorker Ufer",
+        "A Far away but still close to the goal keretezett változata, a New York-i vízparttal"
+      ]
+    },
+    "dateKind": "publication"
   }
 ]

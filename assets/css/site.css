@@ -8891,6 +8891,8 @@ html body main.partner-reference-page .event-reference-site-hero :is(h1,.lead) {
   color:#f5f2ea;
   max-inline-size:28ch;
 }
+/* Align the shared negative H1 marker to the archive copy column without changing the global H1 contract. */
+html body main.partner-reference-page .event-reference-site-hero h1 { margin-inline-start:.625rem; }
 html body main.partner-reference-page .event-reference-site-hero .lead {max-inline-size:59ch;}
 html body main.partner-reference-page .event-reference-site-hero .eyebrow {color:#edd89c;}
 html body main.partner-reference-page .reference-topic-copy {
