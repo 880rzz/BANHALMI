@@ -90,7 +90,7 @@ export function historicalFilmGroups(excludedIds){
  return years;
 }
 const names=[['Archival films','Archivfilme','Archív filmek'],['Project period','Projektzeitraum','A projekt időszaka']];
-export function renderHistoricalFilmYear(records,i,e,id){
+export function renderHistoricalFilmYear(records,i,e,id,badges){
  const l=labels[i],prefix=['','/de-at','/hu'][i];
  const link=(u,t)=>'<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(t)+'</a>';
  const grouped=new Map();
@@ -101,7 +101,12 @@ export function renderHistoricalFilmYear(records,i,e,id){
    const brand=v.brands.length?v.brands.join(' · '):l.unknown;
    const date=v.listedDate?l.dated+': '+v.listedDate:v.uploadDate?l.uploaded+': '+v.uploadDate:collection.period?names[1][i]+': '+collection.period:'';
    const p=v.art?link('https://www.banhalmi.art'+prefix+'/exhibitions/'+v.art+'.html',l.art)+(v.art==='ebredes'?' · '+link('https://www.banhalmi.art'+prefix+'/books/book-ebredes.html',l.book):''):'';
-   return '<li class="historical-film-card" data-archive-film="'+e(v.id)+'"><figure><img src="'+e(v.thumb.path)+'" width="'+v.thumb.width+'" height="'+v.thumb.height+'" alt="'+e(l.thumbnail+': '+v.title)+'" loading="lazy" decoding="async"><figcaption>'+link(v.thumb.source,l.thumbnail)+'</figcaption></figure><div><h4>'+link(sourceFilmURL(v.id),v.title)+'</h4><p><strong>'+e(l.brand)+':</strong> '+e(brand)+'</p><p>'+e(l.uploader+': '+v.uploader+(date?' · '+date:''))+'</p><p>'+e(productionLabels[v.production][i])+'</p>'+(v.otherCredit?'<p>'+e(l.other+': '+v.otherCredit)+'</p>':'')+(p?'<p>'+p+'</p>':'')+'</div></li>';
+   const cats = v.art||/exhibition|kiállítás|könyvbemutató/i.test(v.title)?'art':
+    /címlapfotó|stáb fotózás|divat és portfólió|ruha kollekció|image movie|\bpromo\b/i.test(v.title)?'portraits-brand':
+    ['snow','coke','monster'].includes(collection.id)?'events':
+    /\bevent\b|snowattack|festival|party|stúdiója|premier|dell partner awards|worldskills/i.test(v.title)?'events':
+    /interjú|interview|riport|reportage/i.test(v.title)?'press':'archive';
+   return '<li class="historical-film-card" data-reference-category="'+cats+'" data-archive-film="'+e(v.id)+'"><figure><img src="'+e(v.thumb.path)+'" width="'+v.thumb.width+'" height="'+v.thumb.height+'" alt="'+e(l.thumbnail+': '+v.title)+'" loading="lazy" decoding="async"><figcaption>'+link(v.thumb.source,l.thumbnail)+'</figcaption></figure><div>'+badges(cats,i)+'<h4>'+link(sourceFilmURL(v.id),v.title)+'</h4><p><strong>'+e(l.brand)+':</strong> '+e(brand)+'</p><p>'+e(l.uploader+': '+v.uploader+(date?' · '+date:''))+'</p><p>'+e(productionLabels[v.production][i])+'</p>'+(v.otherCredit?'<p>'+e(l.other+': '+v.otherCredit)+'</p>':'')+(p?'<p>'+p+'</p>':'')+'</div></li>';
   }).join('\n');
   return '<section class="historical-film-playlist" aria-labelledby="'+titleId+'"><h3 id="'+titleId+'">'+e(names[0][i]+' · '+collection.title)+'</h3><div class="historical-film-context"><p>'+link(collection.url,l.playlist)+'</p></div><ul>'+html+'</ul></section>';
  }).join('\n');

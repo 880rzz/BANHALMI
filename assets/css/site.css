@@ -9220,3 +9220,171 @@ html body main.partner-reference-page .reference-legacy-card {
 html body main.partner-reference-page .reference-legacy-card figcaption {
   margin-block-start: .45rem;
 }
+
+/* References: one discovery rhythm for every year, using the existing navy and paper surfaces. */
+html body main.partner-reference-page #public-reference-catalog {
+  padding-block: clamp(24px, 4vw, 56px);
+}
+.partner-reference-page .reference-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: 1.4rem 0 .7rem;
+}
+.partner-reference-page .reference-filters button {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  border: 1px solid #c5cdd7;
+  border-radius: 6px;
+  padding: .55rem .85rem;
+  background: #f7f8fa;
+  color: #172f49;
+  font: inherit;
+  font-size: .88rem;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+}
+.partner-reference-page .reference-filters button[aria-pressed="true"] {
+  border-color: #9c7d42;
+  background: linear-gradient(135deg,#102640,#234560);
+  color: #fff;
+}
+.partner-reference-page .reference-filters button:hover {
+  border-color: #846224;
+}
+.partner-reference-page .reference-filters button:focus-visible,
+.partner-reference-page .reference-supplement > summary:focus-visible {
+  outline: 2px solid #786127;
+  outline-offset: 3px;
+}
+.partner-reference-page .reference-results:not(.reference-results-ready) { margin: 0; }
+.partner-reference-page .reference-results-ready { color: #42556a; font-size: .85rem; }
+.partner-reference-page :is(.public-reference-group,.reference-supplement,[data-reference-category],[data-legacy-anchor]) {
+  scroll-margin-block-start: 7rem;
+}
+html body main.partner-reference-page #public-reference-catalog :is(.public-reference-group,.reference-filters,.reference-empty,.historical-film-playlist,[data-reference-category])[hidden] {
+  display: none;
+}
+html body main.partner-reference-page #public-reference-catalog .public-reference-group {
+  margin-block: .85rem;
+  padding: clamp(12px, 2.8vw, 28px);
+}
+html body main.partner-reference-page #public-reference-catalog .public-reference-group > summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0;
+  padding-block: .25rem;
+}
+.partner-reference-page .reference-category-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .6rem;
+  margin: 0 0 .7rem;
+  font-size: .76rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--reference-surface-meta,#42556a);
+}
+.partner-reference-page .reference-category-labels span {
+  border-inline-start: 1px solid #a68a58;
+  padding-inline-start: .45rem;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list {
+  list-style: none;
+  padding-inline-start: 0;
+  margin-block: 0;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list > li {
+  border-block-start: 1px solid var(--reference-surface-rule);
+  padding-block: clamp(18px, 3.2vw, 32px);
+  margin: 0;
+  min-inline-size: 0;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-media-row {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: clamp(14px, 2.8vw, 30px);
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-media-row > * { min-inline-size: 0; }
+html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-media-row > figure {
+  margin: 0;
+  max-inline-size: none;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-media-row > :is(img,figure img) {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list .event-reference-card-copy { padding: 0; }
+html body main.partner-reference-page #public-reference-catalog .public-reference-group :is(h2,h3,h4) {
+  color: var(--reference-surface-ink);
+}
+html body main.partner-reference-page #public-reference-catalog .public-reference-group .public-reference-name {
+  overflow-wrap: anywhere;
+}
+html body main.partner-reference-page #public-reference-catalog .public-reference-group > [data-reference-category] {
+  margin-block: 0;
+  padding-block: clamp(18px, 3vw, 32px);
+  border-block-start: 1px solid var(--reference-surface-rule);
+}
+html body main.partner-reference-page #public-reference-catalog .public-reference-group > [data-reference-category] > .wrap {
+  inline-size: 100%;
+  max-inline-size: none;
+  padding-inline: 0;
+}
+html body main.partner-reference-page .reference-supplement {
+  padding: 0 0 2rem;
+}
+html body main.partner-reference-page .reference-supplement > summary {
+  min-block-size: 44px;
+  margin-inline: auto;
+  padding: .65rem 1rem;
+  inline-size: min(calc(100% - 2rem), 68rem);
+  border-block-start: 1px solid #c6b790;
+  color: #233d56;
+  font-size: .9rem;
+  cursor: pointer;
+}
+@media (max-width: 720px) {
+  html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-media-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .partner-reference-page .reference-filters:not([hidden]) { gap: .4rem; }
+}
+.partner-reference-page .reference-year-picker:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-block: .4rem .8rem;
+  color: #233d56;
+  font-size: .85rem;
+  font-weight: 650;
+}
+.partner-reference-page .reference-year-picker select {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  border: 1px solid #c5cdd7;
+  border-radius: 6px;
+  padding-inline: .65rem;
+  background: #f7f8fa;
+  color: #172f49;
+  font: inherit;
+}
+.partner-reference-page .reference-year-picker select:focus-visible {
+  outline: 2px solid #786127;
+  outline-offset: 3px;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list :is(.reference-card-title,.reference-featured-row h3) {
+  font-size: clamp(1.03rem, 1.65vw, 1.28rem);
+  line-height: 1.3;
+  margin: 0 0 .45rem;
+  text-wrap: pretty;
+}

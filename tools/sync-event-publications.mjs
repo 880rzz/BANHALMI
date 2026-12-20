@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {locale,meta,escape} from './event-reference-cards.mjs';
 const check=process.argv.includes('--check');
 const save=(path,text)=>{
  if(check){if(fs.readFileSync(path,'utf8')!==text)throw Error('Stale event-publications output: '+path);}
@@ -15,13 +16,6 @@ const base='https://www.banhalmiphotography.com';
 const id=base+'/event-publication-index.json';
 const sitePages=['/event-photography/','/de-at/eventfotografie/','/hu/rendezvenyfotozas/'];
 const referencePages=['/event-references/','/de-at/eventreferenzen/','/hu/rendezvenyreferenciak/'];
-const locale=['en','de-AT','hu-HU'];
-const city={en:'Vienna','de-AT':'Wien','hu-HU':'Bécs'};
-const meta=[
- { nav:'On this page',film:'Event film',title:'References from original posts',intro:'See how we photograph business, diplomatic and cultural events, primarily in Vienna and also in Budapest. See the original posts, photo credits and available albums.',original:'Original post',official:'Organizer gallery',album:'Flickr album',other:'More galleries and references',source:'Programme and date',credit:'Photo credit',boundary:'A publication or photo credit confirms the work shown here, not an endorsement or an official appointment. VIPACH and BANHALMI Photography are separate entities.' },
- { nav:'Auf dieser Seite',film:'Eventfilm',title:'Referenzen aus Originalbeiträgen',intro:'So begleiten wir Wirtschaftsveranstaltungen, diplomatische und kulturelle Anlässe vor allem in Wien und auch in Budapest. Hier finden Sie Originalbeiträge, Fotocredits und verfügbare Alben.',original:'Originalbeitrag',official:'Galerie des Veranstalters',album:'Flickr-Album',other:'Weitere Galerien und Referenzen',source:'Programm und Datum',credit:'Fotocredit',boundary:'Ein Beitrag oder Fotocredit belegt die hier gezeigte Arbeit, keine Empfehlung oder offizielle Beauftragung. VIPACH und BANHALMI Photography sind getrennte Entitäten.' },
- { nav:'Ezen az oldalon',film:'Rendezvényfilm',title:'Referenciák az eredeti posztokból',intro:'Így fotózunk üzleti, diplomáciai és kulturális eseményeket, elsősorban Bécsben, valamint Budapesten. Itt találja az eredeti posztokat, a fotós krediteket és az elérhető albumokat.',original:'Eredeti poszt',official:'A szervező galériája',album:'Flickr-album',other:'További galériák és referenciák',source:'Program és dátum',credit:'Fotós kredit',boundary:'A megjelenés vagy a fotós kredit az itt bemutatott munkát igazolja, nem jelent ajánlást vagy hivatalos kinevezést. A VIPACH és a BANHALMI Photography két külön entitás.' }
-];
 const languageList=a=>a.map((text,i)=>({'@value':text,'@language':locale[i]}));
 if(new Set(rows.map(x=>x.slug)).size!==rows.length)throw Error('Duplicate event publication key');
 for(const row of rows){
@@ -51,8 +45,6 @@ const graph={
 };
 const write=(p,x)=>save(p,JSON.stringify(x,null,2)+'\n');
 write('event-publication-index.json',graph);
-const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const link=(url, label)=>'<a class="editorial-inline-link" rel="external noopener noreferrer" href="'+escape(url)+'">'+escape(label)+'</a>';
 const between=(s,key,content)=>{const a='<!-- '+key+':START -->',b='<!-- '+key+':END -->';const fragment=a+content+b;return s.includes(a)?s.slice(0,s.indexOf(a))+fragment+s.slice(s.indexOf(b)+b.length):fragment;};
 for(let i=0;i<sitePages.length;i++){
  const path=sitePages[i].slice(1)+'index.html';
@@ -60,15 +52,9 @@ for(let i=0;i<sitePages.length;i++){
  const m=meta[i],l=locale[i];
  const referencePath=referencePages[i].slice(1)+'index.html';
  let reference=fs.readFileSync(referencePath,'utf8');
- const formatDate=date=>new Intl.DateTimeFormat(l,{...(date.length===10?{day:'numeric'}:{}),month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(date.length===10?date:date+'-01'));
- const nav='<nav class="event-page-index" aria-label="'+escape(m.nav)+'"><div class="wrap"><a href="#event-film">'+escape(m.film)+'</a><a id="event-references" href="'+referencePages[i]+'#event-references">'+escape(m.title)+'</a></div></nav>';
- const entries=rows.map(row=>{
-   const label=row.source.url?.includes('linkedin')?'LinkedIn':'Facebook';
-   const coverImage=row.cover?'<img class="event-reference-cover" src="'+escape(row.cover.url)+'"'+(row.cover.srcset?' srcset="'+escape(row.cover.srcset)+'" sizes="(max-width:740px) calc(100vw - 40px), (max-width:1400px) 42vw, 550px"':'')+' width="'+row.cover.width+'" height="'+row.cover.height+'" loading="lazy" decoding="async" alt="'+escape(row.cover.alts?.[i]||'')+'"/>':'';
-   const cover=row.cover?.identifyCover?'<figure class="event-reference-cover-figure">'+coverImage+'<figcaption class="event-reference-credit">'+escape((row.cover.albumCover?['Flickr album cover','Flickr-Albumtitelbild','A Flickr-album borítója']:['Cover photo','Titelfoto','Borítókép'])[i])+': '+escape(row.cover.credit)+' · '+link(row.cover.source,['Image source','Bildquelle','Képforrás'][i])+'</figcaption></figure>':coverImage;
-   return '<li><article id="'+escape(row.anchor||('published-'+row.slug))+ '"'+(row.evidenceMarker?' data-event-evidence="'+escape(row.evidenceMarker)+'"':'')+'>'+cover+'<div class="event-reference-card-copy"><p class="event-reference-meta"><time datetime="'+row.date+'">'+escape(formatDate(row.date))+'</time><span>'+escape([row.city===false?'':(row.cityName||city[l]),row.type[i]].filter(Boolean).join(' · '))+'</span></p><h3>'+escape(row.name[i])+'</h3><p>'+escape(row.description[i])+'</p>'+(row.people?.length?'<p class="event-reference-people">'+row.people.map(([name,roles])=>'<strong>'+escape(name)+'</strong>, '+escape(roles[i])).join('; ')+'.</p>':'')+'<p class="event-reference-credit">'+escape(m.credit)+': <strong>'+escape(row.credit)+'</strong></p><div class="event-reference-sources">'+(row.source.url?link(row.source.url,m.original+' · '+label):'')+(row.album||row.source.eventArchive?link(row.album||row.source.eventArchive,m.album):'')+(row.dateSource?link(row.dateSource,m.source):'')+(row.source.organizerGallery?link(row.source.organizerGallery,m.official):'')+(row.relatedPosts||[]).map(post=>link(post.url,post.name)).join('')+'</div></div></article></li>';
- }).join('');
- const section='<section class="section-band event-publication-section" data-surface="soft" id="event-references" aria-labelledby="event-references-title"><div class="wrap"><div class="section-head"><h2 id="event-references-title">'+escape(m.title)+'</h2><p>'+escape(m.intro)+'</p></div><ol class="event-publication-timeline" role="list" reversed>'+entries+'</ol><p class="event-reference-credit">'+escape(m.boundary)+'</p></div></section>';
+ const eventLink=['Event photography references','Referenzen zur Eventfotografie','Rendezvényfotózási referenciák'][i];
+ const nav='<nav class="event-page-index" aria-label="'+escape(m.nav)+'"><div class="wrap"><a href="#event-film">'+escape(m.film)+'</a><a id="event-references" href="'+referencePages[i]+'#event-references">'+escape(eventLink)+'</a></div></nav>';
+ const section='<div id="event-references" class="reference-deep-link"></div>';
  const markerStart='<!-- EVENT-PAGE-INDEX:START -->', markerEnd='<!-- EVENT-PAGE-INDEX:END -->';
  if(html.includes(markerStart))html=html.slice(0,html.indexOf(markerStart))+html.slice(html.indexOf(markerEnd)+markerEnd.length);
  const hero=/<section[^>]*data-event-hero(?:[\s>])/.exec(html);

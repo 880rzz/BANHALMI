@@ -398,9 +398,9 @@
       "Mérföldkövek ’56 – portrék és életutak az amerikai magyar emigrációban"
     ],
     "description": [
-      "The portrait and oral-history project about the 1956 Hungarian diaspora in the United States.",
-      "Das Porträt- und Zeitzeugenprojekt zur ungarischen Diaspora von 1956 in den USA.",
-      "Portrék és életutak az 1956 után Amerikába került magyarokról."
+      "Norbert Bánhalmi photographed Hungarians who built new lives in the United States after 1956. The New York Hungarian House brought their portraits, stories and personal objects together in an exhibition curated by Dávid Balogh. The links include the official exhibition report and Szilvay Gergely’s Mandiner interview with architect László Papp. The preview belongs to the project film, not the articles.",
+      "Norbert Bánhalmi porträtierte Menschen, die nach 1956 in den USA ein neues Leben aufbauten. Das Ungarische Haus in New York zeigte ihre Porträts, Erinnerungen und persönlichen Gegenstände in einer von Dávid Balogh kuratierten Ausstellung. Verlinkt sind der offizielle Bericht und Szilvay Gergelys Mandiner-Interview mit dem Architekten László Papp. Das Vorschaubild gehört zum Projektfilm, nicht zu den Artikeln.",
+      "Bánhalmi Norbert olyan magyarokat fotózott, akik 1956 után Amerikában kezdtek új életet. A New York-i Magyar Házban a portrék mellé történetek és személyes tárgyak kerültek, Balogh Dávid kurátori munkájával. A hivatalos kiállítási beszámoló mellett itt olvasható Szilvay Gergely Mandiner-interjúja Papp László építésszel. Az előkép a projektfilmhez tartozik, nem a cikkekhez."
     ],
     "image": {
       "path": "/assets/img/references/media/youtube-Q9vXitVpo7Y.webp",
@@ -413,7 +413,23 @@
         "Videotitelbild: Mérföldkövek ’56 – portrék és életutak az amerikai magyar emigrációban",
         "A videó előképe: Mérföldkövek ’56 – portrék és életutak az amerikai magyar emigrációban"
       ]
-    }
+    },
+    "related": [
+      "https://www.magyarforradalom1956.hu/v/merfoldkovek--56-os-portrekepekbol-rendeztek-kiallitast-new-yorkban/",
+      "https://mandiner.hu/kultura/2016/10/papp-laszlo-1956-interju-epiteszet-forradalom"
+    ],
+    "relatedLabels": [
+      [
+        "The Year of Hungarian Freedom: exhibition report",
+        "Das Jahr der ungarischen Freiheit: Ausstellungsbericht",
+        "A Magyar Szabadság Éve: kiállítási beszámoló"
+      ],
+      [
+        "Mandiner: interview with László Papp",
+        "Mandiner: Interview mit László Papp",
+        "Mandiner: interjú Papp Lászlóval"
+      ]
+    ]
   },
   {
     "url": "https://www.youtube.com/watch?v=RZQba2sYtW8",
@@ -448,7 +464,8 @@
     },
     "related": [
       "https://mokapodcast.libsyn.com/bnhalmi-norbert"
-    ]
+    ],
+    "originalSource": "https://mokapodcast.libsyn.com/bnhalmi-norbert"
   },
   {
     "url": "https://www.youtube.com/watch?v=npJ6YeYxQ64",
@@ -1724,5 +1741,138 @@
       "https://www.kozpontiszovetseg.at/post/1956-ujra-elmeselve-oius-konferencia-becs",
       "https://vipach.at/1956-a-jovo-szemevel.html"
     ]
+  },
+  {
+    "url": "https://volksgruppen.orf.at/magyarok/stories/3330028/",
+    "kind": "report",
+    "project": "vipach",
+    "publisher": "ORF Magyarok",
+    "date": "2025-11-14",
+    "dateKind": "publication",
+    "credit": "Bánhalmi Norbert / Bécsi Magyar Iskola",
+    "title": [
+      "Lantern evening at the Hungarian School of Vienna",
+      "Fénymanók: Ich geh mit meiner Laterne in der Ungarischen Schule Wien",
+      "Fénymanók ünnepe a Bécsi Magyar Iskolában"
+    ],
+    "description": [
+      "Two glowing pumpkins capture the quieter side of the school’s lantern celebration. ORF Magyarok used a crop of this photograph for its report; this image is the uncropped frame from the photographer.",
+      "Zwei leuchtende Kürbisse zeigen die ruhige Seite des Laternenfests. ORF Magyarok verwendete einen Ausschnitt für seinen Bericht. Hier ist die unbeschnittene Aufnahme des Fotografen zu sehen.",
+      "Két világító töklámpás őrzi az ünnep csendesebb pillanatát. Az ORF Magyarok beszámolója ennek a felvételnek a kivágásával nyitott. Itt a fotós teljes képkivágása látható."
+    ],
+    "image": {
+      "path": "/assets/img/references/media/fenymanok-2025-original.webp",
+      "width": 960,
+      "height": 640,
+      "kind": "publication-photo",
+      "source": "https://volksgruppen.orf.at/magyarok/stories/3330028/",
+      "credit": "Bánhalmi Norbert / Bécsi Magyar Iskola",
+      "alt": [
+        "Two glowing carved pumpkins among autumn leaves",
+        "Zwei leuchtende geschnitzte Kürbisse zwischen Herbstblättern",
+        "Két faragott, világító töklámpás őszi falevelek között"
+      ]
+    }
+  },
+  {
+    "url": "https://www.becsinaplo.at/post/advent-a-belvederenel-csaszarvarosi-karacsony-a-k-k-weihnachtsmarkton",
+    "kind": "report",
+    "project": "belvedere",
+    "publisher": "Bécsi Napló",
+    "date": "2026-11-30",
+    "dateKind": "publication",
+    "credit": "Bánhalmi Norbert",
+    "title": [
+      "Advent at Belvedere: Christmas at the K&K market",
+      "Advent am Belvedere: Weihnachten auf dem K&K Weihnachtsmarkt",
+      "Advent a Belvederénél – Császárvárosi karácsony a K&K Weihnachtsmarkton"
+    ],
+    "description": [
+      "At Vienna’s Upper Belvedere, the Bécsi Napló’s report follows the Christmas market and the flavours it brought to the palace grounds. The article credits Norbert Bánhalmi. The image shown here is the official cover of our gallery for the opening on 27 November.",
+      "Der Bécsi Napló berichtet vom Weihnachtsmarkt und seinen kulinarischen Angeboten vor dem Oberen Belvedere in Wien. Der Artikel nennt Norbert Bánhalmi als Fotografen. Hier ist das offizielle Titelbild unseres Albums zur Eröffnung am 27. November zu sehen.",
+      "A Bécsi Napló a bécsi Felső-Belvedere előtti karácsonyi vásárról és az oda érkező ízekről írt. A lap Bánhalmi Norbertet nevezi meg fotósként. Itt a november 27-i megnyitó saját albumának hivatalos borítója látható."
+    ],
+    "image": {
+      "path": "/assets/img/references/media/kiskegyed-belvedere-cover.webp",
+      "width": 840,
+      "height": 630,
+      "kind": "flickr-cover",
+      "source": "https://www.flickr.com/photos/vipach/55677031586/",
+      "credit": "Bánhalmi Norbert / BANHALMI Photography",
+      "alt": [
+        "Official photo-album cover from the opening of the Upper Belvedere Christmas market",
+        "Offizielles Albumtitelbild von der Eröffnung des Weihnachtsmarkts am Oberen Belvedere",
+        "A Felső-Belvedere karácsonyi vásárnyitójáról készült fotóalbum hivatalos borítója"
+      ]
+    },
+    "related": [
+      "https://www.flickr.com/photos/vipach/albums/72177720337063390/"
+    ]
+  },
+  {
+    "url": "https://www.becsiszelet.at/de/post/gospel-christmas-wien-vincent-bohanan-2026",
+    "kind": "report",
+    "project": "vipach",
+    "publisher": "Bécsi Szelet",
+    "date": "2026-12-10",
+    "dateKind": "publication",
+    "credit": "BANHALMI Photography | VIPACH Austria",
+    "title": [
+      "Gospel Christmas: Vincent Bohanan and his choir at the Wiener Stadthalle",
+      "Gospel Christmas: Vincent Bohanan und sein Chor in der Wiener Stadthalle",
+      "Gospel Christmas: Vincent Bohanan és kórusa a Wiener Stadthalléban"
+    ],
+    "description": [
+      "On 9 December, Vincent Bohanan and The Victorious Army brought American gospel to the Wiener Stadthalle. Helga Vízer reported on the evening for Bécsi Szelet, with photography credited to BANHALMI Photography and VIPACH Austria.",
+      "Am 9. Dezember brachten Vincent Bohanan und The Victorious Army amerikanischen Gospel in die Wiener Stadthalle. Helga Vízer berichtete für Bécsi Szelet. Der Fotocredit nennt BANHALMI Photography und VIPACH Austria.",
+      "December 9-én Vincent Bohanan és a The Victorious Army amerikai gospelt hozott a Wiener Stadthalléba. Vízer Helga a Bécsi Szeletben számolt be az estről; a lap a BANHALMI Photography és a VIPACH Austria nevével közölte a képeket."
+    ],
+    "image": {
+      "path": "/assets/img/references/media/vienna-gospel-christmas-choir.webp",
+      "width": 1440,
+      "height": 1080,
+      "kind": "owned-project",
+      "source": "https://www.banhalmiphotography.com/assets/img/events/gallery/vienna-gospel-christmas-choir.webp",
+      "alt": [
+        "Gospel choir in red robes and its conductor on the Wiener Stadthalle stage",
+        "Gospelchor in roten Gewändern mit Chorleiter in der Wiener Stadthalle",
+        "Piros ruhás gospelkórus és karmestere a Wiener Stadthalle színpadán"
+      ]
+    },
+    "related": [
+      "https://www.stadthalle.com/en/events/all-events/51538/Gospel-Christmas"
+    ]
+  },
+  {
+    "url": "https://volksgruppen.orf.at/magyarok/stories/3214004/",
+    "kind": "report",
+    "project": "collegium-hungaricum-wien",
+    "publisher": "ORF Magyarok",
+    "date": "2023-06-30",
+    "dateKind": "publication",
+    "credit": "Bánhalmi Norbert",
+    "title": [
+      "A summer evening in Vienna with Veszprém–Balaton 2023",
+      "Ein Sommerabend in Wien mit Veszprém–Balaton 2023",
+      "Veszprém–Balaton 2023: nyári este Bécsben"
+    ],
+    "description": [
+      "At Strandbar Herrmann on the Danube Canal, the Collegium Hungaricum Vienna and Veszprém–Balaton 2023 brought the European Capital of Culture programme to a Viennese audience. Méhes Márton and Kovács Balázs moderated the evening. ORF Magyarok credits Norbert Bánhalmi for this photograph in its report; other images have separate credits.",
+      "In der Strandbar Herrmann am Donaukanal stellten das Collegium Hungaricum Wien und Veszprém–Balaton 2023 das Programm der Europäischen Kulturhauptstadt vor. Méhes Márton und Kovács Balázs moderierten den Abend. ORF Magyarok nennt für dieses Bild Norbert Bánhalmi; weitere Aufnahmen sind gesondert gekennzeichnet.",
+      "A Duna-csatorna partján, a Strandbar Herrmannban vitte el Bécsbe az Európa Kulturális Fővárosa programot a Collegium Hungaricum Wien és a Veszprém–Balaton 2023. Az est moderátorai Méhes Márton és Kovács Balázs voltak. Az ORF Magyarok ezt a felvételt Bánhalmi Norbertnek tulajdonítja; a beszámoló többi képének külön kreditje van."
+    ],
+    "image": {
+      "path": "/assets/img/references/media/collegium-hungaricum-ekf-2023.webp",
+      "width": 960,
+      "height": 640,
+      "kind": "publication-photo",
+      "source": "https://volksgruppen.orf.at/magyarok/stories/3214004/",
+      "credit": "Bánhalmi Norbert",
+      "alt": [
+        "Audience seated outdoors during the Vienna cultural programme at Strandbar Herrmann",
+        "Publikum im Freien beim Wiener Kulturprogramm in der Strandbar Herrmann",
+        "A bécsi kulturális program közönsége a Strandbar Herrmann szabadtéri helyszínén"
+      ]
+    }
   }
 ]
