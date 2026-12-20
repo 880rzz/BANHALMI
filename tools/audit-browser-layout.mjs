@@ -261,13 +261,19 @@ if(eventHero){
   const photo=eventHero.querySelector('.service-hero-image');
   const actions=eventHero.querySelector('.service-hero-actions');
   const title=eventHero.querySelector('h1');
-  if(!photo||!actions||!title||actions.querySelectorAll('a.btn').length!==3){
-    badOverlap.push('event hero: missing photo, title or action');
+  const estimates=actions?.querySelectorAll('a.btn-primary[href*="?service=event"]');
+  const alternate=actions?.querySelector('a[href*="event_duration=event60"]');
+  if(!photo||!actions||!title||estimates?.length!==1||!alternate){
+    badOverlap.push('event hero: missing photo, title, primary business estimate or separate C-level estimate');
   }else{
     const p=photo.getBoundingClientRect(), a=actions.getBoundingClientRect(), h=title.getBoundingClientRect();
-    const flowOK=innerWidth<=760 ? a.top-p.bottom>=14 : p.left-a.right>=16&&Math.abs(p.top-h.top)<=3;
-    const buttonsFit=[...actions.querySelectorAll('.btn')].every(button=>button.getBoundingClientRect().right<=a.right+1);
-    if(!flowOK||!buttonsFit)badOverlap.push(`event hero: photo and action group must remain separated and buttons must wrap inside their column (inline gap ${(p.left-a.right).toFixed(1)}px; block gap ${(a.top-p.bottom).toFixed(1)}px; title offset ${(p.top-h.top).toFixed(1)}px; buttons fit: ${buttonsFit})`);
+    // The opening prices and their next step now precede the photo in the
+    // stacked mobile flow; on wider screens the original two-column geometry remains.
+    const flowOK=innerWidth<=760 ? p.top-a.bottom>=14 : p.left-a.right>=16&&Math.abs(p.top-h.top)<=3;
+    const controlsFit=[...actions.querySelectorAll('a')].every(control=>{
+      const r=control.getBoundingClientRect();return r.left>=a.left-1&&r.right<=a.right+1&&r.height>=43.5;
+    });
+    if(!flowOK||!controlsFit)badOverlap.push(`event hero: photo and action group must remain separated and actions must wrap inside their column (inline gap ${(p.left-a.right).toFixed(1)}px; block gap ${(p.top-a.bottom).toFixed(1)}px; title offset ${(p.top-h.top).toFixed(1)}px; actions fit: ${controlsFit})`);
   }
 }
 const header=document.querySelector('header.site-header');
