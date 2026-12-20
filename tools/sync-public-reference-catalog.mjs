@@ -284,15 +284,21 @@ for(const row of read('data/reference-story-overlays.json')){
    !/^\/assets\/img\/events\/reference-covers\/peter-magyar-commons-reference\.webp$/.test(commons.path)||
    !Array.isArray(commons.alts)||commons.alts.length!==3||!commons.alts.every(a=>typeof a==='string'&&a.length>20)))
     throw Error('Commons reference lacks exact source, credit or license: '+row.url);
- const path=published?.path || commons?.path || (row.asset&&'/assets/img/events/gallery/'+row.asset+'.webp');
+ const team=row.teamPhoto;
+ if(team&&(url!=='https://ungarball.at/'||team.path!=='/assets/img/events/reference-covers/st-stephens-ball-2026-source.webp'||
+   team.originalPhoto!=='https://www.flickr.com/photos/vipach/55098172992/in/album-72177720332071419'||
+   !selectedByUrl.get(url)?.sources.includes('https://www.flickr.com/photos/vipach/albums/72177720332071419/')||
+   !Array.isArray(team.alts)||team.alts.length!==3||!team.alts.every(a=>typeof a==='string'&&a.length>20)))
+    throw Error('Team photo lacks verified album provenance: '+row.url);
+ const path=team?.path || published?.path || commons?.path || (row.asset&&'/assets/img/events/gallery/'+row.asset+'.webp');
  const creditEvidence=published&&pr.evidence.find(x=>x.id===published.evidenceId);
  if(published&&(!creditEvidence||normalize(creditEvidence.articleUrl)!==url||
    creditEvidence.photographer!=='Bánhalmi Norbert'||!creditEvidence.photoCredits?.some(x=>x.scope==='Lead photograph only')||
    !/^https:\/\/rolunk\.at\/wp-content\/uploads\//.test(published.originalPhoto)||!published.rights))
     throw Error('Published cover lacks exact credit or source: '+row.url);
- const image=published||commons||(path&&ownedImages.get(base+path));
+ const image=team||published||commons||(path&&ownedImages.get(base+path));
  if(path&&(!image||!fs.existsSync(path.slice(1))||!image.width||!image.height||
-   (!published&&!commons&&image.copyrightHolder?.name!=='Bánhalmi Norbert')||!image.creditText))throw Error('Unverified gallery image: '+path);
+   (!team&&!published&&!commons&&image.copyrightHolder?.name!=='Bánhalmi Norbert')||!image.creditText))throw Error('Unverified gallery image: '+path);
  storyByUrl.set(identity(url),{...row,path,image});
 }
 const coverByAlbum=new Map();
@@ -397,7 +403,7 @@ function renderStory(r,i){
  ][i]:coverCaption;
  const alt={en:'Event documented by BANHALMI Photography', 'de-AT':'Von BANHALMI Photography dokumentierte Veranstaltung','hu-HU':'A BANHALMI Photography által dokumentált esemény'};
  const sourceCaption=story.commonsPhoto?'<a href="'+escape(story.commonsPhoto.originalPhoto)+'" rel="noopener noreferrer" target="_blank">Wikimedia Commons</a> · <a href="'+escape(story.commonsPhoto.license)+'" rel="license">CC BY-SA 4.0</a> · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'';
- const quote=story.image?'<figure class="event-reference-story-figure"><img src="'+escape(story.path)+'" width="'+story.image.width+'" height="'+story.image.height+'" loading="lazy" decoding="async" alt="'+escape(story.commonsPhoto?.alts[i] || (story.title||r.title)+' · '+alt[languages[i]])+'"><figcaption>'+(story.commonsPhoto?escape(story.image.creditText)+' · '+sourceCaption:escape(caption)+' · '+escape(story.image.creditText))+'</figcaption></figure>':'';
+ const quote=story.image?'<figure class="event-reference-story-figure"><img src="'+escape(story.path)+'" width="'+story.image.width+'" height="'+story.image.height+'" loading="lazy" decoding="async" alt="'+escape(story.teamPhoto?.alts[i] || story.commonsPhoto?.alts[i] || (story.title||r.title)+' · '+alt[languages[i]])+'"><figcaption>'+(story.commonsPhoto?escape(story.image.creditText)+' · '+sourceCaption:escape(caption)+' · '+escape(story.image.creditText)+(story.teamPhoto?' · <a href="'+escape(story.teamPhoto.originalPhoto)+'" target="_blank" rel="noopener noreferrer">Flickr</a>':''))+'</figcaption></figure>':'';
  return quote+'<p class="event-reference-story">'+escape(story.story[i])+'</p>';
 }
 function makeRow(r,i){

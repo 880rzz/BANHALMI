@@ -123,7 +123,19 @@
       "At Vienna’s Palais Auersperg on 14 February 2026, the St Stephen Association held its annual charity ball in support of its scholarship fund. Association president Ladislaus Batthyány-Strattmann was the host. Edit Szilágyiné Bátorfi, Hungary’s ambassador to Austria at the time, and Archduke Mihály of Austria were patrons. Anett Elek and Norbert Bánhalmi are named in the VIPACH team album, which the organiser links from its own website.",
       "Am 14. Februar 2026 lud der St. Stephan Verein ins Wiener Palais Auersperg. Der Wohltätigkeitsball unterstützt den Stipendienfonds des Vereins. Gastgeber war Vereinspräsident Ladislaus Batthyány-Strattmann. Die damalige ungarische Botschafterin Edit Szilágyiné Bátorfi und Erzherzog Mihály von Österreich übernahmen den Ehrenschutz. Das auf der Veranstalterseite verlinkte VIPACH-Album nennt Anett Elek und Norbert Bánhalmi als Fotografen.",
       "2026. február 14-én a bécsi Palais Auerspergben a Szent István Egylet ösztöndíjalapjáért táncoltak. Az est házigazdája Batthyány-Strattmann László, az Egylet elnöke volt. A fővédnökséget Szilágyiné Bátorfi Edit, Magyarország akkori bécsi nagykövete és Habsburg Mihály főherceg vállalta. A szervező honlapjáról elérhető VIPACH-galéria Elek Anettet és Bánhalmi Norbertet nevezi meg fotósként."
-    ]
+    ],
+    "teamPhoto": {
+      "path": "/assets/img/events/reference-covers/st-stephens-ball-2026-source.webp",
+      "width": 900,
+      "height": 677,
+      "creditText": "VIPACH team · Album: Anett Elek, Norbert Bánhalmi / BANHALMI Photography",
+      "originalPhoto": "https://www.flickr.com/photos/vipach/55098172992/in/album-72177720332071419",
+      "alts": [
+        "Four guests at the Sankt Stephan Ball in Vienna in the photograph’s original gold frame",
+        "Vier Gäste beim Sankt Stephan Ball in Wien im originalen Goldrahmen der Aufnahme",
+        "Négy vendég a bécsi Szent István Bálon, a fotó eredeti aranykeretében"
+      ]
+    }
   },
   {
     "url": "https://www.linkedin.com/posts/we-were-introduced-as-one-of-amcham-austrias-ugcPost-7467929437817462784-h56W/",
