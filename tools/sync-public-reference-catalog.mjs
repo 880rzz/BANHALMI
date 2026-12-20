@@ -254,7 +254,7 @@ const json={
   '@type':x.kind==='video'?'CreativeWork':x.kind==='portfolio'?'CreativeWork':x.kind==='authority'?'WebPage':'CreativeWork',
   name:mediaEntry(x)?.title[0]||reviewByUrl.get(x.url)?.titles[0]||x.title,url:x.url,genre:mediaEntry(x)?mediumLabels[mediaEntry(x).kind][0]:types[x.kind][0],
   ...(mediaEntry(x)?{about:{'@type':'CreativeWork',name:projects.get(mediaEntry(x).project).name[0]},image:{'@type':'ImageObject',contentUrl:base+mediaEntry(x).image.path,isBasedOn:mediaEntry(x).image.source,...(mediaEntry(x).image.credit?{creditText:mediaEntry(x).image.credit}:{}),...(mediaEntry(x).image.license?{license:mediaEntry(x).image.license}:{})},...(mediaEntry(x).dateKind==='upload'?{uploadDate:mediaEntry(x).date}:{}),...(mediaEntry(x).related?{citation:mediaEntry(x).related}:{}),...(mediaEntry(x).relatedEvent?{subjectOf:{'@type':'Event',name:mediaEntry(x).relatedEvent.name,startDate:mediaEntry(x).relatedEvent.date,url:mediaEntry(x).url,organizer:{'@type':'Organization',name:'BANHALMI'},location:{'@type':'Place',name:'Studio BANHALMI, Budapest'}}}:{})}:{}),
-  ...(x.publisher?{publisher:{'@type':'Organization',name:x.publisher}}:{}),
+  ...(x.publisher?{publisher:{'@type':'Organization',name:mediaEntry(x)?.project==='artineris'?'BANHALMI ART':x.publisher}}:{}),
   ...(x.date?{[x.dateKind==='event'||mediaEntry(x)?.dateKind==='edition'?'temporalCoverage':'datePublished']:x.date}:{}),
   ...(x.credit?{creditText:x.credit}:{}),
   ...(selectedByUrl.has(x.url)?{citation:selectedByUrl.get(x.url).sources}:{}),
