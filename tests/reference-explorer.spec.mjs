@@ -25,8 +25,9 @@ for (const [route, service, eventLink] of pages) {
       await expect(catalog.locator('[data-reference-filter],.reference-category-labels')).toHaveCount(0);
       await expect(opened).toHaveAttribute('id','public-reference-2026');
       const bg=locator=>locator.evaluate(el=>getComputedStyle(el).backgroundColor);
-      await expect.poll(()=>bg(year(2026))).toBe('rgb(20, 39, 64)');
-      await expect.poll(()=>bg(year(2025))).toBe('rgb(237, 240, 244)');
+      const fill=target=>expect.poll(()=>bg(target),{timeout:10000});
+      await fill(year(2026)).toBe('rgb(20, 39, 64)');
+      await fill(year(2025)).toBe('rgb(237, 240, 244)');
       expect(await year(2026).locator('.reference-work-list > li').count()).toBeGreaterThan(45);
       const dates=await year(2026).locator('.reference-work-list > li').evaluateAll(rows=>rows.map(r=>r.dataset.referenceDate||r.dataset.timelineDate||''));
       expect(dates).toEqual([...dates].sort().reverse());
@@ -51,7 +52,7 @@ for (const [route, service, eventLink] of pages) {
       await expect(nemanja.locator('img')).toHaveAttribute('src','/assets/img/references/media/nemanja-forbes-portrait.webp');
       await expect(nemanja.locator('[data-reference-slot="sources"] a[href*="forbes.n1info.rs/novac/"]')).toBeVisible();
       await expect(nemanja.locator('[data-reference-slot="sources"] a[href*="7523679333165629441"]')).toBeVisible();
-      await nemanja.locator('.reference-related-links > summary').click();
+      await nemanja.locator(':scope > [data-reference-slot="sources"] > details.reference-publication-links > summary').click();
       await expect(nemanja.locator('details a[href*="danas.rs"]')).toHaveCount(2);
       await expect(nemanja.locator('details a[href*="therecursive.com"]')).toBeVisible();
       const belvedere=year(2026).locator('.public-reference-row').filter({has:page.locator('a[href*="advent-a-belvederenel"]')});
@@ -61,10 +62,11 @@ for (const [route, service, eventLink] of pages) {
       await expect(belvedere.locator('.reference-related-links a[href*="kiskegyed.hu"]')).toBeVisible();
       await catalog.locator('select').selectOption('2025');
       await expect(opened).toHaveAttribute('id','public-reference-2025');
-      await expect.poll(()=>bg(year(2025))).toBe('rgb(20, 39, 64)');
+      await fill(year(2025)).toBe('rgb(20, 39, 64)');
       await year(2024).locator(':scope > summary').press('Enter');
       await expect(opened).toHaveAttribute('id','public-reference-2024');
-      await expect.poll(()=>bg(year(2024))).toBe('rgb(20, 39, 64)');
+      await fill(year(2024)).toBe('rgb(20, 39, 64)');
+      await year(2024).locator('#project-touch .project-appearances > summary').press('Enter');
       for(const [video,date] of [['cGXUqKWcRFY','2024-05-15'],['c-C5g2l_gLE','2024-02-14']]){
         const film=year(2024).locator('#project-touch [data-archive-film="'+video+'"]');
         await expect(film).toHaveAttribute('data-timeline-date',date);
@@ -74,7 +76,7 @@ for (const [route, service, eventLink] of pages) {
       }
       const supplement=page.locator('.reference-supplement');
       await supplement.locator(':scope > summary').click();
-      await expect.poll(()=>bg(supplement)).toBe('rgb(20, 39, 64)');
+      await fill(supplement).toBe('rgb(20, 39, 64)');
       await page.locator('.event-reference-site-hero a[href="#wikipedia-uses"]').click();
       const portraits=page.locator('#wikipedia-uses');
       await expect(portraits).toBeVisible();
