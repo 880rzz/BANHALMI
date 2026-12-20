@@ -9304,19 +9304,18 @@ html body main.partner-reference-page #public-reference-catalog .reference-work-
   align-items: start;
   gap: var(--reference-card-gap);
 }
-html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-media-row:not(:has(> figure)) {
+html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-media-row:not(:has(> .reference-card-media)) {
   grid-template-columns: minmax(0, 1fr);
 }
-html body main.partner-reference-page #public-reference-catalog .reference-work-list > .historical-film-card {
-  grid-template-columns: var(--reference-media-width) minmax(0, 1fr);
-  gap: var(--reference-card-gap);
+html body main.partner-reference-page #public-reference-catalog .reference-work-list li.historical-film-card {
+  display: block;
 }
 html body main.partner-reference-page #public-reference-catalog .reference-work-list :is(.reference-media-row,.historical-film-card) > * { min-inline-size: 0; }
 html body main.partner-reference-page #public-reference-catalog .reference-work-list :is(figure,.event-reference-cover-figure) {
   margin: 0;
   max-inline-size: var(--reference-media-width);
 }
-html body main.partner-reference-page #public-reference-catalog .reference-work-list :is(.reference-media-row,.historical-film-card) > figure {
+html body main.partner-reference-page #public-reference-catalog .reference-work-list .reference-card-media > figure {
   max-inline-size: 100%;
 }
 html body main.partner-reference-page #public-reference-catalog .reference-work-list figure img {
@@ -9535,7 +9534,7 @@ html body main.partner-reference-page .reference-source-index a {
 html body main.partner-reference-page #public-reference-catalog .reference-work-list [data-member-profile-screenshot] {
   grid-template-columns: minmax(0,1fr);
 }
-html body main.partner-reference-page #public-reference-catalog .reference-work-list [data-member-profile-screenshot] > figure {
+html body main.partner-reference-page #public-reference-catalog .reference-work-list [data-member-profile-screenshot] .reference-card-media > figure {
   inline-size: min(100%,50rem);
 }
 @media (max-width: 720px) {
@@ -9557,4 +9556,95 @@ html body main.partner-reference-page #peter-magyar-portrait-sources,
 html body main.partner-reference-page #reference-magyar-jelen-20260829,
 html body main.partner-reference-page [data-project-story] {
   scroll-margin-block-start: max(7rem, calc(var(--header-h,64px) + 1rem));
+}
+
+
+/* Shared reference content rhythm. A divider is rendered only with a real source region. */
+html body main.partner-reference-page :is(.reference-work-list,.wiki-portrait-index) .reference-card-content {
+  display:flex;
+  flex-direction:column;
+  min-inline-size:0;
+  gap:.45rem;
+}
+html body main.partner-reference-page :is(.reference-work-list,.wiki-portrait-index) .reference-card-meta > p {
+  margin-block:.15rem;
+}
+html body main.partner-reference-page :is(.reference-work-list,.wiki-portrait-index) .reference-card-summary > p {
+  margin-block:.25rem .4rem;
+}
+html body main.partner-reference-page :is(.reference-work-list,.wiki-portrait-index) .reference-card-sources {
+  grid-column:1 / -1;
+  min-inline-size:0;
+  margin-block-start:.1rem;
+  padding-block-start:.6rem;
+  border-block-start:1px solid var(--reference-surface-rule,#c6b790);
+}
+html body main.partner-reference-page :is(.reference-work-list,.wiki-portrait-index) .reference-card-source-links {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.35rem 1rem;
+}
+html body main.partner-reference-page .wiki-portrait-index li { display:block; }
+html body main.partner-reference-page .wiki-portrait-index .reference-card {
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:clamp(.85rem,2.4vw,1.55rem);
+  align-items:start;
+}
+html body main.partner-reference-page .reference-card-media > figure + figure { margin-block-start:.85rem; }
+html body main.partner-reference-page #peter-magyar-portrait-sources { scroll-margin-block-start:7rem; }
+@media (max-width:720px) {
+  html body main.partner-reference-page .wiki-portrait-index .reference-card { grid-template-columns:minmax(0,1fr); }
+}
+
+/* Alternate only peer references. Nested appearances retain their parent card surface. */
+html body main.partner-reference-page #wikipedia-uses > .wrap > ul > li {
+  --reference-surface-ink:#1d2c3d;
+  --reference-surface-link:#245373;
+  --reference-surface-meta:#435368;
+  --reference-surface-rule:#c4ced7;
+  margin-block:.85rem;
+  padding:clamp(.9rem, 2.6vw, 1.55rem);
+  border:1px solid var(--reference-surface-rule);
+  border-radius:7px;
+  color:var(--reference-surface-ink);
+  background:linear-gradient(140deg,#fff 22%,#f0f3f6) #f7f8fa;
+  overflow-wrap:anywhere;
+}
+html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(even of :not([hidden])) {
+  --reference-surface-ink:#fff8ee;
+  --reference-surface-link:#f9dfa6;
+  --reference-surface-meta:#dbe7f2;
+  --reference-surface-rule:#7c94a9;
+  color:var(--reference-surface-ink);
+  border-color:var(--reference-surface-rule);
+  background:linear-gradient(145deg,#13263b 16%,#203a55 100%) #192e47;
+}
+html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li :is(.reference-card-title,.reference-card-summary,summary) {
+  color:var(--reference-surface-ink);
+}
+html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li :is(.reference-card-meta,.event-reference-meta,.event-reference-credit,figcaption) {
+  color:var(--reference-surface-meta);
+}
+html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li a {
+  color:var(--reference-surface-link);
+}
+html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li :is(a,summary):focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
+html body main.partner-reference-page .reference-card-source-links > a {
+  display:inline-flex;
+  align-items:center;
+  min-block-size:44px;
+}
+@media (forced-colors:active) {
+  html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li {
+    --reference-surface-ink:CanvasText;
+    --reference-surface-link:LinkText;
+    --reference-surface-meta:CanvasText;
+    --reference-surface-rule:CanvasText;
+    background:Canvas;
+  }
 }
