@@ -1721,9 +1721,9 @@
       "Beválogatott művész · Budapest Artineris 2026"
     ],
     "description": [
-      "Norbert Bánhalmi was selected as an artist for the first edition of Budapest Artineris. The organiser reviews applications before admitting artists and assigning an official profile. His inclusion in the artist directory under the name BANHALMI documents that selection; the profile content is maintained by the artist.",
-      "Norbert Bánhalmi wurde als Künstler für die erste Ausgabe von Budapest Artineris ausgewählt. Der Veranstalter prüft die Bewerbungen, bevor er Künstler aufnimmt und ihnen ein offizielles Profil zuweist. Der Eintrag unter BANHALMI im Künstlerverzeichnis dokumentiert die Aufnahme. Die Profilinhalte pflegt der Künstler selbst.",
-      "Bánhalmi Norbertet beválogatták a Budapest Artineris első, 2026-os kiadásának művészei közé. A szervező elbírálja a jelentkezéseket, és a felvett művészeknek hivatalos profilt ad. A beválogatást a BANHALMI néven szereplő bejegyzés igazolja; a profil tartalmát maga a művész gondozza."
+      "Norbert Bánhalmi was selected as an artist for the first edition of Budapest Artineris. The original festival profile is unavailable. The BANHALMI ART archive preserves the selection and programme record; the excerpt is from that archive.",
+      "Norbert Bánhalmi wurde als Künstler für die erste Ausgabe von Budapest Artineris ausgewählt. Das ursprüngliche Festivalprofil ist nicht verfügbar. Das BANHALMI-ART-Archiv dokumentiert die Auswahl und das Programm; der gezeigte Ausschnitt stammt aus diesem Archiv.",
+      "Bánhalmi Norbertet beválogatták a Budapest Artineris első, 2026-os kiadásának művészei közé. Az eredeti fesztiválprofil nem elérhető. A beválogatás és a program nyomát a BANHALMI ART archívuma őrzi; a képernyőrészlet is innen származik."
     ],
     "publisher": "Budapest Artineris",
     "date": "2026",
@@ -1731,17 +1731,22 @@
     "kind": "participation",
     "project": "artineris",
     "image": {
-      "path": "/assets/img/references/media/artineris-banhalmi-archive.webp",
-      "width": 800,
-      "height": 623,
-      "kind": "archival-studio",
-      "source": "https://www.banhalmiphotography.com/assets/img/curated/books-exhibitions-studio-archive-800w.webp",
+      "path": "/assets/img/references/media/artineris-first-party-source-excerpt.webp",
+      "width": 672,
+      "height": 184,
+      "kind": "public-screenshot",
+      "source": "https://www.banhalmi.art/writing.html#budapest-artineris",
+      "captureDate": "2026-12-20",
       "alt": [
-        "Photobooks and prints from the BANHALMI studio archive",
-        "Fotobücher und Abzüge aus dem BANHALMI-Studioarchiv",
-        "Fotókönyvek és nyomatok a BANHALMI stúdióarchívumából"
+        "BANHALMI ART archived artist-selection note; the original festival profile is unavailable.",
+        "Auszug aus dem BANHALMI-ART-Archiv zur Künstlerauswahl; das ursprüngliche Festivalprofil ist nicht verfügbar.",
+        "Részlet a BANHALMI ART beválogatási archívumából; az eredeti fesztiválprofil nem elérhető."
       ],
-      "credit": "BANHALMI"
+      "caption": [
+        "BANHALMI ART archive excerpt, not the original festival profile",
+        "Auszug aus dem BANHALMI-ART-Archiv, nicht das ursprüngliche Festivalprofil",
+        "Részlet a BANHALMI ART archívumából, nem az eredeti fesztiválprofil"
+      ]
     },
     "related": [
       "https://www.banhalmi.art/artineris-evidence.json"

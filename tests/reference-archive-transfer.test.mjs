@@ -48,4 +48,24 @@ for(const [locale,file] of Object.entries(files))test(`All old archive evidence 
  assert.match(dutch,/datetime="2021-06-27"/);
  assert.ok(dutch.includes(transfer.newCase.asset.source));
  assert.ok(!around(catalog,'published-vienna-1956-wreath-laying').includes('1581539664012951'));
+
+ const museumAt=catalog.indexOf('vertesszolos-museum-source-title.webp');
+ assert.ok(museumAt>0);
+ const museum=catalog.slice(catalog.lastIndexOf('<article ',museumAt),catalog.indexOf('</article>',museumAt));
+ assert.match(museum,/data-source-text-excerpt/);
+ assert.match(museum,/datetime="2025-09-30"/);
+ assert.ok(links(museum).some(u=>u.includes('1Cei4JkWjZ')));
+ const dance=around(catalog,'vienna-hungarian-folk-dance-20261107');
+ assert.match(dance,/vienna-folk-dance-meeting-20261107\.webp/);
+ assert.match(dance,/datetime="2026-11-07"/);
+ assert.match(dance,/datetime="2026-10-23"/);
+ assert.ok(links(dance).some(x=>x.endsWith('/55642472812/')));
+ assert.ok(links(dance).some(x=>x.endsWith('/72177720336826772/')));
+ assert.equal(links(catalog).filter(x=>x==='https://www.becsinaplo.at/post/xxvii-becsi-magyar-tanchaztalalkozo').length,1);
+ const studioAt=catalog.indexOf('data-media-project="artineris"');
+ const studio=catalog.slice(catalog.lastIndexOf('<article ',studioAt),catalog.indexOf('</article>',studioAt));
+ assert.match(studio,/artineris-first-party-source-excerpt\.webp/);
+ assert.doesNotMatch(studio,/artineris-banhalmi-archive\.webp|budapest\.artineris\.com\/[^"]*codice=/);
+ assert.ok(links(studio).some(x=>x.endsWith('/artineris-evidence.json')));
+ assert.ok(links(studio).some(x=>x==='https://www.banhalmi.art/writing.html#budapest-artineris'));
 });
