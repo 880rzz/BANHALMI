@@ -194,6 +194,29 @@ for(const row of selectedReferences){
 const items=[...rows.values()].filter(x=>x.slug||!claimed.has(identity(x.url))).sort((a,b)=>
   (b.date||'').localeCompare(a.date||'')||a.title.localeCompare(b.title,'en')||a.url.localeCompare(b.url));
 const selectedByUrl=new Map(selectedReferences.map(r=>[r.url,r]));
+// Exactly matched single photos in named original press articles; not commissions.
+const pressPhotoHosts=new Map([
+ ['kisalfold.hu','cdn.kisalfold.hu'],['kiskegyed.hu','image.kiskegyed.hu'],
+ ['turizmusonline.hu','turizmusonline.hu'],['turizmus.com','turizmus.com']
+]);
+const reviewByUrl=new Map(), reviewSources=new Set(), reviewPhotos=new Set();
+for(const row of read('data/verified-press-reference-stories.json')){
+ const url=normalize(row.url), photo=row.photo;
+ const matching=items.find(r=>r.url===url);
+ const host=url&&new URL(url).hostname.replace(/^www\./,'');
+ const source=photo&&normalize(photo.source);
+ const three=(v,min)=>Array.isArray(v)&&v.length===3&&v.every(x=>typeof x==='string'&&x.trim().length>=min);
+ if(!matching||matching.url!==row.url||reviewByUrl.has(url)||!pressPhotoHosts.has(host)||
+    !source||new URL(source).hostname!==pressPhotoHosts.get(host)||reviewSources.has(source)||
+    !/^\/assets\/img\/events\/reference-covers\/belvedere-press-[a-z-]+\.webp$/.test(photo.path)||
+    reviewPhotos.has(photo.path)||!fs.existsSync(photo.path.slice(1))||
+    !Number.isInteger(photo.width)||!Number.isInteger(photo.height)||photo.width<200||photo.height<200||
+    !['lead','embedded'].includes(photo.scope)||photo.creditText!=='Bánhalmi Norbert / BANHALMI Photography'||
+    !three(row.titles,10)||!three(row.story,130)||!three(photo.alts,20)||
+    typeof row.publisher!=='string'||row.publisher!==matching.publisher)
+  throw Error('Invalid matched press photograph: '+row.url);
+ reviewByUrl.set(url,row); reviewSources.add(source); reviewPhotos.add(photo.path);
+}
 const selectedImages=new Map(read('data/reference-story-overlays.json').filter(r=>r.commonsPhoto&&selectedByUrl.has(r.url)).map(r=>[r.url,r.commonsPhoto]));
 const json={
  '@context':'https://schema.org','@type':'ItemList','@id':uri,name:'BANHALMI Photography: public references and evidence',
@@ -201,11 +224,14 @@ const json={
  itemListOrder:'https://schema.org/ItemListOrderDescending',numberOfItems:items.length,subjectOf:paths.map((path,i)=>({'@type':'WebPage',url:base+path+'#public-reference-catalog',inLanguage:languages[i]})),
  itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,item:{
   '@type':x.kind==='video'?'CreativeWork':x.kind==='portfolio'?'CreativeWork':x.kind==='authority'?'WebPage':'CreativeWork',
-  name:x.title,url:x.url,genre:types[x.kind][0],
+  name:reviewByUrl.get(x.url)?.titles[0]||x.title,url:x.url,genre:types[x.kind][0],
   ...(x.publisher?{publisher:{'@type':'Organization',name:x.publisher}}:{}),
   ...(x.date?{[x.dateKind==='event'?'temporalCoverage':'datePublished']:x.date}:{}),
   ...(x.credit?{creditText:x.credit}:{}),
   ...(selectedByUrl.has(x.url)?{citation:selectedByUrl.get(x.url).sources}:{}),
+  ...(reviewByUrl.has(x.url)?{image:{'@type':'ImageObject',contentUrl:base+reviewByUrl.get(x.url).photo.path,
+    creator:{'@type':'Person',name:'Bánhalmi Norbert'},creditText:reviewByUrl.get(x.url).photo.creditText,
+    isBasedOn:reviewByUrl.get(x.url).photo.source}}:{}),
   ...(selectedImages.has(x.url)?{image:{'@type':'ImageObject',contentUrl:base+selectedImages.get(x.url).path,
     creator:{'@type':'Person',name:'Bánhalmi Norbert'},license:selectedImages.get(x.url).license,creditText:selectedImages.get(x.url).creditText}}:{})
  }}))
@@ -268,6 +294,14 @@ function albumCoverMarkup(cover,i,title){
  return '<figure class="event-reference-story-figure" data-flickr-cover-fallback><img src="'+escape(cover.image)+'" width="'+cover.width+'" height="'+cover.height+'" loading="lazy" decoding="async" alt="'+escape(tag+' · '+title)+'"><figcaption>'+escape(credit)+': '+escape(cover.credit)+' · <a href="'+escape(cover.photoUrl)+'" rel="noopener noreferrer" target="_blank">'+escape(tag)+'</a></figcaption></figure>';
 }
 function renderStory(r,i){
+ const review=reviewByUrl.get(r.url);
+ if(review){
+  const photo=review.photo;
+  const caption=(photo.scope==='lead'
+   ?['Lead photograph published by ','Aufmacherfoto bei ','A cikk nyitóképe a következő lapban: ']
+   :['Photograph published by ','Im Beitrag veröffentlicht bei ','A cikkben megjelent fotó a következő lapban: '])[i];
+  return '<figure class="event-reference-story-figure" data-verified-press-photo><img src="'+escape(photo.path)+'" width="'+photo.width+'" height="'+photo.height+'" loading="lazy" decoding="async" alt="'+escape(photo.alts[i])+'"><figcaption>'+escape(caption+review.publisher)+' · '+escape(photo.creditText)+'</figcaption></figure><p class="event-reference-story">'+escape(review.story[i])+'</p>';
+ }
  const story=storyByUrl.get(identity(r.url));
  if(!story)return '';
  const coverCaption=[
@@ -286,7 +320,7 @@ function makeRow(r,i){
  const l=labels[i], c=copy[i], description=[types[r.kind][i],r.publisher].filter(Boolean).join(' · ');
  const dateLabel=r.date?escape(r.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>':escape(l.label);
  const featuredAnchor=r.slug||(curatedAlb.has(identity(r.url))?'reference-album-'+identity(r.url).split(':').at(1):'');
- return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'><a class="public-reference-name" href="'+escape(featuredAnchor?'#'+featuredAnchor:r.url)+'"'+(featuredAnchor?'':' rel="noopener noreferrer" target="_blank"')+'>'+escape(selectedByUrl.get(r.url)?.titles[i]||story?.title||r.title)+'</a><div class="event-reference-meta">'+escape(description)+' · '+dateLabel+'</div>'+(r.credit?'<div class="event-reference-credit">'+escape(c.photo)+': '+escape(r.credit)+'</div>':'')+(selectedByUrl.get(r.url)?.spotlight?'':renderStory(r,i))+'</li>';
+ return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'><a class="public-reference-name" href="'+escape(featuredAnchor?'#'+featuredAnchor:r.url)+'"'+(featuredAnchor?'':' rel="noopener noreferrer" target="_blank"')+'>'+escape(selectedByUrl.get(r.url)?.titles[i]||reviewByUrl.get(r.url)?.titles[i]||story?.title||r.title)+'</a><div class="event-reference-meta">'+escape(description)+' · '+dateLabel+'</div>'+(r.credit?'<div class="event-reference-credit">'+escape(c.photo)+': '+escape(r.credit)+'</div>':'')+(selectedByUrl.get(r.url)?.spotlight?'':renderStory(r,i))+'</li>';
 }
 for(const [i,path] of paths.entries()){
  const file=path.slice(1)+'index.html';
