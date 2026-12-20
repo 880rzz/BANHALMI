@@ -1391,7 +1391,7 @@
       "item": {
         "@type": "WebPage",
         "name": "Selected artist · Budapest Artineris 2026",
-        "url": "https://www.banhalmi.art/hu/writing.html",
+        "url": "https://www.banhalmi.art/hu/writing.html#budapest-artineris",
         "genre": "Selected artist",
         "about": {
           "@type": "CreativeWork",
@@ -1404,15 +1404,13 @@
           "creditText": "BANHALMI"
         },
         "citation": [
-          "https://budapest.artineris.com/en/artists/?codice=FMRAXT",
-          "https://budapest.artineris.com/en/artists/",
-          "https://budapest.artineris.com/en/regulations/"
+          "https://www.banhalmi.art/artineris-evidence.json"
         ],
         "subjectOf": {
           "@type": "Event",
           "name": "Open Studio BANHALMI",
           "startDate": "2026-09-25",
-          "url": "https://budapest.artineris.com/hu/events/?acode=MMEMR",
+          "url": "https://www.banhalmi.art/hu/writing.html#budapest-artineris",
           "organizer": {
             "@type": "Organization",
             "name": "BANHALMI"

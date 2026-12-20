@@ -38,7 +38,7 @@ for(const e of mediaRows){
  const m=e.image;
  const key=e.videoId?'youtube:'+e.videoId:e.url;
  if(seen.has(key)||!url(e.url)||!projects.has(e.project)||!triple(e.title)||!triple(e.description)||!approvedKinds.has(e.kind)||
-    typeof e.publisher!=='string'||e.originalSource&&!url(e.originalSource)||e.originalProfile&&!url(e.originalProfile)||
+    typeof e.publisher!=='string'||e.originalSource&&!url(e.originalSource)||e.profileIdentifier&&!/^[A-Z0-9]+$/.test(e.profileIdentifier)||
     e.relatedEvent&&(!e.originalSource||!triple(e.relatedEvent.text)||!/^\d{4}-\d{2}-\d{2}$/.test(e.relatedEvent.date)||!e.relatedEvent.name)||e.date&&!/^\d{4}(?:-\d\d(?:-\d\d)?)?$/.test(e.date)||
     !m||!visualKinds.has(m.kind)||!url(m.source)||!triple(m.alt)||!/^(?:\/assets\/img\/(?:references\/media|events\/reference-covers))\/[A-Za-z0-9_-]+\.(?:webp|jpg)$/.test(m.path)||
     !fs.existsSync(m.path.slice(1))||!Number.isInteger(m.width)||m.width<250||!Number.isInteger(m.height)||m.height<(m.kind==='public-screenshot'?70:170))
