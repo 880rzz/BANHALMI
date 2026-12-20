@@ -8920,7 +8920,8 @@ html body main.partner-reference-page .wiki-reference-return .btn {
   text-align: start;
   white-space: normal;
 }
-html body main.partner-reference-page .wiki-reference-return:last-child { margin-block: 1rem 0; }
+html body main.partner-reference-page .wiki-reference-return:first-of-type { margin-block-end: 1.2rem; }
+html body main.partner-reference-page .wiki-reference-return:last-child { margin-block: 1.2rem 0; }
 /* Local rails align with card copy. The top-level title keeps its shared editorial gutter. */
 html body main#main.partner-reference-page :is(.event-reference-site-hero,.wiki-portrait-index,#public-reference-catalog)
   :is(h2,h3,h4,.lead):not(.reference-publication-links > h4) {
@@ -9501,4 +9502,57 @@ html body main.partner-reference-page #public-reference-catalog .reference-work-
   line-height: 1.3;
   margin: 0 0 .45rem;
   text-wrap: pretty;
+}
+
+
+/* One archive navigation, with only the selected legacy source collection revealed. */
+html body main.partner-reference-page .reference-supplement > section:not(:target):not(:has(:target)) { display: none; }
+html body main.partner-reference-page .reference-supplement > section:target {
+  scroll-margin-block-start: max(7rem, calc(var(--header-h,64px) + 1rem));
+}
+html body main.partner-reference-page .reference-source-index {
+  max-inline-size: 68rem;
+  inline-size: calc(100% - 2rem);
+  margin-inline: auto;
+  padding: .6rem 1rem .85rem;
+  color: var(--reference-surface-ink);
+}
+html body main.partner-reference-page .reference-source-index ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,13.5rem),1fr));
+  gap: .45rem .8rem;
+}
+html body main.partner-reference-page .reference-source-index a {
+  color: var(--reference-surface-link);
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list [data-member-profile-screenshot] {
+  grid-template-columns: minmax(0,1fr);
+}
+html body main.partner-reference-page #public-reference-catalog .reference-work-list [data-member-profile-screenshot] > figure {
+  inline-size: min(100%,50rem);
+}
+@media (max-width: 720px) {
+  /* Widen only the outer year shell; the card's text inset stays unchanged. */
+  html body main.partner-reference-page #public-reference-catalog .public-reference-group { margin-inline: -.625rem; }
+}
+html body main.partner-reference-page .reference-origin-copy {
+  max-inline-size: 64ch;
+  margin-block: .8rem 0;
+  color: #f5f2ea;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+html body main.partner-reference-page .reference-origin-copy > a {
+  color: #f5e1aa;
+  font-weight: 650;
+}
+html body main.partner-reference-page #peter-magyar-portrait-sources,
+html body main.partner-reference-page #reference-magyar-jelen-20260829,
+html body main.partner-reference-page [data-project-story] {
+  scroll-margin-block-start: max(7rem, calc(var(--header-h,64px) + 1rem));
 }

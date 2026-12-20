@@ -186,7 +186,7 @@ for (const [route, service, eventLink] of pages) {
     await expect(catalog.locator('#wikipedia-azahriah')).toBeFocused();
     await expect(catalog.locator('#project-euforia .project-appearances')).toHaveAttribute('open','');
     await expect(catalog.locator('#wikipedia-azahriah time[datetime="2026-04-10"]')).toBeVisible();
-    await expect(catalog.locator('#wikipedia-magyar time[datetime="2026-03-15"]')).toBeVisible();
+    await expect(catalog.locator('#wikipedia-magyar > div > .event-reference-meta time[datetime="2026-03-15"]')).toBeVisible();
     const vienna=catalog.locator('#public-reference-2026 .reference-work-list > li').filter({has:page.locator('a[href*="becsi-magyar-latogatas-a-protokollon-tul"]')});
     await expect(vienna).toHaveCount(1);
     const wreath=catalog.locator('article#published-vienna-1956-wreath-laying');
@@ -209,6 +209,65 @@ for (const [route, service, eventLink] of pages) {
     await page.goto(route+'#wikipedia-uses');
     await expect(page.locator('#wikipedia-uses li')).toHaveCount(6);
     await expect(catalog).toBeHidden();
+  });
+  test(`source index and original portrait evidence stay distinct: ${route}`,async({page})=>{
+    await page.setViewportSize({width:390,height:900});
+    await page.goto(route,{waitUntil:'domcontentloaded'});
+    const nar=page.locator('#reference-source-archive');
+    await expect(nar.locator('details')).toHaveCount(0);
+    await nar.locator(':scope > summary').click();
+    await expect(nar.locator('nav a')).toHaveCount(6);
+    await expect(nar.locator('[data-service-evidence="event-registry"]')).toBeHidden();
+    await nar.locator('a[href="#curated-event-albums"]').click();
+    await expect(nar.locator('#curated-event-albums')).toBeVisible();
+    await expect(nar.locator('#historical-film-archive')).toBeHidden();
+    await page.goto(route,{waitUntil:'domcontentloaded'});
+    await page.locator('#public-reference-catalog select').selectOption('2025');
+    const origin=page.locator('.reference-origin-copy a');
+    await expect(origin).toHaveAttribute('href','#peter-magyar-portrait-sources');
+    await expect(origin).not.toContainText(/Magyar/);
+    await origin.click();
+    await expect(page.locator('#public-reference-2026')).toHaveAttribute('open','');
+    await expect(page.locator('#peter-magyar-portrait-sources')).toBeFocused();
+    const note=page.locator('#peter-magyar-portrait-sources');
+    await expect(note.locator('img[src*="peter-magyar-commons-reference"]')).toBeVisible();
+    await note.locator('details.reference-publication-links > summary').click();
+    const derivative=note.locator('#reference-magyar-jelen-20260829');
+    await expect(derivative.locator('time[datetime="2026-08-29"]')).toBeVisible();
+    await expect(derivative.locator('time[datetime="2026-03-15"]')).toBeVisible();
+    await expect(derivative.locator('img')).toHaveAttribute('src','/assets/img/references/media/magyar-jelen-portrait-20260829.webp');
+    await expect(derivative.locator('a[rel="license"]')).toHaveAttribute('href','https://creativecommons.org/licenses/by-sa/4.0/');
+    await expect(page.locator('#public-reference-2026 .reference-work-list > li > article > .reference-media-text > h3 a[href*="magyarjelen.hu"]')).toHaveCount(0);
+    const visit=page.locator('li.public-reference-row').filter({has:page.locator('#story-peter-magyar-official-vienna-visit-2026')});
+    await visit.locator('.reference-related-links > summary').click();
+    const anita=visit.locator('.reference-related-links li').filter({has:page.locator('a[href*="magyarek-nekifutnak-a-vilagnak"]')});
+    await expect(anita.locator('img')).toHaveAttribute('src','/assets/img/events/reference-covers/becsi-naplo-anita-orban-vienna-20260521.webp');
+    await expect(anita.locator('a[href="#peter-magyar-portrait-sources"]')).toBeVisible();
+    const membership=page.locator('[data-member-profile-screenshot]');
+    await expect(membership.locator('img')).toHaveAttribute('width','1302');
+    await expect(membership.locator('figure a[href="https://mfvsz.com/hu/tagsag/uj-tagok/825"]')).toBeVisible();
+    await page.goto(route+'#wikipedia-uses',{waitUntil:'domcontentloaded'});
+    for(const width of [375,390,1440]){
+      await page.setViewportSize({width,height:900});
+      const geometry=await page.locator('#wikipedia-uses').evaluate(el=>{
+        const nav=el.querySelector('nav'), first=el.querySelector('li'), last=el.querySelector('li:last-child'), repeat=el.querySelector('nav:last-child');
+        return [first.getBoundingClientRect().top-nav.getBoundingClientRect().bottom,repeat.getBoundingClientRect().top-last.getBoundingClientRect().bottom,document.documentElement.scrollWidth];
+      });
+      expect(geometry[0]).toBeGreaterThanOrEqual(16);
+      expect(geometry[1]).toBeGreaterThanOrEqual(16);
+      expect(geometry[2]).toBe(width);
+    }
+    await page.goto(route,{waitUntil:'domcontentloaded'});
+    for(const width of [375,390,430,768,1024,1280,1440]){
+      await page.setViewportSize({width,height:900});
+      const geometry=await page.locator('#public-reference-2026').evaluate(el=>{
+        const card=el.querySelector('.reference-work-list > li');
+        return [el.getBoundingClientRect().left,parseFloat(getComputedStyle(card).paddingInlineStart),document.documentElement.scrollWidth];
+      });
+      if(width<=430)expect(geometry[0]).toBeLessThanOrEqual(15);
+      expect(geometry[1]).toBeGreaterThanOrEqual(14);
+      expect(geometry[2]).toBe(width);
+    }
   });
   test(`event service links to the unified archive: ${service}`,async({page})=>{
     await page.goto(service);

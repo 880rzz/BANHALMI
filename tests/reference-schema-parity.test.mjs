@@ -49,6 +49,18 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
  assert.equal(ebredes.filter(x=>x.isBasedOn.startsWith('https://she.life.hu/')).length,4);
  assert.equal(ebredes.find(x=>x.isBasedOn.includes('veol.hu')).datePublished,'2018-03-08');
  assert.equal(find('project-euforia').hasPart.find(x=>x['@id'].endsWith('#wikipedia-azahriah')).image.dateCreated,'2026-04-10');
+ const portrait=find('project-euforia').hasPart.find(x=>x['@id'].endsWith('#wikipedia-magyar'));
+ const derivative=portrait.subjectOf.find(x=>x.isBasedOn==='https://magyarjelen.hu/velemeny/33151-tiszavirag-eletu-lesz-a-tisza');
+ anchor(getId(derivative.url));
+ assert.equal(derivative.datePublished,'2026-08-29');
+ assert.equal(derivative.image.dateCreated,'2026-03-15');
+ assert.equal(derivative.image.license,'https://creativecommons.org/licenses/by-sa/4.0/');
+ assert.equal(derivative.image.copyrightHolder.name,'Bánhalmi Norbert');
+ assert.equal(derivative.image.width,1280);
+ assert.equal(derivative.image.height,720);
+ assert.equal(derivative.image.isBasedOn[0],'https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg');
+ assert.match(html,/<article class="reference-media-row" data-member-profile-screenshot[^>]*><figure><img src="\/assets\/img\/references\/media\/mfvsz-member-profile-20261220.webp" width="1302" height="465"/);
+
 
  const wiki=find('wikipedia-uses');
  assert.equal(wiki.numberOfItems,6);

@@ -201,6 +201,16 @@ for(const m of mediaRows){
  mediaByIdentity.set(key,m);
 }
 const mediaEntry=x=>mediaByIdentity.get(identity(x.url));
+const portraitDerivatives=mediaRows.filter(m=>m.image.derivedFrom);
+for(const m of portraitDerivatives){
+ const im=m.image;
+ if(m.project!=='euforia'||m.kind!=='report'||m.dateKind!=='publication'||!/^\d{4}-\d{2}-\d{2}$/.test(m.date)||
+    im.kind!=='publication-photo'||im.derivedFrom!=='https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg'||
+    im.captureDate!=='2026-03-15'||im.license!=='https://creativecommons.org/licenses/by-sa/4.0/'||
+    !normalize(im.source)||new URL(m.url).host!==new URL(im.source).host)throw Error('Missing exact portrait derivative provenance '+m.url);
+}
+const derivativeFor=url=>portraitDerivatives.find(x=>x.url===url);
+
 const items=[...rows.values()].filter(x=>x.slug||!claimed.has(identity(x.url))).sort((a,b)=>
   (b.date||'').localeCompare(a.date||'')||a.title.localeCompare(b.title,'en')||a.url.localeCompare(b.url));
 const selectedByUrl=new Map(selectedReferences.map(r=>[r.url,r]));
@@ -270,7 +280,7 @@ const json={
  itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,item:{
   '@type':x.kind==='video'?'CreativeWork':x.kind==='portfolio'?'CreativeWork':x.kind==='authority'?'WebPage':'CreativeWork',
   name:mediaEntry(x)?.title[0]||reviewByUrl.get(x.url)?.titles[0]||x.title,url:x.url,genre:mediaEntry(x)?mediumLabels[mediaEntry(x).kind][0]:types[reviewByUrl.get(x.url)?.photo.scope==='embedded'?'press':x.kind][0],
-  ...(mediaEntry(x)?{about:{'@type':'CreativeWork',name:projects.get(mediaEntry(x).project).name[0]},...(exactMediaImage(mediaEntry(x))?{image:{'@type':'ImageObject',contentUrl:base+mediaEntry(x).image.path,isBasedOn:mediaEntry(x).image.source,...(mediaEntry(x).image.credit?{creditText:mediaEntry(x).image.credit}:{}),...(mediaEntry(x).image.license?{license:mediaEntry(x).image.license}:{})}}:{}),...(mediaEntry(x).dateKind==='upload'?{uploadDate:mediaEntry(x).date}:{}),...(mediaEntry(x).related?{citation:mediaEntry(x).related}:{}),...(mediaEntry(x).relatedEvent?{subjectOf:{'@type':'Event',name:mediaEntry(x).relatedEvent.name,startDate:mediaEntry(x).relatedEvent.date,url:mediaEntry(x).url,organizer:{'@type':'Organization',name:'BANHALMI'},location:{'@type':'Place',name:'Studio BANHALMI, Budapest'}}}:{})}:{}),
+  ...(mediaEntry(x)?{about:{'@type':'CreativeWork',name:projects.get(mediaEntry(x).project).name[0]},...(exactMediaImage(mediaEntry(x))?{image:{'@type':'ImageObject',contentUrl:base+mediaEntry(x).image.path,isBasedOn:mediaEntry(x).image.source,...(mediaEntry(x).image.credit?{creditText:mediaEntry(x).image.credit}:{}),...(mediaEntry(x).image.license?{license:mediaEntry(x).image.license}:{}),...(derivativeFor(x.url)?{isBasedOn:[mediaEntry(x).image.derivedFrom,mediaEntry(x).image.source],dateCreated:mediaEntry(x).image.captureDate,copyrightHolder:{'@type':'Person',name:'Bánhalmi Norbert'}}:{})}}:{}),...(mediaEntry(x).dateKind==='upload'?{uploadDate:mediaEntry(x).date}:{}),...(mediaEntry(x).related?{citation:mediaEntry(x).related}:{}),...(mediaEntry(x).relatedEvent?{subjectOf:{'@type':'Event',name:mediaEntry(x).relatedEvent.name,startDate:mediaEntry(x).relatedEvent.date,url:mediaEntry(x).url,organizer:{'@type':'Organization',name:'BANHALMI'},location:{'@type':'Place',name:'Studio BANHALMI, Budapest'}}}:{})}:{}),
   ...(x.publisher?{publisher:{'@type':'Organization',name:mediaEntry(x)?.project==='artineris'?'BANHALMI ART':x.publisher}}:{}),
   ...(x.date?{[x.dateKind==='event'||mediaEntry(x)?.dateKind==='edition'?'temporalCoverage':'datePublished']:x.date}:{}),
   ...(x.credit?{creditText:x.credit}:{}),
@@ -297,6 +307,11 @@ const copy=[
  {headline:'Fotós referenciák és médiamegjelenések', description:'Partnereink eredeti posztjai, sajtómegjelenések, interjúk és fotóarchívumok a BANHALMI Photography munkáiról. Elsősorban Bécsből, valamint Budapestről és más helyszínekről.', photo:'Fotós kredit', highlights:'Ugrás a kiemelt történethez'},
 ];
 const escape=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const archiveNavigation=[
+ [['#curated-event-albums','Photo albums by topic'],['#historical-film-archive','Film playlists'],['#vienna-diplomatic-references','Diplomatic archive: Vienna'],['#budapest-institutional-references','Institutional archive: Budapest'],['#vienna-cultural-references','Cultural archive: Vienna'],['#other-credited-publications','Other credited publications']],
+ [['#curated-event-albums','Fotoalben nach Themen'],['#historical-film-archive','Film-Playlists'],['#vienna-diplomatic-references','Diplomatisches Archiv: Wien'],['#budapest-institutional-references','Institutionelles Archiv: Budapest'],['#vienna-cultural-references','Kulturarchiv: Wien'],['#other-credited-publications','Weitere Veröffentlichungen mit Bildnachweis']],
+ [['#curated-event-albums','Fotóalbumok témák szerint'],['#historical-film-archive','Filmes lejátszási listák'],['#vienna-diplomatic-references','Bécsi diplomáciai archívum'],['#budapest-institutional-references','Budapesti intézményi archívum'],['#vienna-cultural-references','Bécsi kulturális archívum'],['#other-credited-publications','További kredites megjelenések']]
+];
 const marker='<!-- BEGIN generated public reference catalog -->';
 const end='<!-- END generated public reference catalog -->';
 const localeDate=(d,lang)=>new Intl.DateTimeFormat(lang,{timeZone:'UTC',year:'numeric',...(d.length>=7?{month:'short'}:{}),...(d.length===10?{day:'numeric'}:{})}).format(new Date((d.length===4?d+'-01-01':d.length===7?d+'-01':d)+'T00:00:00Z'));
@@ -371,6 +386,17 @@ function renderNemanjaSources(r,i){
  const more=['Other publications and links','Weitere Veröffentlichungen und Links','További megjelenések és linkek'][i];
  return '<li class="public-reference-row" data-reference-date="'+r.date+'"><article class="reference-media-row" id="nemanja-lazendic-references" aria-labelledby="nemanja-references-title"><figure><img src="'+nemanjaForbes.image+'" width="764" height="501" loading="lazy" decoding="async" alt="Nemanja Lazendić · Forbes Srbija"><figcaption>'+escape(caption)+' · '+escape(copy[i].photo)+': BANHALMI Photography · '+externalMedia(nemanjaForbes.source,['Published image','Veröffentlichtes Foto','A megjelent fotó'][i])+'</figcaption></figure><div class="reference-media-text"><h3 class="reference-card-title" id="nemanja-references-title">'+escape(h)+'</h3><time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time><p>'+escape(intro)+'</p><p class="reference-primary-publication">'+externalMedia(r.url,['Original Forbes article','Originalbeitrag bei Forbes','Eredeti Forbes-cikk'][i])+' · '+externalMedia(social[0][1],ownLinkedIn)+'</p><details class="reference-publication-links"><summary>'+escape(more)+'</summary>'+list([...articles,...social.slice(1).filter(([,url])=>!url.includes('7511696380088700929'))])+'<p><a href="#published-amcham-empowerus-launch">'+escape(relatedEvent)+'</a></p></details></div></article></li>';
 }
+function derivativeImage(m,i){
+ const im=m.image;
+ return {'@type':'ImageObject',contentUrl:base+im.path,isBasedOn:[im.derivedFrom,im.source],creditText:im.credit,
+  license:im.license,caption:im.caption[i],width:im.width,height:im.height,dateCreated:im.captureDate,
+  creator:{'@type':'Person',name:'Bánhalmi Norbert'},copyrightHolder:{'@type':'Person',name:'Bánhalmi Norbert'}};
+}
+function portraitDate(i,d){return '<time datetime="'+d+'">'+escape(localeDate(d,languages[i]))+'</time>';}
+function derivativeMark(m,i){
+ const im=m.image;
+ return '<p>'+escape(m.description[i])+'</p><figure class="event-reference-story-figure"><img src="'+escape(im.path)+'" width="'+im.width+'" height="'+im.height+'" loading="lazy" decoding="async" alt="'+escape(im.alt[i])+'"><figcaption>'+escape(im.caption[i])+' '+escape(['Photographed','Aufgenommen','Készült'][i])+': '+portraitDate(i,im.captureDate)+' · '+escape(im.credit)+' · '+externalMedia(m.url,['Original article and credit','Originalbeitrag und Bildnachweis','Eredeti cikk és képkredit'][i])+' · '+externalMedia(im.source,['Published image file','Veröffentlichte Bilddatei','A megjelent képfájl'][i])+' · '+externalMedia(im.derivedFrom,'Wikimedia Commons')+' · <a href="'+escape(im.license)+'" rel="license">CC BY-SA 4.0</a></figcaption></figure>';
+}
 function renderPortraitSources(i){
  const canon='https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg';
  const artist=read('peter-magyar-circulation-evidence.json');
@@ -412,13 +438,17 @@ function renderPortraitSources(i){
   put(uncertain,'https://www.facebook.com/photo.php?fbid='+id,strings.fbPhoto+' '+(j+1));
  put(uncertain,artist.pendingPublicSocialEvidence?.sourceUrl,strings.fbShare);
  const external=(u,t)=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(t)+'</a>';
- const list=records=>'<ul>'+records.map(x=>'<li>'+external(x.url,x.title)+(x.published?' <span class="reference-source-date">'+escape(labels[i].publicDate)+': <time datetime="'+x.published+'">'+escape(localeDate(x.published,languages[i]))+'</time></span>':'')+(x.note?' <small>'+escape(x.note)+'</small>':'')+'</li>').join('')+'</ul>';
+ const list=records=>'<ul>'+records.map(x=>{
+ const derived=derivativeFor(x.url);
+ return '<li'+(derived?' id="reference-magyar-jelen-20260829"':'')+'>'+external(x.url,x.title)+(x.published?' <span class="reference-source-date">'+escape(labels[i].publicDate)+': <time datetime="'+x.published+'">'+escape(localeDate(x.published,languages[i]))+'</time></span>':'')+(x.note?' <small>'+escape(x.note)+'</small>':'')+(derived?derivativeMark(derived,i):'')+'</li>';}).join('')+'</ul>';
  const imgAlt=['Portrait of Péter Magyar at Heroes’ Square in Budapest','Porträt von Péter Magyar auf dem Budapester Heldenplatz','Magyar Péter portréja a budapesti Hősök terén'][i];
  const appearances=['Publication links','Links zu Veröffentlichungen','Megjelenési linkek'][i];
  const wikipedia=['Documented Wikipedia appearances','Belegte Wikipedia-Veröffentlichungen','Igazolt Wikipédia-megjelenések'][i];
  const wikiLinks=wikiPublicationLinks(portraitArchive,i);
+ press.sort((a,b)=>(b.published||'').localeCompare(a.published||''));
+ const separateVisit=['Separate case: the Vienna visit (21 May)','Separater Fall: der Wien-Besuch (21. Mai)','Külön esemény: a bécsi látogatás (május 21.)'][i];
  return '<section class="section event-publication-section portrait-source-guide" id="peter-magyar-portrait-sources" aria-labelledby="peter-magyar-sources-title"><div class="reference-portrait-inner"><h4 id="peter-magyar-sources-title">'+escape(strings.title)+'</h4><p>'+escape(strings.intro)+'</p><figure class="event-reference-story-figure"><img src="/assets/img/events/reference-covers/peter-magyar-commons-reference.webp" width="640" height="853" loading="lazy" decoding="async" alt="'+escape(imgAlt)+'"><figcaption>'+escape(strings.credit)+' '+external(canon,strings.original+' · Wikimedia Commons')+' · '+external('https://commons.wikimedia.org/wiki/File:Peter-Magyar-Budapest-15-03-2026.jpg',['Wider frame','Weiterer Ausschnitt','Tágabb képkivágás'][i])+' · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></figcaption></figure>'+
- '<p class="reference-primary-publication">'+external(ownFacebook,ownFacebookLabel)+'</p><details class="reference-publication-links"><summary>'+escape(appearances)+'</summary><h4>'+escape(wikipedia)+'</h4>'+list(wikiLinks)+'<h4>'+escape(strings.own)+'</h4>'+list(own)+'<p class="portrait-source-caution">'+escape(strings.pending)+':</p>'+list(uncertain)+'<h4>'+escape(strings.press)+'</h4>'+list(press)+'<h4>'+escape(strings.other)+'</h4>'+list(other)+'</details></div></section>';
+ '<p class="reference-primary-publication">'+external(ownFacebook,ownFacebookLabel)+'</p><details class="reference-publication-links"><summary>'+escape(appearances)+'</summary><h4>'+escape(wikipedia)+'</h4>'+list(wikiLinks)+'<h4>'+escape(strings.own)+'</h4>'+list(own)+'<p class="portrait-source-caution">'+escape(strings.pending)+':</p>'+list(uncertain)+'<h4>'+escape(strings.press)+'</h4>'+list(press)+'<h4>'+escape(strings.other)+'</h4>'+list(other)+'</details><p class="reference-case-link"><a href="#story-peter-magyar-official-vienna-visit-2026">'+escape(separateVisit)+'</a></p></div></section>';
 }
 const emphasisByReference=new Map([
  ['flickr-album:72177720337226963',[
@@ -467,9 +497,9 @@ function renderStory(r,i){
 const externalMedia=(u,t)=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(t)+'</a>';
 const mediaRefs=['Media appearances','Medienauftritte','Médiamegjelenések'];
 const archiveCopy=[
- {title:'All references',extra:'Source collections and album index',intro:'Photographic work, media coverage and documented Wikipedia uses in one timeline. Open a year to explore.'},
- {title:'Alle Referenzen',extra:'Quellensammlungen und Fotoalben',intro:'Fotografische Arbeiten, Medienberichte und belegte Wikipedia-Nutzungen in einer Chronik. Öffnen Sie das gewünschte Jahr.'},
- {title:'Összes referencia',extra:'Forrásgyűjtemények és fotóalbumok',intro:'Fotós munkák, sajtómegjelenések és Wikipédia-felhasználások egyetlen időrendben. Nyisd meg a keresett évet.'}
+ {title:'All references',extra:'Archive links and photo collections',intro:'Photographic work, media coverage and documented Wikipedia uses in one timeline. Open a year to explore.'},
+ {title:'Alle Referenzen',extra:'Archivlinks und Fotosammlungen',intro:'Fotografische Arbeiten, Medienberichte und belegte Wikipedia-Nutzungen in einer Chronik. Öffnen Sie das gewünschte Jahr.'},
+ {title:'Összes referencia',extra:'Archív linkek és fotógyűjtemények',intro:'Fotós munkák, sajtómegjelenések és Wikipédia-felhasználások egyetlen időrendben. Nyisd meg a keresett évet.'}
 ];
 const publicEventRows=featured.map(x=>({...x,source:ext.records.find(r=>r.id===x.evidence)}));
 function makeMediaRow(r,i,m){
@@ -479,8 +509,11 @@ function makeMediaRow(r,i,m){
  const sourceLabel=m.profileIdentifier?['Documented programme and profile record','Dokumentiertes Programm und Profilnachweis','Dokumentált program- és profiladatok'][i]:['Publisher or event source','Verlag oder Veranstalter','A kiadó vagy szervező forrása'][i];
  const extras=[...(m.related||[]).map((u,n)=>externalMedia(u,m.relatedLabels?.[n]?.[i]||sourceLabel)),...artLinks(projects.get(m.project),i).map(a=>externalMedia(a.url,a.title))].join(' ');
  const event=m.relatedEvent?'<h4>'+escape(m.relatedEvent.name)+'</h4><p><time datetime="'+m.relatedEvent.date+'">'+escape(localeDate(m.relatedEvent.date,languages[i]))+'</time> · '+escape(m.relatedEvent.text[i])+'</p>':'';
- const image=exactMediaImage(m)?'<figure><img src="'+escape(im.path)+'" width="'+im.width+'" height="'+im.height+'" loading="lazy" decoding="async" alt="'+escape(im.alt[i])+'"><figcaption>'+externalMedia(im.source,visualLabels[im.kind][i])+(im.credit?' · '+escape(im.credit):'')+(im.license?' · '+externalMedia(im.license,'CC BY-SA 4.0')+' · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'')+'</figcaption></figure>':' ';
- return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+ '>'+'<article class="reference-media-row" data-media-project="'+escape(m.project)+'">'+image+'<div class="reference-media-text"><h3 class="reference-card-title"><a class="public-reference-name" href="'+escape(localizedUrl)+'" target="_blank" rel="noopener noreferrer">'+escape(m.title[i])+'</a></h3><div class="event-reference-meta">'+escape(mediumLabels[m.kind][i]+' · '+m.publisher)+' · '+dateline+'</div><p>'+escape(m.description[i])+'</p>'+(m.credit?'<div class="event-reference-credit">'+escape(copy[i].photo)+': '+escape(m.credit)+'</div>':'')+(extras?'<p class="event-reference-sources">'+extras+'</p>':'')+event+'</div></article></li>';
+ const officialProfile=m.kind==='membership'&&im.kind==='public-screenshot'&&im.captureDate&&im.caption;
+ const sourceCaption=officialProfile?externalMedia(im.source,im.caption[i])+' · '+escape(['Captured','Aufgenommen','Készült'][i])+': '+portraitDate(i,im.captureDate)+' · '+externalMedia(im.path,['View the full screenshot','Screenshot in voller Größe','A teljes képernyőkép megnyitása'][i]):
+  externalMedia(im.source,visualLabels[im.kind][i])+(im.credit?' · '+escape(im.credit):'')+(im.license?' · '+externalMedia(im.license,'CC BY-SA 4.0')+' · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'');
+ const image=exactMediaImage(m)?'<figure><img src="'+escape(im.path)+'" width="'+im.width+'" height="'+im.height+'" loading="lazy" decoding="async" alt="'+escape(im.alt[i])+'"><figcaption>'+sourceCaption+'</figcaption></figure>':' ';
+ return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+ '>'+'<article class="reference-media-row"'+(officialProfile?' data-member-profile-screenshot':'')+' data-media-project="'+escape(m.project)+'">'+image+'<div class="reference-media-text"><h3 class="reference-card-title"><a class="public-reference-name" href="'+escape(localizedUrl)+'" target="_blank" rel="noopener noreferrer">'+escape(m.title[i])+'</a></h3><div class="event-reference-meta">'+escape(mediumLabels[m.kind][i]+' · '+m.publisher)+' · '+dateline+'</div><p>'+escape(m.description[i])+'</p>'+(m.credit?'<div class="event-reference-credit">'+escape(copy[i].photo)+': '+escape(m.credit)+'</div>':'')+(extras?'<p class="event-reference-sources">'+extras+'</p>':'')+event+'</div></article></li>';
 }
 // These are explicitly matched events or the same recorded publication, not
 // title similarity: similarly named 1956 commemorations remain separate.
@@ -505,6 +538,7 @@ const portraitSourceLinks=()=>new Set([
  ...read('media-usage.json').dataFeedElement
 ].map(v=>(v.item||v).url).map(normalize).filter(Boolean).map(identity));
 const portraitSources=portraitSourceLinks();
+for(const m of portraitDerivatives)portraitSources.add(identity(m.url));
 // Do not absorb unrelated coverage of the official Vienna visit or the ART exhibition.
 for(const url of [
  'https://www.becsinaplo.at/post/becsi-magyar-latogatas-a-protokollon-tul',
@@ -604,7 +638,13 @@ function archiveRow(r,i,illustrated){
   const title=mediaEntry(src)?.title[i]||reviewByUrl.get(src.url)?.titles[i]||src.title;
   const sourceDateLabel=mediaEntry(src)?.dateKind==='upload'?['Uploaded','Hochgeladen','Feltöltve'][i]:src.dateKind==='event'?labels[i].eventDate:labels[i].publicDate;
   const illustratedSource=group.illustrated?.includes(src.url)?renderStory(src,i):'';
-  detail.push('<li>'+externalMedia(src.url,title+' · '+lookup(src.url))+(src.date?' <span class="reference-source-date">'+escape(sourceDateLabel)+': <time datetime="'+src.date+'">'+escape(localeDate(src.date,languages[i]))+'</time></span>':'')+illustratedSource+'</li>');
+  const isAnita=identity(src.url)==='becsinaplo.at/post/magyarek-nekifutnak-a-vilagnak';
+  const separatePortrait=isAnita?'<p class="reference-case-link"><a href="#peter-magyar-portrait-sources">'+escape([
+    'Separate case: Péter Magyar’s portrait at Heroes’ Square (15 March)',
+    'Separater Fall: Porträt von Péter Magyar auf dem Heldenplatz (15. März)',
+    'Külön eset: Magyar Péter portréja a Hősök terén (március 15.)'
+   ][i])+'</a></p>':'';
+  detail.push('<li>'+externalMedia(src.url,title+' · '+lookup(src.url))+(src.date?' <span class="reference-source-date">'+escape(sourceDateLabel)+': <time datetime="'+src.date+'">'+escape(localeDate(src.date,languages[i]))+'</time></span>':'')+illustratedSource+separatePortrait+'</li>');
  }
  if(group.album&&!originalLinks.has(identity(group.album)))
   detail.push('<li>'+externalMedia(group.album,eventMeta[i].album)+'</li>');
@@ -713,7 +753,9 @@ function referenceGraph(path,i,years,undated){
      const r=s.record, person={'@type':'Person',name:r.name[i]};
      const capture={'@type':'ImageObject',url:r.source,license:r.photoLicense,uploadDate:r.uploadDate,
       creator:photographer(r.credits),copyrightHolder:photographer(r.credits),about:person,...(s.capture?{dateCreated:s.capture}:{})};
-     return {...part('CreativeWork',s.id,r.name[i]),about:person,image:capture,isBasedOn:[r.source,...wikiPublicationLinks(r,i).map(a=>a.url)]};
+     return {...part('CreativeWork',s.id,r.name[i]),about:person,image:capture,isBasedOn:[r.source,...wikiPublicationLinks(r,i).map(a=>a.url)],
+      ...(r.id==='magyar'?{subjectOf:portraitDerivatives.map(m=>({...part('Article','reference-magyar-jelen-20260829',m.title[i]),
+       datePublished:m.date,publisher:organization(m.publisher),description:m.description[i],isBasedOn:m.url,image:derivativeImage(m,i)}))}:{})};
     }
     case 'film':{
      const v=s.film.video, source='https://www.youtube.com/watch?v='+v.id;
@@ -899,10 +941,18 @@ for(const [i,path] of paths.entries()){
  const menuLabel=['Reference menu','Referenzmenü','Referenciamenü'][i];
  const topicCopy='<p class="reference-topic-copy">'+escape(topicLead)+': '+topics.map(t=>'<strong>'+escape(t)+'</strong>').join(' · ')+'</p>';
  const referenceJump='<nav class="reference-menu" id="reference-menu" aria-label="'+escape(menuLabel)+'"><a class="btn btn-link" href="#public-reference-catalog">'+escape(f.title)+'</a><a class="btn btn-link" href="#wikipedia-uses">'+escape(wikiPortraitTitle[i])+'</a></nav>';
+ const origin=[
+  ['Our photographs had appeared in many places before, but we had not kept a systematic record. That changed in 2026. ', 'One of our photographs', ' made its way into the international press. It prompted us to bring earlier and newer publications together in one archive.'],
+  ['Unsere Fotos wurden schon früher an vielen Stellen veröffentlicht. Wir hatten diese Veröffentlichungen nur nicht systematisch gesammelt. Das änderte sich 2026. ', 'Eines unserer Fotos', ' ging durch die internationale Presse. Das gab den Anstoß, frühere und neue Veröffentlichungen an einem Ort zu sammeln.'],
+  ['Korábban is sok helyen megjelentek a képeink, csak nem gyűjtöttük rendszeresen a megjelenéseket. Ez 2026-ban változott meg. Az ', 'egyik képünk', ' bejárta a világsajtót. Ez adta a lendületet ahhoz, hogy a korábbi és az új megjelenéseket egy helyen gyűjtsük össze.']
+ ][i];
+ const originCopy='<p class="reference-origin-copy">'+escape(origin[0])+'<a href="#peter-magyar-portrait-sources">'+escape(origin[1])+'</a>'+escape(origin[2])+'</p>';
  const hero=src.match(/<section[^>]*event-reference-site-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
  if(hero){
   const revised=hero
    .replace(/<p class="reference-topic-copy">[\s\S]*?<\/p>/g,'')
+   .replace(/<p class="reference-origin-copy">[\s\S]*?<\/p>/g,'')
+   .replace(/(<p class="lead">[\s\S]*?<\/p>)/,(_,lead)=>lead+originCopy)
    .replace(/<nav class="reference-menu"[^>]*>[\s\S]*?<\/nav>/g,'')
    .replace(/<a\b[^>]*href="(?:\/(?:event-photography|de-at\/eventfotografie|hu\/rendezvenyfotozas)\/|#(?:public-reference-catalog|wikipedia-uses))"[^>]*>[^<]*<\/a>/g,'')
    .replace(/<\/div>\s*<\/section>$/,topicCopy+referenceJump+'</div></section>');
@@ -923,9 +973,20 @@ for(const [i,path] of paths.entries()){
  }
  const extrasStart='<!-- BEGIN supplementary reference sources -->';
  const currentOpen=src.indexOf(extrasStart);
- const intro='<details class="reference-supplement section event-publication-section"><summary>'+escape(f.extra)+'</summary>';
+ const how=['These are shortcuts to the original collections and source lists, not additional projects.',
+  'Hier finden Sie die Originalsammlungen und Quellenlisten, keine weiteren Projekte.',
+  'Ezek az eredeti gyűjteményekhez és forráslistákhoz vezetnek, nem további projektek.'][i];
+ const quickNav='<nav class="reference-source-index" aria-label="'+escape(f.extra)+'"><p>'+escape(how)+'</p><ul>'+
+  archiveNavigation[i].map(([href,name])=>'<li><a href="'+href+'">'+escape(name)+'</a></li>').join('')+'</ul></nav>';
+ const intro='<details class="reference-supplement section event-publication-section" id="reference-source-archive"><summary>'+escape(f.extra)+'</summary>'+quickNav;
  if(currentOpen>=0)src=src.slice(0,currentOpen)+src.slice(src.indexOf('</summary>',currentOpen)+10);
  src=src.trimEnd().replace(/<!-- END supplementary reference sources -->\s*<\/details>\s*/,'');
+ src=src.replace(/<nav class="reference-source-index"[^>]*>[\s\S]*?<\/nav>\s*/,'');
+ const nestedArchive=/<details class="event-reading-fold" data-event-disclosure="references"[^>]*><summary>[^<]+<\/summary><div class="event-reading-fold__body">/;
+ if(nestedArchive.test(src)){
+  src=src.replace(nestedArchive,'').replace(/<\/section><\/div><\/details><!-- BEGIN historical film archive -->/,'</section><!-- BEGIN historical film archive -->');
+ }
+ src=src.replace(new RegExp(extrasStart+'\\s+(?=<section class="section-band service-evidence-ssr" data-service-evidence="event-registry")'),extrasStart);
  if(!src.includes(eventStart)||!src.includes(eventEnd))throw Error('Missing publication timeline: '+file);
  src=src.replace(eventEnd,eventEnd+'\n'+html+'\n'+extrasStart+intro);
  src=src.replace('</main>','<!-- END supplementary reference sources --></details>\n</main>');

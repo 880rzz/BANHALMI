@@ -1219,6 +1219,45 @@
     "dateKind": "publication"
   },
   {
+    "url": "https://magyarjelen.hu/velemeny/33151-tiszavirag-eletu-lesz-a-tisza",
+    "title": [
+      "Tiszavirág-életű lesz a Tisza?",
+      "Tiszavirág-életű lesz a Tisza?",
+      "Tiszavirág-életű lesz a Tisza?"
+    ],
+    "description": [
+      "Magyar Jelen’s opinion article republished a landscape adaptation of the EUFÓRIA portrait. The article credited Bánhalmi Norbert and Wikimedia Commons under CC BY-SA 4.0.",
+      "Der Meinungsbeitrag von Magyar Jelen verwendete eine Querformatfassung des EUFÓRIA-Porträts. Die Redaktion nannte Bánhalmi Norbert und Wikimedia Commons unter CC BY-SA 4.0.",
+      "A Magyar Jelen véleménycikke az EUFÓRIA-portré fekvő formátumú átdolgozását közölte. A kiadó Bánhalmi Norbertet és a Wikimedia Commonst tüntette fel, CC BY-SA 4.0 licenccel."
+    ],
+    "publisher": "Magyar Jelen",
+    "date": "2026-08-29",
+    "kind": "report",
+    "project": "euforia",
+    "image": {
+      "path": "/assets/img/references/media/magyar-jelen-portrait-20260829.webp",
+      "width": 1280,
+      "height": 720,
+      "kind": "publication-photo",
+      "source": "https://magyarjelen.hu/uploads/gallery/2026/08/photo-2026-08-29-08-47-28-455317879860853077-675017879868721605.webp",
+      "credit": "Bánhalmi Norbert / Wikimedia Commons",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "captureDate": "2026-03-15",
+      "derivedFrom": "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg",
+      "alt": [
+        "Péter Magyar at Heroes’ Square, the landscape adaptation published by Magyar Jelen",
+        "Péter Magyar auf dem Heldenplatz, die von Magyar Jelen veröffentlichte Querformatfassung",
+        "Magyar Péter a Hősök terén, a Magyar Jelen által közölt fekvő változat"
+      ],
+      "caption": [
+        "Landscape adaptation as published by Magyar Jelen. The site has not edited this publication image.",
+        "Querformatfassung wie von Magyar Jelen veröffentlicht. Dieses Veröffentlichungsbild wurde hier nicht bearbeitet.",
+        "A Magyar Jelen által közölt fekvő átdolgozás. A megjelent képen itt nem változtattunk."
+      ]
+    },
+    "dateKind": "publication"
+  },
+  {
     "url": "https://www.vipach.at/eletemkepe",
     "title": [
       "Életem képe",
@@ -1579,15 +1618,21 @@
     "kind": "membership",
     "project": "memberships",
     "image": {
-      "path": "/assets/img/references/media/mfvsz-membership-source.webp",
-      "width": 840,
-      "height": 75,
+      "path": "/assets/img/references/media/mfvsz-member-profile-20261220.webp",
+      "width": 1302,
+      "height": 465,
       "kind": "public-screenshot",
       "source": "https://mfvsz.com/hu/tagsag/uj-tagok/825",
       "alt": [
-        "Membership excerpt on the official MFVSZ profile",
-        "Ausschnitt zur Mitgliedschaft im offiziellen MFVSZ-Profil",
-        "Tagságot igazoló képkivágás az MFVSZ hivatalos adatlapjáról"
+        "Screenshot of Norbert Bánhalmi’s official member profile showing the MFVSZ header and his name",
+        "Screenshot des offiziellen Mitgliederprofils von Norbert Bánhalmi mit MFVSZ-Kopf und seinem Namen",
+        "Képernyőkép Bánhalmi Norbert hivatalos tagi adatlapjáról az MFVSZ fejlécével és a nevével"
+      ],
+      "captureDate": "2026-12-20",
+      "caption": [
+        "Screenshot: Norbert Bánhalmi’s member profile, World Association of Hungarian Photographers (MFVSZ)",
+        "Screenshot: Mitgliederprofil von Norbert Bánhalmi, Weltverband ungarischer Fotokünstler (MFVSZ)",
+        "Képernyőkép: Bánhalmi Norbert tagi adatlapja, Magyar Fotóművészek Világszövetsége"
       ]
     },
     "dateKind": "event",
