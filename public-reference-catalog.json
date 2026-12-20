@@ -62,7 +62,7 @@
       "position": 3,
       "item": {
         "@type": "CreativeWork",
-        "name": "President András Baka meets representatives of the Hungarian community in Austria",
+        "name": "András Baka meets Hungarian community representatives in Vienna",
         "url": "https://www.flickr.com/photos/vipach/albums/72177720337226963",
         "genre": "Portfolio archive",
         "publisher": {
@@ -70,7 +70,17 @@
           "name": "VIPACH × BANHALMI event archive"
         },
         "temporalCoverage": "2026-12-03",
-        "creditText": "Bánhalmi Norbert, BANHALMI Photography"
+        "creditText": "Bánhalmi Norbert, BANHALMI Photography",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/culture-gallery-baka.webp",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          },
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "isBasedOn": "https://www.flickr.com/photos/vipach/55688512006/"
+        }
       }
     },
     {
@@ -577,7 +587,7 @@
       "position": 33,
       "item": {
         "@type": "CreativeWork",
-        "name": "„A fiataloknak ma már bizonyíték kell” – egy bécsi kreatív közösség új generációt épít",
+        "name": "A photograph as a teaching example in Rólunk.at",
         "url": "https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/",
         "genre": "Event publication",
         "publisher": {
@@ -585,7 +595,18 @@
           "name": "Rólunk.at"
         },
         "datePublished": "2026-06-10",
-        "creditText": "Documents the photograph as a Wikimedia, structured-data and AI-discoverability teaching case."
+        "creditText": "Documents the photograph as a Wikimedia, structured-data and AI-discoverability teaching case.",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/peter-magyar-commons-reference.webp",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          },
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "isBasedOn": "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
       }
     },
     {
@@ -1107,7 +1128,7 @@
       "position": 67,
       "item": {
         "@type": "CreativeWork",
-        "name": "Tenger Média / Zádory Édua",
+        "name": "Zádory Édua: a portrait published by Tenger Média",
         "url": "https://tenger.media/2024/08/09/zadory-edua-violin-podcast",
         "genre": "Press publication",
         "publisher": {
@@ -1115,7 +1136,17 @@
           "name": "Tenger Média / Zádory Édua"
         },
         "datePublished": "2024-08-09",
-        "creditText": "Norbert Bánhalmi"
+        "creditText": "Norbert Bánhalmi",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/culture-press-zadory.webp",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          },
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "isBasedOn": "https://m.blog.hu/te/tengermedia/image/2024/08/img_0077.jpeg"
+        }
       }
     },
     {

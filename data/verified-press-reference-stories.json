@@ -106,5 +106,91 @@
       ],
       "creditText": "Bánhalmi Norbert / BANHALMI Photography"
     }
+  },
+  {
+    "url": "https://tenger.media/2024/08/09/zadory-edua-violin-podcast",
+    "publisher": "Tenger Média / Zádory Édua",
+    "label": "Tenger Média",
+    "titles": [
+      "Zádory Édua: a portrait published by Tenger Média",
+      "Porträt von Édua Zádory bei Tenger Média",
+      "Zádory Édua portréja a Tenger Médiában"
+    ],
+    "story": [
+      "A violinist doesn’t have to be onstage to look like herself. In this portrait Édua Zádory sits outdoors with her violin and bow. Tenger Média published the photograph with an interview about how she combines the violin with an Argentinian percussion instrument.",
+      "Eine Geigerin braucht keine Bühne, um ganz sie selbst zu sein. Auf diesem Porträt sitzt Édua Zádory mit Geige und Bogen im Freien. Tenger Média veröffentlichte das Bild zu einem Gespräch darüber, wie sie ihr Geigenspiel mit einem argentinischen Schlaginstrument verbindet.",
+      "Egy hegedűművésznek nem kell színpadon állnia ahhoz, hogy önmaga legyen. Ezen a portrén Zádory Édua a szabadban ül a hegedűjével és a vonójával. A Tenger Média azzal a beszélgetéssel közölte a képet, amelyben Édua arról mesél, hogyan kíséri a hegedűjátékát egy argentin ritmushangszerrel."
+    ],
+    "photo": {
+      "path": "/assets/img/events/reference-covers/culture-press-zadory.webp",
+      "source": "https://m.blog.hu/te/tengermedia/image/2024/08/img_0077.jpeg",
+      "width": 1000,
+      "height": 667,
+      "scope": "embedded",
+      "alts": [
+        "Violinist Édua Zádory sitting outdoors with her instrument and bow",
+        "Die Geigerin Édua Zádory sitzt mit Geige und Bogen im Freien",
+        "Zádory Édua hegedűművész a szabadban, hegedűvel és vonóval"
+      ],
+      "creditText": "Bánhalmi Norbert / BANHALMI Photography"
+    }
+  },
+  {
+    "url": "https://www.flickr.com/photos/vipach/albums/72177720337226963",
+    "publisher": "VIPACH × BANHALMI event archive",
+    "label": "VIPACH × BANHALMI",
+    "titles": [
+      "András Baka meets Hungarian community representatives in Vienna",
+      "András Baka trifft Vertreter der ungarischen Gemeinschaft in Wien",
+      "Baka András az ausztriai magyar közösség képviselőivel találkozott"
+    ],
+    "story": [
+      "We took this frame from the audience, so the people listening are part of the picture. The album follows the 3 December 2026 meeting between Hungarian president András Baka and representatives of the Hungarian community at the Hungarian Embassy in Vienna.",
+      "Diese Aufnahme entstand aus dem Publikum, damit auch die Zuhörenden Teil des Bildes sind. Das Album dokumentiert das Treffen des ungarischen Staatspräsidenten András Baka mit Vertreterinnen und Vertretern der ungarischen Gemeinschaft am 3. Dezember 2026 in der ungarischen Botschaft in Wien.",
+      "A közönség felől fotóztunk, hogy azok is benne legyenek a képben, akik hallgatják a beszédet. Az album Baka András és az ausztriai magyar közösség képviselőinek 2026. december 3-i találkozóját mutatja be Magyarország bécsi nagykövetségén."
+    ],
+    "photo": {
+      "path": "/assets/img/events/reference-covers/culture-gallery-baka.webp",
+      "source": "https://www.flickr.com/photos/vipach/55688512006/",
+      "width": 1000,
+      "height": 750,
+      "scope": "album",
+      "alts": [
+        "András Baka speaking at a lectern, photographed from the audience",
+        "András Baka am Rednerpult, aus dem Publikum fotografiert",
+        "Baka András a pulpitusnál, a közönség felől fotózva"
+      ],
+      "creditText": "Bánhalmi Norbert / BANHALMI Photography"
+    }
+  },
+  {
+    "url": "https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/",
+    "publisher": "Rólunk.at",
+    "label": "Rólunk.at",
+    "titles": [
+      "A photograph as a teaching example in Rólunk.at",
+      "Ein Foto als Lehrbeispiel bei Rólunk.at",
+      "Egy portré mint tanulási példa a Rólunk.at-on"
+    ],
+    "story": [
+      "There is a second story in what happens to a photograph after it leaves the camera. In its article on a Vienna youth initiative, Rólunk.at used Norbert Bánhalmi’s Budapest portrait of Péter Magyar to show how a credited image can be found and reused through Wikimedia.",
+      "Nach der Aufnahme beginnt für ein Foto manchmal eine zweite Geschichte. In seinem Beitrag über ein Wiener Jugendprojekt zeigt Rólunk.at anhand von Norbert Bánhalmis Budapester Porträt von Péter Magyar, wie ein Foto mit nachvollziehbarer Urheberschaft über Wikimedia gefunden und weiterverwendet werden kann.",
+      "Egy fotó története nem ér véget az exponálással. A Rólunk.at egy bécsi ifjúsági kezdeményezésről szóló cikkben Bánhalmi Norbert budapesti Magyar Péter-portréján mutatta be, hogyan található meg és használható tovább egy kép a Wikimédián, ha a szerzősége követhető."
+    ],
+    "photo": {
+      "path": "/assets/img/events/reference-covers/peter-magyar-commons-reference.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg",
+      "width": 640,
+      "height": 853,
+      "scope": "commons",
+      "alts": [
+        "Portrait of Péter Magyar, photographed at Heroes’ Square in Budapest",
+        "Porträt von Péter Magyar, aufgenommen auf dem Budapester Heldenplatz",
+        "Magyar Péter portréja a budapesti Hősök teréről"
+      ],
+      "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "publishedImage": "https://rolunk.at/wp-content/uploads/2026/06/Peter-Magyar-portrait-2026-768x1024.jpg"
+    }
   }
 ]
