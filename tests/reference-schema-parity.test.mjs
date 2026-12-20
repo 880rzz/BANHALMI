@@ -14,6 +14,11 @@ test('The dated-source catalogue has its own scope and accurate 1956 references'
  assert.equal(scope.numberOfItems,records.length);
  assert.equal(records.find(x=>x.url.includes('1RoKCXdWAu')).temporalCoverage,'2026-11-09');
  assert.equal(records.find(x=>x.url.includes('pfbid0HsjDoV8ASs1oUX1')).temporalCoverage,'2026-10-20');
+ assert.match(records.find(x=>x.url.includes('egyeves-a-bmi-fotoklub')).image.contentUrl,/rolunk-as-i-like-it-exhibition-montage\.webp$/);
+ assert.match(records.find(x=>x.url.endsWith('/Horizont.03.Web_.pdf')).image.contentUrl,/horizont-far-away-owner-edition\.webp$/);
+ assert.ok(records.some(x=>x.url==='https://smartmigrate.eu/sources'));
+ assert.ok(!records.find(x=>x.url.includes('72177720337197802')).image);
+
 });
 for(const [path,locale] of files)test('Visible reference and schema anchors agree: '+locale,()=>{
  const html=fs.readFileSync(path.slice(1)+'index.html','utf8'), canonical=base+path;
@@ -49,6 +54,18 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
  assert.equal(ebredes.filter(x=>x.isBasedOn.startsWith('https://she.life.hu/')).length,4);
  assert.equal(ebredes.find(x=>x.isBasedOn.includes('veol.hu')).datePublished,'2018-03-08');
  assert.equal(find('project-euforia').hasPart.find(x=>x['@id'].endsWith('#wikipedia-azahriah')).image.dateCreated,'2026-04-10');
+ const portrait=find('project-euforia').hasPart.find(x=>x['@id'].endsWith('#wikipedia-magyar'));
+ const derivative=portrait.subjectOf.find(x=>x.isBasedOn==='https://magyarjelen.hu/velemeny/33151-tiszavirag-eletu-lesz-a-tisza');
+ anchor(getId(derivative.url));
+ assert.equal(derivative.datePublished,'2026-08-29');
+ assert.equal(derivative.image.dateCreated,'2026-03-15');
+ assert.equal(derivative.image.license,'https://creativecommons.org/licenses/by-sa/4.0/');
+ assert.equal(derivative.image.copyrightHolder.name,'Bánhalmi Norbert');
+ assert.equal(derivative.image.width,1280);
+ assert.equal(derivative.image.height,720);
+ assert.equal(derivative.image.isBasedOn[0],'https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg');
+ assert.match(html,/<article class="reference-media-row" data-member-profile-screenshot[^>]*><figure><img src="\/assets\/img\/references\/media\/mfvsz-member-profile-20261220.webp" width="1302" height="465"/);
+
 
  const wiki=find('wikipedia-uses');
  assert.equal(wiki.numberOfItems,6);

@@ -791,7 +791,26 @@
         "@type": "CreativeWork",
         "name": "Tiszavirág-életű lesz a Tisza?",
         "url": "https://magyarjelen.hu/velemeny/33151-tiszavirag-eletu-lesz-a-tisza",
-        "genre": "Public mention or image use",
+        "genre": "Editorial report",
+        "about": {
+          "@type": "CreativeWork",
+          "name": "EUFÓRIA / The Anatomy of Presence"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/magyar-jelen-portrait-20260829.webp",
+          "isBasedOn": [
+            "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg",
+            "https://magyarjelen.hu/uploads/gallery/2026/08/photo-2026-08-29-08-47-28-455317879860853077-675017879868721605.webp"
+          ],
+          "creditText": "Bánhalmi Norbert / Wikimedia Commons",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "dateCreated": "2026-03-15",
+          "copyrightHolder": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
+        },
         "publisher": {
           "@type": "Organization",
           "name": "Magyar Jelen"
@@ -1368,7 +1387,17 @@
         "@type": "CreativeWork",
         "name": "Amikor a fotográfia közösséget teremt",
         "url": "https://www.stihon.eu/wp-content/uploads/2026/01/Horizont.03.Web_.pdf",
-        "genre": "Event publication",
+        "genre": "Editorial report",
+        "about": {
+          "@type": "CreativeWork",
+          "name": "Hungarian women in New York"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/horizont-far-away-owner-edition.webp",
+          "isBasedOn": "https://static.wixstatic.com/media/b0aee1_f37b9018b6e64f02907d8cb9877dfc34~mv2.jpg",
+          "creditText": "Bánhalmi Norbert"
+        },
         "publisher": {
           "@type": "Organization",
           "name": "Nyugat-európai Horizont / StiHon"
@@ -1458,7 +1487,7 @@
         },
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/mfvsz-membership-source.webp",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/mfvsz-member-profile-20261220.webp",
           "isBasedOn": "https://mfvsz.com/hu/tagsag/uj-tagok/825"
         },
         "citation": [
@@ -1570,6 +1599,12 @@
         "about": {
           "@type": "CreativeWork",
           "name": "VIPACH team exhibitions"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/rolunk-as-i-like-it-exhibition-montage.webp",
+          "isBasedOn": "https://static.wixstatic.com/media/b0aee1_85f6dfecbf2c492aa7703d7ad16b88e9~mv2.jpeg",
+          "creditText": "Bánhalmi Norbert"
         },
         "publisher": {
           "@type": "Organization",
