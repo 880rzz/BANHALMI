@@ -32,6 +32,12 @@ for (const [route, service, eventLink] of pages) {
       await expect(related).not.toHaveAttribute('open','');
       await related.locator('summary').click();
       expect(await related.locator('a[href*="wikipedia.org"]').count()).toBeGreaterThanOrEqual(5);
+      const aligned = await related.evaluate(el => [...el.querySelectorAll(':scope > h4')].every(h => {
+        let list=h.nextElementSibling;
+        if(!list?.matches('ul'))return false;
+        return Math.abs(h.getBoundingClientRect().left-list.querySelector('a').getBoundingClientRect().left)<1;
+      }));
+      expect(aligned).toBe(true);
       const belvedere=year(2026).locator('.public-reference-row').filter({has:page.locator('a[href*="advent-a-belvederenel"]')});
       await expect(belvedere).toHaveCount(1);
       await belvedere.locator('.reference-related-links summary').click();
@@ -43,6 +49,13 @@ for (const [route, service, eventLink] of pages) {
       await year(2024).locator(':scope > summary').press('Enter');
       await expect(opened).toHaveAttribute('id','public-reference-2024');
       await expect.poll(()=>bg(year(2024))).toBe('rgb(20, 39, 64)');
+      for(const [video,date] of [['cGXUqKWcRFY','2024-05-15'],['c-C5g2l_gLE','2024-02-14']]){
+        const film=year(2024).locator('[data-archive-film="'+video+'"]');
+        await expect(film).toHaveAttribute('data-timeline-date',date);
+        await expect(film.locator('time')).toHaveAttribute('datetime',date);
+        await expect(film).toContainText('2026-10-28');
+        await expect(year(2026).locator('[data-archive-film="'+video+'"]')).toHaveCount(0);
+      }
       const supplement=page.locator('.reference-supplement');
       await supplement.locator(':scope > summary').click();
       await expect.poll(()=>bg(supplement)).toBe('rgb(20, 39, 64)');

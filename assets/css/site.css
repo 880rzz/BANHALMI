@@ -9295,6 +9295,7 @@ html body main.partner-reference-page .reference-supplement > summary:focus-visi
   outline-offset: 3px;
 }
 html body main.partner-reference-page #public-reference-catalog .reference-publication-links {
+  --reference-source-indent: clamp(16px, 2.7vw, 24px);
   margin-block: 1.15rem .4rem;
   padding-inline: clamp(12px,2.4vw,25px);
   border: 1px solid var(--reference-surface-rule);
@@ -9304,6 +9305,14 @@ html body main.partner-reference-page #public-reference-catalog .reference-publi
   display: list-item;
   cursor: pointer;
   padding-block: .7rem;
+}
+html body main.partner-reference-page #public-reference-catalog .reference-publication-links > ul {
+  padding-inline-start: var(--reference-source-indent);
+}
+html body main.partner-reference-page #public-reference-catalog .reference-publication-links > :is(h4,.portrait-source-caution) {
+  margin-inline-start: var(--reference-source-indent);
+  padding-inline-start: 0;
+  border-inline-start: 0;
 }
 html body main.partner-reference-page #public-reference-catalog .reference-publication-links li {
   margin-block: .45rem;
