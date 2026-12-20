@@ -1512,6 +1512,11 @@
           "@type": "CreativeWork",
           "name": "Budapest Artineris · Artist participation"
         },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/artineris-first-party-source-excerpt.webp",
+          "isBasedOn": "https://www.banhalmi.art/writing.html#budapest-artineris"
+        },
         "citation": [
           "https://www.banhalmi.art/artineris-evidence.json"
         ],

@@ -368,7 +368,7 @@ for(const [n,c] of sourceTransfer.cases.entries()){
  if(c.ownedMedia&&(!fs.existsSync(c.ownedMedia.path.slice(1))||!normalize(c.ownedMedia.source)||!c.ownedMedia.width||!c.ownedMedia.height))
   throw Error('Unverified first-party archive asset '+c.url);
  if(c.sourceExcerpt&&(!fs.existsSync(c.sourceExcerpt.path.slice(1))||identity(normalize(c.sourceExcerpt.source))!==identity(normalize(c.url))||
-    !c.sourceExcerpt.width||!c.sourceExcerpt.height||c.sourceExcerpt.capturedOn!=='2026-12-20'||
+    !c.sourceExcerpt.width||!c.sourceExcerpt.height||c.sourceExcerpt.capturedOn&&!date(c.sourceExcerpt.capturedOn)||
     !c.sourceExcerpt.title?.every(t=>typeof t==='string'&&t.trim())))
   throw Error('Invalid original Flickr text capture '+c.url);
  for(const u of c.omit||[]){
@@ -539,9 +539,10 @@ function mediaModel(r,i,m){
  const extras=[...(m.related||[]).map((u,n)=>externalMedia(u,m.relatedLabels?.[n]?.[i]||sourceLabel)),...(m.url.endsWith('/Horizont.03.Web_.pdf')?[]:artLinks(projects.get(m.project),i)).map(a=>externalMedia(a.url,a.title))].join(' ');
  const event=m.relatedEvent?'<h4>'+escape(m.relatedEvent.name)+'</h4><p><time datetime="'+m.relatedEvent.date+'">'+escape(localeDate(m.relatedEvent.date,languages[i]))+'</time> · '+escape(m.relatedEvent.text[i])+'</p>':'';
  const officialProfile=m.kind==='membership'&&im.kind==='public-screenshot'&&im.captureDate&&im.caption;
- const sourceCaption=officialProfile?externalMedia(im.source,im.caption[i])+' · '+escape(['Captured','Aufgenommen','Készült'][i])+': '+portraitDate(i,im.captureDate)+' · '+externalMedia(im.path,['View the full screenshot','Screenshot in voller Größe','A teljes képernyőkép megnyitása'][i]):
+ const ownerArchiveExcerpt=m.project==='artineris'&&im.kind==='public-screenshot'&&im.caption;
+ const sourceCaption=ownerArchiveExcerpt?externalMedia(im.source,im.caption[i]):officialProfile?externalMedia(im.source,im.caption[i])+' · '+escape(['Captured','Aufgenommen','Készült'][i])+': '+portraitDate(i,im.captureDate)+' · '+externalMedia(im.path,['View the full screenshot','Screenshot in voller Größe','A teljes képernyőkép megnyitása'][i]):
   (im.publicationImage?escape(im.caption[i])+' '+externalMedia(m.url,['Original article','Originalbeitrag','Eredeti cikk'][i])+' · '+externalMedia(im.source,['Owner’s original archive image','Original im Archiv des Fotografen','A fotós archív képe'][i]):externalMedia(im.source,visualLabels[im.kind][i]))+(im.credit?' · '+escape(im.credit):'')+(im.license?' · '+externalMedia(im.license,'CC BY-SA 4.0')+' · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'');
- const image=exactMediaImage(m)?'<figure><img src="'+escape(im.path)+'" width="'+im.width+'" height="'+im.height+'" loading="lazy" decoding="async" alt="'+escape(im.alt[i])+'"><figcaption>'+sourceCaption+'</figcaption></figure>':' ';
+ const image=exactMediaImage(m)?'<figure'+(ownerArchiveExcerpt?' data-source-text-excerpt':'')+'><img src="'+escape(im.path)+'" width="'+im.width+'" height="'+im.height+'" loading="lazy" decoding="async" alt="'+escape(im.alt[i])+'"><figcaption>'+sourceCaption+'</figcaption></figure>':' ';
  return {variant:image.trim()?'illustrated':'unillustrated',attributes:(officialProfile?'data-member-profile-screenshot ':'')+'data-media-project="'+escape(m.project)+'"',
   media:image,title:escape(m.title[i]),label:referenceSourceLabel[i],
   meta:'<p class="event-reference-meta">'+escape([mediumLabels[m.kind][i],m.publisher].filter(Boolean).join(' · '))+(dateline?' · '+dateline:'')+'</p>'+
@@ -688,12 +689,12 @@ function applyTransferredSources(model,r,i) {
   model.media=[model.media||'',exact];
  }
  if(t.ownedMedia){
-  const m=t.ownedMedia,caption=['Project archive photograph, not the OnsOranje lead image','Foto aus dem Projektarchiv, nicht das OnsOranje-Aufmacherbild','Projektarchív fotó, nem az OnsOranje nyitóképe'][i];
-  model.media='<figure class="event-reference-story-figure"><img src="'+escape(m.path)+'" width="'+m.width+'" height="'+m.height+'" loading="lazy" decoding="async" alt="'+escape(caption)+'"><figcaption>'+escape(caption+' · '+newArchiveCase.credit)+' · '+externalMedia(m.source,['Original archive photograph','Originales Archivfoto','Eredeti archív fotó'][i])+'</figcaption></figure>';
+  const m=t.ownedMedia,caption=m.caption?.[i]||['Project archive photograph, not the OnsOranje lead image','Foto aus dem Projektarchiv, nicht das OnsOranje-Aufmacherbild','Projektarchív fotó, nem az OnsOranje nyitóképe'][i];
+  model.media='<figure class="event-reference-story-figure"><img src="'+escape(m.path)+'" width="'+m.width+'" height="'+m.height+'" loading="lazy" decoding="async" alt="'+escape(caption)+'"><figcaption>'+escape(caption+' · '+(m.credit||newArchiveCase.credit))+' · '+externalMedia(m.source,['Original archive photograph','Originales Archivfoto','Eredeti archív fotó'][i])+'</figcaption></figure>';
  }
  if(t.sourceExcerpt){
-  const m=t.sourceExcerpt, caption=['Flickr album title, text-only screenshot','Flickr-Albumtitel, reiner Textausschnitt','A Flickr-album címe, szöveges képernyőrészlet'][i];
-  const photo=['Photographer credited in the album','Fotocredit im Originalalbum','Az album feltüntetett fotósa'][i];
+  const m=t.sourceExcerpt, caption=m.caption?.[i]||['Flickr album title, text-only screenshot','Flickr-Albumtitel, reiner Textausschnitt','A Flickr-album címe, szöveges képernyőrészlet'][i];
+  const photo=m.creditLabel?.[i]||['Photographer credited in the album','Fotocredit im Originalalbum','Az album feltüntetett fotósa'][i];
   model.media='<figure class="event-reference-story-figure" data-source-text-excerpt><img src="'+escape(m.path)+'" width="'+m.width+'" height="'+m.height+'" loading="lazy" decoding="async" alt="'+escape(caption+': '+m.title[i])+'"><figcaption>'+externalMedia(m.source,caption)+' · '+escape(photo+': '+m.albumCredit)+'</figcaption></figure>';
   model.variant='illustrated';
  }
@@ -892,8 +893,8 @@ function referenceGraph(path,i,years,undated){
    ...(subject.length?{subjectOf:subject}:{}),
    ...(localMedia?{image:{'@type':'ImageObject',contentUrl:base+localMedia.path,isBasedOn:localMedia.source,width:localMedia.width,
     height:localMedia.height,
-    ...(c.sourceExcerpt?{name:c.sourceExcerpt.title[i],description:['Text-only excerpt of the public Flickr album, no photograph','Reiner Textausschnitt des öffentlichen Flickr-Albums, kein Foto','Szöveges képernyőrészlet a nyilvános Flickr-albumból, fotó nélkül'][i],
-     dateCreated:c.sourceExcerpt.capturedOn}:{creditText:newArchiveCase.credit,creator:photographer('Bánhalmi Norbert')})}}:{})};
+    ...(c.sourceExcerpt?{name:c.sourceExcerpt.title[i],description:c.sourceExcerpt.description?.[i]||['Text-only excerpt of the public Flickr album, no photograph','Reiner Textausschnitt des öffentlichen Flickr-Albums, kein Foto','Szöveges képernyőrészlet a nyilvános Flickr-albumból, fotó nélkül'][i],
+     ...(c.sourceExcerpt.capturedOn?{dateCreated:c.sourceExcerpt.capturedOn}:{})}:{creditText:localMedia.credit||newArchiveCase.credit,creator:photographer('Bánhalmi Norbert'),...(localMedia.photoDate?{dateCreated:localMedia.photoDate}:{})})}}:{})};
  });
  const supplements={hasPart:[...works,...transferred].map(w=>({'@id':w['@id']})),mentions:{'@id':visitId}};
  return {supplements,graph:{'@context':'https://schema.org','@graph':[chronology,...works,...transferred,visit]}};
@@ -940,8 +941,8 @@ function recordModel(r,i){
  const l=labels[i], c=copy[i], description=[types[reviewByUrl.get(r.url)?.photo.scope==='embedded'?'press':r.kind][i],r.publisher].filter(Boolean).join(' · ');
  const dateLabel=r.date?escape(r.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>'+(r.primaryPublicationDate?' · '+escape(l.publicDate)+': <time datetime="'+r.primaryPublicationDate+'">'+escape(localeDate(r.primaryPublicationDate,languages[i]))+'</time>':''):'';
  const archiveOwner=archiveCases.get(identity(r.url));
- const galleryCaption=curatedAlb.has(identity(r.url))?l.gallery:l.link;
- const languagePrimary=archiveOwner?.ownedMedia&&archiveOwner.links.slice(1)[i]?.url;
+ const galleryCaption=archiveOwner?.primaryLabels?.[i]||(curatedAlb.has(identity(r.url))?l.gallery:l.link);
+ const languagePrimary=r.url===newArchiveCase.url?archiveOwner?.links.slice(1)[i]?.url:null;
  const originalSource=externalMedia(languagePrimary||r.url,galleryCaption);
  const linkedAlbumSlug=r.url.includes('7534142063668326401')?'amcham-retail-battleground':r.url.includes('7440776079557939200')?'amcham-power-of-art':r.url.includes('7511696380088700929')||r.url.includes('report.at/markt/amerikanische-handelskammer-start-von-talente-programm')?'amcham-empowerus-launch':'';
  const linkedAlbum=featured.find(x=>x.slug===linkedAlbumSlug);

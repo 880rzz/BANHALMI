@@ -673,11 +673,100 @@
           "Magyar Nemzeti Múzeum — A 2025. szeptember 30-i Magyar Nemzeti Múzeum-bejegyzés képernyőképe ezt a fotóskreditet mutatja: „A fotókat Bánhalmi Norbert készítette.” Az esemény dátuma nem szerepel rajta."
         ],
         "detail": [
-          "The museum credited photography from its Vértesszőlős outing. The date on this record belongs to the Facebook publication, not to the outing.",
-          "Das Museum nannte den Fotografen seines Ausflugs nach Vértesszőlős. Das belegte Datum gehört zum Facebook-Beitrag, nicht zum Ausflug.",
-          "A Magyar Nemzeti Múzeum a vértesszőlősi kirándulás fotósát nevezte meg. Az igazolt dátum a Facebook-bejegyzésé, nem a kirándulásé."
+          "Archaeologist György Lengyel guided visitors through the prehistoric site and excavation at Vértesszőlős, according to the museum’s report. The post credits Bánhalmi Norbert’s photography; no exact date is stated for the excursion.",
+          "Laut Museumsbeitrag führte der Archäologe György Lengyel die Gäste durch die prähistorische Fundstätte und Ausgrabung in Vértesszőlős. Der Beitrag nennt Norbert Bánhalmi als Fotografen; der genaue Tag des Ausflugs ist nicht angegeben.",
+          "A múzeum beszámolója szerint dr. Lengyel György régész mutatta be a látogatóknak a vértesszőlősi őskori lelőhelyet és ásatást. A fotóskredit Bánhalmi Norbertet nevezi meg; a kirándulás pontos napját a bejegyzés nem közli."
+        ]
+      },
+      "sourceExcerpt": {
+        "source": "https://www.facebook.com/share/p/1Cei4JkWjZ/",
+        "path": "/assets/img/references/media/vertesszolos-museum-source-title.webp",
+        "width": 1140,
+        "height": 255,
+        "title": [
+          "Hungarian National Museum’s Vértesszőlős post",
+          "Vértesszőlős-Beitrag des Ungarischen Nationalmuseums",
+          "A Magyar Nemzeti Múzeum vértesszőlősi bejegyzése"
+        ],
+        "caption": [
+          "Hungarian National Museum Facebook post, source text excerpt",
+          "Facebook-Beitrag des Ungarischen Nationalmuseums, Textausschnitt",
+          "A Magyar Nemzeti Múzeum Facebook-bejegyzése, szöveges részlet"
+        ],
+        "creditLabel": [
+          "Photographer named in the post",
+          "Im Beitrag genannter Fotograf",
+          "A bejegyzésben szereplő fotókredit"
+        ],
+        "albumCredit": "Bánhalmi Norbert",
+        "description": [
+          "Text excerpt from the photographer-provided screenshot of the museum post; no gallery photographs",
+          "Textausschnitt aus dem vom Fotografen bereitgestellten Screenshot des Museumsbeitrags, ohne Galerieaufnahmen",
+          "Szöveges részlet a múzeum bejegyzéséről a fotós által átadott képernyőképből, galériafotók nélkül"
         ]
       }
+    },
+    {
+      "url": "https://www.becsinaplo.at/post/xxvii-becsi-magyar-tanchaztalalkozo",
+      "title": [
+        "27th Hungarian Folk Dance Meeting in Vienna",
+        "27. Ungarisches Volkstanztreffen in Wien",
+        "XXVII. Bécsi Magyar Táncháztalálkozó"
+      ],
+      "aliases": [
+        "vienna-hungarian-folk-dance-20261107"
+      ],
+      "eventDate": "2026-11-07",
+      "publicationDate": "2026-10-23",
+      "eventDateSource": "https://tanchaz.hu/hu/hirek/hirek-2026/xxvii-becsi-magyar-tanchaztalalkozo",
+      "primaryLabels": [
+        "Bécsi Napló’s October preview",
+        "Oktober-Vorbericht des Bécsi Napló",
+        "A Bécsi Napló októberi előzetese"
+      ],
+      "ownedMedia": {
+        "path": "/assets/img/references/media/vienna-folk-dance-meeting-20261107.webp",
+        "source": "https://www.flickr.com/photos/vipach/55642472812/",
+        "width": 1024,
+        "height": 683,
+        "caption": [
+          "Folk dancers onstage at the 2026 meeting, from the photographer’s event album",
+          "Volkstänzer auf der Bühne beim Treffen 2026, aus dem Veranstaltungsalbum des Fotografen",
+          "Néptáncosok a 2026-os találkozó színpadán, a fotós eredeti eseményalbumából"
+        ],
+        "credit": "Bánhalmi Norbert / BANHALMI Photography",
+        "photoDate": "2026-11-07"
+      },
+      "story": {
+        "summary": [
+          "The 27th Hungarian Folk Dance Meeting brought performers and audiences to Vienna’s Festsaal Längenfeldgasse on November 7, 2026.",
+          "Beim 27. Ungarischen Volkstanztreffen kamen am 7. November 2026 Mitwirkende und Publikum im Festsaal Längenfeldgasse in Wien zusammen.",
+          "A 27. Bécsi Magyar Táncháztalálkozón 2026. november 7-én a Längenfeldgasse dísztermében találkozott a közönség és a fellépők."
+        ],
+        "detail": [
+          "The Napraforgók Hungarian folk dance and music association hosted the programme, including a gala, live music and open dancing. Norbert Bánhalmi’s album documents the November event. The October 23 Bécsi Napló article is advance coverage and depicts an earlier edition; this is a separate photograph from the 2026 stage.",
+          "Der ungarische Volkstanz- und Volksmusikverein Napraforgók war Gastgeber des Programms mit Gala, Livemusik und offenem Tanzen. Norbert Bánhalmis Album dokumentiert das Novembertreffen. Der Bécsi-Napló-Beitrag vom 23. Oktober ist ein Vorbericht mit einem Bild aus einer früheren Ausgabe; das hier gezeigte Foto entstand 2026.",
+          "A Napraforgók Bécsi Magyar Néptánc és Népzene Egyesület volt a házigazda. A gálát élő népzene és közös tánc kísérte. Bánhalmi Norbert albuma a novemberi találkozót dokumentálja. A Bécsi Napló október 23-i előzetesében egy korábbi kiadás képe szerepel; az itt látható fotó a 2026-os színpadon készült."
+        ]
+      },
+      "links": [
+        {
+          "url": "https://www.flickr.com/photos/vipach/albums/72177720336826772/",
+          "labels": [
+            "Original November 7 photo album",
+            "Original-Fotoalbum vom 7. November",
+            "A november 7-i eredeti fotóalbum"
+          ]
+        },
+        {
+          "url": "https://tanchaz.hu/hu/hirek/hirek-2026/xxvii-becsi-magyar-tanchaztalalkozo",
+          "labels": [
+            "Programme with date and venue",
+            "Programm mit Datum und Veranstaltungsort",
+            "Program: időpont és helyszín"
+          ]
+        }
+      ]
     }
   ],
   "newCase": {
