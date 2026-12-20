@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import {referenceLinkKey} from '../tools/reference-link-identity.mjs';
 
 const pages = [
   ['/event-references/', '/event-photography/', 'Event photography references'],
@@ -250,7 +251,7 @@ for (const [route, service, eventLink] of pages) {
     await visit.locator('.reference-related-links > summary').click();
     const anita=visit.locator('.reference-related-links li').filter({has:page.locator('a[href*="magyarek-nekifutnak-a-vilagnak"]')});
     await expect(anita.locator('img')).toHaveAttribute('src','/assets/img/events/reference-covers/becsi-naplo-anita-orban-vienna-20260521.webp');
-    await expect(anita.locator('a[href="#peter-magyar-portrait-sources"]')).toBeVisible();
+    await expect(anita.locator('a[href="#peter-magyar-portrait-sources"]')).toHaveCount(0);
     const sports=page.locator('.reference-work-list > li').filter({has:page.locator('#story-military-sports-awards-2026')});
     await sports.locator('.reference-project-story > summary').click();
     await expect(sports.locator('.reference-project-story')).toContainText('Guzi');
@@ -263,7 +264,7 @@ for (const [route, service, eventLink] of pages) {
     await page.locator('#public-reference-catalog select').selectOption('2026');
     const membership=page.locator('[data-member-profile-screenshot]');
     await expect(membership.locator('img')).toHaveAttribute('width','1302');
-    await expect(membership.locator('figure a[href="https://mfvsz.com/hu/tagsag/uj-tagok/825"]')).toBeVisible();
+    await expect(membership.locator('a[href="https://mfvsz.com/hu/tagsag/uj-tagok/825"]')).toHaveCount(1);
     await page.goto(route+'#wikipedia-uses',{waitUntil:'domcontentloaded'});
     for(const width of [375,390,1440]){
       await page.setViewportSize({width,height:900});
@@ -295,6 +296,41 @@ for (const [route, service, eventLink] of pages) {
       expect(geometry[1]).toBeGreaterThanOrEqual(14);
       expect(geometry[2]).toBe(width);
     }
+  });
+  test(`each rendered project has one link per actual source: ${route}`,async({page})=>{
+    await page.goto(route,{waitUntil:'domcontentloaded'});
+    const catalog=page.locator('#public-reference-catalog');
+    const cards=catalog.locator('.reference-work-list > li');
+    const projects=await cards.evaluateAll(rows=>rows.map(row=>({
+      name:row.querySelector('h3')?.textContent.trim(),
+      links:[...row.querySelectorAll('a[href]:not([rel~="license"])')].map(a=>a.href)
+    })));
+    expect(projects.length).toBeGreaterThan(290);
+    const duplicates=projects.flatMap(p=>{
+      const seen=new Set(), dup=[];
+      for(const url of p.links){const key=referenceLinkKey(url);if(!key)continue;
+        if(seen.has(key))dup.push([p.name,url]);seen.add(key);}
+      return dup;
+    });
+    expect(duplicates).toEqual([]);
+    const golin=cards.filter({has:page.locator('#published-golin-ketchum-christmas-2026')});
+    await expect(golin).toHaveCount(1);
+    await expect(golin.locator('a[href*="7539696963684896768"]')).toHaveCount(1);
+    await expect(golin.locator('a[href*="72177720337426265"]')).toHaveCount(1);
+    await expect(golin.locator('a[href*="55715853713"]')).toHaveCount(1);
+    await expect(golin.locator('a')).toHaveCount(3);
+    await expect(golin.locator('a[href*="newsroom.ketchum.at"]')).toHaveCount(0);
+    await expect(golin.locator('.event-reference-people')).toContainText('Saskia Wallner');
+    await expect(catalog.locator('a[href*="www.wko.at/employee/19183"],a[href*="webster.ac.at/blog/2026/lecture-series-media-cultural-governance"]')).toHaveCount(0);
+    const selectUSA=cards.filter({has:page.locator('#published-selectusa-investors-luncheon')});
+    await expect(selectUSA.locator('a[href*="amcham.at/amcham-team/"]')).toHaveCount(0);
+    const botond=catalog.locator('.public-reference-name[href="https://amcham.at/amcham-team/"]');
+    await expect(botond).toHaveCount(1);
+    await expect(botond).toContainText('Botond');
+    await expect(catalog.locator('#peter-magyar-portrait-sources a[href="#story-peter-magyar-official-vienna-visit-2026"]')).toHaveCount(0);
+    await expect(catalog.locator('#nemanja-lazendic-references a[href="#published-amcham-empowerus-launch"]')).toHaveCount(0);
+    await expect(catalog.locator('#project-euforia a[href*="oldid=1378062236"]')).toHaveCount(1);
+    await expect(catalog.locator('#reference-magyar-jelen-20260829 a[href*="magyarjelen.hu/velemeny/33151"]')).toHaveCount(1);
   });
   test(`event service links to the unified archive: ${service}`,async({page})=>{
     await page.goto(service);
