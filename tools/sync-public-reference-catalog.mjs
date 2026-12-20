@@ -1,4 +1,7 @@
 import fs from 'node:fs';
+import {referenceDate as date} from './reference-date.mjs';
+import {renderEventReferenceCards,meta as eventMeta} from './event-reference-cards.mjs';
+import {renderWikiGallery,wikiGallerySchema} from './wiki-reference-gallery.mjs';
 import {mediaRows, projects, mediumLabels, visualLabels, videoPlaylist, artLinks} from './reference-media.mjs';
 import {historicalFilmGroups,renderHistoricalFilmYear,renderHistoricalFilms} from './reference-historical-films.mjs';
 const check=process.argv.includes('--check');
@@ -58,13 +61,6 @@ function identity(raw){
   if(id)return 'youtube:'+id;
  }
  return u.hostname.replace(/^www\./,'')+u.pathname.replace(/\/$/,'')+u.search+u.hash;
-}
-function date(x){
- if(typeof x!=='string'||!/^\d{4}(?:-\d\d(?:-\d\d)?)?$/.test(x))return null;
- const year=Number(x.slice(0,4));if(year<1900||year>2026)return null;
- const whole=x.length===10?x:x.length===7?x+'-01':x+'-01-01';
- try{if(new Date(whole+'T00:00:00Z').toISOString().slice(0,10)!==whole)return null;}catch{return null;}
- return x;
 }
 function credit(x){
  return Array.isArray(x)?text(x.filter(k=>typeof k==='string'&&k.length<85).join(', ')):
@@ -396,7 +392,7 @@ function renderPortraitSources(i){
  const external=(u,t)=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(t)+'</a>';
  const list=records=>'<ul>'+records.map(x=>'<li>'+external(x.url,x.title)+(x.note?' <small>'+escape(x.note)+'</small>':'')+'</li>').join('')+'</ul>';
  const imgAlt=['Portrait of Péter Magyar at Heroes’ Square in Budapest','Porträt von Péter Magyar auf dem Budapester Heldenplatz','Magyar Péter portréja a budapesti Hősök terén'][i];
- return '<section class="section event-publication-section portrait-source-guide" id="peter-magyar-portrait-sources" aria-labelledby="peter-magyar-sources-title"><div class="container wrap"><h2 id="peter-magyar-sources-title">'+escape(strings.title)+'</h2><p>'+escape(strings.intro)+'</p><figure class="event-reference-story-figure"><img src="/assets/img/events/reference-covers/peter-magyar-commons-reference.webp" width="640" height="853" loading="lazy" decoding="async" alt="'+escape(imgAlt)+'"><figcaption>'+escape(strings.credit)+' '+external(canon,strings.original+' · Wikimedia Commons')+' · '+external('https://commons.wikimedia.org/wiki/File:Peter-Magyar-Budapest-15-03-2026.jpg',['Wider frame','Weiterer Ausschnitt','Tágabb képkivágás'][i])+' · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></figcaption></figure>'+
+ return '<section class="section event-publication-section portrait-source-guide" id="peter-magyar-portrait-sources" aria-labelledby="peter-magyar-sources-title"><div class="container wrap"><h2 id="peter-magyar-sources-title">'+escape(strings.title)+'</h2><p>'+escape(strings.intro)+'</p><figure class="event-reference-story-figure"><img src="/assets/img/events/reference-covers/peter-magyar-commons-reference.webp" width="640" height="853" loading="lazy" decoding="async" alt="'+escape(imgAlt)+'"><figcaption>'+escape(strings.credit)+' '+external(canon,strings.original+' · Wikimedia Commons')+' · '+external('https://commons.wikimedia.org/wiki/File:Peter-Magyar-Budapest-15-03-2026.jpg',['Wider frame','Weiterer Ausschnitt','Tágabb képkivágás'][i])+' · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> · <a href="#wikipedia-magyar">'+escape(['Wikipedia use','Wikipedia-Nutzung','Wikipédia-használat'][i])+'</a></figcaption></figure>'+
  '<h3>'+escape(strings.own)+'</h3>'+list(own)+'<p class="portrait-source-caution">'+escape(strings.pending)+':</p>'+list(uncertain)+'<h3>'+escape(strings.press)+'</h3>'+list(press)+'<h3>'+escape(strings.other)+'</h3>'+list(other)+'</div></section>';
 }
 function renderStory(r,i){
@@ -429,29 +425,41 @@ function renderStory(r,i){
 }
 const externalMedia=(u,t)=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(t)+'</a>';
 const mediaRefs=['Media appearances','Medienauftritte','Médiamegjelenések'];
+const filterLabels=[
+ {categories:['All references','Event photography','Business portraits & branding','Press coverage','Wikipedia use','Art & exhibitions','Professional & archive'], filter:'Filter by category', empty:'No references in this category for the selected year. Try another year or choose All references.', extra:'Source collections and album index', intro:'Explore the work and where it appeared. Choose a category, then open a year.'},
+ {categories:['Alle Referenzen','Eventfotografie','Businessporträts & Branding','Medienberichte','Wikipedia-Nutzung','Kunst & Ausstellungen','Berufliches & Archiv'], filter:'Nach Kategorie filtern', empty:'Für dieses Jahr gibt es keine Referenzen in dieser Kategorie. Wählen Sie ein anderes Jahr oder Alle Referenzen.', extra:'Quellensammlungen und Fotoalben', intro:'Entdecken Sie unsere Arbeiten und ihre Veröffentlichungen. Wählen Sie eine Kategorie und öffnen Sie das gewünschte Jahr.'},
+ {categories:['Összes referencia','Rendezvényfotózás','Üzleti portré és brandfotózás','Sajtómegjelenések','Wikipédia-felhasználás','Művészet és kiállítások','Szakmai és archív'], filter:'Szűrés kategória szerint', empty:'Ebben az évben nincs találat ebben a kategóriában. Válassz másik évet vagy nézd meg az összes referenciát.', extra:'Forrásgyűjtemények és fotóalbumok', intro:'Nézd meg a munkáinkat és azt, hogy hol jelentek meg. Válassz kategóriát, majd nyisd meg a keresett évet.'}
+];
+const categoryIds=['all','events','portraits-brand','press','wikipedia','art','archive'];
+const publicEventRows=featured.map(x=>({...x,source:ext.records.find(r=>r.id===x.evidence)}));
+const portfolioEventURLs=new Set(read('event-portfolio-index.json').hasPart.map(x=>normalize(x.url)));
+function categories(row){
+ const m=mediaEntry(row), out=new Set();
+ if(row.kind==='event'||portfolioEventURLs.has(row.url)||row.dateKind==='event'&&row.kind==='portfolio')out.add('events');
+ if(['press','video','archive','mention'].includes(row.kind)||m&&['article','interview','podcast','report','archive'].includes(m.kind))out.add('press');
+ if(/^(?:https:\/\/amcham\.at\/amcham-team\/?|https:\/\/viennafamilynetwork\.com\/business-members\/?|https:\/\/www\.behance\.net\/norbertbanhalmi)$/.test(row.url)||
+    /mismas-gyorgy-1956-usa-corvin-koz|zadory-edua-violin-podcast/.test(row.url)) out.add('portraits-brand');
+ if(/banhalmi\.art\/|kiallitas|ausstellung|exhibition|muvesz|\/kultura\//i.test(row.url)||
+    ['vipach','otven-arnyalat','artineris','ebredes','euforia','merfoldkovek'].includes(m?.project))out.add('art');
+ if(/\.wikipedia\.org\//i.test(row.url))out.add('wikipedia');
+ return out.size?[...out].join(' '):'archive';
+}
+const badges=(cats,i)=>'<div class="reference-category-labels">'+cats.split(' ').map(k=>'<span>'+escape(filterLabels[i].categories[categoryIds.indexOf(k)])+'</span>').join('')+'</div>';
+const categoryAttr=row=>' data-reference-category="'+categories(row)+'"';
 function makeMediaRow(r,i,m){
  const im=m.image,l=labels[i];
  const dateline=r.date?(m.kind==='membership'?['Member since','Mitglied seit','Tag ettől az évtől'][i]:m.dateKind==='edition'?['Edition','Ausgabe','Kiadás'][i]:m.dateKind==='upload'?['Uploaded','Hochgeladen','Feltöltve'][i]:m.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>':escape(l.label);
  const localizedUrl=m.project==='artineris'?['https://www.banhalmi.art/writing.html#budapest-artineris','https://www.banhalmi.art/de-at/writing.html#budapest-artineris',m.url][i]:m.url;
  const sourceLabel=m.profileIdentifier?['Documented programme and profile record','Dokumentiertes Programm und Profilnachweis','Dokumentált program- és profiladatok'][i]:['Publisher or event source','Verlag oder Veranstalter','A kiadó vagy szervező forrása'][i];
- const extras=(m.related||[]).map(u=>externalMedia(u,sourceLabel)).join(' ');
+ const extras=[...(m.related||[]).map((u,n)=>externalMedia(u,m.relatedLabels?.[n]?.[i]||sourceLabel)),...artLinks(projects.get(m.project),i).map(a=>externalMedia(a.url,a.title))].join(' ');
  const event=m.relatedEvent?'<h4>'+escape(m.relatedEvent.name)+'</h4><p><time datetime="'+m.relatedEvent.date+'">'+escape(localeDate(m.relatedEvent.date,languages[i]))+'</time> · '+escape(m.relatedEvent.text[i])+'</p>':'';
- return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'><article class="reference-media-row" data-media-project="'+escape(m.project)+'"><figure><img src="'+escape(im.path)+'" width="'+im.width+'" height="'+im.height+'" loading="lazy" decoding="async" alt="'+escape(im.alt[i])+'"><figcaption>'+externalMedia(im.source,visualLabels[im.kind][i])+(im.credit?' · '+escape(im.credit):'')+(im.license?' · '+externalMedia(im.license,'CC BY-SA 4.0')+' · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'')+'</figcaption></figure><div class="reference-media-text"><a class="public-reference-name" href="'+escape(localizedUrl)+'" target="_blank" rel="noopener noreferrer">'+escape(m.title[i])+'</a><div class="event-reference-meta">'+escape(mediumLabels[m.kind][i]+' · '+m.publisher)+' · '+dateline+'</div><p>'+escape(m.description[i])+'</p>'+(m.credit?'<div class="event-reference-credit">'+escape(copy[i].photo)+': '+escape(m.credit)+'</div>':'')+(extras?'<p class="event-reference-sources">'+extras+'</p>':'')+event+'</div></article></li>';
+ return '<li class="public-reference-row"'+categoryAttr(r)+(r.date?' data-reference-date="'+r.date+'"':'')+ '>'+badges(categories(r),i)+'<article class="reference-media-row" data-media-project="'+escape(m.project)+'"><figure><img src="'+escape(im.path)+'" width="'+im.width+'" height="'+im.height+'" loading="lazy" decoding="async" alt="'+escape(im.alt[i])+'"><figcaption>'+externalMedia(im.source,visualLabels[im.kind][i])+(im.credit?' · '+escape(im.credit):'')+(im.license?' · '+externalMedia(im.license,'CC BY-SA 4.0')+' · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'')+'</figcaption></figure><div class="reference-media-text"><h3 class="reference-card-title"><a class="public-reference-name" href="'+escape(localizedUrl)+'" target="_blank" rel="noopener noreferrer">'+escape(m.title[i])+'</a></h3><div class="event-reference-meta">'+escape(mediumLabels[m.kind][i]+' · '+m.publisher)+' · '+dateline+'</div><p>'+escape(m.description[i])+'</p>'+(m.credit?'<div class="event-reference-credit">'+escape(copy[i].photo)+': '+escape(m.credit)+'</div>':'')+(extras?'<p class="event-reference-sources">'+extras+'</p>':'')+event+'</div></article></li>';
 }
-function mediaBlocks(rs,i,id){
- const groups=new Map();
- for(const row of rs){
-  const media=mediaEntry(row);if(!media)continue;
-  if(!groups.has(media.project))groups.set(media.project,[]);
-  groups.get(media.project).push(row);
- }
- const blocks=[...groups].map(([key,records])=>{
-  const p=projects.get(key),titleId=id+'-media-'+key;
-  const links=artLinks(p,i).map(a=>externalMedia(a.url,a.title)).join(' ');
-  return '<section class="reference-media-project" aria-labelledby="'+titleId+'"><h3 id="'+titleId+'">'+escape(p.name[i])+'</h3>'+(links?'<p class="event-reference-sources">'+links+'</p>':'')+'<ul>'+records.map(r=>makeMediaRow(r,i,mediaEntry(r))).join('\n')+'</ul></section>';
- }).join('');
- const work=rs.filter(r=>!mediaEntry(r));
- return blocks+(work.length?'<ul class="reference-work-list">'+work.map(r=>makeRow(r,i)).join('\n')+'</ul>':'');
+function archiveRows(rs,i,illustrated){
+ return '<ul class="reference-work-list">'+rs.map(r=>{
+  if(illustrated.has(r.slug))return '<li class="public-reference-row"'+categoryAttr(r)+(r.date?' data-reference-date="'+r.date+'"':'')+'>'+badges(categories(r),i)+illustrated.get(r.slug)+'</li>';
+  return mediaEntry(r)?makeMediaRow(r,i,mediaEntry(r)):makeRow(r,i);
+ }).join('\n')+'</ul>';
 }
 function archivedKnownCover(r,i){
  const catalogCover=coverByAlbum.get(identity(r.url));
@@ -486,8 +494,8 @@ function makeRow(r,i){
  const contextLinks=selectedByUrl.get(r.url)?.spotlight?'':(selectedByUrl.get(r.url)?.sources||[]).map(u=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(u.includes('flickr.com')?l.gallery:l.context)+'</a>').join(' ');
  const illustration=(selectedByUrl.get(r.url)?.spotlight?'':renderStory(r,i))+archivedKnownCover(r,i)+sameEventCover;
  const figure=illustration.match(/<figure\b[\s\S]*?<\/figure>/)?.[0]||'';
- const info='<a class="public-reference-name" href="'+escape(featuredAnchor?'#'+featuredAnchor:r.url)+'"'+(featuredAnchor?'':' rel="noopener noreferrer" target="_blank"')+'>'+escape(selectedByUrl.get(r.url)?.titles[i]||reviewByUrl.get(r.url)?.titles[i]||story?.title||r.title)+'</a><div class="event-reference-meta">'+escape(description)+' · '+dateLabel+'</div>'+(r.credit?'<div class="event-reference-credit">'+escape(c.photo)+': '+escape(r.credit)+'</div>':'')+illustration.replace(figure,'')+(contextLinks?'<p class="event-reference-sources">'+contextLinks+'</p>':'')+directPost;
- return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'>'+(figure?'<article class="reference-media-row reference-legacy-card">'+figure+'<div class="reference-media-text">'+info+'</div></article>':info)+'</li>';
+ const info='<h3 class="reference-card-title"><a class="public-reference-name" href="'+escape(featuredAnchor?'#'+featuredAnchor:r.url)+'"'+(featuredAnchor?'':' rel="noopener noreferrer" target="_blank"')+'>'+escape(selectedByUrl.get(r.url)?.titles[i]||reviewByUrl.get(r.url)?.titles[i]||story?.title||r.title)+'</a></h3><div class="event-reference-meta">'+escape(description)+' · '+dateLabel+'</div>'+(r.credit?'<div class="event-reference-credit">'+escape(c.photo)+': '+escape(r.credit)+'</div>':'')+illustration.replace(figure,'')+(contextLinks?'<p class="event-reference-sources">'+contextLinks+'</p>':'')+directPost;
+ return '<li class="public-reference-row"'+categoryAttr(r)+(r.date?' data-reference-date="'+r.date+'"':'')+'>'+badges(categories(r),i)+(figure?'<article class="reference-media-row reference-legacy-card">'+figure+'<div class="reference-media-text">'+info+'</div></article>':info)+'</li>';
 }
 for(const [i,path] of paths.entries()){
  const file=path.slice(1)+'index.html';
@@ -507,21 +515,28 @@ for(const [i,path] of paths.entries()){
    const sources=[row.url,...row.sources].map((u,j)=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(row.sourceLabels[i][j])+'</a>').join(' <span aria-hidden="true">·</span> ');
    return '<section class="section event-publication-section"><div class="container wrap"><article class="event-reference-story" id="'+escape(row.spotlight)+'" aria-labelledby="'+escape(row.spotlight)+'-title"><p class="eyebrow">'+escape(row.spotlight==='featured-st-stephens-ball'?['Charity ball · Vienna, 2026','Wohltätigkeitsball · Wien, 2026','Jótékonysági bál · Bécs, 2026'][i]:['Community project · Vienna, 2026','Gemeinschaftsprojekt · Wien, 2026','Közösségi projekt · Bécs, 2026'][i])+'</p><h2 id="'+escape(row.spotlight)+'-title">'+escape(title)+'</h2>'+renderStory(row,i)+'<p class="event-reference-sources" aria-label="'+escape(l.context)+'">'+sources+'</p></article></div></section>';
  }).join('\n');
- const featuredBlock=featuredStart+'\n'+spotlights+'\n'+renderPortraitSources(i)+'\n'+renderNemanjaSources(i)+'\n'+featuredEnd;
- if(src.includes(featuredStart)){
-   const start=src.indexOf(featuredStart),end=src.indexOf(featuredEnd,start);
-   if(end<0)throw Error('Incomplete reviewed sources block: '+file);
-   src=src.slice(0,start)+featuredBlock+src.slice(end+featuredEnd.length);
- }else{
-   if(!src.includes(marker))throw Error('Missing chronology on '+file);
-   src=src.replace(marker,featuredBlock+'\n'+marker);
+ const firstSpot=src.indexOf(featuredStart), lastSpot=src.indexOf(featuredEnd);
+ if(firstSpot>=0&&lastSpot>=firstSpot)src=src.slice(0,firstSpot)+src.slice(lastSpot+featuredEnd.length).replace(/^\n/,'');
+ const eventStart='<!-- EVENT-PUBLICATION-TIMELINE:START -->', eventEnd='<!-- EVENT-PUBLICATION-TIMELINE:END -->';
+ const illustrated=new Map();
+ for(const article of renderEventReferenceCards(publicEventRows,i)){
+   const id=article.match(/<article[^>]* id="([^"]+)"/)?.[1];
+   if(!id)throw Error('Missing published anchor');
+   illustrated.set(id,article);
  }
+ for(const m of spotlights.matchAll(/<section[^>]*>[\s\S]*?(<article[^>]*id="([^"]+)"[\s\S]*?<\/article>)[\s\S]*?<\/section>/g)){
+  illustrated.set(m[2],m[1]);
+ }
+ const tag=(html,cat)=>html.replace(/^<section\b/,'<section data-reference-category="'+cat+'"').replace(/(<div class="container wrap">)/,'$1'+badges(cat,i));
+ const wikiGallery=renderWikiGallery(i,escape).replace(/(<article[^>]*><h3[^>]*>[\s\S]*?<\/h3>)/g,'$1'+badges('wikipedia',i));
+ const companion=tag(renderPortraitSources(i),'press')+tag(renderNemanjaSources(i),'press events')+tag(wikiGallery,'wikipedia');
+ const wikiSchema='<script type="application/ld+json">'+JSON.stringify(wikiGallerySchema(base,path,i)).replaceAll('<','\\u003c')+'</script>';
  const albumStart=src.indexOf('id="curated-event-albums"'), albumEnd=src.indexOf('</section>',albumStart);
  if(albumStart<0||albumEnd<0)throw Error('Missing themed album section '+file);
  const oldAlbums=src.slice(albumStart,albumEnd);
  const bareAlbums=oldAlbums.replace(/<figure class="event-reference-story-figure" data-flickr-cover-fallback>[\s\S]*?<\/figure>/g,'')
   .replace(/<div class="reference-theme">(<h3[^>]*>[^<]+<\/h3><ul[^>]*>[\s\S]*?<\/ul>)<\/div>/g,'$1');
- const illustrated=bareAlbums.replace(/(<li[^>]* id="reference-album-(\d+)"[^>]*>)(<p><a[^>]*>)([^<]+)(<\/a>)/g,(match,li,album,start,title,stop)=>{
+ const illustratedAlbums=bareAlbums.replace(/(<li[^>]* id="reference-album-(\d+)"[^>]*>)(<p><a[^>]*>)([^<]+)(<\/a>)/g,(match,li,album,start,title,stop)=>{
   const key='flickr-album:'+album;
   const cover=coverByAlbum.get(key);
   if(!cover)return match;
@@ -529,7 +544,7 @@ for(const [i,path] of paths.entries()){
   return li+albumCoverMarkup(cover,i,plain)+start+title+stop;
  });
  let groups=0;
- const themes=illustrated.replace(/(<h3[^>]*>[^<]+<\/h3><ul[^>]*>[\s\S]*?<\/ul>)/g,(_,group)=>{
+ const themes=illustratedAlbums.replace(/(<h3[^>]*>[^<]+<\/h3><ul[^>]*>[\s\S]*?<\/ul>)/g,(_,group)=>{
   groups++;
   return '<div class="reference-theme">'+group+'</div>';
  });
@@ -538,14 +553,26 @@ for(const [i,path] of paths.entries()){
  const l=labels[i], c=copy[i];
  const dated=items.filter(x=>x.date), undated=items.filter(x=>!x.date);
  const years=[...new Set([...dated.map(x=>x.date.slice(0,4)),...filmYears.keys()].filter(x=>x!=='undated'))].sort((a,b)=>b.localeCompare(a));
- const block=(heading,rs,id,films,open=false)=>'<details class="public-reference-group event-context-disclosure" id="'+id+'"'+(open?' open':'')+'><summary><span>'+escape(heading)+'</span> <span aria-hidden="true">•</span> <span class="public-reference-count">'+(rs.length+films.length)+'</span></summary>\n'+mediaBlocks(rs,i,id)+renderHistoricalFilmYear(films,i,escape,id)+'</details>';
- for(const r of items.filter(r=>r.slug))if(!src.includes('id="'+r.slug+'"'))throw Error(file+' missing #'+r.slug);
- const html=marker+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title">\n<div class="container wrap"><h2 id="public-reference-title">'+escape(l.header)+'</h2><p class="public-reference-intro">'+escape(l.intro)+'</p><div class="reference-media-index" aria-label="'+escape(mediaRefs[i])+'"><p>'+escape(['Interviews, reports, podcasts and archived footage are grouped by project inside each year. Books and exhibitions link to their separate ART records.','Interviews, Berichte, Podcasts und Archivvideos sind innerhalb jedes Jahres nach Projekt gegliedert. Bücher und Ausstellungen führen zu eigenen ART-Seiten.','Az interjúk, riportok, podcastok és archív videók évenként, projektek szerint vannak rendezve. A könyvek és kiállítások külön ART-oldalra mutatnak.'][i])+'</p><p>'+externalMedia(videoPlaylist,['Complete BANHALMI media playlist','Vollständige BANHALMI-Medienplaylist','A teljes BANHALMI médiamegjelenések lejátszási lista'][i])+'</p></div>\n'+years.map((year,j)=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,filmYears.get(year)||[],year==='2026')).join('\n')+'\n'+(undated.length||filmYears.has('undated')?block(l.path,undated,'public-reference-undated',filmYears.get('undated')||[]):'')+'\n</div></section>\n'+end;
- const referenceJump='<a class="btn btn-link" href="#public-reference-catalog">'+escape(l.header)+'</a>';
+ const f=filterLabels[i];
+ const block=(heading,rs,id,films,open=false)=>{
+   const count=rs.length+films.length+(open?3:0);
+   return '<details class="public-reference-group event-context-disclosure" name="reference-year" id="'+id+'"'+(open?' open':'')+'><summary><span>'+escape(heading)+'</span> <span aria-hidden="true">•</span> <span class="public-reference-count">'+count+'</span></summary>\n'+
+     '<p class="reference-empty" hidden></p>'+archiveRows(rs,i,illustrated)+renderHistoricalFilmYear(films,i,escape,id,badges)+(open?companion:'')+'</details>';
+ };
+ const yearLabel=['Jump to year','Zum Jahr wechseln','Ugrás egy évhez'][i];
+ const yearOptions=years.map(y=>'<option value="'+y+'"'+(y==='2026'?' selected':'')+'>'+y+'</option>').join('')+(undated.length||filmYears.has('undated')?'<option value="undated">'+escape(l.path)+'</option>':'');
+ const yearPicker='<label class="reference-year-picker" hidden>'+escape(yearLabel)+' <select data-reference-year-select><option value="" disabled>'+escape(yearLabel)+'</option>'+yearOptions+'</select></label>';
+ const buttons=f.categories.map((label,j)=>'<button type="button" data-reference-filter="'+categoryIds[j]+'" aria-pressed="'+(j===0)+'">'+escape(label)+'</button>').join('');
+ const html=marker+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title">\n'+
+   '<div class="container wrap"><h2 id="public-reference-title">'+escape(f.categories[0])+'</h2><p class="public-reference-intro">'+escape(f.intro)+'</p>'+
+   '<template class="reference-empty-template">'+escape(f.empty)+'</template><div class="reference-filters" role="group" aria-label="'+escape(f.filter)+'" hidden>'+buttons+'</div>'+yearPicker+'<p class="reference-results" role="status" aria-live="polite"></p>\n'+years.map(year=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,filmYears.get(year)||[],year==='2026')).join('\n')+'\n'+(undated.length||filmYears.has('undated')?block(l.path,undated,'public-reference-undated',filmYears.get('undated')||[]):'')+
+   '\n<p class="event-reference-credit">'+escape(eventMeta[i].boundary)+'</p></div></section>\n'+wikiSchema+'\n<script src="/assets/js/reference-explorer.js" defer></script>\n'+end;
+ const referenceJump='<a class="btn btn-link" href="#public-reference-catalog">'+escape(f.categories[0])+'</a>';
  const hero=src.match(/<section[^>]*event-reference-site-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
  if(hero){
   // The archive offers its own jump, not a second link back to the event service.
   let revised=hero.replace(/<a\b[^>]*href="\/(?:event-photography|de-at\/eventfotografie|hu\/rendezvenyfotozas)\/"[^>]*>[^<]*<\/a>/g,'');
+  revised=revised.replace(/<a class="btn btn-link" href="#public-reference-catalog">[^<]*<\/a>/,referenceJump);
   if(!revised.includes('href="#public-reference-catalog"'))
     revised=revised.replace(/<\/div>\s*<\/section>$/,referenceJump+'</div></section>');
   src=src.replace(hero,revised);
@@ -558,11 +585,19 @@ for(const [i,path] of paths.entries()){
  if(src.includes(marker)){
   const start=src.indexOf(marker), stop=src.indexOf(end,start);
   if(stop<0)throw Error('Incomplete generated reference block: '+file);
-  src=src.slice(0,start)+html+src.slice(stop+end.length);
+  src=src.slice(0,start).replace(/\n$/,'')+src.slice(stop+end.length).replace(/^\n/,'');
  } else {
   if(src.split('</main>').length!==2)throw Error('Unexpected page layout: '+file);
-  src=src.replace('</main>',html+'\n</main>');
+
  }
+ const extrasStart='<!-- BEGIN supplementary reference sources -->';
+ const currentOpen=src.indexOf(extrasStart);
+ const intro='<details class="reference-supplement section event-publication-section"><summary>'+escape(f.extra)+'</summary>';
+ if(currentOpen>=0)src=src.slice(0,currentOpen)+src.slice(src.indexOf('</summary>',currentOpen)+10);
+ src=src.trimEnd().replace(/<!-- END supplementary reference sources -->\s*<\/details>\s*/,'');
+ if(!src.includes(eventStart)||!src.includes(eventEnd))throw Error('Missing publication timeline: '+file);
+ src=src.replace(eventEnd,eventEnd+'\n'+html+'\n'+extrasStart+intro);
+ src=src.replace('</main>','<!-- END supplementary reference sources --></details>\n</main>');
  if((html.match(/class="public-reference-row"/g)||[]).length!==items.length||
    (html.match(/data-reference-date=/g)||[]).length!==dated.length||
    (undated.length&&html.slice(html.indexOf('id="public-reference-undated"')).includes('data-reference-date=')))throw Error(file+' reference/date parity error');
