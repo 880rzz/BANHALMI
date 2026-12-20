@@ -1688,5 +1688,41 @@
       ]
     },
     "profileIdentifier": "FMRAXT"
+  },
+  {
+    "url": "https://www.becsinaplo.at/post/1956-ujra-elmeselve-egy-forradalom-a-tudomany-es-a-kultura-tukreben",
+    "title": [
+      "How do we tell the story of 1956? Bécsi Napló",
+      "Wie erzählen wir von 1956? Bécsi Napló",
+      "1956 újra elmesélve a Bécsi Naplóban"
+    ],
+    "description": [
+      "At the Austrian Hungarian Research Institute’s conference in Vienna, the Be Smart Kids Club of the Hungarian School of Vienna screened a documentary on 27 November 2026. Working with Norbert Bánhalmi, the students chose what spoke to them from interviews recorded years earlier with Hungarian refugees in New York. Andrea Seidler’s report in Bécsi Napló credits three photographers for the conference images.",
+      "Am 27. November 2026 zeigte der Be Smart Kids Club der Ungarischen Schule in Wien bei einer Tagung des Österreichisch-Ungarischen Forschungsinstituts seinen Dokumentarfilm. Gemeinsam mit Norbert Bánhalmi wählten die Jugendlichen aus älteren New Yorker Interviews mit ungarischen Geflüchteten jene Erinnerungen aus, die sie besonders berührten. Andrea Seidlers Bericht im Bécsi Napló nennt drei Namen für die Konferenzfotos.",
+      "Mit hall meg egy mai bécsi diák azokból a történetekből, amelyeket egykor New Yorkban meséltek el az ’56-os menekültek? A Bécsi Magyar Iskola Be Smart Kids Clubjának fiataljai Bánhalmi Norbert vezetésével ezekből az interjúkból készítettek filmet. A november 27-i bemutatóról is ír Seidler Andrea a Bécsi Naplóban. A lap három névvel közli a konferenciafotók kreditjét."
+    ],
+    "publisher": "Bécsi Napló",
+    "date": "2026-11-27",
+    "dateKind": "event",
+    "kind": "report",
+    "project": "1956-next-generation",
+    "credit": "Bánhalmi Norbert, Csire Márta, Seidler Andrea",
+    "image": {
+      "path": "/assets/img/references/media/vipach-1956-project-cover.webp",
+      "width": 1440,
+      "height": 958,
+      "kind": "owned-project",
+      "source": "https://vipach.at/1956-a-jovo-szemevel.html",
+      "alt": [
+        "Original project cover showing horse-drawn carts on a snowy road",
+        "Ursprüngliches Projekttitelbild mit Pferdewagen auf einer verschneiten Straße",
+        "A projekt eredeti borítóképe, lovas szekerekkel egy havas úton"
+      ]
+    },
+    "related": [
+      "https://www.facebook.com/share/p/1HuJAN4bnK/",
+      "https://www.kozpontiszovetseg.at/post/1956-ujra-elmeselve-oius-konferencia-becs",
+      "https://vipach.at/1956-a-jovo-szemevel.html"
+    ]
   }
 ]
