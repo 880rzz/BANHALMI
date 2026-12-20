@@ -26,6 +26,7 @@ for (const [route, service, eventLink] of pages) {
       await expect(year(2026).locator('.wiki-reference-capture')).toHaveCount(6);
       await expect(year(2026).locator('#wikipedia-gauder time')).toHaveAttribute('datetime','2026-12-08');
       const portrait=year(2026).locator('#wikipedia-magyar');
+      await year(2026).locator('#project-euforia .project-appearances > summary').click();
       await expect(portrait.locator('.reference-primary-publication a')).toHaveAttribute('href',/facebook\.com\/peter\.magyar\.102\/posts\//);
       await expect(portrait.locator('.reference-primary-publication')).toContainText('12');
       const related=portrait.locator('.reference-publication-links');
@@ -57,7 +58,7 @@ for (const [route, service, eventLink] of pages) {
       await expect(opened).toHaveAttribute('id','public-reference-2024');
       await expect.poll(()=>bg(year(2024))).toBe('rgb(20, 39, 64)');
       for(const [video,date] of [['cGXUqKWcRFY','2024-05-15'],['c-C5g2l_gLE','2024-02-14']]){
-        const film=year(2024).locator('[data-archive-film="'+video+'"]');
+        const film=year(2024).locator('#project-touch [data-archive-film="'+video+'"]');
         await expect(film).toHaveAttribute('data-timeline-date',date);
         await expect(film.locator('time')).toHaveAttribute('datetime',date);
         await expect(film).toContainText('2026-10-28');
@@ -123,7 +124,25 @@ for (const [route, service, eventLink] of pages) {
       expect(Math.abs(palette.rail-palette.text)).toBeLessThan(1);
       await expect(row.locator('.event-reference-story strong')).toHaveCount(2);
       await page.locator('#public-reference-catalog select').selectOption('2017');
-      const videos=page.locator('#public-reference-2017 .reference-work-list').locator('img[src*="/film-archive/"],img[src*="/media/youtube-"]');
+      const inspectRail=async row=>row.evaluate(el=>{
+        const title=el.querySelector('h3');
+        const text=el.querySelector('.event-reference-meta')||title.nextElementSibling;
+        const rule=getComputedStyle(title,'::before');
+        return {rail:title.getBoundingClientRect().left+parseFloat(rule.insetInlineStart),text:text.getBoundingClientRect().left,
+          indent:parseFloat(getComputedStyle(title).paddingInlineStart), width:parseFloat(rule.width)};
+      });
+      const project=page.locator('#project-ebredes > .reference-media-row');
+      await expect(project).toBeVisible();
+      await page.locator('#project-ebredes .project-appearances > summary').click();
+      const projectSource=page.locator('#project-ebredes .project-appearance-list > li').filter({has:page.locator('a[href*="she.life.hu/"]')}).first();
+      const navyFilm=page.locator('#project-ebredes .project-appearance-list > li.historical-film-card').first();
+      for(const row of [project,projectSource,navyFilm]){
+        await expect(row).toBeVisible();
+        const actual=await inspectRail(row);
+        expect(Math.abs(actual.rail-actual.text)).toBeLessThan(1);
+        expect(actual.indent).toBeGreaterThan(actual.width);
+      }
+      const videos=page.locator('#project-ebredes .project-appearance-list').locator('img[src*="/film-archive/"],img[src*="/media/youtube-"]');
       expect(await videos.count()).toBeGreaterThan(1);
       const first=await bbox(videos.nth(0)), second=await bbox(videos.nth(1));
       expect(Math.abs(first.width-second.width)).toBeLessThan(1);
@@ -136,6 +155,61 @@ for (const [route, service, eventLink] of pages) {
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
     });
   }
+  test(`projects appear once while their dates and deep links remain: ${route}`,async({page})=>{
+    await page.setViewportSize({width:390,height:900});
+    await page.goto(route);
+    const catalog=page.locator('#public-reference-catalog');
+    for(const [id,count] of [['ebredes',10],['touch',2],['euforia',2]]) {
+      const project=catalog.locator(`[data-reference-project="${id}"]`);
+      await expect(project).toHaveCount(1);
+      await expect(project.locator('.project-cover img')).toHaveCount(1);
+      await expect(project.locator('.project-story p:first-of-type')).not.toBeEmpty();
+      await expect(project.locator('.project-appearance-list > li')).toHaveCount(count);
+    }
+    await catalog.locator('select').selectOption('2022');
+    const later=catalog.locator('#public-reference-2022 .reference-year-project-links a[href="#appearance-ebredes-reflection"]');
+    await later.click();
+    await expect(catalog.locator('details[name="reference-year"][open]')).toHaveAttribute('id','public-reference-2017');
+    await expect(catalog.locator('#project-ebredes .project-appearances')).toHaveAttribute('open','');
+    await expect(catalog.locator('#appearance-ebredes-reflection')).toBeFocused();
+    await expect(catalog.locator('#appearance-ebredes-reflection time')).toHaveAttribute('datetime','2022-06-02');
+    await expect(catalog.locator('#project-ebredes .project-appearance-list a[href*="she.life.hu/"]')).toHaveCount(4);
+    await expect(catalog.locator('#project-ebredes .project-appearance-list a[href*="banhalmi-norbert-profi-fotos-interju"]')).toHaveCount(0);
+    await expect(catalog.locator('#project-ebredes > .reference-media-row a[href$="/exhibitions/ebredes.html"]')).toBeVisible();
+    await page.goto(route+'#appearance-touch-vienna-opening');
+    await expect(catalog.locator('details[name="reference-year"][open]')).toHaveAttribute('id','public-reference-2024');
+    const opening=catalog.locator('#appearance-touch-vienna-opening');
+    await expect(opening).toBeFocused();
+    await expect(opening.locator('time[datetime="2024-02-14"]')).toBeVisible();
+    await expect(opening).toContainText('2026-10-28');
+    await page.goto(route+'#wikipedia-azahriah');
+    await expect(catalog.locator('#wikipedia-azahriah')).toBeFocused();
+    await expect(catalog.locator('#project-euforia .project-appearances')).toHaveAttribute('open','');
+    await expect(catalog.locator('#wikipedia-azahriah time[datetime="2026-04-10"]')).toBeVisible();
+    await expect(catalog.locator('#wikipedia-magyar time[datetime="2026-03-15"]')).toBeVisible();
+    const vienna=catalog.locator('#public-reference-2026 .reference-work-list > li').filter({has:page.locator('a[href*="becsi-magyar-latogatas-a-protokollon-tul"]')});
+    await expect(vienna).toHaveCount(1);
+    const wreath=catalog.locator('article#published-vienna-1956-wreath-laying');
+    await expect(wreath.locator('time[datetime="2026-11-09"]')).toBeVisible();
+    await expect(wreath.locator('strong').filter({hasText:'Michael Ludwig'})).toBeVisible();
+    await expect(wreath.locator('strong').filter({hasText:'Karácsony'})).toBeVisible();
+    const october=catalog.locator('#public-reference-2026 .reference-work-list > li').filter({has:page.locator('a[href*="pfbid0HsjDoV8ASs1oUX1"]')});
+    await expect(october.locator('time[datetime="2026-10-20"]')).toBeVisible();
+    await expect(october.locator('#published-vienna-1956-wreath-laying')).toHaveCount(0);
+    await expect(catalog.locator('[data-project-story]')).toHaveCount(8);
+    await vienna.locator('.reference-project-story > summary').click();
+    await expect(vienna.locator('.reference-project-story p')).toContainText('Christian Stocker');
+    await expect(vienna.locator('.reference-project-story a[href*="bundeskanzleramt.gv.at"]').first()).toBeVisible();
+    await vienna.locator('.reference-related-links > summary').click();
+    const anita=vienna.locator('.reference-related-links li').filter({has:page.locator('a[href*="magyarek-nekifutnak-a-vilagnak"]')});
+    await expect(anita.locator('img')).toHaveAttribute('src','/assets/img/events/reference-covers/becsi-naplo-anita-orban-vienna-20260521.webp');
+    await expect(anita.locator('time[datetime="2026-06-16"]')).toBeVisible();
+    await expect(anita.locator('time[datetime="2026-05-21"]')).toBeVisible();
+    await expect(anita.locator('a[rel="license"]')).toHaveAttribute('href','https://creativecommons.org/licenses/by-sa/4.0/');
+    await page.goto(route+'#wikipedia-uses');
+    await expect(page.locator('#wikipedia-uses li')).toHaveCount(6);
+    await expect(catalog).toBeHidden();
+  });
   test(`event service links to the unified archive: ${service}`,async({page})=>{
     await page.goto(service);
     await page.getByRole('link',{name:eventLink,exact:true}).click();

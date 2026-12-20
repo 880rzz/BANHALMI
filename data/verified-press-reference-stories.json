@@ -277,5 +277,34 @@
         "Zádory Édua hegedűvel a Gramofon eredeti címlapfotóján"
       ]
     }
+  },
+  {
+    "url": "https://www.becsinaplo.at/post/magyarek-nekifutnak-a-vilagnak",
+    "publisher": "Bécsi Napló",
+    "titles": [
+      "Anita Orbán during the Vienna visit · Bécsi Napló",
+      "Anita Orbán beim Besuch in Wien · Bécsi Napló",
+      "Orbán Anita a bécsi látogatáson · Bécsi Napló"
+    ],
+    "story": [
+      "Bécsi Napló published this photograph on 16 June 2026. It shows Hungarian Foreign Minister Anita Orbán during the separate, earlier Vienna visit of 21 May 2026, when the photograph was made.",
+      "Bécsi Napló veröffentlichte dieses Foto am 16. Juni 2026. Es zeigt die ungarische Außenministerin Anita Orbán beim früheren Besuch in Wien am 21. Mai 2026, an dem die Aufnahme entstand.",
+      "A Bécsi Napló 2026. június 16-án közölte a felvételt. Orbán Anita magyar külügyminisztert mutatja a korábbi, május 21-i bécsi látogatáson; a fénykép azon a napon készült."
+    ],
+    "photo": {
+      "path": "/assets/img/events/reference-covers/becsi-naplo-anita-orban-vienna-20260521.webp",
+      "source": "https://static.wixstatic.com/media/9e4c51_bfec8795ab9941308b1ca4db5893929b~mv2.jpg",
+      "width": 1152,
+      "height": 768,
+      "scope": "lead",
+      "captureDate": "2026-05-21",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+      "alts": [
+        "Anita Orbán at the Vienna visit on 21 May 2026",
+        "Anita Orbán beim Besuch in Wien am 21. Mai 2026",
+        "Orbán Anita a 2026. május 21-i bécsi látogatáson"
+      ]
+    }
   }
 ]

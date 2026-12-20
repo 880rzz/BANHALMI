@@ -62,5 +62,19 @@ export function wikiPublicationLinks(record,i){
  return [...new Map(rows.map(([url,label])=>[url,label]))].map(([url,title])=>({url,title}));
 }
 export function wikiGallerySchema(base,path,i){
- return {'@context':'https://schema.org','@type':'ItemList','@id':base+path+'#'+wikiId,name:wikiTitle[i],numberOfItems:records.reduce((a,r)=>a+r.captures.length,0),itemListElement:records.flatMap(r=>r.captures.map(c=>({'@type':'ImageObject',name:r.name[i]+' · '+c.label[i],contentUrl:base+c.path,creditText:r.credits+' (photo); Wikipedia contributors (page text)',copyrightHolder:[{'@type':'Person','@id':'https://www.banhalmi.art/#about',name:r.credits,description:'Photograph only.'},{'@type':'Organization',name:'Wikipedia contributors',description:'Contributing authors of the linked article text.',url:c.url}],license:sa,isBasedOn:[c.url,...(c.revision?[c.revision]:[]),r.source],width:c.width,height:c.height})) ).map((item,i)=>({'@type':'ListItem',position:i+1,item}))};
+ const page=base+path, referenceId=page+'#'+wikiId;
+ const visible=records.map(r=>{
+  const c=portraitPreview(r), about={'@type':'Person',name:r.name[i]};
+  const article={'@type':'CreativeWork',url:c.url,name:c.label[i]};
+  const photographer={'@type':'Person','@id':'https://www.banhalmi.art/#about',name:r.credits,description:labels[i].photo};
+  const textContributors={'@type':'Organization',name:'Wikipedia contributors',description:labels[i].article,url:c.url};
+  const credit=[r.credits,labels[i].article].join(' · ');
+  return {...about,url:page+'#wikipedia-'+r.id,subjectOf:article,
+   image:{'@type':'ImageObject',name:r.name[i]+' · '+c.label[i],contentUrl:base+c.path,width:c.width,height:c.height,
+    creditText:credit,license:sa,copyrightHolder:[photographer,textContributors],isBasedOn:[c.url,...(c.revision?[c.revision]:[]),r.source],
+    about:{'@type':'ImageObject',url:r.source,license:r.photoLicense,creator:photographer,copyrightHolder:photographer}}};
+ });
+ return {'@context':'https://schema.org','@type':'ItemList','@id':referenceId,url:referenceId,name:wikiPortraitTitle[i],
+  description:labels[i].intro,numberOfItems:visible.length,
+  itemListElement:visible.map((item,k)=>({'@type':'ListItem',position:k+1,item}))};
 }
