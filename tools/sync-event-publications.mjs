@@ -26,12 +26,14 @@ const languageList=a=>a.map((text,i)=>({'@value':text,'@language':locale[i]}));
 if(new Set(rows.map(x=>x.slug)).size!==rows.length)throw Error('Duplicate event publication key');
 for(const row of rows){
  if(row.cover&&(!row.cover.url.startsWith('/assets/')||!fs.existsSync(row.cover.url.slice(1))||!row.cover.credit||!row.cover.source))throw Error('Missing local credited cover: '+row.slug);
+ if(row.cover?.albumCover&&(!/^https:\/\/www\.flickr\.com\/photos\/vipach\/albums\/\d+\/$/.test(row.album||'')||!/^https:\/\/www\.flickr\.com\/photos\/vipach\/\d+\/$/.test(row.cover.source)))throw Error('Missing exact Flickr album provenance: '+row.slug);
+ if(row.people && (!Array.isArray(row.people) || row.people.some(p=>!p[0]||p[1]?.length!==3||p[1].some(r=>!r))))throw Error('Incomplete event role: '+row.slug);
  if(!/^\d{4}-\d{2}(?:-\d{2})?$/.test(row.date) || !row.credit || ![row.name,row.description,row.type].every(v=>v.length===3&&v.every(Boolean)))throw Error('Incomplete event-publication data: '+row.slug);
- for(const url of [row.source.url,row.dateSource,row.album??row.source.eventArchive].filter(Boolean)){
+ for(const url of [row.source.url,row.dateSource,row.album??row.source.eventArchive,...(row.relatedPosts||[]).map(post=>post.url)].filter(Boolean)){
   if(new URL(url).protocol!=='https:')throw Error('Non-HTTPS event-publication URL');
  }
 }
-const citations=row=>[row.source.url,row.dateSource,row.source.organizerGallery].filter(Boolean);
+const citations=row=>[row.source.url,row.dateSource,row.source.organizerGallery,...(row.relatedPosts||[]).map(post=>post.url)].filter(Boolean);
 const graph={
  '@context':'https://schema.org','@type':'ItemList','@id':id,url:id,name:languageList(meta.map(x=>x.title)),
  itemListOrder:'https://schema.org/ItemListOrderDescending',numberOfItems:rows.length,
@@ -43,6 +45,7 @@ const graph={
    ...(row.cover?{image:{'@type':'ImageObject',contentUrl:base+row.cover.url,creditText:row.cover.credit,isBasedOn:row.cover.source}}:{}),
    ...(row.city===false?{}:{contentLocation:{'@type':'City',name:row.cityName||'Vienna',containedInPlace:{'@type':'Country',name:row.countryName||'Austria'}}}),
    citation:citations(row),
+   ...(row.people?{mentions:row.people.map(([name,roles])=>({'@type':'Person',name,description:languageList(roles)}))}:{}),
    subjectOf:[...(row.source.url?[{'@type':'SocialMediaPosting',url:row.source.url,publisher:{'@type':row.publisherType||'Organization',name:row.source.publisherOrSubject},...(row.source.publicationDate?{datePublished:row.source.publicationDate}:{})}]:[]), ...(row.source.eventArchive||row.album?[{'@type':'ImageGallery',url:row.album||row.source.eventArchive}]:[])]
  }}))
 };
@@ -61,8 +64,9 @@ for(let i=0;i<sitePages.length;i++){
  const nav='<nav class="event-page-index" aria-label="'+escape(m.nav)+'"><div class="wrap"><a href="#event-film">'+escape(m.film)+'</a><a id="event-references" href="'+referencePages[i]+'#event-references">'+escape(m.title)+'</a></div></nav>';
  const entries=rows.map(row=>{
    const label=row.source.url?.includes('linkedin')?'LinkedIn':'Facebook';
-   const cover=row.cover?'<img class="event-reference-cover" src="'+escape(row.cover.url)+'"'+(row.cover.srcset?' srcset="'+escape(row.cover.srcset)+'" sizes="(max-width:740px) calc(100vw - 40px), (max-width:1400px) 42vw, 550px"':'')+' width="'+row.cover.width+'" height="'+row.cover.height+'" loading="lazy" decoding="async" alt=""/>':'';
-   return '<li><article id="'+escape(row.anchor||('published-'+row.slug))+ '"'+(row.evidenceMarker?' data-event-evidence="'+escape(row.evidenceMarker)+'"':'')+'>'+cover+'<div class="event-reference-card-copy"><p class="event-reference-meta"><time datetime="'+row.date+'">'+escape(formatDate(row.date))+'</time><span>'+escape([row.city===false?'':(row.cityName||city[l]),row.type[i]].filter(Boolean).join(' · '))+'</span></p><h3>'+escape(row.name[i])+'</h3><p>'+escape(row.description[i])+'</p><p class="event-reference-credit">'+escape(m.credit)+': <strong>'+escape(row.credit)+'</strong></p><div class="event-reference-sources">'+(row.source.url?link(row.source.url,m.original+' · '+label):'')+(row.album||row.source.eventArchive?link(row.album||row.source.eventArchive,m.album):'')+(row.dateSource?link(row.dateSource,m.source):'')+(row.source.organizerGallery?link(row.source.organizerGallery,m.official):'')+'</div></div></article></li>';
+   const coverImage=row.cover?'<img class="event-reference-cover" src="'+escape(row.cover.url)+'"'+(row.cover.srcset?' srcset="'+escape(row.cover.srcset)+'" sizes="(max-width:740px) calc(100vw - 40px), (max-width:1400px) 42vw, 550px"':'')+' width="'+row.cover.width+'" height="'+row.cover.height+'" loading="lazy" decoding="async" alt="'+escape(row.cover.alts?.[i]||'')+'"/>':'';
+   const cover=row.cover?.identifyCover?'<figure class="event-reference-cover-figure">'+coverImage+'<figcaption class="event-reference-credit">'+escape((row.cover.albumCover?['Flickr album cover','Flickr-Albumtitelbild','A Flickr-album borítója']:['Cover photo','Titelfoto','Borítókép'])[i])+': '+escape(row.cover.credit)+' · '+link(row.cover.source,['Image source','Bildquelle','Képforrás'][i])+'</figcaption></figure>':coverImage;
+   return '<li><article id="'+escape(row.anchor||('published-'+row.slug))+ '"'+(row.evidenceMarker?' data-event-evidence="'+escape(row.evidenceMarker)+'"':'')+'>'+cover+'<div class="event-reference-card-copy"><p class="event-reference-meta"><time datetime="'+row.date+'">'+escape(formatDate(row.date))+'</time><span>'+escape([row.city===false?'':(row.cityName||city[l]),row.type[i]].filter(Boolean).join(' · '))+'</span></p><h3>'+escape(row.name[i])+'</h3><p>'+escape(row.description[i])+'</p>'+(row.people?.length?'<p class="event-reference-people">'+row.people.map(([name,roles])=>'<strong>'+escape(name)+'</strong>, '+escape(roles[i])).join('; ')+'.</p>':'')+'<p class="event-reference-credit">'+escape(m.credit)+': <strong>'+escape(row.credit)+'</strong></p><div class="event-reference-sources">'+(row.source.url?link(row.source.url,m.original+' · '+label):'')+(row.album||row.source.eventArchive?link(row.album||row.source.eventArchive,m.album):'')+(row.dateSource?link(row.dateSource,m.source):'')+(row.source.organizerGallery?link(row.source.organizerGallery,m.official):'')+(row.relatedPosts||[]).map(post=>link(post.url,post.name)).join('')+'</div></div></article></li>';
  }).join('');
  const section='<section class="section-band event-publication-section" data-surface="soft" id="event-references" aria-labelledby="event-references-title"><div class="wrap"><div class="section-head"><h2 id="event-references-title">'+escape(m.title)+'</h2><p>'+escape(m.intro)+'</p></div><ol class="event-publication-timeline" role="list" reversed>'+entries+'</ol><p class="event-reference-credit">'+escape(m.boundary)+'</p></div></section>';
  const markerStart='<!-- EVENT-PAGE-INDEX:START -->', markerEnd='<!-- EVENT-PAGE-INDEX:END -->';
