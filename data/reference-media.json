@@ -1612,5 +1612,68 @@
     "related": [
       "https://www.flickr.com/photos/vipach/albums/72177720335803138/"
     ]
+  },
+  {
+    "url": "https://www.kozpontiszovetseg.at/post/tokfesztival",
+    "title": [
+      "Pumpkin Festival on Schwedenplatz",
+      "Kürbisfest am Schwedenplatz",
+      "Tökfesztivál a Schwedenplatzon"
+    ],
+    "description": [
+      "The Központi Szövetség published a report about the community festival on Schwedenplatz in Vienna and credited this photo to Bánhalmi / WeAreBrandArt. The detail crop shows the craft materials, not the people in the photograph.",
+      "Der Központi Szövetség berichtete über das Gemeinschaftsfest am Wiener Schwedenplatz und nennt Bánhalmi / WeAreBrandArt als Fotocredit. Der Ausschnitt zeigt die Bastelmaterialien, nicht die Personen des Originalfotos.",
+      "A Központi Szövetség beszámolója a bécsi Schwedenplatz közösségi programjáról Bánhalmi / WeAreBrandArt kredittel közölte a fotót. A képkivágás a kézműves program kellékeit mutatja, a szereplők nélkül."
+    ],
+    "publisher": "Központi Szövetség · Zentralverband",
+    "date": "2024-10-23",
+    "dateKind": "publication",
+    "kind": "photography",
+    "project": "zentralverband",
+    "credit": "Bánhalmi | @WeAreBrandArt",
+    "image": {
+      "path": "/assets/img/references/media/zentralverband-pumpkin-detail.webp",
+      "width": 840,
+      "height": 433,
+      "kind": "publication-photo",
+      "source": "https://www.kozpontiszovetseg.at/post/tokfesztival",
+      "alt": [
+        "Pumpkins and carving materials at the Schwedenplatz festival",
+        "Kürbisse und Schnitzwerkzeug beim Fest am Schwedenplatz",
+        "Tökök és faragóeszközök a Schwedenplatz fesztiválján"
+      ]
+    }
+  },
+  {
+    "url": "https://www.banhalmi.art/hu/writing.html",
+    "originalSource": "https://budapest.artineris.com/hu/events/?acode=MMEMR",
+    "title": [
+      "Open Studio BANHALMI · Budapest Artineris 2026",
+      "Open Studio BANHALMI · Budapest Artineris 2026",
+      "Open Studio BANHALMI · Budapest Artineris 2026"
+    ],
+    "description": [
+      "Budapest Artineris listed Norbert Bánhalmi’s open studio in its 2026 programme. The idea was simple: walk into the Budapest studio, step in front of the camera and leave with a personally retouched portrait. BANHALMI hosted the session; Budapest Artineris featured it in the programme. The image is from the BANHALMI studio archive, not from the event.",
+      "Budapest Artineris führte Norbert Bánhalmis offenes Studio im Programm 2026. Die Idee war einfach: ins Budapester Studio kommen, vor die Kamera treten und ein persönlich retuschiertes Porträt mitnehmen. BANHALMI organisierte den Termin; Budapest Artineris nahm ihn ins Programm auf. Das Bild stammt aus dem BANHALMI-Studioarchiv, nicht von der Veranstaltung.",
+      "A Budapest Artineris 2026-os programjában Bánhalmi Norbert megnyitotta budapesti stúdióját. Az ötlet egyszerű volt: aki betér, a kamera elé állhat, és egy helyben retusált portréval mehet haza. A házigazda a BANHALMI volt, a programot a Budapest Artineris közölte. A kép a BANHALMI stúdióarchívumából való, nem az eseményen készült."
+    ],
+    "publisher": "Budapest Artineris · BANHALMI",
+    "date": "2026-09-25",
+    "dateKind": "event",
+    "kind": "participation",
+    "project": "artineris",
+    "image": {
+      "path": "/assets/img/references/media/artineris-banhalmi-archive.webp",
+      "width": 800,
+      "height": 623,
+      "kind": "archival-studio",
+      "source": "https://www.banhalmiphotography.com/assets/img/curated/books-exhibitions-studio-archive-800w.webp",
+      "alt": [
+        "Photobooks and prints from the BANHALMI studio archive",
+        "Fotobücher und Abzüge aus dem BANHALMI-Studioarchiv",
+        "Fotókönyvek és nyomatok a BANHALMI stúdióarchívumából"
+      ],
+      "credit": "BANHALMI"
+    }
   }
 ]

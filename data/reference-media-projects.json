@@ -223,5 +223,23 @@
       "Szakmai tagságok"
     ],
     "art": []
+  },
+  {
+    "id": "zentralverband",
+    "name": [
+      "Központi Szövetség / Zentralverband",
+      "Központi Szövetség / Zentralverband",
+      "Központi Szövetség"
+    ],
+    "art": []
+  },
+  {
+    "id": "artineris",
+    "name": [
+      "Budapest Artineris · Artist participation",
+      "Budapest Artineris · Künstlerische Teilnahme",
+      "Budapest Artineris · Művészeti részvétel"
+    ],
+    "art": []
   }
 ]

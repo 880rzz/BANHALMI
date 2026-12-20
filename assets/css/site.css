@@ -9137,3 +9137,50 @@ html body main.partner-reference-page .reference-media-project h3 { color:var(--
  .reference-media-project .reference-media-row { grid-template-columns: minmax(0,1fr); }
  .reference-media-row figure { max-inline-size: min(100%, 20rem); }
 }
+
+/* Historical film references: use the existing typography and readable,
+   shrinkable tracks. No third-party player or thumbnail request on load. */
+html body main.partner-reference-page .historical-film-playlist {
+  margin-block: 1rem;
+  padding: clamp(14px,3vw,26px);
+  border: 1px solid rgba(75,102,128,.27);
+  border-radius: 7px;
+  min-inline-size: 0;
+  background: linear-gradient(140deg,#fff,#edf0f4);
+  color: #182c45;
+}
+html body main.partner-reference-page .historical-film-playlist > summary {
+  font-weight: 650;
+  min-block-size: 44px;
+}
+html body main.partner-reference-page .historical-film-playlist > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body main.partner-reference-page .historical-film-card {
+  display: grid;
+  grid-template-columns: minmax(0,12rem) minmax(0,1fr);
+  align-items: start;
+  gap: .75rem 1.15rem;
+  margin: 0;
+  padding-block: 1rem;
+  border-block-start: 1px solid rgba(75,102,128,.25);
+}
+html body main.partner-reference-page .historical-film-card :is(figure,h3,p) {
+  margin: 0;
+  min-inline-size: 0;
+}
+html body main.partner-reference-page .historical-film-card img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+html body main.partner-reference-page .historical-film-card :is(p,figcaption) { margin-top:.4rem; }
+html body main.partner-reference-page .historical-film-card figcaption { font-size:.8rem; }
+html body main.partner-reference-page .historical-film-card a { color:#244965; overflow-wrap:anywhere; }
+html body main.partner-reference-page .historical-film-card a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(max-width:550px){
+  html body main.partner-reference-page .historical-film-card { grid-template-columns: minmax(0,1fr); }
+  html body main.partner-reference-page .historical-film-card figure { max-inline-size:min(100%,20rem); }
+}
