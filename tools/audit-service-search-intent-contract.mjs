@@ -186,11 +186,12 @@ const portraitBrandBridges = [
 for (const bridge of portraitBrandBridges) {
   const portraitHtml = fs.readFileSync(bridge.portrait, 'utf8');
   const heroStart = portraitHtml.indexOf('<section class="hero service-hero');
-  const heroEnd = portraitHtml.indexOf('<div class="hero-actions', heroStart);
+  const heroEnd = portraitHtml.indexOf('</section>', heroStart);
   if (heroStart < 0 || heroEnd < 0) {
     errors.push(bridge.portrait + ': editorial service hero missing');
   } else {
-    const intro = portraitHtml.slice(heroStart, heroEnd);
+    const intro = portraitHtml.slice(heroStart, heroEnd)
+      .match(/<p class="service-search-context"[^>]*>[\s\S]*?<\/p>/)?.[0] || '';
     if (!bridge.portraitNarrative.test(intro) || !intro.includes('href="' + bridge.brandRoute + '"')) {
       errors.push(bridge.portrait + ': localised contextual Brand choice missing from hero prose');
     }
