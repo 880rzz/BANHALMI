@@ -17,7 +17,7 @@ for(const route of [...serviceRoutes,...quoteRoutes]){
   const main=html.indexOf('<main id="main">');
   const heroEnd=html.indexOf('</section>',main)+'</section>'.length;
   assert.ok(main>=0 && heroEnd>main,`${route}: service hero must exist`);
-  // Pricing belongs to the single closed disclosure at the bottom of the service page.
+  // Detailed package pricing stays in one closed disclosure; a starting price can appear in the opening decision.
   // It must follow the hero and remain structurally contained in that section;
   // it is not required to sit immediately below the hero.
   assert.ok(match.index>heroEnd,`${route}: pricing cannot interrupt hero`);
@@ -51,15 +51,18 @@ assert.equal(positioning.includedRetouchedImagesTotalPerProject, brandService.in
 assert.equal(library.publicFixedPrice, false);
 for (const [route, quote, contact, price, retouch] of [
   ['lifestyle', '/requestaquote/', '/contact/#contact-form', '€790', 'three retouched photographs'],
-  ['hu/brand', '/hu/ajanlatkeres/', '/hu/kapcsolat/#message', '316 000 Ft-tól (€790)', 'három retusált képet'],
-  ['de-at/brand', '/de-at/anfrage/', '/de-at/kontakt/#kontaktformular', '€790', 'drei retuschierte Fotos'],
+  ['hu/brand', '/hu/ajanlatkeres/', '/hu/kapcsolat/#message', '790 €-tól', 'három retusált képet'],
+  ['de-at/brand', '/de-at/anfrage/', '/de-at/kontakt/#kontaktformular', '790 €', 'drei retuschierte Fotos'],
 ]) {
   const html = fs.readFileSync(route + '/index.html', 'utf8');
   const scope = html.match(/<div class="prose" data-brand-scope-comparison="true"[\s\S]*?<\/div>/);
   assert.ok(scope && scope.index < html.indexOf('<details class="quote-decision-guide" data-pricing-disclosure="service">'), route + ': scope must be visible before the pricing disclosure');
   const standard = scope[0].match(/<p[^>]*data-brand-positioning="brand120">[\s\S]*?<\/p>/)?.[0];
   const bespoke = scope[0].match(/<p[^>]*data-brand-visual-library="custom">[\s\S]*?<\/p>/)?.[0];
-  assert.ok(standard && standard.includes(price) && standard.includes(retouch) && standard.includes('120'), route + ': match the source package');
+  assert.ok(standard && standard.includes(retouch) && standard.includes('120'), route + ': match the source package');
+  const displayedStart = html.match(/data-decision-price="brand120">([^<]+)<\/strong>/)?.[1];
+  assert.ok(displayedStart && displayedStart.includes(price), route + ': opening decision matches the verified starting price');
+  assert.ok(!standard.includes(price), route + ': do not repeat the opening price in the always-visible scope');
   assert.ok(bespoke && bespoke.includes('Executive Visual Library') && !/€|\bFt\b/.test(bespoke), route + ': never assign the base price to the custom library');
   assert.ok(scope[0].includes(quote + '?service=brand&amp;brand_duration=brand120#quote-calculator'));
   assert.ok(scope[0].includes(contact));
