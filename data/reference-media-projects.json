@@ -1,0 +1,227 @@
+[
+  {
+    "id": "interviews",
+    "name": [
+      "Interviews and profiles",
+      "Interviews und Porträts",
+      "Interjúk és portrék"
+    ],
+    "art": []
+  },
+  {
+    "id": "ebredes",
+    "name": [
+      "Ébredés / Awakening",
+      "Ébredés / Erwachen",
+      "Ébredés – az Új kezdet"
+    ],
+    "art": [
+      "/exhibitions/ebredes.html",
+      "/books/book-ebredes.html"
+    ]
+  },
+  {
+    "id": "a-no-vilaga",
+    "name": [
+      "A Nő világa / The World of Woman",
+      "A Nő világa / Die Welt der Frau",
+      "A Nő világa"
+    ],
+    "art": [
+      "/exhibitions/anovilaga.html",
+      "/books/book-anovilaga.html"
+    ]
+  },
+  {
+    "id": "szosszenetek",
+    "name": [
+      "Szösszenetek",
+      "Szösszenetek",
+      "Szösszenetek"
+    ],
+    "art": [
+      "/exhibitions/szosszenetek.html",
+      "/books/book-szosszenetek.html"
+    ]
+  },
+  {
+    "id": "meses",
+    "name": [
+      "Mesés",
+      "Mesés",
+      "Mesés"
+    ],
+    "art": [
+      "/books/book-meses-konyv.html"
+    ]
+  },
+  {
+    "id": "menopauza",
+    "name": [
+      "A menopauza szexi",
+      "A menopauza szexi",
+      "A menopauza szexi"
+    ],
+    "art": [
+      "/books/book-menopauza-szexi.html"
+    ]
+  },
+  {
+    "id": "the-frame",
+    "name": [
+      "The Frame",
+      "The Frame",
+      "The Frame"
+    ],
+    "art": [
+      "/exhibitions/theframe.html"
+    ]
+  },
+  {
+    "id": "merfoldkovek",
+    "name": [
+      "Mérföldkövek ’56",
+      "Mérföldkövek ’56",
+      "Mérföldkövek ’56"
+    ],
+    "art": [
+      "/exhibitions/merfoldkovek1956.html"
+    ]
+  },
+  {
+    "id": "apa-lettem",
+    "name": [
+      "Apa lettem / I became a father",
+      "Apa lettem / Ich bin Vater geworden",
+      "Apa lettem"
+    ],
+    "art": [
+      "/exhibitions/fotokiallitas5.html"
+    ]
+  },
+  {
+    "id": "otven-arnyalat",
+    "name": [
+      "A Nő ötven árnyalata",
+      "A Nő ötven árnyalata",
+      "A Nő ötven árnyalata"
+    ],
+    "art": [
+      "/exhibitions/fotokiallitas4.html"
+    ]
+  },
+  {
+    "id": "te-is-lehetsz",
+    "name": [
+      "Te is lehetsz…",
+      "Te is lehetsz…",
+      "Te is lehetsz…"
+    ],
+    "art": [
+      "/exhibitions/teislehetsz.html"
+    ]
+  },
+  {
+    "id": "new-york",
+    "name": [
+      "Hungarian women in New York",
+      "Ungarische Frauen in New York",
+      "Magyar nők New Yorkban"
+    ],
+    "art": [
+      "/exhibitions/fotokiallitas3.html"
+    ]
+  },
+  {
+    "id": "vipach",
+    "name": [
+      "VIPACH team exhibitions",
+      "VIPACH-Gemeinschaftsausstellungen",
+      "VIPACH-csapatkiállítások"
+    ],
+    "art": []
+  },
+  {
+    "id": "viko",
+    "name": [
+      "Vikó Speier: partner publications",
+      "Vikó Speier: Beiträge von Partnern",
+      "Vikó Speier: partnereink megjelenései"
+    ],
+    "art": []
+  },
+  {
+    "id": "behind-the-scenes",
+    "name": [
+      "Behind the scenes and professional conversations",
+      "Hinter den Kulissen und Fachgespräche",
+      "Szakmai beszélgetések és kulisszák mögött"
+    ],
+    "art": []
+  },
+  {
+    "id": "digital-gallery",
+    "name": [
+      "Balaton Digital Gallery",
+      "Balaton Digital Gallery",
+      "Balaton Digital Gallery"
+    ],
+    "art": []
+  },
+  {
+    "id": "euforia",
+    "name": [
+      "EUFÓRIA / The Anatomy of Presence",
+      "EUFÓRIA / Anatomie der Präsenz",
+      "EUFÓRIA – a Jelenlét anatómiája"
+    ],
+    "art": [
+      "/exhibitions/euforia.html"
+    ]
+  },
+  {
+    "id": "kaiser-wiesn",
+    "name": [
+      "Wiener Kaiser Wiesn",
+      "Wiener Kaiser Wiesn",
+      "Wiener Kaiser Wiesn"
+    ],
+    "art": []
+  },
+  {
+    "id": "belvedere",
+    "name": [
+      "Advent at the Belvedere",
+      "Advent am Belvedere",
+      "Advent a Belvederében"
+    ],
+    "art": []
+  },
+  {
+    "id": "viko-articles",
+    "name": [
+      "Vikó Speier: her own articles",
+      "Vikó Speier: eigene Beiträge",
+      "Speier Vikó saját cikkei"
+    ],
+    "art": []
+  },
+  {
+    "id": "viko-interviews",
+    "name": [
+      "Interviews with Vikó Speier",
+      "Interviews mit Vikó Speier",
+      "Interjúk Speier Vikóval"
+    ],
+    "art": []
+  },
+  {
+    "id": "memberships",
+    "name": [
+      "Professional memberships",
+      "Berufliche Mitgliedschaften",
+      "Szakmai tagságok"
+    ],
+    "art": []
+  }
+]
