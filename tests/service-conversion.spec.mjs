@@ -25,9 +25,15 @@ for(const route of routes){
     await expect(page).toHaveURL(/#next-step$/);
     await expect(page.locator('#next-step')).toBeVisible();
     await page.goto(route);
-    await page.locator('[data-service-hero-actions="stage22"] a[href="#selected-work"]').click();
-    await expect(page).toHaveURL(/#selected-work$/);
-    await expect(page.locator('#selected-work')).toBeVisible();
+    if (/event-photography|rendezvenyfotozas|eventfotografie/.test(route)) {
+      // The event portfolio lives on the separate references route.
+      await expect(actions.locator('a[href="#selected-work"]')).toHaveCount(0);
+      await expect(page.locator('.event-page-index a#event-references')).toHaveAttribute('href', /#event-references$/);
+    } else {
+      await actions.locator('a[href="#selected-work"]').click();
+      await expect(page).toHaveURL(/#selected-work$/);
+      await expect(page.locator('#selected-work')).toBeVisible();
+    }
     await expect(page.locator('#next-step article.card')).toHaveCount(3);
   });
 }

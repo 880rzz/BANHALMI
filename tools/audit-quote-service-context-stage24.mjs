@@ -114,14 +114,14 @@ for(const [relative,config] of Object.entries(pages)){
   }
   for(const match of html.matchAll(/href="([^"]+\?service=([^"&#]+))/g)) contextualOccurrences.push({file:relative,href:match[1],service:match[2]});
 }
-if(contextualOccurrences.length!==42) errors.push('expected exactly 42 scoped service-context links, found '+contextualOccurrences.length);
+if(contextualOccurrences.length!==48) errors.push('expected exactly 48 scoped service-context links, found '+contextualOccurrences.length);
 for(const item of contextualOccurrences) if(!Object.prototype.hasOwnProperty.call(allowed,item.service)) errors.push(item.file+': unsupported public service context '+item.service);
 const engine=fs.readFileSync(path.join(root,'assets/js/quote-calculator.js'),'utf8');
 for(const token of ['serviceContextToCategory','categoryToServiceContext','new URLSearchParams(window.location.search)','Object.prototype.hasOwnProperty.call(serviceContextToCategory','applyRequestedServiceContext(f)','syncServiceContextFromCategory(f,true)','input[name="service_context"]','updateServiceContextLanguageLinks','window.history.replaceState','brand_duration','ensureBrandDurationDefault']) if(!engine.includes(token)) errors.push('quote-calculator.js: missing '+token);
 for(const [service,category] of Object.entries(allowed)) if(!engine.includes((service.includes('-')?"'"+service+"'":service)+":'"+category+"'")) errors.push('quote-calculator.js: missing allowlist mapping '+service+' → '+category);
 for(const relative of quotePages){
   const html=fs.readFileSync(path.join(root,relative),'utf8');
-  if(!html.includes('/assets/js/quote-calculator.js?v=20261124-intent-prefill-v3')) errors.push(relative+': current quote engine version missing');
+  if(!html.includes('/assets/js/quote-calculator.js?v=20261220-eur-first')) errors.push(relative+': current quote engine version missing');
   if(!html.includes('id="quote-calculator" open')) errors.push(relative+': service deep link must land on the open calculator');
   const head=(html.match(/<head>[\s\S]*?<\/head>/)||[''])[0];
   if(metadataWithoutJsonLd(html).includes('?service=')) errors.push(relative+': source metadata must stay query-free');
@@ -130,4 +130,4 @@ for(const relative of quotePages){
   if((html.match(/name="category"[^>]*value="individual"|value="individual"[^>]*name="category"/g)||[]).length<1) errors.push(relative+': individual fallback category missing');
 }
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
-console.log('Stage-twenty-four quote service-context audit passed: 42 scoped links map four public services safely across three localized quote builders.');
+console.log('Stage-twenty-four quote service-context audit passed: 48 scoped links map four public services safely across three localized quote builders.');

@@ -44,10 +44,11 @@ for (const [path, destination] of [
   assert.doesNotMatch(event, /id="event-flickr-gallery"/);
   assert.doesNotMatch(event, /href="#event-flickr-gallery"/);
   assert.doesNotMatch(event, /external-proof-card/);
-  assert.match(
-    event,
-    /data-service-hero-actions="stage22"><a class="btn btn-ghost" href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/
-  );
+  const actions = event.match(/data-service-hero-actions="stage22">([\s\S]*?)<\/div>/)?.[1] || '';
+  assert.match(actions, /<a class="btn-link" href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/,
+    "The public Flickr archive remains a secondary hero reference");
+  assert.match(actions, /^<a class="btn btn-primary"[^>]+service=event/,
+    "The first action is the localized event estimate");
   assert.doesNotMatch(event, /data-service-hero-actions="stage22"[\s\S]*?href="#selected-work"/);
   assert.match(event, /href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/);
   assert.ok(html.includes("/albums/" + ids[0]), path + " must link the embassy-credit album");

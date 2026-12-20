@@ -23,7 +23,7 @@ for(const [lang,d] of Object.entries(copy)){
  assert.ok(quote.includes('id="art_type-performer"'),lang+' artist quote keeps a dedicated performer choice');
  assert.ok(art.includes(d.privateUrl),lang+' private portrait/boudoir/lingerie route');
  assert.ok(art.includes(d.nudeUrl),lang+' private artistic route remains machine-linked');
- assert.ok(quote.includes('/assets/js/quote-calculator.js?v=20261124-intent-prefill-v3'),lang+' revised calculator is cache-safe');
+ assert.ok(quote.includes('/assets/js/quote-calculator.js?v=20261220-eur-first'),lang+' revised calculator is cache-safe');
 }
 for(const [file,key] of [['customer-intent-model.json','intents'],['customer-needs.json','needs']]){
  const d=JSON.parse(read(file));assert.ok(d[key].some(i=>i.id==='everyday-personal-portrait'));

@@ -6,22 +6,22 @@ import { readFileSync } from 'node:fs';
 // homepages. This preserves owners while clarifying anchor phrases.
 const sites = [
   { path: 'index.html', labels: [
-    ['/portrait/', 'Portrait Photography'],
-    ['/lifestyle/', 'Brand Photography'],
-    ['/event-photography/', 'Event Photography'],
-    ['/fine-art/', 'Artists &amp; Performers Photography']
+    ['/portrait/', 'A new CV, LinkedIn or executive portrait'],
+    ['/lifestyle/', 'One image library for your brand'],
+    ['/event-photography/', 'Photographs of your event'],
+    ['/fine-art/', 'An artist portrait or portfolio']
   ]},
   { path: 'hu/index.html', labels: [
-    ['/hu/portre/', 'Portréfotózás'],
-    ['/hu/brand/', 'Brandfotózás'],
-    ['/hu/rendezvenyfotozas/', 'Rendezvényfotózás'],
-    ['/hu/muveszi-fotografia/', 'Művészek és előadók fotózása']
+    ['/hu/portre/', 'Új CV-, LinkedIn- vagy vezetői portré'],
+    ['/hu/brand/', 'Összehangolt képek a márkához'],
+    ['/hu/rendezvenyfotozas/', 'Fotók a rendezvényéről'],
+    ['/hu/muveszi-fotografia/', 'Művészportré vagy portfólió']
   ]},
   { path: 'de-at/index.html', labels: [
-    ['/de-at/portrait/', 'Porträtfotografie'],
-    ['/de-at/brand/', 'Brandfotografie'],
-    ['/de-at/eventfotografie/', 'Eventfotografie'],
-    ['/de-at/fine-art/', 'Fotografie für Kunstschaffende &amp; Performer:innen']
+    ['/de-at/portrait/', 'Ein neues Foto für Lebenslauf, LinkedIn oder Führungskräfte'],
+    ['/de-at/brand/', 'Einheitliche Bilder für Ihre Marke'],
+    ['/de-at/eventfotografie/', 'Fotos von Ihrer Veranstaltung'],
+    ['/de-at/fine-art/', 'Ein Künstlerporträt oder Portfolio']
   ]}
 ];
 const protectedTitles = {
