@@ -8,9 +8,9 @@ const read = file => fs.readFileSync(file,'utf8');
 const readJson = file => JSON.parse(read(file));
 const policy = readJson(POLICY_PATH);
 const visibleTerms = {
-  en: [/For companies based in Vienna/,/outside Vienna\? Ask for an individual quote/,/at least 10 hours per month/,/3, 6 or 12 months/,/do not carry over/,/One photographer/,/shared selection/,/Each started half-hour/,/Request dates at least 14 days ahead/,/less than 48 hours before the confirmed start uses the booked hours/,/separately approved one-off quote/,/this is a non-binding enquiry/,/No renewal or payment is triggered/,/written agreement governs/],
-  'hu-HU': [/Bécsi székhelyű cégeknek/,/Bécsen kívüli helyszín\? Kérjen egyedi ajánlatot/,/havi legalább 10 óra/,/3, 6 vagy 12 hónapra/,/nem vihetők át/,/Egy fotós/,/közös válogatás/,/Minden megkezdett félórát/,/Legalább 14 nappal/,/kevesebb mint 48 órával mondja le, a lefoglalt idő levonódik/,/külön jóváhagyott alkalmi ajánlattal/,/nem foglalás, nem indít fizetést és nem hosszabbít/,/Az írásban aláírt megállapodás az irányadó/],
-  'de-AT': [/Für Unternehmen mit Sitz in Wien/,/Termin außerhalb Wiens/,/mindestens 10 Stunden pro Monat/,/3, 6 oder 12 Monaten/,/nicht übertragbar/,/Eine Fotografin oder ein Fotograf/,/gemeinsame Bildauswahl/,/Jede angefangene halbe Stunde/,/mindestens 14 Tage/,/weniger als 48 Stunden vor dem bestätigten Beginn ab, werden die gebuchten Stunden angerechnet/,/getrennten, schriftlich freigegebenen Einzelangebots/,/löst keine Buchung, Zahlung oder Verlängerung aus/,/Maßgeblich ist die schriftliche Vereinbarung/]
+  en: [/For companies based in Vienna/,/outside Vienna\? Ask for an individual quote/,/no minimum monthly commitment/,/3, 6 or 12 months/,/do not carry over/,/One photographer/,/shared selection/,/Each started half-hour/,/Request dates at least 14 days ahead/,/less than 48 hours before the confirmed start uses the booked hours/,/separately approved one-off quote/,/this is a non-binding enquiry/,/No renewal or payment is triggered/,/written agreement governs/],
+  'hu-HU': [/Bécsi székhelyű cégeknek/,/Bécsen kívüli helyszín\? Kérjen egyedi ajánlatot/,/Nincs havi minimum/,/3, 6 vagy 12 hónapra/,/nem vihetők át/,/Egy fotós/,/közös válogatás/,/Minden megkezdett félórát/,/Legalább 14 nappal/,/kevesebb mint 48 órával mondja le, a lefoglalt idő levonódik/,/külön jóváhagyott alkalmi ajánlattal/,/nem foglalás, nem indít fizetést és nem hosszabbít/,/Az írásban aláírt megállapodás az irányadó/],
+  'de-AT': [/Für Unternehmen mit Sitz in Wien/,/Termin außerhalb Wiens/,/keine monatliche Mindestabnahme/,/3, 6 oder 12 Monaten/,/nicht übertragbar/,/Eine Fotografin oder ein Fotograf/,/gemeinsame Bildauswahl/,/Jede angefangene halbe Stunde/,/mindestens 14 Tage/,/weniger als 48 Stunden vor dem bestätigten Beginn ab, werden die gebuchten Stunden angerechnet/,/getrennten, schriftlich freigegebenen Einzelangebots/,/löst keine Buchung, Zahlung oder Verlängerung aus/,/Maßgeblich ist die schriftliche Vereinbarung/]
 };
 const rateText = {en:rate=>`€${rate}/hour`,'hu-HU':rate=>`${rate} €/óra`,'de-AT':rate=>`${rate} €/Std.`};
 
@@ -31,7 +31,11 @@ for(const [locale,entry] of Object.entries(policy.locales)) {
     for(const rate of Object.values(policy.pricing.grossPerHour)) assert(main.includes(rateText[locale](rate)));
     assert(visible.includes('('+policy.pricing.vatPercent+(locale==='de-AT'?' %':'%')+')'));
     const input=main.match(/<input [^>]+name="hours"[^>]+>/)?.[0];
-    assert(input?.includes(`min="${policy.minimumHoursPerMonth}"`));
+    assert(input?.includes('min="0"'));
+    assert.equal(policy.minimumHoursPerMonth,null);
+    assert(!schema['@graph'][1].offers.some(offer => 'eligibleQuantity' in offer.priceSpecification));
+    const hero=main.slice(0,main.indexOf('monthly-quote-workbench'));
+    assert.doesNotMatch(hero,/€|(?:1[., ]950|2[., ]000)/);
     assert(input?.includes(`step="${policy.purchaseIncrementHours}"`));
     const term=main.match(/<select [^>]*name="term"[^>]*>([^]*?)<\/select>/)?.[1];
     assert.deepEqual([...term.matchAll(/<option[^>]*>(\d+)<\/option>/g)].map(m=>Number(m[1])),policy.termMonths);

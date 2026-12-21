@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 
 const routes = [
   ['/monthly-photography/','/requestaquote/','/client-orders/'],
@@ -23,7 +24,9 @@ for (const [plan,quote,portal] of routes) for (const width of [320,390,1440]) {
       expect(payload.sendCopy).toBe(true);
       expect(payload.privacyAcknowledged).toBe(true);
       expect(payload.message).toMatch(/Example Vienna GmbH/);
-      expect(payload.message.replace(/\s/g,'')).toMatch(/1[,.]?950/);
+      const amount=new Intl.NumberFormat(locale,{style:'currency',currency:'EUR'}).format(150);
+      expect(payload.message).toContain(amount);
+      expect(payload.message).not.toMatch(/minimum 10|legalább 10|mindestens 10/i);
       return r.fulfill({json:mode==='ok' ? {ok:true,adminEmailSent:true,customerEmailSent:true} : {ok:true,adminEmailSent:false,customerEmailSent:false}});
     });
     await page.goto(quote);
@@ -53,9 +56,25 @@ for (const [plan,quote,portal] of routes) for (const width of [320,390,1440]) {
       await page.locator('#privacy').check();
     };
     await expect(page.locator('#company-options option').first()).toBeAttached();
+    const hoursField=page.locator('#hours');
+    await expect(hoursField).toHaveAttribute('min','0');
+    await expect(hoursField).toHaveValue('');
+    await expect(page.locator('.ro-intro')).not.toContainText(/2[ .]000|1[ .]950|€|EUR/);
+    await hoursField.fill('0');
+    expect(await hoursField.evaluate(el => el.checkValidity())).toBe(true);
+    await expect(page.locator('[data-total="total"]')).toHaveText(/0[.,]00/);
+    await hoursField.fill('1');
+    await expect(page.locator('[data-total="total"]')).toHaveText(/200[.,]00/);
+    await page.locator('#membership').selectOption('member');
+    await expect(page.locator('[data-total="total"]')).toHaveText(/150[.,]00/);
+    await hoursField.fill('-1');
+    expect(await hoursField.evaluate(el => el.checkValidity())).toBe(false);
     await fill();
     const [download] = await Promise.all([page.waitForEvent('download'),page.locator('[data-plan-download]').click()]);
     expect(download.suggestedFilename()).toBe('BANHALMI-draft.txt');
+    const draft=await readFile(await download.path(),'utf8');
+    expect(draft).not.toMatch(/minimum 10|legalább 10|mindestens 10/i);
+    await hoursField.fill('1');
     const form = page.locator('form[data-monthly-plan]');
     const fallback = form.locator('[data-plan-fallback] a');
     await expect(fallback).toBeHidden();
@@ -153,7 +172,7 @@ for (const [plan] of routes) for (const width of [320,390,1440]) {
       await expect(total('total')).toHaveText(eur(gross));
     };
     await expect(hours).toHaveValue('');
-    await expect(hours).toHaveAttribute('min','10');
+    await expect(hours).toHaveAttribute('min','0');
     await expectPlan(0);
     for(const key of ['net','tax','commit','compare']) await expect(total(key)).toHaveText(formZero);
     await form.locator('#company').fill('Example Vienna GmbH');
@@ -172,6 +191,13 @@ for (const [plan] of routes) for (const width of [320,390,1440]) {
     await submit.click();
     expect(attempts).toBe(0);
     await hours.fill('9');
+    await expectPlan(1350);
+    await hours.fill('1');
+    await expectPlan(150);
+    await hours.fill('0');
+    await expectPlan(0);
+    expect(await hours.evaluate(input=>input.checkValidity())).toBe(true);
+    await hours.fill('-1');
     await expect(rolling).toHaveText('–');
     await submit.click();
     expect(attempts).toBe(0);

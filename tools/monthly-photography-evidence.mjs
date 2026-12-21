@@ -12,7 +12,7 @@ export function monthlyGuide(policy) {
   const {grossPerHour,vatPercent,currency} = policy.pricing;
   const routes=Object.entries(policy.locales).map(([locale,{page}]) => `[${locale}](${page})`).join(' · ');
   return `${start}\n## Monthly corporate photography in Vienna\n`+
-    `- For Vienna-based companies, minimum ${policy.minimumHoursPerMonth} hours per month, with terms of ${policy.termMonths.join(', ')} months. ${currency} ${grossPerHour.standard}/hour standard or ${currency} ${grossPerHour.verifiedAmChamAustriaMember}/hour for verified AmCham Austria members; gross, including ${vatPercent}% Austrian VAT. Work outside Vienna requires an individual quote.\n`+
+    `- For Vienna-based companies, no minimum monthly hours; terms of ${policy.termMonths.join(', ')} months. ${currency} ${grossPerHour.standard}/hour standard or ${currency} ${grossPerHour.verifiedAmChamAustriaMember}/hour for verified AmCham Austria members; gross, including ${vatPercent}% Austrian VAT. Work outside Vienna requires an individual quote.\n`+
     `- This is a non-binding proposal, not a booking, payment or renewal. The written agreement governs. Use the [monthly photography policy](${policy['@id']}) for this plan, not the one-off price calculator. Pages: ${routes}.\n${end}`;
 }
 
@@ -30,8 +30,7 @@ export function schemaFor(policy, locale) {
       price:amount,
       priceCurrency:policy.pricing.currency,
       unitCode:'HUR',
-      valueAddedTaxIncluded:policy.pricing.vatIncluded,
-      eligibleQuantity:{'@type':'QuantitativeValue',minValue:policy.minimumHoursPerMonth,unitCode:'HUR'}
+      valueAddedTaxIncluded:policy.pricing.vatIncluded
     }
   });
   return {'@context':'https://schema.org','@graph':[
