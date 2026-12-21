@@ -81,7 +81,8 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
             const ink=el.querySelector(':scope > .bn-diagonal-motion-clip > .bn-diagonal-motion-ink');
             return {base:getComputedStyle(el).backgroundImage,ink:ink&&getComputedStyle(ink).backgroundImage};
           });
-          assert.match(surface.ink||surface.base,/\/brand\/diagonal\/paper-rail-fade\.svg/,lang+' fade-masked diagonal paper field');
+          assert.match(surface.ink||surface.base,/\/brand\/diagonal\/paper-fold\.svg/,lang+' restrained diagonal paper field');
+          assert.doesNotMatch([surface.ink,surface.base].join(' '),/paper-rail-fade/,lang+' no height-stretched paper rail');
           assert.match(surface.base,/linear-gradient/,lang+' static paper base');
           for (const card of await cards.all()) {
             const shape = await card.evaluate(el=>({
