@@ -8,6 +8,7 @@ export const referenceSourceLabel=['Appearances and sources','Veröffentlichunge
 const localeOf=label=>Math.max(0,referenceSourceLabel.indexOf(label));
 const personProfiles=JSON.parse(fs.readFileSync(new URL('../data/reference-person-profiles.json',import.meta.url),'utf8'));
 const personLang=['en','de','hu'];
+const personArrow='&#8239;<svg class="reference-person-arrow" aria-hidden="true" focusable="false" width=".65em" height=".65em" viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const nameRegExp=s=>s.replace(/[.*+?^\$\{\}()|[\]\\]/g,'\\$&');
 function visiblePeople(fragment,scope,i,seen){
  const map=new Map();
@@ -17,16 +18,20 @@ function visiblePeople(fragment,scope,i,seen){
  }
  if(!map.size)return fragment;
  const pattern=new RegExp('(?<![\\p{L}\\p{N}])('+[...map.keys()].sort((a,b)=>b.length-a.length).map(nameRegExp).join('|')+')(?![\\p{L}\\p{N}])','gu');
- let linked=false;
+ let linked=false, strongDepth=0;
  return fragment.split(/(<[^>]+>)/g).map(part=>{
   if(/^<a\b/i.test(part))linked=true;
   if(/^<\/a/i.test(part))linked=false;
+  if(/^<strong\b/i.test(part))strongDepth++;
+  if(/^<\/strong/i.test(part))strongDepth=Math.max(0,strongDepth-1);
   if(linked||part.startsWith('<'))return part;
   return part.replace(pattern,(name)=>{
    const p=map.get(name);
-   if(seen.has(p.name))return name.replaceAll(' ',' ');
-   seen.add(p.name);
-   return '<a data-reference-person class="editorial-inline-link" href="'+escape(p.locales?.[personLang[i]]||p.url)+'" rel="noopener noreferrer" target="_blank">'+name.replaceAll(' ',' ')+'</a>';
+   const label=name.replaceAll(' ',' ');
+   const known=seen.has(p.name);
+   if(!known)seen.add(p.name);
+   const visible=known?label:'<a data-reference-person class="editorial-inline-link" href="'+escape(p.locales?.[personLang[i]]||p.url)+'" rel="noopener noreferrer" target="_blank">'+label+personArrow+'</a>';
+   return strongDepth?visible:'<strong>'+visible+'</strong>';
   });
  }).join('');
 }
@@ -104,7 +109,7 @@ function takeCaption(fragment){
 }
 export function renderReferenceCard({
  variant='record', attributes='', classes='', contentClasses='', media='', title, titleId='', meta='', summary='', details='', publication='',
- primary=[], sources=[], aliases='', label=referenceSourceLabel[0], relocate=true, subordinate=false, count=0, personScope=[], onNarrative
+ primary=[], sources=[], aliases='', label=referenceSourceLabel[0], relocate=true, subordinate=false, count=0, personScope=[], linkTitlePeople=true, onNarrative
 }) {
  if(typeof title!=='string'||!title.trim())throw Error('Missing reference title for '+variant);
  const refs=[], demoted=[], i=localeOf(label);
@@ -125,6 +130,7 @@ export function renderReferenceCard({
  });
  const metaCopy=local(readableUnits(leadingMeta+focal.credit,i)), summaryCopy=local(read(summary)), detailCopy=local(read(flattenDisclosures(from([details]))));
  if(subordinate&&onNarrative&&(summaryCopy||detailCopy))onNarrative(title,summaryCopy+detailCopy);
+ const nameTitle=linkTitlePeople?read(title):readableUnits('>'+title+'<',i).slice(1,-1);
  const primaryLinks=from([primary]).replace(/<a\b/,'<a data-reference-primary');
  const linkList=from([primaryLinks,refs]);
  const controls=flattenDisclosures(sourcesWithoutExtraImages(from([sources,demoted]),i));
@@ -135,7 +141,7 @@ export function renderReferenceCard({
  return '<article class="reference-card reference-media-row'+(classes?' '+classes:'')+'" data-reference-card="'+escape(variant)+'"'+(subordinate?' data-reference-appearance':'')+artAttrs+'>'+
    block('div','media',subordinate?'':visual,' class="reference-card-media"')+
    '<div class="reference-card-content reference-media-text'+(contentClasses?' '+contentClasses:'')+'">'+
-   block(subordinate?'h4':'h3','title',readableUnits('>'+title+'<',i).slice(1,-1),(titleId?' id="'+escape(titleId)+'"':'')+' class="reference-card-title"')+
+   block(subordinate?'h4':'h3','title',nameTitle,(titleId?' id="'+escape(titleId)+'"':'')+' class="reference-card-title"')+
    block('div','meta',metaCopy,' class="reference-card-meta"')+
    block('div','summary',subordinate&&onNarrative?'':summaryCopy,' class="reference-card-summary"')+
    block('div','details',subordinate&&onNarrative?'':detailCopy,' class="reference-card-details"')+
