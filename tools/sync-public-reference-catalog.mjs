@@ -152,7 +152,6 @@ for(const pick of featuredPicks){
  seenHeroPicks.add(pick.anchor);
 }
 const latestHero=featuredPicks.toSorted((a,b)=>a.selectedOn.localeCompare(b.selectedOn)).at(-1);
-if(!latestHero)throw Error('Missing reviewed reference hero pick');
 
 for(const row of featured){
  const publicEvidence=ext.records.find(x=>x.id===row.evidence);
@@ -711,7 +710,11 @@ const archiveCopy=[
 const publicEventRows=featured.map(x=>({...x,source:ext.records.find(r=>r.id===x.evidence)}));
 function mediaModel(r,i,m){
  const im=m.image,l=labels[i];
- const dateline=r.date?(m.kind==='membership'?['Member since','Mitglied seit','Tag ettől az évtől'][i]:m.dateKind==='edition'?['Edition','Ausgabe','Kiadás'][i]:m.dateKind==='upload'?['Uploaded','Hochgeladen','Feltöltve'][i]:m.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>':'';
+ const eventVenue=m.eventVenue?.[i];
+ if(eventVenue&&(r.dateKind!=='event'||!r.date))throw Error('Missing reviewed event date for '+m.url);
+ const dateline=eventVenue?escape(l.eventDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time> · '+escape(eventVenue)+
+  (m.dateKind==='publication'&&m.date!==r.date?' · '+escape(l.publicDate)+': <time datetime="'+m.date+'">'+escape(localeDate(m.date,languages[i]))+'</time>':''):
+  r.date?(m.kind==='membership'?['Member since','Mitglied seit','Tag ettől az évtől'][i]:m.dateKind==='edition'?['Edition','Ausgabe','Kiadás'][i]:m.dateKind==='upload'?['Uploaded','Hochgeladen','Feltöltve'][i]:m.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>':'';
  const localizedUrl=m.project==='artineris'?['https://www.banhalmi.art/writing.html#budapest-artineris','https://www.banhalmi.art/de-at/writing.html#budapest-artineris',m.url][i]:m.url;
  const sourceLabel=m.profileIdentifier?['Documented programme and profile record','Dokumentiertes Programm und Profilnachweis','Dokumentált program- és profiladatok'][i]:['Publisher or event source','Verlag oder Veranstalter','A kiadó vagy szervező forrása'][i];
  const extras=[...(m.related||[]).map((u,n)=>externalMedia(u,m.relatedLabels?.[n]?.[i]||sourceLabel)),...(m.url.endsWith('/Horizont.03.Web_.pdf')?[]:artLinks(projects.get(m.project),i)).map(a=>externalMedia(a.url,a.title))].join(' ');
@@ -1327,7 +1330,7 @@ for(const [i,path] of paths.entries()){
          return {'@type':'Collection',url,name:flickrAlbumLabel[i]};
        })];
      }
-     if(card.id===latestHero.anchor){
+     if(card.id===latestHero?.anchor){
        const cover=node.image;
        if(!date(timeline[k].date)||(!cover?.contentUrl&&!latestHero.sourceOnly)||cover&&(!cover.width||!cover.height))throw Error('No dated eligible hero reference: '+card.id);
        const asset=cover?.contentUrl ? new URL(cover.contentUrl,base) : null;
@@ -1370,14 +1373,24 @@ for(const [i,path] of paths.entries()){
   ['Korábban is sok helyen megjelentek a képeink, csak nem gyűjtöttük rendszeresen a megjelenéseket. Ez 2026-ban változott meg. Az ', 'egyik képünk', ' bejárta a világsajtót. Ez adta a lendületet ahhoz, hogy a korábbi és az új megjelenéseket egy helyen gyűjtsük össze.']
  ][i];
  const originCopy='<p class="reference-origin-copy">'+escape(origin[0])+'<a href="#peter-magyar-portrait-sources">'+escape(origin[1])+'</a>'+escape(origin[2])+'</p>';
- if(renderedHero.length!==1)throw Error('Hero pick must resolve to one canonical project: '+latestHero.anchor);
+ if(latestHero&&renderedHero.length!==1)throw Error('Hero pick must resolve to one canonical project: '+latestHero.anchor);
  const pick=renderedHero[0];
  const previewLabel=['Latest reference','Neueste Referenz','Legfrissebb referencia'][i];
  const previewLink=['View the reference','Zur Referenz','A referencia megnyitása'][i];
- const previewImage=pick.asset?'<img src="'+escape(pick.asset)+'" width="'+escape(pick.width)+'" height="'+escape(pick.height)+'" alt="" decoding="async" fetchpriority="low"/>':'';
- const preview='<!-- REFERENCE-HERO-PREVIEW:START --><aside class="reference-hero-preview" aria-labelledby="latest-reference-title">'+
+ const previewImage=pick?.asset?'<img src="'+escape(pick.asset)+'" width="'+escape(pick.width)+'" height="'+escape(pick.height)+'" alt="" decoding="async" fetchpriority="low"/>':'';
+ const preview=pick?'<aside class="reference-hero-preview" aria-labelledby="latest-reference-title">'+
   '<p class="reference-hero-kicker">'+escape(previewLabel)+'</p><a class="reference-hero-preview-link" href="#'+escape(pick.id)+'">'+previewImage+
-  '<h2 id="latest-reference-title">'+escape(pick.name)+'</h2><time datetime="'+escape(pick.date)+'">'+escape(localeDate(pick.date,languages[i]))+'</time><span>'+escape(previewLink)+'</span></a></aside><!-- REFERENCE-HERO-PREVIEW:END -->';
+  '<h2 id="latest-reference-title">'+escape(pick.name)+'</h2><time datetime="'+escape(pick.date)+'">'+escape(localeDate(pick.date,languages[i]))+'</time><span>'+escape(previewLink)+'</span></a></aside>':'';
+ // A personal year-end moment belongs in the introduction, never in the project graph.
+ const yearEnd=[
+  ['A personal year-end note','At the AmCham Austria Christmas Gala','We closed out 2026 at the gala as guests, not as the photographers.'],
+  ['Ein persönlicher Jahresausklang','Bei der Weihnachtsgala der AmCham Austria','Wir haben das Jahr 2026 bei der Gala ausklingen lassen. Dort waren wir als Gäste, nicht als Fotografen.'],
+  ['Személyes évzáró','Az AmCham Austria karácsonyi gáláján','Ezzel zártuk 2026-ot. A gálán vendégek voltunk, nem fotósként vettünk részt.']
+ ][i];
+ const personalNote='<aside class="reference-hero-preview" id="reference-entry-29a64634706cb382bdde" aria-labelledby="reference-year-end-title">'+
+  '<p class="reference-hero-kicker">'+escape(yearEnd[0])+'</p><h2 id="reference-year-end-title">'+escape(yearEnd[1])+'</h2>'+
+  '<p>'+escape(yearEnd[2])+'</p></aside>';
+ const heroAside='<!-- REFERENCE-HERO-PREVIEW:START -->'+preview+personalNote+'<!-- REFERENCE-HERO-PREVIEW:END -->';
  const hero=src.match(/<section[^>]*event-reference-site-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
  if(hero){
   const revised=hero
@@ -1389,7 +1402,7 @@ for(const [i,path] of paths.entries()){
    .replace(/<nav class="reference-menu"[^>]*>[\s\S]*?<\/nav>/g,'')
    .replace(/<a\b[^>]*href="(?:\/(?:event-photography|de-at\/eventfotografie|hu\/rendezvenyfotozas)\/|#(?:public-reference-catalog|wikipedia-uses))"[^>]*>[^<]*<\/a>/g,'')
    .replace(/<\/div>\s*<\/section>$/,topicCopy+referenceJump+'</div></section>')
-   .replace(/(<div class="wrap">)([\s\S]*)(<\/div>\s*<\/section>)$/,'$1<div class="reference-hero-copy">$2</div>'+preview+'$3');
+   .replace(/(<div class="wrap">)([\s\S]*)(<\/div>\s*<\/section>)$/,'$1<div class="reference-hero-copy">$2</div>'+heroAside+'$3');
   src=src.replace(hero,revised);
  }
  const oldH1=src.match(/<h1(?:\s[^>]*)?>([^<]+)<\/h1>/)?.[1];

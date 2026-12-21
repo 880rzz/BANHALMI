@@ -19,6 +19,12 @@ for (const [route, service] of pages) {
     test(`one chronological reference list, frameless years and separate sources: ${route} @ ${width}`, async ({page}) => {
       await page.setViewportSize({width,height:900});
       await page.goto(route,{waitUntil:'domcontentloaded'});
+      const guest=page.locator('.event-reference-site-hero aside#reference-entry-29a64634706cb382bdde');
+      await expect(guest.getByRole('heading')).toBeVisible();
+      await expect(guest).toContainText(/as guests|als Gäste|vendégek voltunk/);
+      await expect(page.locator('#public-reference-catalog #reference-entry-29a64634706cb382bdde')).toHaveCount(0);
+      await expect(page.locator('a[href*="7539208761354256385"], .reference-hero-preview-link')).toHaveCount(0);
+      expect(await guest.evaluate(el=>el.getBoundingClientRect().right<=innerWidth+.5)).toBe(true);
       const catalog=page.locator('#public-reference-catalog');
       const opened=catalog.locator('details[name="reference-year"][open]');
       const year=n=>catalog.locator('#public-reference-'+n);
@@ -72,6 +78,11 @@ for (const [route, service] of pages) {
       expect(anchors.every((a,i)=>a.wordBreak==='normal' && a.wrap==='normal' && a.hyphens==='none' && (i===0||a.top>=anchors[i-1].bottom-.5))).toBe(true);
       const belvedere=year(2026).locator('.public-reference-row').filter({has:page.locator('a[href*="advent-a-belvederenel"]')});
       await expect(belvedere).toHaveCount(1);
+      const belvederePeople=belvedere.locator('[data-reference-slot="summary"] strong > a[data-reference-person]');
+      await expect(belvederePeople).toHaveCount(2);
+      await expect(belvederePeople.first()).toHaveAttribute('href','https://karlvonhabsburg.at/leben/aemter-funktionen/');
+      await expect(belvederePeople.last()).toHaveAttribute('href','https://rolunk.at/aktualis/a-feladatom-egy-folyoso-kialakitasa-a-ket-orszag-kozott/');
+
       await belvedere.locator('.reference-source-disclosure > summary').click();
       await expect(belvedere.locator('[data-reference-slot="sources"] a[href*="72177720337063390"]')).toHaveCount(1);
       await expect(belvedere.locator('.reference-source-disclosure a[href*="kiskegyed.hu"]')).toBeVisible();

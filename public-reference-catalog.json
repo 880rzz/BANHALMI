@@ -6,7 +6,7 @@
   "url": "https://www.banhalmiphotography.com/public-reference-catalog.json",
   "description": "Public editorial, institutional and partner sources with documented chronology where available. Dates sort newest first; undated records follow. Source roles are not endorsements.",
   "itemListOrder": "https://schema.org/ItemListOrderDescending",
-  "numberOfItems": 241,
+  "numberOfItems": 240,
   "subjectOf": [
     {
       "@type": "CollectionPage",
@@ -30,7 +30,7 @@
             "item": {
               "@type": "ItemList",
               "@id": "https://www.banhalmiphotography.com/event-references/#public-reference-2026",
-              "numberOfItems": 62,
+              "numberOfItems": 61,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -57,411 +57,404 @@
                   "@type": "ListItem",
                   "position": 4,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-29a64634706cb382bdde"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#flickr-public-72177720337673039"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 5,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#flickr-public-72177720337673039"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-adca4ae84e8297e8ebcb"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 6,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-adca4ae84e8297e8ebcb"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#wikipedia-gauder"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 7,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#wikipedia-gauder"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#flickr-public-72177720337218040"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 8,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#flickr-public-72177720337218040"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-1c23cf9278d9527f7b84"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 9,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-1c23cf9278d9527f7b84"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-3958df008b76f3031975"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 10,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-3958df008b76f3031975"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#wikipedia-deak"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 11,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#wikipedia-deak"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-9eaf46acf580d49a33db"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 12,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-9eaf46acf580d49a33db"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-2648d36feb66e5062825"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 13,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-2648d36feb66e5062825"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-5c23999b3e712bea6901"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 14,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-5c23999b3e712bea6901"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-d9e8fb6c570c0ac63201"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 15,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-d9e8fb6c570c0ac63201"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-43ebfc990a801122541a"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 16,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-43ebfc990a801122541a"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-8e6620da7b98c27a0d41"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 17,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-8e6620da7b98c27a0d41"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-6be9ea35ca2ed08b859f"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 18,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-6be9ea35ca2ed08b859f"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#published-hungarian-school-centenary"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 19,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#published-hungarian-school-centenary"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#published-vienna-1956-wreath-laying"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 20,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#published-vienna-1956-wreath-laying"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-aef0508183039bf3a362"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 21,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-aef0508183039bf3a362"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-4bac3e33dcd702aba320"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 22,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-4bac3e33dcd702aba320"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#nemanja-lazendic-references"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 23,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#nemanja-lazendic-references"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-2a81dbff96baa95d254a"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 24,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-2a81dbff96baa95d254a"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-e742f404c8da96bc6104"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 25,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-e742f404c8da96bc6104"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-40a530e51b337ef79ce1"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 26,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-40a530e51b337ef79ce1"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-b4352411ba8c91223040"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 27,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-b4352411ba8c91223040"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-983c943eeab05ec41b53"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 28,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-983c943eeab05ec41b53"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#published-freiheit-ungarn-1956"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 29,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#published-freiheit-ungarn-1956"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#wikipedia-fellegi"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 30,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#wikipedia-fellegi"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#wikipedia-peter-bence"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 31,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#wikipedia-peter-bence"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-dbc31cd8ce85b38c8421"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 32,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-dbc31cd8ce85b38c8421"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-4e6955bbaa2cd984fccf"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 33,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-4e6955bbaa2cd984fccf"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-d9563d98d810c1a54da4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 34,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-d9563d98d810c1a54da4"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#published-amcham-cybersecurity-breakfast"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 35,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#published-amcham-cybersecurity-breakfast"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#published-selectusa-investors-luncheon"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 36,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#published-selectusa-investors-luncheon"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#flickr-public-72177720334376008"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 37,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#flickr-public-72177720334376008"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-d2afe2aab304ecac480e"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 38,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-d2afe2aab304ecac480e"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-bf95e57c4e4aa6f8e8b2"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 39,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-bf95e57c4e4aa6f8e8b2"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-fa7abaf8492a5a2f59dd"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 40,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-fa7abaf8492a5a2f59dd"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ffb38c7874be758f11c9"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 41,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ffb38c7874be758f11c9"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ddecd98b9eb807a27103"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 42,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ddecd98b9eb807a27103"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-8106f8c0b094c5310e9a"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 43,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-8106f8c0b094c5310e9a"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-5e8bde67b117ea1385a1"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 44,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-5e8bde67b117ea1385a1"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-751e90eefc7c7f2ec58d"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 45,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-751e90eefc7c7f2ec58d"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#project-euforia"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 46,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#project-euforia"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-31c687f184a5c7fbfc06"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 47,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-31c687f184a5c7fbfc06"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#published-amcham-power-of-art"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 48,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#published-amcham-power-of-art"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ace41f8b8bec12aa4811"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 49,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ace41f8b8bec12aa4811"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-80219ccf511579d0a6c3"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 50,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-80219ccf511579d0a6c3"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-V8ukNSqlFQU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 51,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-V8ukNSqlFQU"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#featured-st-stephens-ball"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 52,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#featured-st-stephens-ball"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-e3341c7d38c1822baa84"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 53,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-e3341c7d38c1822baa84"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-498d87bc5519d05aabf5"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 54,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-498d87bc5519d05aabf5"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-50a52f2c176270bbe6f4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 55,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-50a52f2c176270bbe6f4"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#published-destination-usa-vienna"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 56,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#published-destination-usa-vienna"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-493f4be13893290acff9"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 57,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-493f4be13893290acff9"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#featured-vfn-charity-portraits"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 58,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#featured-vfn-charity-portraits"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-63fe6f6788a990d5d396"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 59,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-63fe6f6788a990d5d396"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-c05e8e99b68e59f85f68"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 60,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-c05e8e99b68e59f85f68"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 61,
-                  "item": {
                     "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-8b43d3efa9096a1a7fd5"
                   }
                 },
                 {
                   "@type": "ListItem",
-                  "position": 62,
+                  "position": 61,
                   "item": {
                     "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-5b60df86113adc871eb1"
                   }
@@ -2250,7 +2243,7 @@
             "item": {
               "@type": "ItemList",
               "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#public-reference-2026",
-              "numberOfItems": 62,
+              "numberOfItems": 61,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -2277,411 +2270,404 @@
                   "@type": "ListItem",
                   "position": 4,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-29a64634706cb382bdde"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#flickr-public-72177720337673039"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 5,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#flickr-public-72177720337673039"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-adca4ae84e8297e8ebcb"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 6,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-adca4ae84e8297e8ebcb"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#wikipedia-gauder"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 7,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#wikipedia-gauder"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#flickr-public-72177720337218040"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 8,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#flickr-public-72177720337218040"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-1c23cf9278d9527f7b84"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 9,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-1c23cf9278d9527f7b84"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-3958df008b76f3031975"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 10,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-3958df008b76f3031975"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#wikipedia-deak"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 11,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#wikipedia-deak"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-9eaf46acf580d49a33db"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 12,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-9eaf46acf580d49a33db"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-2648d36feb66e5062825"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 13,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-2648d36feb66e5062825"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-5c23999b3e712bea6901"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 14,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-5c23999b3e712bea6901"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-d9e8fb6c570c0ac63201"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 15,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-d9e8fb6c570c0ac63201"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-43ebfc990a801122541a"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 16,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-43ebfc990a801122541a"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-8e6620da7b98c27a0d41"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 17,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-8e6620da7b98c27a0d41"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-6be9ea35ca2ed08b859f"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 18,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-6be9ea35ca2ed08b859f"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-hungarian-school-centenary"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 19,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-hungarian-school-centenary"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-vienna-1956-wreath-laying"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 20,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-vienna-1956-wreath-laying"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-aef0508183039bf3a362"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 21,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-aef0508183039bf3a362"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-4bac3e33dcd702aba320"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 22,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-4bac3e33dcd702aba320"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#nemanja-lazendic-references"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 23,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#nemanja-lazendic-references"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-2a81dbff96baa95d254a"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 24,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-2a81dbff96baa95d254a"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-e742f404c8da96bc6104"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 25,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-e742f404c8da96bc6104"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-40a530e51b337ef79ce1"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 26,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-40a530e51b337ef79ce1"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-b4352411ba8c91223040"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 27,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-b4352411ba8c91223040"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-983c943eeab05ec41b53"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 28,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-983c943eeab05ec41b53"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-freiheit-ungarn-1956"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 29,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-freiheit-ungarn-1956"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#wikipedia-fellegi"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 30,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#wikipedia-fellegi"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#wikipedia-peter-bence"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 31,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#wikipedia-peter-bence"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-dbc31cd8ce85b38c8421"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 32,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-dbc31cd8ce85b38c8421"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-4e6955bbaa2cd984fccf"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 33,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-4e6955bbaa2cd984fccf"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-d9563d98d810c1a54da4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 34,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-d9563d98d810c1a54da4"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-amcham-cybersecurity-breakfast"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 35,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-amcham-cybersecurity-breakfast"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-selectusa-investors-luncheon"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 36,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-selectusa-investors-luncheon"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#flickr-public-72177720334376008"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 37,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#flickr-public-72177720334376008"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-d2afe2aab304ecac480e"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 38,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-d2afe2aab304ecac480e"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-bf95e57c4e4aa6f8e8b2"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 39,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-bf95e57c4e4aa6f8e8b2"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-fa7abaf8492a5a2f59dd"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 40,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-fa7abaf8492a5a2f59dd"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ffb38c7874be758f11c9"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 41,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ffb38c7874be758f11c9"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ddecd98b9eb807a27103"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 42,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ddecd98b9eb807a27103"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-8106f8c0b094c5310e9a"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 43,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-8106f8c0b094c5310e9a"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-5e8bde67b117ea1385a1"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 44,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-5e8bde67b117ea1385a1"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-751e90eefc7c7f2ec58d"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 45,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-751e90eefc7c7f2ec58d"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#project-euforia"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 46,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#project-euforia"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-31c687f184a5c7fbfc06"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 47,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-31c687f184a5c7fbfc06"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-amcham-power-of-art"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 48,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-amcham-power-of-art"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ace41f8b8bec12aa4811"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 49,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ace41f8b8bec12aa4811"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-80219ccf511579d0a6c3"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 50,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-80219ccf511579d0a6c3"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-V8ukNSqlFQU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 51,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-V8ukNSqlFQU"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#featured-st-stephens-ball"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 52,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#featured-st-stephens-ball"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-e3341c7d38c1822baa84"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 53,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-e3341c7d38c1822baa84"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-498d87bc5519d05aabf5"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 54,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-498d87bc5519d05aabf5"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-50a52f2c176270bbe6f4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 55,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-50a52f2c176270bbe6f4"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-destination-usa-vienna"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 56,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-destination-usa-vienna"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-493f4be13893290acff9"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 57,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-493f4be13893290acff9"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#featured-vfn-charity-portraits"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 58,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#featured-vfn-charity-portraits"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-63fe6f6788a990d5d396"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 59,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-63fe6f6788a990d5d396"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-c05e8e99b68e59f85f68"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 60,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-c05e8e99b68e59f85f68"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 61,
-                  "item": {
                     "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-8b43d3efa9096a1a7fd5"
                   }
                 },
                 {
                   "@type": "ListItem",
-                  "position": 62,
+                  "position": 61,
                   "item": {
                     "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-5b60df86113adc871eb1"
                   }
@@ -4470,7 +4456,7 @@
             "item": {
               "@type": "ItemList",
               "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#public-reference-2026",
-              "numberOfItems": 62,
+              "numberOfItems": 61,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -4497,411 +4483,404 @@
                   "@type": "ListItem",
                   "position": 4,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-29a64634706cb382bdde"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#flickr-public-72177720337673039"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 5,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#flickr-public-72177720337673039"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-adca4ae84e8297e8ebcb"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 6,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-adca4ae84e8297e8ebcb"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#wikipedia-gauder"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 7,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#wikipedia-gauder"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#flickr-public-72177720337218040"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 8,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#flickr-public-72177720337218040"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-1c23cf9278d9527f7b84"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 9,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-1c23cf9278d9527f7b84"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-3958df008b76f3031975"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 10,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-3958df008b76f3031975"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#wikipedia-deak"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 11,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#wikipedia-deak"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-9eaf46acf580d49a33db"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 12,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-9eaf46acf580d49a33db"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-2648d36feb66e5062825"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 13,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-2648d36feb66e5062825"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-5c23999b3e712bea6901"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 14,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-5c23999b3e712bea6901"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-d9e8fb6c570c0ac63201"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 15,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-d9e8fb6c570c0ac63201"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-43ebfc990a801122541a"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 16,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-43ebfc990a801122541a"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-8e6620da7b98c27a0d41"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 17,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-8e6620da7b98c27a0d41"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-6be9ea35ca2ed08b859f"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 18,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-6be9ea35ca2ed08b859f"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-hungarian-school-centenary"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 19,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-hungarian-school-centenary"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-vienna-1956-wreath-laying"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 20,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-vienna-1956-wreath-laying"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-aef0508183039bf3a362"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 21,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-aef0508183039bf3a362"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-4bac3e33dcd702aba320"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 22,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-4bac3e33dcd702aba320"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#nemanja-lazendic-references"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 23,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#nemanja-lazendic-references"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-2a81dbff96baa95d254a"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 24,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-2a81dbff96baa95d254a"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-e742f404c8da96bc6104"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 25,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-e742f404c8da96bc6104"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-40a530e51b337ef79ce1"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 26,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-40a530e51b337ef79ce1"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-b4352411ba8c91223040"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 27,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-b4352411ba8c91223040"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-983c943eeab05ec41b53"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 28,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-983c943eeab05ec41b53"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-freiheit-ungarn-1956"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 29,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-freiheit-ungarn-1956"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#wikipedia-fellegi"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 30,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#wikipedia-fellegi"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#wikipedia-peter-bence"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 31,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#wikipedia-peter-bence"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-dbc31cd8ce85b38c8421"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 32,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-dbc31cd8ce85b38c8421"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-4e6955bbaa2cd984fccf"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 33,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-4e6955bbaa2cd984fccf"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-d9563d98d810c1a54da4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 34,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-d9563d98d810c1a54da4"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-amcham-cybersecurity-breakfast"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 35,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-amcham-cybersecurity-breakfast"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-selectusa-investors-luncheon"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 36,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-selectusa-investors-luncheon"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#flickr-public-72177720334376008"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 37,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#flickr-public-72177720334376008"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-d2afe2aab304ecac480e"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 38,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-d2afe2aab304ecac480e"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-bf95e57c4e4aa6f8e8b2"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 39,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-bf95e57c4e4aa6f8e8b2"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-fa7abaf8492a5a2f59dd"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 40,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-fa7abaf8492a5a2f59dd"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ffb38c7874be758f11c9"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 41,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ffb38c7874be758f11c9"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ddecd98b9eb807a27103"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 42,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ddecd98b9eb807a27103"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-8106f8c0b094c5310e9a"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 43,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-8106f8c0b094c5310e9a"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-5e8bde67b117ea1385a1"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 44,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-5e8bde67b117ea1385a1"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-751e90eefc7c7f2ec58d"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 45,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-751e90eefc7c7f2ec58d"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#project-euforia"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 46,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#project-euforia"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-31c687f184a5c7fbfc06"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 47,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-31c687f184a5c7fbfc06"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-amcham-power-of-art"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 48,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-amcham-power-of-art"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ace41f8b8bec12aa4811"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 49,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ace41f8b8bec12aa4811"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-80219ccf511579d0a6c3"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 50,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-80219ccf511579d0a6c3"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-V8ukNSqlFQU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 51,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-V8ukNSqlFQU"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#featured-st-stephens-ball"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 52,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#featured-st-stephens-ball"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-e3341c7d38c1822baa84"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 53,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-e3341c7d38c1822baa84"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-498d87bc5519d05aabf5"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 54,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-498d87bc5519d05aabf5"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-50a52f2c176270bbe6f4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 55,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-50a52f2c176270bbe6f4"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-destination-usa-vienna"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 56,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-destination-usa-vienna"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-493f4be13893290acff9"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 57,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-493f4be13893290acff9"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#featured-vfn-charity-portraits"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 58,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#featured-vfn-charity-portraits"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-63fe6f6788a990d5d396"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 59,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-63fe6f6788a990d5d396"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-c05e8e99b68e59f85f68"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 60,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-c05e8e99b68e59f85f68"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 61,
-                  "item": {
                     "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-8b43d3efa9096a1a7fd5"
                   }
                 },
                 {
                   "@type": "ListItem",
-                  "position": 62,
+                  "position": 61,
                   "item": {
                     "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-5b60df86113adc871eb1"
                   }
@@ -6731,24 +6710,6 @@
       "position": 4,
       "item": {
         "@type": "CreativeWork",
-        "name": "AmCham Austria Christmas Gala",
-        "url": "https://www.linkedin.com/posts/vikospeier_the-amcham-austria-christmas-gala-was-a-great-ugcPost-7539208761354256385-iJFY/",
-        "genre": "Public mention or image use",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Vikó Speier · LinkedIn"
-        },
-        "temporalCoverage": "2026-12-15",
-        "citation": [
-          "https://www.leadersnet.at/news/106804,amcham-jahresausklang-vereinte-wirtschaft-und-diplomatie-im.html"
-        ]
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "CreativeWork",
         "name": "Palya Bea 50: Aki egyszer útnak indul",
         "url": "https://www.flickr.com/photos/vipach/albums/72177720337673039/",
         "genre": "Portfolio archive",
@@ -6770,7 +6731,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 5,
       "item": {
         "@type": "CreativeWork",
         "name": "Gospel Christmas: Vincent Bohanan and his choir at the Wiener Stadthalle",
@@ -6798,7 +6759,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 6,
       "item": {
         "@type": "CreativeWork",
         "name": "Hungarian Defence Forces Padel Tournament",
@@ -6823,7 +6784,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 7,
       "item": {
         "@type": "CreativeWork",
         "name": "András Baka meets Hungarian community representatives in Vienna",
@@ -6849,7 +6810,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 8,
       "item": {
         "@type": "CreativeWork",
         "name": "Hungarian Military Sports Awards 2026",
@@ -6874,7 +6835,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 9,
       "item": {
         "@type": "CreativeWork",
         "name": "Advent at Belvedere: Christmas at the K&K market",
@@ -6903,7 +6864,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 10,
       "item": {
         "@type": "CreativeWork",
         "name": "Balázs Kovács",
@@ -6919,7 +6880,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 11,
       "item": {
         "@type": "CreativeWork",
         "name": "Fényárban úszó palota és mennyei illatok",
@@ -6948,7 +6909,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 12,
       "item": {
         "@type": "CreativeWork",
         "name": "1956 elmesélve – Egy forradalom kultúrtörténete",
@@ -6964,7 +6925,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 13,
       "item": {
         "@type": "CreativeWork",
         "name": "Blue hour at the Belvedere in Turizmus.com",
@@ -6990,7 +6951,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 14,
       "item": {
         "@type": "CreativeWork",
         "name": "The opening programme in Turizmus Online",
@@ -7016,7 +6977,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 15,
       "item": {
         "@type": "CreativeWork",
         "name": "Official opening of the K&K Christmas Market at the Upper Belvedere",
@@ -7032,7 +6993,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 16,
       "item": {
         "@type": "CreativeWork",
         "name": "The Belvedere Advent market in Kisalföld",
@@ -7058,7 +7019,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 17,
       "item": {
         "@type": "CreativeWork",
         "name": "19th Hungarian–Serbian Generals’ Football Match",
@@ -7083,7 +7044,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 18,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: Retail Battleground",
@@ -7100,7 +7061,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 19,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: Retail Battleground",
@@ -7116,7 +7077,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 20,
       "item": {
         "@type": "CreativeWork",
         "name": "How do we tell the story of 1956? Bécsi Napló",
@@ -7150,7 +7111,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 21,
       "item": {
         "@type": "CreativeWork",
         "name": "Official opening of the K&K Christmas Market at the Upper Belvedere",
@@ -7165,7 +7126,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 22,
       "item": {
         "@type": "CreativeWork",
         "name": "AI kompanije izlaze na berzu: Nova prilika za investitore ili prebacivanja rizika na tržište?",
@@ -7181,7 +7142,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 23,
       "item": {
         "@type": "CreativeWork",
         "name": "NEU. SACHLICH. exhibition coverage",
@@ -7206,7 +7167,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 24,
       "item": {
         "@type": "CreativeWork",
         "name": "SPONTÁN – VIPACH",
@@ -7235,7 +7196,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 25,
       "item": {
         "@type": "CreativeWork",
         "name": "100 years of the Hungarian School Association in Vienna",
@@ -7251,7 +7212,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 26,
       "item": {
         "@type": "CreativeWork",
         "name": "1956 remembrance: wreath-laying in Vienna",
@@ -7267,7 +7228,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 27,
       "item": {
         "@type": "CreativeWork",
         "name": "OM SYSTEM DAY 2026 · The One Shot",
@@ -7292,7 +7253,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 28,
       "item": {
         "@type": "CreativeWork",
         "name": "Forbes Srbija / Nemanja Lazendić",
@@ -7315,7 +7276,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 29,
       "item": {
         "@type": "CreativeWork",
         "name": "Vienna Family Network",
@@ -7340,7 +7301,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 30,
       "item": {
         "@type": "CreativeWork",
         "name": "XXVII. Bécsi Magyar Táncháztalálkozó",
@@ -7357,7 +7318,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 31,
       "item": {
         "@type": "CreativeWork",
         "name": "1956 Revolution and Freedom Fight commemorative programme — Collegium Hungaricum, Vienna",
@@ -7373,7 +7334,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 32,
       "item": {
         "@type": "CreativeWork",
         "name": "Freiheit – Ungarn – 1956",
@@ -7389,7 +7350,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 33,
       "item": {
         "@type": "CreativeWork",
         "name": "Freiheit – Ungarn – 1956",
@@ -7405,7 +7366,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 34,
       "item": {
         "@type": "CreativeWork",
         "name": "Danas",
@@ -7422,7 +7383,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 35,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham EmpowerUs: season opening",
@@ -7438,7 +7399,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 36,
       "item": {
         "@type": "CreativeWork",
         "name": "EmpowerUs 2026/27 season opening",
@@ -7462,7 +7423,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 37,
       "item": {
         "@type": "CreativeWork",
         "name": "EmpowerUs 2026/27 season opening / MentorUs",
@@ -7478,7 +7439,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 38,
       "item": {
         "@type": "CreativeWork",
         "name": "Megőrülnek a magyar lángosért Bécsben",
@@ -7507,7 +7468,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 39,
       "item": {
         "@type": "CreativeWork",
         "name": "Balaton meets Vienna at the Wiener Kaiser Wiesn",
@@ -7536,7 +7497,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 40,
       "item": {
         "@type": "CreativeWork",
         "name": "Wiener Kaiser Wiesn opening day",
@@ -7552,7 +7513,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 41,
       "item": {
         "@type": "CreativeWork",
         "name": "Wiener Kaiser Wiesn opening day",
@@ -7568,7 +7529,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 42,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Special Talk: Cybersecurity Breakfast",
@@ -7584,7 +7545,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 43,
       "item": {
         "@type": "CreativeWork",
         "name": "Liquidity Alone Won’t Scale the Western Balkans",
@@ -7601,7 +7562,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 44,
       "item": {
         "@type": "CreativeWork",
         "name": "SelectUSA Investors Luncheon",
@@ -7617,7 +7578,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 45,
       "item": {
         "@type": "CreativeWork",
         "name": "Tiszavirág-életű lesz a Tisza?",
@@ -7651,7 +7612,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 46,
       "item": {
         "@type": "CreativeWork",
         "name": "Nyár Ünnep! · Vienna Hungarian School year-end celebration",
@@ -7676,7 +7637,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 47,
       "item": {
         "@type": "CreativeWork",
         "name": "Anita Orbán during the Vienna visit · Bécsi Napló",
@@ -7704,7 +7665,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 48,
       "item": {
         "@type": "CreativeWork",
         "name": "A photograph as a teaching example in Rólunk.at",
@@ -7731,7 +7692,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 49,
       "item": {
         "@type": "CreativeWork",
         "name": "Hungarian Defence Forces / HOSOSZ — Tekerj a sereggel!",
@@ -7747,7 +7708,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 50,
       "item": {
         "@type": "CreativeWork",
         "name": "Hungary Tables the Anti-Graft Law Meant to Unlock the Billions Orban Froze",
@@ -7762,7 +7723,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
+      "position": 51,
       "item": {
         "@type": "CreativeWork",
         "name": "Tarcsai Helga (1970–2026)",
@@ -7779,7 +7740,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 53,
+      "position": 52,
       "item": {
         "@type": "CreativeWork",
         "name": "Syntropic at AmCham Austria",
@@ -7799,7 +7760,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 53,
       "item": {
         "@type": "CreativeWork",
         "name": "Elhunyt Tarcsai Helga",
@@ -7825,7 +7786,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 54,
       "item": {
         "@type": "CreativeWork",
         "name": "The Hungarian Spring",
@@ -7841,7 +7802,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 56,
+      "position": 55,
       "item": {
         "@type": "CreativeWork",
         "name": "A Magyar Péterről készült fotó nemzetközi megjelenései",
@@ -7868,7 +7829,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 57,
+      "position": 56,
       "item": {
         "@type": "CreativeWork",
         "name": "Official visit of Hungarian Prime Minister Péter Magyar to Vienna",
@@ -7884,7 +7845,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 58,
+      "position": 57,
       "item": {
         "@type": "CreativeWork",
         "name": "Prime Minister Magyar stops Hungary's withdrawal from the ICC",
@@ -7899,7 +7860,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 59,
+      "position": 58,
       "item": {
         "@type": "CreativeWork",
         "name": "Régi telefonok új élete – Digitális újrahasznosítás",
@@ -7922,7 +7883,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 60,
+      "position": 59,
       "item": {
         "@type": "WebPage",
         "name": "X Budapest Fotósviadal · Jury member",
@@ -7938,7 +7899,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 61,
+      "position": 60,
       "item": {
         "@type": "CreativeWork",
         "name": "Destination Vienna meets Song Contest",
@@ -7957,7 +7918,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 62,
+      "position": 61,
       "item": {
         "@type": "CreativeWork",
         "name": "Silvia Sulciová · Leadership is art",
@@ -7986,7 +7947,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 63,
+      "position": 62,
       "item": {
         "@type": "CreativeWork",
         "name": "Hungary in the news",
@@ -8002,7 +7963,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 64,
+      "position": 63,
       "item": {
         "@type": "CreativeWork",
         "name": "Hungary: A Thorny Transition After The Election",
@@ -8018,7 +7979,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 65,
+      "position": 64,
       "item": {
         "@type": "CreativeWork",
         "name": "A New Dawn for Hungary: The Election That Ended the 16-Year Orbán Era",
@@ -8034,7 +7995,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 66,
+      "position": 65,
       "item": {
         "@type": "CreativeWork",
         "name": "Orban Surrenders: A Lesson for Russia, Europe and America",
@@ -8050,7 +8011,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 67,
+      "position": 66,
       "item": {
         "@type": "CreativeWork",
         "name": "Peter Magyar is the second cousin of the former president of Hungary and the grandson of a judge",
@@ -8065,7 +8026,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 68,
+      "position": 67,
       "item": {
         "@type": "CreativeWork",
         "name": "SOTA — editorial reuse of Bánhalmi portrait",
@@ -8081,7 +8042,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 69,
+      "position": 68,
       "item": {
         "@type": "CreativeWork",
         "name": "#309 Bánhalmi Norbert",
@@ -8096,7 +8057,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 70,
+      "position": 69,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert az Apple Store-ban – MÓKA Podcast #309",
@@ -8123,7 +8084,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 71,
+      "position": 70,
       "item": {
         "@type": "CreativeWork",
         "name": "Vil stanse Viktor Orbán – lover maks to perioder som statsminister",
@@ -8139,7 +8100,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 72,
+      "position": 71,
       "item": {
         "@type": "CreativeWork",
         "name": "Ein talentierter Schlawiner",
@@ -8154,7 +8115,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 73,
+      "position": 72,
       "item": {
         "@type": "CreativeWork",
         "name": "The Hungary Report — Wikimedia portrait reuse",
@@ -8170,7 +8131,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 74,
+      "position": 73,
       "item": {
         "@type": "CreativeWork",
         "name": "American Thinker — Wikimedia portrait reuse",
@@ -8186,7 +8147,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 75,
+      "position": 74,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: The Power of Art",
@@ -8202,7 +8163,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 76,
+      "position": 75,
       "item": {
         "@type": "CreativeWork",
         "name": "The Power of Art",
@@ -8219,7 +8180,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 77,
+      "position": 76,
       "item": {
         "@type": "CreativeWork",
         "name": "Sankt Stephan Ball 2026",
@@ -8238,7 +8199,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 78,
+      "position": 77,
       "item": {
         "@type": "CreativeWork",
         "name": "EUFÓRIA – a Jelenlét anatómiája",
@@ -8253,7 +8214,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 79,
+      "position": 78,
       "item": {
         "@type": "CreativeWork",
         "name": "Indul az év legfontosabb podcastje, amit nem szabad kihagynod",
@@ -8276,7 +8237,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 80,
+      "position": 79,
       "item": {
         "@type": "CreativeWork",
         "name": "A kétnyelvűség ajándék",
@@ -8302,7 +8263,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 81,
+      "position": 80,
       "item": {
         "@type": "CreativeWork",
         "name": "Amikor a fotográfia közösséget teremt",
@@ -8327,7 +8288,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 82,
+      "position": 81,
       "item": {
         "@type": "CreativeWork",
         "name": "Destination USA: Smart Investment Strategies",
@@ -8343,7 +8304,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 83,
+      "position": 82,
       "item": {
         "@type": "CreativeWork",
         "name": "Az aranyrózsa – a SVUNG új előadása",
@@ -8368,7 +8329,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 84,
+      "position": 83,
       "item": {
         "@type": "CreativeWork",
         "name": "Bring Out the Woman in You",
@@ -8388,7 +8349,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 85,
+      "position": 84,
       "item": {
         "@type": "CreativeWork",
         "name": "EmpowerUs, the perspective of a mentor",
@@ -8407,7 +8368,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 86,
+      "position": 85,
       "item": {
         "@type": "WebPage",
         "name": "MFVSZ membership since 2026",
@@ -8434,7 +8395,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 87,
+      "position": 86,
       "item": {
         "@type": "WebPage",
         "name": "Selected artist · Budapest Artineris 2026",
@@ -8480,7 +8441,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 88,
+      "position": 87,
       "item": {
         "@type": "CreativeWork",
         "name": "Tudáshíd · Nora Laduver",
@@ -8506,7 +8467,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 89,
+      "position": 88,
       "item": {
         "@type": "CreativeWork",
         "name": "Tulipán Foundation",
@@ -8532,7 +8493,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 90,
+      "position": 89,
       "item": {
         "@type": "CreativeWork",
         "name": "Egyéves a BMI Fotóklub – hogyan teremt közösséget a művészet?",
@@ -8557,7 +8518,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 91,
+      "position": 90,
       "item": {
         "@type": "CreativeWork",
         "name": "Életem képe",
@@ -8585,7 +8546,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 92,
+      "position": 91,
       "item": {
         "@type": "CreativeWork",
         "name": "As I Like It Austria – a bécsi fotóklub kiállítása",
@@ -8610,7 +8571,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 93,
+      "position": 92,
       "item": {
         "@type": "CreativeWork",
         "name": "As I Like It Austria",
@@ -8639,7 +8600,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 94,
+      "position": 93,
       "item": {
         "@type": "CreativeWork",
         "name": "17th Kufstein Conference in Vienna",
@@ -8663,7 +8624,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 95,
+      "position": 94,
       "item": {
         "@type": "CreativeWork",
         "name": "Lantern evening at the Hungarian School of Vienna",
@@ -8689,7 +8650,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 96,
+      "position": 95,
       "item": {
         "@type": "CreativeWork",
         "name": "„Sokan mondják, hogy a magyarok nem összetartóak, szeretném bebizonyítani, hogy ez nem így van”",
@@ -8712,7 +8673,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 97,
+      "position": 96,
       "item": {
         "@type": "CreativeWork",
         "name": "Kultúra és megemlékezés Bécsben",
@@ -8735,7 +8696,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 98,
+      "position": 97,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: The Future of Trust",
@@ -8751,7 +8712,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 99,
+      "position": 98,
       "item": {
         "@type": "CreativeWork",
         "name": "Vértesszőlős nostalgia-bus excursion",
@@ -8767,7 +8728,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 100,
+      "position": 99,
       "item": {
         "@type": "CreativeWork",
         "name": "Az örökség – Egy PEN-F legendája",
@@ -8791,7 +8752,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 101,
+      "position": 100,
       "item": {
         "@type": "WebPage",
         "name": "IX Budapest Fotósviadal · Jury member",
@@ -8807,7 +8768,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 102,
+      "position": 101,
       "item": {
         "@type": "CreativeWork",
         "name": "Mentorprogram a Bécsi Magyar Iskolában",
@@ -8830,7 +8791,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 103,
+      "position": 102,
       "item": {
         "@type": "CreativeWork",
         "name": "Fotóklub Bécsben: Közösség és kreativitás",
@@ -8853,7 +8814,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 104,
+      "position": 103,
       "item": {
         "@type": "CreativeWork",
         "name": "Szeretném szebbé tenni az emberek életét",
@@ -8880,7 +8841,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 105,
+      "position": 104,
       "item": {
         "@type": "CreativeWork",
         "name": "Összegyűlt: portréfotók egy jó cél érdekében",
@@ -8903,7 +8864,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 106,
+      "position": 105,
       "item": {
         "@type": "CreativeWork",
         "name": "„A lehetetlen csupán egy szó”",
@@ -8930,7 +8891,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 107,
+      "position": 106,
       "item": {
         "@type": "CreativeWork",
         "name": "Te is lehetsz… – fotókiállítás",
@@ -8954,7 +8915,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 108,
+      "position": 107,
       "item": {
         "@type": "CreativeWork",
         "name": "Más/KÉPp/Más · Veszprém exhibition",
@@ -8978,7 +8939,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 109,
+      "position": 108,
       "item": {
         "@type": "CreativeWork",
         "name": "A Nő 50 árnyalata – fotókiállítás",
@@ -9002,7 +8963,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 110,
+      "position": 109,
       "item": {
         "@type": "CreativeWork",
         "name": "Olympus / OM SYSTEM nagykövet",
@@ -9026,7 +8987,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 111,
+      "position": 110,
       "item": {
         "@type": "CreativeWork",
         "name": "A Hét Embere Schmuck Andorral",
@@ -9050,7 +9011,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 112,
+      "position": 111,
       "item": {
         "@type": "CreativeWork",
         "name": "Én vagyok itt – Apa lettem fotókiállítás",
@@ -9074,7 +9035,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 113,
+      "position": 112,
       "item": {
         "@type": "CreativeWork",
         "name": "Retusált címlapfotók, nem létező ideálok",
@@ -9098,7 +9059,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 114,
+      "position": 113,
       "item": {
         "@type": "CreativeWork",
         "name": "IV. Budapesti Fotósviadal – beszámoló",
@@ -9122,7 +9083,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 115,
+      "position": 114,
       "item": {
         "@type": "CreativeWork",
         "name": "The Frame – digitális fotóművészeti kiállítás",
@@ -9146,7 +9107,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 116,
+      "position": 115,
       "item": {
         "@type": "CreativeWork",
         "name": "Mindenki másképpen más",
@@ -9161,7 +9122,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 117,
+      "position": 116,
       "item": {
         "@type": "CreativeWork",
         "name": "Milestones ’56 · New York portraits and exhibition",
@@ -9192,7 +9153,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 118,
+      "position": 117,
       "item": {
         "@type": "CreativeWork",
         "name": "Lindsay Adler’s fashion photography workshop",
@@ -9216,7 +9177,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 119,
+      "position": 118,
       "item": {
         "@type": "CreativeWork",
         "name": "Pumpkin Festival on Schwedenplatz",
@@ -9241,7 +9202,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 120,
+      "position": 119,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert fotóművész",
@@ -9264,7 +9225,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 121,
+      "position": 120,
       "item": {
         "@type": "CreativeWork",
         "name": "Young Lions: Speier Viktória és Czebe Adél",
@@ -9291,7 +9252,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 122,
+      "position": 121,
       "item": {
         "@type": "CreativeWork",
         "name": "Az Internetre költöztetik hagyományaikat",
@@ -9314,7 +9275,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 123,
+      "position": 122,
       "item": {
         "@type": "CreativeWork",
         "name": "Gábor Recski on AI and language",
@@ -9341,7 +9302,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 124,
+      "position": 123,
       "item": {
         "@type": "CreativeWork",
         "name": "Zádory Édua: a portrait published by Tenger Média",
@@ -9367,7 +9328,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 125,
+      "position": 124,
       "item": {
         "@type": "CreativeWork",
         "name": "A természetben vagyok otthon",
@@ -9390,7 +9351,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 126,
+      "position": 125,
       "item": {
         "@type": "CreativeWork",
         "name": "Legény Enikő verőcei festménykiállítása — kurátori kontextus",
@@ -9405,7 +9366,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 127,
+      "position": 126,
       "item": {
         "@type": "CreativeWork",
         "name": "Rába Timi: Egy 50 éves nő is megállja a helyét a munkaerőpiacon",
@@ -9422,7 +9383,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 128,
+      "position": 127,
       "item": {
         "@type": "CreativeWork",
         "name": "Rába Tímea: Ma már egyáltalán nem értem, mi bajom volt magammal",
@@ -9439,7 +9400,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 129,
+      "position": 128,
       "item": {
         "@type": "CreativeWork",
         "name": "Mi lett vele? Így él most Rába Tímea",
@@ -9454,7 +9415,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 130,
+      "position": 129,
       "item": {
         "@type": "CreativeWork",
         "name": "Zádory Édua on the Gramofon cover",
@@ -9479,7 +9440,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 131,
+      "position": 130,
       "item": {
         "@type": "CreativeWork",
         "name": "Körbezárt Szerelem: kiállítás és zenés aukció",
@@ -9502,7 +9463,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 132,
+      "position": 131,
       "item": {
         "@type": "CreativeWork",
         "name": "RGB fotózás az új trend?",
@@ -9517,7 +9478,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 133,
+      "position": 132,
       "item": {
         "@type": "CreativeWork",
         "name": "A művészet segítségével leplezik le az AI hazugságait",
@@ -9532,7 +9493,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 134,
+      "position": 133,
       "item": {
         "@type": "CreativeWork",
         "name": "KIÁLLÍTÁS – Az internet hazugságai",
@@ -9555,7 +9516,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 135,
+      "position": 134,
       "item": {
         "@type": "CreativeWork",
         "name": "A summer evening in Vienna with Veszprém–Balaton 2023",
@@ -9581,7 +9542,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 136,
+      "position": 135,
       "item": {
         "@type": "CreativeWork",
         "name": "Dancers and skyscrapers",
@@ -9605,7 +9566,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 137,
+      "position": 136,
       "item": {
         "@type": "CreativeWork",
         "name": "Horrorbalesete után történelmi sikert ért el a magyar zsokélány",
@@ -9622,7 +9583,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 138,
+      "position": 137,
       "item": {
         "@type": "CreativeWork",
         "name": "Model photoshoot in New Jersey",
@@ -9646,7 +9607,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 139,
+      "position": 138,
       "item": {
         "@type": "CreativeWork",
         "name": "A magyar autonómia esélye",
@@ -9661,7 +9622,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 140,
+      "position": 139,
       "item": {
         "@type": "CreativeWork",
         "name": "New York, here we come!",
@@ -9685,7 +9646,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 141,
+      "position": 140,
       "item": {
         "@type": "CreativeWork",
         "name": "Hello New York",
@@ -9712,7 +9673,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 142,
+      "position": 141,
       "item": {
         "@type": "CreativeWork",
         "name": "A magyar fotóművész, aki az aktfotókat az NFT-k világába invitálta",
@@ -9735,7 +9696,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 143,
+      "position": 142,
       "item": {
         "@type": "CreativeWork",
         "name": "A portréfotózás és a mögötte rejlő pszichológia",
@@ -9759,7 +9720,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 144,
+      "position": 143,
       "item": {
         "@type": "CreativeWork",
         "name": "The Balaton Digital Gallery Project",
@@ -9783,7 +9744,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 145,
+      "position": 144,
       "item": {
         "@type": "CreativeWork",
         "name": "Verőcei Tükör — artist interview referencing Bánhalmi digital exhibition project",
@@ -9798,7 +9759,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 146,
+      "position": 145,
       "item": {
         "@type": "CreativeWork",
         "name": "MÓKA Podcast #115 – Speier Vikó",
@@ -9825,7 +9786,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 147,
+      "position": 146,
       "item": {
         "@type": "CreativeWork",
         "name": "Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection",
@@ -9849,7 +9810,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 148,
+      "position": 147,
       "item": {
         "@type": "CreativeWork",
         "name": "A profi fotós – Bánhalmi Norbert, MÓKA Podcast #106",
@@ -9876,7 +9837,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 149,
+      "position": 148,
       "item": {
         "@type": "CreativeWork",
         "name": "LikeBalaton / Tihany cultural coverage",
@@ -9899,7 +9860,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 150,
+      "position": 149,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert | Executive portré és Művészeti fotográfia",
@@ -9922,7 +9883,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 151,
+      "position": 150,
       "item": {
         "@type": "WebPage",
         "name": "Reveal your artistic side",
@@ -9948,7 +9909,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 152,
+      "position": 151,
       "item": {
         "@type": "CreativeWork",
         "name": "Katonasportolók az akadálypálya versenyen",
@@ -9973,7 +9934,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 153,
+      "position": 152,
       "item": {
         "@type": "CreativeWork",
         "name": "Art to Go · Olympus and Starbucks charity exhibition",
@@ -9997,7 +9958,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 154,
+      "position": 153,
       "item": {
         "@type": "CreativeWork",
         "name": "Fotósviadal Hétvége 2021 — modellfotózás előadás",
@@ -10020,7 +9981,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 155,
+      "position": 154,
       "item": {
         "@type": "CreativeWork",
         "name": "Záridő · Art to Go campaign report (archive)",
@@ -10036,7 +9997,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 156,
+      "position": 155,
       "item": {
         "@type": "CreativeWork",
         "name": "Digital photography exhibition in Tihany",
@@ -10051,7 +10012,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 157,
+      "position": 156,
       "item": {
         "@type": "CreativeWork",
         "name": "The Frame digital photography exhibition coverage",
@@ -10074,7 +10035,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 158,
+      "position": 157,
       "item": {
         "@type": "CreativeWork",
         "name": "The artist behind the business · Záridő interview series",
@@ -10093,7 +10054,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 159,
+      "position": 158,
       "item": {
         "@type": "CreativeWork",
         "name": "Művész az üzlet mögött II. – Fókuszban a női lélek",
@@ -10112,7 +10073,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 160,
+      "position": 159,
       "item": {
         "@type": "CreativeWork",
         "name": "Művész az üzlet mögött I. – New York",
@@ -10131,7 +10092,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 161,
+      "position": 160,
       "item": {
         "@type": "CreativeWork",
         "name": "Digitális kiállítás nyílt a tihanyi apátsági galériában",
@@ -10154,7 +10115,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 162,
+      "position": 161,
       "item": {
         "@type": "CreativeWork",
         "name": "Micsoda hangulat! Holdfényszonáta a Balaton királyi páholyában",
@@ -10169,7 +10130,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 163,
+      "position": 162,
       "item": {
         "@type": "CreativeWork",
         "name": "The Dutch national team in Budapest · UEFA EURO 2020",
@@ -10185,7 +10146,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 164,
+      "position": 163,
       "item": {
         "@type": "CreativeWork",
         "name": "Bemutatkozik az V. Budapesti Fotósviadal zsűrije: Bánhalmi Norbert",
@@ -10208,7 +10169,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 165,
+      "position": 164,
       "item": {
         "@type": "CreativeWork",
         "name": "Szerelem, szomorúság, Covid",
@@ -10223,7 +10184,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 166,
+      "position": 165,
       "item": {
         "@type": "CreativeWork",
         "name": "Úton a föld középpontja felé",
@@ -10246,7 +10207,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 167,
+      "position": 166,
       "item": {
         "@type": "CreativeWork",
         "name": "Életre keltette az orvosnő a természet szépségeit a tihanyi galériában",
@@ -10269,7 +10230,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 168,
+      "position": 167,
       "item": {
         "@type": "CreativeWork",
         "name": "Talp alatt a város 2020",
@@ -10284,7 +10245,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 169,
+      "position": 168,
       "item": {
         "@type": "WebPage",
         "name": "IV Budapest Fotósviadal · Jury member",
@@ -10300,7 +10261,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 170,
+      "position": 169,
       "item": {
         "@type": "CreativeWork",
         "name": "Amikor csak egy \"táncpartnered\" van egész estére",
@@ -10323,7 +10284,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 171,
+      "position": 170,
       "item": {
         "@type": "WebPage",
         "name": "Olympus Most vagy Soha – fotópályázat és kiállítás 2020",
@@ -10346,7 +10307,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 172,
+      "position": 171,
       "item": {
         "@type": "CreativeWork",
         "name": "Modellfotózás és retusálás a színfalak mögött",
@@ -10370,7 +10331,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 173,
+      "position": 172,
       "item": {
         "@type": "CreativeWork",
         "name": "Betekintés a portfóliófotózás kulisszái mögé",
@@ -10394,7 +10355,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 174,
+      "position": 173,
       "item": {
         "@type": "CreativeWork",
         "name": "Hogyan fotózzunk bámulatos aktot, egy hétköznapi modell és egy „zseblámpa” segítségével?",
@@ -10417,7 +10378,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 175,
+      "position": 174,
       "item": {
         "@type": "CreativeWork",
         "name": "Interjú A Nő világa című könyv kapcsán",
@@ -10441,7 +10402,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 176,
+      "position": 175,
       "item": {
         "@type": "CreativeWork",
         "name": "Hogyan leszek fotós?",
@@ -10464,7 +10425,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 177,
+      "position": 176,
       "item": {
         "@type": "CreativeWork",
         "name": "„Minden, ami egy nővel megtörténhet” – interjú Bánhalmi Norberttel",
@@ -10488,7 +10449,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 178,
+      "position": 177,
       "item": {
         "@type": "CreativeWork",
         "name": "New York-i lányok és sok homok – Tamron 24-70 mm G2 teszt élesben",
@@ -10511,7 +10472,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 179,
+      "position": 178,
       "item": {
         "@type": "CreativeWork",
         "name": "A női lét kilenc fordulópontja – Bánhalmi Norbert: A nő világa",
@@ -10526,7 +10487,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 180,
+      "position": 179,
       "item": {
         "@type": "CreativeWork",
         "name": "A Nő világa – Petőfi TV-interjú",
@@ -10550,7 +10511,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 181,
+      "position": 180,
       "item": {
         "@type": "CreativeWork",
         "name": "Hittel, összefogással meg lehet gyógyulni a rákból",
@@ -10565,7 +10526,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 182,
+      "position": 181,
       "item": {
         "@type": "CreativeWork",
         "name": "A Nő világa · The World of Woman",
@@ -10591,7 +10552,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 183,
+      "position": 182,
       "item": {
         "@type": "CreativeWork",
         "name": "Mit üzensz a képeiddel? — 5 órás workshop",
@@ -10614,7 +10575,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 184,
+      "position": 183,
       "item": {
         "@type": "CreativeWork",
         "name": "Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő",
@@ -10638,7 +10599,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 185,
+      "position": 184,
       "item": {
         "@type": "CreativeWork",
         "name": "Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató",
@@ -10662,7 +10623,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 186,
+      "position": 185,
       "item": {
         "@type": "CreativeWork",
         "name": "Sikítva menekülnék el, ha meghallom, hogy: rák",
@@ -10677,7 +10638,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 187,
+      "position": 186,
       "item": {
         "@type": "CreativeWork",
         "name": "Ébredés – az Új kezdet! Interjú a fotókiállításról",
@@ -10701,7 +10662,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 188,
+      "position": 187,
       "item": {
         "@type": "CreativeWork",
         "name": "Kemoterápia és szex - amire még gondolni is tabu",
@@ -10716,7 +10677,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 189,
+      "position": 188,
       "item": {
         "@type": "CreativeWork",
         "name": "Meztelen test. Rák. Nők. - Egy igazán emberi projekt története",
@@ -10731,7 +10692,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 190,
+      "position": 189,
       "item": {
         "@type": "CreativeWork",
         "name": "Az első és utolsó aktfotózásom - Nem levetkőzni volt nehéz",
@@ -10746,7 +10707,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 191,
+      "position": 190,
       "item": {
         "@type": "CreativeWork",
         "name": "Főzünk, fotózunk, megosztunk, aztán eszünk",
@@ -10761,7 +10722,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 192,
+      "position": 191,
       "item": {
         "@type": "CreativeWork",
         "name": "A férfi, aki a külsődet nézi, de a lelkedet látja",
@@ -10780,7 +10741,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 193,
+      "position": 192,
       "item": {
         "@type": "CreativeWork",
         "name": "Hölgyválasz — IMPULZUS különszám lányoknak 2017/18",
@@ -10803,7 +10764,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 194,
+      "position": 193,
       "item": {
         "@type": "CreativeWork",
         "name": "Szösszenetek",
@@ -10830,7 +10791,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 195,
+      "position": 194,
       "item": {
         "@type": "CreativeWork",
         "name": "Hungarian House of New York Features Milestones, 1956 Immigrant Stories",
@@ -10856,7 +10817,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 196,
+      "position": 195,
       "item": {
         "@type": "CreativeWork",
         "name": "Mérföldkövek ’56 — Mandiner New York life-story and portrait series",
@@ -10871,7 +10832,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 197,
+      "position": 196,
       "item": {
         "@type": "CreativeWork",
         "name": "Mérföldkövek ’56 – portrék és életutak az amerikai magyar emigrációban",
@@ -10899,7 +10860,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 198,
+      "position": 197,
       "item": {
         "@type": "CreativeWork",
         "name": "Mandiner interview with Béla Lipták · Milestones ’56",
@@ -10916,7 +10877,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 199,
+      "position": 198,
       "item": {
         "@type": "CreativeWork",
         "name": "Kanadai Magyar Hírlap — Mérföldkövek ’56 project mention",
@@ -10931,7 +10892,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 200,
+      "position": 199,
       "item": {
         "@type": "CreativeWork",
         "name": "A nő ötven árnyalata – magyar nőkről készült fotósorozat",
@@ -10946,7 +10907,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 201,
+      "position": 200,
       "item": {
         "@type": "CreativeWork",
         "name": "Magyar nők New Yorkban – beszélgetés Bánhalmi Norberttel",
@@ -10973,7 +10934,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 202,
+      "position": 201,
       "item": {
         "@type": "CreativeWork",
         "name": "HIPStudio: Baba fotó kiállítás",
@@ -10997,7 +10958,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 203,
+      "position": 202,
       "item": {
         "@type": "CreativeWork",
         "name": "„Die Menschen wollen ein pro-europäisches, demokratisches Ungarn“: OSZE-Wahlbeobachterin Wieninger über die Wahl",
@@ -11012,7 +10973,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 204,
+      "position": 203,
       "item": {
         "@type": "CreativeWork",
         "name": "1956 commemoration at St. Stephen’s Cathedral",
@@ -11027,7 +10988,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 205,
+      "position": 204,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria",
@@ -11041,7 +11002,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 206,
+      "position": 205,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria",
@@ -11055,7 +11016,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 207,
+      "position": 206,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria",
@@ -11069,7 +11030,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 208,
+      "position": 207,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria / Karim Taga business breakfast context",
@@ -11083,7 +11044,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 209,
+      "position": 208,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria Team — Botond R. Pap portrait credit",
@@ -11108,7 +11069,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 210,
+      "position": 209,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham EmpowerUs ConnectUs 2026",
@@ -11123,7 +11084,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 211,
+      "position": 210,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: Business Breakfast – U.S.–Austria Trade Relations",
@@ -11138,7 +11099,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 212,
+      "position": 211,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: From the Lab to the Marketplace",
@@ -11153,7 +11114,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 213,
+      "position": 212,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: Growth Opportunities Over Panic Attack",
@@ -11168,7 +11129,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 214,
+      "position": 213,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: The New Gold Rush",
@@ -11183,7 +11144,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 215,
+      "position": 214,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: Vienna at the Crossroads of Global Attention",
@@ -11198,7 +11159,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 216,
+      "position": 215,
       "item": {
         "@type": "CreativeWork",
         "name": "Balassi Translation Prize: György Buda",
@@ -11213,7 +11174,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 217,
+      "position": 216,
       "item": {
         "@type": "CreativeWork",
         "name": "Balint Ladanyi (LinkedIn author display name)",
@@ -11227,7 +11188,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 218,
+      "position": 217,
       "item": {
         "@type": "CreativeWork",
         "name": "BANHALMI | Executive Portrait & Visual Branding Strategy",
@@ -11250,7 +11211,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 219,
+      "position": 218,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert – Pannon Fényképészkör Egyesület",
@@ -11272,7 +11233,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 220,
+      "position": 219,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert — fotóművész, előadás/workshop",
@@ -11299,7 +11260,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 221,
+      "position": 220,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert | Executive portré és Művészeti fotográfia",
@@ -11321,7 +11282,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 222,
+      "position": 221,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert fotóművész — Dr. Jazzy",
@@ -11335,7 +11296,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 223,
+      "position": 222,
       "item": {
         "@type": "CreativeWork",
         "name": "Droht nach der Ungarn-Wahl Gewalt?",
@@ -11350,7 +11311,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 224,
+      "position": 223,
       "item": {
         "@type": "CreativeWork",
         "name": "Életeket menthet az új művészeti projekt",
@@ -11364,7 +11325,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 225,
+      "position": 224,
       "item": {
         "@type": "CreativeWork",
         "name": "HIPStudio — founder and historical professional role",
@@ -11386,7 +11347,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 226,
+      "position": 225,
       "item": {
         "@type": "WebPage",
         "name": "Hivatalos magyarországi nagykövetek | OM System",
@@ -11408,7 +11369,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 227,
+      "position": 226,
       "item": {
         "@type": "CreativeWork",
         "name": "Honvédfutás: running event at Vérmező",
@@ -11423,7 +11384,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 228,
+      "position": 227,
       "item": {
         "@type": "CreativeWork",
         "name": "INDIGO & DENIM exhibition opening",
@@ -11438,7 +11399,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 229,
+      "position": 228,
       "item": {
         "@type": "CreativeWork",
         "name": "Kufstein conference / digitalization and fundraising advice",
@@ -11452,7 +11413,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 230,
+      "position": 229,
       "item": {
         "@type": "CreativeWork",
         "name": "Magyar the Savior Is Doing His Best, and the Hungarians Like It So Far",
@@ -11467,7 +11428,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 231,
+      "position": 230,
       "item": {
         "@type": "CreativeWork",
         "name": "MET Scientific Conference photo archive",
@@ -11482,7 +11443,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 232,
+      "position": 231,
       "item": {
         "@type": "WebPage",
         "name": "Most Vagy Soha fotópályázat és kiállítás — modellfotózás workshop",
@@ -11496,7 +11457,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 233,
+      "position": 232,
       "item": {
         "@type": "CreativeWork",
         "name": "Nemanja Lazendic",
@@ -11510,7 +11471,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 234,
+      "position": 233,
       "item": {
         "@type": "CreativeWork",
         "name": "Norbert Banhalmi — Visual Artist & Executive Portrait Photographer",
@@ -11524,7 +11485,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 235,
+      "position": 234,
       "item": {
         "@type": "WebPage",
         "name": "Norbert Banhalmi | WKO Firmen A-Z",
@@ -11538,7 +11499,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 236,
+      "position": 235,
       "item": {
         "@type": "CreativeWork",
         "name": "Olympus X Samsung • The Frame - Digitális Fotóművészeti kiállítás - Tihany",
@@ -11552,7 +11513,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 237,
+      "position": 236,
       "item": {
         "@type": "CreativeWork",
         "name": "Péter Magyar’s EUFÓRIA portrait in the SmartMigrate study guide",
@@ -11580,7 +11541,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 238,
+      "position": 237,
       "item": {
         "@type": "CreativeWork",
         "name": "The Frame – Digitális Fotóművészeti Kiállítás Tihanyban",
@@ -11594,7 +11555,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 239,
+      "position": 238,
       "item": {
         "@type": "CreativeWork",
         "name": "Vienna Family Network",
@@ -11609,7 +11570,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 240,
+      "position": 239,
       "item": {
         "@type": "CreativeWork",
         "name": "Visit of Hungarian Prime Minister Péter Magyar to Vienna",
@@ -11624,7 +11585,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 241,
+      "position": 240,
       "item": {
         "@type": "CreativeWork",
         "name": "Wiener Kaiser Wiesn 2026 – Opening Day & Hungarian Lángos at the Wiesn Dorf",
