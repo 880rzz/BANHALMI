@@ -33,6 +33,7 @@ const ownCloud=/(?:^|\.)(?:drive\.google\.com|docs\.google\.com|dropbox\.com|one
 const noRecord=/^(?:\/|\/(?:hu|en|de|de-at)\/|\/(?:company|in|user|channel|company-beta)\/[^/]+\/?|\/(?:photos|people)\/vipach\/?|\/photos\/vipach\/albums\/?)$/i;
 const kenPublic='https://www.linkedin.com/posts/kwwalsh_selectusasummit-ugcPost-7505169409309782017-uTXl';
 const fixedURL=new Map([
+ ["https://jazzy.hu/adasok/banhalmi-norbert-fotomuvesz","https://open.spotify.com/episode/4r1M10P4Gcuu6HlAaBxwNv"],
  ["https://epa.oszk.hu/01900/01927/00394/","https://epa.oszk.hu/01900/01927/00394/#3948"],
  ["https://www.epa.oszk.hu/00800/00843/00152/","https://kanadaihirlap.com/2016/10/25/lovas-gyorgy-56-os-gyilkossagaival-dicsekszik/"],
  ["https://fotoshow.hu/programlista/","https://fotoshow.hu/jelentkezes/?ee=3"],
@@ -89,6 +90,15 @@ const reviewedDates = [
  ['youtube.com/watch?v=cv4ylqkvNo4','2021-08-12','publication'],
  ['kanadaihirlap.com/2016/10/25/lovas-gyorgy-56-os-gyilkossagaival-dicsekszik','2016-10-25','publication'],
  ['hungaryfoundation.org/milestones-hungarian-house-ny','2016-12-09','publication'],
+ ['bitcoinbazis.hu/a-magyar-fotomuvesz-aki-az-aktfotokat','2022-09-26','publication'],
+ ['vehir.hu/cikk/70153-a-muveszet-segitsegevel','2023-08-18','publication'],
+ ['milcclub.com/post/amikor-csak-egy-t%C3%A1ncpartnered','2020-09-10','publication'],
+ ['volksgruppen.orf.at/magyarok/stories/3269827/','2024-08-20','publication'],
+ ['nlc.hu/foto/20150306/a-no-otven-arnyalata-foto/','2015-03-06','publication'],
+ ['open.spotify.com/episode/4r1M10P4Gcuu6HlAaBxwNv','2024-09-21','publication'],
+ ['fotosviadal.hu/fotosviadal-hetvege-2021/','2021-10-02','event'],
+ ['volksgruppen.orf.at/magyarok/stories/3295966/','2025-03-06','publication'],
+ ['viennafamilynetwork.com/5-minutes-with-katy-atzberger','2026-11-01','publication'],
  ['fotoshow.hu/jelentkezes/?ee=3','2019-09-21','event'],
  ['milcclub.com/mostvagysoha','2020-07-24','event'],
  ['szamalk-szalezi.hu/hogyan-leszek-fotos/','2018-08-10','publication'],
@@ -337,7 +347,7 @@ for(const image of read('data/reference-priority-covers.json')){
  const knownRelatedPage=isSamePdfPage||relatedSourcePage||selectedSourcePage||excerptPage&&primary&&mediaEntry(primary)?.related?.some(u=>identity(u)===identity(excerptPage));
  if(!primary||(image.sourcePage&&(!knownRelatedPage||image.photoSource))||supplementalCoverByUrl.has(primary.url)||supplementalCoverByPath.has(image.path)||
    !/^\/assets\/img\/events\/reference-covers\/[a-z0-9-]+\.webp$/.test(image.path)||!fs.existsSync(image.path.slice(1))||
-   !Number.isInteger(image.width)||image.width<(image.photoSource?250:170)||!Number.isInteger(image.height)||image.height<(image.photoSource?170:15)||
+   !Number.isInteger(image.width)||image.width<(image.photoSource?250:110)||!Number.isInteger(image.height)||image.height<(image.photoSource?170:15)||
    !Array.isArray(image.alt)||image.alt.length!==3||!image.alt.every(x=>text(x))||
    (image.photoSource?(!source||new URL(source).origin!==new URL(url).origin||image.credit!==primary.credit):!!image.credit))
   throw Error('Invalid matched supplemental cover: '+image.url);
@@ -856,6 +866,7 @@ function firstPartyAlbumCard(r,i,entry){
   primary:[externalMedia(r.url,flickrAlbumLabel[i]),...(photo?[externalMedia(image.isBasedOn,['Cover photograph · Flickr','Titelfoto · Flickr','Borítókép · Flickr'][i])]:[])]};
 }
 const referencePermalinks=new Map([
+ ["https://open.spotify.com/episode/4r1M10P4Gcuu6HlAaBxwNv","https://jazzy.hu/adasok/banhalmi-norbert-fotomuvesz"],
  ["https://epa.oszk.hu/01900/01927/00394/#3948","https://epa.oszk.hu/01900/01927/00394/"],
  ['https://mokapodcast.libsyn.com/website/115-speier-vik','https://mokapodcast.libsyn.com/website/2022/07'],
  ["https://fotoshow.hu/jelentkezes/?ee=3","https://fotoshow.hu/programlista/"],

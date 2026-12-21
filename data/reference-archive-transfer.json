@@ -154,7 +154,8 @@
     {
       "url": "https://www.linkedin.com/posts/we-were-introduced-as-one-of-amcham-austrias-ugcPost-7467929437817462784-h56W/",
       "aliases": [
-        "reference-album-72177720333954919"
+        "reference-album-72177720333954919",
+        "reference-entry-c4db1ef814141c0d9bf3"
       ],
       "links": [
         {
@@ -172,12 +173,23 @@
             "Originales Albumtitelfoto",
             "Az albumborító eredeti fotója"
           ]
+        },
+        {
+          "url": "https://www.linkedin.com/posts/amcham-austria_americas-open-door-policy-attracts-many-activity-7466081305701785600-xek4",
+          "labels": [
+            "LinkedIn · AmCham Austria recap",
+            "LinkedIn · Rückblick von AmCham Austria",
+            "LinkedIn · AmCham Austria beszámolója"
+          ]
         }
       ],
       "omit": [
-        "https://www.flickr.com/photos/vipach/albums/72177720333954919/"
+        "https://www.flickr.com/photos/vipach/albums/72177720333954919/",
+        "https://www.linkedin.com/posts/amcham-austria_americas-open-door-policy-attracts-many-activity-7466081305701785600-xek4"
       ],
-      "cover": "72177720333954919"
+      "cover": "72177720333954919",
+      "eventDate": "2026-05-29",
+      "eventDateSource": "https://amcham.at/event/amcham-talks-may-2026/"
     },
     {
       "url": "https://www.flickr.com/photos/vipach/albums/72177720336968123/",
@@ -193,7 +205,8 @@
       "url": "https://www.flickr.com/photos/vipach/albums/72177720336290536/",
       "eventDate": "2026-10-23",
       "aliases": [
-        "reference-album-72177720336290536"
+        "reference-album-72177720336290536",
+        "reference-entry-c409b754083c198d61ff"
       ],
       "links": [
         {
@@ -202,6 +215,14 @@
             "Dated event caption and photo credit",
             "Datierte Bildbeschreibung mit Fotonachweis",
             "Az esemény dátuma és fotókreditje"
+          ]
+        },
+        {
+          "url": "https://www.linkedin.com/posts/bladanyi_amchamaustria-ciobee-erp-share-7519342109460578304-8Wvu/",
+          "labels": [
+            "LinkedIn · Bálint Ladányi’s participant recap",
+            "LinkedIn · Teilnehmerrückblick von Bálint Ladányi",
+            "LinkedIn · Ladányi Bálint résztvevői beszámolója"
           ]
         }
       ],
@@ -218,7 +239,10 @@
           "Am 23. Oktober 2026 veranstaltete AmCham Austria das von Citi unterstützte Business Breakfast im Hilton Vienna Plaza. Ronald-Peter Stöferle, geschäftsführender Partner der Incrementum AG, sprach über die Rolle von Gold in einer zunehmend digitalen Finanzwelt und in Anlageportfolios. Norbert Bánhalmi fotografierte die Veranstaltung; das Originalalbum gehört zu diesem Business Breakfast.",
           "2026. október 23-án az AmCham Austria a Hilton Vienna Plazában tartotta üzleti reggelijét, a Citi támogatásával. Ronald-Peter Stöferle, az Incrementum AG ügyvezető partnere arról beszélt, hogyan változik az arany szerepe a digitalizálódó pénzügyi világban és a befektetési portfóliókban. A reggelit Bánhalmi Norbert fényképezte; az eredeti album ehhez az eseményhez tartozik."
         ]
-      }
+      },
+      "omit": [
+        "https://www.linkedin.com/posts/bladanyi_amchamaustria-ciobee-erp-share-7519342109460578304-8Wvu/"
+      ]
     },
     {
       "url": "https://www.flickr.com/photos/vipach/albums/72177720335829969/",
@@ -255,7 +279,9 @@
       "url": "https://www.flickr.com/photos/vipach/albums/72177720332243431/",
       "eventDate": "2026-02-27",
       "aliases": [
-        "reference-album-72177720332243431"
+        "reference-album-72177720332243431",
+        "reference-entry-75180afc549d93eda99f",
+        "reference-entry-8b7cea142133845a858a"
       ],
       "links": [
         {
@@ -273,6 +299,22 @@
             "Foto und Bildbeschreibung zum gehaltenen Vortrag",
             "A megtartott előadás fotója és képaláírása"
           ]
+        },
+        {
+          "url": "https://www.linkedin.com/posts/amcham-austria_what-if-we-took-the-drama-out-of-it-and-simply-activity-7434294584886710272-Eyig",
+          "labels": [
+            "LinkedIn · AmCham Austria recap",
+            "LinkedIn · Rückblick von AmCham Austria",
+            "LinkedIn · AmCham Austria beszámolója"
+          ]
+        },
+        {
+          "url": "https://www.linkedin.com/posts/andreaskeri_at-the-latest-business-breakfast-of-the-american-activity-7436141369515008000-_XOi",
+          "labels": [
+            "LinkedIn · Andreas Keri’s participant recap",
+            "LinkedIn · Teilnehmerrückblick von Andreas Keri",
+            "LinkedIn · Andreas Keri résztvevői beszámolója"
+          ]
         }
       ],
       "eventDateSource": "https://www.flickr.com/photos/vipach/albums/72177720332243431/",
@@ -288,7 +330,11 @@
           "Am 27. Februar 2026 stellte Karim Taga, geschäftsführender Partner bei Arthur D. Little, im Hilton Vienna Plaza die Ergebnisse einer Befragung von Entscheidungsträgerinnen und Entscheidungsträgern vor. Der Vortrag ging der Frage nach, welche Strategien österreichische Unternehmen am US-Markt verfolgten und wo sie 2026 Investitionschancen sahen. Norbert Bánhalmi fotografierte das Business Breakfast.",
           "2026. február 27-én a Hilton Vienna Plazában Karim Taga, az Arthur D. Little ügyvezető partnere bemutatta a cég döntéshozók körében végzett kutatását. Az előadás az osztrák vállalkozások amerikai piaci stratégiáit és a 2026-os beruházási lehetőségeket járta körül. Az üzleti reggeliről Bánhalmi Norbert készített fotósorozatot."
         ]
-      }
+      },
+      "omit": [
+        "https://www.linkedin.com/posts/amcham-austria_what-if-we-took-the-drama-out-of-it-and-simply-activity-7434294584886710272-Eyig",
+        "https://www.linkedin.com/posts/andreaskeri_at-the-latest-business-breakfast-of-the-american-activity-7436141369515008000-_XOi"
+      ]
     },
     {
       "url": "https://www.flickr.com/photos/vipach/albums/72177720336292582/",
@@ -444,7 +490,8 @@
       "url": "https://www.flickr.com/photos/vipach/albums/72177720333252402/",
       "eventDate": "2026-04-23",
       "aliases": [
-        "reference-album-72177720333252402"
+        "reference-album-72177720333252402",
+        "reference-entry-757d418ef0906d4dfc5f"
       ],
       "links": [
         {
@@ -462,6 +509,14 @@
             "LinkedIn-Rückblick einer Teilnehmerin",
             "Résztvevői beszámoló a LinkedInen"
           ]
+        },
+        {
+          "url": "https://www.linkedin.com/posts/amcham-austria_destination-vienna-we-are-sailing-a-strong-activity-7453014553912610817-zTuQ",
+          "labels": [
+            "LinkedIn · AmCham Austria recap",
+            "LinkedIn · Rückblick von AmCham Austria",
+            "LinkedIn · AmCham Austria beszámolója"
+          ]
         }
       ],
       "title": [
@@ -470,7 +525,8 @@
         "Destination Vienna meets Song Contest"
       ],
       "omit": [
-        "https://www.linkedin.com/posts/magdalena-zellhofer-635298267_destination-vienna-meets-song-contest-wenn-share-7453104189934669824-H0Ib/"
+        "https://www.linkedin.com/posts/magdalena-zellhofer-635298267_destination-vienna-meets-song-contest-wenn-share-7453104189934669824-H0Ib/",
+        "https://www.linkedin.com/posts/amcham-austria_destination-vienna-we-are-sailing-a-strong-activity-7453014553912610817-zTuQ"
       ],
       "eventDateSource": "https://amcham.at/event/amcham-talks-april-2026/",
       "cover": "72177720333252402"
