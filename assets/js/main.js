@@ -1135,12 +1135,21 @@
       "main .section-head, main .prose, main .cards, main .archive-cards, main .vipach-relationship .structural-prose, footer.site-footer .footer-brand-col"
     )).filter(function (element) {
       return !element.closest(skip) &&
-        !element.parentElement.closest(".section-head, .prose, .cards, .archive-cards") &&
-        element.getBoundingClientRect().top > window.innerHeight;
+        !element.parentElement.closest(".section-head, .prose, .cards, .archive-cards");
     });
     if (!nodes.length) return;
+    var measured = new WeakSet();
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
+        // Use the observer's layout snapshot, not a synchronous layout read
+        // during startup. The first fold stays still and always visible.
+        if (!measured.has(entry.target)) {
+          measured.add(entry.target);
+          if (entry.boundingClientRect.top <= window.innerHeight) {
+            observer.unobserve(entry.target);
+            return;
+          }
+        }
         if (!entry.isIntersecting) return;
         observer.unobserve(entry.target);
         if (!entry.target.matches(":focus-within")) entry.target.classList.add("editorial-entered");
@@ -1498,6 +1507,12 @@
   }
   function syncDockCollisions() {
     collisionFrame = 0;
+    // The overlay already owns this corner. The existing observers rescan
+    // the dock and neighboring actions as soon as the overlay closes.
+    if (overlayOpen()) {
+      syncDockVisibility();
+      return;
+    }
     if (!panel.hidden) {
       dockOccluded = false;
       syncDockVisibility();
