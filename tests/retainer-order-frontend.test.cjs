@@ -60,7 +60,11 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
         await page.route('**/*', req => req.request().url().startsWith(front) ? req.continue() : req.abort());
         await page.goto(front + home,{waitUntil:'domcontentloaded'});
         const panel = page.locator('.hero-copy-only[data-bn-hero-edition]');
-        const overview = panel.locator('.home-hero-service-band .btn');
+        const overview = panel.locator('.home-hero-service-band a.btn-link');
+        const monthly = panel.locator('[data-photography-path="monthly"]');
+        assert.equal(await monthly.getAttribute('href'),plan);
+        assert.ok(await monthly.isVisible(),lang+' monthly route is independently visible');
+        assert.equal(await overview.evaluate(a=>getComputedStyle(a).borderTopWidth),'0px',lang+' overview is a plain link');
         const quote = panel.locator('.btn-primary');
         assert.equal(await overview.getAttribute('href'),overviews.get(home));
         assert.ok(await overview.isVisible(),lang+' overview action is visible');

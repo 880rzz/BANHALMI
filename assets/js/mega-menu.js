@@ -124,22 +124,24 @@ function build(initialOpen){
     menu.append(column);
   });
   var wideMenu=window.matchMedia('(min-width: 960px)');
-  function setGroupMode(expand){
-    var active=document.activeElement, focused=groups.find(function(group){return group.contains(active);});
-    o.dataset.menuLayout=wideMenu.matches?'expanded':'accordion';
+  function setGroupMode(){
+    var wide=wideMenu.matches;
+    o.dataset.menuLayout=wide?'wide':'accordion';
+    // Keep an open chapter (especially the focused one) when narrowing to one column.
+    var active=document.activeElement;
+    var keep=groups.find(function(group){return group.open&&group.contains(active);})||
+      groups.find(function(group){return group.open;});
     groups.forEach(function(group){
-      group.open=false;
-      if(wideMenu.matches)group.removeAttribute('name');
-      else group.setAttribute('name','banhalmi-navigation-groups');
+      if(wide)group.removeAttribute('name');
+      else{
+        if(group!==keep)group.open=false;
+        group.setAttribute('name','banhalmi-navigation-groups');
+      }
     });
-    if(expand){
-      groups.forEach(function(group){group.open=wideMenu.matches||group===focused;});
-      if(focused)active.focus({preventScroll:true});
-    }
   }
-  setGroupMode(false);
+  setGroupMode();
   wideMenu.addEventListener('change',function(){
-    setGroupMode(!o.hidden);
+    setGroupMode();
     alignMenuRail();
   });
   panel.append(menu,seal);
@@ -211,7 +213,7 @@ function open(v,keyboard){
   btn.setAttribute('aria-label',v?t.close:t.menu);
   hideBackground(v);
   if(!v)groups.forEach(function(group){group.open=false;});
-  if(v){setGroupMode(true);o.scrollTop=0;alignMenuRail();panel.focus({preventScroll:true});}
+  if(v){o.scrollTop=0;alignMenuRail();panel.focus({preventScroll:true});}
   if(v&&keyboard)requestAnimationFrame(function(){
     if(!o.hidden&&document.activeElement===panel)focusEdge(false);
   });

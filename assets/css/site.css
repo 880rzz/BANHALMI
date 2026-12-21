@@ -3585,8 +3585,8 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
   html body #bn-mega-menu .bn-mega-seal{min-block-size:42px;margin-block-start:4px;}
   html body #bn-mega-menu .bn-mega-seal::before{inline-size:48px;}
 }
-/* Wide screens expose all six same disclosures in reading order. Keeping the
-   overlay's original overflow rule makes every link reachable at short heights. */
+/* Wide screens keep the same six, initially closed chapters in reading order.
+   The overlay can still scroll when links are revealed on short viewports. */
 @media (min-width:960px){
   /* The inert consent prompt resumes when the modal closes; it must not cover Contact. */
   html body.bn-mega-open .cookie{visibility:hidden;}
@@ -3595,7 +3595,7 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
     --bn-wide-menu-group-gap:clamp(22px,4.2dvh,38px);
     inline-size:min(100%,96rem);
     margin-inline:auto;
-    padding:clamp(22px,4dvh,38px) clamp(24px,2.4vw,48px) max(16px,env(safe-area-inset-bottom));
+    padding:clamp(34px,8.2dvh,70px) clamp(24px,2.4vw,48px) max(16px,env(safe-area-inset-bottom));
   }
   html body #bn-mega-menu .bn-mega-stack{
     grid-template-columns:minmax(0,1.04fr) minmax(0,.94fr) minmax(0,1.08fr) minmax(0,.94fr);
@@ -3628,6 +3628,11 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
     font-size:clamp(.78rem,.95vw,.875rem);
     line-height:1.35;
     margin:-6px 0 2px;
+  }
+}
+@media (min-width:960px) and (max-height:520px){
+  html body #bn-mega-menu .bn-mega-panel{
+    padding-block:clamp(26px,6.8dvh,35px) max(12px,env(safe-area-inset-bottom));
   }
 }
 /* Give both pairs of stacked sections the same second-row rail when
@@ -6799,31 +6804,31 @@ html body main .contact-profile-contact strong{
 /* CONTENT_EDGE_INSET_20261101:START
    Left-aligned copy shares one mobile inset. Earlier breakpoints had shrunk
    .wrap padding to 19–22px and apple-gutter to 20px, so text sat against the
-   phone edge. A later html body main .wrap {padding-left/right:20px} rule at
+   phone edge. A later html body main :is(.wrap,.customer-intent-faq > .container) {padding-left/right:20px} rule at
    max-width:720px also pinned main copy to 20px — override that with the
    canonical --content-gutter-mobile floor and restore list start padding. */
 :root{
   --apple-gutter:clamp(24px,4.2vw,56px);
 }
 html body .wrap,
-html body main .wrap{
+html body main :is(.wrap,.customer-intent-faq > .container){
   padding-inline:max(var(--content-gutter-mobile),env(safe-area-inset-left,0px)) max(var(--content-gutter-mobile),env(safe-area-inset-right,0px));
 }
 @media (max-width:720px){
-  html body main .wrap{
+  html body main :is(.wrap,.customer-intent-faq > .container){
     padding-left:max(var(--content-gutter-mobile),env(safe-area-inset-left,0px));
     padding-right:max(var(--content-gutter-mobile),env(safe-area-inset-right,0px));
   }
 }
 @media (min-width:681px){
   html body .wrap,
-  html body main .wrap{
+  html body main :is(.wrap,.customer-intent-faq > .container){
     padding-inline:clamp(24px,4vw,40px);
   }
 }
 @media (min-width:901px){
   html body .wrap,
-  html body main .wrap{
+  html body main :is(.wrap,.customer-intent-faq > .container){
     padding-inline:var(--content-gutter);
   }
 }
@@ -8477,13 +8482,6 @@ html body main[data-homepage-redesign="stage76"] .home-hero-service-band a[href]
   align-items:center;
   text-decoration:none;
 }
-html body main[data-homepage-redesign="stage76"] .home-hero-service-band a.btn-ghost{
-  margin-block-start:8px;
-  color:#edf2f8;
-  background:transparent;
-  background-image:var(--bn-action-dark-trace,none);
-  border:1px solid #a48b56;
-}
 html body main[data-homepage-redesign="stage76"] .home-hero-service-band a[href]:hover{
   --bn-prose-action-ink:#f3d9a1;
   color:#f3d9a1;
@@ -10066,36 +10064,204 @@ html body :is(main,#main) :where(.trust-proof[data-surface="dark"] .grid-3 > .ca
   --bn-editorial-action-edge:var(--bn-editorial-action-light-ink);
   --bn-editorial-action-focus:var(--bn-editorial-action-light-focus);
 }
-html body :is(main,#main) a.btn:is(.btn-primary,.btn-ghost,.btn-secondary)[href]:where(:not(
+html body :is(main,#main) :is(a.btn:is(.btn-primary,.btn-ghost,.btn-secondary),a.button,
+  :is(.reference-menu,.wiki-reference-return) > a.btn.btn-link)[href]:where(:not(
   [role="button"],[aria-disabled="true"],form *,[data-quote-root] *,.quote-pdf-button,
   .banhalmi-contact-dock *,[data-modal-close],[data-event-showreel-close])){
   color:var(--bn-editorial-action-label);
   -webkit-text-fill-color:currentColor;
   background:var(--bn-editorial-action-base);
   border:1px solid var(--bn-editorial-action-edge);
+  min-block-size:44px;
 }
-html body :is(main,#main) a.btn:is(.btn-primary,.btn-ghost,.btn-secondary)[href]:where(:not(
+html body :is(main,#main) :is(a.btn:is(.btn-primary,.btn-ghost,.btn-secondary),a.button,
+  :is(.reference-menu,.wiki-reference-return) > a.btn.btn-link)[href]:where(:not(
   [role="button"],[aria-disabled="true"],form *,[data-quote-root] *,.quote-pdf-button,
   .banhalmi-contact-dock *,[data-modal-close],[data-event-showreel-close])):is(:hover,:active){
   color:var(--bn-editorial-action-label);
   background:var(--bn-editorial-action-hover);
   border-color:var(--bn-editorial-action-edge);
 }
-html body :is(main,#main) a.btn:is(.btn-primary,.btn-ghost,.btn-secondary)[href]:where(:not(
+html body :is(main,#main) :is(a.btn:is(.btn-primary,.btn-ghost,.btn-secondary),a.button,
+  :is(.reference-menu,.wiki-reference-return) > a.btn.btn-link)[href]:where(:not(
   [role="button"],[aria-disabled="true"],form *,[data-quote-root] *,.quote-pdf-button,
   .banhalmi-contact-dock *,[data-modal-close],[data-event-showreel-close])):focus-visible{
   outline:2px solid var(--bn-editorial-action-focus);
   outline-offset:3px;
 }
 @media (forced-colors:active){
-  html body :is(main,#main) a.btn:is(.btn-primary,.btn-ghost,.btn-secondary)[href]:where(:not(
+  html body :is(main,#main) :is(a.btn:is(.btn-primary,.btn-ghost,.btn-secondary),a.button,
+  :is(.reference-menu,.wiki-reference-return) > a.btn.btn-link)[href]:where(:not(
     [role="button"],[aria-disabled="true"],form *,[data-quote-root] *,.quote-pdf-button,
     .banhalmi-contact-dock *,[data-modal-close],[data-event-showreel-close])){
     color:LinkText;background:Canvas;border-color:LinkText;
   }
-  html body :is(main,#main) a.btn:is(.btn-primary,.btn-ghost,.btn-secondary)[href]:where(:not(
+  html body :is(main,#main) :is(a.btn:is(.btn-primary,.btn-ghost,.btn-secondary),a.button,
+  :is(.reference-menu,.wiki-reference-return) > a.btn.btn-link)[href]:where(:not(
     [role="button"],[aria-disabled="true"],form *,[data-quote-root] *,.quote-pdf-button,
     .banhalmi-contact-dock *,[data-modal-close],[data-event-showreel-close])):is(:focus-visible,:hover,:active){
     outline-color:Highlight;border-color:LinkText;background:Canvas;color:LinkText;
   }
+}
+
+/* Service still photographs keep their native frame instead of cropping to
+   the copy height. The Event reel keeps its cinematic frame: the 480×360
+   JPEG contains a complete 480×270 video still between empty letterbox bars. */
+html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] > .wrap > .service-hero-image{
+  aspect-ratio:auto;
+  block-size:auto;
+  min-block-size:0;
+  max-block-size:none;
+  padding:0;
+  background-color:transparent;
+}
+html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] .service-hero-image::after{
+  content:none;
+}
+html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] > .wrap > .service-hero-image > picture,
+html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] > .wrap > .service-hero-image img{
+  position:static;
+  display:block;
+  inline-size:100%;
+  block-size:auto;
+  max-block-size:none;
+  border-radius:0;
+  background-color:transparent;
+  object-fit:contain;
+}
+
+/* Extend the service panels' fine diagonal ink across the full width, with
+   a separate vertical alpha mask. The lower edge remains solid navy, not
+   the colour of the following section. No decorative layer covers controls. */
+html body :is(main,#main) > .hero[data-service-first-fold][data-bn-hero-edition],
+html body :is(main,#main):has(> [data-service-first-fold]) section[data-surface="dark"]:where(:not(.service-decision__body > section)){
+  position:relative;
+  isolation:isolate;
+  background-color:#102037;
+  background-image:none;
+}
+html body :is(main,#main) > .hero[data-service-first-fold][data-bn-hero-edition]::before,
+html body :is(main,#main):has(> [data-service-first-fold]) section[data-surface="dark"]:where(:not(.service-decision__body > section))::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  inline-size:auto;
+  block-size:auto;
+  border:0;
+  transform:none;
+  opacity:1;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(45deg,transparent 0 11px,#a7c7e309 11px 20px,transparent 20px 34px,#d2b77819 34px 35px,transparent 35px 48px),
+    linear-gradient(45deg,#162d45,#254362);
+  -webkit-mask-image:linear-gradient(to bottom,#000 36%,transparent 98%);
+  mask-image:linear-gradient(to bottom,#000 36%,transparent 98%);
+}
+@media (forced-colors:active),print{
+  html body :is(main,#main) > .hero[data-service-first-fold][data-bn-hero-edition]::before,
+  html body :is(main,#main):has(> [data-service-first-fold]) section[data-surface="dark"]:where(:not(.service-decision__body > section))::before{
+    content:none;
+  }
+}
+
+/* Author-facing copy shares the accordion's start edge. A legacy CTA band
+   flattened by a decision is the decision's paper, not a second navy card. */
+html body :is(main,#main) .service-decision__body > :is(section,.wrap){
+  --bn-editorial-action-base:inherit;
+  --bn-editorial-action-hover:inherit;
+  --bn-editorial-action-label:inherit;
+  --bn-editorial-action-edge:inherit;
+  --bn-editorial-action-focus:inherit;
+}
+html body :is(main,#main) :where(.service-decision__body,.service-reading-fold__body,
+  .event-reading-fold__body,.fine-art-archive-content,.project-framework-drawer)
+  :is(.cta-band,.statement,.editorial-statement,.text-center){
+  text-align:start;
+}
+html body :is(main,#main) :where(.service-decision__body,.service-reading-fold__body,
+  .event-reading-fold__body,.fine-art-archive-content,.project-framework-drawer)
+  :is(.cta-band,.statement,.editorial-statement,.text-center) > :is(.wrap,.container){
+  align-items:flex-start;
+  justify-items:start;
+}
+html body :is(main,#main) :where(.service-decision__body,.service-reading-fold__body,
+  .event-reading-fold__body,.fine-art-archive-content,.project-framework-drawer)
+  :is(.cta-band,.statement,.editorial-statement,.text-center) :is(h2,h3,h4,p,.lead,.section-head,.prose){
+  max-inline-size:72ch;
+  margin-inline:0;
+  text-align:start;
+}
+html body :is(main,#main) :where(.service-decision__body,.service-reading-fold__body,
+  .event-reading-fold__body,.fine-art-archive-content,.project-framework-drawer)
+  :is(.cta-band,.statement,.editorial-statement,.text-center) :is(a.btn,a.button){
+  align-self:flex-start;
+  max-inline-size:100%;
+  justify-content:flex-start;
+  text-align:start;
+}
+html body :is(main,#main) .customer-intent-faq > .container{
+  inline-size:min(100%,var(--apple-page-max));
+  max-inline-size:var(--apple-page-max);
+}
+html body.monthly-photography :is(main,#main) .plan-details{
+  --bn-plan-reading-inset:.82rem;
+}
+html body.monthly-photography :is(main,#main) .plan-details > summary{
+  padding-inline-start:calc(var(--bn-plan-reading-inset) - 1px);
+  text-align:start;
+  color:var(--bn-editorial-action-label);
+  -webkit-text-fill-color:currentColor;
+  background:var(--bn-editorial-action-base);
+  border:1px solid var(--bn-editorial-action-edge);
+}
+html body.monthly-photography :is(main,#main) .plan-details > summary:is(:hover,:active){
+  background:var(--bn-editorial-action-hover);
+}
+html body.monthly-photography :is(main,#main) .plan-details > summary:focus-visible{
+  outline:2px solid var(--bn-editorial-action-focus);
+  outline-offset:3px;
+}
+@media (forced-colors:active){
+  html body.monthly-photography :is(main,#main) .plan-details > summary,
+  html body.monthly-photography :is(main,#main) .plan-details > summary:is(:hover,:active){
+    color:ButtonText;background:Canvas;border-color:ButtonText;
+  }
+  html body.monthly-photography :is(main,#main) .plan-details > summary:focus-visible{outline-color:Highlight;}
+}
+html body.monthly-photography :is(main,#main) .plan-details > :is(h2,h3,h4,p,ol,ul){
+  margin-inline:var(--bn-plan-reading-inset);
+  text-align:start;
+}
+
+/* One engagement decision in the home hero, with two native destinations. */
+html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr));
+  gap:.65rem;
+  inline-size:min(100%,38rem);
+  margin-block:0 clamp(14px,2vw,24px);
+}
+html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths > a.btn{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:.15em;
+  inline-size:100%;
+  min-inline-size:0;
+  min-block-size:64px;
+  margin:0;
+  padding:.62rem .82rem;
+  white-space:normal;
+  text-align:start;
+  line-height:1.26;
+}
+html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths > a > span{
+  font-size:.84rem;
+  font-weight:500;
+}
+html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths > a > strong{
+  font-size:1rem;
+  font-weight:700;
 }

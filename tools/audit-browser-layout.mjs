@@ -84,7 +84,7 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
         iconsFit:icons.length===6&&new Set(icons.map(icon=>icon.maskImage)).size===6&&icons.every(icon=>icon.content==='""'&&icon.width==='14px'&&icon.height==='14px'&&icon.backgroundColor==='rgb(227, 197, 82)'&&icon.pointerEvents==='none'),
         allFit:root.length===6&&root.every((r,i)=>r.width>=43.5&&r.height>=43.5&&inside(r)&&(wide||Math.abs(r.left-root[0].left)<=1&&(!i||r.top>=root[i-1].bottom-1)))&&
           (!wide||columns.length===4&&columns.every((r,i)=>r.width>=150&&inside(r)&&(!i||r.left>columns[i-1].right)&&Math.abs(r.top-columns[0].top)<=1)&&
-           anchors.length===22&&anchors.every(r=>r.height>=43.5&&inside(r))),
+           anchors.length===0),
         viewport:Math.abs(portal.top-header.bottom)<=2&&Math.abs(portal.bottom-innerHeight)<=1&&menu.scrollWidth<=menu.clientWidth+1&&menu.scrollHeight<=menu.clientHeight+1,
         launcherHidden:!display(document.querySelector('.banhalmi-contact-dock')),
         consentClear:!wide||!display(document.querySelector('.cookie.show')),
@@ -92,8 +92,8 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
         headerGap:root[0]?.top-header.bottom
       };
     },wide);
-    if(!geometry.iconsFit || !geometry.allFit || !geometry.viewport || !geometry.launcherHidden || !geometry.consentClear || geometry.seal===wide || await overlay.locator('details[open]').count()!==(wide?6:0) || geometry.headerGap<15 || await overlay.locator('[data-menu-group="contact"] > summary:visible').count()!==1)
-      failures.push(`${width}px ${pathname}: ${wide?'wide expanded':'single-column collapsed'} menu, seal or overlay geometry failed`);
+    if(!geometry.iconsFit || !geometry.allFit || !geometry.viewport || !geometry.launcherHidden || !geometry.consentClear || !geometry.seal || await overlay.locator('details[open]').count()!==0 || geometry.headerGap<(wide?40:15) || await overlay.locator('[data-menu-group="contact"] > summary:visible').count()!==1)
+      failures.push(`${width}px ${pathname}: ${wide?'wide collapsed':'single-column collapsed'} menu, seal or overlay geometry failed`);
     const pricingRoutes={
         '/':['/requestaquote/','/monthly-photography/'],
         '/hu/':['/hu/ajanlatkeres/','/hu/havi-ceges-fotokeret/'],
@@ -104,12 +104,12 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
     const referenceLabels={'/':'References','/hu/':'Referenciák','/de-at/':'Referenzen'};
     for(const [group,count] of [['services',4],['prices',2],['work',4],['journal',5],['about',3],['contact',4]]){
       const chapter=overlay.locator('[data-menu-group="'+group+'"]');
-      if(!wide)await chapter.locator('summary').press('Enter');
+      await chapter.locator('summary').press('Enter');
       const described=await chapter.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{
         const desc=document.getElementById(a.getAttribute('aria-describedby')), r=a.getBoundingClientRect();
         return r.height>=43.5&&desc?.textContent.trim()&&desc.getClientRects().length&&desc.scrollWidth<=desc.clientWidth+1;
       }));
-      if(!described || await overlay.locator('.bn-mega-seal').isVisible() || await overlay.locator('details[open]').count()!==(wide?6:1) || await chapter.locator('.bn-mega-desc:visible').count()!==count)
+      if(!described || await overlay.locator('.bn-mega-seal').isVisible() || await overlay.locator('details[open]').count()!==1 || await chapter.locator('.bn-mega-desc:visible').count()!==count)
         failures.push(`${width}px ${pathname}: menu group ${group} lost a touch target, local description or disclosure state`);
       if(group==='prices'){
         const expected=pricingRoutes[pathname];
@@ -131,6 +131,7 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
            (await Promise.all(expected.map(href=>overlay.locator('a[href="'+href+'"]').count()))).some(n=>n!==1))
           failures.push(`${width}px ${pathname}: References must contain unique localized archive and partners links`);
       }
+      await chapter.locator('summary').press('Space');
     }
     await menuPage.keyboard.press('Escape');
     if(!await overlay.isHidden() || !await trigger.evaluate(el=>document.activeElement===el))
