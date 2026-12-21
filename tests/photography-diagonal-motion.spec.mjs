@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 const editions=[
  ['/','main #services','h2'],
  ['/hu/rendezvenyreferenciak/','.event-reference-site-hero','h1'],
- ['/de-at/fine-art/','[data-service-approach]','h2'],
+ ['/de-at/fine-art/','[data-service-first-fold]','h1'],
  ['/event-photography/','[data-service-first-fold]','h1'],
 ];
 test.beforeEach(async({page})=>{
@@ -82,4 +82,37 @@ test('without native timeline support the original static fade stays in place',a
   const hero=page.locator('.event-reference-site-hero');
   await expect(hero).not.toHaveAttribute('data-bn-diagonal-motion');
   await expect(hero).toHaveCSS('background-image',/navy-rail-fade\.svg/);
+});
+
+test('sparse upper strokes fade on the photographed home and portrait surfaces',async({page})=>{
+  await page.setViewportSize({width:1180,height:820});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/',{waitUntil:'domcontentloaded'});
+  await expect(page.locator('.hero-copy-only')).toHaveCSS('background-image',/blue-fold\.svg\?v=quiet-v3-sparse/);
+  await expect(page.locator('#services')).toHaveCSS('background-image',/paper-fold\.svg\?v=quiet-v3-sparse/);
+  await page.goto('/portrait/',{waitUntil:'domcontentloaded'});
+  for(const scope of ['[data-service-first-fold]']){
+    const el=page.locator(scope);
+    await expect(el).not.toHaveAttribute('data-bn-diagonal-motion');
+    const ink=await el.evaluate(e=>{
+      const s=getComputedStyle(e,'::before');
+      return {image:s.backgroundImage,mask:s.maskImage,repeat:s.backgroundRepeat};
+    });
+    expect(ink.image).toMatch(/blue-index\.svg\?v=quiet-v3-sparse/);
+    expect(ink.image).not.toContain('repeating-linear-gradient');
+    expect(ink.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
+    expect(ink.repeat).toBe('no-repeat');
+  }
+  const approach=page.locator('[data-service-approach][data-surface="soft"]');
+  await expect(approach).toHaveCSS('background-color','rgb(241, 243, 245)');
+  await expect(approach).toHaveCSS('background-image','none');
+  await expect(page.locator('[data-service-decisions]')).toHaveCSS('background-color','rgb(255, 255, 255)');
+  for(const name of ['blue-index','blue-fold','paper-fold','navy-rail-fade','paper-rail-fade']){
+    const asset=await page.evaluate(async(name)=>{
+      const text=await (await fetch('/assets/img/brand/diagonal/'+name+'.svg')).text();
+      const svg=new DOMParser().parseFromString(text,'image/svg+xml');
+      return {paths:svg.querySelectorAll('path').length,pattern:svg.querySelector('pattern')!==null,tail:svg.querySelector('stop[stop-opacity="0"]')?.getAttribute('offset')};
+    },name);
+    expect(asset,{name}).toEqual({paths:3,pattern:false,tail:'88%'});
+  }
 });

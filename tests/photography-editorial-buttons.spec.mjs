@@ -139,42 +139,36 @@ for(const [kind,...routes] of serviceMediaRoutes)for(const route of routes)for(c
       return {shown:[media.width,media.height],natural:[img.naturalWidth,img.naturalHeight],
         inline:[media.left-box.left-borders[2],box.right-media.right-borders[3]],
         block:[media.top-box.top-borders[0],box.bottom-media.bottom-borders[1]],
-        filler:css.backgroundColor,crop:cssImage.objectFit,sweep:pseudo.content,view:innerWidth,scroll:document.documentElement.scrollWidth};
+        filler:css.backgroundColor,crop:cssImage.objectFit,sweep:pseudo.content,radius:parseFloat(css.borderRadius),frame:css.boxShadow,view:innerWidth,scroll:document.documentElement.scrollWidth};
     });
     expect(geometry.natural.every(n=>n>0)).toBe(true);
     expect(geometry.shown.every(n=>n>0)).toBe(true);
     expect(geometry.inline.concat(geometry.block).every(n=>Math.abs(n)<1)).toBe(true);
     expect(geometry).toMatchObject({sweep:'none',view:width,scroll:width});
+    expect(geometry.radius).toBeGreaterThanOrEqual(12);
+    expect(geometry.radius).toBeLessThanOrEqual(18);
+    expect(geometry.frame).toContain('rgba(201, 176, 112, 0.54)');
     if(kind==='event'){
-      // YouTube's 480×360 export contains the full 16:9 still between black
-      // bars; the presentation crops only those empty pixels, not the photo.
-      const content=await photo.evaluate(img=>{
-        const w=img.naturalWidth,h=img.naturalHeight, canvas=document.createElement('canvas');
-        Object.assign(canvas,{width:w,height:h});
-        const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
-        const nonBlack=y=>{const a=ctx.getImageData(0,y,w,1).data;let count=0;for(let i=0;i<a.length;i+=4)if(Math.max(a[i],a[i+1],a[i+2])>=10)count++;return count;};
-        let first=0,last=h-1;while(first<h&&!nonBlack(first))first++;while(last>=0&&!nonBlack(last))last--;
-        return [w,first,last];
-      });
-      expect(content).toEqual([480,45,314]);
+      expect(geometry.natural).toEqual([1280,720]);
       expect(Math.abs(geometry.shown[0]/geometry.shown[1]-16/9)).toBeLessThan(.015);
       expect(geometry).toMatchObject({crop:'cover',filler:'rgb(18, 36, 60)'});
     }else{
       expect(Math.abs(geometry.shown[0]/geometry.shown[1]-geometry.natural[0]/geometry.natural[1])).toBeLessThan(.015);
       expect(geometry).toMatchObject({crop:'contain',filler:'rgba(0, 0, 0, 0)'});
     }
-    const panels=page.locator('main > [data-service-first-fold], main section[data-service-approach][data-surface="dark"]');
-    await expect(panels).toHaveCount(2);
-    for(const panel of await panels.all()){
-      const layer=await panel.evaluate(el=>{
-        const under=getComputedStyle(el), ink=getComputedStyle(el,'::before');
-        return {base:under.backgroundColor,priorOverlay:under.backgroundImage,ink:ink.backgroundImage,
-          mask:ink.maskImage,inset:ink.inset,position:ink.position,pointerEvents:ink.pointerEvents};
-      });
-      expect(layer).toMatchObject({base:'rgb(16, 32, 55)',priorOverlay:'none',inset:'0px',position:'absolute',pointerEvents:'none'});
-      expect(layer.ink).toContain('45deg');
-      expect(layer.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
-    }
+    const layer=await hero.evaluate(el=>{
+      const under=getComputedStyle(el), ink=getComputedStyle(el,'::before');
+      return {base:under.backgroundColor,priorOverlay:under.backgroundImage,size:under.backgroundSize,ink:ink.backgroundImage,
+        mask:ink.maskImage,inset:ink.inset,position:ink.position,pointerEvents:ink.pointerEvents};
+    });
+    expect(layer).toMatchObject({base:'rgb(16, 32, 55)',size:'100% 100%',inset:'0px',position:'absolute',pointerEvents:'none'});
+    expect(layer.priorOverlay).toMatch(/linear-gradient\(rgb/);
+    expect(layer.ink).toContain('blue-index.svg?v=quiet-v3-sparse');
+    expect(layer.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
+    const approach=page.locator('[data-service-approach][data-surface="soft"]');
+    await expect(approach).toHaveCSS('background-color','rgb(241, 243, 245)');
+    await expect(approach).toHaveCSS('background-image','none');
+    await expect(approach.locator('h2')).toHaveCSS('color','rgb(21, 40, 62)');
     if(kind==='event')await expect(page.locator('#event-showreel-dialog')).toBeHidden();
   });
 }

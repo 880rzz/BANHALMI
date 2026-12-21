@@ -3396,11 +3396,25 @@ html body #bn-mega-menu{
   overflow-y:auto;
   overscroll-behavior:contain;
   scroll-padding-block:12px;
-  background:
-    linear-gradient(135deg,transparent 58%,rgba(223,206,171,.045) 58.2%,transparent 58.55%),
-    linear-gradient(135deg,transparent 67%,rgba(179,202,225,.055) 67.2%,rgba(179,202,225,.035) 76%,transparent 76.2%),
-    linear-gradient(165deg,#203752 0%,#182b44 58%,#12243c 100%);
+  background:linear-gradient(165deg,#203752 0%,#182b44 58%,#12243c 100%);
   color:var(--bn-nav-ink);
+}
+/* Two quiet accents, on their own viewport-fixed paint layer. Fade only the
+   ornament so the original navy, header and menu content stay opaque. */
+@supports (mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent)){
+  html body #bn-mega-menu::before{
+    content:"";
+    position:fixed;
+    inset:var(--header-h,72px) 0 0 0;
+    z-index:-1;
+    pointer-events:none;
+    background:
+      linear-gradient(135deg,transparent 57.8%,rgba(223,206,171,.032) 58.2%,transparent 58.55%),
+      linear-gradient(135deg,transparent 70.5%,rgba(179,202,225,.036) 70.95%,rgba(179,202,225,.024) 71.8%,transparent 72.25%);
+    --bn-menu-accent-fade:linear-gradient(to bottom,#000 0%,#000 26%,rgba(0,0,0,.8) 44%,rgba(0,0,0,.35) 62%,rgba(0,0,0,.07) 78%,transparent 88%,transparent 100%);
+    -webkit-mask-image:var(--bn-menu-accent-fade);
+    mask-image:var(--bn-menu-accent-fade);
+  }
 }
 html body #bn-mega-menu .bn-mega-panel{
   position:relative;
@@ -3662,6 +3676,7 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
 }
 @media (forced-colors:active){
   html body #bn-mega-menu{background:Canvas;color:CanvasText;--bn-nav-rule:CanvasText;--bn-nav-gold:LinkText;--bn-nav-muted:CanvasText;}
+  html body #bn-mega-menu::before{display:none;}
   html body #bn-mega-menu .bn-mega-seal::before{background:CanvasText;forced-color-adjust:none;}
   html body #bn-mega-menu .bn-mega-row::before{background-color:CanvasText;forced-color-adjust:none;}
   html body #bn-mega-menu :is(a,summary,button):focus-visible{outline-color:Highlight;}
@@ -7389,28 +7404,27 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   --bn-paper-edge:#dfe4eb;
   --bn-panel-gap:clamp(20px,2.7vw,38px);
   --bn-panel-inset:clamp(20px,2.85vw,40px);
-  --bn-diagonal-blue-fold:url("/assets/img/brand/diagonal/blue-fold.svg?v=quiet-v2-fade");
-  --bn-diagonal-blue-register:url("/assets/img/brand/diagonal/blue-register.svg?v=quiet-v2-fade");
-  --bn-diagonal-blue-index:url("/assets/img/brand/diagonal/blue-index.svg?v=quiet-v2-fade");
-  --bn-diagonal-paper-fold:url("/assets/img/brand/diagonal/paper-fold.svg?v=quiet-v2-fade");
-  --bn-diagonal-paper-counter:url("/assets/img/brand/diagonal/paper-counter.svg?v=quiet-v2-fade");
-  --bn-diagonal-paper-mount:url("/assets/img/brand/diagonal/paper-mount.svg?v=quiet-v2-fade");
-  --bn-diagonal-paper:linear-gradient(115deg,#fcfcfc,#f1f2f4 88%);
-  --bn-diagonal-field-size:100% 100%;
-  --bn-diagonal-ambient:linear-gradient(135deg,transparent 11%,rgb(153 181 208 / .018) 11% 22%,transparent 22% 43%,rgb(153 181 208 / .022) 43% 59%,transparent 59% 79%,rgb(153 181 208 / .022) 79% 90%,transparent 90%);
+  --bn-diagonal-blue-fold:url("/assets/img/brand/diagonal/blue-fold.svg?v=quiet-v3-sparse");
+  --bn-diagonal-blue-register:url("/assets/img/brand/diagonal/blue-register.svg?v=quiet-v3-sparse");
+  --bn-diagonal-blue-index:url("/assets/img/brand/diagonal/blue-index.svg?v=quiet-v3-sparse");
+  --bn-diagonal-paper-fold:url("/assets/img/brand/diagonal/paper-fold.svg?v=quiet-v3-sparse");
+  --bn-diagonal-paper-counter:url("/assets/img/brand/diagonal/paper-counter.svg?v=quiet-v3-sparse");
+  --bn-diagonal-paper-mount:url("/assets/img/brand/diagonal/paper-mount.svg?v=quiet-v3-sparse");
+  --bn-diagonal-paper:linear-gradient(180deg,#f6f7f9,#fcfcfc 96%);
+  --bn-diagonal-field-size:min(68%,560px) 100%;
   --bn-reading-edge:clamp(12px,1.8vw,22px);
   --bn-reading-card-edge:8px;
-  --bn-reading-navy-edge:url("/assets/img/brand/diagonal/navy-rail-fade.svg");
+  --bn-reading-navy-edge:url("/assets/img/brand/diagonal/navy-rail-fade.svg?v=quiet-v3-sparse");
   --bn-diagonal-size:var(--bn-reading-edge) 100%;
   --bn-diagonal-placement:right top;
-  --bn-ink-cadence:url("/assets/img/brand/navy-ink/cadence.svg");
-  --bn-ink-parallax:url("/assets/img/brand/navy-ink/parallax.svg");
-  --bn-ink-frame:url("/assets/img/brand/navy-ink/frame.svg");
-  --bn-ink-arc:url("/assets/img/brand/navy-ink/arc.svg");
-  --bn-ink-fold:url("/assets/img/brand/navy-ink/fold.svg");
-  --bn-ink-ledger:url("/assets/img/brand/navy-ink/ledger.svg");
-  --bn-ink-confluence:url("/assets/img/brand/navy-ink/confluence.svg");
-  --bn-ink-calibration:url("/assets/img/brand/navy-ink/calibration.svg");
+  --bn-ink-cadence:url("/assets/img/brand/navy-ink/cadence.svg?v=quiet-v3-sparse");
+  --bn-ink-parallax:url("/assets/img/brand/navy-ink/parallax.svg?v=quiet-v3-sparse");
+  --bn-ink-frame:url("/assets/img/brand/navy-ink/frame.svg?v=quiet-v3-sparse");
+  --bn-ink-arc:url("/assets/img/brand/navy-ink/arc.svg?v=quiet-v3-sparse");
+  --bn-ink-fold:url("/assets/img/brand/navy-ink/fold.svg?v=quiet-v3-sparse");
+  --bn-ink-ledger:url("/assets/img/brand/navy-ink/ledger.svg?v=quiet-v3-sparse");
+  --bn-ink-confluence:url("/assets/img/brand/navy-ink/confluence.svg?v=quiet-v3-sparse");
+  --bn-ink-calibration:url("/assets/img/brand/navy-ink/calibration.svg?v=quiet-v3-sparse");
   --bn-card-etch:url("/assets/img/brand/editorial-card-contour.svg?v=quiet-paper-v1");
   --bn-card-border:#d8dfe8;
   --bn-card-border-cool:#d2dbe8;
@@ -7769,7 +7783,7 @@ html body main :is(.quote-decision-guide,.category-card):not([data-surface="dark
    form-field surfaces stay white/neutral, with independent focus and errors. */
 :root{
   --bn-panel-navy:#12243c;
-  --bn-panel-navy-sheen:linear-gradient(142deg,#14263e 8%,#1b314d 70%,#25415f 100%);
+  --bn-panel-navy-sheen:linear-gradient(180deg,#1b314a 0%,#14263e 96%);
   --bn-panel-navy-text:#f2f5fa;
   --bn-panel-navy-secondary:#e0e8f2;
 }
@@ -8092,7 +8106,7 @@ html body :is(main,#main,.site-header,.site-footer,#bn-mega-menu,.banhalmi-conta
    content route; the local artwork is a background, not a foreground layer. */
 :root{
   --bn-editorial-rule:#af955b;
-  --bn-hero-navy:linear-gradient(130deg,#102037,#1b314d 75%,#243c58);
+  --bn-hero-navy:linear-gradient(180deg,#1b314a 0%,#102037 96%);
 }
 html body :is(main,#main) [data-bn-hero-edition]{
   --bn-hero-ink:#f4f6fb;
@@ -8464,7 +8478,7 @@ html body main[data-homepage-redesign="stage76"] > .hero-copy-only[data-bn-hero-
 }
 html body main[data-homepage-redesign="stage76"] > .home-hero-service-band{
   --bn-prose-action-ink:#edf2f8;
-  background:linear-gradient(112deg,#102037,#203650);
+  background:#102037;
   color:#edf2f8;
   padding-block:14px clamp(23px,3vw,42px);
 }
@@ -8589,7 +8603,7 @@ html body > .banhalmi-contact-dock .banhalmi-contact-panel{
   overflow:auto;
   overscroll-behavior:contain;
   padding:clamp(12px,3vw,16px);
-  background:#14243b linear-gradient(45deg,#14243b,#223852);
+  background:var(--bn-diagonal-blue-register) right top / 100% 100% no-repeat,#14243b;
   border-color:#5b7089;
   color:#f4f6fb;
 }
@@ -8765,7 +8779,11 @@ html body main .section-dark{--bn-band-ink:var(--bn-ink-frame);}
 
 /* DIAGONÁL. These are editorial background compositions, not clipped
    components. Do not apply to images, controls, navigation, or legal copy. */
-html body main .hero-copy-only[data-bn-hero-edition]{--bn-hero-backdrop:var(--bn-diagonal-blue-fold);}
+html body main .hero-copy-only[data-bn-hero-edition]{
+  --bn-hero-backdrop:var(--bn-diagonal-blue-fold);
+  --bn-reading-navy-edge:none;
+  background-size:min(100%,1080px) 100%,var(--bn-reading-edge) 100%,100% 100%;
+}
 html body main :is(.service-editorial-hero,.service-hero)[data-bn-hero-edition]{--bn-hero-backdrop:var(--bn-diagonal-blue-index);}
 html body main .quote-hero[data-bn-hero-edition]{--bn-hero-backdrop:var(--bn-diagonal-blue-register);}
 html body main[data-homepage-redesign] > #services{--bn-section-diagonal:var(--bn-diagonal-paper-fold);}
@@ -8778,7 +8796,7 @@ html body.monthly-photography > main.ro-shell > .monthly-quote-workbench{
   background-image:var(--bn-section-diagonal),var(--bn-diagonal-paper);
   background-repeat:no-repeat;
   background-position:var(--bn-diagonal-placement),center;
-  background-size:var(--bn-diagonal-size),100% 100%;
+  background-size:var(--bn-diagonal-field-size),100% 100%;
 }
 @media (forced-colors:active),print{
   html body main :is(.hero-copy-only,.service-editorial-hero,.service-hero,.quote-hero)[data-bn-hero-edition],
@@ -8792,7 +8810,7 @@ html body.monthly-photography > main.ro-shell > .monthly-quote-workbench{
 /* Decorative images contain their own vertical alpha fade. The reserved
    rail geometry and the continuous tonal base are independent of that ink. */
 :root{
-  --bn-services-paper-cuts:url("/assets/img/brand/diagonal/paper-rail-fade.svg");
+  --bn-services-paper-cuts:url("/assets/img/brand/diagonal/paper-rail-fade.svg?v=quiet-v3-sparse");
 }
 html body :is(main,#main):not([data-surface="dark"],[data-bn-hero-edition]){
   background-image:var(--bn-services-paper-cuts);
@@ -8800,18 +8818,18 @@ html body :is(main,#main):not([data-surface="dark"],[data-bn-hero-edition]){
   background-position:var(--bn-diagonal-placement);
   background-size:var(--bn-diagonal-size);
 }
-html body :is(main,#main) > section:is([data-surface="white"],[data-surface="soft"],.section-band:not([data-surface])):where(:not([data-bn-hero-edition],.hero-visual-only,.cta-band,.artist-cta,.trust-proof,.section-dark,.dark-band,.event-hero--dark)),
-html body :is(main,#main) :is(.service-reading-fold__body,.event-reading-fold__body,.quote-deep-details,.quote-calculator-disclosure) > section:is([data-surface="white"],[data-surface="soft"]):where(:not([data-bn-hero-edition],.hero-visual-only,.cta-band,.artist-cta,.trust-proof,.section-dark,.dark-band,.event-hero--dark)){
+html body :is(main,#main) > section:is([data-surface="white"],[data-surface="soft"],.section-band:not([data-surface])):where(:not([data-bn-hero-edition],[data-service-approach],[data-service-decisions],.hero-visual-only,.cta-band,.artist-cta,.trust-proof,.section-dark,.dark-band,.event-hero--dark)),
+html body :is(main,#main) :is(.service-reading-fold__body,.event-reading-fold__body,.quote-deep-details,.quote-calculator-disclosure) > section:is([data-surface="white"],[data-surface="soft"]):where(:not([data-bn-hero-edition],[data-service-approach],[data-service-decisions],.hero-visual-only,.cta-band,.artist-cta,.trust-proof,.section-dark,.dark-band,.event-hero--dark)){
   background-image:var(--bn-section-diagonal,var(--bn-diagonal-paper-fold)),var(--bn-services-paper-cuts);
   background-repeat:no-repeat;
   background-position:var(--bn-diagonal-placement),var(--bn-diagonal-placement);
-  background-size:var(--bn-diagonal-size),var(--bn-diagonal-size);
+  background-size:var(--bn-diagonal-field-size),var(--bn-diagonal-size);
 }
 html body :is(main,#main)[data-homepage-redesign] > #services{
   background-image:var(--bn-section-diagonal),var(--bn-services-paper-cuts),var(--bn-diagonal-paper);
   background-repeat:no-repeat;
   background-position:var(--bn-diagonal-placement),var(--bn-diagonal-placement),center;
-  background-size:var(--bn-diagonal-size),var(--bn-diagonal-size),100% 100%;
+  background-size:var(--bn-diagonal-field-size),var(--bn-diagonal-size),100% 100%;
 }
 /* The bevel belongs only to the five homepage service cards. */
 html body :is(main,#main)[data-homepage-redesign] > #services .cards > .card{
@@ -9140,8 +9158,8 @@ html body main.partner-reference-page :is(.reference-theme,.public-reference-gro
   --reference-surface-meta:#43576b;
   --reference-surface-rule:rgba(38,64,90,.18);
   background:
-    linear-gradient(135deg,transparent 68%,rgba(85,109,135,.06) 68.3%,transparent 68.7%),
-    linear-gradient(140deg,#fff,#edf0f4) #edf0f4;
+    var(--bn-diagonal-paper-counter) right top / min(60%,560px) 100% no-repeat,
+    linear-gradient(180deg,#edf0f4,#fff 96%) #fff;
   border:1px solid var(--reference-surface-rule);
   border-radius:7px;
   color:var(--reference-surface-ink);
@@ -9155,9 +9173,8 @@ html body main.partner-reference-page :is(.reference-theme:nth-of-type(even),.pu
   --reference-surface-meta:#d5deea;
   --reference-surface-rule:rgba(225,204,154,.25);
   background:
-    linear-gradient(135deg,transparent 61%,rgba(238,212,154,.10) 61.2%,transparent 61.6%),
-    linear-gradient(135deg,transparent 65%,rgba(184,206,230,.065) 65.2%,rgba(184,206,230,.035) 78%,transparent 78.3%),
-    linear-gradient(150deg,#142740,#23435f) #142740;
+    var(--bn-diagonal-blue-register) right top / min(60%,560px) 100% no-repeat,
+    linear-gradient(180deg,#1b314a,#142740 96%) #142740;
 }
 html body main.partner-reference-page #curated-event-albums .reference-theme h3 {
   margin:0 0 16px;
@@ -9827,25 +9844,28 @@ html body main .service-photo-sources a[data-banhalmi-link-arrow]{
 }
 html body main .service-photo-sources a[data-banhalmi-link-arrow] svg{flex:0 0 auto;}
 /* Photography services: problem, approach, five peer decisions, gallery. */
-html body main .service-approach[data-surface="dark"] {
-  background:var(--bn-reading-navy-edge) right top / var(--bn-diagonal-size) no-repeat,
-             linear-gradient(143deg,#101f32,#1d3650) #101f32;
-  color:#f7f9fc;
+html body main .service-approach[data-surface="soft"] {
+  background:#f1f3f5;
+  color:#15283e;
   padding-block:clamp(27px,4.2vw,58px);
 }
-html body main .service-approach[data-surface="dark"]::before { background:none; }
-html body main .service-approach[data-surface="dark"] h2 {
+html body main .service-approach[data-surface="soft"]::before { content:none; }
+html body main .service-approach[data-surface="soft"] h2 {
   margin:0 0 .65rem;
   color:inherit;
   --bn-editorial-heading-size:clamp(1.34rem,1.58vw,1.95rem);
   line-height:1.2;
 }
-html body main .service-approach[data-surface="dark"] p {
+html body main .service-approach[data-surface="soft"] :is(p,strong,li) {color:inherit;}
+html body main .service-approach[data-surface="soft"] p {
   margin:.6em 0 0;
-  color:inherit;
   max-inline-size:62ch;
 }
+@media (forced-colors:active),print{
+  html body main .service-approach[data-surface="soft"]{background:Canvas;color:CanvasText;}
+}
 html body main .service-decisions[data-surface="white"] {
+  background:#fff;
   padding-block:clamp(17px,2.4vw,36px);
 }
 main .service-decision {
@@ -10105,8 +10125,7 @@ html body :is(main,#main) :is(a.btn:is(.btn-primary,.btn-ghost,.btn-secondary),a
 }
 
 /* Service still photographs keep their native frame instead of cropping to
-   the copy height. The Event reel keeps its cinematic frame: the 480×360
-   JPEG contains a complete 480×270 video still between empty letterbox bars. */
+   the copy height. The Event reel uses the original 16:9 YouTube poster. */
 html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] > .wrap > .service-hero-image{
   aspect-ratio:auto;
   block-size:auto;
@@ -10114,6 +10133,7 @@ html body main .hero.service-hero.service-editorial-hero[data-service-first-fold
   max-block-size:none;
   padding:0;
   background-color:transparent;
+  overflow:hidden;
 }
 html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] .service-hero-image::after{
   content:none;
@@ -10130,6 +10150,18 @@ html body main .hero.service-hero.service-editorial-hero[data-service-first-fold
   object-fit:contain;
 }
 
+/* The original rounded outline frames the full photo, never an inset crop. */
+html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] > .wrap > figure.service-hero-image,
+html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] .event-hero-film .youtube-poster{
+  border-radius:clamp(12px,1.38vw,18px);
+  box-shadow:0 0 0 1px rgba(201,176,112,.54);
+  overflow:hidden;
+}
+@media (forced-colors:active),print{
+  html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] > .wrap > figure.service-hero-image,
+  html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] .event-hero-film .youtube-poster{box-shadow:none;}
+}
+
 /* Extend the service panels' fine diagonal ink across the full width, with
    a separate vertical alpha mask. The lower edge remains solid navy, not
    the colour of the following section. No decorative layer covers controls. */
@@ -10138,7 +10170,10 @@ html body :is(main,#main):has(> [data-service-first-fold]) section[data-surface=
   position:relative;
   isolation:isolate;
   background-color:#102037;
-  background-image:none;
+  background-image:var(--bn-hero-navy);
+  background-size:100% 100%;
+  background-position:center;
+  background-repeat:no-repeat;
 }
 html body :is(main,#main) > .hero[data-service-first-fold][data-bn-hero-edition]::before,
 html body :is(main,#main):has(> [data-service-first-fold]) section[data-surface="dark"]:where(:not(.service-decision__body > section))::before{
@@ -10152,9 +10187,7 @@ html body :is(main,#main):has(> [data-service-first-fold]) section[data-surface=
   opacity:1;
   z-index:-1;
   pointer-events:none;
-  background:
-    repeating-linear-gradient(45deg,transparent 0 11px,#a7c7e309 11px 20px,transparent 20px 34px,#d2b77819 34px 35px,transparent 35px 48px),
-    linear-gradient(45deg,#162d45,#254362);
+  background:var(--bn-diagonal-blue-index) right top / min(100%,1080px) 100% no-repeat;
   -webkit-mask-image:linear-gradient(to bottom,#000 36%,transparent 98%);
   mask-image:linear-gradient(to bottom,#000 36%,transparent 98%);
 }
@@ -10305,6 +10338,11 @@ html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths >
       animation:bn-diagonal-ink-drift auto linear both;
       animation-timeline:--bn-ink-view;
       animation-range:cover 0% cover 100%;
+    }
+    [data-bn-diagonal-motion="service"] > .bn-diagonal-motion-clip > .bn-diagonal-motion-ink{
+      background-position:right top;
+      background-size:min(100%,1080px) 100%;
+      background-repeat:no-repeat;
     }
     [data-bn-diagonal-motion="image"] > .bn-diagonal-motion-clip,
     [data-bn-diagonal-motion="image"] > .bn-diagonal-motion-clip > .bn-diagonal-motion-ink{
