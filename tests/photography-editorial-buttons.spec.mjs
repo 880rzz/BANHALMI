@@ -84,6 +84,10 @@ for(const [home,event,fine] of locales)for(const viewport of [{width:390,height:
     }[home];
     await expect(oneOff).toHaveAttribute('href',routes[0]);
     await expect(recurring).toHaveAttribute('href',routes[1]);
+    if(home==='/hu/') {
+      await expect(recurring.locator('span')).toHaveText('Hosszú távú együttműködés');
+      await expect(recurring.locator('strong')).toHaveText('Havi fotókeret');
+    }
     await expect(overview).toHaveAttribute('href',routes[2]);
     for(const action of [oneOff,recurring])await checkAction(page,action,theming.dark);
     const [main,next,plain,headline]=await Promise.all([oneOff.boundingBox(),recurring.boundingBox(),overview.boundingBox(),page.locator('.hero-copy-only h1').boundingBox()]);
