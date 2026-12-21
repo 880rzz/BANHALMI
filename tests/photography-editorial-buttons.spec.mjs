@@ -21,16 +21,19 @@ function contrast(x,y){
   const a=light(x),b=light(y);
   return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
 }
-async function checkAction(page,loc,expected){
+async function checkAction(page,loc,expected,pattern=false){
   await expect(loc).toBeVisible();
   const initial=await read(loc);
-  expect(initial).toMatchObject({color:expected.color,background:expected.background,image:'none',edge:expected.color,thickness:'1px',kind:'solid'});
+  expect(initial).toMatchObject({color:expected.color,background:expected.background,edge:expected.color,thickness:'1px',kind:'solid'});
+  if(pattern)expect(initial.image).toMatch(/linear-gradient.*linear-gradient/);
+  else expect(initial.image).toBe('none');
   expect(initial.height).toBeGreaterThanOrEqual(44);
   expect(contrast(initial.color,initial.background)).toBeGreaterThanOrEqual(4.5);
   await expect(async()=>{
     await loc.hover();
     const hovered=await read(loc);
-    expect(hovered).toMatchObject({color:expected.color,background:expected.hover,image:'none',edge:expected.color,thickness:'1px',width:initial.width,height:initial.height});
+    expect(hovered).toMatchObject({color:expected.color,background:expected.hover,edge:expected.color,thickness:'1px',width:initial.width,height:initial.height});
+    expect(hovered.image).toBe(initial.image);
     expect(contrast(hovered.color,hovered.background)).toBeGreaterThanOrEqual(4.5);
   }).toPass({timeout:4000});
   await page.mouse.move(0,0);
@@ -68,9 +71,9 @@ for(const [home,event,fine] of locales)for(const viewport of [{width:390,height:
 
     await page.goto(fine,{waitUntil:'domcontentloaded'});
     const white=page.locator('.service-closing a.btn-primary').first();
-    await checkAction(page,white,theming.light);
+    await checkAction(page,white,theming.light,true);
     const secondary=page.locator('.service-closing a.btn-ghost').first();
-    await checkAction(page,secondary,theming.light);
+    await checkAction(page,secondary,theming.light,true);
 
     await page.goto(home,{waitUntil:'domcontentloaded'});
     const engagement=page.locator('.hero-copy-only .home-photography-paths');
@@ -89,7 +92,7 @@ for(const [home,event,fine] of locales)for(const viewport of [{width:390,height:
       await expect(recurring.locator('strong')).toHaveText('Havi fotókeret');
     }
     await expect(overview).toHaveAttribute('href',routes[2]);
-    for(const action of [oneOff,recurring])await checkAction(page,action,theming.dark);
+    for(const action of [oneOff,recurring])await checkAction(page,action,theming.dark,true);
     const [main,next,plain,headline]=await Promise.all([oneOff.boundingBox(),recurring.boundingBox(),overview.boundingBox(),page.locator('.hero-copy-only h1').boundingBox()]);
     expect(Math.abs(main.x-plain.x)).toBeLessThan(1);
     expect(Math.abs(main.x-headline.x)).toBeLessThan(1);

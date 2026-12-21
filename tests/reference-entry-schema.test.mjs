@@ -20,7 +20,11 @@ test('guest gala is only a personal header note; the Belvedere working reference
   assert.equal(html.split('id="'+guest+'"').length,2,'one compatible fragment');
   assert.match(html,new RegExp('<section[^>]*event-reference-site-hero[^>]*>[\\s\\S]*?<aside[^>]*id="'+guest+'"[^>]*aria-labelledby="reference-year-end-title"'));
   for(const entry of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))assert.ok(!entry[1].includes(guest));
-  assert.doesNotMatch(html,/7539208761354256385|amcham-jahresausklang-vereinte|id="latest-reference-title"/);
+  const guestNote=html.match(/<aside[^>]*id="reference-entry-29a64634706cb382bdde"[^>]*>[\s\S]*?<\/aside>/)?.[0];
+  assert.ok(guestNote);
+  assert.match(guestNote, /<a class="reference-year-end-link" href="https:\/\/www\.linkedin\.com\/posts\/vikospeier_[^"]*7539208761354256385-iJFY\/" target="_blank" rel="noopener noreferrer">/);
+  assert.equal(guestNote.split('amcham-christmas-gala-2026.webp').length,2);
+  assert.doesNotMatch(html.replace(guestNote,''),/7539208761354256385|amcham-jahresausklang-vereinte|id="latest-reference-title"/);
   const card=html.match(/<article[^>]*id="reference-entry-9eaf46acf580d49a33db"[^>]*>[\s\S]*?<\/article>/)?.[0];
   assert.ok(card);
   assert.match(card,/<time datetime="2026-11-27">[\s\S]*?<time datetime="2026-11-30">/);

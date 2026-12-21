@@ -10005,6 +10005,10 @@ html body main.partner-reference-page .reference-hero-preview img{
 html body main.partner-reference-page .reference-hero-preview img.reference-year-end-photo{
   aspect-ratio:auto;object-fit:contain;
 }
+html body main.partner-reference-page .reference-hero-preview a.reference-year-end-link{
+  display:inline-flex;align-items:center;min-block-size:44px;margin-block-start:.45rem;
+  color:inherit;text-decoration:underline;text-underline-offset:.2em;
+}
 html body main.partner-reference-page .reference-hero-preview h2{
   color:inherit;font-size:clamp(1.15rem,2vw,1.55rem);line-height:1.28;margin:.75rem 0 .4rem;
 }
@@ -10265,13 +10269,15 @@ html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths >
   min-inline-size:0;
   min-block-size:64px;
   margin:0;
-  padding:.62rem .82rem;
+  padding:.68rem clamp(.85rem,2.4vw,1.05rem);
+  padding-inline-end:clamp(2rem,7%,3.1rem);
   white-space:normal;
   text-align:start;
   line-height:1.26;
 }
 html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths > a > span{
-  font-size:inherit;
+  font-size:.86em;
+  letter-spacing:.01em;
   font-weight:500;
 }
 html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths > a > strong{
@@ -10279,6 +10285,19 @@ html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths >
   font-weight:700;
 }
 
+/* A sparse, static accent only on the front-page choices and matching
+   white editorial closing actions. The copy side remains flat. */
+@media (not (forced-colors:active)){
+  html body :is(main,#main) .home-photography-paths > a.btn:is(.btn-primary,.btn-ghost)[data-photography-path][href],
+  html body :is(main,#main) .service-closing .hero-actions > a.btn:is(.btn-primary,.btn-ghost,.btn-secondary)[href]{
+    background-image:
+      linear-gradient(135deg, transparent 53%, color-mix(in srgb, currentColor 14%, transparent) 53.5% 54%, transparent 54.5%),
+      linear-gradient(135deg, transparent 67%, color-mix(in srgb, currentColor 9%, transparent) 67.5% 68%, transparent 68.5%);
+    background-size:clamp(2.4rem,24%,5.5rem) 100%;
+    background-position:right center;
+    background-repeat:no-repeat;
+  }
+}
 /* The fixed clipping/mask aperture belongs to the block. The compositor
    translates only its decorative child, never a face, title or control. */
 .bn-diagonal-motion-clip{display:none;}

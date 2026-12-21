@@ -1383,11 +1383,12 @@ for(const [i,path] of paths.entries()){
   '<h2 id="latest-reference-title">'+escape(pick.name)+'</h2><time datetime="'+escape(pick.date)+'">'+escape(localeDate(pick.date,languages[i]))+'</time><span>'+escape(previewLink)+'</span></a></aside>':'';
  // A personal year-end moment belongs in the introduction, never in the project graph.
  const yearEnd=[
-  ['A personal year-end note','At the AmCham Austria Christmas Gala','We closed out 2026 at the gala as guests, not as the photographers.'],
-  ['Ein persönlicher Jahresausklang','Bei der Weihnachtsgala der AmCham Austria','Wir haben das Jahr 2026 bei der Gala ausklingen lassen. Dort waren wir als Gäste, nicht als Fotografen.'],
-  ['Személyes évzáró','Az AmCham Austria karácsonyi gáláján','Ezzel zártuk 2026-ot. A gálán vendégek voltunk, nem fotósként vettünk részt.']
+  ['A personal year-end note','At the AmCham Austria Christmas Gala','We closed out 2026 at the gala as guests. In her year-end post, Vikó Speier reflects on the connections we made through AmCham in Vienna, the trust that grew through photographing events during the year, and the people sharing their experience through EmpowerUs.','Read more on LinkedIn'],
+  ['Ein persönlicher Jahresausklang','Bei der Weihnachtsgala der AmCham Austria','Bei der Gala ließen wir das Jahr 2026 als Gäste ausklingen. Vikó Speier blickt in ihrem Beitrag auf die Begegnungen bei AmCham in Wien zurück, auf das Vertrauen, das bei unseren Fotoeinsätzen übers Jahr gewachsen ist, und auf den Austausch im Mentoringprogramm EmpowerUs.','Mehr auf LinkedIn'],
+  ['Személyes évzáró','Az AmCham Austria karácsonyi gáláján','A gálán vendégként zártuk 2026-ot. Speier Vikó az évzáró posztjában arról ír, milyen kapcsolatokat hozott a bécsi AmCham-közösség, hogyan épült a bizalom az év közbeni fotózásokon, és mit adott neki az EmpowerUs mentorprogram.','Bővebben a LinkedInen']
  ][i];
  const yearEndImage='/assets/img/references/editorial/amcham-christmas-gala-2026.webp';
+ const yearEndPost='https://www.linkedin.com/posts/vikospeier_the-amcham-austria-christmas-gala-was-a-great-ugcPost-7539208761354256385-iJFY/';
  const yearEndAlt=[
   'Three photographs of guests at the AmCham Austria Christmas Gala',
   'Drei Fotos von Gästen bei der Weihnachtsgala der AmCham Austria',
@@ -1395,7 +1396,8 @@ for(const [i,path] of paths.entries()){
  ][i];
  const personalNote='<aside class="reference-hero-preview" id="reference-entry-29a64634706cb382bdde" aria-labelledby="reference-year-end-title">'+
   '<p class="reference-hero-kicker">'+escape(yearEnd[0])+'</p><h2 id="reference-year-end-title">'+escape(yearEnd[1])+'</h2>'+
-  '<p>'+escape(yearEnd[2])+'</p><img src="'+escape(yearEndImage)+'" width="1290" height="1284" alt="'+escape(yearEndAlt)+'" loading="lazy" decoding="async" class="reference-year-end-photo"/></aside>';
+  '<p>'+escape(yearEnd[2])+'</p><img src="'+escape(yearEndImage)+'" width="1290" height="1284" alt="'+escape(yearEndAlt)+'" loading="lazy" decoding="async" class="reference-year-end-photo"/>'+
+  '<a class="reference-year-end-link" href="'+escape(yearEndPost)+'" target="_blank" rel="noopener noreferrer">'+escape(yearEnd[3])+'</a></aside>';
  const heroAside='<!-- REFERENCE-HERO-PREVIEW:START -->'+preview+personalNote+'<!-- REFERENCE-HERO-PREVIEW:END -->';
  const hero=src.match(/<section[^>]*event-reference-site-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
  if(hero){
