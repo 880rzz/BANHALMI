@@ -143,6 +143,17 @@ const ext=read('external-photography-evidence.json');
 const sts=read('service-trust-evidence.json');
 const pr=read('press-institutional-evidence.json');
 const featured=read('data/event-publications-source.json').filter(x=>x.publicationKind!=='portfolio');
+// The hero is an editorial preview of one already-published, illustrated project.
+// A later reviewed source can supersede an earlier selection without changing the layout.
+const featuredPicks=read('data/reference-hero-picks.json');
+const seenHeroPicks=new Set();
+for(const pick of featuredPicks){
+ if(date(pick.selectedOn)?.length!==10||!/^[-a-z0-9]+$/.test(pick.anchor)||seenHeroPicks.has(pick.anchor)||(pick.sourceOnly!==undefined&&pick.sourceOnly!==true))throw Error('Invalid reviewed reference hero pick');
+ seenHeroPicks.add(pick.anchor);
+}
+const latestHero=featuredPicks.toSorted((a,b)=>a.selectedOn.localeCompare(b.selectedOn)).at(-1);
+if(!latestHero)throw Error('Missing reviewed reference hero pick');
+
 for(const row of featured){
  const publicEvidence=ext.records.find(x=>x.id===row.evidence);
  if(!publicEvidence)throw Error('Missing published evidence for '+row.slug);
@@ -237,7 +248,7 @@ for(const entry of read('data/flickr-public-album-references.json')){
   continue;
  }
  const media=photo||sourceExcerpt;
- if(!['titles','places','summaries','details'].every(k=>albumText(entry[k]))||entry.date&&!date(entry.date)||!media||photo&&sourceExcerpt||
+ if(!['titles','places','summaries','details'].every(k=>albumText(entry[k]))||entry.programme&&(!normalize(entry.programme.url)||!albumText(entry.programme.labels))||entry.date&&!date(entry.date)||!media||photo&&sourceExcerpt||
     photo&&(!/^\d{11}$/.test(photo.id)||!text(photo.credit))||sourceExcerpt&&(!albumText(sourceExcerpt.labels)||!text(sourceExcerpt.albumCredit)||date(sourceExcerpt.capturedOn)?.length!==10)||
     !Number.isInteger(media.width)||!Number.isInteger(media.height)||media.width<240||media.height<32||!fs.existsSync(albumPhotoPath(id).slice(1))||
     rows.has(identity(url))||claimed.has(identity(url)))throw Error('Invalid or already represented public album: '+id);
@@ -250,7 +261,7 @@ for(const entry of read('data/flickr-public-album-references.json')){
 const selectedReferences=read('data/selected-public-reference-sources.json');
 for(const row of selectedReferences){
  if(!Array.isArray(row.titles)||row.titles.length!==3||!row.titles.every(x=>text(x))||
-    !row.sources.every(x=>normalize(x)||x==='https://at.linkedin.com/company/ukkv')||
+    !row.sources.every(x=>normalize(x)||x==='https://at.linkedin.com/company/ukkv')||row.places&&!albumText(row.places)||
     row.date&&!date(row.date)||row.spotlight&&!/^featured-[a-z0-9-]+$/.test(row.spotlight))
   throw Error('Invalid reviewed reference: '+row.url);
  const item=add({...row,slug:row.spotlight});
@@ -916,7 +927,7 @@ function firstPartyAlbumCard(r,i,entry){
   meta:'<p class="event-reference-meta">'+meta+'</p><p class="event-reference-credit">'+escape((excerpt?['Photographer credited in the album','Fotocredit im Originalalbum','Az album feltüntetett fotósa'][i]:copy[i].photo)+': '+(photo?.credit||excerpt.albumCredit))+'</p>',
   summary:'<p class="event-reference-story">'+escape(entry.summaries[i])+'</p>',details:'<p>'+escape(entry.details[i])+'</p>',
   publication:referencePublicationLine('Flickr',r.url,i),
-  primary:[externalMedia(r.url,flickrAlbumLabel[i]),...(photo?[externalMedia(image.isBasedOn,['Cover photograph · Flickr','Titelfoto · Flickr','Borítókép · Flickr'][i])]:[])]};
+  primary:[externalMedia(r.url,flickrAlbumLabel[i]),...(photo?[externalMedia(image.isBasedOn,['Cover photograph · Flickr','Titelfoto · Flickr','Borítókép · Flickr'][i])]:[]),...(entry.programme?[externalMedia(entry.programme.url,entry.programme.labels[i])]:[])]};
 }
 const referencePermalinks=new Map([
  ["https://open.spotify.com/episode/4r1M10P4Gcuu6HlAaBxwNv","https://jazzy.hu/adasok/banhalmi-norbert-fotomuvesz"],
@@ -966,9 +977,9 @@ function archivedKnownCover(r,i){
  const photo=cover.albumCover?albumCoverMarkup({image:cover.url,photoUrl:cover.source,width:cover.width,height:cover.height,credit:cover.credit},i,f.name[i]):
   '<figure class="event-reference-story-figure"><img src="'+escape(cover.url)+'" width="'+cover.width+'" height="'+cover.height+'" loading="lazy" decoding="async" alt="'+escape(cover.alts?.[i]||f.name[i])+'"><figcaption>'+escape(cover.credit||f.credit)+' · '+externalMedia(cover.source,labels[i].link)+'</figcaption></figure>';
  const notes=f.slug==='amcham-future-of-trust-2025'?[
-  'Michael Brönner’s LinkedIn recap documents the Vienna AmCham discussion about trust in digital payments and thanks Norbert Bánhalmi for the photographs.',
-  'Michael Brönners LinkedIn-Rückblick dokumentiert das Wiener AmCham-Gespräch über Vertrauen im digitalen Zahlungsverkehr und nennt Norbert Bánhalmi als Fotografen.',
-  'Michael Brönner a LinkedInen foglalta össze a digitális fizetésekbe vetett bizalomról szóló bécsi AmCham-beszélgetést, és név szerint megköszönte a fotókat Bánhalmi Norbertnek.'
+  'Michael Brönner, then Country Manager of Mastercard Austria, spoke at the AmCham discussion in Vienna about trust in digital payments. In his LinkedIn recap he thanked Norbert Bánhalmi for the photographs.',
+  'Michael Brönner, damaliger Country Manager von Mastercard Österreich, sprach beim AmCham-Gespräch in Wien über Vertrauen im digitalen Zahlungsverkehr. In seinem LinkedIn-Rückblick bedankte er sich bei Norbert Bánhalmi für die Fotos.',
+  'Michael Brönner, a Mastercard Austria akkori országigazgatója a digitális fizetésekbe vetett bizalomról beszélt az AmCham bécsi eseményén. LinkedIn-beszámolójában megköszönte Bánhalmi Norbert fotóit.'
  ]:null;
  const context=notes?.[i]||[f.type?.[i],f.cityName].filter(Boolean).join(' · ');
  return photo+(context?'<p class="event-reference-story">'+escape(context)+'</p>':'');
@@ -1169,9 +1180,9 @@ function recordModel(r,i){
  const l=labels[i], c=copy[i], key=identity(r.url), isSyntropic=key==='linkedin:7467929437817462784';
  const isEmpower=key==='report.at/markt/amerikanische-handelskammer-start-von-talente-programm';
  // These two named cases have organiser-verified venues and editorial context below the metadata.
- const venue=isSyntropic?'Hilton Vienna Plaza':isEmpower?'Webster Vienna Private University':
+ const venue=selectedByUrl.get(r.url)?.places?.[i]||(isSyntropic?'Hilton Vienna Plaza':isEmpower?'Webster Vienna Private University':
   key==='becsinaplo.at/post/xxvii-becsi-magyar-tanchaztalalkozo'?'Festsaal Längenfeldgasse':
-  key==='flickr-album:72177720337226963'?['Embassy of Hungary in Vienna','Ungarische Botschaft in Wien','Magyarország bécsi nagykövetsége'][i]:'';
+  key==='flickr-album:72177720337226963'?['Embassy of Hungary in Vienna','Ungarische Botschaft in Wien','Magyarország bécsi nagykövetsége'][i]:'');
  const description=[venue,types[reviewByUrl.get(r.url)?.photo.scope==='embedded'?'press':r.kind][i]].filter(Boolean).join(' · ');
  const dateLabel=r.date?escape(r.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>'+(r.primaryPublicationDate?' · '+escape(l.publicDate)+': <time datetime="'+r.primaryPublicationDate+'">'+escape(localeDate(r.primaryPublicationDate,languages[i]))+'</time>':''):'';
  const archiveOwner=archiveCases.get(identity(r.url));
@@ -1183,7 +1194,7 @@ function recordModel(r,i){
  const linkedAlbum=featured.find(x=>x.slug===linkedAlbumSlug);
  const verifiedRelated=linkedAlbum?.cover?.albumCover?{image:linkedAlbum.cover.url,photoUrl:linkedAlbum.cover.source,width:linkedAlbum.cover.width,height:linkedAlbum.cover.height,credit:linkedAlbum.cover.credit}:null;
  const sameEventCover=verifiedRelated?albumCoverMarkup(verifiedRelated,i,linkedAlbum.name[i]):r.url.includes('7467929437817462784')?albumCoverMarkup(coverByAlbum.get('flickr-album:72177720333954919'),i,['May business breakfast only','Nur das Business Breakfast im Mai','Csak a májusi üzleti reggeli'][i]):'';
- const contextLinks=selectedByUrl.get(r.url)?.spotlight?'':(selectedByUrl.get(r.url)?.sources||[]).filter(u=>u!=='https://at.linkedin.com/company/ukkv').map(u=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(u.includes('flickr.com')?l.gallery:l.context)+'</a>').join(' ');
+ const contextLinks=selectedByUrl.get(r.url)?.spotlight?'':(selectedByUrl.get(r.url)?.sources||[]).filter(u=>u!=='https://at.linkedin.com/company/ukkv').map((u,k)=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(selectedByUrl.get(r.url)?.sourceLabels?.[i]?.[k+1]||(u.includes('flickr.com')?l.gallery:l.context))+'</a>').join(' ');
  const illustration=(selectedByUrl.get(r.url)?.spotlight?'':renderStory(r,i))+archivedKnownCover(r,i)+sameEventCover;
  const figures=illustration.match(/<figure\b[\s\S]*?<\/figure>/g)||[];
  const ordinaryLead=illustration.replace(/<figure\b[\s\S]*?<\/figure>/g,'');
@@ -1234,7 +1245,7 @@ for(const [i,path] of paths.entries()){
  const richCards=new Map(reference.graph['@graph'].filter(x=>x['@id']).map(x=>[x['@id'].split('#').at(-1),x]));
  const hasRichCard=new Set(richCards.keys());
  const renderedAlbums=new Set();
- const entryNodes=[], yearNodes=[];
+ const entryNodes=[], yearNodes=[], renderedHero=[];
  let replaced=0;
  src=src.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(script,body)=>{
   const page=JSON.parse(body);
@@ -1282,6 +1293,13 @@ for(const [i,path] of paths.entries()){
          return {'@type':'Collection',url,name:flickrAlbumLabel[i]};
        })];
      }
+     if(card.id===latestHero.anchor){
+       const cover=node.image;
+       if(!date(timeline[k].date)||(!cover?.contentUrl&&!latestHero.sourceOnly)||cover&&(!cover.width||!cover.height))throw Error('No dated eligible hero reference: '+card.id);
+       const asset=cover?.contentUrl ? new URL(cover.contentUrl,base) : null;
+       if(asset&&(asset.origin!==base||!asset.pathname.startsWith('/assets/img/')||!fs.existsSync(asset.pathname.slice(1))))throw Error('Nonlocal reference hero visual');
+       renderedHero.push({name:card.name,id:card.id,asset:asset?.pathname,width:cover?.width,height:cover?.height,date:timeline[k].date});
+     }
      if(card.schema)entryNodes.push(card.schema);
      const url=canonical+'#'+card.id;
      return {'@type':'ListItem',position:k+1,name:card.name,url,item:{'@id':url}};
@@ -1318,15 +1336,26 @@ for(const [i,path] of paths.entries()){
   ['Korábban is sok helyen megjelentek a képeink, csak nem gyűjtöttük rendszeresen a megjelenéseket. Ez 2026-ban változott meg. Az ', 'egyik képünk', ' bejárta a világsajtót. Ez adta a lendületet ahhoz, hogy a korábbi és az új megjelenéseket egy helyen gyűjtsük össze.']
  ][i];
  const originCopy='<p class="reference-origin-copy">'+escape(origin[0])+'<a href="#peter-magyar-portrait-sources">'+escape(origin[1])+'</a>'+escape(origin[2])+'</p>';
+ if(renderedHero.length!==1)throw Error('Hero pick must resolve to one canonical project: '+latestHero.anchor);
+ const pick=renderedHero[0];
+ const previewLabel=['Latest reference','Neueste Referenz','Legfrissebb referencia'][i];
+ const previewLink=['View the reference','Zur Referenz','A referencia megnyitása'][i];
+ const previewImage=pick.asset?'<img src="'+escape(pick.asset)+'" width="'+escape(pick.width)+'" height="'+escape(pick.height)+'" alt="" decoding="async" fetchpriority="low"/>':'';
+ const preview='<!-- REFERENCE-HERO-PREVIEW:START --><aside class="reference-hero-preview" aria-labelledby="latest-reference-title">'+
+  '<p class="reference-hero-kicker">'+escape(previewLabel)+'</p><a class="reference-hero-preview-link" href="#'+escape(pick.id)+'">'+previewImage+
+  '<h2 id="latest-reference-title">'+escape(pick.name)+'</h2><time datetime="'+escape(pick.date)+'">'+escape(localeDate(pick.date,languages[i]))+'</time><span>'+escape(previewLink)+'</span></a></aside><!-- REFERENCE-HERO-PREVIEW:END -->';
  const hero=src.match(/<section[^>]*event-reference-site-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
  if(hero){
   const revised=hero
+   .replace(/<!-- REFERENCE-HERO-PREVIEW:START -->[\s\S]*?<!-- REFERENCE-HERO-PREVIEW:END -->/g,'')
+   .replace(/<div class="reference-hero-copy">([\s\S]*?)<\/div>(?=<\/div>\s*<\/section>)/,'$1')
    .replace(/<p class="reference-topic-copy">[\s\S]*?<\/p>/g,'')
    .replace(/<p class="reference-origin-copy">[\s\S]*?<\/p>/g,'')
    .replace(/(<p class="lead">[\s\S]*?<\/p>)/,(_,lead)=>lead+originCopy)
    .replace(/<nav class="reference-menu"[^>]*>[\s\S]*?<\/nav>/g,'')
    .replace(/<a\b[^>]*href="(?:\/(?:event-photography|de-at\/eventfotografie|hu\/rendezvenyfotozas)\/|#(?:public-reference-catalog|wikipedia-uses))"[^>]*>[^<]*<\/a>/g,'')
-   .replace(/<\/div>\s*<\/section>$/,topicCopy+referenceJump+'</div></section>');
+   .replace(/<\/div>\s*<\/section>$/,topicCopy+referenceJump+'</div></section>')
+   .replace(/(<div class="wrap">)([\s\S]*)(<\/div>\s*<\/section>)$/,'$1<div class="reference-hero-copy">$2</div>'+preview+'$3');
   src=src.replace(hero,revised);
  }
  const oldH1=src.match(/<h1(?:\s[^>]*)?>([^<]+)<\/h1>/)?.[1];

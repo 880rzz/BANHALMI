@@ -472,6 +472,46 @@
       "renditionSha256": "a8475fb518d4c9364769b224ae9206e49cd31d32449522e2548a10fa8577a4f4",
       "aspectDelta": 0.0,
       "rgbMeanDelta": 0.57
+    },
+    {
+      "original": "/assets/img/events/gallery/events-gallery-14.webp",
+      "rendition": "/assets/img/events/gallery/events-gallery-14-480w.avif",
+      "originalSha256": "3feb6836755522a0314ea652e74a56fdd0448eec9cfdc3bb25b9922c77a97bb6",
+      "renditionSha256": "657337e79796421320aa79c3af2b0f5113ea73be11aa9310a50c29d814ae6830",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 2.297
+    },
+    {
+      "original": "/assets/img/events/gallery/events-gallery-14.webp",
+      "rendition": "/assets/img/events/gallery/events-gallery-14-480w.webp",
+      "originalSha256": "3feb6836755522a0314ea652e74a56fdd0448eec9cfdc3bb25b9922c77a97bb6",
+      "renditionSha256": "6ce73afba215fc8408993fd6a5ccb28d569eb9060abaaaf370ea115f30a40c93",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 1.615
+    },
+    {
+      "original": "/assets/img/events/gallery/events-gallery-14.webp",
+      "rendition": "/assets/img/events/gallery/events-gallery-14-800w.avif",
+      "originalSha256": "3feb6836755522a0314ea652e74a56fdd0448eec9cfdc3bb25b9922c77a97bb6",
+      "renditionSha256": "f5f3aed2286a458d7417302ce17553eba4c476a7139ef25e06f71735429bf2f3",
+      "aspectDelta": 0.00094,
+      "rgbMeanDelta": 1.581
+    },
+    {
+      "original": "/assets/img/events/gallery/events-gallery-14.webp",
+      "rendition": "/assets/img/events/gallery/events-gallery-14-800w.webp",
+      "originalSha256": "3feb6836755522a0314ea652e74a56fdd0448eec9cfdc3bb25b9922c77a97bb6",
+      "renditionSha256": "fa6da13f10080fa8c8b24a1e8a4a2f75b6b2c954b0db9e8bbde18a826f582095",
+      "aspectDelta": 0.00094,
+      "rgbMeanDelta": 0.974
+    },
+    {
+      "original": "/assets/img/events/gallery/events-gallery-14.webp",
+      "rendition": "/assets/img/events/gallery/events-gallery-14.avif",
+      "originalSha256": "3feb6836755522a0314ea652e74a56fdd0448eec9cfdc3bb25b9922c77a97bb6",
+      "renditionSha256": "dfa201b60a15fbc9e6f53bf7ebc756d540cf997e2646c8edd41bb403bccf6df5",
+      "aspectDelta": 0.0,
+      "rgbMeanDelta": 0.817
     }
   ]
 }

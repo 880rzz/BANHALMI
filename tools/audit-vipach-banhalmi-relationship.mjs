@@ -26,9 +26,9 @@ const trustPages = [
   'de-at/vertrauen/index.html',
 ];
 const eventPages = [
-  ['event-photography/index.html', 'VIPACH × BANHALMI archive'],
-  ['hu/rendezvenyfotozas/index.html', 'VIPACH × BANHALMI eseményarchívum'],
-  ['de-at/eventfotografie/index.html', 'VIPACH × BANHALMI Event-Archiv'],
+  ['event-photography/index.html', '/event-references/'],
+  ['hu/rendezvenyfotozas/index.html', '/hu/rendezvenyreferenciak/'],
+  ['de-at/eventfotografie/index.html', '/de-at/eventreferenzen/'],
 ];
 
 const failures = [];
@@ -60,10 +60,20 @@ for (const path of trustPages) {
   if (!/rel="noopener noreferrer"/.test(html)) failures.push(`${path}: missing safe external-link attributes`);
 }
 
-for (const [path, cta] of eventPages) {
+for (const [path, archive] of eventPages) {
   const html = fs.readFileSync(path, 'utf8');
   const main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] || '';
-  if (!main.includes('class="service-archive-link"') || main.includes(`href="${FLICKR}"`)) failures.push(`${path}: one localized archive instead of a separate Flickr marketing link`);
+  const closing=main.match(/<p class="service-archive-link"[^>]*>[\s\S]*?<\/p>/)?.[0] || '';
+  const archiveLink=`href="${archive}"`;
+  if (!closing.includes(archiveLink) || main.split(archiveLink).length!==2 ||
+      main.includes(`href="${archive}#`))
+    failures.push(`${path}: retain exactly one neutral localized full reference archive link`);
+  const hero=main.match(/<section\b[^>]*data-event-hero[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+  const albumAction=hero.match(/<p[^>]*data-service-pain[^>]*>[\s\S]*?<\/p>\s*<div[^>]*data-event-album-action[^>]*>\s*<a[^>]*class="btn btn-primary"[^>]*>/)?.[0] || '';
+  const exactAlbums=`href="${FLICKR}"`;
+  if (!albumAction.includes(exactAlbums) || main.split(exactAlbums).length!==2 ||
+      /data-service-project-link|href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums\/\d+/.test(main))
+    failures.push(`${path}: retain one general Flickr button after the hero description, never an individual album spotlight`);
   if (!/separate entit|külön entitás|getrennte Entit/i.test(html)) failures.push(`${path}: missing separate-entity clarification`);
   if (/iframe[^>]+flickr|platform\.twitter|linkedin\.com\/embed/i.test(html)) failures.push(`${path}: forbidden embed detected`);
 }

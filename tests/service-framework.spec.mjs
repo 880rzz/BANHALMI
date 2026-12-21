@@ -27,3 +27,60 @@ for(const [route,id] of [['/portrait/','executive-portraits'],['/hu/portre/','he
     await expect(focus.locator('xpath=ancestor::details')).toHaveJSProperty('open',true);
   });
 }
+
+const decisionRoutes=[...routes,'/fine-art/','/hu/muveszi-fotografia/','/de-at/fine-art/'];
+for(const route of decisionRoutes){
+  test(route+' aligns service disclosure text, heading marks and pricing copy on one reading axis',async({page,baseURL})=>{
+    if(baseURL){
+      const origin=new URL(baseURL).origin;
+      await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+    }
+    await page.goto(route,{waitUntil:'domcontentloaded'});
+    const rows=page.locator('[data-service-decisions] .service-decision');
+    await expect(rows).toHaveCount(5);
+    await expect(page.locator('[data-service-decisions] .service-decision[open]')).toHaveCount(0);
+    for(const width of [320,390,768,1024,1440]){
+      await page.setViewportSize({width,height:900});
+      const geometry=await rows.evaluateAll(decisions=>{
+        const measurements=[];
+        const x=el=>{
+          const range=document.createRange();
+          range.selectNodeContents(el);
+          return range.getBoundingClientRect().left;
+        };
+        for(const row of decisions){
+          row.open=true;
+          const summary=row.querySelector(':scope > summary span');
+          const start=x(summary);
+          const controls=row.querySelectorAll(':scope > .service-decision__body > section > :is(h2,h3,p), :scope > .service-decision__body > section > :is(.wrap,.container) > p, :scope > .service-decision__body .service-price-examples > :is(h2,p)');
+          for(const el of controls){
+            const style=getComputedStyle(el);
+            const marker=getComputedStyle(el,'::before');
+            const left=el.getBoundingClientRect().left;
+            const isHeading=/^H[23]$/.test(el.tagName);
+            measurements.push({
+              sample:el.textContent.trim().slice(0,42),
+              textDrift:Math.abs(x(el)-start),
+              markDrift:isHeading?Math.abs(left+parseFloat(marker.insetInlineStart)-(start-10)):0,
+              align:style.textAlign,
+              summaryHeight:summary.closest('summary').getBoundingClientRect().height,
+              overflow:document.documentElement.scrollWidth>innerWidth,
+              divider:getComputedStyle(row).borderBlockEndWidth
+            });
+          }
+          row.open=false;
+        }
+        return measurements;
+      });
+      expect(geometry.length).toBeGreaterThan(3);
+      for(const sample of geometry){
+        expect(sample.textDrift,sample.sample+' @'+width).toBeLessThan(1);
+        expect(sample.markDrift,sample.sample+' rail @'+width).toBeLessThan(1);
+        expect(['start','left']).toContain(sample.align);
+        expect(sample.summaryHeight).toBeGreaterThanOrEqual(44);
+        expect(sample.divider).toBe('1px');
+        expect(sample.overflow).toBe(false);
+      }
+    }
+  });
+}

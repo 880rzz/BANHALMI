@@ -115,7 +115,8 @@ for (const [path, referencePath] of [['/event-photography/', '/event-references/
     await expect(folds).toHaveCount(5);
     await expect(page.locator('details[data-service-decision][open]')).toHaveCount(0);
     for (const selector of ['main h1', '[data-service-approach]', '#selected-work', '#next-step']) await expect(page.locator(selector)).toBeVisible();
-    await expect(page.locator('#selected-work #event-film')).toBeVisible();
+    await expect(page.locator('[data-event-hero] #event-film')).toBeVisible();
+    await expect(page.locator('#selected-work #event-film')).toHaveCount(0);
     await expect(page.locator('.service-archive-link a')).toHaveAttribute('href',referencePath);
     await expect(page.locator('.event-publication-timeline,[data-service-project-link]')).toHaveCount(0);
     const work=folds.nth(2);
@@ -138,3 +139,96 @@ for (const [path, referencePath] of [['/event-photography/', '/event-references/
     await expect(exactPhotoCredit.locator('xpath=ancestor::article[@data-reference-card]')).toBeVisible();
   });
 }
+
+for (const path of ['/event-photography/','/hu/rendezvenyfotozas/','/de-at/eventfotografie/']) {
+  test(`event hero keeps the reel and Flickr albums explicit and click-to-load: ${path}`, async ({page}) => {
+    await page.setViewportSize({width:390,height:844});
+    const mediaRequests=[];
+    const provider=/(?:\.|\/)(?:youtube(?:-nocookie)?\.com|ytimg\.com|flickr\.com)(?:\/|:)/;
+    await page.route('**/*',async route=>{
+      const url=route.request().url();
+      if(provider.test(url)){
+        mediaRequests.push(url);
+        return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Local mocked player</title>'});
+      }
+      return route.continue();
+    });
+    await page.goto(path+'#event-film');
+    const hero=page.locator('[data-event-hero]');
+    const film=hero.locator('#event-film');
+    const button=film.locator('[data-event-showreel-play]');
+    const dialog=page.locator('#event-showreel-dialog');
+    const close=dialog.locator('[data-event-showreel-close]');
+    const album=hero.locator('[data-service-pain] + [data-event-album-action] a.btn-primary');
+    const fallback=film.locator('a[href="https://www.youtube.com/watch?v=WtcqlkGnmmY"]');
+    await expect(page.locator('#event-film')).toHaveCount(1);
+    await expect(film.locator('img')).toHaveAttribute('src','/assets/img/events/event-film-youtube-poster.jpg');
+    await expect(film.locator('img')).toHaveJSProperty('complete',true);
+    await expect(button).toBeInViewport();
+    await expect(button).toHaveAttribute('aria-label',/\S/);
+    await expect(album).toHaveAttribute('href','https://www.flickr.com/photos/vipach/albums');
+    await expect(fallback).toBeVisible();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('iframe[src*="youtube"]')).toHaveCount(0);
+    expect(mediaRequests).toEqual([]);
+
+    const expected='https://www.youtube-nocookie.com/embed/WtcqlkGnmmY?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    const request=page.waitForRequest(url=>url.url()===expected);
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await request;
+    await expect(dialog).toBeVisible();
+    await expect(close).toBeFocused();
+    await expect(close).toBeInViewport();
+    expect(await close.evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+    })).toBe(true);
+    await expect(film.locator('iframe')).toHaveCount(0);
+    await expect(dialog.locator('iframe')).toHaveCount(1);
+    await expect(dialog.locator('iframe')).toHaveAttribute('title',/\S/);
+    expect(await dialog.locator('iframe').evaluate(iframe=>iframe.allowFullscreen)).toBe(true);
+    expect(await dialog.evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return Math.abs(r.x)<=1&&Math.abs(r.y)<=1&&Math.abs(r.width-innerWidth)<=1&&Math.abs(r.height-innerHeight)<=1;
+    })).toBe(true);
+    expect(mediaRequests).toEqual([expected]);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(button).toBeFocused();
+    await expect(fallback).toBeVisible();
+    await expect(page.locator('iframe[src*="youtube"]')).toHaveCount(0);
+
+    const restart=page.waitForRequest(url=>url.url()===expected);
+    await button.click();
+    await restart;
+    await expect(dialog.locator('iframe')).toHaveCount(1);
+    await close.click();
+    await expect(dialog).toBeHidden();
+    await expect(button).toBeFocused();
+    await expect(page.locator('iframe[src*="youtube"]')).toHaveCount(0);
+    expect(mediaRequests).toEqual([expected,expected]);
+  });
+}
+
+test('event hero modal fallback covers fixed header and restores the underlying page', async ({page}) => {
+  await page.setViewportSize({width:844,height:390});
+  await page.addInitScript(()=>Object.defineProperty(HTMLDialogElement.prototype,'showModal',{value:undefined}));
+  await page.route('https://www.youtube-nocookie.com/**',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Local mocked player</title>'}));
+  await page.goto('/event-photography/#event-film');
+  const dialog=page.locator('body > #event-showreel-dialog');
+  const play=page.locator('[data-event-showreel-play]');
+  const close=dialog.locator('[data-event-showreel-close]');
+  await play.click();
+  await expect(page.locator('header.site-header')).toHaveAttribute('inert','');
+  await expect(close).toBeFocused();
+  expect(await close.evaluate(el=>{
+    const r=el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+  })).toBe(true);
+  await close.click();
+  await expect(dialog).toBeHidden();
+  await expect(page.locator('header.site-header')).not.toHaveAttribute('inert','');
+  await expect(play).toBeFocused();
+  await expect(dialog.locator('iframe')).toHaveCount(0);
+});

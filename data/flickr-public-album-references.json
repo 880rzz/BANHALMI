@@ -6,7 +6,7 @@
       "AmCham ConnectUs: sieben Erfolgsfaktoren fürs Networking",
       "AmCham ConnectUs: a kapcsolatépítés hét sikertényezője"
     ],
-    "date": "2026",
+    "date": "2026-12-18",
     "places": [
       "Accenture Future Camp, Vienna",
       "Accenture Future Camp, Wien",
@@ -122,6 +122,44 @@
         "Flickr album heading for the 2026 year-end celebration of Vienna Hungarian School, with no photograph reproduced",
         "Flickr-Albumtitel der Schulschlussfeier 2026 der Wiener Ungarischen Schule, ohne Foto",
         "A Bécsi Magyar Iskola 2026-os Nyár Ünnep tanévzárójának Flickr-albumcíme, fotó nélkül"
+      ]
+    }
+  },
+  {
+    "id": "72177720337673039",
+    "date": "2026-12-11",
+    "titles": [
+      "Palya Bea 50: Aki egyszer útnak indul",
+      "Palya Bea 50: Aki egyszer útnak indul",
+      "Palya Bea 50: Aki egyszer útnak indul"
+    ],
+    "places": [
+      "House of Music Hungary, Budapest",
+      "Haus der Musik Ungarn, Budapest",
+      "Magyar Zene Háza, Budapest"
+    ],
+    "summaries": [
+      "Bea Palya, singer and songwriter, celebrated her 50th birthday on stage at the House of Music Hungary in Budapest. The concert brought her repertoire and different phases of her artistic journey together.",
+      "Bea Palya, Sängerin und Songwriterin, feierte ihren 50. Geburtstag mit einem Konzert im Haus der Musik Ungarn in Budapest. Der Abend verband ihr Repertoire mit unterschiedlichen Stationen ihres künstlerischen Weges.",
+      "Palya Bea énekes és dalszerző a Magyar Zene Házában ünnepelte ötvenedik születésnapját. A koncert a repertoárjának és művészi útjának különböző állomásait kapcsolta össze."
+    ],
+    "details": [
+      "The programme lists Bea Palya on vocals and tapan, Jenő Lisztes on cimbalom, György Orbán on double bass, Balázs Szokolay “Dongó” on recorder, saxophone, bagpipe and kaval, and Tamás Czirják on drums. The gallery follows the performance through changes in gesture and light.",
+      "Laut Programm spielte Bea Palya Gesang und Tapan, Jenő Lisztes Zymbal, György Orbán Kontrabass, Balázs Szokolay “Dongó” Blockflöte, Saxofon, Dudelsack und Kaval sowie Tamás Czirják Schlagzeug. Die Galerie zeigt den Auftritt im Wechsel von Gesten und Licht.",
+      "A műsor szerint Palya Bea énekelt és tapanon játszott. Lisztes Jenő cimbalmon, Orbán György nagybőgőn, Szokolay “Dongó” Balázs furulyán, szaxofonon, dudán és kavalon, Czirják Tamás dobon közreműködött. A galéria a színpadi gesztusok és a fény változásait követi."
+    ],
+    "photo": {
+      "id": "55720677739",
+      "width": 768,
+      "height": 1024,
+      "credit": "Bánhalmi Norbert | BANHALMI Photography"
+    },
+    "programme": {
+      "url": "https://zenehaza.hu/esemeny/palya-bea-50-aki-egyszer-utnak-indul",
+      "labels": [
+        "Programme · House of Music Hungary",
+        "Programm · Haus der Musik Ungarn",
+        "Műsor · Magyar Zene Háza"
       ]
     }
   }

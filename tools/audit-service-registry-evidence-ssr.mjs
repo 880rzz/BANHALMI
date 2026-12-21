@@ -173,11 +173,32 @@ const sync = await import('node:child_process');
 sync.execFileSync(process.execPath, ['tools/sync-event-publications.mjs', '--check'], {stdio:'inherit'});
 for (const file of ['event-photography/index.html', 'de-at/eventfotografie/index.html', 'hu/rendezvenyfotozas/index.html']) {
   const page = fs.readFileSync(file, 'utf8');
-  const film = page.match(/<section\b[^>]*data-service-gallery[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
-  if (!film.includes('id="event-film"') || !film.includes('src="/assets/img/events/event-film-youtube-poster.jpg"') || /<iframe/i.test(film))
-    throw Error(file+': retain the click-to-load first-party film after the service decisions, within the gallery');
+  const hero = page.match(/<section\b[^>]*data-event-hero[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+  const gallery = page.match(/<section\b[^>]*data-service-gallery[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+  if (!hero.includes('id="event-film"') || !hero.includes('data-event-hero-showreel') ||
+      !hero.includes('src="/assets/img/events/event-film-youtube-poster.jpg"') || !hero.includes('data-youtube-id="WtcqlkGnmmY"') ||
+      !hero.includes('href="https://www.youtube.com/watch?v=WtcqlkGnmmY"') ||
+      !/<button\b[^>]*aria-label="[^"]+"[^>]*event-showreel-play/.test(hero) ||
+      /<iframe/i.test(hero) || hero.includes('service-hero-image') || gallery.includes('id="event-film"'))
+    throw Error(file+': the one local click-to-load event film must occupy the hero media slot with a fallback link');
+  const modal=page.match(/<dialog[^>]*id="event-showreel-dialog"[^>]*>[\s\S]*?<\/dialog>/)?.[0] || '';
+  if(!modal || /<dialog[^>]*\sopen[\s=>]/.test(modal) || /<iframe/i.test(modal) ||
+      !modal.includes('data-event-showreel-close') || !modal.includes('data-event-showreel-player') ||
+      !hero.includes('aria-controls="event-showreel-dialog"') || !page.includes('src="/assets/js/event-showreel.js?'))
+    throw Error(file+': the hero play button must target one initially closed, unloaded fullscreen dialog');
+  if (!/<p[^>]*data-service-pain[^>]*>[\s\S]*?<\/p><div[^>]*data-event-album-action[^>]*><a[^>]*class="btn btn-primary"[^>]*href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/.test(hero) ||
+      [...hero.matchAll(/href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/g)].length!==1)
+    throw Error(file+': the one Flickr album action must immediately follow the service description');
   const ids = [...page.matchAll(/\bid="event-film"/g)];
-  if (ids.length!==1) throw Error(file+': retain one stable event-film fragment');
+  const video = [...page.matchAll(/<script[^>]*data-banhalmi-event-film[^>]*>([\s\S]*?)<\/script>/g)];
+  if (ids.length!==1 || video.length!==1 || [...page.matchAll(/data-youtube-id="WtcqlkGnmmY"/g)].length!==1)
+    throw Error(file+': retain one stable event-film fragment, player and VideoObject');
+  const schema=JSON.parse(video[0][1]);
+  if(schema['@type']!=='VideoObject' || !schema['@id'].endsWith('#event-film') ||
+      schema.url!=='https://www.youtube.com/watch?v=WtcqlkGnmmY' ||
+      schema.embedUrl!=='https://www.youtube-nocookie.com/embed/WtcqlkGnmmY' ||
+      !schema.thumbnailUrl.endsWith('/assets/img/events/event-film-youtube-poster.jpg'))
+    throw Error(file+': VideoObject must still describe the actual localized hero film');
   if (/<(?:script|iframe|img)[^>]+src="https:\/\/(?:[^/"]*\.)?(?:youtube(?:-nocookie)?\.com|ytimg\.com|linkedin\.com|facebook\.com|flickr\.com)\//i.test(page))
     throw Error(file+': no third-party media auto-load for film or reference publications');
 }

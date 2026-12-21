@@ -47,7 +47,11 @@ for (const [path, destination] of [
   const serviceMain = event.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] || '';
   const archive = '/' + destination.replace(/index\.html$/, '');
   assert.match(serviceMain, /data-service-approach/);
-  assert.doesNotMatch(serviceMain, /data-service-project-link|href="https:\/\/www.flickr.com\/photos\/vipach\/albums"/);
+  assert.doesNotMatch(serviceMain, /data-service-project-link|href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums\/\d+/);
+  const albumAction = 'href="https://www.flickr.com/photos/vipach/albums"';
+  assert.equal(serviceMain.split(albumAction).length,2,'one general Flickr album call to action, not an individual event');
+  const eventHero = serviceMain.match(/<section\b[^>]*data-event-hero[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+  assert.match(eventHero, /data-event-album-action[^>]*><a[^>]*class="btn btn-primary"[^>]*href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/);
   assert.equal(serviceMain.split('href="' + archive + '"').length, 2, 'one complete local archive link');
   for (const id of ['55548217073', '55547083552']) {
     assert.equal(serviceMain.split('href="https://www.flickr.com/photos/vipach/' + id + '/"').length, 2);

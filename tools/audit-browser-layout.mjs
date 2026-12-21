@@ -258,16 +258,37 @@ if(homeServices){
 }
 const eventHero=document.querySelector('[data-event-hero]');
 if(eventHero){
-  const photo=eventHero.querySelector('.service-hero-image img');
+  const description=eventHero.querySelector('[data-service-pain]');
   const gallery=document.querySelector('section[data-service-gallery]');
-  const film=gallery?.querySelector('#event-film');
-  const figures=film?.querySelectorAll('figure[data-youtube-id]') || [];
+  const film=eventHero.querySelector('#event-film[data-event-hero-showreel]');
+  const player=film?.querySelector('figure[data-youtube-id="WtcqlkGnmmY"]');
+  const poster=player?.querySelector('img[src="/assets/img/events/event-film-youtube-poster.jpg"]');
+  const play=player?.querySelector('[data-event-showreel-play][aria-haspopup="dialog"][aria-controls="event-showreel-dialog"]');
+  const dialog=document.querySelector('#event-showreel-dialog');
+  const fallback=film?.querySelector('a[href="https://www.youtube.com/watch?v=WtcqlkGnmmY"]');
+  const album=eventHero.querySelector('[data-event-album-action] .btn-primary[href="https://www.flickr.com/photos/vipach/albums"]');
   const sources=[...(gallery?.querySelectorAll('.service-photo-sources a') || [])];
   const creditUrls=['https://www.flickr.com/photos/vipach/55548217073/','https://www.flickr.com/photos/vipach/55547083552/'];
-  if(!photo || !photo.getAttribute('src') || !photo.alt || !visible(photo))
-    badOverlap.push('event service: missing visible hero photo or description');
-  if(!film || !visible(film) || figures.length!==1 || !film.querySelector('img[src="/assets/img/events/event-film-youtube-poster.jpg"]') || film.querySelector('iframe'))
-    badOverlap.push('event service: missing gallery film or click-to-load poster');
+
+  if(!description || !visible(description) || !album || !visible(album) ||
+      album.parentElement.previousElementSibling!==description || album.getBoundingClientRect().height<43.5 ||
+      document.querySelectorAll('main a[href="https://www.flickr.com/photos/vipach/albums"]').length!==1)
+    badOverlap.push('event service: one prominent Flickr album action must follow the visible hero description');
+  if(!film || !visible(film) || !poster || !visible(poster) || !play || !visible(play) || !play.getAttribute('aria-label') ||
+      !fallback || !visible(fallback) || document.querySelectorAll('#event-film').length!==1 ||
+      document.querySelectorAll('figure[data-youtube-id]').length!==1 || film.querySelector('iframe') ||
+      !dialog || visible(dialog) || dialog.querySelector('iframe') || !dialog.querySelector('[data-event-showreel-close]') ||
+      eventHero.querySelector('.service-hero-image') || gallery?.querySelector('#event-film'))
+    badOverlap.push('event service: one visible click-to-load hero film with an accessible play control and YouTube fallback, no old hero or gallery embed');
+  else {
+    const media=player.getBoundingClientRect(), region=film.getBoundingClientRect(), copy=description?.getBoundingClientRect();
+    const heroBox=eventHero.getBoundingClientRect();
+    if(media.width<180 || Math.abs(media.width/media.height-16/9)>.035 ||
+        region.left<heroBox.left-1 || region.right>heroBox.right+1 || region.bottom>heroBox.bottom+1 ||
+        (innerWidth>=761 && copy && media.left<copy.right-1) ||
+        (innerWidth<=760 && album && media.top<album.getBoundingClientRect().bottom-1))
+      badOverlap.push('event service: hero reel must use 16:9 media, beside desktop copy and below mobile action, without clipping');
+  }
   if(sources.length!==creditUrls.length || creditUrls.some(url=>{
     const a=sources.find(link=>link.href===url);
     return !a || !a.textContent.trim() || !visible(a);
