@@ -84,12 +84,15 @@ function build(initialOpen){
     de:{title:'Preise',links:[['/de-at/anfrage/','Einmaliges Angebot'],['/de-at/fotografie-monatskontingent/','Monatliches Fotokontingent']]}
   }[l];
   var about={en:'About & resources',hu:'Rólunk és tudnivalók',de:'Über uns & Wissenswertes'};
+  // Keep the category available to editorial surfaces, not in commercial navigation.
+  var journalEntries=t.journal.map(function(entry,i){return [entry,compact.journal[i]];})
+    .filter(function(pair){return !/\/(?:fine-art-nude-photography|aktfotozas-muveszi-szemmel|kuenstlerische-aktfotografie)\/?$/.test(pair[0][0]);});
   var groups=[
     menuGroup(t.servicesTitle,'services',t.services,compact.services),
     menuGroup(pricing.title,'prices',pricing.links,compact.pricing),
     menuGroup(t.workTitle,'work',[t.primary[3],t.primary[2],t.primary[0],t.primary[1]],
       [compact.work[3],compact.work[2],compact.work[0],compact.work[1]]),
-    menuGroup(t.journalTitle,'journal',t.journal,compact.journal),
+    menuGroup(t.journalTitle,'journal',journalEntries.map(function(pair){return pair[0];}),journalEntries.map(function(pair){return pair[1];})),
     menuGroup(about[l],'about',[t.support[0],t.support[1],t.support[3]],
       [compact.support[0],compact.support[1],compact.support[3]])
   ];

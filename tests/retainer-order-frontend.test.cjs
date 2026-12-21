@@ -197,11 +197,12 @@ test('single-column menu fits a short viewport and expanded routes scroll in eve
         '/hu/': '/hu/rendezvenyreferenciak/',
         '/de-at/': '/de-at/eventreferenzen/'
       };
-      for(const [group,count] of [['services',4],['prices',2],['work',4],['journal',5],['about',3],['contact',4]]){
+      for(const [group,count] of [['services',4],['prices',2],['work',4],['journal',4],['about',3],['contact',4]]){
         const chapter=menu.locator('[data-menu-group="'+group+'"]');
         await chapter.locator('summary').press('Enter');
         assert.equal(await menu.locator('details[open]').count(),1,home+' single open group');
         assert.equal(await chapter.locator('.bn-mega-desc:visible').count(),count,home+' localized route descriptions');
+        if(group==='journal')assert.equal(await chapter.locator('a[href*="fine-art-nude-photography"],a[href*="aktfotozas-muveszi-szemmel"],a[href*="kuenstlerische-aktfotografie"]').count(),0,home+' Journal menu excludes only the requested article');
         if(group==='work'){
           const partners={'/':'/partners/','/hu/':'/hu/partnerek/','/de-at/':'/de-at/partner/'};
           const labels={'/':'References','/hu/':'Referenciák','/de-at/':'Referenzen'};

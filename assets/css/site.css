@@ -3609,7 +3609,7 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
     --bn-wide-menu-group-gap:clamp(22px,4.2dvh,38px);
     inline-size:min(100%,96rem);
     margin-inline:auto;
-    padding:clamp(34px,8.2dvh,70px) clamp(24px,2.4vw,48px) max(16px,env(safe-area-inset-bottom));
+    padding:clamp(56px,12dvh,110px) clamp(24px,2.4vw,48px) max(16px,env(safe-area-inset-bottom));
   }
   html body #bn-mega-menu .bn-mega-stack{
     grid-template-columns:minmax(0,1.04fr) minmax(0,.94fr) minmax(0,1.08fr) minmax(0,.94fr);
@@ -3646,7 +3646,7 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
 }
 @media (min-width:960px) and (max-height:520px){
   html body #bn-mega-menu .bn-mega-panel{
-    padding-block:clamp(26px,6.8dvh,35px) max(12px,env(safe-area-inset-bottom));
+    padding-block:clamp(32px,8dvh,43px) max(12px,env(safe-area-inset-bottom));
   }
 }
 /* Give both pairs of stacked sections the same second-row rail when
@@ -7609,14 +7609,10 @@ html body main #professional-continuity .continuity-action{margin-block:var(--bn
 html body main :where(.prose,.structural-prose,.about-longform,.section-head,.card,.ro-card)
   p > strong[data-editorial-emphasis]{font-weight:680;}
 
-/* Echo the light card paper in the footer without changing its accordion
-   geometry, touch targets, consent controls or legal/contact links. */
+/* One full-width footer field. Do not apply a decorative rail's narrow
+   background-size to the colour layer; that creates visible panel seams. */
 html body .site-footer{
-  background-color:#162740;
-  background-image:var(--bn-diagonal-blue-index),linear-gradient(126deg,#101d31 8%,#15243a 62%,#20334c 100%);
-  background-repeat:no-repeat;
-  background-position:center;
-  background-size:var(--bn-diagonal-field-size);
+  background:#162740 linear-gradient(180deg,#132239,#1d324b 100%) center / 100% 100% no-repeat;
   border-block-start:1px solid #6f6147;
 }
 html body .site-footer .footer-bottom,
@@ -7624,8 +7620,7 @@ html body .site-footer .footer-grid > details.footer-accordion{
   border-color:#4b4850;
 }
 html body .site-footer .banhalmi-ecosystem{
-  background-color:#20334c;
-  background:var(--bn-ink-arc) right top / min(45%,270px) auto no-repeat,linear-gradient(130deg,#18283e,#20334c);
+  background:transparent;
   border-color:#4b4850;
 }
 @media (forced-colors:active){
@@ -8779,7 +8774,8 @@ html body main .section-dark{--bn-band-ink:var(--bn-ink-frame);}
 
 /* DIAGONÁL. These are editorial background compositions, not clipped
    components. Do not apply to images, controls, navigation, or legal copy. */
-html body main .hero-copy-only[data-bn-hero-edition]{
+html body main[data-homepage-redesign] .hero-copy-only[data-bn-hero-edition]{
+  --bn-hero-navy:linear-gradient(180deg,var(--bn-home-hero-seam,#102037) 0%,#1b314a 100%);
   --bn-hero-backdrop:var(--bn-diagonal-blue-fold);
   --bn-reading-navy-edge:none;
   background-size:min(100%,1080px) 100%,var(--bn-reading-edge) 100%,100% 100%;
