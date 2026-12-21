@@ -7522,7 +7522,15 @@
           "name": "Bécsi Szelet Magazin"
         },
         "datePublished": "2026-11-16",
-        "creditText": "Bánhalmi Norbert"
+        "creditText": "Bánhalmi Norbert",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/leopold-neu-sachlich-becsi-szelet-source-excerpt.webp",
+          "width": 650,
+          "height": 39,
+          "name": "Headline of the Bécsi Szelet article about NEU. SACHLICH. at the Leopold Museum",
+          "isBasedOn": "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026"
+        }
       }
     },
     {
@@ -8178,7 +8186,15 @@
           "@type": "Organization",
           "name": "ORF Volksgruppen"
         },
-        "datePublished": "2026-05-16"
+        "datePublished": "2026-05-16",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-digital-recycling-source-excerpt.webp",
+          "width": 485,
+          "height": 106,
+          "name": "Headline of the original ORF Volksgruppen article about reusing old phones",
+          "isBasedOn": "https://volksgruppen.orf.at/magyarok/stories/3354195/"
+        }
       }
     },
     {
@@ -8526,7 +8542,16 @@
         },
         "datePublished": "2026-02-03",
         "creditText": "Bánhalmi Norbert",
-        "citation": []
+        "citation": [],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/rolunk-schneider-erzsebet.webp",
+          "width": 1024,
+          "height": 683,
+          "name": "Portrait of Erzsébet Schneider, published by Rólunk",
+          "isBasedOn": "https://rolunk.at/wp-content/uploads/2026/02/SchneiderLisa_foto_BanhalmiNorbert-1024x683.jpg",
+          "creditText": "Bánhalmi Norbert"
+        }
       }
     },
     {
@@ -8584,7 +8609,15 @@
         },
         "datePublished": "2026-01-20",
         "creditText": "Bánhalmi Norbert",
-        "citation": []
+        "citation": [],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/rolunk-aranyrozsa-svung-source-excerpt.webp",
+          "width": 480,
+          "height": 48,
+          "name": "Headline of the Rólunk report on SVUNG’s The Golden Rose",
+          "isBasedOn": "https://rolunk.at/magazin/az-aranyrozsa-a-svung-uj-eloadasa/"
+        }
       }
     },
     {

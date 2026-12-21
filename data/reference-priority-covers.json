@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://volksgruppen.orf.at/magyarok/stories/3354195/",
+    "path": "/assets/img/events/reference-covers/orf-digital-recycling-source-excerpt.webp",
+    "width": 485,
+    "height": 106,
+    "alt": ["Headline of the original ORF Volksgruppen article about reusing old phones", "Überschrift des Originalartikels von ORF Volksgruppen über die Wiederverwendung alter Handys", "Az ORF eredeti cikkének címe a régi telefonok újrahasznosításáról"]
+  },
+  {
+    "url": "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026",
+    "path": "/assets/img/events/reference-covers/leopold-neu-sachlich-becsi-szelet-source-excerpt.webp",
+    "width": 650,
+    "height": 39,
+    "alt": ["Headline of the Bécsi Szelet article about NEU. SACHLICH. at the Leopold Museum", "Überschrift des Bécsi-Szelet-Artikels zu NEU. SACHLICH. im Leopold Museum", "A Bécsi Szelet cikkének címe a Leopold Museum NEU. SACHLICH. kiállításáról"]
+  },
+  {
+    "url": "https://rolunk.at/magazin/az-aranyrozsa-a-svung-uj-eloadasa/",
+    "path": "/assets/img/events/reference-covers/rolunk-aranyrozsa-svung-source-excerpt.webp",
+    "width": 480,
+    "height": 48,
+    "alt": ["Headline of the Rólunk report on SVUNG’s The Golden Rose", "Überschrift des Rólunk-Berichts über SVUNGs Die goldene Rose", "A Rólunk cikkének címe a SVUNG Az aranyrózsa című előadásáról"]
+  },
+  {
+    "url": "https://rolunk.at/magazin/a-ketnyelvuseg-ajandek/",
+    "path": "/assets/img/events/reference-covers/rolunk-schneider-erzsebet.webp",
+    "width": 1024,
+    "height": 683,
+    "photoSource": "https://rolunk.at/wp-content/uploads/2026/02/SchneiderLisa_foto_BanhalmiNorbert-1024x683.jpg",
+    "credit": "Bánhalmi Norbert",
+    "alt": ["Portrait of Erzsébet Schneider, published by Rólunk", "Porträt von Erzsébet Schneider, veröffentlicht bei Rólunk", "Schneider Erzsébet portréja a Rólunk cikkéből"]
+  }
+]

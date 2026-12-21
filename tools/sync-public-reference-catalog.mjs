@@ -312,6 +312,23 @@ const exactMediaImage=m=>m && !['archival-portrait','archival-studio'].includes(
  (!m.url.startsWith('https://rolunk.at/kultura/egyeves-a-bmi-fotoklub-') ||
   (m.image.path==='/assets/img/references/media/rolunk-as-i-like-it-exhibition-montage.webp'&&m.image.publicationImage==='https://rolunk.at/wp-content/uploads/2025/11/Bild5.jpg')) &&
  !m.url.includes('/1956-ujra-elmeselve-egy-forradalom-a-tudomany-es-a-kultura-tukreben');
+const supplementalCoverByUrl=new Map(), supplementalCoverByPath=new Map();
+for(const image of read('data/reference-priority-covers.json')){
+ const url=normalize(image.url), source=image.photoSource&&normalize(image.photoSource);
+ const primary=items.find(r=>url&&identity(r.url)===identity(url));
+ if(!primary||supplementalCoverByUrl.has(primary.url)||supplementalCoverByPath.has(image.path)||
+   !/^\/assets\/img\/events\/reference-covers\/[a-z0-9-]+\.webp$/.test(image.path)||!fs.existsSync(image.path.slice(1))||
+   !Number.isInteger(image.width)||image.width<250||!Number.isInteger(image.height)||image.height<30||
+   !Array.isArray(image.alt)||image.alt.length!==3||!image.alt.every(x=>text(x))||
+   (image.photoSource?(!source||new URL(source).origin!==new URL(url).origin||image.credit!==primary.credit):!!image.credit))
+  throw Error('Invalid matched supplemental cover: '+image.url);
+ supplementalCoverByUrl.set(primary.url,image);
+ supplementalCoverByPath.set(image.path,image);
+}
+function supplementalImage(image,i){
+ return {'@type':'ImageObject',contentUrl:base+image.path,width:image.width,height:image.height,name:image.alt[i],
+  isBasedOn:image.photoSource||image.url,...(image.credit?{creditText:image.credit}:{} )};
+}
 const json={
  '@context':'https://schema.org','@type':'ItemList','@id':uri,name:'BANHALMI Photography: public references and evidence',
  url:uri,description:'Public editorial, institutional and partner sources with documented chronology where available. Dates sort newest first; undated records follow. Source roles are not endorsements.',
@@ -329,6 +346,7 @@ const json={
     isBasedOn:reviewByUrl.get(x.url).photo.source,
     ...(reviewByUrl.get(x.url).photo.license?{license:reviewByUrl.get(x.url).photo.license}:{})}}:{}),
   ...(firstPartyAlbumByUrl.has(x.url)?{image:firstPartyAlbumImage(firstPartyAlbumByUrl.get(x.url))}:{}),
+  ...(supplementalCoverByUrl.has(x.url)?{image:supplementalImage(supplementalCoverByUrl.get(x.url),0)}:{}),
   ...(x.url===nemanjaForbes.url?{image:{'@type':'ImageObject',contentUrl:base+nemanjaForbes.image,isBasedOn:nemanjaForbes.source,width:764,height:501,creditText:'BANHALMI Photography'}}:{}),
   ...(selectedImages.has(x.url)&&!mediaEntry(x)?{image:{'@type':'ImageObject',contentUrl:base+selectedImages.get(x.url).path,
     creator:{'@type':'Person',name:'Bánhalmi Norbert'},license:selectedImages.get(x.url).license,creditText:selectedImages.get(x.url).creditText}}:{})
@@ -807,6 +825,12 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
  applyRelatedAppearances(item,r,i);
  applyProjectStory(item,r,i);
  applyTransferredSources(item,r,i);
+ const supplemental=supplementalCoverByUrl.get(r.url);
+ if(supplemental){
+  if(item.media?.toString().trim())throw Error('Supplemental cover would replace a visual: '+r.url);
+  item.media='<figure class="event-reference-story-figure"'+(supplemental.photoSource?'':' data-source-text-excerpt')+'><img src="'+escape(supplemental.path)+'" width="'+supplemental.width+'" height="'+supplemental.height+'" alt="'+escape(supplemental.alt[i])+'" loading="lazy" decoding="async"></figure>';
+  item.variant='illustrated';
+ }
  const witness=archiveEvidenceMarkers.get(identity(r.url));
  const albumLinks=firstPartyAlbumLinks.get(identity(r.url));
  if(albumLinks)item.primary=[...(item.primary||[]),...albumLinks.map(row=>externalMedia(row.url,flickrAlbumLabel[i]))];
@@ -1130,6 +1154,8 @@ for(const [i,path] of paths.entries()){
        if(node.image?.contentUrl!==verified.contentUrl)throw Error('Incorrect schema visual for '+card.id);
        node.image={...node.image,...verified};
      }
+     const imagePath=node.image?.contentUrl&&new URL(node.image.contentUrl).pathname;
+     if(supplementalCoverByPath.has(imagePath))node.image={...node.image,...supplementalImage(supplementalCoverByPath.get(imagePath),i)};
      if(card.albums.length){
        const citations=Array.isArray(node.citation)?node.citation:node.citation?[node.citation]:[];
        node.citation=[...citations,...card.albums.map(url=>{
