@@ -3721,15 +3721,15 @@
         "generalAuthority"
       ],
       "provenance": [
-        "The indexed EPA/OSZK PDF search result for Hivatásunk 2021/3-4 returns page 26 content and explicitly shows 'A regény szerzőnője, Nagy Mónika — Fotó: Bánhalmi Norbert'.",
-        "Direct PDF retrieval returned a temporary 502 during the verification pass, so the page image/body could not be independently rendered in this pass."
+        "The official 2021 Hivatásunk double-issue PDF names Norbert Bánhalmi as the photographer of author Nagy Mónika on printed page 26, which is PDF page 29.",
+        "The issue requires editorial and publisher consent for reproduction. The reference links to the original page rather than reprinting the photograph or an excerpt."
       ],
       "sourceStrength": "high",
       "guardrail": "Photo-credit evidence only. It proves credited portrait authorship in this publication, not a continuing MESZK/Hivatásunk client relationship, healthcare expertise, endorsement or institutional partnership.",
       "directVerification": {
-        "checkedAt": "2026-09-28",
-        "method": "current publisher PDF text/body inspection",
-        "result": "explicit Bánhalmi Norbert photography credit present in current accessible PDF"
+        "checkedAt": "2026-12-21",
+        "method": "official publisher PDF text with printed/PDF page mapping",
+        "result": "Explicit photo credit on printed page 26 (PDF page 29); no image reproduced."
       },
       "evidenceSummary": "Current official Hivatásunk/MESZK PDF explicitly credits Bánhalmi Norbert for the portrait of author Nagy Mónika in the 2021/3-4 issue."
     },

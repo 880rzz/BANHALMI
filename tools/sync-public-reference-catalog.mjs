@@ -78,6 +78,15 @@ function credit(x){
 // Dates explicitly established in the linked publisher metadata or the
 // event programme. Never substitute a crawl/verification date for either.
 const reviewedDates = [
+ ['nlc.hu/foto/20150306/a-no-otven-arnyalata-foto/','2015-03-06','publication'],
+ ['maszol.ro/kulfold/A-magyar-autonomia-eselye','2023-01-22','publication'],
+ ['vehir.hu/cikk/76376-','2024-12-02','publication'],
+ ['volksgruppen.orf.at/magyarok/stories/3327245/','2025-10-25','publication'],
+ ['tixa.hu/mituzensz_akepeiddel_workshop_','2017-10-28','event'],
+ ['milcclub.com/post/%C3%BAton-a-f%C3%B6ld-','2020-12-12','publication'],
+ ['w.roadster.hu/culture/indul-az-ev-legfontosabb-podcastje-','2026-02-10','publication'],
+ ['tripont.hu/rgb-fotozas-az-uj-trend','2023-08-28','publication'],
+ ['mandiner.hu/kultura/2016/10/mismas-gyorgy-1956-usa-corvin-koz','2016-10-30','publication'],
  ['danas.rs/vesti/ekonomija/lekcije-za-zapadni','2026-10-10','publication'],
  ['becsinaplo.at/post/becsi-magyar-latogatas-a-protokollon-tul','2026-05-24','publication'],
  ['forbes.n1info.rs/novac/izbori-su-promenili-srbiju','2026-11-04','publication'],
@@ -99,6 +108,7 @@ const reviewedDates = [
  ['fotosviadal.hu/fotosviadal-hetvege-2021/','2021-10-02','event'],
  ['volksgruppen.orf.at/magyarok/stories/3295966/','2025-03-06','publication'],
  ['viennafamilynetwork.com/5-minutes-with-katy-atzberger','2026-11-01','publication'],
+ ["blikk.hu/sztarvilag/hazai-sztarok/raba-timea-napjainkban-szepsegverseny/he2xs0b",'2024-03-07','publication'],
  ['fotoshow.hu/jelentkezes/?ee=3','2019-09-21','event'],
  ['milcclub.com/mostvagysoha','2020-07-24','event'],
  ['szamalk-szalezi.hu/hogyan-leszek-fotos/','2018-08-10','publication'],
@@ -632,7 +642,7 @@ function mediaModel(r,i,m){
   meta:'<p class="event-reference-meta">'+escape(mediumLabels[m.kind][i])+(dateline?' · '+dateline:'')+'</p>'+
    (m.credit?'<p class="event-reference-credit">'+escape(copy[i].photo)+': '+escape(m.credit)+'</p>':''),
   summary:'<p class="event-reference-story">'+escape(m.description[i])+'</p>',
-  details:event?storyDetails(i,event):'',primary:[externalMedia(localizedUrl,l.link),extras]};
+  details:event?storyDetails(i,event):'',primary:[externalMedia(timelineGroups.get(r.url)?.archiveMirrors?.[r.url]||localizedUrl,timelineGroups.get(r.url)?.archiveLabels?.[0]?.[i]||l.link),extras]};
 }
 // These are explicitly matched events or the same recorded publication, not
 // title similarity: similarly named 1956 commemorations remain separate.
@@ -654,6 +664,10 @@ for(const group of timelineGroupRows){
   throw Error('Invalid printed citation subgroup '+primary.url);
  if(group.relatedPages&&Object.entries(group.relatedPages).some(([u,p])=>!u.endsWith('.pdf')||!Number.isInteger(p)||p<1||!related.some(x=>x.url===u)))
   throw Error('Invalid related printed citation '+primary.url);
+ if(group.archiveMirrors&&Object.entries(group.archiveMirrors).some(([u,v])=>
+    ![primary,...related].some(x=>x.url===u)||!normalize(v)||
+    !/^https:\/\/web\.archive\.org\/web\/\d{14}\//.test(v)||v.replace(/^https:\/\/web\.archive\.org\/web\/\d{14}\//,'')!==u))
+  throw Error('Invalid matching Wayback capture '+primary.url);
  timelineGroups.set(primary.url,{...group,related});
 }
 for(const key of timelineGroups.keys())if(groupedSources.has(key))throw Error('Nested timeline groups: '+key);
@@ -783,7 +797,7 @@ function applyRelatedAppearances(model,r,i){
   const sourceDateLabel=mediaEntry(src)?.dateKind==='upload'?['Uploaded','Hochgeladen','Feltöltve'][i]:src.dateKind==='event'?labels[i].eventDate:labels[i].publicDate;
   const illustratedSource=group.illustrated?.includes(src.url)?renderStory(src,i):'';
   const printedPage=group.printedPage||group.relatedPages?.[src.url];
-  const target=printedPage?src.url+'#page='+printedPage:src.url;
+  const target=printedPage?src.url+'#page='+printedPage:group.archiveMirrors?.[src.url]||src.url;
   const linkLabel=group.archiveLabels?.[index+1]?.[i]||group.sourceLabels?.[src.url]?.[i]||title+' · '+lookup(src.url);
   detail.push('<li>'+externalMedia(target,linkLabel)+(src.date?' <span class="reference-source-date">'+escape(sourceDateLabel)+': <time datetime="'+src.date+'">'+escape(localeDate(src.date,languages[i]))+'</time></span>':'')+illustratedSource+'</li>');
  }
@@ -1124,7 +1138,7 @@ function recordModel(r,i){
  const printed=timelineGroups.get(r.url);
  const galleryCaption=printed?.archiveLabels?.[0]?.[i]||archiveOwner?.primaryLabels?.[i]||(curatedAlb.has(identity(r.url))?l.gallery:l.link);
  const languagePrimary=printed?.printedPage?r.url+'#page='+printed.printedPage:r.url===newArchiveCase.url?archiveOwner?.links.slice(1)[i]?.url:null;
- const originalSource=externalMedia(languagePrimary||r.url,galleryCaption);
+ const originalSource=externalMedia(languagePrimary||printed?.archiveMirrors?.[r.url]||r.url,galleryCaption);
  const linkedAlbumSlug=r.url.includes('7534142063668326401')?'amcham-retail-battleground':r.url.includes('7440776079557939200')?'amcham-power-of-art':r.url.includes('7511696380088700929')||r.url.includes('report.at/markt/amerikanische-handelskammer-start-von-talente-programm')?'amcham-empowerus-launch':'';
  const linkedAlbum=featured.find(x=>x.slug===linkedAlbumSlug);
  const verifiedRelated=linkedAlbum?.cover?.albumCover?{image:linkedAlbum.cover.url,photoUrl:linkedAlbum.cover.source,width:linkedAlbum.cover.width,height:linkedAlbum.cover.height,credit:linkedAlbum.cover.credit}:null;
