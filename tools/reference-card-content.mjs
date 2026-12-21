@@ -8,6 +8,14 @@ export const referenceSourceLabel=['Appearances and sources','Veröffentlichunge
 const localeOf=label=>Math.max(0,referenceSourceLabel.indexOf(label));
 const personProfiles=JSON.parse(fs.readFileSync(new URL('../data/reference-person-profiles.json',import.meta.url),'utf8'));
 const personLang=['en','de','hu'];
+const portraitProfiles=new Map(JSON.parse(fs.readFileSync(new URL('../data/reference-individual-portrait-profiles.json',import.meta.url),'utf8')).map(row=>{
+ if(!/^[a-z0-9-]+$/.test(row.id)||row.names.length!==3||row.bio.length!==3||
+  row.bio.some((x,i)=>x.split(row.names[i]).length!==2||x.length>450)||
+  [...(row.localizedUrls||[]),row.primary.url,...row.sources.map(x=>x.url)].some(u=>new URL(u).protocol!=='https:'))
+  throw Error('Invalid standalone portrait profile: '+row.id);
+ return [row.id,row];
+}));
+
 const personArrow='&#8239;<svg class="reference-person-arrow" aria-hidden="true" focusable="false" width=".65em" height=".65em" viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const nameRegExp=s=>s.replace(/[.*+?^\$\{\}()|[\]\\]/g,'\\$&');
 function visiblePeople(fragment,scope,i,seen){
@@ -67,7 +75,7 @@ export function referencePublicationLine(name,url,i){
  const host=url?sourceName(url,i):'';
  const label=['Publication','Veröffentlichung','Megjelenés'][i];
  const values=[name,host&&(!name||name.toLocaleLowerCase().replace(/^www\./,'')!==host.toLocaleLowerCase().replace(/^www\./,''))?host:''].filter(Boolean);
- return values.length?'<div class="reference-publication-credit"><strong>'+escape(label)+':</strong> '+values.map(escape).join(' · ')+'</div>':'';
+ return values.length?'<div class="reference-publication-credit">'+escape(label)+': '+values.map((value,n)=>n?escape(value):'<strong>'+escape(value)+'</strong>').join(' · ')+'</div>':'';
 }
 function nameLinks(html,i){
  return html.replace(anchorPattern,(a,attrs,label)=>{
@@ -76,7 +84,8 @@ function nameLinks(html,i){
   const name=sourceName(href,i), plain=label.replace(/<[^>]+>/g,'').trim();
   const alreadyNamed=plain.toLocaleLowerCase().includes(name.toLocaleLowerCase()) ||
     (name==='Wikipedia'&&/wikip.{1,2}dia/i.test(plain));
-  return '<a'+attrs+' data-reference-source-name>'+label+
+  const text=/\bdata-reference-primary\b/.test(attrs)&&!/<strong\b/i.test(label)?'<strong>'+label+'</strong>':label;
+  return '<a'+attrs+' data-reference-source-name>'+text+
     (alreadyNamed?'':' <span class="reference-source-name">('+escape(name)+')</span>')+'</a>';
  });
 }
@@ -119,7 +128,16 @@ export function renderReferenceCard({
  const visual=focal.visual;
  demoted.push(...figures.slice(subordinate?0:1).map(f=>f[0]));
  const scope=new Set([...personScope,...(attributes+' '+from([details,aliases])).matchAll(/(?:id|data-project-story)="([^"]+)"/g)].map(x=>typeof x==='string'?x:x[1]));
- const seenPeople=new Set();
+ const fieldIds=[...attributes.matchAll(/(?:^|\s)id="([^"]+)"/g)].map(x=>x[1]);
+ const portraitProfile=fieldIds.map(id=>portraitProfiles.get(id)).find(Boolean);
+ const seenPeople=new Set(portraitProfile?personProfiles.filter(p=>[p.name,...p.aliases].some(n=>portraitProfile.names.includes(n))).map(p=>p.name):[]);
+ const subjectInfo=portraitProfile?(()=>{
+  const name=portraitProfile.names[i], [before,after]=portraitProfile.bio[i].split(name);
+  const title='<strong><a data-reference-person class="editorial-inline-link" href="'+escape(portraitProfile.localizedUrls?.[i]||portraitProfile.primary.url)+'" rel="noopener noreferrer" target="_blank" aria-label="'+
+   escape(name+' · '+portraitProfile.primary.labels[i])+'">'+escape(name.replaceAll(' ',' '))+personArrow+'</a></strong>';
+  return '<p class="event-reference-story reference-portrait-biography" data-individual-portrait-biography="'+escape(portraitProfile.id)+'">'+escape(before)+title+escape(after)+'</p>';
+ })():'';
+ const personEvidence=portraitProfile?.sources.map(row=>'<a href="'+escape(row.url)+'" target="_blank" rel="noopener noreferrer">'+escape(row.labels[i])+'</a>')||[];
  const read=x=>readableUnits(visiblePeople(from([x]),scope,i,seenPeople),i);
  // Place the original attribution by the publication metadata, after the visible heading.
  const plain=text=>text.replace(/<[^>]+>/g,'').trim().normalize('NFC');
@@ -128,11 +146,13 @@ export function renderReferenceCard({
   const credited=plain(text).split(/:\s*/).slice(1).join(': ').trim();
   return credited&&coverCredit.includes(credited)?'':row;
  });
- const metaCopy=local(readableUnits(leadingMeta+focal.credit,i)), summaryCopy=local(read(summary)), detailCopy=local(read(flattenDisclosures(from([details]))));
+ // The first dated fact is the card's chronology cue, not every evidence date.
+ const boldDate=html=>html.replace(/(<time\b[^>]*>)([^<]+)(<\/time>)/i,'$1<strong>$2</strong>$3');
+ const metaCopy=local(boldDate(readableUnits(leadingMeta,i))+readableUnits(focal.credit,i)), summaryCopy=local(read([summary,subjectInfo])), detailCopy=local(read(flattenDisclosures(from([details]))));
  if(subordinate&&onNarrative&&(summaryCopy||detailCopy))onNarrative(title,summaryCopy+detailCopy);
  const nameTitle=linkTitlePeople?read(title):readableUnits('>'+title+'<',i).slice(1,-1);
  const primaryLinks=from([primary]).replace(/<a\b/,'<a data-reference-primary');
- const linkList=from([primaryLinks,refs]);
+ const linkList=from([primaryLinks,refs,personEvidence]);
  const controls=flattenDisclosures(sourcesWithoutExtraImages(from([sources,demoted]),i));
  const evidence=readableUnits(nameLinks((linkList?'<div class="event-reference-sources reference-card-source-links">'+linkList+'</div>':'')+controls,i),i);
  const artAttrs=attributes?' '+attributes:'';

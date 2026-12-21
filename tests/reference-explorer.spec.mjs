@@ -9,12 +9,12 @@ test.beforeEach(async({page,baseURL})=>{
 });
 
 const pages = [
-  ['/event-references/', '/event-photography/', 'Event photography references'],
-  ['/de-at/eventreferenzen/', '/de-at/eventfotografie/', 'Referenzen zur Eventfotografie'],
-  ['/hu/rendezvenyreferenciak/', '/hu/rendezvenyfotozas/', 'Rendezvényfotózási referenciák'],
+  ['/event-references/', '/event-photography/'],
+  ['/de-at/eventreferenzen/', '/de-at/eventfotografie/'],
+  ['/hu/rendezvenyreferenciak/', '/hu/rendezvenyfotozas/'],
 ];
 
-for (const [route, service, eventLink] of pages) {
+for (const [route, service] of pages) {
   for (const width of [390, 768, 1440]) {
     test(`one chronological reference list, frameless years and separate sources: ${route} @ ${width}`, async ({page}) => {
       await page.setViewportSize({width,height:900});
@@ -132,15 +132,14 @@ for (const [route, service, eventLink] of pages) {
       await expect(scope).not.toContainText('·');
       const heroGeometry=await hero.evaluate(el=>{
         const title=el.querySelector('h1'), lead=el.querySelector('.lead');
-        return [title.getBoundingClientRect().left,lead.getBoundingClientRect().left,
-          Number.parseFloat(getComputedStyle(title,'::before').insetInlineStart),
-          Number.parseFloat(getComputedStyle(lead,'::before').insetInlineStart),
-          Number.parseFloat(getComputedStyle(title).paddingInlineStart)];
+        const rule=getComputedStyle(title,'::before'), style=getComputedStyle(title);
+        const titleX=title.getBoundingClientRect().left+parseFloat(style.paddingLeft)+parseFloat(style.borderLeftWidth);
+        return {titleX,leadX:lead.getBoundingClientRect().left,ruleX:titleX+parseFloat(rule.marginLeft),
+          height:parseFloat(rule.blockSize),position:rule.position,display:rule.display};
       });
-      expect(Math.abs(heroGeometry[0]+heroGeometry[2]-heroGeometry[1])).toBeLessThan(1);
-      expect(heroGeometry[0]).toBeGreaterThan(heroGeometry[1]);
-      expect(heroGeometry[2]).toBeLessThan(0);
-      expect(heroGeometry.slice(3)).toEqual([0,0]);
+      expect(Math.abs(heroGeometry.titleX-heroGeometry.leadX)).toBeLessThan(1);
+      expect(Math.abs(heroGeometry.ruleX-heroGeometry.leadX)).toBeLessThan(1);
+      expect(heroGeometry).toMatchObject({height:1,position:'static',display:'block'});
       const row=page.locator('.reference-work-list > li').filter({has:page.locator('img[src$="/culture-gallery-baka.webp"]')});
       await expect(row).toHaveCount(1);
       const palette=await row.evaluate(el=>{
@@ -150,7 +149,7 @@ for (const [route, service, eventLink] of pages) {
         const bg=luminance(navy?[32,58,85]:[240,243,246]);
         const title=el.querySelector('.reference-card-title'), meta=el.querySelector('.event-reference-meta');
         return {ratios:['.event-reference-story','.event-reference-meta','.reference-image-credit','.reference-card-title'].map(sel=>{const fg=luminance(color(sel));return (Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05)}),
-          rail:title.getBoundingClientRect().left+Number.parseFloat(getComputedStyle(title,'::before').insetInlineStart),
+          rail:title.getBoundingClientRect().left+parseFloat(getComputedStyle(title).paddingLeft)+parseFloat(getComputedStyle(title).borderLeftWidth)+parseFloat(getComputedStyle(title,'::before').marginLeft),
           text:meta.getBoundingClientRect().left};
       });
       expect(Math.min(...palette.ratios)).toBeGreaterThan(4.5);
@@ -164,8 +163,10 @@ for (const [route, service, eventLink] of pages) {
         const text=content.querySelector(':scope > [data-reference-slot="meta"] .event-reference-meta')||
           content.querySelector(':scope > [data-reference-slot="summary"]')||content;
         const rule=getComputedStyle(title,'::before');
-        return {rail:title.getBoundingClientRect().left+parseFloat(rule.insetInlineStart),text:text.getBoundingClientRect().left,
-          indent:parseFloat(getComputedStyle(title).paddingInlineStart), width:parseFloat(rule.width)};
+        const css=getComputedStyle(title);
+        const titleX=title.getBoundingClientRect().left+parseFloat(css.paddingLeft)+parseFloat(css.borderLeftWidth);
+        return {rail:titleX+parseFloat(rule.marginLeft),titleX,text:text.getBoundingClientRect().left,
+          height:parseFloat(rule.blockSize),width:parseFloat(rule.inlineSize),position:rule.position};
       });
       const project=page.locator('#project-ebredes');
       await expect(project).toBeVisible();
@@ -176,7 +177,9 @@ for (const [route, service, eventLink] of pages) {
         await expect(row).toBeVisible();
         const actual=await inspectRail(row);
         expect(Math.abs(actual.rail-actual.text)).toBeLessThan(1);
-        expect(actual.indent).toBeGreaterThan(actual.width);
+        expect(Math.abs(actual.titleX-actual.text)).toBeLessThan(1);
+        expect(actual).toMatchObject({height:1,position:'static'});
+        expect(actual.width).toBeGreaterThan(1);
       }
       const extras=project.locator('.project-appearance-list');
       await expect(extras.locator('img')).toHaveCount(0);
@@ -318,12 +321,13 @@ for (const [route, service, eventLink] of pages) {
       const rail=await page.locator('.event-reference-site-hero').evaluate(el=>{
         const title=el.querySelector('h1'), lead=el.querySelector('.lead'), eyebrow=el.querySelector('.eyebrow');
         const css=getComputedStyle(title), marker=getComputedStyle(title,'::before');
-        return [title.getBoundingClientRect().left+parseFloat(marker.insetInlineStart)-lead.getBoundingClientRect().left,
+        return [title.getBoundingClientRect().left+parseFloat(css.paddingLeft)+parseFloat(css.borderLeftWidth)+parseFloat(marker.marginLeft)-lead.getBoundingClientRect().left,
           eyebrow.getBoundingClientRect().left-lead.getBoundingClientRect().left,marker.position,
-          parseFloat(css.paddingInlineStart)+parseFloat(css.borderInlineStartWidth),parseFloat(marker.insetInlineStart)];
+          parseFloat(css.paddingInlineStart)+parseFloat(css.borderInlineStartWidth),parseFloat(marker.blockSize)];
       });
-      expect(rail.slice(0,4)).toEqual([0,0,'absolute',0]);
-      expect(rail[4]).toBeLessThan(0);
+      expect(Math.abs(rail[0])).toBeLessThan(1);
+      expect(Math.abs(rail[1])).toBeLessThan(1);
+      expect(rail.slice(2)).toEqual(['static',0,1]);
       expect(geometry[1]).toBeGreaterThanOrEqual(14);
       expect(geometry[2]).toBe(width);
     }
@@ -351,7 +355,8 @@ for (const [route, service, eventLink] of pages) {
     await expect(golin.locator('a[href*="7539696963684896768"]')).toHaveCount(1);
     await expect(golin.locator('a[href*="72177720337426265"]')).toHaveCount(1);
     await expect(golin.locator('a[href*="55715853713"]')).toHaveCount(1);
-    await expect(golin.locator('a:not([data-reference-person])')).toHaveCount(3);
+    await expect(golin.locator('a:not([data-reference-person])')).toHaveCount(4);
+    await expect(golin.locator('a[href*="7539722447365808128"]')).toHaveCount(1);
     await expect(golin.locator('a[href*="newsroom.ketchum.at"]')).toHaveCount(0);
     await expect(golin.locator('.event-reference-people')).toContainText('Saskia Wallner');
     await expect(catalog.locator('a[href*="www.wko.at/employee/19183"]:not([data-reference-person]),a[href*="webster.ac.at/blog/2026/lecture-series-media-cultural-governance"]:not([data-reference-person])')).toHaveCount(0);
@@ -465,8 +470,12 @@ for (const [route, service, eventLink] of pages) {
   });
   test(`event service links to the unified archive: ${service}`,async({page})=>{
     await page.goto(service);
-    await page.getByRole('link',{name:eventLink,exact:true}).click();
-    await expect(page).toHaveURL(url=>url.pathname===route&&url.hash==='#event-references');
+    const link=page.locator('main .service-archive-link a');
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAttribute('href',route);
+    await expect(link).toBeVisible();
+    await link.click();
+    await expect(page).toHaveURL(url=>url.pathname===route&&!url.hash);
     await expect(page.locator('#public-reference-2026')).toHaveAttribute('open','');
   });
 }

@@ -1,0 +1,261 @@
+[
+  {
+    "id": "gauder",
+    "bio": [
+      "Milán Gauder is an economist and payments specialist. He held leadership roles at Mastercard from 2005 to 2022, finishing as Global Executive Vice President for Global Acceptance, and became chair of the board of the foundation that maintains Corvinus University of Budapest in September 2026.",
+      "Milán Gauder ist Ökonom und Experte für Zahlungstechnologien. Von 2005 bis 2022 hatte er Führungspositionen bei Mastercard inne, zuletzt als Global Executive Vice President für den Bereich Global Acceptance; im September 2026 übernahm er den Vorsitz im Kuratorium der Trägerstiftung der Corvinus-Universität Budapest.",
+      "Gauder Milán közgazdász és fizetési technológiai szakember, 2005 és 2022 között a Mastercardnál töltött be vezetői pozíciókat, végül a globális kártyaelfogadásért felelős ügyvezető alelnökként. 2026 szeptemberében a Budapesti Corvinus Egyetemet fenntartó alapítvány kuratóriumának elnöke lett."
+    ],
+    "interviews": [
+      {
+        "url": "https://www.uni-corvinus.hu/post/hir/milan-gauder-we-wont-agree-on-everything-and-there-wont-be-money-for-everything-but-we-will-still-create-a-better-world/?lang=en",
+        "labels": [
+          "Corvinus · Interview in English",
+          "Corvinus · Interview auf Englisch",
+          "Corvinus · angol interjú"
+        ]
+      },
+      {
+        "url": "https://www.uni-corvinus.hu/post/hir/nem-fogunk-mindenben-egyeterteni-es-nem-lesz-mindenre-penz-de-akkor-is-egy-jobb-vilagot-teremtunk-interju-gauder-milannal/",
+        "labels": [
+          "Corvinus · Interview in Hungarian",
+          "Corvinus · Interview auf Ungarisch",
+          "Corvinus · interjú Gauder Milánnal"
+        ]
+      }
+    ],
+    "localeInterview": [
+      0,
+      0,
+      1
+    ],
+    "sources": [
+      {
+        "url": "https://www.uni-corvinus.hu/main-page/about-the-university/maecenas-universitatis-corvini-foundation/foundation-leadership/board-of-trustees/?lang=en",
+        "labels": [
+          "Corvinus · Board of Trustees",
+          "Corvinus · Kuratorium",
+          "Corvinus · a kuratórium tagjai"
+        ]
+      }
+    ],
+    "name": [
+      "Milán Gauder",
+      "Milán Gauder",
+      "Gauder Milán"
+    ]
+  },
+  {
+    "id": "deak",
+    "bio": [
+      "Ernő Deák is a historian and former researcher at the Austrian Academy of Sciences. He began editing Bécsi Napló in 1985 and chaired the federation of Hungarian associations and organisations in Austria from 1991 to 2014.",
+      "Ernő Deák ist Historiker und ehemaliger Mitarbeiter der Österreichischen Akademie der Wissenschaften. Ab 1985 war er Redakteur des Wiener Diariums (Bécsi Napló); von 1991 bis 2014 war er Vorsitzender des Zentralverbands Ungarischer Vereine und Organisationen in Österreich.",
+      "Deák Ernő történész, az Osztrák Tudományos Akadémia egykori munkatársa 1985-től szerkesztette a Bécsi Naplót. 1991 és 2014 között az ausztriai magyar egyesületek és szervezetek Központi Szövetségének elnöke volt."
+    ],
+    "interviews": [
+      {
+        "url": "https://olvasat.hu/szamomra-kovetelmenyszeru-a-magyar-nyelv-apolasa-szoban-es-irasban/",
+        "labels": [
+          "Olvasat · Career interview in Hungarian",
+          "Olvasat · Lebensweg-Interview auf Ungarisch",
+          "Olvasat · életútinterjú Deák Ernővel"
+        ]
+      }
+    ],
+    "localeInterview": [
+      0,
+      0,
+      0
+    ],
+    "sources": [
+      {
+        "url": "https://magyarnaplo.hu/szerzok/deak-erno",
+        "labels": [
+          "Magyar Napló · Author profile",
+          "Magyar Napló · Autorenporträt",
+          "Magyar Napló · szerzői életrajz"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fellegi",
+    "bio": [
+      "Ádám Fellegi is a Liszt Ferenc Prize-winning pianist who was a permanent soloist with Hungary’s National Philharmonia from 1970 to 1990. Since the 1990s, he has brought classical music closer to listeners through intimate home concerts in Budapest.",
+      "Ádám Fellegi ist ein mit dem Franz-Liszt-Preis ausgezeichneter Pianist und war von 1970 bis 1990 ständiger Solist der ungarischen Nationalphilharmonie. Seit den 1990er-Jahren vermittelt er klassische Musik bei Wohnungskonzerten in Budapest.",
+      "Fellegi Ádám Liszt Ferenc-díjas zongoraművész, 1970 és 1990 között az Országos Filharmónia állandó szólistája volt. Az 1990-es évektől budapesti lakáskoncertjein a művekről is mesél a közönségnek."
+    ],
+    "interviews": [
+      {
+        "url": "https://novekedes.hu/interju/egyedulallo-koncert-zongoraval-sutemennyel",
+        "labels": [
+          "Növekedés.hu · Interview about the home concerts in Hungarian",
+          "Növekedés.hu · Interview über die Wohnungskonzerte auf Ungarisch",
+          "Növekedés.hu · interjú a lakáskoncertekről"
+        ]
+      },
+      {
+        "url": "https://podcasts.apple.com/at/podcast/vend%C3%A9g%C3%BCnk-fellegi-%C3%A1d%C3%A1m/id1643895438?i=1000797133690",
+        "labels": [
+          "ORF Radio Burgenland · Long-form audio interview in Hungarian",
+          "ORF Radio Burgenland · ausführliches Gespräch auf Ungarisch",
+          "ORF Radio Burgenland · hosszú beszélgetés Fellegi Ádámmal"
+        ]
+      }
+    ],
+    "localeInterview": [
+      1,
+      1,
+      1
+    ],
+    "sources": [
+      {
+        "url": "https://info.bmc.hu/en/musicians/1226-fellegi-adam",
+        "labels": [
+          "Budapest Music Center · Artist profile",
+          "Budapest Music Center · Künstlerporträt",
+          "Budapest Music Center · művészéletrajz"
+        ]
+      },
+      {
+        "url": "https://www.fellegiadam.hu/rolam",
+        "labels": [
+          "Ádám Fellegi · Autobiography",
+          "Ádám Fellegi · Autobiografie",
+          "Fellegi Ádám · önéletrajz"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "peter-bence",
+    "bio": [
+      "Péter Bence is a Hungarian pianist and composer. He studied piano and film scoring at Berklee College of Music in Boston and gained international attention in 2015 with his piano arrangement of Michael Jackson’s ‘Bad’.",
+      "Péter Bence ist ein ungarischer Pianist und Komponist. Er studierte Klavier und Filmmusikkomposition am Berklee College of Music in Boston und wurde 2015 mit seinem Klavierarrangement von Michael Jacksons »Bad« international bekannt.",
+      "Péter Bence magyar zongoraművész és zeneszerző. A bostoni Berklee College of Musicon zongorát és filmzeneszerzést tanult; 2015-ben Michael Jackson „Bad” című dalának zongoraátirata hozott számára szélesebb nemzetközi figyelmet."
+    ],
+    "interviews": [
+      {
+        "url": "https://www.steinway.com/soundboard/soundboard-peter-bence",
+        "labels": [
+          "Steinway Soundboard · Interview in English",
+          "Steinway Soundboard · Interview auf Englisch",
+          "Steinway Soundboard · angol nyelvű interjú"
+        ]
+      },
+      {
+        "url": "https://kortarsonline.hu/aktual/peter-bence.html",
+        "labels": [
+          "Kortárs Online · Interview in Hungarian",
+          "Kortárs Online · Interview auf Ungarisch",
+          "Kortárs Online · interjú Péter Bencével"
+        ]
+      }
+    ],
+    "localeInterview": [
+      0,
+      0,
+      1
+    ],
+    "sources": [
+      {
+        "url": "https://www.steinway.com/news/press-releases/peter-bence-album-debuts-on-steinway-and-sons-record-label",
+        "labels": [
+          "Steinway · Biography and recording debut",
+          "Steinway · Biografie und Labeldebüt",
+          "Steinway · pályakép és lemezbemutató"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "azahriah",
+    "bio": [
+      "Azahriah (Attila Baukó) is a Hungarian singer and songwriter. He started making YouTube videos as Paul Street, began releasing music as Azahriah in 2019, and played three consecutive nights at Budapest’s Puskás Aréna in May 2024.",
+      "Azahriah (Attila Baukó) ist ein ungarischer Sänger und Songwriter. Er begann mit YouTube-Videos unter dem Namen Paul Street, veröffentlicht seit 2019 Musik als Azahriah und spielte im Mai 2024 an drei aufeinanderfolgenden Abenden in der Budapester Puskás Aréna.",
+      "Azahriah (Baukó Attila) magyar énekes és dalszerző. Paul Street néven kezdett videózni a YouTube-on, 2019-től jelentet meg dalokat Azahriah néven, és 2024 májusában három egymást követő este koncertezett a budapesti Puskás Arénában."
+    ],
+    "interviews": [
+      {
+        "url": "https://www.youtube.com/watch?v=-PZ3x-6qN-8",
+        "labels": [
+          "Friderikusz Podcast · Long-form interview in Hungarian",
+          "Friderikusz Podcast · ausführliches Interview auf Ungarisch",
+          "Friderikusz Podcast · mélyinterjú Azahriah-val"
+        ]
+      },
+      {
+        "url": "https://telex.hu/podcast/2023/05/11/after-podcast-azahriah-interju",
+        "labels": [
+          "Telex After · Interview in Hungarian",
+          "Telex After · Interview auf Ungarisch",
+          "Telex After · interjú Azahriah-val"
+        ]
+      }
+    ],
+    "localeInterview": [
+      0,
+      0,
+      0
+    ],
+    "sources": [
+      {
+        "url": "https://azahriah.jegy.hu/program/azahriah-153103",
+        "labels": [
+          "Jegy.hu · Puskás Aréna concerts",
+          "Jegy.hu · Konzerte in der Puskás Aréna",
+          "Jegy.hu · a Puskás Aréna koncertjei"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magyar",
+    "bio": [
+      "Péter Magyar is a Hungarian lawyer and politician. He served in the European Parliament from 2024 to 2026; after his party, TISZA, won 141 seats in the April 2026 election, Hungary’s National Assembly elected him prime minister on 9 May 2026.",
+      "Péter Magyar ist ungarischer Jurist und Politiker. Von 2024 bis 2026 gehörte er dem Europäischen Parlament an. Nachdem seine Partei TISZA bei der Wahl im April 2026 141 Mandate gewonnen hatte, wählte ihn die ungarische Nationalversammlung am 9. Mai 2026 zum Ministerpräsidenten.",
+      "Magyar Péter magyar jogász és politikus. 2024-től 2026-ig európai parlamenti képviselő volt. A TISZA 2026 áprilisában 141 országgyűlési mandátumot szerzett, majd május 9-én az Országgyűlés Magyar Pétert miniszterelnökké választotta."
+    ],
+    "interviews": [
+      {
+        "url": "https://www.youtube.com/watch?v=8cJulnczg2E",
+        "labels": [
+          "Partizán · Long-form interview in Hungarian",
+          "Partizán · ausführliches Interview auf Ungarisch",
+          "Partizán · Magyar Péter első nagyinterjúja"
+        ]
+      }
+    ],
+    "localeInterview": [
+      0,
+      0,
+      0
+    ],
+    "sources": [
+      {
+        "url": "https://www.europarl.europa.eu/meps/en/256868/PETER_MAGYAR/history/10",
+        "labels": [
+          "European Parliament · Term in office",
+          "Europäisches Parlament · Mandat",
+          "Európai Parlament · képviselői mandátum"
+        ]
+      },
+      {
+        "url": "https://vtr.valasztas.hu/ogy2026/orszaggyules-osszetetele",
+        "labels": [
+          "National Election Office · Official results",
+          "Nationales Wahlbüro · Amtliches Ergebnis",
+          "Nemzeti Választási Iroda · hivatalos eredmény"
+        ]
+      },
+      {
+        "url": "https://njt.jog.gov.hu/jogszabaly/2026-18-30-41",
+        "labels": [
+          "National Assembly · Appointment vote",
+          "Nationalversammlung · Wahl zum Ministerpräsidenten",
+          "Országgyűlés · a miniszterelnök megválasztása"
+        ]
+      }
+    ]
+  }
+]

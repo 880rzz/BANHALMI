@@ -633,9 +633,43 @@ const emphasisByReference=new Map([
   ['Szilágyiné Bátorfi Edit','2026. december 3-']
  ]]
 ]);
+const storyFocus={
+ 'baka-vienna-community-reception-2026':['the Hungarian community','der ungarischen Gemeinschaft','az ausztriai magyar közösség'],
+ 'peter-magyar-official-vienna-visit-2026':['official visit to Vienna','offiziellen Wien-Besuchs','hivatalos bécsi látogatása'],
+ 'published-hungarian-school-centenary':['its centenary','hundertjähriges Bestehen','százéves jubileuma'],
+ 'published-amcham-empowerus-launch':['EmpowerUs mentoring programme','EmpowerUs-Mentoringprogramms','EmpowerUs mentorprogram'],
+ 'linkedin-amcham-austria-retail-battleground-20261127':['Black Friday, discounting and online retail','Black Friday, Preisdruck und Onlinehandel','Black Fridayről, az árversenyről és az online kereskedelemről'],
+ 'published-golin-ketchum-christmas-2026':['Vienna year-end party','Jahresabschluss 2026','bécsi évzárója'],
+ 'published-selectusa-investors-luncheon':['transatlantic investor luncheon','Transatlantisches Investoren-Mittagessen','Transzatlanti befektetői ebéd'],
+ 'published-destination-usa-vienna':['U.S. investment symposium','US-Investitionssymposium','amerikai befektetési szimpózium'],
+ 'military-sports-awards-2026':['Military Sports Championships awards','ungarischen Militärsportmeisterschaften','Katonai Sportbajnokság díjátadója'],
+ ebredes:['2017 exhibition and photobook','Ausstellung und Fotobuch von 2017','2017-es kiállítás és fotókönyv'],
+ touch:['separate Vienna and Munich openings','eigenen Eröffnungen in Wien und München','külön bécsi és müncheni megnyitóval'],
+ euforia:['made at different events','unterschiedlichen Veranstaltungen','két külön eseményen készült'],
+ '72177720337673039':['50th birthday on stage','50. Geburtstag mit einem Konzert','ötvenedik születésnapját']
+};
+const projectStoryFocus={
+ ebredes:['a later reflection, not the date of an opening','ein späterer Rückblick, kein Eröffnungsdatum','későbbi visszatekintés, nem megnyitódátum'],
+ touch:['not used as the exhibition date','gilt nicht als Ausstellungstermin','nem tüntetjük fel kiállítási dátumként'],
+ euforia:['not a commission or political endorsement','keinen Auftrag und keine politische Unterstützung','nem megbízást vagy politikai támogatást'],
+ '72177720337673039':['The programme lists','Laut Programm','A műsor szerint']
+};
+function emphasizeText(s,terms=[]){
+ // Apply authored excerpts to plain copy only; a non-matching phrase leaves copy unchanged.
+ const spans=terms.filter(Boolean).map(phrase=>({phrase,at:s.indexOf(phrase)})).filter(x=>x.at>=0).sort((a,b)=>a.at-b.at);
+ let cursor=0,out='';
+ for(const {phrase,at} of spans){
+  if(at<cursor)continue;
+  out+=escape(s.slice(cursor,at))+'<strong>'+escape(phrase)+'</strong>';
+  cursor=at+phrase.length;
+ }
+ return out+escape(s.slice(cursor));
+}
 function emphasizeReference(s,r,i){
- const terms=emphasisByReference.get(identity(r.url))?.[i]||[];
- return terms.reduce((result,term)=>result.replace(escape(term),'<strong>'+escape(term)+'</strong>'),escape(s));
+ return emphasizeText(s,emphasisByReference.get(identity(r.url))?.[i]);
+}
+function focusStory(s,id,i,detail=false){
+ return emphasizeText(s,[(detail?projectStoryFocus:storyFocus)[id]?.[i]]);
 }
 function renderStory(r,i){
  const review=reviewByUrl.get(r.url);
@@ -819,12 +853,12 @@ function applyProjectStory(model,r,i){
    '<strong>Kami Witmer</strong>, <strong class="reference-person-role">stellvertretende Missionsleiterin der US-Botschaft in Wien</strong>, und <strong>Samuel R. Schubert</strong>, <strong class="reference-person-role">akademischer Leiter an der Webster Vienna</strong>, begrüßten die Gäste. <strong>Marco Porak</strong>, <strong class="reference-person-role">Präsident von AmCham Austria und Country General Manager von IBM Österreich</strong>, stellte das Programm vor. <strong>Michael Lackner</strong>, <strong class="reference-person-role">Geschäftsführer bei Dr. Sasse Facility Management</strong>, hielt die Keynote.',
    '<strong>Kami Witmer</strong>, <strong class="reference-person-role">az Egyesült Államok bécsi nagykövetségének misszióvezető-helyettese</strong> és <strong>Samuel R. Schubert</strong>, <strong class="reference-person-role">a Webster Vienna akadémiai vezetője</strong> köszöntötte a vendégeket. <strong>Marco Porak</strong>, <strong class="reference-person-role">az AmCham Austria elnöke és az IBM Austria országigazgatója</strong> ismertette a programot. <strong>Michael Lackner</strong>, <strong class="reference-person-role">a Dr. Sasse Facility Management ügyvezetője</strong> tartotta a nyitóelőadást.'
   ][i];
-  model.summary='<p class="event-reference-story">'+escape(intro)+'</p>';
+  model.summary='<p class="event-reference-story">'+focusStory(intro,story.id,i)+'</p>';
   model.publication=referencePublicationLine('REPORT',r.url,i);
   model.details=storyDetails(i,'<p class="event-reference-people">'+detail+'</p>',' id="story-'+escape(story.id)+'" data-project-story="'+escape(story.id)+'"');
   return;
  }
- if(!model.summary)model.summary='<p class="event-reference-story">'+escape(story.summary[i])+'</p>';
+ if(!model.summary)model.summary='<p class="event-reference-story">'+focusStory(story.summary[i],story.id,i)+'</p>';
  model.details=(model.details||'')+storyDetails(i,'<p>'+escape(story.detail[i])+'</p>',
   ' id="story-'+escape(story.id)+'" data-project-story="'+escape(story.id)+'"');
  model.primary=[...(model.primary||[]),...story.sources.map(x=>externalMedia(x.url,x.labels[i]))];
@@ -925,7 +959,7 @@ function firstPartyAlbumCard(r,i,entry){
   label:referenceSourceLabel[i],
   media:'<figure class="event-reference-story-figure"'+(excerpt?' data-source-text-excerpt':'')+'><img src="'+albumPhotoPath(entry.id)+'" width="'+image.width+'" height="'+image.height+'" alt="'+escape(excerpt?excerpt.labels[i]+' · '+title:title)+'" loading="lazy" decoding="async"></figure>',
   meta:'<p class="event-reference-meta">'+meta+'</p><p class="event-reference-credit">'+escape((excerpt?['Photographer credited in the album','Fotocredit im Originalalbum','Az album feltüntetett fotósa'][i]:copy[i].photo)+': '+(photo?.credit||excerpt.albumCredit))+'</p>',
-  summary:'<p class="event-reference-story">'+escape(entry.summaries[i])+'</p>',details:'<p>'+escape(entry.details[i])+'</p>',
+  summary:'<p class="event-reference-story">'+focusStory(entry.summaries[i],entry.id,i)+'</p>',details:'<p>'+focusStory(entry.details[i],entry.id,i,true)+'</p>',
   publication:referencePublicationLine('Flickr',r.url,i),
   primary:[externalMedia(r.url,flickrAlbumLabel[i]),...(photo?[externalMedia(image.isBasedOn,['Cover photograph · Flickr','Titelfoto · Flickr','Borítókép · Flickr'][i])]:[]),...(entry.programme?[externalMedia(entry.programme.url,entry.programme.labels[i])]:[])]};
 }
@@ -1157,11 +1191,11 @@ function renderProject(p,i,illustrated){
  };
  const cover=p.cover?'<figure class="project-cover"'+(p.id==='euforia'?' id="peter-magyar-portrait-sources" tabindex="-1"':'')+'><img src="'+escape(p.cover.path)+'" width="'+p.cover.width+'" height="'+p.cover.height+'" loading="lazy" decoding="async" alt="'+escape(p.cover.caption[i])+'"><figcaption>'+escape(p.cover.caption[i])+' · '+escape(p.cover.credit)+' · '+externalMedia(p.cover.source,['Image source','Bildquelle','Képforrás'][i])+(p.cover.license?' · <a href="'+escape(p.cover.license)+'" rel="license">CC BY-SA 4.0</a> · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'')+'</figcaption></figure>':'';
  const linkedEntries=p.sub.map(render).join('');
- const projectStory='<div class="project-story"><p>'+escape(p.story[i])+'</p>'+narratives.join('')+'</div>';
+ const projectStory='<div class="project-story"><p>'+focusStory(p.story[i],p.id,i,true)+'</p>'+narratives.join('')+'</div>';
  const dateLabel=p.primaryRecord?.date?'<p class="event-reference-meta">'+escape(['ART reference published','ART-Referenz veröffentlicht','Az ART-referencia megjelent'][i])+': <time datetime="'+p.primaryRecord.date+'">'+escape(localeDate(p.primaryRecord.date,languages[i]))+'</time></p>':'';
  const card=renderReferenceCard({variant:'project',classes:'reference-media-project grouped-reference-project',attributes:'id="project-'+p.id+'" tabindex="-1" aria-labelledby="project-title-'+p.id+'"',
   media:cover,title:escape(p.title[i]),titleId:'project-title-'+p.id,meta:dateLabel,personScope:[p.id],count:p.sub.length,
-  summary:'<p class="event-reference-story">'+escape(p.description[i])+'</p>',details:projectStory,publication:referencePublicationLine('BANHALMI ART',art,i),
+  summary:'<p class="event-reference-story">'+focusStory(p.description[i],p.id,i)+'</p>',details:projectStory,publication:referencePublicationLine('BANHALMI ART',art,i),
   primary:[externalMedia(art,l[0]),...p.sources.map(x=>externalMedia(x.url,x.labels[i])),...(firstPartyWorkAlbums.get(p.id)||[]).map(row=>externalMedia(row.url,flickrAlbumLabel[i]))],
   sources:'<ol class="project-appearance-list">'+linkedEntries+'</ol>',
   label:referenceSourceLabel[i]});
