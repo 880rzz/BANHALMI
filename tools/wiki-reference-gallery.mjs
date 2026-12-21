@@ -42,7 +42,7 @@ export function renderWikiPortraitIndex(i,escape){
  }).join('');
  return '<section class="section wiki-portrait-index" id="'+wikiId+'" aria-labelledby="wiki-portrait-title" tabindex="-1"><div class="container wrap"><h2 id="wiki-portrait-title">'+escape(wikiPortraitTitle[i])+'</h2>'+navigation()+'<ul>'+photos+'</ul>'+navigation()+'</div></section>';
 }
-export function renderWikiEntry(r,i,escape,dateText,{extra=null,captureDate='',subordinate=false,onNarrative}={}){
+export function renderWikiEntry(r,i,escape,dateText,{extra=null,captureDate='',subordinate=false,onNarrative,albumLinks=[]}={}){
  const L=labels[i], external=(u,t,attr)=>wikiExternal(escape,u,t,attr);
  const photoLicense=r.photoLicense===by?'CC BY 4.0':'CC BY-SA 4.0';
  const shown=r.id==='magyar'?[portraitPreview(r)]:r.captures;
@@ -57,7 +57,7 @@ export function renderWikiEntry(r,i,escape,dateText,{extra=null,captureDate='',s
  return renderReferenceCard({variant:'wiki',classes:'reference-media-project wiki-timeline-entry',attributes:'id="wikipedia-'+r.id+'"',
   media:[extra?.media||'',captures],subordinate,onNarrative,publication:referencePublicationLine('Wikipedia',shown[0]?.url,i),title:extra?.title||escape(r.name[i]+' · '+wikiTitle[i]),titleId:extra?.titleId,
   meta:[captureDate,time],summary:extra?.summary||'<p class="event-reference-story">'+escape(shown[0].label[i])+'</p>',label:referenceSourceLabel[i],
-  personScope:r.id==='magyar'?['March portrait and exact reuse']:[],primary:[...publicationLinks,external(r.source,'Wikimedia Commons'),external(r.source+'#filehistory',source)],
+  personScope:r.id==='magyar'?['March portrait and exact reuse']:[],primary:[...publicationLinks,...albumLinks,external(r.source,'Wikimedia Commons'),external(r.source+'#filehistory',source)],
   sources:[extra?.sources||'',sourcesIndex]});
 }
 export function wikiPublicationLinks(record,i){

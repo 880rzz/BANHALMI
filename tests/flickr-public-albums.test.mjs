@@ -1,0 +1,42 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {referenceLinkKey} from '../tools/reference-link-identity.mjs';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const records=read('data/flickr-public-album-references.json');
+const catalog=read('public-reference-catalog.json').itemListElement.map(x=>x.item);
+test('Public portfolio albums need no external publication and attachments do not create duplicate cards',()=>{
+ for(const r of records){
+  const href='https://www.flickr.com/photos/vipach/albums/'+r.id+'/';
+  const matches=catalog.filter(x=>x.url===href);
+  if(r.attachTo||r.wikiPortrait||r.attachProject) assert.equal(matches.length,0);
+  else {
+   assert.equal(matches.length,1);
+   assert.equal(matches[0].genre,'Portfolio archive');
+   if(r.photo){
+    assert.equal(matches[0].image.creditText,r.photo.credit);
+    assert.equal(matches[0].image.isBasedOn,'https://www.flickr.com/photos/vipach/'+r.photo.id+'/');
+   }else{
+    assert.equal(matches[0].image.isBasedOn,href);
+    assert.equal(matches[0].image.dateCreated,r.sourceExcerpt.capturedOn);
+    assert.ok(!matches[0].image.creditText);
+   }
+   assert.match(matches[0].image.contentUrl,new RegExp('flickr-album-'+r.id+'\\.webp$'));
+  }
+  for(const p of ['event-references','de-at/eventreferenzen','hu/rendezvenyreferenciak']){
+   const doc=fs.readFileSync(p+'/index.html','utf8');
+   assert.equal(doc.split('href="'+href+'"').length-1,1,p+' '+r.id);
+   assert.equal(doc.includes('id="flickr-public-'+r.id+'"'),!(r.attachTo||r.wikiPortrait||r.attachProject));
+  }
+ }
+});
+
+test('Every album in the verified public collection appears exactly once in each localized chronology',()=>{
+ const snapshot=read('data/flickr-public-collection-snapshot.json');
+ assert.equal(new Set(snapshot.albumIds).size,39);
+ for(const p of ['event-references','de-at/eventreferenzen','hu/rendezvenyreferenciak']){
+  const doc=fs.readFileSync(p+'/index.html','utf8').split('id="public-reference-catalog"')[1].split('</section>')[0];
+  const refs=[...doc.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(x=>referenceLinkKey(x[1]));
+  for(const id of snapshot.albumIds)assert.equal(refs.filter(key=>key==='flickr-album:'+id).length,1,p+' '+id);
+ }
+});

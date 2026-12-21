@@ -103,7 +103,8 @@
     "aliases": [],
     "url": "https://at.linkedin.com/in/saskia-wallner-a3599640",
     "projects": [
-      "published-golin-ketchum-christmas-2026"
+      "published-golin-ketchum-christmas-2026",
+      "flickr-public-72177720337623409"
     ]
   },
   {
@@ -289,7 +290,8 @@
     "aliases": [],
     "url": "https://b2b.wien.info/en/newsroom/media-library/photos-norbert-kettner-355272",
     "projects": [
-      "amcham-destination-vienna-song-contest"
+      "amcham-destination-vienna-song-contest",
+      "flickr-album:72177720333252402"
     ],
     "locales": {
       "de": "https://b2b.wien.info/de/newsroom/fotos-norbert-kettner-346256"
@@ -302,7 +304,8 @@
     ],
     "url": "https://viennaairport.com/jart/prj3/va/uploads/data-uploads/Vorstand_lebenslauf/Lebenslauf_julian_jaeger.pdf#page=1",
     "projects": [
-      "amcham-destination-vienna-song-contest"
+      "amcham-destination-vienna-song-contest",
+      "flickr-album:72177720333252402"
     ]
   },
   {
@@ -777,6 +780,32 @@
     "url": "https://hu.linkedin.com/in/szucs-adamimre",
     "projects": [
       "reference-album-72177720333284169"
+    ]
+  },
+  {
+    "name": "Seidler Andrea",
+    "aliases": [
+      "Andrea Seidler"
+    ],
+    "url": "https://geschichte.univie.ac.at/en/persons/andrea-seidler",
+    "projects": [
+      "flickr-public-72177720334376008"
+    ]
+  },
+  {
+    "name": "Bajka Kinga Csengele",
+    "aliases": [],
+    "url": "https://rolunk.at/kultura/fabula-babtabor-interju-bajka-kinga-csengelevel/",
+    "projects": [
+      "flickr-public-72177720334376008"
+    ]
+  },
+  {
+    "name": "Elisabeth Hoffberger-Pippan",
+    "aliases": [],
+    "url": "https://aies.at/aies/mitarbeiter/hoffberger-pippan.php",
+    "projects": [
+      "flickr-album:72177720336968123"
     ]
   }
 ]
