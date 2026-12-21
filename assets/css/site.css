@@ -10276,8 +10276,7 @@ html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths >
   line-height:1.26;
 }
 html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths > a > span{
-  font-size:.86em;
-  letter-spacing:.01em;
+  font-size:inherit;
   font-weight:500;
 }
 html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths > a > strong{
