@@ -70,23 +70,30 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
     const overlay=menuPage.locator('#bn-mega-menu');
     await overlay.waitFor({state:'attached'});
     await trigger.click();
-    const geometry=await overlay.evaluate(menu=>{
+    const wide=width>=960;
+    const geometry=await overlay.evaluate((menu,wide)=>{
       const display=(node)=>!!node?.getClientRects().length&&getComputedStyle(node).visibility!=='hidden'&&getComputedStyle(node).display!=='none';
       const rows=[...menu.querySelectorAll('.bn-mega-row')].filter(display);
       const root=rows.map(element=>element.getBoundingClientRect());
       const icons=rows.map(element=>getComputedStyle(element,'::before'));
       const portal=menu.getBoundingClientRect(), header=document.querySelector('.site-header').getBoundingClientRect();
+      const anchors=[...menu.querySelectorAll('.bn-mega-item > a')].filter(display).map(a=>a.getBoundingClientRect());
+      const columns=[...menu.querySelectorAll('.bn-mega-column')].map(col=>col.getBoundingClientRect());
+      const inside=r=>r.left>=portal.left-1&&r.right<=portal.right+1&&r.bottom<=portal.bottom+1;
       return {
         iconsFit:icons.length===6&&new Set(icons.map(icon=>icon.maskImage)).size===6&&icons.every(icon=>icon.content==='""'&&icon.width==='14px'&&icon.height==='14px'&&icon.backgroundColor==='rgb(227, 197, 82)'&&icon.pointerEvents==='none'),
-        allFit:root.length===6&&root.every((r,i)=>r.width>=43.5&&r.height>=43.5&&Math.abs(r.left-root[0].left)<=1&&r.bottom<=portal.bottom+1&&(!i||r.top>=root[i-1].bottom-1)),
-        viewport:Math.abs(portal.top-header.bottom)<=2&&(innerWidth>860||Math.abs(portal.bottom-innerHeight)<=1)&&menu.scrollWidth<=menu.clientWidth+1&&menu.scrollHeight<=menu.clientHeight+1,
+        allFit:root.length===6&&root.every((r,i)=>r.width>=43.5&&r.height>=43.5&&inside(r)&&(wide||Math.abs(r.left-root[0].left)<=1&&(!i||r.top>=root[i-1].bottom-1)))&&
+          (!wide||columns.length===4&&columns.every((r,i)=>r.width>=150&&inside(r)&&(!i||r.left>columns[i-1].right)&&Math.abs(r.top-columns[0].top)<=1)&&
+           anchors.length===22&&anchors.every(r=>r.height>=43.5&&inside(r))),
+        viewport:Math.abs(portal.top-header.bottom)<=2&&Math.abs(portal.bottom-innerHeight)<=1&&menu.scrollWidth<=menu.clientWidth+1&&menu.scrollHeight<=menu.clientHeight+1,
         launcherHidden:!display(document.querySelector('.banhalmi-contact-dock')),
+        consentClear:!wide||!display(document.querySelector('.cookie.show')),
         seal:display(menu.querySelector('.bn-mega-seal')),
         headerGap:root[0]?.top-header.bottom
       };
-    });
-    if(!geometry.iconsFit || !geometry.allFit || !geometry.viewport || !geometry.launcherHidden || !geometry.seal || geometry.headerGap<15 || await overlay.locator('[data-menu-group="contact"] > summary:visible').count()!==1)
-      failures.push(`${width}px ${pathname}: single-column collapsed menu, seal or overlay geometry failed`);
+    },wide);
+    if(!geometry.iconsFit || !geometry.allFit || !geometry.viewport || !geometry.launcherHidden || !geometry.consentClear || geometry.seal===wide || await overlay.locator('details[open]').count()!==(wide?6:0) || geometry.headerGap<15 || await overlay.locator('[data-menu-group="contact"] > summary:visible').count()!==1)
+      failures.push(`${width}px ${pathname}: ${wide?'wide expanded':'single-column collapsed'} menu, seal or overlay geometry failed`);
     const pricingRoutes={
         '/':['/requestaquote/','/monthly-photography/'],
         '/hu/':['/hu/ajanlatkeres/','/hu/havi-ceges-fotokeret/'],
@@ -97,12 +104,12 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
     const referenceLabels={'/':'References','/hu/':'Referenciák','/de-at/':'Referenzen'};
     for(const [group,count] of [['services',4],['prices',2],['work',4],['journal',5],['about',3],['contact',4]]){
       const chapter=overlay.locator('[data-menu-group="'+group+'"]');
-      await chapter.locator('summary').press('Enter');
+      if(!wide)await chapter.locator('summary').press('Enter');
       const described=await chapter.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{
         const desc=document.getElementById(a.getAttribute('aria-describedby')), r=a.getBoundingClientRect();
         return r.height>=43.5&&desc?.textContent.trim()&&desc.getClientRects().length&&desc.scrollWidth<=desc.clientWidth+1;
       }));
-      if(!described || await overlay.locator('.bn-mega-seal').isVisible() || await overlay.locator('details[open]').count()!==1 || await chapter.locator('.bn-mega-desc:visible').count()!==count)
+      if(!described || await overlay.locator('.bn-mega-seal').isVisible() || await overlay.locator('details[open]').count()!==(wide?6:1) || await chapter.locator('.bn-mega-desc:visible').count()!==count)
         failures.push(`${width}px ${pathname}: menu group ${group} lost a touch target, local description or disclosure state`);
       if(group==='prices'){
         const expected=pricingRoutes[pathname];

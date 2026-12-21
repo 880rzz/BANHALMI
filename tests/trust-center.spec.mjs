@@ -62,21 +62,83 @@ test('legacy container and card-grid markup uses the shared constrained grid', a
   }
 });
 
-for (const route of ['/', '/hu/', '/de-at/']) {
-  test(`ART-inspired editorial menu works on ${route}`, async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
+const navigationRoutes = ['/', '/hu/', '/de-at/'];
+for (const route of navigationRoutes) {
+  for (const viewport of [{width:1024,height:650},{width:1180,height:700},{width:1440,height:768}]) {
+    test(`wide menu opens all localized groups without scrolling: ${route} ${viewport.width}×${viewport.height}`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(route);
+      const button = page.locator('.menu-btn');
+      const consent = page.locator('.cookie.show');
+      await expect(consent).toBeVisible();
+      await button.click();
+      await expect(consent).toBeHidden();
+      const menu = page.locator('#bn-mega-menu');
+      await expect(menu.getByRole('dialog')).toBeFocused();
+      await expect(button).toHaveAttribute('aria-expanded', 'true');
+      await expect(menu.locator('details[open]')).toHaveCount(6);
+      await expect(menu.locator('.bn-mega-item > a:visible')).toHaveCount(22);
+      await expect(menu.locator('.bn-mega-desc:visible')).toHaveCount(22);
+      await expect(menu.locator('a[data-menu-contact-role="phone"]')).toHaveAttribute('href', /^tel:\+43/);
+      const fits = await menu.evaluate(el => {
+        const rect=el.getBoundingClientRect(), header=document.querySelector('.site-header').getBoundingClientRect();
+        const tracks=getComputedStyle(el.querySelector('.bn-mega-stack')).gridTemplateColumns.split(' ');
+        const controls=[...el.querySelectorAll('summary,.bn-mega-item > a')];
+        return tracks.length===4 && Math.abs(rect.top-header.bottom)<=2 &&
+          el.scrollWidth<=el.clientWidth+1 && el.scrollHeight<=el.clientHeight+1 &&
+          controls.every(control=>{
+            const r=control.getBoundingClientRect();
+            return r.width>=44&&r.height>=44&&r.top>=rect.top&&r.bottom<=rect.bottom&&r.left>=rect.left&&r.right<=rect.right;
+          });
+      });
+      expect(fits).toBe(true);
+      await page.keyboard.press('Escape');
+      await expect(menu).toBeHidden();
+      await expect(consent).toBeVisible();
+      await expect(button).toBeFocused();
+    });
+  }
+
+  test(`wide and narrow keyboards traverse the same localized links: ${route}`, async ({ page }) => {
+    await page.setViewportSize({width:1024,height:410});
     await page.goto(route);
-    const button = page.locator('.menu-btn');
-    await button.click();
-    await expect(page.locator('#bn-mega-menu')).toBeVisible();
-    await expect(button).toHaveAttribute('aria-expanded', 'true');
-    const desktopColumns = await page.locator('.bn-mega-grid').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
-    expect(desktopColumns).toBe(3);
+    const button=page.locator('.menu-btn');
+    const menu=page.locator('#bn-mega-menu');
+    const first=menu.locator('summary').first();
+    const firstLink=menu.locator('.bn-mega-item > a').first();
+    const close=menu.getByRole('button');
+    const phone=menu.locator('a[data-menu-contact-role="phone"]');
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(first).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(firstLink).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Shift+Tab');
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(phone).toBeFocused();
+    await expect(phone).toBeInViewport();
+    expect(await menu.evaluate(el=>el.scrollHeight>el.clientHeight&&el.scrollTop>0)).toBe(true);
+
+    await page.setViewportSize({width:375,height:812});
+    await expect(menu.locator('details[open]')).toHaveCount(1);
+    await expect(phone).toBeFocused();
     await page.keyboard.press('Escape');
-    await expect(page.locator('#bn-mega-menu')).toBeHidden();
-    await page.setViewportSize({ width: 375, height: 812 });
+    await expect(button).toBeFocused();
+    await expect(menu).toBeHidden();
     await button.click();
-    const mobileColumns = await page.locator('.bn-mega-grid').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    await expect(menu.locator('details[open]')).toHaveCount(0);
+    const mobileColumns=await menu.locator('.bn-mega-stack').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
     expect(mobileColumns).toBe(1);
+    await first.press('Enter');
+    await expect(firstLink).toBeVisible();
+    await menu.locator('[data-menu-group="prices"] > summary').press('Enter');
+    await expect(menu.locator('details[open]')).toHaveCount(1);
+    await expect(firstLink).toBeHidden();
+    await close.focus();
+    await close.press('Enter');
+    await expect(menu).toBeHidden();
+    await expect(button).toBeFocused();
   });
 }

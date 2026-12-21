@@ -1,4 +1,4 @@
-/* BANHALMI single-column navigation: described groups with shared Contact actions.
+/* BANHALMI responsive navigation: described groups with shared Contact actions.
    One runtime; no nested loader or click replay. */
 (function(){'use strict';
 var C={
@@ -38,7 +38,6 @@ function menuGroup(title,kind,entries,copy){
   var disclosure=document.createElement('details');
   disclosure.className='bn-mega-group';
   disclosure.dataset.menuGroup=kind;
-  disclosure.setAttribute('name','banhalmi-navigation-groups');
   var toggle=document.createElement('summary');
   toggle.className='bn-mega-row';
   toggle.textContent=title;
@@ -70,7 +69,7 @@ function build(initialOpen){
   o.className='bn-mega-menu';
   o.hidden=true;
   o.setAttribute('aria-hidden','true');
-  o.setAttribute('data-bn-menu','single-column-groups-v33');
+  o.setAttribute('data-bn-menu','responsive-groups-v34');
   var panel=document.createElement('div');
   panel.className='bn-mega-panel';
   panel.setAttribute('role','dialog');
@@ -117,7 +116,32 @@ function build(initialOpen){
   var seal=document.createElement('span');
   seal.className='bn-mega-seal';
   seal.setAttribute('aria-hidden','true');
-  menu.append(...groups);
+  // Keep the visual reading and keyboard order identical in both layouts.
+  [[groups[0],groups[1]],[groups[2]],[groups[3]],[groups[4],groups[5]]].forEach(function(entries){
+    var column=document.createElement('div');
+    column.className='bn-mega-column';
+    column.append(...entries);
+    menu.append(column);
+  });
+  var wideMenu=window.matchMedia('(min-width: 960px)');
+  function setGroupMode(expand){
+    var active=document.activeElement, focused=groups.find(function(group){return group.contains(active);});
+    o.dataset.menuLayout=wideMenu.matches?'expanded':'accordion';
+    groups.forEach(function(group){
+      group.open=false;
+      if(wideMenu.matches)group.removeAttribute('name');
+      else group.setAttribute('name','banhalmi-navigation-groups');
+    });
+    if(expand){
+      groups.forEach(function(group){group.open=wideMenu.matches||group===focused;});
+      if(focused)active.focus({preventScroll:true});
+    }
+  }
+  setGroupMode(false);
+  wideMenu.addEventListener('change',function(){
+    setGroupMode(!o.hidden);
+    alignMenuRail();
+  });
   panel.append(menu,seal);
   o.append(panel);
   markCurrent(o);
@@ -125,7 +149,7 @@ function build(initialOpen){
     group.addEventListener('toggle',alignMenuRail);
     if(group.querySelector('[aria-current="page"]'))group.dataset.currentGroup='true';
     group.querySelector('summary').addEventListener('click',function(){
-      if(group.open)return;
+      if(group.open||wideMenu.matches)return;
       // Backstop native exclusive-details behavior on older WebKit.
       groups.forEach(function(other){if(other!==group)other.open=false;});
       // Opening a different chapter can move its summary above the current scroll.
@@ -167,7 +191,7 @@ function focusEdge(backwards){
   (edge||panel).focus();
 }
 function alignMenuRail(){
-  if(o.hidden)return;
+  if(o.hidden||wideMenu.matches)return;
   var box=btn.getBoundingClientRect(), viewport=o.getBoundingClientRect(), css=getComputedStyle(o);
   var panelEdge=parseFloat(css.getPropertyValue('--bn-menu-panel-edge'))||20;
   var arrowHalf=(parseFloat(css.getPropertyValue('--bn-menu-arrow-size'))||10)/2;
@@ -187,7 +211,7 @@ function open(v,keyboard){
   btn.setAttribute('aria-label',v?t.close:t.menu);
   hideBackground(v);
   if(!v)groups.forEach(function(group){group.open=false;});
-  if(v){o.scrollTop=0;alignMenuRail();panel.focus({preventScroll:true});}
+  if(v){setGroupMode(true);o.scrollTop=0;alignMenuRail();panel.focus({preventScroll:true});}
   if(v&&keyboard)requestAnimationFrame(function(){
     if(!o.hidden&&document.activeElement===panel)focusEdge(false);
   });

@@ -158,14 +158,22 @@ for(const vp of viewports){
           if(!panel)return null;
           const s=getComputedStyle(panel),pr=panel.getBoundingClientRect();
           if(s.display==='none'||s.visibility==='hidden'||pr.height<=0)return null;
-          const candidates=[...panel.querySelectorAll('h2,h3,a,p')].filter(el=>{const x=getComputedStyle(el),r=el.getBoundingClientRect();return x.display!=='none'&&x.visibility!=='hidden'&&r.width>0&&r.height>0});
+          const expanded=panel.closest('#bn-mega-menu')?.dataset.menuLayout==='expanded';
+          const content=panel.querySelector('.bn-mega-stack');
+          const candidates=[...panel.querySelectorAll(expanded?'h2,h3,summary,a,p':'h2,h3,a,p')].filter(el=>{const x=getComputedStyle(el),r=el.getBoundingClientRect();return x.display!=='none'&&x.visibility!=='hidden'&&r.width>0&&r.height>0});
           if(!candidates.length)return {height:pr.height,firstContent:null,bottomWhitespace:null};
           const rs=candidates.map(el=>el.getBoundingClientRect());
-          return {height:pr.height,firstContent:Math.min(...rs.map(r=>r.top))-pr.top,bottomWhitespace:pr.bottom-Math.max(...rs.map(r=>r.bottom))};
+          // The full-height wide overlay intentionally leaves quiet space below its
+          // bounded content. Measure internal gaps and require no clipped links.
+          const bottom=expanded&&content?content.getBoundingClientRect().bottom:pr.bottom;
+          const overlay=panel.closest('#bn-mega-menu');
+          return {height:pr.height,firstContent:Math.min(...rs.map(r=>r.top))-pr.top,bottomWhitespace:bottom-Math.max(...rs.map(r=>r.bottom)),
+            clipped:expanded&&(overlay.scrollHeight>overlay.clientHeight+1||overlay.scrollWidth>overlay.clientWidth+1)};
         });
         result.mega=mega;
         if(!mega) issues.push('mega menu panel not measurable');
         else {
+          if(mega.clipped) issues.push('wide mega menu does not fit the viewport');
           if(mega.firstContent!=null&&mega.firstContent>megaFirstMax) issues.push(`mega first content ${mega.firstContent.toFixed(1)}px > ${megaFirstMax}px`);
           if(mega.bottomWhitespace!=null&&mega.bottomWhitespace>megaBottomMax) issues.push(`mega bottom whitespace ${mega.bottomWhitespace.toFixed(1)}px > ${megaBottomMax}px`);
         }

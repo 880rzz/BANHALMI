@@ -6,7 +6,7 @@ const mainRuntime=fs.readFileSync('assets/js/main.js','utf8');
 const fluid=fs.readFileSync('assets/css/site.css','utf8').split('/* BANHALMI-CANONICAL-FLUID-COMPONENTS-20261016 */')[1]||'';
 const site=fs.readFileSync('assets/css/site.css','utf8').split('/* BANHALMI-CANONICAL-FLUID-COMPONENTS-20261016 */')[0];
 const newNavCSS=fs.readFileSync('assets/css/site.css','utf8');
-const menuHarmony=newNavCSS.split('/* NAVIGATION-SINGLE-COLUMN-V33: the one responsive overlay authority. */')[1]?.split('/* NAVIGATION-SINGLE-COLUMN-V33:END */')[0]||'';
+const menuHarmony=newNavCSS.split('/* NAVIGATION-RESPONSIVE-V34: the one responsive overlay authority. */')[1]?.split('/* NAVIGATION-RESPONSIVE-V34:END */')[0]||'';
 const optimizer=fs.readFileSync('tools/optimize-production-artifact.mjs','utf8');
 const hardener=fs.readFileSync('tools/harden-production-artifact.mjs','utf8');
 const authority=JSON.parse(fs.readFileSync('data/design-authority.json','utf8'));
@@ -64,8 +64,8 @@ must(!/service-lower-gallery-grid\s*\{[^}]*grid-template-columns/s.test(site),'l
 must(!/collage-gallery\{column-count:[456]/.test(fluid),'legacy 4/5/6-column gallery density override returned');
 
 const menuAuthority=authority.navigation?.megaMenu||{};
-must(menuAuthority.contractVersion==='v33','mega menu authority must be v33');
-must(menuAuthority.desktopColumns===1&&menuAuthority.mobileColumns===1&&menuAuthority.exclusiveExpandedGroups===true,'navigation must use one column and one expanded group');
+must(menuAuthority.contractVersion==='v34','mega menu authority must be v34');
+must(menuAuthority.desktopColumns===4&&menuAuthority.desktopDefaultState==='all-expanded'&&menuAuthority.mobileColumns===1&&menuAuthority.mobileExclusiveExpandedGroups===true,'navigation must expand four wide columns and preserve one exclusive narrow column');
 must(menuAuthority.collapsedDirectActions.length===0&&menuAuthority.contactGroupChildCount===4&&menuAuthority.pricingGroupChildCount===2,'Contact must show four appointments/form/WhatsApp/phone actions, Prices two sublinks');
 must(menuAuthority.desktopOverlayBelowHeader===true&&menuAuthority.mobileStartsBelowHeader===true,'mega menu must begin below the real header at every viewport');
 must(menuAuthority.duplicateBrandIntroHidden===true&&menuAuthority.duplicateTailHidden===true,'duplicated BANHALMI intro/tail must remain hidden');
@@ -74,7 +74,7 @@ must(menuAuthority.visualTile===false&&menuAuthority.sloganTile===false,'mega me
 must(menuAuthority.decorativeSectionArrows===false,'non-functional section arrows must remain disabled');
 must(menuAuthority.mobileTextOnly===true,'mobile mega menu must remain text-first');
 must(!boot.includes('mega-menu-harmony-v31.css'),'separate menu harmony stylesheet loader returned');
-must(menuHarmony && menuHarmony.includes('grid-template-columns:minmax(0,1fr)') && !menuHarmony.includes('repeat(2') && !menuHarmony.includes('repeat(3'),'active navigation must have only one responsive column');
+must(menuHarmony.includes('grid-template-columns:minmax(0,1fr)') && menuHarmony.includes('grid-template-columns:repeat(4,minmax(0,1fr))'),'one narrow and four wide navigation columns must share the same stylesheet');
 must(menuHarmony.includes('inset:var(--header-h,72px) 0 0 0'),'navigation must begin below the header on every viewport');
 must(menuHarmony.includes('.bn-mega-group:not([open]) .bn-mega-submenu{display:none}') && menuHarmony.includes('overflow-y:auto'),'collapsed groups are hidden and expanded content remains scrollable');
 must(menuAuthority.decorativeSealOnlyWhenCollapsed===true&&menuHarmony.includes(':has(.bn-mega-group[open]) .bn-mega-seal{display:none;}'),'decorative seal must leave space whenever a group opens');
