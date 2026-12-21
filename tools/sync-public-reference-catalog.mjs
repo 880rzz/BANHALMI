@@ -1387,9 +1387,15 @@ for(const [i,path] of paths.entries()){
   ['Ein persönlicher Jahresausklang','Bei der Weihnachtsgala der AmCham Austria','Wir haben das Jahr 2026 bei der Gala ausklingen lassen. Dort waren wir als Gäste, nicht als Fotografen.'],
   ['Személyes évzáró','Az AmCham Austria karácsonyi gáláján','Ezzel zártuk 2026-ot. A gálán vendégek voltunk, nem fotósként vettünk részt.']
  ][i];
+ const yearEndImage='/assets/img/references/editorial/amcham-christmas-gala-2026.webp';
+ const yearEndAlt=[
+  'Three photographs of guests at the AmCham Austria Christmas Gala',
+  'Drei Fotos von Gästen bei der Weihnachtsgala der AmCham Austria',
+  'Három felvétel az AmCham Austria karácsonyi gálájának vendégeiről'
+ ][i];
  const personalNote='<aside class="reference-hero-preview" id="reference-entry-29a64634706cb382bdde" aria-labelledby="reference-year-end-title">'+
   '<p class="reference-hero-kicker">'+escape(yearEnd[0])+'</p><h2 id="reference-year-end-title">'+escape(yearEnd[1])+'</h2>'+
-  '<p>'+escape(yearEnd[2])+'</p></aside>';
+  '<p>'+escape(yearEnd[2])+'</p><img src="'+escape(yearEndImage)+'" width="1290" height="1284" alt="'+escape(yearEndAlt)+'" loading="lazy" decoding="async" style="aspect-ratio:auto;object-fit:contain"/></aside>';
  const heroAside='<!-- REFERENCE-HERO-PREVIEW:START -->'+preview+personalNote+'<!-- REFERENCE-HERO-PREVIEW:END -->';
  const hero=src.match(/<section[^>]*event-reference-site-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
  if(hero){
