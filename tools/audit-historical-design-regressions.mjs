@@ -100,7 +100,7 @@ must(!menuCore.includes('mega-menu-v65-base.js'),'nested mega-menu loader return
 must(!menuCore.includes("document.createElement('script')"),'mega-menu runtime must remain single-stage');
 must(!menuCore.includes('mega-menu-harmony-v31.css'),'separate v31 menu stylesheet loader returned');
 must(mega.singleStageRuntime===true&&mega.nestedLoaderAllowed===false,'design authority must lock single-stage mega-menu runtime');
-must(menuHarmony.includes('grid-template-columns:minmax(0,1fr)') && menuHarmony.includes('@media (min-width:960px)') && menuHarmony.includes('grid-template-columns:repeat(4,minmax(0,1fr))') && menuCore.includes("matchMedia('(min-width: 960px)')"),'active navigation must agree on narrow and wide breakpoint/columns');
+must(menuHarmony.includes('grid-template-columns:minmax(0,1fr)') && menuHarmony.includes('@media (min-width:960px)') && /\.bn-mega-stack\s*\{\s*grid-template-columns:(?:repeat\(4,minmax\(0,1fr\)\)|minmax\(0,[\d.]+fr\)(?:\s+minmax\(0,[\d.]+fr\)){3})\s*;/.test(menuHarmony) && menuCore.includes("matchMedia('(min-width: 960px)')"),'active navigation must agree on narrow and wide breakpoint/columns');
 must(menuHarmony.includes('inset:var(--header-h,72px) 0 0 0'),'navigation must begin below the header on every viewport');
 must(menuHarmony.includes('.bn-mega-group:not([open]) .bn-mega-submenu{display:none}') && menuHarmony.includes('overflow-y:auto'),'collapsed groups are hidden and expanded content remains scrollable');
 must(!/hero-signature-|bn-mega-intro|bn-mega-tail|PHOTOGRAPHY FOR CLEAR COMMUNICATION/.test(menuHarmony),'navigation must not contain duplicate hero or branding');
