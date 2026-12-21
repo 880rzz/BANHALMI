@@ -9261,9 +9261,18 @@ html body main.partner-reference-page #public-reference-catalog {
 .partner-reference-page :is(.public-reference-group,.reference-supplement,.wiki-timeline-entry,[data-legacy-anchor],#wikipedia-uses) {
   scroll-margin-block-start: 7rem;
 }
+/* The year is a disclosure, not a second card around its full-width records. */
 html body main.partner-reference-page #public-reference-catalog .public-reference-group {
+  --reference-surface-ink: #1d2c3d;
+  --reference-surface-link: #245373;
+  --reference-surface-meta: #435368;
+  --reference-surface-rule: #c4ced7;
   margin-block: .85rem;
-  padding: clamp(12px, 2.8vw, 28px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 html body main.partner-reference-page #public-reference-catalog .public-reference-group > summary {
   display: flex;
@@ -9271,7 +9280,11 @@ html body main.partner-reference-page #public-reference-catalog .public-referenc
   flex-wrap: wrap;
   gap: .5rem;
   margin: 0;
-  padding-block: .25rem;
+  padding: .25rem .4rem;
+  border-block-end: 1px solid var(--reference-surface-rule);
+}
+html body main.partner-reference-page #public-reference-catalog .public-reference-group[open] > summary {
+  border-block-end-color: #9c803c;
 }
 html body main.partner-reference-page #public-reference-catalog .reference-work-list {
   list-style: none;
@@ -9280,8 +9293,7 @@ html body main.partner-reference-page #public-reference-catalog .reference-work-
   padding-inline-start: 0;
   margin-block: .65rem 1rem;
 }
-/* The open year remains navy. Each record is a light surface with its
-   own ink, links and metadata instead of inheriting the surrounding white. */
+/* Each individual record retains its own alternating surface and ink. */
 html body main.partner-reference-page #public-reference-catalog .reference-work-list > li {
   --reference-surface-ink: #1d2c3d;
   --reference-surface-link: #245373;
@@ -9580,10 +9592,32 @@ html body main.partner-reference-page :is(.reference-work-list,.wiki-portrait-in
   border-block-start:1px solid var(--reference-surface-rule,#c6b790);
 }
 html body main.partner-reference-page :is(.reference-work-list,.wiki-portrait-index) .reference-card-source-links {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:baseline;
-  gap:.35rem 1rem;
+  display:grid;
+  justify-items:start;
+  row-gap:.25rem;
+}
+html body main.partner-reference-page :is(#public-reference-catalog,#wikipedia-uses) .reference-card :is(h3,h4,p,li,a,strong,span,time,summary) {
+  word-break:normal;
+  overflow-wrap:normal;
+  hyphens:none;
+}
+html body main.partner-reference-page :is(#public-reference-catalog,#wikipedia-uses) .reference-source-disclosure :is(a[data-reference-source-name],a[rel~="license"]) {
+  display:block;
+  inline-size:fit-content;
+  max-inline-size:100%;
+  min-inline-size:0;
+  white-space:normal;
+}
+html body main.partner-reference-page :is(#public-reference-catalog,#wikipedia-uses) .reference-source-disclosure .reference-card-source-links > a {
+  display:block;
+  padding-block:.55rem;
+}
+@media (max-width:360px) {
+  /* Release nested side insets rather than splitting long publisher names. */
+  html body main.partner-reference-page :is(#public-reference-catalog,#wikipedia-uses) .reference-source-disclosure {
+    padding-inline:0;
+    border-inline:0;
+  }
 }
 html body main.partner-reference-page .wiki-portrait-index li { display:block; }
 html body main.partner-reference-page .wiki-portrait-index .reference-card {
@@ -9635,8 +9669,6 @@ html body main.partner-reference-page :is(#public-reference-catalog .reference-w
   outline-offset:3px;
 }
 html body main.partner-reference-page .reference-card-source-links > a {
-  display:inline-flex;
-  align-items:center;
   min-block-size:44px;
 }
 @media (forced-colors:active) {

@@ -368,6 +368,44 @@ function supplementalImage(image,i){
  return {'@type':'ImageObject',contentUrl:base+image.path,width:image.width,height:image.height,name:image.alt[i],
   isBasedOn:image.photoSource||image.sourcePage||image.url,...(image.credit?{creditText:image.credit}:{})};
 }
+// A photograph or publication graphic explicitly selected by the portfolio owner
+// supersedes a title-only excerpt, never another project or a publisher file by inference.
+const ownerCoverByUrl=new Map(), ownerCoverByPath=new Map();
+for(const image of read('data/reference-owner-selected-covers.json')){
+ const url=normalize(image.url), source=image.source&&normalize(image.source);
+ const primary=items.find(r=>url&&identity(r.url)===identity(url));
+ const canonicalArt=image.kind==='announcement'&&url==='https://www.banhalmi.art/hu/writing.html#budapest-artineris';
+ if(!primary||ownerCoverByUrl.has(primary.url)||ownerCoverByPath.has(image.path)||
+   !/^\/assets\/img\/events\/reference-covers\/owner-selected-[a-z0-9-]+\.webp$/.test(image.path)||!fs.existsSync(image.path.slice(1))||
+   ![image.width,image.height].every(x=>Number.isInteger(x)&&x>=250&&x<=1280)||!albumText(image.alt)||
+   !['photo','announcement'].includes(image.kind)||(image.source&&!source)||
+   typeof image.credit!=='string'||(image.credit&&!text(image.credit))||
+   (image.note&&!albumText(image.note))||(image.kind==='announcement'&&(!source||!image.note||image.credit))||
+   (canonicalArt&&!source?.startsWith('https://www.instagram.com/artineris/')))throw Error('Invalid owner-selected reference cover: '+image.url);
+ ownerCoverByUrl.set(primary.url,image);ownerCoverByPath.set(image.path,image);
+}
+function ownerCoverImage(image,i){
+ return {'@type':'ImageObject',contentUrl:base+image.path,width:image.width,height:image.height,name:image.alt[i],
+  ...(image.source?{isBasedOn:image.source}:{}),...(image.credit?{creditText:image.credit}:{}),
+  ...(image.note?{caption:image.note[i]}:{})};
+}
+function applyOwnerCover(item,r,i){
+ const cover=ownerCoverByUrl.get(r.url);
+ if(!cover)return;
+ const existingCredit=[item.meta||''].flat(Infinity).filter(Boolean).join('');
+ const creditRow=cover.credit?'<div class="reference-image-credit">'+escape(copy[i].photo+': '+cover.credit)+'</div>':'';
+ let chosenMeta=existingCredit;
+ if(cover.credit)chosenMeta=chosenMeta.replace(/<p class="event-reference-credit">[\s\S]*?<\/p>/g,'').replace(/<div class="reference-image-credit">[\s\S]*?<\/div>/g,'');
+ item.meta=chosenMeta+creditRow;
+ const provenance=[...String(item.media||'').matchAll(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/g)].flatMap(([,part])=>[...part.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map(([a])=>a));
+ if(provenance.length)item.primary=[...(item.primary||[]),...provenance];
+ item.media='<figure class="event-reference-story-figure"'+(cover.kind==='announcement'?' data-reference-announcement':'')+'><img src="'+escape(cover.path)+'" width="'+cover.width+'" height="'+cover.height+'" alt="'+escape(cover.alt[i])+'" loading="lazy" decoding="async"></figure>';
+ if(item.variant==='unillustrated')item.variant='illustrated';
+ if(cover.note)item.details=(item.details||'')+'<p class="reference-image-context">'+escape(cover.note[i])+'</p>';
+ // The source disclosure deduplicates all photo and publication identities later.
+ if(cover.source&&new URL(cover.source).hostname==='www.flickr.com')
+  item.primary=[...(item.primary||[]),externalMedia(cover.source,['Selected photograph · Flickr','Ausgewähltes Foto · Flickr','Kiválasztott fotó · Flickr'][i])];
+}
 const json={
  '@context':'https://schema.org','@type':'ItemList','@id':uri,name:'BANHALMI Photography: public references and evidence',
  url:uri,description:'Public editorial, institutional and partner sources with documented chronology where available. Dates sort newest first; undated records follow. Source roles are not endorsements.',
@@ -388,7 +426,8 @@ const json={
   ...(supplementalCoverByUrl.has(x.url)?{image:supplementalImage(supplementalCoverByUrl.get(x.url),0)}:{}),
   ...(x.url===nemanjaForbes.url?{image:{'@type':'ImageObject',contentUrl:base+nemanjaForbes.image,isBasedOn:nemanjaForbes.source,width:764,height:501,creditText:'BANHALMI Photography'}}:{}),
   ...(selectedImages.has(x.url)&&!mediaEntry(x)?{image:{'@type':'ImageObject',contentUrl:base+selectedImages.get(x.url).path,
-    creator:{'@type':'Person',name:'Bánhalmi Norbert'},license:selectedImages.get(x.url).license,creditText:selectedImages.get(x.url).creditText}}:{})
+    creator:{'@type':'Person',name:'Bánhalmi Norbert'},license:selectedImages.get(x.url).license,creditText:selectedImages.get(x.url).creditText}}:{}),
+  ...(ownerCoverByUrl.has(x.url)?{image:ownerCoverImage(ownerCoverByUrl.get(x.url),0)}:{})
  }}))
 };
 function save(path,data){
@@ -900,6 +939,7 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
   item.media='<figure class="event-reference-story-figure"'+(supplemental.photoSource?'':' data-source-text-excerpt')+'><img src="'+escape(supplemental.path)+'" width="'+supplemental.width+'" height="'+supplemental.height+'" alt="'+escape(supplemental.alt[i])+'" loading="lazy" decoding="async"></figure>';
   item.variant='illustrated';
  }
+ if(!subordinate)applyOwnerCover(item,r,i);
  const witness=archiveEvidenceMarkers.get(identity(r.url));
  const albumLinks=firstPartyAlbumLinks.get(identity(r.url));
  if(albumLinks)item.primary=[...(item.primary||[]),...albumLinks.map(row=>externalMedia(row.url,flickrAlbumLabel[i]))];
@@ -1225,12 +1265,14 @@ for(const [i,path] of paths.entries()){
      if(ownAlbum){
        // A licensed gallery photograph and a text-only screenshot are different assets.
        // Do not infer the excerpt's photographer, event date or authorship from the album credit.
-       const verified=firstPartyAlbumImage(ownAlbum,i);
+       const owner=ownerCoverByUrl.get(ownAlbum.url);
+       const verified=owner?ownerCoverImage(owner,i):firstPartyAlbumImage(ownAlbum,i);
        if(node.image?.contentUrl!==verified.contentUrl)throw Error('Incorrect schema visual for '+card.id);
        node.image={...node.image,...verified};
      }
      const imagePath=node.image?.contentUrl&&new URL(node.image.contentUrl).pathname;
      if(supplementalCoverByPath.has(imagePath))node.image={...node.image,...supplementalImage(supplementalCoverByPath.get(imagePath),i)};
+     if(ownerCoverByPath.has(imagePath))node.image=ownerCoverImage(ownerCoverByPath.get(imagePath),i);
      if(card.albums.length){
        const citations=Array.isArray(node.citation)?node.citation:node.citation?[node.citation]:[];
        node.citation=[...citations,...card.albums.map(url=>{

@@ -18,7 +18,7 @@ export function eventReferenceCardModels(rows,i){
    const attributes='id="'+escape(row.anchor||('published-'+row.slug))+'"'+(row.evidenceMarker?' data-event-evidence="'+escape(row.evidenceMarker)+'"':'');
    const people=row.people?.length?'<p class="event-reference-people">'+row.people.map(([name,roles])=>'<strong>'+escape(name)+'</strong>, <strong class="reference-person-role">'+escape(roles[i])+'</strong>').join('; ')+'.</p>':'';
    const org=[row.city===false?'':(row.cityName||city[l]),row.type[i]].filter(Boolean).join(' · ');
-   const metaHtml='<p class="event-reference-meta"><time datetime="'+row.date+'">'+escape(formatDate(row.date))+'</time><span>'+escape(org)+'</span></p><p class="event-reference-credit">'+escape(m.credit)+': <strong>'+escape(row.credit)+'</strong></p>';
+   const metaHtml='<p class="event-reference-meta"><time datetime="'+row.date+'">'+escape(formatDate(row.date))+'</time> <span>'+escape(org)+'</span></p><p class="event-reference-credit">'+escape(m.credit)+': <strong>'+escape(row.credit)+'</strong></p>';
    return {variant:'featured',attributes,classes:'reference-featured-row',contentClasses:'event-reference-card-copy',media:cover&&row.cover.identifyCover?cover:cover?'<figure>'+cover+'</figure>':'',
      title:escape(row.name[i]),meta:metaHtml,publication:referencePublicationLine(row.source.publisherOrSubject,row.source.url,i),summary:'<p class="event-reference-story">'+escape(row.description[i])+'</p>'+people,label:referenceSourceLabel[i],
      primary:[row.source.url?link(row.source.url,m.original+' · '+label):'',row.album||row.source.eventArchive?link(row.album||row.source.eventArchive,m.album):'',

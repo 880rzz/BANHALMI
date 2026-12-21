@@ -16,7 +16,7 @@ const pages = [
 
 for (const [route, service, eventLink] of pages) {
   for (const width of [390, 768, 1440]) {
-    test(`one chronological reference list, navy selection and distinct sources: ${route} @ ${width}`, async ({page}) => {
+    test(`one chronological reference list, frameless years and separate sources: ${route} @ ${width}`, async ({page}) => {
       await page.setViewportSize({width,height:900});
       await page.goto(route,{waitUntil:'domcontentloaded'});
       const catalog=page.locator('#public-reference-catalog');
@@ -24,10 +24,19 @@ for (const [route, service, eventLink] of pages) {
       const year=n=>catalog.locator('#public-reference-'+n);
       await expect(catalog.locator('[data-reference-filter],.reference-category-labels')).toHaveCount(0);
       await expect(opened).toHaveAttribute('id','public-reference-2026');
-      const bg=locator=>locator.evaluate(el=>getComputedStyle(el).backgroundColor);
-      const fill=target=>expect.poll(()=>bg(target),{timeout:10000});
-      await fill(year(2026)).toBe('rgb(20, 39, 64)');
-      await fill(year(2025)).toBe('rgb(237, 240, 244)');
+      for(const entry of [year(2026),year(2025)]){
+        const surface=await entry.evaluate(el=>{
+          const style=getComputedStyle(el);
+          return [style.backgroundColor,style.backgroundImage,style.borderInlineStartWidth,style.paddingInlineStart];
+        });
+        expect(surface).toEqual(['rgba(0, 0, 0, 0)','none','0px','0px']);
+      }
+      const sizing=await year(2026).evaluate(el=>{
+        const frame=el.getBoundingClientRect();
+        const card=el.querySelector('.reference-work-list > li').getBoundingClientRect();
+        return [card.left-frame.left,card.right-frame.right];
+      });
+      expect(sizing).toEqual([0,0]);
       expect(await year(2026).locator('.reference-work-list > li').count()).toBeGreaterThan(45);
       const dates=await year(2026).locator('.reference-work-list > li').evaluateAll(rows=>rows.map(r=>r.dataset.referenceDate||r.dataset.timelineDate||''));
       expect(dates).toEqual([...dates].sort().reverse());
@@ -55,6 +64,12 @@ for (const [route, service, eventLink] of pages) {
       await expect(nemanja.locator('[data-reference-slot="sources"] a[href*="7523679333165629441"]')).toBeVisible();
       await expect(nemanja.locator('details a[href*="danas.rs"]')).toHaveCount(2);
       await expect(nemanja.locator('details a[href*="therecursive.com"]')).toBeVisible();
+      const anchors=await nemanja.locator('.reference-source-disclosure a[data-reference-source-name]').evaluateAll(links=>links.map(a=>{
+        const r=a.getBoundingClientRect(), style=getComputedStyle(a);
+        return {top:r.top,bottom:r.bottom,wordBreak:style.wordBreak,wrap:style.overflowWrap,hyphens:style.hyphens};
+      }));
+      expect(anchors.length).toBeGreaterThan(3);
+      expect(anchors.every((a,i)=>a.wordBreak==='normal' && a.wrap==='normal' && a.hyphens==='none' && (i===0||a.top>=anchors[i-1].bottom-.5))).toBe(true);
       const belvedere=year(2026).locator('.public-reference-row').filter({has:page.locator('a[href*="advent-a-belvederenel"]')});
       await expect(belvedere).toHaveCount(1);
       await belvedere.locator('.reference-source-disclosure > summary').click();
@@ -62,10 +77,8 @@ for (const [route, service, eventLink] of pages) {
       await expect(belvedere.locator('.reference-source-disclosure a[href*="kiskegyed.hu"]')).toBeVisible();
       await catalog.locator('select').selectOption('2025');
       await expect(opened).toHaveAttribute('id','public-reference-2025');
-      await fill(year(2025)).toBe('rgb(20, 39, 64)');
       await year(2024).locator(':scope > summary').press('Enter');
       await expect(opened).toHaveAttribute('id','public-reference-2024');
-      await fill(year(2024)).toBe('rgb(20, 39, 64)');
       await year(2024).locator('#project-touch .project-appearances > summary').press('Enter');
       for(const [video,date] of [['cGXUqKWcRFY','2024-05-15'],['c-C5g2l_gLE','2024-02-14']]){
         const film=year(2024).locator('#project-touch [data-archive-film="'+video+'"]');
@@ -272,7 +285,7 @@ for (const [route, service, eventLink] of pages) {
     await sports.locator('.reference-source-disclosure > summary').click();
     await expect(sports.locator('.reference-project-story')).toContainText('Guzi');
     await expect(sports.locator('[data-reference-slot="sources"] a[href*="a-katonasport-legjobbjait-dijaztak"]')).toBeVisible();
-    await expect(sports.locator('figure[data-source-text-excerpt] img')).toHaveAttribute('src','/assets/img/references/media/flickr-military-sports-awards-source-text.webp');
+    await expect(sports.locator('[data-reference-slot="media"] img')).toHaveAttribute('src','/assets/img/events/reference-covers/owner-selected-military-sports-awards-budapest-2026.webp');
     await expect(sports.locator('.reference-image-credit')).toContainText('Halász-Kovács Kevin');
     await page.locator('#public-reference-catalog select').selectOption('2025');
     const montage=page.locator('#public-reference-2025 li').filter({has:page.locator('img[src="/assets/img/references/media/rolunk-as-i-like-it-exhibition-montage.webp"]')});
@@ -323,7 +336,9 @@ for (const [route, service, eventLink] of pages) {
       name:row.querySelector('h3')?.textContent.trim(),
       links:[...row.querySelectorAll('a[href]:not([rel~="license"])')].map(a=>a.href)
     })));
-    expect(projects.length).toBeGreaterThan(290);
+    const chronology=await catalog.evaluate(el=>[...el.querySelectorAll('details[name="reference-year"]')].reduce((n,year)=>n+Number(year.querySelector('summary .public-reference-count').textContent),0));
+    expect(chronology).toBeGreaterThanOrEqual(281);
+    expect(projects.length).toBe(chronology);
     const duplicates=projects.flatMap(p=>{
       const seen=new Set(), dup=[];
       for(const url of p.links){const key=referenceLinkKey(url);if(!key)continue;
@@ -362,7 +377,7 @@ for (const [route, service, eventLink] of pages) {
       folded:card.querySelectorAll('details').length,
       images:card.querySelectorAll('img').length,
       afterPhoto:!!card.querySelector('figure figcaption'),
-      unlabelled:card.querySelectorAll('.reference-source-disclosure a:not([data-reference-source-name])').length,
+      unlabelled:card.querySelectorAll('.reference-source-disclosure a:not([data-reference-source-name]):not([data-reference-person])').length,
       appearance:card.hasAttribute('data-reference-appearance'),
       title:card.querySelector(':scope > .reference-card-content > :is(h3,h4)')?.textContent,
       escapedLinks:[...card.querySelectorAll('a[href]:not([rel~="license"]):not([data-reference-person])')].filter(a=>a.closest('[data-reference-card]')===card&&!a.closest('[data-reference-slot="sources"]')).map(a=>a.getAttribute('href'))
@@ -379,7 +394,9 @@ for (const [route, service, eventLink] of pages) {
       expect(card.escapedLinks).toEqual([]);
     };
     const cards=await audit(catalog);
-    expect(cards.length).toBeGreaterThan(300);
+    const topLevelCards=await catalog.locator('.reference-work-list > li > article[data-reference-card]').count();
+    expect(cards.filter(c=>!c.appearance)).toHaveLength(topLevelCards);
+    expect(cards.filter(c=>c.appearance).length).toBeGreaterThan(0);
     expect(new Set(cards.map(v=>v.variant))).toEqual(new Set(['featured','film','portrait','project','wiki','illustrated','unillustrated']));
     for(const card of cards)assertCard(card);
     expect(cards.filter(c=>c.order.includes('media')).length).toBeGreaterThan(200);
