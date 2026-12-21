@@ -51,9 +51,9 @@ function renderExecutivePositioningCopy(rel, html) {
   return out;
 }
 
-const homeMegaMenuLoader = `<script data-banhalmi-mega-menu="" defer src="/assets/js/mega-menu.js?v=20261221-navigation-wide-v1"></script>`;
+const homeMegaMenuLoader = `<script data-banhalmi-mega-menu="" defer src="/assets/js/mega-menu.js?v=20261221-navigation-wide-collapsed-v2"></script>`;
 
-const homeRuntimeLoader = `<script defer src="/assets/js/main.js?v=20261219-contact-actions-v2"></script>`;
+const homeRuntimeLoader = `<script defer src="/assets/js/main.js?v=20261221-decorative-motion-v1"></script>`;
 
 function quoteRuntimeLoader(src) {
   const runtimeControls = '.menu-btn,[data-cookie-settings],.info-tip[data-tooltip]';
@@ -73,11 +73,11 @@ for (const file of htmlFiles) {
   html = renderExecutivePositioningCopy(rel, html);
 
   // Canonicalize the shared runtime cache key on every page before page-specific transformations.
-  html = html.replace(mainScriptSrcRe, function(_match, prefix){ return prefix + '20261219-contact-actions-v2'; });
+  html = html.replace(mainScriptSrcRe, function(_match, prefix){ return prefix + '20261221-decorative-motion-v1'; });
 
   // Keep the Contact submenu and shared contact data cache keys in lockstep.
-  html = html.replace(/(\/assets\/js\/site-config\.js\?v=)[^"'<>\s]+/g, (_match,prefix)=>prefix+'20261219-contact-nav-loader-v2');
-  html = html.replace(/(\/assets\/js\/mega-menu\.js\?v=)[^"'<>\s]+/g, (_match,prefix)=>prefix+'20261221-navigation-wide-v1');
+  html = html.replace(/(\/assets\/js\/site-config\.js\?v=)[^"'<>\s]+/g, (_match,prefix)=>prefix+'20261221-navigation-wide-loader-v2');
+  html = html.replace(/(\/assets\/js\/mega-menu\.js\?v=)[^"'<>\s]+/g, (_match,prefix)=>prefix+'20261221-navigation-wide-collapsed-v2');
 
   /* Layout CSS is intentionally render-blocking. Deferring the canonical
      stylesheet painted service pages without their base geometry and then
@@ -117,7 +117,7 @@ for (const file of htmlFiles) {
     html = html.replace(/aria-label="Studio Budapest" class="map-card-link"/g, 'aria-label="Maps – Studio Budapest" class="map-card-link"');
   }
 
-  if (/\/assets\/js\/main\.js\?v=(?!20261219-contact-actions-v2)[^\"']+/.test(html)) throw new Error(`Non-canonical main.js cache token remained in ${rel}`);
+  if (/\/assets\/js\/main\.js\?v=(?!20261221-decorative-motion-v1)[^\"']+/.test(html)) throw new Error(`Non-canonical main.js cache token remained in ${rel}`);
   fs.writeFileSync(file, html);
 }
 

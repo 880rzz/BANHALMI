@@ -97,9 +97,18 @@ for (const [plan,quote] of routes) for (const width of [820,1024]) {
     expect(geometry.paragraphOffset).toBeLessThan(2);
     expect(new Set(geometry.panels).size).toBe(2);
     for (const card of ['.ro-card-main','.ro-notes']) {
-      const layers = await page.locator(card).first().evaluate(node=>getComputedStyle(node).backgroundImage);
-      expect(layers).toMatch(card === '.ro-notes' ? /diagonal\/blue-index\.svg/ : /editorial-card-contour\.svg/);
-      expect(layers).toMatch(/linear-gradient/);
+      const layers = await page.locator(card).first().evaluate(node=>{
+        const clip=node.querySelector(':scope > .bn-diagonal-motion-clip');
+        const ink=clip?.firstElementChild;
+        return {base:getComputedStyle(node).backgroundImage,
+          overlay:ink&&getComputedStyle(clip).display!=='none'?getComputedStyle(ink).backgroundImage:'',
+          mask:clip?getComputedStyle(clip).maskImage:''};
+      });
+      if(card === '.ro-notes'){
+        expect(layers.overlay||layers.base).toMatch(/diagonal\/blue-index\.svg/);
+        if(layers.overlay) expect(layers.mask).toMatch(/linear-gradient\(.*98%/);
+      }else expect(layers.base).toMatch(/editorial-card-contour\.svg/);
+      expect(layers.base).toMatch(/linear-gradient/);
     }
     const asset = await page.request.get('/assets/img/brand/editorial-card-contour.svg');
     expect(asset.ok()).toBe(true);
@@ -220,18 +229,49 @@ for (const [plan, quote] of routes) for (const width of [320, 390, 820, 1440]) {
       ['.monthly-quote-workbench','paper-counter'],
       ['.ro-notes','blue-index'],
       ['.ro-notes > h2','arc'],
-      ['details.plan-details:nth-of-type(1) > summary','ledger'],
-      ['details.plan-details:nth-of-type(2) > summary','fold'],
       ['[aria-labelledby="plan-enquiry"] > h2','frame'],
       ['body > .site-footer','blue-index'],
     ];
     for (const [sel, motif] of draws) {
-      const css=await page.locator(sel).evaluate(el=>getComputedStyle(el).backgroundImage);
-      expect(css).toContain((/^(blue|paper)-/.test(motif) ? '/diagonal/' : '/navy-ink/')+motif+'.svg');
-      expect(css).toContain('linear-gradient');
+      const paint=await page.locator(sel).evaluate(el=>{
+        const ink=el.querySelector(':scope > .bn-diagonal-motion-clip > .bn-diagonal-motion-ink');
+        return {base:getComputedStyle(el).backgroundImage,ink:ink?getComputedStyle(ink).backgroundImage:''};
+      });
+      const shared=/^(blue|paper)-/.test(motif);
+      expect(shared?(paint.ink||paint.base):paint.base).toContain((shared?'/diagonal/':'/navy-ink/')+motif+'.svg');
+      expect(paint.base).toContain('linear-gradient');
+    }
+    // These are now light outlined controls, not the older decorative navy
+    // headings. Keep testing the actual surface and the full interaction.
+    const planChapters=page.locator('details.plan-details');
+    await expect(planChapters).toHaveCount(2);
+    for(const chapter of await planChapters.all()){
+      const summary=chapter.locator(':scope > summary');
+      await expect(chapter).toHaveJSProperty('open',false);
+      await expect(summary).toHaveCSS('background-image','none');
+      await expect(summary).toHaveCSS('background-color','rgb(255, 255, 255)');
+      await expect(summary).toHaveCSS('color','rgb(25, 46, 72)');
+      await expect(summary).toHaveCSS('border-top-color','rgb(25, 46, 72)');
+      await expect(summary).toHaveCSS('border-top-width','1px');
+      expect((await summary.boundingBox()).height).toBeGreaterThanOrEqual(44);
+      await summary.hover();
+      await expect(summary).toHaveCSS('background-color','rgb(238, 243, 248)');
+      await page.mouse.move(0,0);
+      await summary.press('Enter');
+      await expect(chapter).toHaveJSProperty('open',true);
+      await expect(summary).toBeFocused();
+      await expect(summary).toHaveCSS('outline-width','2px');
+      await expect(summary).toHaveCSS('outline-color','rgb(49, 87, 121)');
+      await summary.press('Space');
+      await expect(chapter).toHaveJSProperty('open',false);
     }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
     await page.emulateMedia({forcedColors:'active'});
+    for(const summary of await planChapters.locator(':scope > summary').all()){
+      await expect(summary).toHaveCSS('background-image','none');
+      await expect(summary).toHaveCSS('border-top-style','solid');
+      await expect(summary).toHaveCSS('border-top-width','1px');
+    }
     await expect(footer).toHaveCSS('background-image','none');
     await expect(page.locator('.plan-running-total')).toHaveCSS('background-image','none');
     await expect(page.locator('[aria-labelledby="plan-enquiry"] > h2')).toHaveCSS('background-image','none');

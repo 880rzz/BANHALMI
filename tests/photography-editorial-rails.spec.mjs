@@ -49,7 +49,8 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
           const el=document.querySelector(q),style=getComputedStyle(el);
           const sizes=style.backgroundSize.split(',').map(s=>parseFloat(s.trim()));
           const pseudo=getComputedStyle(el,'::before');
-          return {sizes,pos:style.backgroundPosition,images:style.backgroundImage,overlay:pseudo.content};
+          return {sizes,pos:style.backgroundPosition,images:style.backgroundImage,overlay:pseudo.content,base:style.backgroundColor,
+            ink:pseudo.backgroundImage,mask:pseudo.maskImage,inset:pseudo.inset,pointer:pseudo.pointerEvents};
         };
         const frame=document.querySelector('[data-service-decisions] .wrap');
         const end=getComputedStyle(frame).paddingInlineEnd;
@@ -58,12 +59,19 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
           overflow:document.documentElement.scrollWidth-innerWidth,
           galleryImages:document.querySelectorAll('[data-service-gallery] :is(button[data-lightbox-src],[data-lightbox-item])').length};
       });
-      const clips=[surfaces.main.sizes[0],...surfaces.hero.sizes.slice(0,2),
-        surfaces.approach.sizes[0],...surfaces.decisions.sizes.slice(0,2)];
+      // Only authored navy service panels opt into full-width, faded ink.
+      // Light decision and page surfaces must preserve their protected outer rail.
+      const clips=[surfaces.main.sizes[0],...surfaces.decisions.sizes.slice(0,2)];
       expect(clips.every(n=>n>=10&&n<=22.1),JSON.stringify(surfaces)).toBe(true);
-      for(const field of [surfaces.main,surfaces.hero,surfaces.approach,surfaces.decisions]){
+      expect(surfaces.edge).toBeGreaterThan(Math.max(...clips));
+      for(const field of [surfaces.main,surfaces.decisions]){
         expect(field.images).not.toBe('none');
         expect(field.pos).toMatch(/^100% 0%/);
+      }
+      for(const field of [surfaces.hero,surfaces.approach]){
+        expect(field).toMatchObject({images:'none',base:'rgb(16, 32, 55)',inset:'0px',pointer:'none'});
+        expect(field.ink).toContain('45deg');
+        expect(field.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
       }
       expect(surfaces.overflow).toBeLessThanOrEqual(1);
       expect(surfaces.galleryImages).toBeGreaterThan(0);
@@ -178,7 +186,7 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
 }
 
 const compactWideMenus=[{width:1024,height:650},{width:1180,height:700},{width:1280,height:640},{width:1440,height:700}];
-const roomyWideMenus=[{width:1024,height:768},{width:1280,height:720},{width:1440,height:768},{width:1440,height:900},{width:1920,height:1080}];
+const roomyWideMenus=[{width:1024,height:768},{width:1180,height:820},{width:1280,height:720},{width:1440,height:768},{width:1440,height:900},{width:1920,height:1080}];
 for(const [home] of editions) for(const [viewport,roomy] of [
   ...compactWideMenus.map(size=>[size,false]),
   ...roomyWideMenus.map(size=>[size,true])
@@ -188,8 +196,9 @@ for(const [home] of editions) for(const [viewport,roomy] of [
     await page.goto(home,{waitUntil:'domcontentloaded'});
     await page.locator('.site-header .menu-btn').click();
     const menu=page.locator('#bn-mega-menu');
-    await expect(menu.locator('details[open]')).toHaveCount(6);
-    await expect(menu.locator('.bn-mega-item > a:visible')).toHaveCount(22);
+    await expect(menu.locator('details[open]')).toHaveCount(0);
+    await expect(menu.locator('.bn-mega-item > a:visible')).toHaveCount(0);
+    await expect(menu.locator('.bn-mega-seal')).toBeVisible();
     await page.evaluate(()=>document.fonts.ready);
     const read=await menu.evaluate(el=>{
       const columns=[...el.querySelectorAll('.bn-mega-column')];
@@ -199,12 +208,13 @@ for(const [home] of editions) for(const [viewport,roomy] of [
       const secondary=columns.filter(col=>col.children.length===2);
       return {
         navigationWidth:rect(el.querySelector('.bn-mega-stack')).width,
+        headerGap:primary[0].top-rect(document.querySelector('.site-header')).bottom,
         columnGaps:columns.slice(0,-1).map((col,i)=>rect(columns[i+1]).left-rect(col).right),
         groupGaps:secondary.map(col=>rect(col.children[1]).top-rect(col.children[0]).bottom),
         firstRow:primary.map(row=>[row.top,row.bottom]),
         secondRow:secondary.map(col=>rect(col.children[1]).top),
         itemGap:parseFloat(getComputedStyle(el.querySelector('.bn-mega-submenu')).rowGap),
-        allFit:[...el.querySelectorAll('summary,.bn-mega-item > a,.bn-mega-desc')].every(c=>{
+        allFit:[...el.querySelectorAll('summary')].every(c=>{
           const box=rect(c);
           return (c.matches('.bn-mega-desc') || box.height>=44)
             && box.top>=bounds.top && box.bottom<=bounds.bottom
@@ -213,6 +223,7 @@ for(const [home] of editions) for(const [viewport,roomy] of [
         overflow:[el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]
       };
     });
+    expect(read.headerGap).toBeGreaterThanOrEqual(50);
     expect(read.columnGaps).toHaveLength(3);
     expect(read.groupGaps).toHaveLength(2);
     expect(read.columnGaps.every(x=>x>=28&&x<=64.1)).toBe(true);
@@ -225,21 +236,46 @@ for(const [home] of editions) for(const [viewport,roomy] of [
       expect(Math.abs(read.secondRow[0]-read.secondRow[1])).toBeLessThan(1);
       expect(read.navigationWidth).toBeGreaterThan(viewport.width>=1920?1400:viewport.width*.94);
     }
+    for(const [name,count] of [['services',4],['prices',2],['work',4],['journal',5],['about',3],['contact',4]]){
+      const group=menu.locator('[data-menu-group="'+name+'"]');
+      const summary=group.locator('summary');
+      await summary.click();
+      await expect(menu.locator('details[open]')).toHaveCount(1);
+      await expect(group.locator('.bn-mega-item > a:visible')).toHaveCount(count);
+      await expect(menu.locator('.bn-mega-seal')).toBeHidden();
+      await expect(group.locator('.bn-mega-item > a').last()).toBeInViewport();
+      expect(await menu.evaluate(el=>el.scrollHeight-el.clientHeight)).toBe(0);
+      await summary.click();
+      await expect(group).toHaveJSProperty('open',false);
+    }
+    await menu.locator('[data-menu-group="services"] summary').click();
+    await menu.locator('[data-menu-group="work"] summary').click();
+    await expect(menu.locator('details[open]')).toHaveCount(2);
+    const trigger=page.locator('.site-header .menu-btn');
+    await trigger.click();
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await expect(menu.locator('details[open]')).toHaveCount(0);
+    await expect(menu.locator('.bn-mega-item > a:visible')).toHaveCount(0);
   });
 }
 
 for(const [home] of editions){
   test(`short desktop menu can reach the last contact link by keyboard: ${home}`,async({page})=>{
-    await page.setViewportSize({width:1024,height:420});
+    await page.setViewportSize({width:1024,height:340});
     await page.goto(home,{waitUntil:'domcontentloaded'});
     const trigger=page.locator('.site-header .menu-btn');
     const menu=page.locator('#bn-mega-menu');
     await trigger.press('Enter');
-    await expect(menu.locator('details[open]')).toHaveCount(6);
-    await expect(menu.locator('.bn-mega-item > a:visible')).toHaveCount(22);
+    await expect(menu.locator('details[open]')).toHaveCount(0);
+    await expect(menu.locator('.bn-mega-item > a:visible')).toHaveCount(0);
     const phone=menu.locator('a[data-menu-contact-role="phone"]');
-    await expect(phone).not.toBeInViewport();
     await expect(menu.locator('[data-menu-group="services"] summary')).toBeFocused();
+    for(let i=0;i<5;i++)await page.keyboard.press('Tab');
+    await expect(menu.locator('[data-menu-group="contact"] summary')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(menu.locator('details[open]')).toHaveCount(1);
+    await expect(phone).not.toBeInViewport();
     for(let i=0;i<27&&!(await phone.evaluate(el=>document.activeElement===el));i++){
       await page.keyboard.press('Tab');
     }
@@ -286,3 +322,49 @@ for(const [home] of editions)for(const viewport of [{width:390,height:844},{widt
     expect(await dimensions()).toEqual(initial);
   });
 }
+
+/* These are the actual public background assets, separate from text and the
+   tonal paper/navy fill. Exercise browser paint, not just CSS declarations. */
+test('shared paper and navy diagonal assets leave the final rows transparent',async({page})=>{
+  await page.setViewportSize({width:1024,height:768});
+  await page.goto('/event-references/',{waitUntil:'domcontentloaded'});
+  const consent=page.locator('.cookie.show [data-decline]');
+  if(await consent.isVisible())await consent.click();
+  const variants=['paper-rail-fade','navy-rail-fade','paper-fold','paper-counter','paper-mount','blue-fold','blue-register','blue-index'];
+  for(const name of variants){
+    const fixture=await page.evaluateHandle(async name=>{
+      const asset='/assets/img/brand/diagonal/'+name+'.svg';
+      await fetch(asset).then(r=>{if(!r.ok)throw Error(asset+' failed to load');});
+      const el=document.createElement('div');
+      el.style.cssText='position:fixed;top:80px;left:45px;width:280px;height:340px;z-index:2147483640;';
+      el.style.backgroundColor=name.startsWith('paper')?'#fff':'#102037';
+      el.style.backgroundImage='url("'+asset+'")';
+      el.style.backgroundPosition='right top';
+      el.style.backgroundRepeat='no-repeat';
+      el.style.backgroundSize=name.endsWith('rail-fade')?'22px 100%':'100% 100%';
+      document.body.append(el);
+      return el;
+    },name);
+    const el=fixture.asElement();
+    const pixels=(await el.screenshot()).toString('base64');
+    const ink=await el.evaluate(async(e,data)=>{
+      const img=new Image();img.src='data:image/png;base64,'+data;await img.decode();
+      const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+      const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+      const base=e.style.backgroundColor.match(/\d+/g).map(Number);
+      let painted=false,tailPeak=0;
+      const full=ctx.getImageData(0,0,c.width,c.height).data;
+      for(let y=0;y<c.height;y++){
+        for(let x=0;x<c.width;x++){
+          const d=(y*c.width+x)*4;
+          const deviation=Math.max(...base.map((v,j)=>Math.abs(full[d+j]-v)));
+          if(y<c.height*.8&&deviation>2)painted=true;
+          if(y>=c.height*.99)tailPeak=Math.max(tailPeak,deviation);
+        }
+      }
+      return {painted,tailPeak};
+    },pixels);
+    expect(ink,name).toEqual({painted:true,tailPeak:0});
+    await el.evaluate(e=>e.remove());await fixture.dispose();
+  }
+});

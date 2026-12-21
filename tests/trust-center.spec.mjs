@@ -65,7 +65,7 @@ test('legacy container and card-grid markup uses the shared constrained grid', a
 const navigationRoutes = ['/', '/hu/', '/de-at/'];
 for (const route of navigationRoutes) {
   for (const viewport of [{width:1024,height:650},{width:1180,height:700},{width:1440,height:768}]) {
-    test(`wide menu opens all localized groups without scrolling: ${route} ${viewport.width}×${viewport.height}`, async ({ page }) => {
+    test(`wide menu starts with six localized chapters, all folded and within view: ${route} ${viewport.width}×${viewport.height}`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto(route);
       const button = page.locator('.menu-btn');
@@ -76,15 +76,16 @@ for (const route of navigationRoutes) {
       const menu = page.locator('#bn-mega-menu');
       await expect(menu.getByRole('dialog')).toBeFocused();
       await expect(button).toHaveAttribute('aria-expanded', 'true');
-      await expect(menu.locator('details[open]')).toHaveCount(6);
-      await expect(menu.locator('.bn-mega-item > a:visible')).toHaveCount(22);
-      await expect(menu.locator('.bn-mega-desc:visible')).toHaveCount(22);
+      await expect(menu.locator('details[open]')).toHaveCount(0);
+      await expect(menu.locator('.bn-mega-item > a:visible')).toHaveCount(0);
+      await expect(menu.locator('.bn-mega-desc:visible')).toHaveCount(0);
       await expect(menu.locator('a[data-menu-contact-role="phone"]')).toHaveAttribute('href', /^tel:\+43/);
       const fits = await menu.evaluate(el => {
         const rect=el.getBoundingClientRect(), header=document.querySelector('.site-header').getBoundingClientRect();
         const tracks=getComputedStyle(el.querySelector('.bn-mega-stack')).gridTemplateColumns.split(' ');
-        const controls=[...el.querySelectorAll('summary,.bn-mega-item > a')];
-        return tracks.length===4 && Math.abs(rect.top-header.bottom)<=2 &&
+        const controls=[...el.querySelectorAll('summary')];
+        return controls.length===6 && tracks.length===4 && Math.abs(rect.top-header.bottom)<=2 &&
+          controls[0].getBoundingClientRect().top-header.bottom>=50 &&
           el.scrollWidth<=el.clientWidth+1 && el.scrollHeight<=el.clientHeight+1 &&
           controls.every(control=>{
             const r=control.getBoundingClientRect();
@@ -100,7 +101,7 @@ for (const route of navigationRoutes) {
   }
 
   test(`wide and narrow keyboards traverse the same localized links: ${route}`, async ({ page }) => {
-    await page.setViewportSize({width:1024,height:410});
+    await page.setViewportSize({width:1024,height:340});
     await page.goto(route);
     const button=page.locator('.menu-btn');
     const menu=page.locator('#bn-mega-menu');
@@ -111,10 +112,20 @@ for (const route of navigationRoutes) {
     await button.focus();
     await page.keyboard.press('Enter');
     await expect(first).toBeFocused();
+    await page.keyboard.press('Enter');
     await page.keyboard.press('Tab');
     await expect(firstLink).toBeFocused();
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Shift+Tab');
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    const contact=menu.locator('[data-menu-group="contact"] > summary');
+    await expect(contact).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(menu.locator('details[open]')).toHaveCount(2);
+    for(let i=0;i<4;i++)await page.keyboard.press('Tab');
+    await expect(phone).toBeFocused();
+    await page.keyboard.press('Tab');
     await expect(close).toBeFocused();
     await page.keyboard.press('Shift+Tab');
     await expect(phone).toBeFocused();
@@ -123,6 +134,11 @@ for (const route of navigationRoutes) {
 
     await page.setViewportSize({width:375,height:812});
     await expect(menu.locator('details[open]')).toHaveCount(1);
+    await expect(phone).toBeFocused();
+    await page.setViewportSize({width:1024,height:768});
+    await expect(menu.locator('details[open]')).toHaveCount(1);
+    await expect(phone).toBeFocused();
+    await page.setViewportSize({width:375,height:812});
     await expect(phone).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(button).toBeFocused();

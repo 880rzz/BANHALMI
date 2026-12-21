@@ -60,7 +60,11 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
         await page.route('**/*', req => req.request().url().startsWith(front) ? req.continue() : req.abort());
         await page.goto(front + home,{waitUntil:'domcontentloaded'});
         const panel = page.locator('.hero-copy-only[data-bn-hero-edition]');
-        const overview = panel.locator('.home-hero-service-band .btn');
+        const overview = panel.locator('.home-hero-service-band a.btn-link');
+        const monthly = panel.locator('[data-photography-path="monthly"]');
+        assert.equal(await monthly.getAttribute('href'),plan);
+        assert.ok(await monthly.isVisible(),lang+' monthly route is independently visible');
+        assert.equal(await overview.evaluate(a=>getComputedStyle(a).borderTopWidth),'0px',lang+' overview is a plain link');
         const quote = panel.locator('.btn-primary');
         assert.equal(await overview.getAttribute('href'),overviews.get(home));
         assert.ok(await overview.isVisible(),lang+' overview action is visible');
@@ -73,8 +77,12 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
         if (width === 390 || width === 1024 || width === 1440) {
           const cards = page.locator('#services .cards > a.card');
           assert.equal(await cards.count(),4,lang+' service entry count');
-          const surface = await page.locator('#services').evaluate(el=>getComputedStyle(el).backgroundImage);
-          assert.match(surface,/135deg/,lang+' diagonal paper field');
+          const surface = await page.locator('#services').evaluate(el=>{
+            const ink=el.querySelector(':scope > .bn-diagonal-motion-clip > .bn-diagonal-motion-ink');
+            return {base:getComputedStyle(el).backgroundImage,ink:ink&&getComputedStyle(ink).backgroundImage};
+          });
+          assert.match(surface.ink||surface.base,/\/brand\/diagonal\/paper-rail-fade\.svg/,lang+' fade-masked diagonal paper field');
+          assert.match(surface.base,/linear-gradient/,lang+' static paper base');
           for (const card of await cards.all()) {
             const shape = await card.evaluate(el=>({
               parent:getComputedStyle(el).clipPath,
