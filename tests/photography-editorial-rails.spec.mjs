@@ -6,6 +6,27 @@ const editions=[
   ['/de-at/', '/de-at/eventreferenzen/', ['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/','/de-at/fine-art/']]
 ];
 const viewportWidths=[320,390,820,1024,1440];
+const ruleForHeading=el=>{
+  const style=getComputedStyle(el), rule=getComputedStyle(el,'::before');
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  let glyph=null;
+  while(walker.nextNode()){
+    const n=walker.currentNode, i=n.data.search(/\S/);
+    if(i<0)continue;
+    const r=new Range();
+    r.setStart(n,i);r.setEnd(n,i+1);
+    const box=r.getBoundingClientRect();
+    if(box.width&&box.height){glyph=box.left;break;}
+  }
+  return {position:rule.position,display:rule.display,height:parseFloat(rule.blockSize),glyph,
+    x:el.getBoundingClientRect().left+parseFloat(style.paddingLeft)+parseFloat(style.borderLeftWidth)+parseFloat(rule.marginLeft)};
+};
+const checkRule=mark=>{
+  expect(mark).toMatchObject({position:'static',display:'block',height:1});
+  expect(mark.glyph).not.toBeNull();
+  expect(Math.abs(mark.x-mark.glyph)).toBeLessThanOrEqual(1);
+};
+
 
 test.beforeEach(async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -57,6 +78,7 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
           titleWidth:rect(head).width,gridWidth:rect(grid).width};
       });
       expect(galleryGeometry.rail.every(x=>Math.abs(x)<=1)).toBe(true);
+      checkRule(await page.locator('[data-service-gallery] .section-head h2').first().evaluate(ruleForHeading));
       if(pathname.includes('event')||pathname.includes('rendezvenyfotozas')){
         expect(galleryGeometry.caption).toBe(1);
         if(width>=1024)expect(galleryGeometry.gridWidth).toBeGreaterThan(galleryGeometry.titleWidth);
@@ -84,7 +106,9 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
           };
           const pairs=titleBody.map(p=>{
             const title=p.previousElementSibling;
-            return {title:glyph(title),copy:glyph(p),mark:parseFloat(getComputedStyle(title,'::before').insetInlineStart),rail};
+            const style=getComputedStyle(title), mark=getComputedStyle(title,'::before');
+            const left=title.getBoundingClientRect().left+parseFloat(style.paddingLeft)+parseFloat(style.borderLeftWidth)+parseFloat(mark.marginLeft);
+            return {title:glyph(title),copy:glyph(p),mark:left,inFlow:mark.position==='static'&&mark.display==='block'&&parseFloat(mark.blockSize)===1,rail};
           });
           return {pairs,parts:parts.map(el=>{const style=getComputedStyle(el);return [style.backgroundImage,parseFloat(style.paddingInlineStart)];})};
         }));
@@ -95,7 +119,8 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
       expect(pairs.length).toBeGreaterThan(0);
       for(const x of pairs.filter(pair=>pair.title!==null&&pair.copy!==null)){
         expect(Math.abs(x.title-x.copy),JSON.stringify(x)).toBeLessThanOrEqual(1);
-        if(Number.isFinite(x.mark))expect(x.title+x.mark).toBeLessThan(x.copy);
+        expect(x.inFlow,JSON.stringify(x)).toBe(true);
+        expect(Math.abs(x.mark-x.copy),JSON.stringify(x)).toBeLessThanOrEqual(1);
       }
       for(const [paint,inset] of observations.flatMap(x=>x.parts)){
         // Flat prose must be plain; truly padded inset cards may own an 8px edge.
@@ -108,14 +133,30 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
     await page.setViewportSize({width,height:900});
     await page.goto(home,{waitUntil:'domcontentloaded'});
     const homePaint=await page.locator('#services .cards > .card').first().evaluate(el=>{
-      const s=getComputedStyle(el),f=getComputedStyle(el.querySelector('h3'),'::before');
-      return {layers:s.backgroundSize.split(',').map(x=>parseFloat(x)),pad:parseFloat(s.paddingInlineEnd),mark:parseFloat(f.insetInlineStart),
+      const s=getComputedStyle(el);
+      return {layers:s.backgroundSize.split(',').map(x=>parseFloat(x)),pad:parseFloat(s.paddingInlineEnd),
         pictureWidth:el.querySelector('img')?.getBoundingClientRect().width || 0};
     });
     expect(homePaint.layers.slice(0,2)).toEqual([8,8]);
     expect(homePaint.pad).toBeGreaterThan(homePaint.layers[0]);
     expect(homePaint.pictureWidth).toBeGreaterThan(100);
-    expect(homePaint.mark).toBeLessThan(0);
+    const railHeadings=page.locator('[data-homepage-archive-bridge] .section-head h2, [data-homepage-archive-bridge] .archive-card h3, #editorial-publication .section-head h2');
+    expect(await railHeadings.count()).toBeGreaterThanOrEqual(4);
+    for(const heading of await railHeadings.all()){
+      const nearCopy=heading.locator('xpath=following-sibling::p[1]');
+      const mark=await heading.evaluate(ruleForHeading);
+      checkRule(mark);
+      if(await nearCopy.count()){
+        expect(Math.abs((await nearCopy.evaluate(el=>el.getBoundingClientRect().left))-mark.x)).toBeLessThanOrEqual(1);
+      }
+    }
+    const learn=page.locator('#editorial-publication .section-head h2');
+    const learnCopy=page.locator('#editorial-publication .prose p').first();
+    expect(Math.abs((await learn.evaluate(ruleForHeading)).x-(await learnCopy.evaluate(el=>el.getBoundingClientRect().left)))).toBeLessThanOrEqual(1);
+    const serviceCards=page.locator('#services .cards').first();
+    const gridRule=await serviceCards.evaluate(el=>({border:getComputedStyle(el).borderTopWidth,before:getComputedStyle(el,'::before').content}));
+    expect(gridRule.border).toBe('0px');
+    expect(['none','normal']).toContain(gridRule.before);
     await page.goto(reference,{waitUntil:'domcontentloaded'});
     const archive=await page.evaluate(()=>{
       const hero=document.querySelector('.event-reference-site-hero');
@@ -129,6 +170,8 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
     });
     expect(Math.abs(archive.offset)).toBeLessThanOrEqual(1);
     expect(Math.abs(archive.cardOffset)).toBeLessThanOrEqual(1);
+    checkRule(await page.locator('.event-reference-site-hero h1').evaluate(ruleForHeading));
+    checkRule(await page.locator('.reference-work-list .reference-card-title').first().evaluate(ruleForHeading));
     expect(archive.rail.every(n=>n>=10&&n<=22.1)).toBe(true);
     expect(archive.overflow).toBeLessThanOrEqual(1);
   });

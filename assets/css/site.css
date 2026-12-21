@@ -6905,19 +6905,22 @@ html body main[data-homepage-redesign] #services :is(.section-head h2,.card h3){
   position:relative;
   box-sizing:border-box;
 }
-/* Set the gold mark in the gutter, not in the typography measure. */
+/* A short overline belongs to the heading's own content rail.
+   Keep the first glyph and adjacent prose in place; no side-rail marker. */
 html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6):not(.next-step-selector .card:first-child h3)::before,
 html body main[data-homepage-redesign] #services :is(.section-head h2,.card h3)::before,
 html body .next-step-selector .card:first-child h3::before{
   content:"";
-  position:absolute;
-  inset-inline-start:-.625rem;
-  inset-block:.22rem;
-  inline-size:2px;
+  display:block;
+  position:static;
+  inset:auto;
+  inline-size:1.55rem;
+  max-inline-size:100%;
+  block-size:1px;
+  margin:0 0 .36em;
   background-color:var(--bn-editorial-rule);
   pointer-events:none;
 }
-html body .next-step-selector .card:first-child h3{position:relative;}
 /* Unwrapped project panels share one column at every width, including
    the links. A separately centered heading would drift on large screens. */
 html body :is(main,#main) details.project-framework-drawer .project-framework-content > section.section-band > :is(h2,p,.service-framework-links){
@@ -6925,9 +6928,6 @@ html body :is(main,#main) details.project-framework-drawer .project-framework-co
   max-width:var(--apple-page-max);
   margin-inline:auto;
   padding-inline:var(--apple-gutter);
-}
-html body :is(main,#main) details.project-framework-drawer.service-framework-compact .project-framework-content > section.section-band > h2::before{
-  inset-inline-start:calc(var(--apple-gutter) - .625rem);
 }
 /* Keep the editorial hierarchy in weight and whitespace rather than scale.
    Lead paragraphs retain their original reading size. */
@@ -8106,6 +8106,10 @@ html body :is(main,#main) [data-bn-hero-edition] h1:not(.next-step-selector .car
   background:var(--bn-editorial-rule);
 }
 html body main .hero[data-bn-hero-edition] .lead{max-inline-size:62ch;}
+/* Centered statements have no single leading text edge. Keep them unmarked. */
+html body :is(main,#main) :is(.cta-band,.statement,.editorial-statement,.text-center) :is(h1,h2,h3,h4,h5,h6)::before{
+  content:none;
+}
 html body :is(main,#main) [data-bn-hero-edition] :is(.lead,.lede):not(.next-step-selector .card:first-child h3)::before{content:none;}
 html body main .hero[data-bn-hero-edition] :is(h1,.lead){border-inline-start:0;padding-inline-start:0;}
 html body main .hero[data-bn-hero-edition] > .wrap > :is(p,.prose,.hero-actions):last-child{margin-block-end:0;}
