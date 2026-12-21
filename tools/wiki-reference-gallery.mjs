@@ -5,6 +5,34 @@ export const wikiTitle=['Wikipedia use','Wikipedia-Nutzung','Wikipédia-használ
 export const wikiId='wikipedia-uses';
 export const wikiRecords=JSON.parse(fs.readFileSync('data/wiki-portrait-uses.json','utf8')).sort((a,b)=>b.uploadDate.localeCompare(a.uploadDate)||a.id.localeCompare(b.id));
 const records=wikiRecords;
+const bios=JSON.parse(fs.readFileSync('data/wiki-portrait-biographies.json','utf8'));
+const biographies=new Map(bios.map(row=>[row.id,row]));
+const publicLink=row=>Array.isArray(row.labels)&&row.labels.length===3&&row.labels.every(x=>typeof x==='string'&&x.trim())&&
+  /^https:\/\//.test(row.url)&&!new URL(row.url).username&&!new URL(row.url).password;
+for(const r of records){
+ const bio=biographies.get(r.id);
+ if(!bio||bio.bio.length!==3||bio.bio.some((x,i)=>!x.startsWith(bio.name?.[i]||r.name[i])||x.length>390)||
+  bio.localeInterview.length!==3||bio.localeInterview.some(i=>!bio.interviews[i])||
+  !bio.sources.length||![...bio.interviews,...bio.sources].every(publicLink))
+  throw Error('Invalid public portrait biography or interview '+r.id);
+}
+if(biographies.size!==records.length||bios.length!==records.length)throw Error('Expected one biography per Wikipedia portrait');
+const personArrow='&#8239;<svg class="reference-person-arrow" aria-hidden="true" focusable="false" width=".65em" height=".65em" viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function biographyName(r,i,escape){
+ const bio=biographies.get(r.id), interview=bio.interviews[bio.localeInterview[i]], name=bio.name?.[i]||r.name[i];
+ return '<strong><a data-reference-person class="editorial-inline-link" href="'+escape(interview.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+
+   escape(name+' · '+interview.labels[i])+'">'+escape(name.replaceAll(' ',' '))+personArrow+'</a></strong>';
+}
+function biographyPanel(r,i,escape){
+ const bio=biographies.get(r.id);
+ return '<p class="event-reference-story reference-portrait-biography" data-portrait-biography="'+escape(r.id)+'">'+biographyName(r,i,escape)+escape(bio.bio[i].slice((bio.name?.[i]||r.name[i]).length))+'</p>';
+}
+function biographySources(r,i,escape){
+ const bio=biographies.get(r.id), selected=bio.interviews[bio.localeInterview[i]], label=['About the person, separate from photograph credits','Zur Person, getrennt vom Bildnachweis','A portréalanyról, a fotó forrásaitól elkülönítve'][i];
+ return '<div class="event-reference-sources reference-portrait-biography-sources"><p><strong>'+escape(label)+'</strong></p>'+
+  [...bio.interviews.filter(x=>x.url!==selected.url),...bio.sources].map(x=>wikiExternal(escape,x.url,x.labels[i])).join('')+'</div>';
+}
+
 const labels=[
  {intro:'Verified examples of where photographs by Norbert Bánhalmi appear in Wikipedia articles or archived front pages. A credit or a Wikimedia Commons quality designation is not an endorsement, a commission or a political relationship.',image:'Cropped screenshot, captured 20 December 2026',photo:'Photo',article:'Wikipedia contributors · page text',index:'Other entries in the Wikimedia Commons usage index',listed:'This index can include changed pages and archives; only the screenshot examples were verified as visible here.'},
  {intro:'Belegte Beispiele für Aufnahmen von Norbert Bánhalmi in Wikipedia-Artikeln und archivierten Startseiten. Ein Fotocredit oder eine Qualitätsauszeichnung auf Wikimedia Commons bedeutet keine Empfehlung, keinen Auftrag und keine politische Verbindung.',image:'Ausschnitt eines Screenshots vom 20. Dezember 2026',photo:'Foto',article:'Wikipedia-Mitwirkende · Seitentext',index:'Weitere Einträge im Nutzungsverzeichnis von Wikimedia Commons',listed:'Das Verzeichnis kann geänderte Seiten und Archive enthalten. Nur die gezeigten Beispiele wurden hier visuell bestätigt.'},
@@ -36,7 +64,7 @@ export function renderWikiPortraitIndex(i,escape){
   const c=portraitPreview(r), license=r.photoLicense===by?'CC BY 4.0':'CC BY-SA 4.0';
   if(!c)throw Error('Missing selected Wikipedia portrait '+r.id);
   const media='<figure><img src="'+escape(c.path)+'" width="'+c.width+'" height="'+c.height+'" alt="'+escape(r.name[i]+' · '+c.label[i])+'" loading="lazy" decoding="async"><figcaption>'+escape(L.photo+': '+r.credits)+' · '+wikiExternal(escape,r.photoLicense,license,' license')+'<br>'+escape(L.article)+' · '+wikiExternal(escape,sa,'CC BY-SA 4.0',' license')+'</figcaption></figure>';
-  return '<li>'+uniqueReferenceLinks(renderReferenceCard({variant:'wiki-index',personScope:['wikipedia-'+r.id],media,title:escape(r.name[i]),publication:referencePublicationLine('Wikipedia',c.url,i),meta:'<p class="event-reference-meta">'+escape(wikiTitle[i])+'</p>',
+  return '<li>'+uniqueReferenceLinks(renderReferenceCard({variant:'wiki-index',linkTitlePeople:false,media,title:biographyName(r,i,escape),publication:referencePublicationLine('Wikipedia',c.url,i),meta:'<p class="event-reference-meta">'+escape(wikiTitle[i])+'</p>',
    summary:'<p class="event-reference-story">'+escape(c.label[i])+'</p>',label:referenceSourceLabel[i],
    primary:[wikiExternal(escape,c.url,c.label[i]),'<a href="#wikipedia-'+r.id+'">'+escape(detail)+'</a>']}))+'</li>';
  }).join('');
@@ -56,9 +84,9 @@ export function renderWikiEntry(r,i,escape,dateText,{extra=null,captureDate='',s
  const source=['Wikimedia Commons file history','Dateiversionen auf Wikimedia Commons','A Wikimedia Commons fájltörténete'][i];
  return renderReferenceCard({variant:'wiki',classes:'reference-media-project wiki-timeline-entry',attributes:'id="wikipedia-'+r.id+'"',
   media:[extra?.media||'',captures],subordinate,onNarrative,publication:referencePublicationLine('Wikipedia',shown[0]?.url,i),title:extra?.title||escape(r.name[i]+' · '+wikiTitle[i]),titleId:extra?.titleId,
-  meta:[captureDate,time],summary:extra?.summary||'<p class="event-reference-story">'+escape(shown[0].label[i])+'</p>',label:referenceSourceLabel[i],
+  meta:[captureDate,time],summary:[extra?.summary||'<p class="event-reference-story">'+escape(shown[0].label[i])+'</p>',biographyPanel(r,i,escape)],label:referenceSourceLabel[i],
   personScope:r.id==='magyar'?['March portrait and exact reuse']:[],primary:[...publicationLinks,...albumLinks,external(r.source,'Wikimedia Commons'),external(r.source+'#filehistory',source)],
-  sources:[extra?.sources||'',sourcesIndex]});
+  sources:[extra?.sources||'',sourcesIndex,biographySources(r,i,escape)]});
 }
 export function wikiPublicationLinks(record,i){
  const labels=['Archived or permanent version','Archivierte oder dauerhafte Version','Archivált vagy rögzített változat'];
@@ -68,7 +96,7 @@ export function wikiPublicationLinks(record,i){
 export function wikiGallerySchema(base,path,i){
  const page=base+path, referenceId=page+'#'+wikiId;
  const visible=records.map(r=>{
-  const c=portraitPreview(r), about={'@type':'Person',name:r.name[i]};
+  const c=portraitPreview(r), about={'@type':'Person',name:r.name[i],description:biographies.get(r.id).bio[i]};
   const article={'@type':'CreativeWork',url:c.url,name:c.label[i]};
   const photographer={'@type':'Person','@id':'https://www.banhalmi.art/#about',name:r.credits,description:labels[i].photo};
   const textContributors={'@type':'Organization',name:'Wikipedia contributors',description:labels[i].article,url:c.url};

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const read=p=>fs.readFileSync(p,'utf8');
+const prose=html=>html.replace(/<\/?strong(?:\s[^>]*)?>/gi,'');
 const copy=JSON.parse(read('tools/content/audience-journeys-20261006.json'));
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#x27;');
 for(const [lang,d] of Object.entries(copy)){
@@ -9,7 +10,7 @@ for(const [lang,d] of Object.entries(copy)){
  assert.ok(!h.includes('services-quote-cta')&&!h.includes('client-decision-bridge')&&!h.includes('presence-thesis'),lang+' homepage filler sections removed');
  assert.ok(h.includes('href="'+d.quote+'"')&&h.includes(esc(d.quoteCta)),lang+' homepage hero quote CTA uses the shared quote label and route');
  assert.ok(!h.includes('data-persona-path="everyday-portrait"'),lang+' homepage no longer shows a detached everyday-portrait price row');
- assert.ok(portrait.includes('id="portrait-options"')&&portrait.includes(esc(d.portraitLead)),lang+' non-executive meaning is visible');
+ assert.ok(portrait.includes('id="portrait-options"')&&prose(portrait).includes(esc(d.portraitLead)),lang+' non-executive meaning is visible');
  assert.ok(portrait.includes('?service=portrait&amp;portrait_mode=headshotcv'),lang+' explicit CV link selects CV, not executive pricing');
  const main=art.slice(art.indexOf('<main'),art.indexOf('</main>')),heroImage=main.indexOf('<figure class="service-hero-image editorial-hero reveal" data-service-hero-image="fine-art-professional"'),guide=main.indexOf('id="artist-packages-guide"'),professional=main.indexOf('id="professional-portfolio"'),personal=main.indexOf('id="personal-fine-art"'),gallery=main.indexOf('data-service-gallery');
  assert.ok(heroImage>0&&heroImage<guide&&guide<professional&&professional<personal&&personal<gallery,lang+' professional portfolio comes before the concise ART handoff and gallery');
@@ -17,7 +18,7 @@ for(const [lang,d] of Object.entries(copy)){
  assert.ok(art.includes('id="personal-fine-art"')&&art.includes(d.privateUrl),lang+' personal ART services have the correct owner');
  assert.match(main, /data-service-pain/); // Service-specific client problem, distinct from the professional package boundary.
  assert.ok(art.includes('data-professional-package-inclusions')&&art.indexOf('data-professional-package-inclusions')>professional,lang+' image inclusions are disclosed in the pricing section');
- assert.ok(art.includes(esc(d.professionalIncluded)),lang+' total included images, extras and estimate status are visible');
+ assert.ok(prose(art).includes(esc(d.professionalIncluded)),lang+' total included images, extras and estimate status are visible');
  assert.ok(art.includes('data-art-quote="professional" href="'+d.quote+'?service=fine-art&amp;art_type=performer#quote-calculator"'),lang+' professional portfolio quote handoff');
  assert.ok(art.includes('href="'+d.quote+'?service=fine-art&amp;art_type=performer#quote-calculator"'),lang+' professional portfolio estimate preserves performer intent');
  assert.ok(quote.includes('id="art_type-performer"'),lang+' artist quote keeps a dedicated performer choice');

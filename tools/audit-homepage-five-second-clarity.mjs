@@ -15,7 +15,7 @@ for(const {file,quote,services,location,brand} of variants){
   assert.ok(hero,file+': homepage copy hero missing');
   const h1=hero.match(/<h1>([^<]+)<\/h1>/i)?.[1];
   assert.ok(h1 && h1.length<95,file+': short brand H1 required');
-  const summary=hero.match(/<\/h1>\s*<p>([^<]+)<\/p>/i)?.[1];
+  const summary=hero.replace(/<\/?strong(?:\s[^>]*)?>/gi,'').match(/<\/h1>\s*<p>([^<]+)<\/p>/i)?.[1];
   assert.ok(summary && summary.length<=260,file+': concise brand explanation required');
   assert.match(summary,brand,file+': brand missing');
   assert.match(summary,location,file+': geography missing');

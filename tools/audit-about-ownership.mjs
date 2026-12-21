@@ -10,14 +10,15 @@ const biographyFacts = new Map([
 const failures=[];
 for(const file of pages){
   const html=fs.readFileSync(file,'utf8');
+  const prose=html.replace(/<\/?strong(?:\s[^>]*)?>/gi,'');
   for(const token of forbidden) if(html.includes(token)) failures.push(`${file}: ART-owned full archive section survived: ${token}`);
   if(!html.includes('id="artistic-archive"')) failures.push(`${file}: canonical ART archive bridge missing`);
   const artLinks=(html.match(/https:\/\/www\.banhalmi\.art\//g)||[]).length;
   if(artLinks<2) failures.push(`${file}: archive bridge must expose both archive and press/source path`);
   for (const fact of biographyFacts.get(file)) {
-    if(!html.includes(fact)) failures.push(`${file}: visible professional/archival boundary fact missing: ${fact}`);
+    if(!prose.includes(fact)) failures.push(`${file}: visible professional/archival boundary fact missing: ${fact}`);
   }
-  if(!/<p[^>]*>[^<]*2006[^<]*<a href="https:\/\/www\.hipstudio\.hu\/kapcsolat">HIPStudio<\/a>/.test(html)) failures.push(`${file}: first-party HIPStudio history reference missing`);
+  if(!/<p[^>]*>[^<]*2006[^<]*<a href="https:\/\/www\.hipstudio\.hu\/kapcsolat">HIPStudio<\/a>/.test(prose)) failures.push(`${file}: first-party HIPStudio history reference missing`);
   const h1=(html.match(/<h1\b/gi)||[]).length;
   if(h1!==1) failures.push(`${file}: expected exactly one H1, found ${h1}`);
 }

@@ -41,7 +41,7 @@ for (const [locale, url] of Object.entries(map)) {
   assert(references.includes('/#budapest-institutional-references"'));
   const production = src.match(/<section\b[^>]+id="production"[\s\S]+?<\/section>/)?.[0];
   const team = src.match(/<section\b[^>]+id="team"[\s\S]+?<\/section>/)?.[0];
-  const principle = production?.match(/<p data-production-principle="">([^<]+)<\/p>/)?.[1];
+  const principle = production?.match(/<p data-production-principle="">((?:[^<]|<\/?strong(?: data-editorial-emphasis="")?>)+)<\/p>/)?.[1]?.replace(/<\/?strong(?: data-editorial-emphasis="")?>/g, '');
   assert(principle && principle.includes('?'), 'Start with the intended outcome');
   const model = team?.match(/<div class="prose" data-team-model="">([\s\S]+?)<\/div>/)?.[1];
   assert(model && model.includes('href="https://vipach.at/"'));

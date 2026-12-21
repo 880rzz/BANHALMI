@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {renderReferenceCard,referenceSlotOrder,referenceSourceLabel} from '../tools/reference-card-content.mjs';
+import {renderReferenceCard,referenceSlotOrder,referenceSourceLabel,referencePublicationLine} from '../tools/reference-card-content.mjs';
 import {uniqueReferenceLinks} from '../tools/reference-link-identity.mjs';
 test('Shared reference card has one cover, visible story/credit, and a single source disclosure',()=>{
  const full=renderReferenceCard({title:'One project',media:['<figure><img alt="Exact photo"><figcaption>Photo by Author <a href="https://example.com/image">Exact file</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">License</a></figcaption></figure>','<figure id="second-photo"><img src="/assets/archive.webp" alt="Secondary photo"><figcaption>Separate photo credit</figcaption></figure>'],
@@ -47,4 +47,15 @@ test('Scope verified people and keep one clickable canonical URL even when sourc
 test('A name-only reference heading can carry the verified profile when the story has no such link',()=>{
  const card=renderReferenceCard({title:'Kami Witmer · Interview',attributes:'id="published-amcham-empowerus-launch"',linkTitlePeople:true});
  assert.match(card,/<h3[^>]*><strong><a data-reference-person[^>]*>Kami Witmer&#8239;<svg .*?<\/svg><\/a><\/strong>/);
+});
+
+test('Emphasis identifies the main date, publisher and evidence link without bolding surrounding copy',()=>{
+ const full=renderReferenceCard({title:'One project',meta:'<p>Published: <time datetime="2026-12-20">20 December</time> · Recorded: <time datetime="2026-11-18">18 November</time></p>',summary:'<p>Plain archived context.</p>',publication:referencePublicationLine('Publisher News','https://example.com/report',0),
+  primary:['<a href="https://example.com/report">Original publication</a>','<a href="https://example.com/album">Related album</a>']});
+ assert.match(full,/<time datetime="2026-12-20"><strong>20\u00a0December<\/strong><\/time>/);
+ assert.match(full,/<time datetime="2026-11-18">18\u00a0November<\/time>/);
+ assert.match(full,/Publication: <strong>Publisher News<\/strong> ·\u00a0example\.com/);
+ assert.match(full,/<a data-reference-primary href="https:\/\/example\.com\/report" data-reference-source-name><strong>Original publication<\/strong> /);
+ assert.match(full,/<a href="https:\/\/example\.com\/album" data-reference-source-name>Related album /);
+ assert.match(full,/<p>Plain archived context\.<\/p>/);
 });
