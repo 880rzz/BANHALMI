@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
+import {createHash} from "node:crypto";
 const pages=["fine-art/index.html","de-at/fine-art/index.html","hu/muveszi-fotografia/index.html"];
 const expectedHero="/assets/img/fine-art/hero/fine-art-hero-960.webp";
 const expectedImageCount=46;
-const expectedRestrictedCount=16;
+const expectedRestrictedCount=14;
+const clearedPaths=[
+ "/assets/img/fine-art/archive-extended/banhalmi-art-archive-19-monochrome-intimate-portrait.webp",
+ "/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-22-vertical-deep.webp",
+];
 let baseline=null;
 let restrictedBaseline=null;
 for(const page of pages){
@@ -13,6 +18,19 @@ for(const page of pages){
  assert.ok(existsSync(expectedHero.slice(1)),page+": missing hero asset");
  const section=html.match(/<section\b[^>]*class="[^"]*service-gallery-section[^"]*"[^>]*>[\s\S]*?<\/section>/i)?.[0]||"";
  assert.ok(section,page+": missing visible gallery section");
+ assert.match(section,/id="fine-art-selected-work"/,page+": published gallery anchor must resolve");
+ assert.ok(html.indexOf("data-service-approach")<html.indexOf("data-service-decisions"),page+": approach precedes service decisions");
+ assert.ok(html.indexOf("data-service-decisions")<html.indexOf('id="fine-art-selected-work"'),page+": decisions must remain before the gallery");
+ assert.ok(html.includes('href="#fine-art-selected-work"'),page+": accessible gallery shortcut missing");
+ const restore=(kind)=>section.match(new RegExp(`<div[^>]*data-universal-gallery-scope="${kind}"[^>]*>([\\s\\S]*?)<\\/div>`))?.[1]||"";
+ const publicGallery=restore("public-art"), adultGallery=restore("adult-art");
+ assert.ok(publicGallery&&adultGallery,page+": split gallery scopes missing");
+ assert.doesNotMatch(publicGallery,/data-age-restricted|\/age-preview\//,page+": public gallery must not contain guarded items");
+ const paths=[...publicGallery.matchAll(/data-lightbox-src="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(paths.length,32,page+": historical public gallery count must match reviewed roster");
+ assert.equal(createHash("sha256").update(paths.join("\n")).digest("hex"),"d51304b9d00ee8fa38b1032e13f7eb53b52f327cfb19069ec25d09f121df2c91",page+": historic public original order changed");
+ for(const src of clearedPaths){assert.ok(paths.includes(src)&&publicGallery.includes('src="'+src+'"'),page+": restored original missing "+src);}
+ assert.equal((adultGallery.match(/data-age-restricted="true"/g)||[]).length,14,page+": every adult tile must still be gated");
  const sources=[...section.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map(m=>m[1]);
  assert.equal(sources.length,expectedImageCount,page+": gallery image count regression");
  const buttons=[...section.matchAll(/<button\b[^>]*\bdata-lightbox-src="([^"]+)"[^>]*>/gi)];
@@ -39,6 +57,14 @@ for(const page of pages){
 
 // Ensure gallery navigation and keyboard shortcuts cannot bypass the 18+ gate.
 const lightboxScript=readFileSync("assets/js/main.js","utf8");
+assert.match(lightboxScript,/activeGallery=g\.hasAttribute\('data-universal-gallery-scope'\)\?g:null/, "scoped gallery selection must be opt-in");
+assert.match(lightboxScript,/activeGallery\?\[activeGallery\]:galleries/, "public lightbox navigation must stay in the same scope");
+const manifest=JSON.parse(readFileSync("data/fine-art-archive.json","utf8"));
+const corrected=manifest.associatedMedia.find(x=>x.id==="fine-art-archive-19");
+assert.equal(corrected?.file,clearedPaths[0],"manifest must retain the exact original path for restored public art");
+assert.ok(!corrected.ageRestricted&&!corrected.previewFile,"manifest must not classify the restored public archive portrait as adult");
+assert.equal(manifest.associatedMedia.filter(x=>x.ageRestricted).length,2,"other protected archive pictures must remain protected");
+assert.match(readFileSync("glamour/index.html","utf8"),/window\.location\.replace\("https:\/\/www\.banhalmiphotography\.com\/fine-art\/"\+window\.location\.hash\)/,"old English gallery fragment must survive the redirect");
 assert.match(lightboxScript,/function requestOpen\(index,trigger\)[\s\S]*?isRestricted\(items\[index\]\)&&!ageVerified[\s\S]*?showAgeDialog\(index,trigger\|\|items\[index\]\)/,"restricted image must be gated before opening");
 assert.match(lightboxScript,/universal-lightbox-next[^\n]*requestOpen\(current\+1\)/,"next control must pass through age gate");
 assert.match(lightboxScript,/universal-lightbox-prev[^\n]*requestOpen\(current-1\)/,"previous control must pass through age gate");

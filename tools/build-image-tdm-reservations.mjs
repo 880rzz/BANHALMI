@@ -47,6 +47,14 @@ for (const record of [...catalog, ...archive]) {
   if (p && owned(record) && !excluded(p)) {
     assert(asset(p), 'Selected original does not exist: ' + p);
     qualified.add(p);
+    if (record.legacyRightsReservedPreview) {
+      // Reclassification changes visibility, not protection of the still-shipped old preview and its audited renditions.
+      const legacy = local(record.legacyRightsReservedPreview);
+      const expected = '/assets/img/fine-art/age-preview/' + path.posix.basename(stem(p)) + '-18-preview.webp';
+      assert.equal(legacy, expected, 'Legacy preview must correspond to this exact owned original');
+      assert(asset(legacy) && !excluded(legacy), 'Reviewed legacy preview is missing or excluded: ' + legacy);
+      qualified.add(legacy);
+    }
   }
 }
 

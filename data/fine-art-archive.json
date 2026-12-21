@@ -369,24 +369,20 @@
     },
     {
       "id": "fine-art-archive-19",
-      "file": "/assets/img/fine-art/age-preview/banhalmi-art-archive-19-monochrome-intimate-portrait-18-preview.webp",
+      "file": "/assets/img/fine-art/archive-extended/banhalmi-art-archive-19-monochrome-intimate-portrait.webp",
+      "legacyRightsReservedPreview": "/assets/img/fine-art/age-preview/banhalmi-art-archive-19-monochrome-intimate-portrait-18-preview.webp",
       "sourceFile": "Bűn.jpg",
       "width": 2000,
       "height": 1333,
       "title": {
-        "en": "Monochrome intimate portrait with clasped hands and lowered gaze",
-        "hu": "Fekete-fehér intim portré összekulcsolt kézzel és lehajtott tekintettel",
-        "de-AT": "Monochromes intimes Porträt mit gefalteten Händen und gesenktem Blick"
+        "en": "Black-and-white portrait with clasped hands and lowered eyes",
+        "de-AT": "Schwarz-Weiß-Porträt mit gefalteten Händen und gesenktem Blick",
+        "hu": "Fekete-fehér portré összekulcsolt kézzel és lehajtott tekintettel"
       },
       "creator": {
         "@id": "https://www.banhalmi.art/#about"
       },
       "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
-      "ageRestricted": true,
-      "contentRating": "18+",
-      "requiredMinAge": 18,
-      "previewFile": "/assets/img/fine-art/age-preview/banhalmi-art-archive-19-monochrome-intimate-portrait-18-preview.webp",
-      "fullSizeViewing": "Available through the website after an 18+ self-declaration.",
       "copyrightHolder": {
         "@id": "https://www.banhalmi.art/#about",
         "@type": "Person",
@@ -394,7 +390,8 @@
       },
       "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
       "license": "https://www.banhalmiphotography.com/terms-conditions/",
-      "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/"
+      "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+      "sha256": "f58edb42221471e13fadb65b9c4982dc9a39ec126e87dc9b335582f496b33235"
     },
     {
       "id": "fine-art-archive-20",

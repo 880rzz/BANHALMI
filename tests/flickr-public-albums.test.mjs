@@ -39,7 +39,8 @@ test('Public portfolio albums need no external publication and attachments do no
 
 test('Every album in the verified public collection appears exactly once in each localized chronology',()=>{
  const snapshot=read('data/flickr-public-collection-snapshot.json');
- assert.equal(new Set(snapshot.albumIds).size,39);
+ assert.equal(new Set(snapshot.albumIds).size,snapshot.albumIds.length);
+ assert.ok(snapshot.albumIds.length>=40&&snapshot.albumIds.includes('72177720337673039'));
  for(const p of ['event-references','de-at/eventreferenzen','hu/rendezvenyreferenciak']){
   const doc=fs.readFileSync(p+'/index.html','utf8').split('id="public-reference-catalog"')[1].split('</section>')[0];
   const refs=[...doc.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(x=>referenceLinkKey(x[1]));

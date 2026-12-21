@@ -606,5 +606,40 @@
     ],
     "date": "2021-09-20",
     "sources": []
+  },
+  {
+    "url": "https://www.linkedin.com/posts/vikospeier_the-amcham-austria-christmas-gala-was-a-great-ugcPost-7539208761354256385-iJFY/",
+    "title": "AmCham Austria Christmas Gala",
+    "publisher": "Vikó Speier · LinkedIn",
+    "kind": "mention",
+    "date": "2026-12-15",
+    "dateKind": "event",
+    "titles": [
+      "AmCham Austria Christmas Gala",
+      "Weihnachtsgala der AmCham Austria",
+      "Az AmCham Austria karácsonyi gálája"
+    ],
+    "places": [
+      "Park Hyatt Vienna",
+      "Park Hyatt Vienna",
+      "Park Hyatt Vienna"
+    ],
+    "sources": [
+      "https://www.leadersnet.at/news/106804,amcham-jahresausklang-vereinte-wirtschaft-und-diplomatie-im.html"
+    ],
+    "sourceLabels": [
+      [
+        "Vikó Speier on LinkedIn",
+        "LEADERSNET coverage"
+      ],
+      [
+        "Vikó Speier auf LinkedIn",
+        "Bericht von LEADERSNET"
+      ],
+      [
+        "Vikó Speier a LinkedInen",
+        "A LEADERSNET beszámolója"
+      ]
+    ]
   }
 ]

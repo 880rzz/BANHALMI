@@ -8,7 +8,8 @@
     "url": "https://at.usembassy.gov/ambassador-art-fisher/",
     "projects": [
       "published-selectusa-investors-luncheon",
-      "published-destination-usa-vienna"
+      "published-destination-usa-vienna",
+      "linkedin:7539208761354256385"
     ]
   },
   {
@@ -36,7 +37,8 @@
     "aliases": [],
     "url": "https://at.linkedin.com/in/karin-zeltner",
     "projects": [
-      "published-selectusa-investors-luncheon"
+      "published-selectusa-investors-luncheon",
+      "linkedin:7539208761354256385"
     ]
   },
   {
@@ -53,7 +55,8 @@
     "url": "https://de.newsroom.ibm.com/Marco-Porak",
     "projects": [
       "published-amcham-empowerus-launch",
-      "amcham-destination-vienna-song-contest"
+      "amcham-destination-vienna-song-contest",
+      "linkedin:7539208761354256385"
     ],
     "locales": {
       "en": "https://at.linkedin.com/in/marco-porak"
@@ -190,7 +193,8 @@
     "projects": [
       "baka-vienna-community-reception-2026",
       "published-hungarian-school-centenary",
-      "reference-album-72177720333284169"
+      "reference-album-72177720333284169",
+      "featured-st-stephens-ball"
     ]
   },
   {
@@ -844,6 +848,74 @@
     "url": "https://kincsempark.hu/2023/05/15/a-harmadik-noi-szazadosunk-gonczi-rebeka-100-sikere/",
     "projects": [
       "origo.hu/sport/sport-egyeni/2023/05/lovassport-gonczi-rebeka-kincsem-park-cantel-racing"
+    ]
+  },
+  {
+    "name": "Erich Arthold",
+    "aliases": [],
+    "url": "https://www.wpcf.at/de/prof-ericharthold",
+    "projects": [
+      "linkedin:7539208761354256385"
+    ]
+  },
+  {
+    "name": "Palya Bea",
+    "aliases": [
+      "Bea Palya"
+    ],
+    "url": "https://palyabea.hu/biografia/",
+    "projects": [
+      "flickr-public-72177720337673039"
+    ]
+  },
+  {
+    "name": "Lisztes Jenő",
+    "aliases": [
+      "Jenő Lisztes"
+    ],
+    "url": "https://www.jenolisztes.com/bio/",
+    "projects": [
+      "flickr-public-72177720337673039"
+    ]
+  },
+  {
+    "name": "Orbán György",
+    "aliases": [
+      "György Orbán"
+    ],
+    "url": "https://info.bmc.hu/zeneszek/1370-orban-gyorgy",
+    "projects": [
+      "flickr-public-72177720337673039"
+    ]
+  },
+  {
+    "name": "Szokolay “Dongó” Balázs",
+    "aliases": [
+      "Balázs Szokolay “Dongó”"
+    ],
+    "url": "https://info.bmc.hu/zeneszek/1391-szokolay-dongo-balazs",
+    "projects": [
+      "flickr-public-72177720337673039"
+    ]
+  },
+  {
+    "name": "Czirják Tamás",
+    "aliases": [
+      "Tamás Czirják"
+    ],
+    "url": "https://info.bmc.hu/zeneszek/3117-czirjak-tamas",
+    "projects": [
+      "flickr-public-72177720337673039"
+    ]
+  },
+  {
+    "name": "Örs Czenczer",
+    "aliases": [
+      "Czenczer Örs"
+    ],
+    "url": "https://hu.linkedin.com/in/%C3%B6rs-czenczer-26b59b113",
+    "projects": [
+      "reference-entry-e742f404c8da96bc6104"
     ]
   }
 ]
