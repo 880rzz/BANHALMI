@@ -352,5 +352,63 @@
       "X. Budapesti Fotósviadal · zsűritagság"
     ],
     "sources": []
+  },
+  {
+    "url": "https://sms-bridges.com/reveal-your-artistic-side/",
+    "title": "Reveal your artistic side",
+    "publisher": "Bridges Magazine",
+    "kind": "press",
+    "titles": [
+      "Reveal your artistic side · Bridges Magazine",
+      "Reveal your artistic side · Bridges Magazine",
+      "Reveal your artistic side · Bridges Magazine"
+    ],
+    "sources": [],
+    "date": "2021-11-24",
+    "credit": "Bánhalmi Norbert"
+  },
+  {
+    "url": "https://www.hungaryfoundation.org/milestones-hungarian-house-ny/",
+    "title": "Milestones ’56 in New York",
+    "publisher": "Hungary Foundation",
+    "kind": "press",
+    "titles": [
+      "Milestones ’56 in New York",
+      "Meilensteine ’56 in New York",
+      "Mérföldkövek ’56 New Yorkban"
+    ],
+    "date": "2016-12-09",
+    "sources": [
+      "https://www.banhalmi.art/fotokiallitasok/merfoldkovek1956/"
+    ]
+  },
+  {
+    "url": "https://n4b.hu/kozlemenyek/press_release.php?id=8653&lstresults=22&no_results_total=852",
+    "title": "HIPStudio · Baby photography exhibition announcement",
+    "publisher": "N4B",
+    "kind": "press",
+    "titles": [
+      "HIPStudio · announcement of a baby photography exhibition",
+      "HIPStudio · Ankündigung einer Babyfotografie-Ausstellung",
+      "HIPStudio · tervezett babafotó-kiállítás bejelentése"
+    ],
+    "sources": [],
+    "date": "2010-03-07"
+  },
+  {
+    "url": "https://epa.oszk.hu/01900/01927/00394/#3948",
+    "title": "Szösszenetek",
+    "publisher": "Országos Széchényi Könyvtár",
+    "kind": "press",
+    "titles": [
+      "Szösszenetek · 2017 book",
+      "Szösszenetek · Buch von 2017",
+      "Szösszenetek · 2017-es könyv"
+    ],
+    "sources": [
+      "https://www.banhalmi.art/hu/books/book-szosszenetek.html"
+    ],
+    "date": "2017",
+    "credit": "Bánhalmi Norbert"
   }
 ]

@@ -33,6 +33,10 @@ const ownCloud=/(?:^|\.)(?:drive\.google\.com|docs\.google\.com|dropbox\.com|one
 const noRecord=/^(?:\/|\/(?:hu|en|de|de-at)\/|\/(?:company|in|user|channel|company-beta)\/[^/]+\/?|\/(?:photos|people)\/vipach\/?|\/photos\/vipach\/albums\/?)$/i;
 const kenPublic='https://www.linkedin.com/posts/kwwalsh_selectusasummit-ugcPost-7505169409309782017-uTXl';
 const fixedURL=new Map([
+ ["https://epa.oszk.hu/01900/01927/00394/","https://epa.oszk.hu/01900/01927/00394/#3948"],
+ ["https://www.epa.oszk.hu/00800/00843/00152/","https://kanadaihirlap.com/2016/10/25/lovas-gyorgy-56-os-gyilkossagaival-dicsekszik/"],
+ ["https://fotoshow.hu/programlista/","https://fotoshow.hu/jelentkezes/?ee=3"],
+ ["https://tamron.hu/2018/06/27/new-york-i-lanyok-es-sok-homok-tamron-24-70-mm-g2-teszt-elesben/","https://tamron.hu/hirek/new-york-i-lanyok-es-sok-homok-tamron-24-70-mm-g2-teszt-elesben"],
  ['https://thehungaryreport.com/orban-strongman-spell','https://www.thehungaryreport.com/p/opinion-the-end-of-the-strongman'],
  ['https://thehungaryreport.substack.com/p/opinion-the-end-of-the-strongman','https://www.thehungaryreport.com/p/opinion-the-end-of-the-strongman'],
  ['https://amcham.at/galleries/amcham-talks-february-2025/','https://amcham.at/galleries/amcham-talks-february-2026/'],
@@ -80,6 +84,14 @@ const reviewedDates = [
  ['thehungaryreport.com/p/opinion-the-end-of-the-strongman','2026-03-30','publication'],
  ['amcham.at/galleries/amcham-talks-february-2026','2026-02-27','event'],
  ['youtube.com/watch?v=vmYIOMfPJH8','2025-05-26','publication'],
+ ['honvedelem.hu/hirek/katonasportolok-az-akadalypalya-versenyen.html','2021-10-18','publication'],
+ ['kultura.hu/percenkent-valtozo-kiallitas-nyilik-a-balatonnal','2021-07-30','publication'],
+ ['youtube.com/watch?v=cv4ylqkvNo4','2021-08-12','publication'],
+ ['kanadaihirlap.com/2016/10/25/lovas-gyorgy-56-os-gyilkossagaival-dicsekszik','2016-10-25','publication'],
+ ['hungaryfoundation.org/milestones-hungarian-house-ny','2016-12-09','publication'],
+ ['fotoshow.hu/jelentkezes/?ee=3','2019-09-21','event'],
+ ['milcclub.com/mostvagysoha','2020-07-24','event'],
+ ['szamalk-szalezi.hu/hogyan-leszek-fotos/','2018-08-10','publication'],
 ];
 const rows=new Map();
 const claimed=new Set();
@@ -321,10 +333,11 @@ for(const image of read('data/reference-priority-covers.json')){
  const isSamePdfPage=excerptPage&&primary&&/\.pdf#page=[1-9]\d*$/.test(excerptPage)&&excerptPage.split('#')[0]===primary.url;
  const relatedSourcePage=excerptPage&&primary&&timelineGroupRows.some(g=>identity(g.primary)===identity(primary.url)&&
    g.related.some(u=>u===excerptPage||g.relatedPages?.[u]&&excerptPage===u+'#page='+g.relatedPages[u]));
- const knownRelatedPage=isSamePdfPage||relatedSourcePage||excerptPage&&primary&&mediaEntry(primary)?.related?.some(u=>identity(u)===identity(excerptPage));
+ const selectedSourcePage=excerptPage&&primary&&selectedByUrl.get(primary.url)?.sources?.some(u=>identity(u)===identity(excerptPage));
+ const knownRelatedPage=isSamePdfPage||relatedSourcePage||selectedSourcePage||excerptPage&&primary&&mediaEntry(primary)?.related?.some(u=>identity(u)===identity(excerptPage));
  if(!primary||(image.sourcePage&&(!knownRelatedPage||image.photoSource))||supplementalCoverByUrl.has(primary.url)||supplementalCoverByPath.has(image.path)||
    !/^\/assets\/img\/events\/reference-covers\/[a-z0-9-]+\.webp$/.test(image.path)||!fs.existsSync(image.path.slice(1))||
-   !Number.isInteger(image.width)||image.width<(image.photoSource?250:170)||!Number.isInteger(image.height)||image.height<30||
+   !Number.isInteger(image.width)||image.width<(image.photoSource?250:170)||!Number.isInteger(image.height)||image.height<(image.photoSource?170:15)||
    !Array.isArray(image.alt)||image.alt.length!==3||!image.alt.every(x=>text(x))||
    (image.photoSource?(!source||new URL(source).origin!==new URL(url).origin||image.credit!==primary.credit):!!image.credit))
   throw Error('Invalid matched supplemental cover: '+image.url);
@@ -751,6 +764,8 @@ function applyRelatedAppearances(model,r,i){
  for(const [index,src] of group.related.entries()){
   if(src.slug)aliases.push('<span id="'+escape(src.slug)+'" data-legacy-anchor></span>');
   if(group.preserveRecordAnchors)aliases.push('<span id="'+referenceRecordAnchor(identity(src.url))+'" data-legacy-anchor tabindex="-1"></span>');
+  if(src.url==='https://kanadaihirlap.com/2016/10/25/lovas-gyorgy-56-os-gyilkossagaival-dicsekszik/')
+   aliases.push('<span id="'+referenceRecordAnchor(identity('https://www.epa.oszk.hu/00800/00843/00152/'))+'" data-legacy-anchor tabindex="-1"></span>');
   if(originalLinks.has(citationKey(src.url))||group.album&&citationKey(src.url)===citationKey(group.album))continue;
   // The monthly archive is not the MÓKA episode; retain its machine source, not a second visible episode link.
   if(src.url==='https://mokapodcast.libsyn.com/2026/04')continue;
@@ -759,7 +774,7 @@ function applyRelatedAppearances(model,r,i){
   const illustratedSource=group.illustrated?.includes(src.url)?renderStory(src,i):'';
   const printedPage=group.printedPage||group.relatedPages?.[src.url];
   const target=printedPage?src.url+'#page='+printedPage:src.url;
-  const linkLabel=group.archiveLabels?.[index+1]?.[i]||title+' · '+lookup(src.url);
+  const linkLabel=group.archiveLabels?.[index+1]?.[i]||group.sourceLabels?.[src.url]?.[i]||title+' · '+lookup(src.url);
   detail.push('<li>'+externalMedia(target,linkLabel)+(src.date?' <span class="reference-source-date">'+escape(sourceDateLabel)+': <time datetime="'+src.date+'">'+escape(localeDate(src.date,languages[i]))+'</time></span>':'')+illustratedSource+'</li>');
  }
  if(group.album&&!originalLinks.has(citationKey(group.album)))
@@ -840,6 +855,12 @@ function firstPartyAlbumCard(r,i,entry){
   publication:referencePublicationLine('Flickr',r.url,i),
   primary:[externalMedia(r.url,flickrAlbumLabel[i]),...(photo?[externalMedia(image.isBasedOn,['Cover photograph · Flickr','Titelfoto · Flickr','Borítókép · Flickr'][i])]:[])]};
 }
+const referencePermalinks=new Map([
+ ["https://epa.oszk.hu/01900/01927/00394/#3948","https://epa.oszk.hu/01900/01927/00394/"],
+ ['https://mokapodcast.libsyn.com/website/115-speier-vik','https://mokapodcast.libsyn.com/website/2022/07'],
+ ["https://fotoshow.hu/jelentkezes/?ee=3","https://fotoshow.hu/programlista/"],
+ ["https://tamron.hu/hirek/new-york-i-lanyok-es-sok-homok-tamron-24-70-mm-g2-teszt-elesben","https://tamron.hu/2018/06/27/new-york-i-lanyok-es-sok-homok-tamron-24-70-mm-g2-teszt-elesben/"]
+]);
 function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
  const firstParty=firstPartyAlbumByUrl.get(r.url);
  const item=firstParty?firstPartyAlbumCard(r,i,firstParty):r.url===nemanjaForbes.url?nemanjaModel(r,i):
@@ -861,8 +882,8 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
  if(albumStory&&!item.summary&&!item.details)item.summary='<p class="event-reference-story">'+escape(albumStory[i])+'</p>';
  if(!item.publication)item.publication=referencePublicationLine(r.publisher,r.url,i);
  if(witness)item.attributes=((item.attributes||'')+' data-event-evidence="'+escape(witness)+'"').trim();
- if(r.url==='https://mokapodcast.libsyn.com/website/115-speier-vik'){
-  const former='https://mokapodcast.libsyn.com/website/2022/07';
+ const former=referencePermalinks.get(r.url);
+ if(former){
   item.aliases=(item.aliases||'')+'<span id="'+referenceRecordAnchor(identity(former))+'" data-legacy-anchor tabindex="-1"></span>';
   item.personScope=[...(item.personScope||[]),identity(former),former];
  }
