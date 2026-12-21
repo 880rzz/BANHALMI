@@ -322,3 +322,49 @@ for(const [home] of editions)for(const viewport of [{width:390,height:844},{widt
     expect(await dimensions()).toEqual(initial);
   });
 }
+
+/* These are the actual public background assets, separate from text and the
+   tonal paper/navy fill. Exercise browser paint, not just CSS declarations. */
+test('shared paper and navy diagonal assets leave the final rows transparent',async({page})=>{
+  await page.setViewportSize({width:1024,height:768});
+  await page.goto('/event-references/',{waitUntil:'domcontentloaded'});
+  const consent=page.locator('.cookie.show [data-decline]');
+  if(await consent.isVisible())await consent.click();
+  const variants=['paper-rail-fade','navy-rail-fade','paper-fold','paper-counter','paper-mount','blue-fold','blue-register','blue-index'];
+  for(const name of variants){
+    const fixture=await page.evaluateHandle(async name=>{
+      const asset='/assets/img/brand/diagonal/'+name+'.svg';
+      await fetch(asset).then(r=>{if(!r.ok)throw Error(asset+' failed to load');});
+      const el=document.createElement('div');
+      el.style.cssText='position:fixed;top:80px;left:45px;width:280px;height:340px;z-index:2147483640;';
+      el.style.backgroundColor=name.startsWith('paper')?'#fff':'#102037';
+      el.style.backgroundImage='url("'+asset+'")';
+      el.style.backgroundPosition='right top';
+      el.style.backgroundRepeat='no-repeat';
+      el.style.backgroundSize=name.endsWith('rail-fade')?'22px 100%':'100% 100%';
+      document.body.append(el);
+      return el;
+    },name);
+    const el=fixture.asElement();
+    const pixels=(await el.screenshot()).toString('base64');
+    const ink=await el.evaluate(async(e,data)=>{
+      const img=new Image();img.src='data:image/png;base64,'+data;await img.decode();
+      const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+      const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+      const base=e.style.backgroundColor.match(/\d+/g).map(Number);
+      let painted=false,tailPeak=0;
+      const full=ctx.getImageData(0,0,c.width,c.height).data;
+      for(let y=0;y<c.height;y++){
+        for(let x=0;x<c.width;x++){
+          const d=(y*c.width+x)*4;
+          const deviation=Math.max(...base.map((v,j)=>Math.abs(full[d+j]-v)));
+          if(y<c.height*.8&&deviation>2)painted=true;
+          if(y>=c.height*.99)tailPeak=Math.max(tailPeak,deviation);
+        }
+      }
+      return {painted,tailPeak};
+    },pixels);
+    expect(ink,name).toEqual({painted:true,tailPeak:0});
+    await el.evaluate(e=>e.remove());await fixture.dispose();
+  }
+});

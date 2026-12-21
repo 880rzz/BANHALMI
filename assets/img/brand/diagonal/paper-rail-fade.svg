@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <linearGradient id="tail" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="36%" stop-color="#fff"/>
+      <stop offset="98%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fade" mask-type="alpha">
+      <rect width="100%" height="100%" fill="url(#tail)"/>
+    </mask>
+    <pattern id="ink" patternUnits="userSpaceOnUse" width="48" height="48" patternTransform="rotate(45)">
+      <rect x="13" width="10" height="48" fill="#435e7b" fill-opacity=".04314"/>
+      <rect x="34" width="1" height="48" fill="#aa8845" fill-opacity=".15294"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#ink)" mask="url(#fade)"/>
+</svg>

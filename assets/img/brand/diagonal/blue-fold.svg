@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="tail" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="36%" stop-color="#fff"/>
+      <stop offset="98%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fade" mask-type="alpha">
+      <rect width="100%" height="100%" fill="url(#tail)"/>
+    </mask>
+  </defs>
+  <g mask="url(#fade)">
 <path fill="#9ab9d4" fill-opacity=".027" d="M0 266 266 0h82L0 348z"/>
 <path fill="#a5c1d9" fill-opacity=".046" d="M160 430 590 0h178L338 430z"/>
 <path fill="#6f9bc1" fill-opacity=".056" d="M553 430 840 143v139L692 430z"/>
@@ -7,4 +17,5 @@
   <path vector-effect="non-scaling-stroke" d="M77 253l64-64m257 16 48-48m237 192 55-55"/>
   <path vector-effect="non-scaling-stroke" d="M133 182h12m-5-6v12m593 102h11m-5-5v10"/>
 </g>
+  </g>
 </svg>

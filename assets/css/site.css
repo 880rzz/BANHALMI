@@ -7389,18 +7389,18 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   --bn-paper-edge:#dfe4eb;
   --bn-panel-gap:clamp(20px,2.7vw,38px);
   --bn-panel-inset:clamp(20px,2.85vw,40px);
-  --bn-diagonal-blue-fold:url("/assets/img/brand/diagonal/blue-fold.svg?v=quiet-v1");
-  --bn-diagonal-blue-register:url("/assets/img/brand/diagonal/blue-register.svg?v=quiet-v1");
-  --bn-diagonal-blue-index:url("/assets/img/brand/diagonal/blue-index.svg?v=quiet-v1");
-  --bn-diagonal-paper-fold:url("/assets/img/brand/diagonal/paper-fold.svg?v=quiet-v1");
-  --bn-diagonal-paper-counter:url("/assets/img/brand/diagonal/paper-counter.svg?v=quiet-v1");
-  --bn-diagonal-paper-mount:url("/assets/img/brand/diagonal/paper-mount.svg?v=quiet-v1");
+  --bn-diagonal-blue-fold:url("/assets/img/brand/diagonal/blue-fold.svg?v=quiet-v2-fade");
+  --bn-diagonal-blue-register:url("/assets/img/brand/diagonal/blue-register.svg?v=quiet-v2-fade");
+  --bn-diagonal-blue-index:url("/assets/img/brand/diagonal/blue-index.svg?v=quiet-v2-fade");
+  --bn-diagonal-paper-fold:url("/assets/img/brand/diagonal/paper-fold.svg?v=quiet-v2-fade");
+  --bn-diagonal-paper-counter:url("/assets/img/brand/diagonal/paper-counter.svg?v=quiet-v2-fade");
+  --bn-diagonal-paper-mount:url("/assets/img/brand/diagonal/paper-mount.svg?v=quiet-v2-fade");
   --bn-diagonal-paper:linear-gradient(115deg,#fcfcfc,#f1f2f4 88%);
   --bn-diagonal-field-size:100% 100%;
   --bn-diagonal-ambient:linear-gradient(135deg,transparent 11%,rgb(153 181 208 / .018) 11% 22%,transparent 22% 43%,rgb(153 181 208 / .022) 43% 59%,transparent 59% 79%,rgb(153 181 208 / .022) 79% 90%,transparent 90%);
   --bn-reading-edge:clamp(12px,1.8vw,22px);
   --bn-reading-card-edge:8px;
-  --bn-reading-navy-edge:repeating-linear-gradient(135deg,transparent 0 11px,#a7c7e313 11px 20px,transparent 20px 34px,#d2b77837 34px 35px,transparent 35px 48px);
+  --bn-reading-navy-edge:url("/assets/img/brand/diagonal/navy-rail-fade.svg");
   --bn-diagonal-size:var(--bn-reading-edge) 100%;
   --bn-diagonal-placement:right top;
   --bn-ink-cadence:url("/assets/img/brand/navy-ink/cadence.svg");
@@ -8789,10 +8789,10 @@ html body.monthly-photography > main.ro-shell > .monthly-quote-workbench{
 }
 
 
-/* Diagonal ornament lives in the reserved outer rail, not under type.
-   The continuous tonal base still fills its surface without abrupt cuts. */
+/* Decorative images contain their own vertical alpha fade. The reserved
+   rail geometry and the continuous tonal base are independent of that ink. */
 :root{
-  --bn-services-paper-cuts:repeating-linear-gradient(135deg,transparent 0 13px,#435e7b0b 13px 23px,transparent 23px 34px,#aa884527 34px 35px,transparent 35px 48px);
+  --bn-services-paper-cuts:url("/assets/img/brand/diagonal/paper-rail-fade.svg");
 }
 html body :is(main,#main):not([data-surface="dark"],[data-bn-hero-edition]){
   background-image:var(--bn-services-paper-cuts);
@@ -9532,7 +9532,7 @@ html body main.partner-reference-page #public-reference-catalog .reference-year-
 html body main.partner-reference-page #public-reference-catalog .reference-source-date {
   display: inline-block;
   color: var(--reference-surface-meta);
-  font-size: .88em;
+  font-size: inherit;
 }
 html body main.partner-reference-page #public-reference-catalog .reference-work-list .event-reference-card-copy { padding: 0; }
 html body main.partner-reference-page #public-reference-catalog .public-reference-group :is(h2,h3,h4) {
@@ -10258,10 +10258,63 @@ html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths >
   line-height:1.26;
 }
 html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths > a > span{
-  font-size:.84rem;
+  font-size:inherit;
   font-weight:500;
 }
 html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths > a > strong{
   font-size:1rem;
   font-weight:700;
+}
+
+/* The fixed clipping/mask aperture belongs to the block. The compositor
+   translates only its decorative child, never a face, title or control. */
+.bn-diagonal-motion-clip{display:none;}
+@supports (animation-timeline:view()) and (view-timeline-name:--bn-ink-view){
+  @media screen and (prefers-reduced-motion:no-preference) and (not (forced-colors:active)){
+    [data-bn-diagonal-motion]{
+      isolation:isolate;
+      view-timeline-name:--bn-ink-view;
+      view-timeline-axis:block;
+    }
+    [data-bn-diagonal-motion].bn-diagonal-motion-positioned{position:relative;}
+    html body :is(main,#main) > .hero[data-service-first-fold][data-bn-hero-edition][data-bn-diagonal-motion="service"]::before,
+    html body :is(main,#main):has(> [data-service-first-fold]) section[data-surface="dark"][data-bn-diagonal-motion="service"]::before{
+      content:none;
+    }
+    [data-bn-diagonal-motion] > .bn-diagonal-motion-clip{
+      display:block;
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      overflow:hidden;
+      border-radius:inherit;
+      -webkit-mask-image:linear-gradient(to bottom,#000 36%,transparent 98%);
+      mask-image:linear-gradient(to bottom,#000 36%,transparent 98%);
+    }
+    /* Do not promote a page-sized transparent texture for a narrow rail. */
+    .bn-diagonal-motion-clip[data-bn-ink-rail]{
+      inset-inline-start:auto;
+      inline-size:var(--bn-reading-edge);
+    }
+    .bn-diagonal-motion-clip[data-bn-ink-rail="card"]{inline-size:var(--bn-reading-card-edge);}
+    [data-bn-diagonal-motion] > .bn-diagonal-motion-clip > .bn-diagonal-motion-ink{
+      display:block;
+      position:absolute;
+      inset:-12px 0;
+      animation:bn-diagonal-ink-drift auto linear both;
+      animation-timeline:--bn-ink-view;
+      animation-range:cover 0% cover 100%;
+    }
+    [data-bn-diagonal-motion="image"] > .bn-diagonal-motion-clip,
+    [data-bn-diagonal-motion="image"] > .bn-diagonal-motion-clip > .bn-diagonal-motion-ink{
+      background-position:inherit;
+      background-size:inherit;
+      background-repeat:inherit;
+    }
+    @keyframes bn-diagonal-ink-drift{
+      from{transform:translateY(-12px);}
+      to{transform:translateY(12px);}
+    }
+  }
 }

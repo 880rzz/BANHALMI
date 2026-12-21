@@ -1670,3 +1670,82 @@
     });
   }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["href"]});
 })();
+
+/* Enhance only the painted decorative layer. Native view timelines do all
+ * scrolling work; unsupported or reduced-motion browsers keep the CSS art. */
+(function setupEditorialInkMotion(){
+  if(!window.CSS||!CSS.supports('animation-timeline','view()')||
+     !CSS.supports('view-timeline-name','--bn-ink-view')||!window.matchMedia)return;
+  var motion=window.matchMedia('screen and (prefers-reduced-motion: no-preference)');
+  var forced=window.matchMedia('(forced-colors: active)');
+  var mounted=[];
+  var targets='main, main section, main .archive-card, main .trust-card, main .quote-price-card, main .fp-choice, main .cards > .card, main .plan-paths > div, main .ro-card.ro-notes, main .contact-urgent-block, .site-footer';
+  function backgroundLayers(value){
+    var result=[],depth=0,start=0;
+    for(var i=0;i<value.length;i++){
+      var ch=value[i];
+      if(ch==='(')depth++;
+      if(ch===')')depth--;
+      if(ch===','&&!depth){result.push(value.slice(start,i).trim());start=i+1;}
+    }
+    result.push(value.slice(start).trim());
+    return result;
+  }
+  function isDecorative(layer){
+    var match=/^url\(["']?([^"')]+)["']?\)$/.exec(layer);
+    if(!match)return false;
+    var url=new URL(match[1],location.href);
+    return url.origin===location.origin&&url.pathname.indexOf('/assets/img/brand/diagonal/')===0;
+  }
+  function description(host){
+    if(host.style.getPropertyPriority('background-image'))return;
+    var style=getComputedStyle(host);
+    var service=host.matches('.hero[data-service-first-fold][data-bn-hero-edition], main:has(> [data-service-first-fold]) section[data-surface="dark"]:not(.service-decision__body > section)');
+    if(service){
+      var before=getComputedStyle(host,'::before');
+      if(!before.backgroundImage.includes('repeating-linear-gradient(45deg'))return;
+      return {host:host,image:before.backgroundImage,base:null,staticHost:style.position==='static'};
+    }
+    var layers=backgroundLayers(style.backgroundImage);
+    var chosen=layers.map(isDecorative);
+    if(!chosen.some(Boolean))return;
+    var sizes=style.backgroundSize.split(',').map(function(size){return size.trim();});
+    var actual=sizes.filter(function(size,i){return chosen[i];});
+    var rail=actual.length&&actual.every(function(size){return size===actual[0]&&/^\d+(?:\.\d+)?px 100%$/.test(size);});
+    return {host:host,image:layers.map(function(layer,i){return chosen[i]?layer:'none';}).join(', '),
+      base:layers.map(function(layer,i){return chosen[i]?'none':layer;}).join(', '),staticHost:style.position==='static',
+      rail:rail?(parseFloat(actual[0])===8?'card':'page'):null};
+  }
+  function update(){
+    if(!motion.matches||forced.matches){
+      mounted.forEach(function(row){
+        row.clip.remove();row.host.removeAttribute('data-bn-diagonal-motion');
+        row.host.classList.remove('bn-diagonal-motion-positioned');
+        row.host.style.backgroundImage=row.previous;
+      });
+      mounted=[];
+      return;
+    }
+    if(mounted.length)return;
+    Array.from(document.querySelectorAll(targets)).map(description).filter(Boolean).forEach(function(row){
+      var host=row.host, clip=document.createElement('span'), ink=document.createElement('span');
+      clip.className='bn-diagonal-motion-clip';
+      clip.setAttribute('aria-hidden','true');
+      if(row.rail)clip.setAttribute('data-bn-ink-rail',row.rail);
+      ink.className='bn-diagonal-motion-ink';
+      ink.style.backgroundImage=row.image;
+      clip.appendChild(ink);
+      var previous=host.style.backgroundImage;
+      if(row.staticHost)host.classList.add('bn-diagonal-motion-positioned');
+      host.setAttribute('data-bn-diagonal-motion',row.base===null?'service':'image');
+      if(row.base!==null)host.style.backgroundImage=row.base;
+      host.insertBefore(clip,host.children[1]||null);
+      mounted.push({host:host,clip:clip,previous:previous});
+    });
+  }
+  if(motion.addEventListener){
+    motion.addEventListener('change',update);
+    forced.addEventListener('change',update);
+  }
+  if(motion.matches&&!forced.matches)requestAnimationFrame(update);
+})();

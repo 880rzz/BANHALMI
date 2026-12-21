@@ -77,8 +77,12 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
         if (width === 390 || width === 1024 || width === 1440) {
           const cards = page.locator('#services .cards > a.card');
           assert.equal(await cards.count(),4,lang+' service entry count');
-          const surface = await page.locator('#services').evaluate(el=>getComputedStyle(el).backgroundImage);
-          assert.match(surface,/135deg/,lang+' diagonal paper field');
+          const surface = await page.locator('#services').evaluate(el=>{
+            const ink=el.querySelector(':scope > .bn-diagonal-motion-clip > .bn-diagonal-motion-ink');
+            return {base:getComputedStyle(el).backgroundImage,ink:ink&&getComputedStyle(ink).backgroundImage};
+          });
+          assert.match(surface.ink||surface.base,/\/brand\/diagonal\/paper-rail-fade\.svg/,lang+' fade-masked diagonal paper field');
+          assert.match(surface.base,/linear-gradient/,lang+' static paper base');
           for (const card of await cards.all()) {
             const shape = await card.evaluate(el=>({
               parent:getComputedStyle(el).clipPath,

@@ -1,0 +1,85 @@
+import {test,expect} from '@playwright/test';
+
+const editions=[
+ ['/','main #services','h2'],
+ ['/hu/rendezvenyreferenciak/','.event-reference-site-hero','h1'],
+ ['/de-at/fine-art/','[data-service-approach]','h2'],
+ ['/event-photography/','[data-service-first-fold]','h1'],
+];
+test.beforeEach(async({page})=>{
+  await page.route('**/*',route=>{
+    const url=new URL(route.request().url());
+    return ['localhost','127.0.0.1'].includes(url.hostname)&&route.request().method()==='GET'?route.continue():route.abort();
+  });
+});
+async function positionAt(host,offset){
+  await host.evaluate(async(el,n)=>{
+    const y=scrollY+el.getBoundingClientRect().top+n;
+    window.scrollTo({top:y,behavior:'instant'});
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  },offset);
+}
+for(const [route,scope,caption] of editions)for(const [width,height] of [[390,844],[1024,768],[1440,900]]){
+  test(`only scoped decorative ink moves and never crosses its aperture: ${route} ${width}`,async({page})=>{
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.setViewportSize({width,height});
+    await page.goto(route,{waitUntil:'domcontentloaded'});
+    const consent=page.locator('.cookie.show [data-decline]');
+    if(await consent.isVisible())await consent.click();
+    const host=page.locator(scope);
+    await expect(host).toHaveAttribute('data-bn-diagonal-motion',/^(image|service)$/);
+    const clip=host.locator(':scope > .bn-diagonal-motion-clip');
+    await expect(clip).toHaveAttribute('aria-hidden','true');
+    const capture=()=>host.evaluate((el,caption)=>{
+      const ink=el.querySelector(':scope > .bn-diagonal-motion-clip > .bn-diagonal-motion-ink');
+      const clip=ink?.parentElement;
+      const frame=el.getBoundingClientRect(), title=el.querySelector(caption).getBoundingClientRect();
+      const p=clip?.getBoundingClientRect(), style=ink&&getComputedStyle(ink);
+      return {scrollY:scrollY,w:frame.width,h:frame.height,fore:[title.x-frame.x,title.y-frame.y,title.width,title.height],
+        shift:style?new DOMMatrix(style.transform).m42:null,mask:clip&&getComputedStyle(clip).maskImage,
+        pointer:clip&&getComputedStyle(clip).pointerEvents,clip:p?[p.top-frame.top,p.bottom-frame.bottom]:null,clipWidth:p?.width,
+        overflow:document.documentElement.scrollWidth-innerWidth,background:getComputedStyle(el).backgroundImage};
+    },caption);
+    // The existing one-off editorial entrance is independent. Measure the
+    // scroll layer after that transition, not in the middle of initial reveal.
+    await host.locator(caption).first().scrollIntoViewIfNeeded();
+    await host.locator(caption).first().evaluate(async title=>{
+      await document.fonts.ready;
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      const clips=[];
+      for(let node=title;node&&!node.hasAttribute('data-bn-diagonal-motion');node=node.parentElement){
+        clips.push(...node.getAnimations().filter(a=>a.playState==='running'&&a.timeline===document.timeline));
+      }
+      await Promise.allSettled(clips.map(a=>a.finished));
+    });
+    await positionAt(host,-height*.35);
+    const first=await capture();
+    await positionAt(host,height*.32);
+    const second=await capture();
+    expect(second.scrollY-first.scrollY).toBeGreaterThan(80);
+    expect(Math.abs(first.shift-second.shift)).toBeGreaterThan(.6);
+    expect(Math.max(Math.abs(first.shift),Math.abs(second.shift))).toBeLessThanOrEqual(12);
+    expect(second.fore).toEqual(first.fore);
+    expect(second).toMatchObject({w:first.w,h:first.h,pointer:'none',overflow:0});
+    expect(second.clip.every(p=>Math.abs(p)<2)).toBe(true);
+    expect(second.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
+
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await expect(clip).toHaveCount(0);
+    const after=await capture();
+    expect(after.fore).toEqual(second.fore);
+    expect(after).toMatchObject({w:second.w,h:second.h,shift:null,overflow:0});
+    if(!scope.includes('data-service'))expect(after.background).toContain('/brand/diagonal/');
+  });
+}
+test('without native timeline support the original static fade stays in place',async({page})=>{
+  await page.addInitScript(()=>{
+    const supported=CSS.supports.bind(CSS);
+    CSS.supports=(name,value)=>name==='animation-timeline'?false:supported(name,value);
+  });
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/event-references/',{waitUntil:'domcontentloaded'});
+  const hero=page.locator('.event-reference-site-hero');
+  await expect(hero).not.toHaveAttribute('data-bn-diagonal-motion');
+  await expect(hero).toHaveCSS('background-image',/navy-rail-fade\.svg/);
+});

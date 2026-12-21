@@ -17,17 +17,22 @@ for (const path of home) {
       expect(await body.locator('strong[data-editorial-emphasis]').count()).toBeGreaterThan(1);
       const probe = await body.evaluate(el => {
         const paragraphs = [...el.querySelectorAll(':scope > p')];
+        const footer = document.querySelector('.site-footer');
+        const clip = footer.querySelector(':scope > .bn-diagonal-motion-clip');
+        const ink = clip?.firstElementChild;
         return {
           gaps: paragraphs.slice(1).map((p, i) => p.getBoundingClientRect().top - paragraphs[i].getBoundingClientRect().bottom),
           horizontal: document.documentElement.scrollWidth - innerWidth,
           opacity: getComputedStyle(el).opacity,
-          footer: getComputedStyle(document.querySelector('.site-footer')).backgroundImage
+          footer: getComputedStyle(footer).backgroundImage,
+          footerInk: ink && getComputedStyle(clip).display !== 'none' ? getComputedStyle(ink).backgroundImage : ''
         };
       });
       expect(probe.gaps.every(gap => gap >= 10)).toBe(true);
       expect(probe.horizontal).toBeLessThanOrEqual(1);
       expect(probe.opacity).toBe('1');
-      expect(probe.footer).toContain('editorial-card-contour.svg');
+      expect(probe.footer).toContain('linear-gradient(126deg');
+      expect(probe.footerInk || probe.footer).toMatch(/diagonal\/blue-index\.svg/);
       await continuity.scrollIntoViewIfNeeded();
       await expect(body).toHaveClass(/editorial-entered/);
       const details = page.locator('footer.site-footer details.footer-accordion').first();
