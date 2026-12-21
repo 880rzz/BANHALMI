@@ -10002,6 +10002,9 @@ html body main.partner-reference-page .reference-hero-preview a{
 html body main.partner-reference-page .reference-hero-preview img{
   display:block;inline-size:100%;block-size:auto;aspect-ratio:3 / 2;object-fit:cover;
 }
+html body main.partner-reference-page .reference-hero-preview img.reference-year-end-photo{
+  aspect-ratio:auto;object-fit:contain;
+}
 html body main.partner-reference-page .reference-hero-preview h2{
   color:inherit;font-size:clamp(1.15rem,2vw,1.55rem);line-height:1.28;margin:.75rem 0 .4rem;
 }

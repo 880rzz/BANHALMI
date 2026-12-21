@@ -1395,7 +1395,7 @@ for(const [i,path] of paths.entries()){
  ][i];
  const personalNote='<aside class="reference-hero-preview" id="reference-entry-29a64634706cb382bdde" aria-labelledby="reference-year-end-title">'+
   '<p class="reference-hero-kicker">'+escape(yearEnd[0])+'</p><h2 id="reference-year-end-title">'+escape(yearEnd[1])+'</h2>'+
-  '<p>'+escape(yearEnd[2])+'</p><img src="'+escape(yearEndImage)+'" width="1290" height="1284" alt="'+escape(yearEndAlt)+'" loading="lazy" decoding="async" style="aspect-ratio:auto;object-fit:contain"/></aside>';
+  '<p>'+escape(yearEnd[2])+'</p><img src="'+escape(yearEndImage)+'" width="1290" height="1284" alt="'+escape(yearEndAlt)+'" loading="lazy" decoding="async" class="reference-year-end-photo"/></aside>';
  const heroAside='<!-- REFERENCE-HERO-PREVIEW:START -->'+preview+personalNote+'<!-- REFERENCE-HERO-PREVIEW:END -->';
  const hero=src.match(/<section[^>]*event-reference-site-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
  if(hero){
