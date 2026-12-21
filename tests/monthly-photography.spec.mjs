@@ -230,7 +230,6 @@ for (const [plan, quote] of routes) for (const width of [320, 390, 820, 1440]) {
       ['.ro-notes','blue-index'],
       ['.ro-notes > h2','arc'],
       ['[aria-labelledby="plan-enquiry"] > h2','frame'],
-      ['body > .site-footer','blue-index'],
     ];
     for (const [sel, motif] of draws) {
       const paint=await page.locator(sel).evaluate(el=>{
@@ -241,6 +240,13 @@ for (const [plan, quote] of routes) for (const width of [320, 390, 820, 1440]) {
       expect(shared?(paint.ink||paint.base):paint.base).toContain((shared?'/diagonal/':'/navy-ink/')+motif+'.svg');
       expect(paint.base).toContain('linear-gradient');
     }
+    const footerPaint=await footer.evaluate(el=>{
+      const style=getComputedStyle(el);
+      return {image:style.backgroundImage,size:style.backgroundSize,repeat:style.backgroundRepeat};
+    });
+    expect(footerPaint.image).toMatch(/^linear-gradient\((?:180deg, )?rgb\(19, 34, 57\), rgb\(29, 50, 75\) 100%\)$/);
+    expect(footerPaint.size).toBe('100% 100%');
+    expect(footerPaint.repeat).toBe('no-repeat');
     // These are now light outlined controls, not the older decorative navy
     // headings. Keep testing the actual surface and the full interaction.
     const planChapters=page.locator('details.plan-details');

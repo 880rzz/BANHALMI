@@ -102,7 +102,7 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
     const references={'/':'/event-references/','/hu/':'/hu/rendezvenyreferenciak/','/de-at/':'/de-at/eventreferenzen/'};
     const partners={'/':'/partners/','/hu/':'/hu/partnerek/','/de-at/':'/de-at/partner/'};
     const referenceLabels={'/':'References','/hu/':'Referenciák','/de-at/':'Referenzen'};
-    for(const [group,count] of [['services',4],['prices',2],['work',4],['journal',5],['about',3],['contact',4]]){
+    for(const [group,count] of [['services',4],['prices',2],['work',4],['journal',4],['about',3],['contact',4]]){
       const chapter=overlay.locator('[data-menu-group="'+group+'"]');
       await chapter.locator('summary').press('Enter');
       const described=await chapter.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{
@@ -111,6 +111,8 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
       }));
       if(!described || await overlay.locator('.bn-mega-seal').isVisible() || await overlay.locator('details[open]').count()!==1 || await chapter.locator('.bn-mega-desc:visible').count()!==count)
         failures.push(`${width}px ${pathname}: menu group ${group} lost a touch target, local description or disclosure state`);
+      if(group==='journal' && await chapter.locator('a[href*="fine-art-nude-photography"],a[href*="aktfotozas-muveszi-szemmel"],a[href*="kuenstlerische-aktfotografie"]').count())
+        failures.push(`${width}px ${pathname}: Journal menu must not include the nude photography article`);
       if(group==='prices'){
         const expected=pricingRoutes[pathname];
         const shown=await chapter.locator('a:visible').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
