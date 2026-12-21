@@ -30,7 +30,7 @@ for(const route of routes)for(const viewport of [{width:390,height:844},{width:1
     expect(conversion.searchParams.get('art_type')).toBe('performer');
     expect(conversion.hash).toBe('#quote-calculator');
     const buttons=gallery.locator('[data-universal-gallery-scope="public-art"] button[data-lightbox-src]');
-    await expect(buttons).toHaveCount(27);
+    await expect(buttons).toHaveCount(31);
     const roster=await buttons.evaluateAll(items=>items.map(b=>b.getAttribute('data-lightbox-src')));
     const responsive=await buttons.evaluateAll(items=>items.flatMap(b=>
       [...b.querySelectorAll('img[srcset],source[srcset]')].flatMap(element=>

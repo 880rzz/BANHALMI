@@ -3,7 +3,9 @@ import {readFileSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
 const pages=["fine-art/index.html","de-at/fine-art/index.html","hu/muveszi-fotografia/index.html"];
 const expectedHero="/assets/img/fine-art/hero/fine-art-hero-960.webp";
-const expectedImageCount=27;
+const expectedImageCount=31;
+const suppliedStems=["beach-dance","black-dress-stone-window","waterfront-dance","fence-fashion-portrait","tree-side-portrait","low-key-eyewear-portrait","flat-cap-portrait","seated-eyewear-portrait","woman-and-child-portrait","branches-portrait","knit-hat-and-cup-portrait","straw-hat-portrait","colourful-night-portrait","closed-eyes-portrait","open-hoodie-studio-portrait","fractured-reflection-portrait","warm-sunglasses-portrait","violet-eyewear-portrait"];
+const supplied=suppliedStems.map(name=>"/assets/img/fine-art/service-gallery/banhalmi-fine-art-"+name+".webp");
 const removedPublic=[
  "/assets/img/fine-art/archive-extended/banhalmi-art-archive-19-monochrome-intimate-portrait.webp",
  ...["06-vertical-deep","08-vertical-balanced","10-vertical-deep","22-vertical-deep"].map(name=>"/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-"+name+".webp"),
@@ -27,8 +29,27 @@ for(const page of pages){
  const paths=[...publicGallery.matchAll(/data-lightbox-src="([^"]+)"/g)].map(m=>m[1]);
  const sources=[...section.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map(m=>m[1]);
  assert.equal(paths.length,expectedImageCount,page+": selected public roster count changed");
- assert.equal(createHash("sha256").update(paths.join("\n")).digest("hex"),"a7be808160f23dd8308c45d01d6632f57b11e8703527c03bf936814148b8a438",page+": reviewed public lightbox order changed");
+ assert.equal(createHash("sha256").update(paths.join("\n")).digest("hex"),"99ce57b3d41997e1dd41b85cac25494ebe9b608e010688825ca276d126f900a1",page+": reviewed public lightbox order changed");
+ assert.doesNotMatch(html,/SN 365_7_23_01_07|COMMIT TO SOMETHING|9E0E9A75-15BF-48E8-A7C7-1B16E301A3AC/,page+": held artwork and the skipped duplicate upload must stay out");
  assert.deepEqual(sources,paths,page+": public image source and lightbox order diverge");
+ assert.deepEqual(paths.filter(path=>supplied.includes(path)).toSorted(),supplied.toSorted(),page+": owner-supplied photographs must each appear once");
+ assert.doesNotMatch(paths.map(path=>supplied.includes(path)?"N":"O").join(""),/NNN|OOO/,page+": newer and earlier portraits should remain mixed");
+ const expectedOlder=["study-03","study-04","study-15","study-18","study-01","archive-04","archive-05","archive-12","archive-13","archive-14","archive-15","archive-16","archive-21"];
+ const olderPaths=paths.filter(path=>!supplied.includes(path));
+ assert.deepEqual(olderPaths.map(path=>path.match(/\b(?:archive|study)-\d+/)?.[0]).toSorted(),expectedOlder.toSorted(),page+": reviewed set of earlier people-led compositions changed");
+ for(const n of ["02","06","08","10","11","20","23","24","25","26","27","28","29","31"]){
+  assert.ok(!html.includes("/assets/img/fine-art/archive-extended/banhalmi-art-archive-"+n+"-"),page+": scene-led photo still appears in HTML or meta data");
+ }
+ for(const path of supplied){
+  const thumbnail=[...publicGallery.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]).find(tag=>tag.includes('src="'+path+'"'));
+  assert.ok(thumbnail&&thumbnail.includes('loading="lazy"')&&/width="\d+" height="\d+" alt="[^"]+"/.test(thumbnail),page+": supplied photo must keep native geometry and accessible copy");
+  const native=Number(thumbnail.match(/\bwidth="(\d+)"/)?.[1]);
+ for(const size of [480,800]){
+   const file=path.replace(/\.webp$/,"-"+size+"w.webp");
+   assert.equal(thumbnail.includes(file+" "+size+"w"),size<native,page+": must provide responsive widths without upscaling "+file);
+  }
+ }
+
  for(const path of paths)assert.ok(existsSync(path.slice(1)),page+": missing public image "+path);
  for(const path of removedPublic){
   assert.ok(!html.includes(path.slice(0,-".webp".length)),page+": removed image still present in page metadata or HTML: "+path);
@@ -44,12 +65,25 @@ for(const page of pages){
  const galleryGraphs=graphs.filter(x=>x["@type"]==="ImageGallery");
  assert.equal(galleryGraphs.length,2,page+": both public structured selections must remain");
  const graphPaths=galleryGraphs.flatMap(g=>g.associatedMedia.map(x=>new URL(x.contentUrl).pathname));
- assert.equal(graphPaths.length,25,page+": retained gallery graph inventory changed");
- assert.equal(new Set(graphPaths).size,25,page+": gallery graph media duplicated");
+ assert.equal(graphPaths.length,29,page+": retained gallery graph inventory changed");
+ assert.equal(new Set(graphPaths).size,29,page+": gallery graph media duplicated");
  for(const path of graphPaths)assert.ok(paths.includes(path),page+": structured gallery contains media not in the visible roster: "+path);
- console.log(page+": 27 public images, hero, structured media and locale parity verified");
+ console.log(page+": 31 people-led public images, hero, structured media and locale parity verified");
 }
 
+// Only sanitized WebP is published, never the owner's source JPEG or embedded EXIF/GPS/IPTC/XMP.
+for(const path of supplied)for(const suffix of (path.endsWith("closed-eyes-portrait.webp")?["","-480w"]:["","-480w","-800w"])){
+ const file=path.replace(/\.webp$/,suffix+".webp");
+ const bytes=readFileSync(file.slice(1));
+ if(path.endsWith("closed-eyes-portrait.webp"))assert.ok(!existsSync(path.replace(/\.webp$/,"-800w.webp").slice(1)),file+": 745px source must not be upscaled");
+ assert.equal(bytes.toString("ascii",0,4),"RIFF",file);
+ assert.equal(bytes.toString("ascii",8,12),"WEBP",file);
+ for(let offset=12;offset+8<=bytes.length;){
+  const tag=bytes.toString("ascii",offset,offset+4), span=bytes.readUInt32LE(offset+4);
+  assert.ok(!["EXIF","XMP ","ICCP","IPTC"].includes(tag),file+": unintended embedded metadata "+tag);
+  offset+=8+span+(span%2);
+ }
+}
 // Ensure gallery navigation and keyboard shortcuts cannot bypass the 18+ gate.
 const lightboxScript=readFileSync("assets/js/main.js","utf8");
 assert.match(lightboxScript,/activeGallery=g\.hasAttribute\('data-universal-gallery-scope'\)\?g:null/, "scoped gallery selection must be opt-in");

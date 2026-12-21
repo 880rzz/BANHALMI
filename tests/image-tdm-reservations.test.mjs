@@ -20,6 +20,8 @@ for (const positive of [
   '/assets/img/portraits/hero/portrait-hero-640.avif',
   '/assets/img/brand/gallery/brand-gallery-01-800w.webp',
   '/assets/img/fine-art/archive-extended/banhalmi-art-archive-02-times-square-night-480w.webp',
+  ...["beach-dance","black-dress-stone-window","waterfront-dance","fence-fashion-portrait","tree-side-portrait","low-key-eyewear-portrait","flat-cap-portrait","seated-eyewear-portrait","woman-and-child-portrait","branches-portrait","knit-hat-and-cup-portrait","straw-hat-portrait","colourful-night-portrait","open-hoodie-studio-portrait","closed-eyes-portrait","fractured-reflection-portrait","warm-sunglasses-portrait","violet-eyewear-portrait"].flatMap(name=>
+    (name==='closed-eyes-portrait'?['','-480w']:['','-480w','-800w']).map(rendition=>'/assets/img/fine-art/service-gallery/banhalmi-fine-art-'+name+rendition+'.webp')),
   '/assets/img/fine-art/archive-extended/banhalmi-art-archive-19-monochrome-intimate-portrait.webp',
   '/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-08-vertical-balanced-480w.webp',
   '/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-08-vertical-balanced-800w.webp',
