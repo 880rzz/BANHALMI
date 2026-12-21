@@ -37,6 +37,7 @@ for(const page of pages)test(page+' attaches each new public company post to its
   ['featured-vfn-charity-portraits','7539810957833940992'],
   ['published-golin-ketchum-christmas-2026','7539722447365808128'],
   ['reference-entry-5e8bde67b117ea1385a1','7453134700480479232'],
+  ['reference-entry-6be9ea35ca2ed08b859f','two-years-vipach-from-photography-workshop-international-creative-eztge'],
  ]){
   const cards=[...html.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)];
   const linked=cards.filter(x=>new RegExp('<a\\b[^>]+href="[^"]*'+post+'[^"]*"').test(x[0]));

@@ -10000,3 +10000,77 @@ html body main.partner-reference-page .reference-hero-preview a:focus-visible{ou
 html body main.partner-reference-page .reference-hero-preview time{
   display:block;margin-block:0 .7rem;font-size:.875rem;color:inherit;
 }
+
+/* Outlined editorial destinations follow the surface, not the primary/ghost
+   class. Keep their existing dimensions and leave application controls,
+   navigation chrome, media buttons and plain text links to their own rules. */
+html body :is(main,#main){
+  --bn-editorial-action-light-base:#fff;
+  --bn-editorial-action-light-hover:#eef3f8;
+  --bn-editorial-action-light-ink:#192e48;
+  --bn-editorial-action-light-focus:#315779;
+  --bn-editorial-action-base:var(--bn-editorial-action-light-base);
+  --bn-editorial-action-hover:var(--bn-editorial-action-light-hover);
+  --bn-editorial-action-label:var(--bn-editorial-action-light-ink);
+  --bn-editorial-action-edge:var(--bn-editorial-action-light-ink);
+  --bn-editorial-action-focus:var(--bn-editorial-action-light-focus);
+}
+html body :is(main,#main) :where([data-surface="white"],[data-surface="soft"],.section-white,.section-light){
+  --bn-editorial-action-base:var(--bn-editorial-action-light-base);
+  --bn-editorial-action-hover:var(--bn-editorial-action-light-hover);
+  --bn-editorial-action-label:var(--bn-editorial-action-light-ink);
+  --bn-editorial-action-edge:var(--bn-editorial-action-light-ink);
+  --bn-editorial-action-focus:var(--bn-editorial-action-light-focus);
+}
+/* A Photography hero edition actually paints navy even if its structural
+   data-surface was originally declared white (including the Event Flickr CTA). */
+html body :is(main,#main) :where([data-bn-hero-edition],[data-surface="dark"],.dark-band,.section-dark,
+  .event-reference-site-hero,.home-hero-service-band,.cta-band,.artist-cta,.trust-proof,
+  .archive-cards > .archive-card,[data-homepage-redesign] .fp-choice,[data-homepage-redesign] #services .cards > .card){
+  --bn-editorial-action-base:#14283f;
+  --bn-editorial-action-hover:#203c57;
+  --bn-editorial-action-label:#e5cc91;
+  --bn-editorial-action-edge:#e5cc91;
+  --bn-editorial-action-focus:#f3d9a1;
+}
+/* These trust tiles are intentionally light inside the dark evidence band. */
+html body :is(main,#main) :where(.trust-proof[data-surface="dark"] .grid-3 > .card){
+  --bn-editorial-action-base:var(--bn-editorial-action-light-base);
+  --bn-editorial-action-hover:var(--bn-editorial-action-light-hover);
+  --bn-editorial-action-label:var(--bn-editorial-action-light-ink);
+  --bn-editorial-action-edge:var(--bn-editorial-action-light-ink);
+  --bn-editorial-action-focus:var(--bn-editorial-action-light-focus);
+}
+html body :is(main,#main) a.btn:is(.btn-primary,.btn-ghost,.btn-secondary)[href]:where(:not(
+  [role="button"],[aria-disabled="true"],form *,[data-quote-root] *,.quote-pdf-button,
+  .banhalmi-contact-dock *,[data-modal-close],[data-event-showreel-close])){
+  color:var(--bn-editorial-action-label);
+  -webkit-text-fill-color:currentColor;
+  background:var(--bn-editorial-action-base);
+  border:1px solid var(--bn-editorial-action-edge);
+}
+html body :is(main,#main) a.btn:is(.btn-primary,.btn-ghost,.btn-secondary)[href]:where(:not(
+  [role="button"],[aria-disabled="true"],form *,[data-quote-root] *,.quote-pdf-button,
+  .banhalmi-contact-dock *,[data-modal-close],[data-event-showreel-close])):is(:hover,:active){
+  color:var(--bn-editorial-action-label);
+  background:var(--bn-editorial-action-hover);
+  border-color:var(--bn-editorial-action-edge);
+}
+html body :is(main,#main) a.btn:is(.btn-primary,.btn-ghost,.btn-secondary)[href]:where(:not(
+  [role="button"],[aria-disabled="true"],form *,[data-quote-root] *,.quote-pdf-button,
+  .banhalmi-contact-dock *,[data-modal-close],[data-event-showreel-close])):focus-visible{
+  outline:2px solid var(--bn-editorial-action-focus);
+  outline-offset:3px;
+}
+@media (forced-colors:active){
+  html body :is(main,#main) a.btn:is(.btn-primary,.btn-ghost,.btn-secondary)[href]:where(:not(
+    [role="button"],[aria-disabled="true"],form *,[data-quote-root] *,.quote-pdf-button,
+    .banhalmi-contact-dock *,[data-modal-close],[data-event-showreel-close])){
+    color:LinkText;background:Canvas;border-color:LinkText;
+  }
+  html body :is(main,#main) a.btn:is(.btn-primary,.btn-ghost,.btn-secondary)[href]:where(:not(
+    [role="button"],[aria-disabled="true"],form *,[data-quote-root] *,.quote-pdf-button,
+    .banhalmi-contact-dock *,[data-modal-close],[data-event-showreel-close])):is(:focus-visible,:hover,:active){
+    outline-color:Highlight;border-color:LinkText;background:Canvas;color:LinkText;
+  }
+}
