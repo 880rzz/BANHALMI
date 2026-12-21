@@ -6903,8 +6903,8 @@ html body .next-step-selector .card:first-child h3::after{
 }
 
 /* The event photo starts at the title row; the actions stay inside the copy
-   column and wrap without extending over the photo. The mobile DOM puts the
-   image fully above the action group. */
+   column and wrap without extending over the photo. First-fold services put
+   the mobile action group before the image. */
 html body main [data-event-hero] > .wrap > .service-hero-actions{
   display:flex;
   flex-wrap:wrap;
@@ -9647,4 +9647,117 @@ html body main.partner-reference-page .reference-card-source-links > a {
     --reference-surface-rule:CanvasText;
     background:Canvas;
   }
+}
+
+/* A clear opening choice and two exact project links on the four services. */
+html body main .hero[data-service-first-fold] > .wrap > .service-first-fold-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:.5rem 1rem;
+  margin-block:.45rem 0;
+  max-inline-size:100%;
+  min-inline-size:0;
+}
+html body main .hero[data-service-first-fold] .service-first-fold-actions > :is(.btn,.btn-link){
+  min-block-size:44px;
+  min-inline-size:0;
+  max-inline-size:100%;
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+html body main .hero[data-service-first-fold] > .wrap > details{
+  margin-block-start:1rem;
+}
+html body main .service-projects{
+  scroll-margin-block-start:calc(var(--header-h,64px) + 1rem);
+}
+html body main .service-projects .service-project-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(12px,2.1vw,28px);
+  padding:0;
+  margin:1.125rem 0 1.5rem;
+  list-style:none;
+}
+html body main .service-projects .service-project-grid > li{
+  min-inline-size:0;
+  padding:clamp(16px,2vw,26px);
+  border:1px solid var(--bn-editorial-rule,#bbb4a5);
+  background:var(--surface-soft,#f5f3ed);
+}
+html body main .service-projects .service-project-grid h3{
+  margin:0 0 .45rem;
+  font-size:clamp(1rem,1.1vw,1.18rem);
+  line-height:1.35;
+}
+html body main .service-projects .service-project-grid h3 > a{
+  display:inline-flex;
+  align-items:center;
+  min-block-size:44px;
+  color:inherit;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.2em;
+}
+html body main .service-projects .service-project-grid p,
+html body main .service-projects .service-photo-sources p{margin-block:0;}
+html body main .service-projects .service-search-context{max-inline-size:66ch;}
+html body main .service-project-secondary{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.25rem 1.25rem;
+  margin-block-start:.625rem;
+}
+html body main .service-photo-sources{
+  max-inline-size:min(100%,760px);
+  margin-inline:auto;
+  margin-block:1.5rem 0;
+  padding-block-start:1.125rem;
+  border-block-start:1px solid var(--bn-editorial-rule,#bbb4a5);
+}
+html body main .service-photo-sources h3{margin-block:0 .375rem;}
+html body main .service-photo-sources p{max-inline-size:62ch;}
+html body main .service-photo-sources ul{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.15rem 1.25rem;
+  padding:0;
+  margin:.45rem 0 0;
+  list-style:none;
+}
+html body main .service-photo-sources a[data-banhalmi-link-arrow]{
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  min-block-size:44px;
+  font-style:italic;
+}
+html body main .service-photo-sources a[data-banhalmi-link-arrow] svg{flex:0 0 auto;}
+html body main :is(.service-projects,.service-photo-sources,[data-service-first-fold]) a:focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
+@media (min-width:761px){
+  html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] > .wrap{
+    grid-template-rows:auto auto auto auto minmax(0,1fr);
+    row-gap:clamp(8px,1vw,14px);
+    align-items:start;
+  }
+  html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] > .wrap > .service-hero-image{
+    grid-column:2;
+    grid-row:2 / span 4;
+    align-self:start;
+    margin-block-start:0;
+    transform:none;
+  }
+}
+@media (max-width:760px){
+  html body main .hero[data-service-first-fold] > .wrap > .service-first-fold-actions{margin-block:.5rem 0;}
+  html body main .hero[data-service-first-fold] > .wrap > .service-hero-image{margin-block:1rem .25rem;}
+}
+@media (max-width:600px){
+  html body main .service-projects .service-project-grid{grid-template-columns:minmax(0,1fr);}
 }

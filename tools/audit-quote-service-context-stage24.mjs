@@ -95,7 +95,15 @@ for(const [relative,config] of Object.entries(pages)){
   const expected=config.quote+'?service='+config.service+(config.packageSelection?'&amp;brand_duration='+config.packageSelection:config.kind==='fine-art'?'&amp;art_type=performer':'')+'#quote-calculator';
   const expectedCount=config.kind==='commercial'?3:2;
   if((html.split('href="'+expected+'"').length-1)!==expectedCount) errors.push(relative+': expected '+expectedCount+' service-context quote links');
-  if(config.kind==='commercial'&&!html.includes('data-service-custom-quote="true" href="'+expected+'"')) errors.push(relative+': hero custom-quote handoff missing');
+  if(config.kind==='commercial'&&!html.includes('data-service-custom-quote="true" href="'+expected+'"')) errors.push(relative+': service custom-quote handoff missing');
+  if(config.packageSelection==='brand60'){
+    const shortcut=config.quote+'?service=portrait&amp;portrait_mode=headshotcv#quote-calculator';
+    const choices=html.match(/<nav class="service-project-secondary"[^>]*>[\s\S]*?<\/nav>/)?.[0] || '';
+    if (choices.split('href="'+shortcut+'"').length!==2 ||
+        !choices.includes('data-service-custom-quote="true" href="'+expected+'"') ||
+        html.split('href="'+shortcut+'"').length!==3)
+      errors.push(relative+': early Headshot / CV and Executive choices must retain their exact separate calculator selections');
+  }
   if(config.kind==='fine-art'&&!html.includes('data-art-quote="professional" href="'+config.quote+'?service=fine-art&amp;art_type=performer#quote-calculator"')) errors.push(relative+': professional portfolio quote handoff missing');
   const footer=html.slice(html.indexOf('<footer class="site-footer">'));
   if(!footer.includes('href="'+config.quote+'"')) errors.push(relative+': generic footer quote link missing');
@@ -114,7 +122,8 @@ for(const [relative,config] of Object.entries(pages)){
   }
   for(const match of html.matchAll(/href="([^"]+\?service=([^"&#]+))/g)) contextualOccurrences.push({file:relative,href:match[1],service:match[2]});
 }
-if(contextualOccurrences.length!==42) errors.push('expected exactly 42 scoped service-context links, found '+contextualOccurrences.length);
+const expectedScopes=42+Object.values(pages).filter(p=>p.packageSelection==='brand60').length;
+if(contextualOccurrences.length!==expectedScopes) errors.push('expected exactly '+expectedScopes+' scoped service-context links, found '+contextualOccurrences.length);
 for(const item of contextualOccurrences) if(!Object.prototype.hasOwnProperty.call(allowed,item.service)) errors.push(item.file+': unsupported public service context '+item.service);
 const engine=fs.readFileSync(path.join(root,'assets/js/quote-calculator.js'),'utf8');
 for(const token of ['serviceContextToCategory','categoryToServiceContext','new URLSearchParams(window.location.search)','Object.prototype.hasOwnProperty.call(serviceContextToCategory','applyRequestedServiceContext(f)','syncServiceContextFromCategory(f,true)','input[name="service_context"]','updateServiceContextLanguageLinks','window.history.replaceState','brand_duration','ensureBrandDurationDefault']) if(!engine.includes(token)) errors.push('quote-calculator.js: missing '+token);
@@ -130,4 +139,4 @@ for(const relative of quotePages){
   if((html.match(/name="category"[^>]*value="individual"|value="individual"[^>]*name="category"/g)||[]).length<1) errors.push(relative+': individual fallback category missing');
 }
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
-console.log('Stage-twenty-four quote service-context audit passed: 42 scoped links map four public services safely across three localized quote builders.');
+console.log('Stage-twenty-four quote service-context audit passed: 45 scoped links map four public services safely across three localized quote builders.');

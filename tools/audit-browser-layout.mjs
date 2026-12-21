@@ -143,7 +143,7 @@ if(expectedFolds.has(pathname)){
   const approach=hero.locator('details[data-service-reading="approach"]');
   if(await approach.count()!==1 || await approach.locator('[data-photography-method], [data-image-licence]').count()!==2 ||
      await hero.locator('[data-photography-method]:visible, [data-image-licence]:visible, [data-service-workflow]:visible').count()!==0 ||
-     !await hero.locator('.service-search-context').isVisible())
+     !await page.locator('main #service-projects .service-search-context').isVisible())
     failures.push(`${width}px ${pathname}: keep service context visible and retouch/licensing details folded by default`);
 
   if(await page.locator('main .service-hero,main .service-gallery-section,main .service-pricing-section').filter({visible:true}).count()!==3)
@@ -261,13 +261,18 @@ if(eventHero){
   const photo=eventHero.querySelector('.service-hero-image');
   const actions=eventHero.querySelector('.service-hero-actions');
   const title=eventHero.querySelector('h1');
-  if(!photo||!actions||!title||actions.querySelectorAll('a.btn').length!==3){
-    badOverlap.push('event hero: missing photo, title or action');
+  const primary=actions?.querySelector('a.btn-primary[data-service-hero-primary][href="#next-step"]');
+  const projects=actions?.querySelector('a[data-service-hero-proof][href="#service-projects"]');
+  if(!photo||!actions||!title||!primary||!projects||actions.querySelectorAll('a').length!==2){
+    badOverlap.push('event hero: expected one primary action and one local proof link');
   }else{
-    const p=photo.getBoundingClientRect(), a=actions.getBoundingClientRect(), h=title.getBoundingClientRect();
-    const flowOK=innerWidth<=760 ? a.top-p.bottom>=14 : p.left-a.right>=16&&Math.abs(p.top-h.top)<=3;
-    const buttonsFit=[...actions.querySelectorAll('.btn')].every(button=>button.getBoundingClientRect().right<=a.right+1);
-    if(!flowOK||!buttonsFit)badOverlap.push(`event hero: photo and action group must remain separated and buttons must wrap inside their column (inline gap ${(p.left-a.right).toFixed(1)}px; block gap ${(a.top-p.bottom).toFixed(1)}px; title offset ${(p.top-h.top).toFixed(1)}px; buttons fit: ${buttonsFit})`);
+    const p=photo.getBoundingClientRect(), a=actions.getBoundingClientRect(), h=title.getBoundingClientRect(), c=primary.getBoundingClientRect();
+    const flowOK=innerWidth<=760 ? p.top-a.bottom>=10&&c.bottom<=Math.min(650,innerHeight)-4 : p.left-a.right>=12&&Math.abs(p.top-h.top)<=4;
+    const buttonsFit=[primary,projects].every(button=>button.getBoundingClientRect().right<=a.right+1);
+    if(!flowOK||!buttonsFit)badOverlap.push(`event hero: decision and CTA must precede the mobile image without overlap (primary bottom ${Math.round(c.bottom)}px)`);
+    if(!document.querySelector('#service-projects [data-service-custom-quote][href$="#quote-calculator"]')||
+       !document.querySelector('#service-projects a[href="https://www.flickr.com/photos/vipach/albums"]'))
+      badOverlap.push('event hero: original quote calculator or archive destination missing after first-fold simplification');
   }
 }
 const header=document.querySelector('header.site-header');

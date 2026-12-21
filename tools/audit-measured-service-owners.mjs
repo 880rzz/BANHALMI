@@ -21,8 +21,8 @@ for(const [locale,home] of [['en','index.html'],['hu','hu/index.html'],['de','de
    const heading=clean(target.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1]);
    const web=scripts.find(x=>x['@type']==='WebPage');assert.equal(web.headline,heading,`${route}: headline mismatch`);
    if(owner.service==='portrait'){
-    const approved={en:'Business portraits for leaders and professionals.',hu:'Üzleti portrék vezetőknek és szakembereknek.',de:'Business-Porträts für Führungskräfte und Fachleute.'};
-    assert.equal(heading,approved[locale],`${route}: approved portrait H1 must be preserved`);
+    const approved={en:'Business headshots and executive portraits',hu:'Üzleti portré és headshot',de:'Businessporträts und Headshots'};
+    assert.equal(heading,approved[locale],`${route}: buyer-facing portrait H1 must match the approved first-fold wording`);
     assert.match(target.match(/<title>(.*?)<\/title>/)?.[1]||'',/portr|headshot/i,`${route}: portrait intent must remain in title`);
    }else assert.match(heading,/brand/i);
   }

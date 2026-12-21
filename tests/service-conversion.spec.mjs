@@ -14,9 +14,10 @@ const routes=[
 for(const route of routes){
   test(route+' exposes one coherent service conversion path',async({page})=>{
     await page.goto(route);
-    const actions=page.locator('[data-service-hero-actions="stage22"]');
+    const actions=page.locator('[data-service-hero-actions="first-fold"]');
     await expect(actions).toHaveCount(1);
-    await expect(actions.locator('[data-service-custom-quote="true"]')).toHaveCount(1);
+    await expect(actions.locator('a')).toHaveCount(2);
+    await expect(page.locator('#service-projects [data-service-custom-quote="true"]')).toHaveCount(1);
     await expect(actions.locator('a[href="#next-step"]')).toHaveCount(1);
     await expect(page.locator('section.cta-band')).toHaveCount(0);
     await expect(page.locator('#selected-work')).toHaveCount(1);
@@ -25,8 +26,9 @@ for(const route of routes){
     await expect(page).toHaveURL(/#next-step$/);
     await expect(page.locator('#next-step')).toBeVisible();
     await page.goto(route);
-    await page.locator('[data-service-hero-actions="stage22"] a[href="#selected-work"]').click();
-    await expect(page).toHaveURL(/#selected-work$/);
+    await page.locator('[data-service-hero-actions="first-fold"] a[href="#service-projects"]').click();
+    await expect(page).toHaveURL(/#service-projects$/);
+    await expect(page.locator('#service-projects [data-service-project-link]')).toHaveCount(2);
     await expect(page.locator('#selected-work')).toBeVisible();
     await expect(page.locator('#next-step article.card')).toHaveCount(3);
   });
