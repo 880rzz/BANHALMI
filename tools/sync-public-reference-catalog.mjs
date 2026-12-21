@@ -182,6 +182,33 @@ for(const x of read('event-portfolio-index.json').hasPart){
  if(!url||claimed.has(identity(url)))continue;
  add({url,title:x.name,publisher:'VIPACH × BANHALMI Photography',kind:'portfolio',date:x.temporalCoverage,dateKind:'event',credit:x.creditText});
 }
+// Public first-party Flickr albums do not depend on third-party coverage.
+const firstPartyAlbumByUrl=new Map(), firstPartyAlbumLinks=new Map(), firstPartyWikiAlbums=new Map(), firstPartyWorkAlbums=new Map();
+const existingFlickrStories=read('data/flickr-existing-reference-stories.json');
+const seenPublicAlbums=new Set();
+const albumText=value=>Array.isArray(value)&&value.length===3&&value.every(x=>typeof x==='string'&&x.trim()&&!/<[^>]+>/.test(x));
+const albumPhotoPath=id=>'/assets/img/events/reference-covers/flickr-album-'+id+'.webp';
+for(const entry of read('data/flickr-public-album-references.json')){
+ const {id,wikiPortrait,attachTo,attachProject,photo,sourceExcerpt}=entry;
+ if(!/^\d{17}$/.test(id)||seenPublicAlbums.has(id)||[wikiPortrait,attachTo,attachProject].filter(Boolean).length>1)throw Error('Invalid public Flickr identity: '+id);
+ seenPublicAlbums.add(id);
+ const url='https://www.flickr.com/photos/vipach/albums/'+id+'/';
+ const item={...entry,url};
+ if(wikiPortrait||attachTo||attachProject){
+  if(wikiPortrait&&!wikiRecords.some(x=>x.id===wikiPortrait))throw Error('Unknown Flickr portrait attachment: '+id);
+  const scope=wikiPortrait||attachTo||attachProject, target=wikiPortrait?firstPartyWikiAlbums:attachProject?firstPartyWorkAlbums:firstPartyAlbumLinks;
+  target.set(scope,[...(target.get(scope)||[]),item]);
+  continue;
+ }
+ const media=photo||sourceExcerpt;
+ if(!['titles','places','summaries','details'].every(k=>albumText(entry[k]))||entry.date&&!date(entry.date)||!media||photo&&sourceExcerpt||
+    photo&&(!/^\d{11}$/.test(photo.id)||!text(photo.credit))||sourceExcerpt&&(!albumText(sourceExcerpt.labels)||!text(sourceExcerpt.albumCredit)||date(sourceExcerpt.capturedOn)?.length!==10)||
+    !Number.isInteger(media.width)||!Number.isInteger(media.height)||media.width<240||media.height<32||!fs.existsSync(albumPhotoPath(id).slice(1))||
+    rows.has(identity(url))||claimed.has(identity(url)))throw Error('Invalid or already represented public album: '+id);
+ const row=add({url,title:entry.titles[0],publisher:'Flickr · VIPACH / BANHALMI Photography',kind:'portfolio',date:entry.date,dateKind:'event',credit:photo?.credit||sourceExcerpt.albumCredit,slug:'flickr-public-'+id});
+ if(!row)throw Error('Unusable Flickr portfolio reference: '+id);
+ firstPartyAlbumByUrl.set(row.url,item);
+}
 // Reviewed additions kept apart from client commissions and generic profile links.
 const selectedReferences=read('data/selected-public-reference-sources.json');
 for(const row of selectedReferences){
@@ -218,6 +245,7 @@ const newArchiveCase=sourceTransfer.newCase;
 add({url:newArchiveCase.url,title:newArchiveCase.title[0],publisher:'BANHALMI ART Blog',kind:'portfolio',date:newArchiveCase.eventDate,dateKind:'event',credit:newArchiveCase.credit});
 const items=[...rows.values()].filter(x=>x.slug||!claimed.has(identity(x.url))).sort((a,b)=>
   (b.date||'').localeCompare(a.date||'')||a.title.localeCompare(b.title,'en')||a.url.localeCompare(b.url));
+for(const key of firstPartyAlbumLinks.keys())if(items.filter(r=>identity(r.url)===key).length!==1)throw Error('Unresolved Flickr album project: '+key);
 const selectedByUrl=new Map(selectedReferences.map(r=>[r.url,r]));
 // Exactly matched single photos in named publications and a first-party album; not commissions.
 const pressPhotoHosts=new Map([
@@ -295,6 +323,7 @@ const json={
     creator:{'@type':'Person',name:'Bánhalmi Norbert'},creditText:reviewByUrl.get(x.url).photo.publishedCredit||reviewByUrl.get(x.url).photo.creditText,
     isBasedOn:reviewByUrl.get(x.url).photo.source,
     ...(reviewByUrl.get(x.url).photo.license?{license:reviewByUrl.get(x.url).photo.license}:{})}}:{}),
+  ...(firstPartyAlbumByUrl.has(x.url)?{image:firstPartyAlbumImage(firstPartyAlbumByUrl.get(x.url))}:{}),
   ...(x.url===nemanjaForbes.url?{image:{'@type':'ImageObject',contentUrl:base+nemanjaForbes.image,isBasedOn:nemanjaForbes.source,width:764,height:501,creditText:'BANHALMI Photography'}}:{}),
   ...(selectedImages.has(x.url)&&!mediaEntry(x)?{image:{'@type':'ImageObject',contentUrl:base+selectedImages.get(x.url).path,
     creator:{'@type':'Person',name:'Bánhalmi Norbert'},license:selectedImages.get(x.url).license,creditText:selectedImages.get(x.url).creditText}}:{})
@@ -747,14 +776,37 @@ const archiveEvidenceMarkers=new Map([
  ['flickr-album:72177720337226963','flickr-vienna-hungarian-presidential-reception-20261203'],
  ['honvedelem.hu/hirek/ismet-tekert-a-sereg.html','honvedelem-tekerj-a-sereggel']
 ]);
+const flickrAlbumLabel=['Original photo album · Flickr','Originales Fotoalbum · Flickr','Eredeti fotóalbum · Flickr'];
+function firstPartyAlbumImage(entry){
+ const photo=entry.photo, media=photo||entry.sourceExcerpt;
+ return {'@type':'ImageObject',contentUrl:base+albumPhotoPath(entry.id),width:media.width,height:media.height,
+  ...(photo?{creditText:photo.credit,isBasedOn:'https://www.flickr.com/photos/vipach/'+photo.id+'/'}:{name:media.labels[0],dateCreated:media.capturedOn,isBasedOn:entry.url})};
+}
+function firstPartyAlbumCard(r,i,entry){
+ const photo=entry.photo, excerpt=entry.sourceExcerpt, image=firstPartyAlbumImage(entry);
+ const meta=(r.date?escape(labels[i].eventDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time> · ':'')+escape(entry.places[i]);
+ const title=entry.titles[i];
+ return {variant:'illustrated',attributes:'id="'+escape(r.slug)+'" tabindex="-1"',title:escape(title),
+  label:referenceSourceLabel[i],
+  media:'<figure class="event-reference-story-figure"'+(excerpt?' data-source-text-excerpt':'')+'><img src="'+albumPhotoPath(entry.id)+'" width="'+image.width+'" height="'+image.height+'" alt="'+escape(excerpt?excerpt.labels[i]+' · '+title:title)+'" loading="lazy" decoding="async"></figure>',
+  meta:'<p class="event-reference-meta">'+meta+'</p><p class="event-reference-credit">'+escape((excerpt?['Photographer credited in the album','Fotocredit im Originalalbum','Az album feltüntetett fotósa'][i]:copy[i].photo)+': '+(photo?.credit||excerpt.albumCredit))+'</p>',
+  summary:'<p class="event-reference-story">'+escape(entry.summaries[i])+'</p>',details:'<p>'+escape(entry.details[i])+'</p>',
+  publication:referencePublicationLine('Flickr',r.url,i),
+  primary:[externalMedia(r.url,flickrAlbumLabel[i]),...(photo?[externalMedia(image.isBasedOn,['Cover photograph · Flickr','Titelfoto · Flickr','Borítókép · Flickr'][i])]:[])]};
+}
 function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
- const item=r.url===nemanjaForbes.url?nemanjaModel(r,i):
+ const firstParty=firstPartyAlbumByUrl.get(r.url);
+ const item=firstParty?firstPartyAlbumCard(r,i,firstParty):r.url===nemanjaForbes.url?nemanjaModel(r,i):
   illustrated.has(r.slug)?{...illustrated.get(r.slug)}:mediaEntry(r)?mediaModel(r,i,mediaEntry(r)):recordModel(r,i);
  // Add timeline appearances before editorial cross-citations, so a dated appearance remains in its named region.
  applyRelatedAppearances(item,r,i);
  applyProjectStory(item,r,i);
  applyTransferredSources(item,r,i);
  const witness=archiveEvidenceMarkers.get(identity(r.url));
+ const albumLinks=firstPartyAlbumLinks.get(identity(r.url));
+ if(albumLinks)item.primary=[...(item.primary||[]),...albumLinks.map(row=>externalMedia(row.url,flickrAlbumLabel[i]))];
+ const albumStory=existingFlickrStories[identity(r.url).replace(/^flickr-album:/,'')];
+ if(albumStory&&!item.summary&&!item.details)item.summary='<p class="event-reference-story">'+escape(albumStory[i])+'</p>';
  if(!item.publication)item.publication=referencePublicationLine(r.publisher,r.url,i);
  if(witness)item.attributes=((item.attributes||'')+' data-event-evidence="'+escape(witness)+'"').trim();
  item.personScope=[...(item.personScope||[]),identity(r.url),r.url,r.slug].filter(Boolean);
@@ -842,6 +894,7 @@ const curatedProjectGroups=read('data/reference-verified-project-groups.json').m
  if(sub.length<2)throw Error('Expected separate documented appearances for '+p.id);
  return {...p,primaryRecord,sub:sub.sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id))};
 });
+for(const key of firstPartyWorkAlbums.keys())if(!curatedProjectGroups.some(p=>p.id===key))throw Error('Unresolved Flickr work album: '+key);
 const projectPrimaryCount=curatedProjectGroups.filter(p=>p.primarySource).length;
 const schemaTag=value=>'<script type="application/ld+json">'+JSON.stringify(value).replaceAll('<','\\u003c')+'</script>';
 function referenceGraph(path,i,years,undated){
@@ -927,7 +980,10 @@ function referenceGraph(path,i,years,undated){
 
 function timelineWiki(r,i,capture,subordinate=false,onNarrative){
  const photoDate=capture?'<p class="event-reference-meta">'+escape(['Photographed','Aufgenommen','Készült'][i])+': <time datetime="'+capture+'">'+escape(localeDate(capture,languages[i]))+'</time></p>':'';
- const caseBody=renderWikiEntry(r,i,escape,localeDate(r.uploadDate,languages[i]),{extra:r.id==='magyar'?renderPortraitSources(i):null,captureDate:photoDate,subordinate,onNarrative});
+ const albums=firstPartyWikiAlbums.get(r.id)||[];
+ const editorial=albums.map(row=>row.summaries?.[i]).filter(Boolean).join(' ');
+ const extra=r.id==='magyar'?renderPortraitSources(i):editorial?{summary:'<p class="event-reference-story">'+escape(editorial)+'</p>'}:null;
+ const caseBody=renderWikiEntry(r,i,escape,localeDate(r.uploadDate,languages[i]),{extra,captureDate:photoDate,subordinate,onNarrative,albumLinks:albums.map(row=>externalMedia(row.url,flickrAlbumLabel[i]))});
  return '<li class="wiki-timeline-row" data-timeline-date="'+(r.primaryDate||r.uploadDate)+'">'+caseBody+'</li>';
 }
 function renderProject(p,i,illustrated){
@@ -951,7 +1007,7 @@ function renderProject(p,i,illustrated){
  const card=renderReferenceCard({variant:'project',classes:'reference-media-project grouped-reference-project',attributes:'id="project-'+p.id+'" tabindex="-1" aria-labelledby="project-title-'+p.id+'"',
   media:cover,title:escape(p.title[i]),titleId:'project-title-'+p.id,meta:dateLabel,personScope:[p.id],count:p.sub.length,
   summary:'<p class="event-reference-story">'+escape(p.description[i])+'</p>',details:projectStory,publication:referencePublicationLine('BANHALMI ART',art,i),
-  primary:[externalMedia(art,l[0]),...p.sources.map(x=>externalMedia(x.url,x.labels[i]))],
+  primary:[externalMedia(art,l[0]),...p.sources.map(x=>externalMedia(x.url,x.labels[i])),...(firstPartyWorkAlbums.get(p.id)||[]).map(row=>externalMedia(row.url,flickrAlbumLabel[i]))],
   sources:'<ol class="project-appearance-list">'+linkedEntries+'</ol>',
   label:referenceSourceLabel[i]});
  return '<li class="reference-project-row" data-reference-project="'+p.id+'" data-timeline-date="'+p.sortDate+'">'+card+'</li>';
