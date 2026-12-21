@@ -100,5 +100,35 @@
       "https://www.becsinaplo.at/post/tarcsai-helga-1970-2026-egy-%C3%A9let-a-k%C3%B6z%C3%B6ss%C3%A9g%C3%A9rt-a-n%C3%A9pt%C3%A1nc%C3%A9rt-%C3%A9s-a-magyar-kult%C3%BAr%C3%A1%C3%A9rt"
     ],
     "preserveRecordAnchors": true
+  },
+  {
+    "primary": "https://epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf",
+    "related": [
+      "https://www.xn--verce-69a.hu/wp-content/uploads/2024/06/Verocei-tukor-2024-04-majus.pdf"
+    ],
+    "preserveRecordAnchors": true,
+    "printedPage": 10,
+    "archiveLabels": [
+      [
+        "Verőcei Tükör · National Széchényi Library archive",
+        "Verőcei Tükör · Archiv der Széchényi-Nationalbibliothek",
+        "Verőcei Tükör · OSZK-archívum"
+      ],
+      [
+        "Verőcei Tükör · Verőce municipality copy",
+        "Verőcei Tükör · Exemplar der Gemeinde Verőce",
+        "Verőcei Tükör · verőcei önkormányzati példány"
+      ]
+    ]
+  },
+  {
+    "primary": "https://likebalaton.hu/telepules/tihany/hireink/specialis-virtualis-kiallitas-lathato-tihanyban-interju-a-festonovel-228645/",
+    "related": [
+      "https://epa.oszk.hu/05300/05335/00143/pdf/EPA05335_verocei_tukor_2022_09_szeptember.pdf"
+    ],
+    "preserveRecordAnchors": true,
+    "relatedPages": {
+      "https://epa.oszk.hu/05300/05335/00143/pdf/EPA05335_verocei_tukor_2022_09_szeptember.pdf": 10
+    }
   }
 ]

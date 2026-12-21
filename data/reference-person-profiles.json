@@ -807,5 +807,18 @@
     "projects": [
       "flickr-album:72177720336968123"
     ]
+  },
+  {
+    "name": "Legény Enikő",
+    "aliases": [
+      "Enikő Legény",
+      "Gecse-Legény Enikő",
+      "Enikő Gecse-Legény"
+    ],
+    "url": "https://www.regegaleria.hu/gecse-legeny-eniko-kiallitas",
+    "projects": [
+      "epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf",
+      "likebalaton.hu/telepules/tihany/hireink/specialis-virtualis-kiallitas-lathato-tihanyban-interju-a-festonovel-228645"
+    ]
   }
 ]

@@ -124,5 +124,84 @@
       "Originalüberschrift des Rólunk-Interviews „Unmöglich ist nur ein Wort“",
       "A Rólunk „A lehetetlen csupán egy szó” című interjújának eredeti címe"
     ]
+  },
+  {
+    "url": "https://kreativ.hu/cikk/young-lions-speier-viktoria-czebe-adel",
+    "path": "/assets/img/events/reference-covers/kreativ-young-lions-2024-source-excerpt.webp",
+    "width": 520,
+    "height": 81,
+    "alt": [
+      "Headline excerpt from Kreatív’s Young Lions interview with Vikó Speier and Adél Czebe",
+      "Ausschnitt aus der Überschrift des Kreatív-Interviews zu Young Lions mit Vikó Speier und Adél Czebe",
+      "Címrészlet a Kreatív Speier Vikóval és Czebe Adéllal készült Young Lions-interjújából"
+    ]
+  },
+  {
+    "url": "https://volksgruppen.orf.at/magyarok/stories/3228649/",
+    "path": "/assets/img/events/reference-covers/orf-korbezart-szerelem-2023-source-excerpt.webp",
+    "width": 648,
+    "height": 62,
+    "alt": [
+      "ORF headline for the Körbezárt Szerelem exhibition and musical auction",
+      "ORF-Überschrift zur Ausstellung und musikalischen Auktion Körbezárt Szerelem",
+      "Az ORF Körbezárt Szerelem: kiállítás és zenés aukció című cikkének címe"
+    ]
+  },
+  {
+    "url": "https://veszpremkukac.hu/kiallitas-az-internet-hazugsagai/",
+    "path": "/assets/img/events/reference-covers/veszprem-kukac-internet-hazugsagai-2023-source-excerpt.webp",
+    "width": 690,
+    "height": 67,
+    "alt": [
+      "Original Veszprém Kukac headline for the exhibition about misinformation online",
+      "Originalüberschrift des Veszprém-Kukac-Artikels zur Ausstellung über Falschinformationen im Internet",
+      "A Veszprém Kukac Az internet hazugságai című kiállítási cikkének eredeti címe"
+    ]
+  },
+  {
+    "url": "https://epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf",
+    "path": "/assets/img/events/reference-covers/verocei-tukor-legeny-eniko-2024-source-excerpt.webp",
+    "width": 711,
+    "height": 57,
+    "alt": [
+      "The printed Verőcei Tükör headline for the interview about Enikő Legény’s exhibition",
+      "Gedruckte Überschrift des Verőcei-Tükör-Interviews zur Ausstellung von Enikő Legény",
+      "A természetben vagyok otthon: a Verőcei Tükör Legény Enikő kiállításáról szóló interjújának nyomtatott címe"
+    ],
+    "sourcePage": "https://epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf#page=10"
+  },
+  {
+    "url": "https://likebalaton.hu/telepules/tihany/hireink/specialis-virtualis-kiallitas-lathato-tihanyban-interju-a-festonovel-228645/",
+    "path": "/assets/img/events/reference-covers/verocei-tukor-2022-september-headline.webp",
+    "width": 579,
+    "height": 58,
+    "alt": [
+      "Headline excerpt from Verőcei Tükör’s September 2022 interview, ‘A festés boldoggá tesz’.",
+      "Titelausschnitt aus dem Interview „A festés boldoggá tesz“ der September-Ausgabe 2022 von Verőcei Tükör.",
+      "A festés boldoggá tesz – a Verőcei Tükör 2022. szeptemberi interjújának címkivágása."
+    ],
+    "sourcePage": "https://epa.oszk.hu/05300/05335/00143/pdf/EPA05335_verocei_tukor_2022_09_szeptember.pdf#page=10"
+  },
+  {
+    "url": "https://mokapodcast.libsyn.com/website/115-speier-vik",
+    "path": "/assets/img/events/reference-covers/moka-podcast-115-speier-viko-headline.webp",
+    "width": 206,
+    "height": 43,
+    "alt": [
+      "Headline excerpt for MÓKA Podcast episode 115, featuring Speier Vikó.",
+      "Titelausschnitt der Folge 115 des MÓKA-Podcasts mit Speier Vikó.",
+      "A MÓKA podcast 115. epizódjának címkivágása: Speier Vikó."
+    ]
+  },
+  {
+    "url": "https://www.top100ofhungary.eu/company/197578/banhalmi-norbert-executive-portre-es-muveszeti-fotografia",
+    "path": "/assets/img/events/reference-covers/top100ofhungary-2022-photography-listing-excerpt.webp",
+    "width": 174,
+    "height": 30,
+    "alt": [
+      "Excerpt from the TOP 100 OF HUNGARY listing: executive portrait and fine-art photography.",
+      "Titelausschnitt aus dem TOP-100-OF-HUNGARY-Eintrag: Executive-Porträt und Kunstfotografie.",
+      "A TOP 100 OF HUNGARY adatlapjának címrészlete: executive portré és művészeti fotográfia."
+    ]
   }
 ]
