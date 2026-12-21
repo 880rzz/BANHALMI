@@ -254,15 +254,17 @@
     "url": "https://www.linkedin.com/posts/michaeljglackner_ich-war-wahrscheinlich-einer-der-j%C3%BCngeren-ugcPost-7521589938379829251-lx38/",
     "title": "EmpowerUs, the perspective of a mentor",
     "publisher": "Michael Lackner",
-    "kind": "event",
+    "kind": "mention",
     "date": "2026",
     "dateKind": "publication",
     "titles": [
-      "EmpowerUs, the perspective of a mentor",
-      "EmpowerUs, the perspective of a mentor",
-      "EmpowerUs, the perspective of a mentor"
+      "Mentor Us 2026/27 · Michael Lackner on mentoring",
+      "Mentor Us 2026/27 · Michael Lackner über Mentoring",
+      "Mentor Us 2026/27 · Michael Lackner a mentorálásról"
     ],
-    "sources": [],
+    "sources": [
+      "https://amcham.at/empower-us/"
+    ],
     "credit": "Vikó Speier, Norbert Bánhalmi / BANHALMI Photography"
   },
   {
@@ -410,5 +412,46 @@
     ],
     "date": "2017",
     "credit": "Bánhalmi Norbert"
+  },
+  {
+    "url": "https://amcham.at/amcham-team/",
+    "title": "Botond R. Pap · AmCham Austria team portrait",
+    "publisher": "AmCham Austria",
+    "kind": "authority",
+    "titles": [
+      "Botond R. Pap · AmCham Austria team portrait",
+      "Botond R. Pap · Teamporträt bei AmCham Austria",
+      "Botond R. Pap · AmCham Austria-portré"
+    ],
+    "sources": [],
+    "credit": "Bánhalmi Norbert"
+  },
+  {
+    "url": "https://viennafamilynetwork.com/business-members/",
+    "title": "BANHALMI Photography · Vienna Family Network business directory",
+    "publisher": "Vienna Family Network",
+    "kind": "authority",
+    "titles": [
+      "BANHALMI Photography · Vienna Family Network business directory",
+      "BANHALMI Photography · Mitgliederverzeichnis des Vienna Family Network",
+      "BANHALMI Photography · a Vienna Family Network üzleti taglistája"
+    ],
+    "sources": []
+  },
+  {
+    "url": "https://everness.hu/fesztival/programok/fellepok/banhalmi-norbert",
+    "title": "Bánhalmi Norbert — fotóművész, előadás/workshop",
+    "publisher": "Everness Fesztivál",
+    "kind": "authority",
+    "titles": [
+      "Everness Festival · Norbert Bánhalmi’s speaker profile",
+      "Everness Festival · Referentenprofil von Norbert Bánhalmi",
+      "Everness Fesztivál · Bánhalmi Norbert előadói adatlapja"
+    ],
+    "sources": [
+      "https://everness.hu/fesztival/programok/programok/bottal-sem-piszkalnam-meg",
+      "https://everness.hu/fesztival/programok/programok/csunya-vagyok-szepseg-a-testben-es-a-lelekben",
+      "https://everness.hu/fesztival/programok/programok/intim-masszazs-egy-fotos-szemszogebol"
+    ]
   }
 ]
