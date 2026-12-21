@@ -72,7 +72,7 @@ for (const check of checks) {
 }
 
 const measuredOwnerChecks = [
-  ['hu/portre/index.html', /Portréfotózás Budapest/i],
+  ['hu/portre/index.html', /Portréfotózás (?:Bécsben és )?Budapest/i],
   ['de-at/portrait/index.html', /Portraitfotografie Wien/i],
   // Artistic-nude intent is owned by Ébredés on ART — Professional Artists & Performers
   // pages must hand off, not re-claim aktfotózás as a commercial GSC owner signal.
@@ -185,15 +185,10 @@ const portraitBrandBridges = [
 ];
 for (const bridge of portraitBrandBridges) {
   const portraitHtml = fs.readFileSync(bridge.portrait, 'utf8');
-  const heroStart = portraitHtml.indexOf('<section class="hero service-hero');
-  const heroEnd = portraitHtml.indexOf('<div class="hero-actions', heroStart);
-  if (heroStart < 0 || heroEnd < 0) {
-    errors.push(bridge.portrait + ': editorial service hero missing');
-  } else {
-    const intro = portraitHtml.slice(heroStart, heroEnd);
-    if (!bridge.portraitNarrative.test(intro) || !intro.includes('href="' + bridge.brandRoute + '"')) {
-      errors.push(bridge.portrait + ': localised contextual Brand choice missing from hero prose');
-    }
+  const proof = portraitHtml.match(/<section\b[^>]*id="service-projects"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+  const choice = proof.match(/<p class="service-search-context">([\s\S]*?)<\/p>/)?.[1] || '';
+  if (!bridge.portraitNarrative.test(choice) || !choice.includes('href="' + bridge.brandRoute + '"')) {
+    errors.push(bridge.portrait + ': localized Portrait-to-Brand choice missing next to the project evidence');
   }
 
   const brandHtml = fs.readFileSync(bridge.brand, 'utf8');
@@ -205,6 +200,47 @@ for (const bridge of portraitBrandBridges) {
     const intro = brandHtml.slice(selectedStart, galleryStart);
     if (!bridge.brandNarrative.test(intro) || !intro.includes('href="' + bridge.portraitRoute + '"')) {
       errors.push(bridge.brand + ': localised contextual Portrait choice missing from gallery prose');
+    }
+  }
+}
+
+// Prove the journey, not the wording: two exact same-language projects,
+ // one visible primary choice, and separate image-specific rights on events.
+const proofServices = [
+  ['portrait', ['portrait', 'hu/portre', 'de-at/portrait'], ['nemanja-lazendic-references', 'featured-vfn-charity-portraits']],
+  ['brand', ['lifestyle', 'hu/brand', 'de-at/brand'], ['reference-entry-b4352411ba8c91223040', 'reference-entry-9eaf46acf580d49a33db']],
+  ['event', ['event-photography', 'hu/rendezvenyfotozas', 'de-at/eventfotografie'], ['published-golin-ketchum-christmas-2026', 'reference-entry-dbc31cd8ce85b38c8421']],
+  ['artist', ['fine-art', 'hu/muveszi-fotografia', 'de-at/fine-art'], ['reference-entry-c4a6c078fe629a15af1c', 'wikipedia-peter-bence']]
+];
+const archives = ['/event-references/', '/hu/rendezvenyreferenciak/', '/de-at/eventreferenzen/'];
+const gallerySources = ['55548217073', '55547083552'];
+for (const [service, routes, anchors] of proofServices) for (const [i, route] of routes.entries()) {
+  const page = fs.readFileSync(route + '/index.html', 'utf8');
+  const archive = fs.readFileSync(archives[i].slice(1) + 'index.html', 'utf8');
+  const hero = page.match(/<section\b[^>]*data-service-first-fold[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+  const proof = page.match(/<section\b[^>]*id="service-projects"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+  const primary = service === 'artist' ? '#professional-portfolio' : '#next-step';
+  const actions = hero.match(/<div\b[^>]*data-service-hero-actions="first-fold"[^>]*>[\s\S]*?<\/div>/)?.[0] || '';
+  if ((actions.match(/<a\b/g) || []).length !== 2 ||
+      !actions.includes('data-service-hero-primary href="' + primary + '"') ||
+      !actions.includes('href="#service-projects" data-service-hero-proof') ||
+      !page.includes('id="' + primary.slice(1) + '"')) {
+    errors.push(route + ': first fold lost its distinct action or project jump');
+  }
+  const projects = [...proof.matchAll(/<a href="([^"]*)" data-service-project-link>/g)].map(m => m[1]);
+  if (projects.join('|') !== anchors.map(id => archives[i] + '#' + id).join('|') ||
+      anchors.some(id => archive.split('id="' + id + '"').length !== 2)) {
+    errors.push(route + ': verified same-language reference pair missing, duplicated or changed');
+  }
+  if (service === 'portrait' && !proof.includes('service=portrait&amp;portrait_mode=headshotcv#quote-calculator')) {
+    errors.push(route + ': direct Headshot / CV preset missing beside Executive estimate');
+  }
+  if (service === 'event') {
+    const rights = page.match(/<aside\b[^>]*class="service-photo-sources"[^>]*>[\s\S]*?<\/aside>/)?.[0] || '';
+    if (gallerySources.some(id => !rights.includes('/photos/vipach/' + id + '/')) ||
+        (rights.match(/data-banhalmi-link-arrow/g) || []).length !== 2 ||
+        gallerySources.some(id => page.split('href="https://www.flickr.com/photos/vipach/' + id + '/"').length !== 2)) {
+      errors.push(route + ': keep each Wiesn usage link once, in its labelled gallery sources');
     }
   }
 }

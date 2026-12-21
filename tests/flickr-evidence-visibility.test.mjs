@@ -44,12 +44,12 @@ for (const [path, destination] of [
   assert.doesNotMatch(event, /id="event-flickr-gallery"/);
   assert.doesNotMatch(event, /href="#event-flickr-gallery"/);
   assert.doesNotMatch(event, /external-proof-card/);
-  assert.match(
-    event,
-    /data-service-hero-actions="stage22"><a class="btn btn-ghost" href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/
-  );
-  assert.doesNotMatch(event, /data-service-hero-actions="stage22"[\s\S]*?href="#selected-work"/);
-  assert.match(event, /href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/);
+  const hero = event.match(/<div[^>]*data-service-hero-actions="first-fold"[^>]*>[\s\S]*?<\/div>/)?.[0] || '';
+  const secondary = event.match(/<nav class="service-project-secondary"[^>]*>[\s\S]*?<\/nav>/)?.[0] || '';
+  assert.match(hero, /data-service-hero-primary href="#next-step"/);
+  assert.match(hero, /href="#service-projects" data-service-hero-proof/);
+  assert.doesNotMatch(hero, /flickr\.com|#selected-work/);
+  assert.equal(secondary.split('href="https://www.flickr.com/photos/vipach/albums"').length, 2);
   assert.ok(html.includes("/albums/" + ids[0]), path + " must link the embassy-credit album");
   assert.ok(html.includes("/albums/" + ids[1]), path + " must link the AMAPED-credit album");
   assert.ok(html.includes("https://flic.kr/s/aHBqjDbbcr"), path + " must link the Embassy school-centenary gallery");
