@@ -9681,68 +9681,6 @@ html body main.partner-reference-page .reference-card-source-links > a {
   }
 }
 
-/* A clear opening choice and two exact project links on the four services. */
-html body main .hero[data-service-first-fold] > .wrap > .service-first-fold-actions{
-  display:flex;
-  align-items:center;
-  justify-content:flex-start;
-  flex-wrap:wrap;
-  gap:.5rem 1rem;
-  margin-block:.45rem 0;
-  max-inline-size:100%;
-  min-inline-size:0;
-}
-html body main .hero[data-service-first-fold] .service-first-fold-actions > :is(.btn,.btn-link){
-  min-block-size:44px;
-  min-inline-size:0;
-  max-inline-size:100%;
-  box-sizing:border-box;
-  overflow-wrap:anywhere;
-  white-space:normal;
-}
-html body main .hero[data-service-first-fold] > .wrap > details{
-  margin-block-start:1rem;
-}
-html body main .service-projects{
-  scroll-margin-block-start:calc(var(--header-h,64px) + 1rem);
-}
-html body main .service-projects .service-project-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:clamp(12px,2.1vw,28px);
-  padding:0;
-  margin:1.125rem 0 1.5rem;
-  list-style:none;
-}
-html body main .service-projects .service-project-grid > li{
-  min-inline-size:0;
-  padding:clamp(16px,2vw,26px);
-  border:1px solid var(--bn-editorial-rule,#bbb4a5);
-  background:var(--surface-soft,#f5f3ed);
-}
-html body main .service-projects .service-project-grid h3{
-  margin:0 0 .45rem;
-  font-size:clamp(1rem,1.1vw,1.18rem);
-  line-height:1.35;
-}
-html body main .service-projects .service-project-grid h3 > a{
-  display:inline-flex;
-  align-items:center;
-  min-block-size:44px;
-  color:inherit;
-  text-decoration:underline;
-  text-decoration-thickness:1px;
-  text-underline-offset:.2em;
-}
-html body main .service-projects .service-project-grid p,
-html body main .service-projects .service-photo-sources p{margin-block:0;}
-html body main .service-projects .service-search-context{max-inline-size:66ch;}
-html body main .service-project-secondary{
-  display:flex;
-  flex-wrap:wrap;
-  gap:.25rem 1.25rem;
-  margin-block-start:.625rem;
-}
 html body main .service-photo-sources{
   max-inline-size:min(100%,760px);
   margin-inline:auto;
@@ -9768,28 +9706,151 @@ html body main .service-photo-sources a[data-banhalmi-link-arrow]{
   font-style:italic;
 }
 html body main .service-photo-sources a[data-banhalmi-link-arrow] svg{flex:0 0 auto;}
-html body main :is(.service-projects,.service-photo-sources,[data-service-first-fold]) a:focus-visible{
-  outline:2px solid currentColor;
-  outline-offset:3px;
+/* Photography services: problem, approach, five peer decisions, gallery. */
+html body main .service-approach[data-surface="dark"] {
+  background:linear-gradient(143deg,#101f32,#1d3650) #101f32;
+  color:#f7f9fc;
+  padding-block:clamp(27px,4.2vw,58px);
 }
-@media (min-width:761px){
+html body main .service-approach[data-surface="dark"]::before { background:none; }
+html body main .service-approach[data-surface="dark"] h2 {
+  margin:0 0 .65rem;
+  color:inherit;
+  --bn-editorial-heading-size:clamp(1.34rem,1.58vw,1.95rem);
+  line-height:1.2;
+}
+html body main .service-approach[data-surface="dark"] p {
+  margin:.6em 0 0;
+  color:inherit;
+  max-inline-size:62ch;
+}
+html body main .service-decisions[data-surface="white"] {
+  padding-block:clamp(17px,2.4vw,36px);
+}
+main .service-decision {
+  margin:0;
+  padding:0;
+  border:0;
+  border-block-end:1px solid #d5d9de;
+  border-radius:0;
+  min-inline-size:0;
+  background:none;
+}
+main .service-decision:first-child { border-block-start:1px solid #d5d9de; }
+html body main .service-decision > summary {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 24px;
+  align-items:center;
+  gap:clamp(10px,2vw,24px);
+  width:100%;
+  min-block-size:clamp(48px,4vw,62px);
+  box-sizing:border-box;
+  padding:11px 8px 11px 0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  color:inherit;
+  cursor:pointer;
+  list-style:none;
+  font-weight:600;
+  line-height:1.35;
+  text-align:start;
+  word-break:normal;
+  overflow-wrap:normal;
+  hyphens:none;
+}
+html body main .service-decision > summary::-webkit-details-marker { display:none; }
+html body main .service-decision > summary::after {
+  content:"";
+  inline-size:14px;
+  block-size:14px;
+  justify-self:center;
+  background:linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat,
+             linear-gradient(currentColor,currentColor) center / 1.5px 100% no-repeat;
+  pointer-events:none;
+}
+html body main .service-decision[open] > summary::after { background-size:100% 1.5px,0 0; }
+html body main .service-decision > summary:focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:-2px;
+}
+html body main .service-decision__body {
+  min-inline-size:0;
+  padding:0 0 clamp(16px,2vw,30px);
+}
+html body main .service-decision__body > :is(section,.wrap) {
+  padding:clamp(12px,1.9vw,25px) 0;
+  margin:0;
+  background:none;
+  color:inherit;
+}
+html body main .service-decision__body > section > :is(.wrap,.container) {
+  width:100%;
+  max-inline-size:none;
+  margin:0;
+  padding:0;
+}
+html body main .service-decision__body > p { max-inline-size:68ch; }
+html body main .service-decision__body :is(.section-head,.prose) { text-align:start; }
+html body main .service-decision__body :is(.cards,.service-process-grid,.strategy-process-grid,.books-grid) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  max-inline-size:72ch;
+}
+html body main .service-decision__body :is(.cards,.service-process-grid,.strategy-process-grid,.books-grid) > .card {
+  width:100%;
+  box-sizing:border-box;
+  min-block-size:0;
+  padding:12px 0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+}
+html body main .service-decision__body :where([id]) {
+  scroll-margin-block-start:calc(var(--header-h,64px) + 1rem);
+}
+html body main .service-decision[data-pricing-disclosure="service"] .service-price-examples h2 {
+  --bn-editorial-heading-size:var(--bn-service-price-heading);
+}
+html body main .service-decision__body .service-related-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35rem 1.4rem;
+}
+html body main .service-closing .service-archive-link { margin:0; }
+html body main .service-archive-link a {
+  display:inline-flex;
+  align-items:center;
+  min-block-size:44px;
+}
+html body main .service-hash-alias {
+  display:block;
+  block-size:0;
+  scroll-margin-block-start:calc(var(--header-h,64px) + 1rem);
+}
+@media (min-width:761px) {
   html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] > .wrap{
-    grid-template-rows:auto auto auto auto minmax(0,1fr);
+    grid-template-rows:auto auto 1fr;
+    padding-block:clamp(30px,4vw,62px);
     row-gap:clamp(8px,1vw,14px);
     align-items:start;
   }
   html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] > .wrap > .service-hero-image{
     grid-column:2;
-    grid-row:2 / span 4;
-    align-self:start;
+    grid-row:1 / span 3;
+    align-self:center;
+    max-inline-size:min(100%,560px);
+    justify-self:end;
     margin-block-start:0;
     transform:none;
   }
 }
-@media (max-width:760px){
-  html body main .hero[data-service-first-fold] > .wrap > .service-first-fold-actions{margin-block:.5rem 0;}
-  html body main .hero[data-service-first-fold] > .wrap > .service-hero-image{margin-block:1rem .25rem;}
-}
-@media (max-width:600px){
-  html body main .service-projects .service-project-grid{grid-template-columns:minmax(0,1fr);}
+@media (forced-colors:active) {
+  html body main .service-decision > summary::after{
+    forced-color-adjust:none;
+    color:ButtonText;
+  }
 }

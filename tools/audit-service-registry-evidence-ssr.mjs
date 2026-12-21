@@ -3,22 +3,20 @@ import {referenceEvidenceCard} from './integrated-reference-evidence.mjs';
 import fs from 'node:fs';
 
 const failures = [];
-const portraitBrand = [
-  ['portrait/index.html', '7503011271332773888', '7388473288043225088'],
-  ['hu/portre/index.html', '7503011271332773888', '7388473288043225088'],
-  ['de-at/portrait/index.html', '7503011271332773888', '7388473288043225088'],
-  ['lifestyle/index.html', '7503011271332773888', '7388473288043225088'],
-  ['hu/brand/index.html', '7503011271332773888', '7388473288043225088'],
-  ['de-at/brand/index.html', '7503011271332773888', '7388473288043225088'],
+const storefronts = [
+  ['portrait/index.html', '/event-references/'], ['lifestyle/index.html', '/event-references/'],
+  ['hu/portre/index.html', '/hu/rendezvenyreferenciak/'], ['hu/brand/index.html', '/hu/rendezvenyreferenciak/'],
+  ['de-at/portrait/index.html', '/de-at/eventreferenzen/'], ['de-at/brand/index.html', '/de-at/eventreferenzen/'],
 ];
-for (const [file, ...needles] of portraitBrand) {
+for (const [file, archive] of storefronts) {
   const html = fs.readFileSync(file, 'utf8');
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
-  if (!main.includes('data-service-evidence="professional-registry"')) {
-    failures.push(`${file}: missing SSR professional-registry evidence section`);
+  const sources = fs.readFileSync(archive.slice(1)+'index.html','utf8');
+  if (main.split('href="'+archive+'"').length !== 2 || /7503011271332773888|7388473288043225088|data-service-evidence=/.test(main)) {
+    failures.push(file+': independent publication evidence is accessible via the full archive only');
   }
-  for (const n of needles) {
-    if (!main.includes(n)) failures.push(`${file}: main missing LinkedIn activity ${n}`);
+  if (!['7503011271332773888', '7388473288043225088'].every(id => sources.includes(id))) {
+    failures.push(archive+': existing independently verified sources are retained');
   }
 }
 for (const [file, ...needles] of [
@@ -175,9 +173,9 @@ const sync = await import('node:child_process');
 sync.execFileSync(process.execPath, ['tools/sync-event-publications.mjs', '--check'], {stdio:'inherit'});
 for (const file of ['event-photography/index.html', 'de-at/eventfotografie/index.html', 'hu/rendezvenyfotozas/index.html']) {
   const page = fs.readFileSync(file, 'utf8');
-  const film = page.split('data-event-hero')[1]?.split('</section>')[0] || '';
+  const film = page.match(/<section\b[^>]*data-service-gallery[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
   if (!film.includes('id="event-film"') || !film.includes('src="/assets/img/events/event-film-youtube-poster.jpg"') || /<iframe/i.test(film))
-    throw Error(file+': move the click-to-load, first-party film poster into the real hero');
+    throw Error(file+': retain the click-to-load first-party film after the service decisions, within the gallery');
   const ids = [...page.matchAll(/\bid="event-film"/g)];
   if (ids.length!==1) throw Error(file+': retain one stable event-film fragment');
   if (/<(?:script|iframe|img)[^>]+src="https:\/\/(?:[^/"]*\.)?(?:youtube(?:-nocookie)?\.com|ytimg\.com|linkedin\.com|facebook\.com|flickr\.com)\//i.test(page))
@@ -192,7 +190,7 @@ const migrated = [
 for (const [service, destination] of migrated) {
   const html = fs.readFileSync(service,'utf8');
   const references = fs.readFileSync(destination.slice(1)+'index.html','utf8');
-  if(!html.includes('href="'+destination+'#event-references"') || html.includes('data-banhalmi-event-proof') || html.includes('event-publication-timeline'))
+  if(!html.includes('href="'+destination+'"') || html.includes('href="'+destination+'#event-references"') || html.includes('data-banhalmi-event-proof') || html.includes('event-publication-timeline'))
     throw Error(service+': reference navigation must lead to the dedicated page without duplicating the archive');
   if(!references.includes('rel="canonical" href="https://www.banhalmiphotography.com'+destination+'"') || !references.includes('data-banhalmi-event-publications="true"'))
     throw Error(destination+': missing canonical partner reference collection and public structured data');

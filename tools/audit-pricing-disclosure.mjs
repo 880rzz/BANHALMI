@@ -36,7 +36,7 @@ for(const route of [...serviceRoutes,...quoteRoutes]){
  }
  for(const script of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))JSON.parse(script[1]);
 }
-console.log('Pricing disclosure audit passed: 15 localized pages, closed native panels, pricing at the service-page end, retained calculator and JSON-LD.');
+console.log('Pricing disclosure audit passed: 15 localized pages, closed native panels, pricing within the five service topics, retained calculator and JSON-LD.');
 
 // On Brand only, the concise scope choice is always visible; the existing
 // closed disclosure still owns the focused portrait price and tax details.
@@ -56,7 +56,8 @@ for (const [route, quote, contact, price, retouch] of [
 ]) {
   const html = fs.readFileSync(route + '/index.html', 'utf8');
   const scope = html.match(/<div class="prose" data-brand-scope-comparison="true"[\s\S]*?<\/div>/);
-  assert.ok(scope && scope.index < html.indexOf('<details class="quote-decision-guide" data-pricing-disclosure="service">'), route + ': scope must be visible before the pricing disclosure');
+  const pricing = html.match(/<details\b[^>]*data-pricing-disclosure="service"[^>]*>[\s\S]*?<\/details>/);
+  assert.ok(scope && pricing && scope.index > pricing.index && scope.index < pricing.index + pricing[0].length, route + ': comparator is in the single service pricing row');
   const standard = scope[0].match(/<p[^>]*data-brand-positioning="brand120">[\s\S]*?<\/p>/)?.[0];
   const bespoke = scope[0].match(/<p[^>]*data-brand-visual-library="custom">[\s\S]*?<\/p>/)?.[0];
   assert.ok(standard && standard.includes(price) && standard.includes(retouch) && standard.includes('120'), route + ': match the source package');

@@ -98,11 +98,11 @@ for(const [relative,config] of Object.entries(pages)){
   if(config.kind==='commercial'&&!html.includes('data-service-custom-quote="true" href="'+expected+'"')) errors.push(relative+': service custom-quote handoff missing');
   if(config.packageSelection==='brand60'){
     const shortcut=config.quote+'?service=portrait&amp;portrait_mode=headshotcv#quote-calculator';
-    const choices=html.match(/<nav class="service-project-secondary"[^>]*>[\s\S]*?<\/nav>/)?.[0] || '';
-    if (choices.split('href="'+shortcut+'"').length!==2 ||
+    const choices=html.match(/<details[^>]*data-pricing-disclosure="service"[^>]*>[\s\S]*?<\/details>/)?.[0] || '';
+    if (choices.split('href="'+shortcut+'"').length!==3 ||
         !choices.includes('data-service-custom-quote="true" href="'+expected+'"') ||
         html.split('href="'+shortcut+'"').length!==3)
-      errors.push(relative+': early Headshot / CV and Executive choices must retain their exact separate calculator selections');
+      errors.push(relative+': Headshot / CV and Executive choices in the shared pricing row must retain their exact separate calculator selections');
   }
   if(config.kind==='fine-art'&&!html.includes('data-art-quote="professional" href="'+config.quote+'?service=fine-art&amp;art_type=performer#quote-calculator"')) errors.push(relative+': professional portfolio quote handoff missing');
   const footer=html.slice(html.indexOf('<footer class="site-footer">'));
@@ -113,7 +113,7 @@ for(const [relative,config] of Object.entries(pages)){
     const selector=(html.match(/<section class="section-band next-step-selector"[\s\S]*?<\/section>/)||[''])[0];
     const pricing=config.packageSelection==='brand120'
       ? (html.match(/<div class="prose" data-brand-scope-comparison="true"[\s\S]*?<\/div>/)||[''])[0]
-      : (html.match(/<details class="quote-decision-guide"[\s\S]*?<\/details>/)||[''])[0];
+      : (html.match(/<details[^>]*data-pricing-disclosure="service"[^>]*>[\s\S]*?<\/details>/)||[''])[0];
     if(!selector.includes('href="'+expected+'"')) errors.push(relative+': final package link lacks service context');
     if(!pricing.includes('href="'+expected+'"')) errors.push(relative+': pricing quote link lacks service context');
   }else{

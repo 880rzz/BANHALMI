@@ -130,39 +130,32 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
       failures.push(`${width}px ${pathname}: navigation focus could not be restored`);
   } finally { await menuPage.close(); }
 }
-const expectedFolds=new Map([
-  ['/portrait/',6],['/de-at/portrait/',6],['/hu/portre/',6],
-  ['/lifestyle/',7],['/de-at/brand/',7],['/hu/brand/',7],
-  ['/fine-art/',6],['/de-at/fine-art/',6],['/hu/muveszi-fotografia/',6]
-]);
-if(expectedFolds.has(pathname)){
-  const folds=page.locator('main details[data-service-reading]');
+const decisionRegion=page.locator('main [data-service-decisions]');
+if(await decisionRegion.count()){
+  const folds=decisionRegion.locator('details[data-service-decision]');
   const total=await folds.count();
-  if(total!==expectedFolds.get(pathname))failures.push(`${width}px ${pathname}: unexpected service fold count ${total}`);
-  const hero=page.locator('main .service-hero');
-  const approach=hero.locator('details[data-service-reading="approach"]');
-  if(await approach.count()!==1 || await approach.locator('[data-photography-method], [data-image-licence]').count()!==2 ||
-     await hero.locator('[data-photography-method]:visible, [data-image-licence]:visible, [data-service-workflow]:visible').count()!==0 ||
-     !await page.locator('main #service-projects .service-search-context').isVisible())
-    failures.push(`${width}px ${pathname}: keep service context visible and retouch/licensing details folded by default`);
-
-  if(await page.locator('main .service-hero,main .service-gallery-section,main .service-pricing-section').filter({visible:true}).count()!==3)
-    failures.push(`${width}px ${pathname}: core service, gallery or price entry is hidden`);
-  if([390,1440].includes(width))for(const fold of await folds.all()){
-    const mode=await fold.getAttribute('data-service-reading');
-    const control=fold.locator(':scope > summary');
-    const panel=fold.locator(':scope > .service-reading-fold__body');
-    if(await fold.getAttribute('open')!==null || await panel.isVisible() || !(await control.textContent()).trim())
-      failures.push(`${width}px ${pathname}: ${mode} must start closed with a readable label`);
-    await control.focus();
-    await control.press('Enter');
-    if(await fold.getAttribute('open')===null || !await panel.isVisible())
-      failures.push(`${width}px ${pathname}: ${mode} cannot be opened from the keyboard`);
-    await control.press('Space');
-    if(await fold.getAttribute('open')!==null || await panel.isVisible())
-      failures.push(`${width}px ${pathname}: ${mode} cannot be closed from the keyboard`);
-  }
-  if([390,1440].includes(width)){
+  if(total!==5 || await page.locator('main details').count()!==5)
+    failures.push(`${width}px ${pathname}: expected five peer service decisions; found ${total}`);
+  const baseline=await page.evaluate(()=>{
+    const ordered=['[data-service-pain]','[data-service-approach]','[data-service-decisions]','section[data-service-gallery]'].map(sel=>document.querySelector(sel));
+    const sizes=[...ordered[2].querySelectorAll('summary')].map(n=>n.getBoundingClientRect());
+    return ordered.every((n,i)=>n && (!i || ordered[i-1].compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING)) &&
+      document.querySelectorAll('main .service-archive-link a').length===1 &&
+      sizes.every(r=>r.height>=44 && Math.abs(r.left-sizes[0].left)<=1 && Math.abs(r.right-sizes[0].right)<=1);
+  });
+  if(!baseline || await folds.locator('details').count() || await decisionRegion.locator('details[open]').count())
+    failures.push(`${width}px ${pathname}: open, nested or uneven service disclosure or missing service layout/links`);
+  if([390,1440].includes(width)) {
+    for(const fold of await folds.all()){
+      const mode=await fold.getAttribute('data-service-decision');
+      const control=fold.locator(':scope > summary');
+      const panel=fold.locator(':scope > .service-decision__body');
+      if(await panel.isVisible() || !(await control.textContent()).trim()) failures.push(`${width}px ${pathname}: ${mode} must start closed with a readable label`);
+      await control.press('Enter');
+      if(await fold.getAttribute('open')===null || !await panel.isVisible()) failures.push(`${width}px ${pathname}: ${mode} cannot be opened from the keyboard`);
+      await control.press('Space');
+      if(await fold.getAttribute('open')!==null || await panel.isVisible()) failures.push(`${width}px ${pathname}: ${mode} cannot be closed from the keyboard`);
+    }
     await page.evaluate(()=>{ document.activeElement?.blur(); window.scrollTo(0,0); });
   }
 }
@@ -259,21 +252,11 @@ if(homeServices){
 const eventHero=document.querySelector('[data-event-hero]');
 if(eventHero){
   const photo=eventHero.querySelector('.service-hero-image');
-  const actions=eventHero.querySelector('.service-hero-actions');
-  const title=eventHero.querySelector('h1');
-  const primary=actions?.querySelector('a.btn-primary[data-service-hero-primary][href="#next-step"]');
-  const projects=actions?.querySelector('a[data-service-hero-proof][href="#service-projects"]');
-  if(!photo||!actions||!title||!primary||!projects||actions.querySelectorAll('a').length!==2){
-    badOverlap.push('event hero: expected one primary action and one local proof link');
-  }else{
-    const p=photo.getBoundingClientRect(), a=actions.getBoundingClientRect(), h=title.getBoundingClientRect(), c=primary.getBoundingClientRect();
-    const flowOK=innerWidth<=760 ? p.top-a.bottom>=10&&c.bottom<=Math.min(650,innerHeight)-4 : p.left-a.right>=12&&Math.abs(p.top-h.top)<=4;
-    const buttonsFit=[primary,projects].every(button=>button.getBoundingClientRect().right<=a.right+1);
-    if(!flowOK||!buttonsFit)badOverlap.push(`event hero: decision and CTA must precede the mobile image without overlap (primary bottom ${Math.round(c.bottom)}px)`);
-    if(!document.querySelector('#service-projects [data-service-custom-quote][href$="#quote-calculator"]')||
-       !document.querySelector('#service-projects a[href="https://www.flickr.com/photos/vipach/albums"]'))
-      badOverlap.push('event hero: original quote calculator or archive destination missing after first-fold simplification');
-  }
+  const film=document.querySelector('section[data-service-gallery] #event-film');
+  const price=document.querySelector('[data-pricing-disclosure="service"]');
+  const sources=document.querySelectorAll('section[data-service-gallery] .service-photo-sources a[data-banhalmi-link-arrow]');
+  if(!photo||!film||!price?.querySelector('[href$="#quote-calculator"]')||sources.length!==2)
+    badOverlap.push('event service: preserve hero photo, gallery film, price calculator and two credited photo sources');
 }
 const header=document.querySelector('header.site-header');
 const firstTextNodes=[...document.querySelectorAll('body > section h2,main h1,main h2,main p,main nav.crumb')].filter(visible);

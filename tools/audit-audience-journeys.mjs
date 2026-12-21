@@ -11,18 +11,18 @@ for(const [lang,d] of Object.entries(copy)){
  assert.ok(!h.includes('data-persona-path="everyday-portrait"'),lang+' homepage no longer shows a detached everyday-portrait price row');
  assert.ok(portrait.includes('id="portrait-options"')&&portrait.includes(esc(d.portraitLead)),lang+' non-executive meaning is visible');
  assert.ok(portrait.includes('?service=portrait&amp;portrait_mode=headshotcv'),lang+' explicit CV link selects CV, not executive pricing');
- const main=art.slice(art.indexOf('<main'),art.indexOf('</main>')),heroImage=main.indexOf('<figure class="service-hero-image editorial-hero reveal" data-service-hero-image="fine-art-professional"'),guide=main.indexOf('id="artist-packages-guide"'),professional=main.indexOf('id="professional-portfolio"'),personal=main.indexOf('id="personal-fine-art"'),reviews=main.indexOf('class="reviews-drawer-section"');
- assert.ok(heroImage>0&&heroImage<guide&&guide<professional&&professional<personal&&personal<reviews,lang+' professional portfolio comes before the concise ART handoff');
+ const main=art.slice(art.indexOf('<main'),art.indexOf('</main>')),heroImage=main.indexOf('<figure class="service-hero-image editorial-hero reveal" data-service-hero-image="fine-art-professional"'),guide=main.indexOf('id="artist-packages-guide"'),professional=main.indexOf('id="professional-portfolio"'),personal=main.indexOf('id="personal-fine-art"'),gallery=main.indexOf('data-service-gallery');
+ assert.ok(heroImage>0&&heroImage<guide&&guide<professional&&professional<personal&&personal<gallery,lang+' professional portfolio comes before the concise ART handoff and gallery');
  assert.equal((art.match(/id="artist-packages-guide"/g)||[]).length,1,lang+' existing guide moved, not copied');
  assert.ok(art.includes('id="personal-fine-art"')&&art.includes(d.privateUrl),lang+' personal ART services have the correct owner');
- assert.ok(art.includes(esc(d.artistChoiceLead)),lang+' purpose lead uses consistent formal language');
+ assert.match(main, /data-service-pain/); // Service-specific client problem, distinct from the professional package boundary.
  assert.ok(art.includes('data-professional-package-inclusions')&&art.indexOf('data-professional-package-inclusions')>professional,lang+' image inclusions are disclosed in the pricing section');
  assert.ok(art.includes(esc(d.professionalIncluded)),lang+' total included images, extras and estimate status are visible');
  assert.ok(art.includes('data-art-quote="professional" href="'+d.quote+'?service=fine-art&amp;art_type=performer#quote-calculator"'),lang+' professional portfolio quote handoff');
  assert.ok(art.includes('href="'+d.quote+'?service=fine-art&amp;art_type=performer#quote-calculator"'),lang+' professional portfolio estimate preserves performer intent');
  assert.ok(quote.includes('id="art_type-performer"'),lang+' artist quote keeps a dedicated performer choice');
  assert.ok(art.includes(d.privateUrl),lang+' private portrait/boudoir/lingerie route');
- assert.ok(art.includes(d.nudeUrl),lang+' private artistic route remains machine-linked');
+ assert.ok(!main.includes(d.nudeUrl),lang+' service shows only the neutral artistic archive gateway; dedicated ART route remains in intent files');
  assert.ok(quote.includes('/assets/js/quote-calculator.js?v=20261124-intent-prefill-v3'),lang+' revised calculator is cache-safe');
 }
 for(const [file,key] of [['customer-intent-model.json','intents'],['customer-needs.json','needs']]){

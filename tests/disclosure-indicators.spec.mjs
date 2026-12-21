@@ -73,15 +73,17 @@ for (const path of pages) {
         ));
         const assertMarker = async open => {
           const state = await summary.evaluate(node => {
-            const { content: pseudo, transform, borderRightWidth } = getComputedStyle(node, '::after');
+            const { content: pseudo, transform, borderRightWidth, backgroundSize } = getComputedStyle(node, '::after');
             const explicit = [...node.querySelectorAll('[aria-hidden="true"]')]
               .filter(child => ['+', '−', '–'].includes(child.textContent.trim())).length;
-            return { pseudo, explicit, transform, borderRightWidth };
+            return { pseudo, explicit, transform, borderRightWidth, backgroundSize };
           });
           if (isQuoteDisclosure) {
             expect(state.pseudo).toBe('""');
             expect(state.borderRightWidth).toBe('1px');
             expect(state.transform).toMatch(open ? /^matrix\(-0\.707/ : /^matrix\(0\.707/);
+          } else if (await details.getAttribute('data-service-decision') !== null) {
+            expect(state.backgroundSize).toBe(open ? '100% 1.5px, 0px 0px' : '100% 1.5px, 1.5px 100%');
           } else {
             expect(state.pseudo).toBe(open ? '"−"' : '"+"');
           }
@@ -109,37 +111,30 @@ for (const [path, referencePath] of [['/event-photography/', '/event-references/
   test(`event reading sections stay closed and preserve native navigation: ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(path);
-    const folds = page.locator('details[data-event-disclosure]');
-    await expect(folds).toHaveCount(2);
-    await expect(page.locator('details[data-event-disclosure][open]')).toHaveCount(0);
-    for (const selector of ['main h1', '.service-hero-actions', '#selected-work', '.service-pricing-section', '#next-step']) {
-      await expect(page.locator(selector).first()).toBeVisible();
-    }
-    const heroFilm = page.locator('[data-event-hero] #event-film');
-    await expect(heroFilm).toBeVisible();
-    const references = page.locator('.event-page-index a[href="'+referencePath+'#event-references"]');
-    await expect(references).toBeVisible();
-    await expect(page.locator('.event-publication-timeline')).toHaveCount(0);
-    const work = page.locator('details[data-event-work-fold]');
-    await expect(work).toHaveJSProperty('open', false);
+    const folds = page.locator('details[data-service-decision]');
+    await expect(folds).toHaveCount(5);
+    await expect(page.locator('details[data-service-decision][open]')).toHaveCount(0);
+    for (const selector of ['main h1', '[data-service-approach]', '#selected-work', '#next-step']) await expect(page.locator(selector)).toBeVisible();
+    await expect(page.locator('#selected-work #event-film')).toBeVisible();
+    await expect(page.locator('.service-archive-link a')).toHaveAttribute('href',referencePath);
+    await expect(page.locator('.event-publication-timeline,[data-service-project-link]')).toHaveCount(0);
+    const work=folds.nth(2);
     await work.locator('summary').click();
-    await expect(work).toHaveJSProperty('open', true);
-    await work.locator('summary').press('Enter');
-    await expect(work).toHaveJSProperty('open', false);
-    await expect(page.locator('[data-event-disclosure="archive"], [data-event-disclosure="vienna-stories"]')).toHaveCount(0);
-    await expect(page.locator('#selected-work #concert-photography-reference')).toBeVisible();
+    await expect(work).toHaveJSProperty('open',true);
+    const pricing=folds.nth(4);
+    await pricing.locator('summary').press('Enter');
+    await expect(work).toHaveJSProperty('open',false);
+    await expect(pricing.locator('.service-price-examples')).toBeVisible();
+    await expect(page.locator('#selected-work .service-photo-sources a')).toHaveCount(2);
     await expect(page.locator('figure[data-youtube-id]')).toHaveCount(1);
-    const price = page.locator('[data-event-disclosure="price"]');
-    await price.locator('summary').press('Enter');
-    const pricePanel = price.locator('section[data-surface="dark"]');
-    await expect(pricePanel).toBeVisible();
-    // The light copy in this panel needs the original dark event surface, even
-    // though the section is now nested inside a disclosure rather than <main>.
-    await expect(pricePanel).toHaveCSS('background-color', 'rgb(13, 27, 46)');
-    await expect(pricePanel.locator('h2')).toHaveCSS('color', 'rgb(245, 245, 247)');
     await page.goto(`${path}#budapest-institutional-references`);
     await page.waitForURL(`**${referencePath}#budapest-institutional-references`);
-    await expect(page.locator('#budapest-institutional-references')).toBeVisible();
-    await expect(page.locator('#event-references #linkedin-amcham-austria-retail-battleground-20261127')).toBeVisible();
+    const oldAnchor=page.locator('#budapest-institutional-references');
+    await expect(oldAnchor).toHaveCount(1);
+    await expect(oldAnchor.locator('xpath=ancestor::article[@data-reference-card]')).toBeVisible();
+    await page.goto(`${referencePath}#linkedin-amcham-austria-retail-battleground-20261127`);
+    const exactPhotoCredit=page.locator('#linkedin-amcham-austria-retail-battleground-20261127');
+    await expect(exactPhotoCredit).toHaveCount(1);
+    await expect(exactPhotoCredit.locator('xpath=ancestor::article[@data-reference-card]')).toBeVisible();
   });
 }

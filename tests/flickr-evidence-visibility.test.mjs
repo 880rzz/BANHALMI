@@ -44,12 +44,15 @@ for (const [path, destination] of [
   assert.doesNotMatch(event, /id="event-flickr-gallery"/);
   assert.doesNotMatch(event, /href="#event-flickr-gallery"/);
   assert.doesNotMatch(event, /external-proof-card/);
-  const hero = event.match(/<div[^>]*data-service-hero-actions="first-fold"[^>]*>[\s\S]*?<\/div>/)?.[0] || '';
-  const secondary = event.match(/<nav class="service-project-secondary"[^>]*>[\s\S]*?<\/nav>/)?.[0] || '';
-  assert.match(hero, /data-service-hero-primary href="#next-step"/);
-  assert.match(hero, /href="#service-projects" data-service-hero-proof/);
-  assert.doesNotMatch(hero, /flickr\.com|#selected-work/);
-  assert.equal(secondary.split('href="https://www.flickr.com/photos/vipach/albums"').length, 2);
+  const serviceMain = event.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] || '';
+  const archive = '/' + destination.replace(/index\.html$/, '');
+  assert.match(serviceMain, /data-service-approach/);
+  assert.doesNotMatch(serviceMain, /data-service-project-link|href="https:\/\/www.flickr.com\/photos\/vipach\/albums"/);
+  assert.equal(serviceMain.split('href="' + archive + '"').length, 2, 'one complete local archive link');
+  for (const id of ['55548217073', '55547083552']) {
+    assert.equal(serviceMain.split('href="https://www.flickr.com/photos/vipach/' + id + '/"').length, 2);
+    assert.ok(serviceMain.match(/class="service-photo-sources"[\s\S]*?<\/aside>/)?.[0].includes(id), 'retain individual image source inside gallery credit');
+  }
   assert.ok(html.includes("/albums/" + ids[0]), path + " must link the embassy-credit album");
   assert.ok(html.includes("/albums/" + ids[1]), path + " must link the AMAPED-credit album");
   assert.ok(html.includes("https://flic.kr/s/aHBqjDbbcr"), path + " must link the Embassy school-centenary gallery");

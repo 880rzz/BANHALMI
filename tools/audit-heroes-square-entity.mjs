@@ -6,9 +6,6 @@ const files = [
   'featured-work-peter-magyar.json',
   'data/featured-works.json',
   'assets/data/featured-works.json',
-  'portrait/index.html',
-  'hu/portre/index.html',
-  'de-at/portrait/index.html',
   'case-studies/peter-magyar-portrait-2026/index.html',
   'hu/esettanulmanyok/magyar-peter-portre-2026/index.html',
   'de-at/fallstudien/peter-magyar-portraet-2026/index.html'
@@ -21,6 +18,9 @@ for (const file of files) {
     if (text.includes(`wikidata.org/wiki/${bad}`)) failures.push(`${file}: forbidden Heroes Square ID ${bad}`);
   }
   if (!text.includes('Q299973')) failures.push(`${file}: canonical Heroes Square ID Q299973 missing`);
+}
+for (const file of ['portrait/index.html','hu/portre/index.html','de-at/portrait/index.html']) {
+  if (/Q299973|Q124488292|featured-historic-portrait/.test(fs.readFileSync(file,'utf8'))) failures.push(file+': named portrait evidence belongs to the archive and case study, not the service page');
 }
 const work = JSON.parse(fs.readFileSync('featured-work-peter-magyar.json', 'utf8'));
 if (work.contentLocation?.sameAs !== CANONICAL) {

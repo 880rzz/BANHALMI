@@ -74,11 +74,11 @@ for (const check of checks) {
 const measuredOwnerChecks = [
   ['hu/portre/index.html', /Portréfotózás (?:Bécsben és )?Budapest/i],
   ['de-at/portrait/index.html', /Portraitfotografie Wien/i],
-  // Artistic-nude intent is owned by Ébredés on ART — Professional Artists & Performers
-  // pages must hand off, not re-claim aktfotózás as a commercial GSC owner signal.
-  ['hu/muveszi-fotografia/index.html', /https:\/\/www\.banhalmi\.art\/hu\/exhibitions\/ebredes\.html/i],
-  ['fine-art/index.html', /https:\/\/www\.banhalmi\.art\/exhibitions\/ebredes\.html/i],
-  ['de-at/fine-art/index.html', /https:\/\/www\.banhalmi\.art\/de-at\/exhibitions\/ebredes\.html/i],
+  // Artistic-nude intent is owned by Ébredés on ART — the Professional Artists & Performers pages use one neutral ART archive link
+  // instead of highlighting an individual work; they must hand off, not re-claim aktfotózás as a commercial GSC owner signal.
+  ['hu/muveszi-fotografia/index.html', /https:\/\/www\.banhalmi\.art\/hu\/private-photography\.html/i],
+  ['fine-art/index.html', /https:\/\/www\.banhalmi\.art\/private-photography\.html/i],
+  ['de-at/fine-art/index.html', /https:\/\/www\.banhalmi\.art\/de-at\/private-photography\.html/i],
   ['lifestyle/index.html', /Personal Brand Photography/i],
   ['de-at/brand/index.html', /Personal Brand Fotografie Wien/i],
   ['event-photography/index.html', /<title>[^<]*Event Photographer Vienna\s*(?:&amp;|&)\s*Budapest[^<]*<\/title>/i]
@@ -185,10 +185,10 @@ const portraitBrandBridges = [
 ];
 for (const bridge of portraitBrandBridges) {
   const portraitHtml = fs.readFileSync(bridge.portrait, 'utf8');
-  const proof = portraitHtml.match(/<section\b[^>]*id="service-projects"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+  const proof = portraitHtml.match(/<details\b[^>]*data-service-decision="2"[^>]*>[\s\S]*?<\/details>/)?.[0] || '';
   const choice = proof.match(/<p class="service-search-context">([\s\S]*?)<\/p>/)?.[1] || '';
   if (!bridge.portraitNarrative.test(choice) || !choice.includes('href="' + bridge.brandRoute + '"')) {
-    errors.push(bridge.portrait + ': localized Portrait-to-Brand choice missing next to the project evidence');
+    errors.push(bridge.portrait + ': localized Portrait-to-Brand choice missing inside the photo-format decision');
   }
 
   const brandHtml = fs.readFileSync(bridge.brand, 'utf8');
@@ -204,8 +204,8 @@ for (const bridge of portraitBrandBridges) {
   }
 }
 
-// Prove the journey, not the wording: two exact same-language projects,
- // one visible primary choice, and separate image-specific rights on events.
+// Every service offers exactly one localized full archive, without named
+// showcases. Published project anchors remain protected on the archive.
 const proofServices = [
   ['portrait', ['portrait', 'hu/portre', 'de-at/portrait'], ['nemanja-lazendic-references', 'featured-vfn-charity-portraits']],
   ['brand', ['lifestyle', 'hu/brand', 'de-at/brand'], ['reference-entry-b4352411ba8c91223040', 'reference-entry-9eaf46acf580d49a33db']],
@@ -217,25 +217,27 @@ const gallerySources = ['55548217073', '55547083552'];
 for (const [service, routes, anchors] of proofServices) for (const [i, route] of routes.entries()) {
   const page = fs.readFileSync(route + '/index.html', 'utf8');
   const archive = fs.readFileSync(archives[i].slice(1) + 'index.html', 'utf8');
-  const hero = page.match(/<section\b[^>]*data-service-first-fold[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
-  const proof = page.match(/<section\b[^>]*id="service-projects"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
-  const primary = service === 'artist' ? '#professional-portfolio' : '#next-step';
-  const actions = hero.match(/<div\b[^>]*data-service-hero-actions="first-fold"[^>]*>[\s\S]*?<\/div>/)?.[0] || '';
-  if ((actions.match(/<a\b/g) || []).length !== 2 ||
-      !actions.includes('data-service-hero-primary href="' + primary + '"') ||
-      !actions.includes('href="#service-projects" data-service-hero-proof') ||
-      !page.includes('id="' + primary.slice(1) + '"')) {
-    errors.push(route + ': first fold lost its distinct action or project jump');
+  const main = page.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] || '';
+  const rowTags = [...main.matchAll(/<details\b[^>]*>/g)].map(m => m[0]);
+  const order = ['data-service-pain', 'data-service-approach', 'data-service-decisions', 'data-service-gallery'].map(id => main.indexOf(id));
+  if (order.some((x, j) => x < 0 || (j > 0 && x <= order[j-1])) ||
+      rowTags.length !== 5 || rowTags.some((tag, j) => !tag.includes('data-service-decision="' + (j + 1) + '"') || /\bopen(?:[\s=>])/.test(tag))) {
+    errors.push(route + ': first fold and five closed service decisions must precede the gallery');
   }
-  const projects = [...proof.matchAll(/<a href="([^"]*)" data-service-project-link>/g)].map(m => m[1]);
-  if (projects.join('|') !== anchors.map(id => archives[i] + '#' + id).join('|') ||
+  if (main.split('href="' + archives[i] + '"').length !== 2 ||
+      main.includes('href="' + archives[i] + '#') ||
+      /data-service-project-link|data-service-evidence=|data-service-editorial=|featured-historic-portrait/.test(main) ||
       anchors.some(id => archive.split('id="' + id + '"').length !== 2)) {
-    errors.push(route + ': verified same-language reference pair missing, duplicated or changed');
+    errors.push(route + ': preserve one localized full archive link and no individual showcase');
   }
-  if (service === 'portrait' && !proof.includes('service=portrait&amp;portrait_mode=headshotcv#quote-calculator')) {
-    errors.push(route + ': direct Headshot / CV preset missing beside Executive estimate');
+  if (service === 'portrait' && !['service=portrait&amp;portrait_mode=headshotcv#quote-calculator','service=brand&amp;brand_duration=brand60#quote-calculator'].every(s => main.includes(s))) {
+    errors.push(route + ': distinct CV and Executive calculator presets are required');
   }
   if (service === 'event') {
+    const neutralImage = [...main.matchAll(/<button[^>]*data-lightbox-src="[^"]*(?:vienna-amcham-(?:breakfast|empowerus)|vienna-hungarian-embassy-reception)[^"]*"[^>]*>/g)];
+    if (neutralImage.length!==5 || neutralImage.some(([button]) => /AmCham|EmpowerUs|Microsoft|Hilton|Embassy|Botschaft|nagykövetség|data-lightbox-link-/i.test(button.replace(/data-lightbox-src="[^"]+"/g,'')))) {
+      errors.push(route + ': preserve all five documentary images without showing client names or optional detail links');
+    }
     const rights = page.match(/<aside\b[^>]*class="service-photo-sources"[^>]*>[\s\S]*?<\/aside>/)?.[0] || '';
     if (gallerySources.some(id => !rights.includes('/photos/vipach/' + id + '/')) ||
         (rights.match(/data-banhalmi-link-arrow/g) || []).length !== 2 ||

@@ -34,7 +34,7 @@ for(const rel of priority){
 const required=[
   ['index.html','Business portraits, brand and event photography.'],
   ['de-at/index.html','Business-Porträts, Brand- und Eventfotografie.'],
-  ['lifestyle/index.html','For leaders, experts, entrepreneurs, artists and organisations'],
+  ['lifestyle/index.html','If your website, press kit and LinkedIn all show a different side of your business'],
   ['speier-viko/index.html','Viko Speier — strategy and photography together'],
   ['de-at/speier-viko/index.html','Viko Speier — Strategie und Fotografie zusammen']
 ];

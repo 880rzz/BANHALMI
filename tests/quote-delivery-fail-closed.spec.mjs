@@ -296,11 +296,25 @@ async function assertEstimate(page, currency, euro) {
   expect(result.displayGross).toBe(currency === 'HUF' ? euro * 400 : euro);
   await expect(form.locator('[name="location"]')).toHaveValue('vienna');
 }
+async function openAdvertisedEstimate(page, quoteHref, linkSelector) {
+  const pricing = page.locator('details[data-pricing-disclosure="service"]');
+  const summary = pricing.locator(':scope > summary');
+  const offer = pricing.locator(linkSelector + '[href="' + quoteHref + '"]');
+  await expect(pricing).toHaveCount(1);
+  await expect(pricing).toHaveJSProperty('open', false);
+  await expect(summary).toBeVisible();
+  await expect(offer).toHaveCount(1);
+  await expect(offer).toBeHidden();
+  await summary.click();
+  await expect(pricing).toHaveJSProperty('open', true);
+  await expect(offer).toBeVisible();
+  await offer.click();
+}
 for (const j of journeys) {
   test(j.locale + ': portrait and branding links select the advertised package', async ({ page }) => {
     await mockFormPost(page, route => route.abort());
     await page.goto(j.portrait);
-    await page.locator('[data-service-custom-quote]').click();
+    await openAdvertisedEstimate(page, j.quote + '?service=brand&brand_duration=brand60#quote-calculator', 'a[data-service-custom-quote]');
     await expect(page).toHaveURL(/service=brand&brand_duration=brand60#quote-calculator$/);
     await assertEstimate(page, j.currency, 499);
     const other = j.currency === 'HUF' ? journeys[0] : journeys[2];
@@ -308,22 +322,20 @@ for (const j of journeys) {
     await expect(page).toHaveURL(new RegExp(other.quote+'\\?service=brand&brand_duration=brand60#quote-calculator$'));
     await assertEstimate(page, other.currency, 499);
     await page.goto(j.portrait);
-    await page.locator('details[data-pricing-disclosure="service"] > summary').click();
-    await page.locator('details[data-pricing-disclosure="service"] a[href*="portrait_mode=headshotcv"]').click();
+    await openAdvertisedEstimate(page, j.quote + '?service=portrait&portrait_mode=headshotcv#quote-calculator', '#portrait-options a');
     await assertEstimate(page, j.currency, 120);
     await page.goto(j.brand);
-    await page.locator('[data-service-custom-quote]').click();
+    await openAdvertisedEstimate(page, j.quote + '?service=brand&brand_duration=brand120#quote-calculator', 'a[data-service-custom-quote]');
     await expect(page).toHaveURL(/service=brand&brand_duration=brand120#quote-calculator$/);
     await assertEstimate(page, j.currency, 790);
   });
   test(j.locale + ': Business, C-Level and private event estimates remain distinct', async ({ page }) => {
     await mockFormPost(page, route => route.abort());
     await page.goto(j.event);
-    await page.locator('[data-service-custom-quote]').click();
+    await openAdvertisedEstimate(page, j.quote + '?service=event#quote-calculator', 'a[data-service-custom-quote]');
     await assertEstimate(page, j.currency, 490);
     await page.goto(j.event);
-    await page.locator('details[data-pricing-disclosure="service"] > summary').click();
-    await page.locator('details[data-pricing-disclosure="service"] a[href*="event_duration=event60"]').click();
+    await openAdvertisedEstimate(page, j.quote + '?service=event&event_duration=event60#quote-calculator', '.service-price-examples a');
     await expect(page).toHaveURL(/service=event&event_duration=event60#quote-calculator$/);
     await assertEstimate(page, j.currency, 590);
     const other = j.currency === 'HUF' ? journeys[0] : journeys[2];
