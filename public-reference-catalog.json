@@ -30,7 +30,7 @@
             "item": {
               "@type": "ItemList",
               "@id": "https://www.banhalmiphotography.com/event-references/#public-reference-2026",
-              "numberOfItems": 61,
+              "numberOfItems": 59,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -274,187 +274,173 @@
                   "@type": "ListItem",
                   "position": 35,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-79ee8a5e80bebf722c6f"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-bf95e57c4e4aa6f8e8b2"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 36,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-bf95e57c4e4aa6f8e8b2"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-fa7abaf8492a5a2f59dd"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 37,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-fa7abaf8492a5a2f59dd"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ffb38c7874be758f11c9"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 38,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ffb38c7874be758f11c9"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ddecd98b9eb807a27103"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 39,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ddecd98b9eb807a27103"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-8106f8c0b094c5310e9a"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 40,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-8106f8c0b094c5310e9a"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-5e8bde67b117ea1385a1"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 41,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-5e8bde67b117ea1385a1"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-751e90eefc7c7f2ec58d"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 42,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-751e90eefc7c7f2ec58d"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#project-euforia"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 43,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#project-euforia"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-31c687f184a5c7fbfc06"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 44,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-31c687f184a5c7fbfc06"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#published-amcham-power-of-art"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 45,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ffcfe1c574ab3c6c9a4a"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ace41f8b8bec12aa4811"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 46,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#published-amcham-power-of-art"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-80219ccf511579d0a6c3"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 47,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ace41f8b8bec12aa4811"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-V8ukNSqlFQU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 48,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-80219ccf511579d0a6c3"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#featured-st-stephens-ball"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 49,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-V8ukNSqlFQU"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-498d87bc5519d05aabf5"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 50,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#featured-st-stephens-ball"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-50a52f2c176270bbe6f4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 51,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-498d87bc5519d05aabf5"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#published-destination-usa-vienna"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 52,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-50a52f2c176270bbe6f4"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-493f4be13893290acff9"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 53,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#published-destination-usa-vienna"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#flickr-public-72177720337623409"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 54,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-493f4be13893290acff9"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#featured-vfn-charity-portraits"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 55,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#flickr-public-72177720337623409"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-4fee89631067acc5a444"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 56,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#featured-vfn-charity-portraits"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-63fe6f6788a990d5d396"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 57,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-4fee89631067acc5a444"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-c05e8e99b68e59f85f68"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 58,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-63fe6f6788a990d5d396"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 59,
-                  "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-c05e8e99b68e59f85f68"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 60,
-                  "item": {
                     "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-8b43d3efa9096a1a7fd5"
                   }
                 },
                 {
                   "@type": "ListItem",
-                  "position": 61,
+                  "position": 59,
                   "item": {
                     "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-5b60df86113adc871eb1"
                   }
@@ -2391,7 +2377,7 @@
             "item": {
               "@type": "ItemList",
               "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#public-reference-2026",
-              "numberOfItems": 61,
+              "numberOfItems": 59,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -2635,187 +2621,173 @@
                   "@type": "ListItem",
                   "position": 35,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-79ee8a5e80bebf722c6f"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-bf95e57c4e4aa6f8e8b2"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 36,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-bf95e57c4e4aa6f8e8b2"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-fa7abaf8492a5a2f59dd"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 37,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-fa7abaf8492a5a2f59dd"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ffb38c7874be758f11c9"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 38,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ffb38c7874be758f11c9"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ddecd98b9eb807a27103"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 39,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ddecd98b9eb807a27103"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-8106f8c0b094c5310e9a"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 40,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-8106f8c0b094c5310e9a"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-5e8bde67b117ea1385a1"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 41,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-5e8bde67b117ea1385a1"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-751e90eefc7c7f2ec58d"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 42,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-751e90eefc7c7f2ec58d"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#project-euforia"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 43,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#project-euforia"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-31c687f184a5c7fbfc06"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 44,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-31c687f184a5c7fbfc06"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-amcham-power-of-art"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 45,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ffcfe1c574ab3c6c9a4a"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ace41f8b8bec12aa4811"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 46,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-amcham-power-of-art"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-80219ccf511579d0a6c3"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 47,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ace41f8b8bec12aa4811"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-V8ukNSqlFQU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 48,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-80219ccf511579d0a6c3"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#featured-st-stephens-ball"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 49,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-V8ukNSqlFQU"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-498d87bc5519d05aabf5"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 50,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#featured-st-stephens-ball"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-50a52f2c176270bbe6f4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 51,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-498d87bc5519d05aabf5"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-destination-usa-vienna"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 52,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-50a52f2c176270bbe6f4"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-493f4be13893290acff9"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 53,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-destination-usa-vienna"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#flickr-public-72177720337623409"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 54,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-493f4be13893290acff9"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#featured-vfn-charity-portraits"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 55,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#flickr-public-72177720337623409"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-4fee89631067acc5a444"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 56,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#featured-vfn-charity-portraits"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-63fe6f6788a990d5d396"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 57,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-4fee89631067acc5a444"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-c05e8e99b68e59f85f68"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 58,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-63fe6f6788a990d5d396"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 59,
-                  "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-c05e8e99b68e59f85f68"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 60,
-                  "item": {
                     "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-8b43d3efa9096a1a7fd5"
                   }
                 },
                 {
                   "@type": "ListItem",
-                  "position": 61,
+                  "position": 59,
                   "item": {
                     "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-5b60df86113adc871eb1"
                   }
@@ -4752,7 +4724,7 @@
             "item": {
               "@type": "ItemList",
               "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#public-reference-2026",
-              "numberOfItems": 61,
+              "numberOfItems": 59,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -4996,187 +4968,173 @@
                   "@type": "ListItem",
                   "position": 35,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-79ee8a5e80bebf722c6f"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-bf95e57c4e4aa6f8e8b2"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 36,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-bf95e57c4e4aa6f8e8b2"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-fa7abaf8492a5a2f59dd"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 37,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-fa7abaf8492a5a2f59dd"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ffb38c7874be758f11c9"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 38,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ffb38c7874be758f11c9"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ddecd98b9eb807a27103"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 39,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ddecd98b9eb807a27103"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-8106f8c0b094c5310e9a"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 40,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-8106f8c0b094c5310e9a"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-5e8bde67b117ea1385a1"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 41,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-5e8bde67b117ea1385a1"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-751e90eefc7c7f2ec58d"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 42,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-751e90eefc7c7f2ec58d"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#project-euforia"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 43,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#project-euforia"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-31c687f184a5c7fbfc06"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 44,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-31c687f184a5c7fbfc06"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-amcham-power-of-art"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 45,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ffcfe1c574ab3c6c9a4a"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ace41f8b8bec12aa4811"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 46,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-amcham-power-of-art"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-80219ccf511579d0a6c3"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 47,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ace41f8b8bec12aa4811"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-V8ukNSqlFQU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 48,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-80219ccf511579d0a6c3"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#featured-st-stephens-ball"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 49,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-V8ukNSqlFQU"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-498d87bc5519d05aabf5"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 50,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#featured-st-stephens-ball"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-50a52f2c176270bbe6f4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 51,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-498d87bc5519d05aabf5"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-destination-usa-vienna"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 52,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-50a52f2c176270bbe6f4"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-493f4be13893290acff9"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 53,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-destination-usa-vienna"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#flickr-public-72177720337623409"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 54,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-493f4be13893290acff9"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#featured-vfn-charity-portraits"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 55,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#flickr-public-72177720337623409"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-4fee89631067acc5a444"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 56,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#featured-vfn-charity-portraits"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-63fe6f6788a990d5d396"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 57,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-4fee89631067acc5a444"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-c05e8e99b68e59f85f68"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 58,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-63fe6f6788a990d5d396"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 59,
-                  "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-c05e8e99b68e59f85f68"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 60,
-                  "item": {
                     "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-8b43d3efa9096a1a7fd5"
                   }
                 },
                 {
                   "@type": "ListItem",
-                  "position": 61,
+                  "position": 59,
                   "item": {
                     "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-5b60df86113adc871eb1"
                   }
@@ -7475,7 +7433,15 @@
           "name": "Bécsi Napló"
         },
         "temporalCoverage": "2026-11-27",
-        "creditText": "Bánhalmi Norbert, Csire Márta, Seidler Andrea"
+        "creditText": "Bánhalmi Norbert, Csire Márta, Seidler Andrea",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/1956-next-generation-vipach-source-excerpt.webp",
+          "width": 348,
+          "height": 66,
+          "name": "Headline of the original VIPACH project page for the students’ film on 1956",
+          "isBasedOn": "https://vipach.at/1956-a-jovo-szemevel.html"
+        }
       }
     },
     {
@@ -8097,7 +8063,16 @@
         },
         "datePublished": "2026-05-26",
         "creditText": "Bánhalmi Norbert",
-        "citation": []
+        "citation": [],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/tarcsai-helga-jubilee-rolunk.webp",
+          "width": 1024,
+          "height": 683,
+          "name": "Helga Tarcsai, right, on stage at the 25th anniversary of Napraforgók",
+          "isBasedOn": "https://rolunk.at/wp-content/uploads/2026/04/Medgyesi-Nemeth-Julia-Tarcsai-Helga-1024x683.jpg",
+          "creditText": "Bánhalmi Norbert"
+        }
       }
     },
     {
@@ -8945,7 +8920,15 @@
           "@type": "Organization",
           "name": "Rólunk.at"
         },
-        "datePublished": "2025-10-27"
+        "datePublished": "2025-10-27",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/rolunk-bmi-kozossegi-finanszirozas-2025-source-excerpt.webp",
+          "width": 816,
+          "height": 89,
+          "name": "Original Rólunk article headline about community fundraising at the Hungarian School of Vienna",
+          "isBasedOn": "https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/"
+        }
       }
     },
     {
@@ -9032,7 +9015,15 @@
           "@type": "Organization",
           "name": "ORF Volksgruppen"
         },
-        "datePublished": "2025-04-11"
+        "datePublished": "2025-04-11",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-bmi-mentorprogram-2025-source-excerpt.webp",
+          "width": 604,
+          "height": 62,
+          "name": "Original ORF headline about the Hungarian School of Vienna’s mentoring programme",
+          "isBasedOn": "https://volksgruppen.orf.at/magyarok/stories/3300930/"
+        }
       }
     },
     {
@@ -9047,7 +9038,15 @@
           "@type": "Organization",
           "name": "ORF Volksgruppen"
         },
-        "datePublished": "2025-04-05"
+        "datePublished": "2025-04-05",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-bmi-fotoklub-2025-source-excerpt.webp",
+          "width": 611,
+          "height": 62,
+          "name": "Original ORF headline about the Vienna photography club, community and creativity",
+          "isBasedOn": "https://volksgruppen.orf.at/magyarok/stories/3300070/"
+        }
       }
     },
     {
@@ -9066,7 +9065,15 @@
           "@type": "Organization",
           "name": "Kiskegyed"
         },
-        "datePublished": "2025-04-03"
+        "datePublished": "2025-04-03",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/kiskegyed-banhalmi-interju-2025-source-excerpt.webp",
+          "width": 320,
+          "height": 31,
+          "name": "Quote in the Kiskegyed interview headline: I’d like to make people’s lives more beautiful",
+          "isBasedOn": "https://www.kiskegyed.hu/kepernyo/sulyos-baleset-vilaghiru-magyar-fotomuvesz/1dl719d"
+        }
       }
     },
     {
@@ -9085,7 +9092,15 @@
           "@type": "Organization",
           "name": "Rólunk.at"
         },
-        "datePublished": "2025-01-20"
+        "datePublished": "2025-01-20",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/rolunk-a-lehetetlen-interju-2025-source-excerpt.webp",
+          "width": 387,
+          "height": 48,
+          "name": "Original headline of the Rólunk interview, ‘Impossible is just a word’",
+          "isBasedOn": "https://rolunk.at/magazin/a-lehetetlen-csupan-egy-szo/"
+        }
       }
     },
     {

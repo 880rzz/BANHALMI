@@ -4,21 +4,33 @@
     "path": "/assets/img/events/reference-covers/orf-digital-recycling-source-excerpt.webp",
     "width": 485,
     "height": 106,
-    "alt": ["Headline of the original ORF Volksgruppen article about reusing old phones", "Überschrift des Originalartikels von ORF Volksgruppen über die Wiederverwendung alter Handys", "Az ORF eredeti cikkének címe a régi telefonok újrahasznosításáról"]
+    "alt": [
+      "Headline of the original ORF Volksgruppen article about reusing old phones",
+      "Überschrift des Originalartikels von ORF Volksgruppen über die Wiederverwendung alter Handys",
+      "Az ORF eredeti cikkének címe a régi telefonok újrahasznosításáról"
+    ]
   },
   {
     "url": "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026",
     "path": "/assets/img/events/reference-covers/leopold-neu-sachlich-becsi-szelet-source-excerpt.webp",
     "width": 650,
     "height": 39,
-    "alt": ["Headline of the Bécsi Szelet article about NEU. SACHLICH. at the Leopold Museum", "Überschrift des Bécsi-Szelet-Artikels zu NEU. SACHLICH. im Leopold Museum", "A Bécsi Szelet cikkének címe a Leopold Museum NEU. SACHLICH. kiállításáról"]
+    "alt": [
+      "Headline of the Bécsi Szelet article about NEU. SACHLICH. at the Leopold Museum",
+      "Überschrift des Bécsi-Szelet-Artikels zu NEU. SACHLICH. im Leopold Museum",
+      "A Bécsi Szelet cikkének címe a Leopold Museum NEU. SACHLICH. kiállításáról"
+    ]
   },
   {
     "url": "https://rolunk.at/magazin/az-aranyrozsa-a-svung-uj-eloadasa/",
     "path": "/assets/img/events/reference-covers/rolunk-aranyrozsa-svung-source-excerpt.webp",
     "width": 480,
     "height": 48,
-    "alt": ["Headline of the Rólunk report on SVUNG’s The Golden Rose", "Überschrift des Rólunk-Berichts über SVUNGs Die goldene Rose", "A Rólunk cikkének címe a SVUNG Az aranyrózsa című előadásáról"]
+    "alt": [
+      "Headline of the Rólunk report on SVUNG’s The Golden Rose",
+      "Überschrift des Rólunk-Berichts über SVUNGs Die goldene Rose",
+      "A Rólunk cikkének címe a SVUNG Az aranyrózsa című előadásáról"
+    ]
   },
   {
     "url": "https://rolunk.at/magazin/a-ketnyelvuseg-ajandek/",
@@ -27,6 +39,90 @@
     "height": 683,
     "photoSource": "https://rolunk.at/wp-content/uploads/2026/02/SchneiderLisa_foto_BanhalmiNorbert-1024x683.jpg",
     "credit": "Bánhalmi Norbert",
-    "alt": ["Portrait of Erzsébet Schneider, published by Rólunk", "Porträt von Erzsébet Schneider, veröffentlicht bei Rólunk", "Schneider Erzsébet portréja a Rólunk cikkéből"]
+    "alt": [
+      "Portrait of Erzsébet Schneider, published by Rólunk",
+      "Porträt von Erzsébet Schneider, veröffentlicht bei Rólunk",
+      "Schneider Erzsébet portréja a Rólunk cikkéből"
+    ]
+  },
+  {
+    "url": "https://www.becsinaplo.at/post/1956-ujra-elmeselve-egy-forradalom-a-tudomany-es-a-kultura-tukreben",
+    "sourcePage": "https://vipach.at/1956-a-jovo-szemevel.html",
+    "path": "/assets/img/events/reference-covers/1956-next-generation-vipach-source-excerpt.webp",
+    "width": 348,
+    "height": 66,
+    "alt": [
+      "Headline of the original VIPACH project page for the students’ film on 1956",
+      "Überschrift der VIPACH-Projektseite zum Schülerfilm über 1956",
+      "Az ’56 a jövő szemével című diákfilm eredeti VIPACH-projektoldalának címe"
+    ]
+  },
+  {
+    "url": "https://rolunk.at/aktualis/elhunyt-tarcsai-helga-a-napraforgok-egykori-elnoke/",
+    "path": "/assets/img/events/reference-covers/tarcsai-helga-jubilee-rolunk.webp",
+    "width": 1024,
+    "height": 683,
+    "photoSource": "https://rolunk.at/wp-content/uploads/2026/04/Medgyesi-Nemeth-Julia-Tarcsai-Helga-1024x683.jpg",
+    "credit": "Bánhalmi Norbert",
+    "alt": [
+      "Helga Tarcsai, right, on stage at the 25th anniversary of Napraforgók",
+      "Helga Tarcsai, rechts, beim 25-jährigen Jubiläum von Napraforgók auf der Bühne",
+      "Tarcsai Helga jobbra, a Napraforgók 25 éves jubileumán a színpadon"
+    ]
+  },
+  {
+    "url": "https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/",
+    "path": "/assets/img/events/reference-covers/rolunk-bmi-kozossegi-finanszirozas-2025-source-excerpt.webp",
+    "width": 816,
+    "height": 89,
+    "alt": [
+      "Original Rólunk article headline about community fundraising at the Hungarian School of Vienna",
+      "Originalüberschrift des Rólunk-Artikels über die Gemeinschaftsfinanzierung an der Ungarischen Schule Wien",
+      "A Bécsi Magyar Iskola közösségi finanszírozásáról szóló Rólunk-cikk eredeti címe"
+    ]
+  },
+  {
+    "url": "https://volksgruppen.orf.at/magyarok/stories/3300930/",
+    "path": "/assets/img/events/reference-covers/orf-bmi-mentorprogram-2025-source-excerpt.webp",
+    "width": 604,
+    "height": 62,
+    "alt": [
+      "Original ORF headline about the Hungarian School of Vienna’s mentoring programme",
+      "Originalüberschrift des ORF-Beitrags über das Mentoringprogramm an der Ungarischen Schule Wien",
+      "Az ORF Mentorprogram a Bécsi Magyar Iskolában című cikkének eredeti címe"
+    ]
+  },
+  {
+    "url": "https://volksgruppen.orf.at/magyarok/stories/3300070/",
+    "path": "/assets/img/events/reference-covers/orf-bmi-fotoklub-2025-source-excerpt.webp",
+    "width": 611,
+    "height": 62,
+    "alt": [
+      "Original ORF headline about the Vienna photography club, community and creativity",
+      "Originalüberschrift des ORF-Beitrags über den Wiener Fotoklub, Gemeinschaft und Kreativität",
+      "Az ORF Fotóklub Bécsben: Közösség és kreativitás című cikkének eredeti címe"
+    ]
+  },
+  {
+    "url": "https://www.kiskegyed.hu/kepernyo/sulyos-baleset-vilaghiru-magyar-fotomuvesz/1dl719d",
+    "path": "/assets/img/events/reference-covers/kiskegyed-banhalmi-interju-2025-source-excerpt.webp",
+    "width": 320,
+    "height": 31,
+    "alt": [
+      "Quote in the Kiskegyed interview headline: I’d like to make people’s lives more beautiful",
+      "Zitat aus der Überschrift des Kiskegyed-Interviews: Ich möchte das Leben der Menschen schöner machen",
+      "A Kiskegyed-interjú címében idézett mondat: Szeretném szebbé tenni az emberek életét"
+    ]
+  },
+  {
+    "url": "https://rolunk.at/magazin/a-lehetetlen-csupan-egy-szo/",
+    "path": "/assets/img/events/reference-covers/rolunk-a-lehetetlen-interju-2025-source-excerpt.webp",
+    "width": 387,
+    "height": 48,
+    "alt": [
+      "Original headline of the Rólunk interview, ‘Impossible is just a word’",
+      "Originalüberschrift des Rólunk-Interviews „Unmöglich ist nur ein Wort“",
+      "A Rólunk „A lehetetlen csupán egy szó” című interjújának eredeti címe"
+    ]
   }
 ]

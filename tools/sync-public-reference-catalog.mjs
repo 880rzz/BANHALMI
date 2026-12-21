@@ -316,7 +316,9 @@ const supplementalCoverByUrl=new Map(), supplementalCoverByPath=new Map();
 for(const image of read('data/reference-priority-covers.json')){
  const url=normalize(image.url), source=image.photoSource&&normalize(image.photoSource);
  const primary=items.find(r=>url&&identity(r.url)===identity(url));
- if(!primary||supplementalCoverByUrl.has(primary.url)||supplementalCoverByPath.has(image.path)||
+ const excerptPage=image.sourcePage&&normalize(image.sourcePage);
+ const knownRelatedPage=excerptPage&&primary&&mediaEntry(primary)?.related?.some(u=>identity(u)===identity(excerptPage));
+ if(!primary||(image.sourcePage&&(!knownRelatedPage||image.photoSource))||supplementalCoverByUrl.has(primary.url)||supplementalCoverByPath.has(image.path)||
    !/^\/assets\/img\/events\/reference-covers\/[a-z0-9-]+\.webp$/.test(image.path)||!fs.existsSync(image.path.slice(1))||
    !Number.isInteger(image.width)||image.width<250||!Number.isInteger(image.height)||image.height<30||
    !Array.isArray(image.alt)||image.alt.length!==3||!image.alt.every(x=>text(x))||
@@ -327,7 +329,7 @@ for(const image of read('data/reference-priority-covers.json')){
 }
 function supplementalImage(image,i){
  return {'@type':'ImageObject',contentUrl:base+image.path,width:image.width,height:image.height,name:image.alt[i],
-  isBasedOn:image.photoSource||image.url,...(image.credit?{creditText:image.credit}:{} )};
+  isBasedOn:image.photoSource||image.sourcePage||image.url,...(image.credit?{creditText:image.credit}:{})};
 }
 const json={
  '@context':'https://schema.org','@type':'ItemList','@id':uri,name:'BANHALMI Photography: public references and evidence',
@@ -505,6 +507,8 @@ function renderPortraitSources(i){
   ['https://www.chartist.org.uk/hungarys-tide-turns-against-populist-right/','Chartist · Hungary’s tide turns against the populist right'],
   ['https://uno.ba/vijesti/bih/peter-magyar-u-nedjelju-posjecuje-bih-i-madarske-vojnike-u-eufor-u','Uno · Péter Magyar u nedjelju posjećuje BiH']
  ])put(press,url,name);
+ put(press,weltwochePortrait,'Die Weltwoche · Ein talentierter Schlawiner',
+  ['A cropped version of the portrait, verified in the archived edition','Ein Ausschnitt des Porträts, belegt durch die archivierte Ausgabe','A portré képkivágása, az archivált cikk alapján ellenőrizve'][i],'2026-04-01');
  put(other,'https://x.com/thebearpundit/status/2040270456692129902','@thebearpundit · X',strings.pending);
  put(other,'https://x.com/JohnCleese/status/2040542879660011613','John Cleese · X',strings.pending);
  for(const r of items.filter(r=>portraitSources.has(identity(r.url))))put(press,r.url,r.title);
@@ -518,7 +522,8 @@ function renderPortraitSources(i){
  const external=(u,t)=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(t)+'</a>';
  const list=records=>'<ul>'+records.map(x=>{
  const derived=derivativeFor(x.url);
- return '<li'+(derived?' id="reference-magyar-jelen-20260829"':'')+'>'+external(x.url,x.title)+(x.published?' <span class="reference-source-date">'+escape(labels[i].publicDate)+': <time datetime="'+x.published+'">'+escape(localeDate(x.published,languages[i]))+'</time></span>':'')+(x.note?' <small>'+escape(x.note)+'</small>':'')+(derived?derivativeMark(derived,i):'')+'</li>';}).join('')+'</ul>';
+ const formerCard=identity(x.url)===identity(weltwochePortrait)?' id="'+referenceRecordAnchor(identity(x.url))+'" data-legacy-anchor tabindex="-1"':'';
+ return '<li'+(derived?' id="reference-magyar-jelen-20260829"':formerCard)+'>'+external(x.url,x.title)+(x.published?' <span class="reference-source-date">'+escape(labels[i].publicDate)+': <time datetime="'+x.published+'">'+escape(localeDate(x.published,languages[i]))+'</time></span>':'')+(x.note?' <small>'+escape(x.note)+'</small>':'')+(derived?derivativeMark(derived,i):'')+'</li>';}).join('')+'</ul>';
  const imgAlt=['Portrait of Péter Magyar at Heroes’ Square in Budapest','Porträt von Péter Magyar auf dem Budapester Heldenplatz','Magyar Péter portréja a budapesti Hősök terén'][i];
  const appearances=['Publication links','Links zu Veröffentlichungen','Megjelenési linkek'][i];
  const wikipedia=['Documented Wikipedia appearances','Belegte Wikipedia-Veröffentlichungen','Igazolt Wikipédia-megjelenések'][i];
@@ -624,7 +629,11 @@ const portraitSourceLinks=()=>new Set([
  ...read('peter-magyar-circulation-evidence.json').dataFeedElement,
  ...read('media-usage.json').dataFeedElement
 ].map(v=>(v.item||v).url).map(normalize).filter(Boolean).map(identity));
+const weltwochePortrait='https://weltwoche.ch/story/ein-talentierter-schlawiner/';
 const portraitSources=portraitSourceLinks();
+// A preserved publisher printout matches the Commons image in framing and credits its photographer.
+// Link the article under the project rather than using the private printout as a public asset.
+portraitSources.add(identity(weltwochePortrait));
 // The study guide is linked under the portrait; its separate machine evidence remains public.
 portraitSources.add(identity('https://smartmigrate.eu/sources'));
 for(const m of portraitDerivatives)portraitSources.add(identity(m.url));
@@ -731,6 +740,7 @@ function applyRelatedAppearances(model,r,i){
  const detail=[], aliases=[];
  for(const src of group.related){
   if(src.slug)aliases.push('<span id="'+escape(src.slug)+'" data-legacy-anchor></span>');
+  if(group.preserveRecordAnchors)aliases.push('<span id="'+referenceRecordAnchor(identity(src.url))+'" data-legacy-anchor tabindex="-1"></span>');
   if(originalLinks.has(citationKey(src.url))||group.album&&citationKey(src.url)===citationKey(group.album))continue;
   // The monthly archive is not the MÓKA episode; retain its machine source, not a second visible episode link.
   if(src.url==='https://mokapodcast.libsyn.com/2026/04')continue;
