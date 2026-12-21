@@ -400,7 +400,15 @@ for (const [route, service, eventLink] of pages) {
     expect(new Set(cards.map(v=>v.variant))).toEqual(new Set(['featured','film','portrait','project','wiki','illustrated','unillustrated']));
     for(const card of cards)assertCard(card);
     expect(cards.filter(c=>c.order.includes('media')).length).toBeGreaterThan(200);
-    expect(cards.filter(c=>!c.order.includes('media')).length).toBeGreaterThan(85);
+    const linkOnly=cards.filter(c=>!c.appearance&&!c.order.includes('media'));
+    expect(linkOnly.some(c=>c.title.includes("Főzünk, fotózunk"))).toBe(true);
+    expect(linkOnly.every(c=>c.images===0&&c.order.includes('sources'))).toBe(true);
+    await expect(catalog.locator('.reference-work-list > li > article > [data-reference-slot="media"] img[src*="owner-selected-"]')).toHaveCount(12);
+    const lackner=catalog.locator('#reference-entry-dbc31cd8ce85b38c8421');
+    await expect(lackner.locator('[data-reference-slot="media"] img')).toHaveAttribute('src','/assets/img/events/reference-covers/owner-selected-michael-lackner-empowerus-keynote-2026.webp');
+    await expect(lackner.locator('a[href*="7521589938379829251"]')).toHaveCount(1);
+    await expect(lackner.locator('[data-legacy-anchor][id="reference-entry-4fee89631067acc5a444"]')).toHaveCount(1);
+    await expect(catalog.locator('#reference-entry-4bac3e33dcd702aba320 [data-reference-announcement]')).toHaveCount(1);
     const colors=async rows=>rows.evaluateAll(els=>els.slice(0,8).map(el=>{
       const css=getComputedStyle(el), title=getComputedStyle(el.querySelector('h3')).color;
       const link=el.querySelector('[data-reference-slot="sources"] a');
