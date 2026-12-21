@@ -112,7 +112,7 @@ export function renderHistoricalFilm({collection,video:v,date:timelineDate,carri
    const summary='<p class="event-reference-story">'+e(productionLabels[v.production][i])+'</p>';
    const playlistContext=carriesPlaylist?'<p>'+e(descriptions[collection.id][i])+'</p>':'';
    const details=v.otherCredit?'<details class="reference-publication-links project-story"><summary>'+e(['Project details','Projektdetails','A projekt részletei'][i])+'</summary><p>'+e(l.other+': '+v.otherCredit)+'</p></details>':'';
-   const card=renderReferenceCard({variant:'film',media,title:e(v.title),meta,summary,details,publication:referencePublicationLine(v.uploader,sourceFilmURL(v.id),i),subordinate,onNarrative,label:referenceSourceLabel[i],
+   const card=renderReferenceCard({variant:'film',attributes:subordinate?'':'id="reference-film-'+e(v.id)+'"',media,title:e(v.title),meta,summary,details,publication:referencePublicationLine(v.uploader,sourceFilmURL(v.id),i),subordinate,onNarrative,label:referenceSourceLabel[i],
     primary:[link(sourceFilmURL(v.id),['Original video','Originalvideo','Eredeti videó'][i]),carriesPlaylist?link(collection.url,collection.title):'',p],
     sources:playlistContext,
     aliases:carriesPlaylist&&collection.id==='hipstudio'?'<span data-reference-legacy id="historical-film-archive" tabindex="-1"></span><span data-reference-legacy id="historical-film-heading" tabindex="-1"></span>':''});

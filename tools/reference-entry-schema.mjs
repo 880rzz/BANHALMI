@@ -1,0 +1,65 @@
+// This parser consumes the generated renderer's slots, not third-party page
+// markup. Graph fallback claims describe the rendered page element, not a
+// commissioned job, ownership of the source article, or occurrence of an event.
+const text=s=>s.replace(/&(?:amp|lt|gt|quot|apos|#39);/g,x=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'",'&#39;':"'"})[x]).replace(/\s+/g,' ').trim();
+const attr=(s,k)=>s.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"'))?.[1];
+const token=/<(\/?)([a-z][\w:-]*)([^<>]*)>|([^<]+)/gi;
+const voidElements=new Set(['img','br','hr','input','source','meta','link','wbr','col','embed','area','track','param']);
+export function referenceElement(html,canonical,language,{referenceLinkKey,ignoreIds=new Set(),firstPartyAlbumKeys=new Set()}){
+ const slots={title:[],summary:[],details:[]};
+ const stack=[], links=new Map(), firstPartyAlbums=new Map();
+ let id,image,done=false,inArticle=0;
+ for(const [,slash,tag,attributes,raw] of html.matchAll(token)){
+  if(done)break;
+  if(raw!==undefined){
+   if(inArticle===1){
+    const stackSlot=stack.findLast(x=>x.slot)?.slot;
+    if(stackSlot in slots)slots[stackSlot].push(raw);
+   }
+   continue;
+  }
+  if(slash){
+   while(stack.length){
+    const el=stack.pop();
+    if(el.tag==='article'&&el.reference){
+     inArticle--;
+     if(inArticle===0)done=true;
+    }
+    if(el.tag===tag)break;
+   }
+   continue;
+  }
+  const reference=tag==='article'&&attr(attributes,'data-reference-card');
+  if(reference){
+   inArticle++;
+   if(inArticle===1)id=attr(attributes,'id');
+  }
+  if(!inArticle)continue;
+  const slot=attr(attributes,'data-reference-slot');
+  if(inArticle===1&&tag==='img'&&stack.some(x=>x.slot==='media')&&!image){
+   const src=attr(attributes,'src'),alt=attr(attributes,'alt'),width=Number(attr(attributes,'width')),height=Number(attr(attributes,'height'));
+   if(src?.startsWith('/assets/')&&alt?.trim()&&width>0&&height>0)image={'@type':'ImageObject',contentUrl:new URL(src,canonical).href,name:text(alt),width,height};
+  }
+  if(tag==='a'&&!/\bdata-reference-person\b/.test(attributes)&&!attr(attributes,'rel')?.split(/\s+/).includes('license')&&/(?:^|\s)data-reference-source-name(?:[=\s]|$)/.test(attributes)){
+   const href=attr(attributes,'href')?.replaceAll('&amp;','&');
+   if(/^https?:\/\//.test(href||'')){
+    const key=referenceLinkKey(href,canonical);
+    if(firstPartyAlbumKeys.has(key))firstPartyAlbums.set(key,href);
+    else if(key&&!links.has(key))links.set(key,href);
+   }
+  }
+  if(!voidElements.has(tag))stack.push({tag,slot,reference});
+ }
+ const name=text(slots.title.join(''));
+ if(!id||!name)throw Error('Missing identifiable rendered reference card');
+ const albums=[...firstPartyAlbums.values()];
+ if(ignoreIds.has(id))return {id,name,albums};
+ // Detailed narrative stays in the server HTML rather than being repeated
+ // at full length in JSON-LD. Use the same opening, and keep source identity
+ // on the card's canonical URL; only the first three citations are projected.
+ const narrative=text([text(slots.summary.join('')),text(slots.details.join(' '))].filter(Boolean).join(' '));
+ const description=narrative.length<=220?narrative:narrative.slice(0,221).replace(/\s+\S*$/,'')+'…';
+ const url=canonical+'#'+id;
+ return {id,name,albums,schema:{'@type':'WebPageElement','@id':url,url,inLanguage:language,name,
+  isPartOf:{'@id':canonical+'#webpage'},...(description?{description}:{}),...(image?{image}:{}),...(links.size?{citation:[...links.values()].slice(0,3)}:{})}};
+}

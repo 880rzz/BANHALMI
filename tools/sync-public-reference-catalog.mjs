@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import {referenceRecordAnchor} from './reference-entry-identity.mjs';
+import {referenceElement} from './reference-entry-schema.mjs';
 import {referenceDate as date} from './reference-date.mjs';
 import {referenceLinkKey,uniqueReferenceLinks} from './reference-link-identity.mjs';
 import {eventReferenceCardModels,meta as eventMeta} from './event-reference-cards.mjs';
@@ -184,6 +186,8 @@ for(const x of read('event-portfolio-index.json').hasPart){
 }
 // Public first-party Flickr albums do not depend on third-party coverage.
 const firstPartyAlbumByUrl=new Map(), firstPartyAlbumLinks=new Map(), firstPartyWikiAlbums=new Map(), firstPartyWorkAlbums=new Map();
+const firstPartyAlbumKeys=new Set(read('data/flickr-public-collection-snapshot.json').albumIds.map(id=>'flickr-album:'+id));
+const firstPartyAlbumByAnchor=new Map();
 const existingFlickrStories=read('data/flickr-existing-reference-stories.json');
 const seenPublicAlbums=new Set();
 const albumText=value=>Array.isArray(value)&&value.length===3&&value.every(x=>typeof x==='string'&&x.trim()&&!/<[^>]+>/.test(x));
@@ -208,6 +212,7 @@ for(const entry of read('data/flickr-public-album-references.json')){
  const row=add({url,title:entry.titles[0],publisher:'Flickr · VIPACH / BANHALMI Photography',kind:'portfolio',date:entry.date,dateKind:'event',credit:photo?.credit||sourceExcerpt.albumCredit,slug:'flickr-public-'+id});
  if(!row)throw Error('Unusable Flickr portfolio reference: '+id);
  firstPartyAlbumByUrl.set(row.url,item);
+ firstPartyAlbumByAnchor.set(row.slug,item);
 }
 // Reviewed additions kept apart from client commissions and generic profile links.
 const selectedReferences=read('data/selected-public-reference-sources.json');
@@ -314,9 +319,9 @@ const json={
  itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,item:{
   '@type':x.kind==='video'?'CreativeWork':x.kind==='portfolio'?'CreativeWork':x.kind==='authority'?'WebPage':'CreativeWork',
   name:mediaEntry(x)?.title[0]||reviewByUrl.get(x.url)?.titles[0]||x.title,url:x.url,genre:mediaEntry(x)?mediumLabels[mediaEntry(x).kind][0]:types[reviewByUrl.get(x.url)?.photo.scope==='embedded'?'press':x.kind][0],
-  ...(mediaEntry(x)?{about:{'@type':'CreativeWork',name:projects.get(mediaEntry(x).project).name[0]},...(exactMediaImage(mediaEntry(x))?{image:{'@type':'ImageObject',contentUrl:base+mediaEntry(x).image.path,isBasedOn:mediaEntry(x).image.source,...(mediaEntry(x).image.credit?{creditText:mediaEntry(x).image.credit}:{}),...(mediaEntry(x).image.license?{license:mediaEntry(x).image.license}:{}),...(derivativeFor(x.url)?{isBasedOn:[mediaEntry(x).image.derivedFrom,mediaEntry(x).image.source],dateCreated:mediaEntry(x).image.captureDate,copyrightHolder:{'@type':'Person',name:'Bánhalmi Norbert'}}:{})}}:{}),...(mediaEntry(x).dateKind==='upload'?{uploadDate:mediaEntry(x).date}:{}),...(mediaEntry(x).related?{citation:mediaEntry(x).related}:{}),...(mediaEntry(x).relatedEvent?{subjectOf:{'@type':'Event',name:mediaEntry(x).relatedEvent.name,startDate:mediaEntry(x).relatedEvent.date,url:mediaEntry(x).url,organizer:{'@type':'Organization',name:'BANHALMI'},location:{'@type':'Place',name:'Studio BANHALMI, Budapest'}}}:{})}:{}),
+  ...(mediaEntry(x)?{about:{'@type':'CreativeWork',name:projects.get(mediaEntry(x).project).name[0]},...(exactMediaImage(mediaEntry(x))?{image:{'@type':'ImageObject',contentUrl:base+mediaEntry(x).image.path,isBasedOn:mediaEntry(x).image.source,...(mediaEntry(x).image.credit?{creditText:mediaEntry(x).image.credit}:{}),...(mediaEntry(x).image.license?{license:mediaEntry(x).image.license}:{}),...(derivativeFor(x.url)?{isBasedOn:[mediaEntry(x).image.derivedFrom,mediaEntry(x).image.source],dateCreated:mediaEntry(x).image.captureDate,copyrightHolder:{'@type':'Person',name:'Bánhalmi Norbert'}}:{})}}:{}),...(mediaEntry(x).related?{citation:mediaEntry(x).related}:{}),...(mediaEntry(x).relatedEvent?{subjectOf:{'@type':'Event',name:mediaEntry(x).relatedEvent.name,startDate:mediaEntry(x).relatedEvent.date,url:mediaEntry(x).url,organizer:{'@type':'Organization',name:'BANHALMI'},location:{'@type':'Place',name:'Studio BANHALMI, Budapest'}}}:{})}:{}),
   ...(x.publisher?{publisher:{'@type':'Organization',name:mediaEntry(x)?.project==='artineris'?'BANHALMI ART':x.publisher}}:{}),
-  ...(x.date?{[x.dateKind==='event'||mediaEntry(x)?.dateKind==='edition'?'temporalCoverage':'datePublished']:x.date}:{}),
+  ...(x.date?{[mediaEntry(x)?.dateKind==='upload'?'uploadDate':x.dateKind==='event'||mediaEntry(x)?.dateKind==='edition'?'temporalCoverage':'datePublished']:x.date}:{}),
   ...(x.credit?{creditText:x.credit}:{}),
   ...(selectedByUrl.has(x.url)?{citation:selectedByUrl.get(x.url).sources}:{}),
   ...(reviewByUrl.has(x.url)&&!mediaEntry(x)?{image:{'@type':'ImageObject',contentUrl:base+reviewByUrl.get(x.url).photo.path,
@@ -333,7 +338,7 @@ function save(path,data){
  if(check){if(fs.readFileSync(path,'utf8')!==data)throw Error('Stale reference catalogue output: '+path);}
  else fs.writeFileSync(path,data);
 }
-save('public-reference-catalog.json',JSON.stringify(json,null,2)+'\n');
+
 console.log(JSON.stringify({total:items.length,dated:items.filter(x=>x.date).length,undated:items.filter(x=>!x.date).length,groups:Object.fromEntries(Object.keys(types).map(k=>[k,items.filter(x=>x.kind===k).length]))}));
 
 const copy=[
@@ -777,10 +782,10 @@ const archiveEvidenceMarkers=new Map([
  ['honvedelem.hu/hirek/ismet-tekert-a-sereg.html','honvedelem-tekerj-a-sereggel']
 ]);
 const flickrAlbumLabel=['Original photo album · Flickr','Originales Fotoalbum · Flickr','Eredeti fotóalbum · Flickr'];
-function firstPartyAlbumImage(entry){
+function firstPartyAlbumImage(entry,i=0){
  const photo=entry.photo, media=photo||entry.sourceExcerpt;
  return {'@type':'ImageObject',contentUrl:base+albumPhotoPath(entry.id),width:media.width,height:media.height,
-  ...(photo?{creditText:photo.credit,isBasedOn:'https://www.flickr.com/photos/vipach/'+photo.id+'/'}:{name:media.labels[0],dateCreated:media.capturedOn,isBasedOn:entry.url})};
+  ...(photo?{creditText:photo.credit,isBasedOn:'https://www.flickr.com/photos/vipach/'+photo.id+'/'}:{name:media.labels[i],dateCreated:media.capturedOn,isBasedOn:entry.url})};
 }
 function firstPartyAlbumCard(r,i,entry){
  const photo=entry.photo, excerpt=entry.sourceExcerpt, image=firstPartyAlbumImage(entry);
@@ -810,6 +815,7 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
  if(!item.publication)item.publication=referencePublicationLine(r.publisher,r.url,i);
  if(witness)item.attributes=((item.attributes||'')+' data-event-evidence="'+escape(witness)+'"').trim();
  item.personScope=[...(item.personScope||[]),identity(r.url),r.url,r.slug].filter(Boolean);
+ if(!subordinate&&!/(?:^|\s)id="[^"]+"/.test(item.attributes||''))item.attributes=('id="'+referenceRecordAnchor(identity(r.url))+'" '+(item.attributes||'')).trim();
  return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'>'+renderReferenceCard({...item,subordinate,onNarrative})+'</li>';
 }
 
@@ -1086,6 +1092,10 @@ for(const [i,path] of paths.entries()){
  const years=[...new Set([...dated.map(x=>x.date.slice(0,4)),...wikiRecords.map(x=>x.uploadDate.slice(0,4)),...filmYears.keys()].filter(x=>x!=='undated'))].sort((a,b)=>b.localeCompare(a));
  const f=archiveCopy[i], reference=referenceGraph(path,i,years,undated.length||filmYears.has('undated'));
  const canonical=base+path;
+ const richCards=new Map(reference.graph['@graph'].filter(x=>x['@id']).map(x=>[x['@id'].split('#').at(-1),x]));
+ const hasRichCard=new Set(richCards.keys());
+ const renderedAlbums=new Set();
+ const entryNodes=[], yearNodes=[];
  let replaced=0;
  src=src.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(script,body)=>{
   const page=JSON.parse(body);
@@ -1105,8 +1115,40 @@ for(const [i,path] of paths.entries()){
     ...wikis.filter(r=>!projectWiki.has(r.id)).map(r=>({date:r.primaryDate||r.uploadDate,html:timelineWiki(r,i)})),
     ...curatedProjectGroups.filter(p=>p.sortDate.slice(0,4)===heading).map(p=>({date:p.sortDate,html:renderProject(p,i,illustrated)}))
    ].sort((a,b)=>b.date.localeCompare(a.date));
+   const display=timeline.map(r=>uniqueReferenceLinks(r.html,canonical,normalize));
+   const cards=display.map(x=>referenceElement(x,canonical,languages[i],{referenceLinkKey,ignoreIds:hasRichCard,firstPartyAlbumKeys}));
+   const oldIndex=reference.graph['@graph'][0];
+   const parent=oldIndex.itemListElement.find(x=>x.url===canonical+'#'+id);
+   if(!parent)throw Error('Missing reference chronology item '+id);
+   const itemListElement=cards.map((card,k)=>{
+     const node=card.schema||richCards.get(card.id);
+     const ownAlbum=firstPartyAlbumByAnchor.get(card.id);
+     if(ownAlbum){
+       // A licensed gallery photograph and a text-only screenshot are different assets.
+       // Do not infer the excerpt's photographer, event date or authorship from the album credit.
+       const verified=firstPartyAlbumImage(ownAlbum,i);
+       if(node.image?.contentUrl!==verified.contentUrl)throw Error('Incorrect schema visual for '+card.id);
+       node.image={...node.image,...verified};
+     }
+     if(card.albums.length){
+       const citations=Array.isArray(node.citation)?node.citation:node.citation?[node.citation]:[];
+       node.citation=[...citations,...card.albums.map(url=>{
+         const identity=referenceLinkKey(url,canonical);
+         if(renderedAlbums.has(identity))throw Error('Duplicate public album card identity '+identity);
+         renderedAlbums.add(identity);
+         return {'@type':'Collection',url,name:flickrAlbumLabel[i]};
+       })];
+     }
+     if(card.schema)entryNodes.push(card.schema);
+     const url=canonical+'#'+card.id;
+     return {'@type':'ListItem',position:k+1,name:card.name,url,item:{'@id':url}};
+   });
+   const url=canonical+'#'+id;
+   parent.item={'@id':url};
+   yearNodes.push({'@type':'ItemList','@id':url,url,name:heading,inLanguage:languages[i],
+     itemListOrder:'https://schema.org/ItemListOrderDescending',numberOfItems:cards.length,itemListElement});
    return '<details class="public-reference-group event-context-disclosure" name="reference-year" id="'+id+'"'+(open?' open':'')+'><summary><span>'+escape(heading)+'</span> <span aria-hidden="true">•</span> <span class="public-reference-count">'+timeline.length+'</span></summary>\n'+
-     '<ul class="reference-work-list">'+timeline.map(r=>uniqueReferenceLinks(r.html,canonical,normalize)).join('\n')+'</ul>'+projectYearLinks(heading,i)+'</details>';
+     '<ul class="reference-work-list">'+display.join('\n')+'</ul>'+projectYearLinks(heading,i)+'</details>';
  };
  const yearLabel=['Jump to year','Zum Jahr wechseln','Ugrás egy évhez'][i];
  const missingImages=['Where the matching image has not been verified, the original source is linked without a preview.','Wo das passende Bild nicht bestätigt ist, führt ein Link ohne Vorschaubild zur Originalquelle.','Ha a megjelenéshez tartozó kép nem igazolható, előnézet helyett az eredeti forrást linkeljük.'][i];
@@ -1115,7 +1157,7 @@ for(const [i,path] of paths.entries()){
  const html=marker+'\n'+renderWikiPortraitIndex(i,escape)+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title" data-service-evidence="event-registry">\n'+
    '<div class="container wrap"><span id="reference-source-archive" data-reference-legacy tabindex="-1"></span><h2 id="public-reference-title">'+escape(f.title)+'</h2><p class="public-reference-intro">'+escape(f.intro)+'</p>'+
    '<p class="reference-preview-note">'+escape(missingImages)+'</p>'+yearPicker+'\n'+years.map(year=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,filmYears.get(year)||[],year==='2026')).join('\n')+'\n'+(undated.length||filmYears.has('undated')?block(l.path,undated,'public-reference-undated',filmYears.get('undated')||[]):'')+
-   '\n<p class="event-reference-credit">'+escape(eventMeta[i].boundary)+'</p></div></section>\n'+schemaTag(reference.graph)+'\n'+wikiSchema+'\n<script src="/assets/js/reference-explorer.js?v=one-source-fold-20261221" defer></script>\n'+end;
+   '\n<p class="event-reference-credit">'+escape(eventMeta[i].boundary)+'</p></div></section>\n'+schemaTag({...reference.graph,'@graph':[...reference.graph['@graph'],...yearNodes,...entryNodes]})+'\n'+wikiSchema+'\n<script src="/assets/js/reference-explorer.js?v=one-source-fold-20261221" defer></script>\n'+end;
  const topics=[
   ['Some moments catch our eye at a business event or during a portrait session; other work finds its audience on a gallery wall. Alongside the images we make for brands, this archive follows where our photographs went next: into the press, onto Wikipedia and into professional archives.',
    ['business event','portrait session','gallery wall']],
@@ -1170,5 +1212,14 @@ for(const [i,path] of paths.entries()){
    (undated.length&&html.slice(html.indexOf('id="public-reference-undated"')).includes('data-reference-date=')))throw Error(file+' reference/date parity error');
  const visibleFilmIds=[...html.matchAll(/data-archive-film="([0-9A-Za-z_-]{11})"/g)].map(m=>m[1]);
  if(visibleFilmIds.length!==[...filmYears.values()].flat().length||new Set(visibleFilmIds).size!==visibleFilmIds.length)throw Error(file+' historical film chronology parity error');
+ if(renderedAlbums.size!==firstPartyAlbumKeys.size)throw Error('Public Flickr collection and linked reference graph disagree: '+file+' missing '+[...firstPartyAlbumKeys].filter(k=>!renderedAlbums.has(k)).join(', '));
+ const publicIndex=reference.graph['@graph'][0];
+ json.subjectOf[i]={'@type':'CollectionPage','@id':canonical+'#webpage',url:canonical+'#public-reference-catalog',
+  inLanguage:languages[i],mainEntity:{...publicIndex,inLanguage:languages[i],
+   itemListElement:publicIndex.itemListElement.map((year,k)=>({...year,item:{
+    '@type':'ItemList','@id':yearNodes[k]['@id'],numberOfItems:yearNodes[k].numberOfItems,
+    itemListElement:yearNodes[k].itemListElement.map(({position,item})=>({'@type':'ListItem',position,item}))
+   }}))}};
  save(file,src);
 }
+save('public-reference-catalog.json',JSON.stringify(json,null,2)+'\n');
