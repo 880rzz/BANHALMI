@@ -30,7 +30,7 @@
             "item": {
               "@type": "ItemList",
               "@id": "https://www.banhalmiphotography.com/event-references/#public-reference-2026",
-              "numberOfItems": 61,
+              "numberOfItems": 60,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -428,33 +428,26 @@
                   "@type": "ListItem",
                   "position": 57,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-4fee89631067acc5a444"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-63fe6f6788a990d5d396"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 58,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-63fe6f6788a990d5d396"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-c05e8e99b68e59f85f68"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 59,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-c05e8e99b68e59f85f68"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 60,
-                  "item": {
                     "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-8b43d3efa9096a1a7fd5"
                   }
                 },
                 {
                   "@type": "ListItem",
-                  "position": 61,
+                  "position": 60,
                   "item": {
                     "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-5b60df86113adc871eb1"
                   }
@@ -2243,7 +2236,7 @@
             "item": {
               "@type": "ItemList",
               "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#public-reference-2026",
-              "numberOfItems": 61,
+              "numberOfItems": 60,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -2641,33 +2634,26 @@
                   "@type": "ListItem",
                   "position": 57,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-4fee89631067acc5a444"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-63fe6f6788a990d5d396"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 58,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-63fe6f6788a990d5d396"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-c05e8e99b68e59f85f68"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 59,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-c05e8e99b68e59f85f68"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 60,
-                  "item": {
                     "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-8b43d3efa9096a1a7fd5"
                   }
                 },
                 {
                   "@type": "ListItem",
-                  "position": 61,
+                  "position": 60,
                   "item": {
                     "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-5b60df86113adc871eb1"
                   }
@@ -4456,7 +4442,7 @@
             "item": {
               "@type": "ItemList",
               "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#public-reference-2026",
-              "numberOfItems": 61,
+              "numberOfItems": 60,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -4854,33 +4840,26 @@
                   "@type": "ListItem",
                   "position": 57,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-4fee89631067acc5a444"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-63fe6f6788a990d5d396"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 58,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-63fe6f6788a990d5d396"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-c05e8e99b68e59f85f68"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 59,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-c05e8e99b68e59f85f68"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 60,
-                  "item": {
                     "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-8b43d3efa9096a1a7fd5"
                   }
                 },
                 {
                   "@type": "ListItem",
-                  "position": 61,
+                  "position": 60,
                   "item": {
                     "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-5b60df86113adc871eb1"
                   }
@@ -6725,12 +6704,12 @@
         "creditText": "Halász-Kovács Kevin | BANHALMI Photography",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-album-72177720337218040.webp",
-          "width": 676,
-          "height": 97,
-          "name": "Flickr album heading for the Hungarian Defence Forces Padel Tournament, no photograph reproduced",
-          "dateCreated": "2026-12-21",
-          "isBasedOn": "https://www.flickr.com/photos/vipach/albums/72177720337218040/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-padel-budapest-2026.webp",
+          "width": 1024,
+          "height": 683,
+          "name": "Courts and players at the Hungarian Defence Forces padel tournament in Budapest",
+          "isBasedOn": "https://www.flickr.com/photos/vipach/55696043784/",
+          "creditText": "Halász-Kovács Kevin | BANHALMI Photography"
         }
       }
     },
@@ -6773,7 +6752,16 @@
           "name": "VIPACH × BANHALMI event archive"
         },
         "temporalCoverage": "2026-12-01",
-        "creditText": "Halász Kevin, BANHALMI Photography"
+        "creditText": "Halász Kevin, BANHALMI Photography",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-military-sports-awards-budapest-2026.webp",
+          "width": 1024,
+          "height": 683,
+          "name": "Arrival at the Hungarian Military Sports Awards in Budapest",
+          "isBasedOn": "https://www.flickr.com/photos/vipach/55687053850/",
+          "creditText": "Halász-Kovács Kevin | BANHALMI Photography"
+        }
       }
     },
     {
@@ -6973,7 +6961,16 @@
           "name": "VIPACH × BANHALMI event archive"
         },
         "temporalCoverage": "2026-11-27",
-        "creditText": "Halász Kevin, BANHALMI Photography"
+        "creditText": "Halász Kevin, BANHALMI Photography",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-hungarian-serbian-generals-football-2026.webp",
+          "width": 1024,
+          "height": 683,
+          "name": "Opening ceremony at the 19th Hungarian–Serbian Generals’ Football Match",
+          "isBasedOn": "https://www.flickr.com/photos/vipach/55678352592/",
+          "creditText": "Halász-Kovács Kevin | BANHALMI Photography"
+        }
       }
     },
     {
@@ -7034,11 +7031,12 @@
         "creditText": "Bánhalmi Norbert, Csire Márta, Seidler Andrea",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/1956-next-generation-vipach-source-excerpt.webp",
-          "width": 348,
-          "height": 66,
-          "name": "Headline of the original VIPACH project page for the students’ film on 1956",
-          "isBasedOn": "https://vipach.at/1956-a-jovo-szemevel.html"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-1956-retold-napraforgok.webp",
+          "width": 585,
+          "height": 438,
+          "name": "Napraforgók Folk Dance Ensemble, as pictured in the Bécsi Napló report on the 1956 programme",
+          "isBasedOn": "https://static.wixstatic.com/media/9e4c51_798e1f87bff7464084e29c516dabb5b6~mv2.jpg",
+          "caption": "The article gives a collective photo credit, not an individual credit for this frame."
         }
       }
     },
@@ -7089,11 +7087,12 @@
         "creditText": "Bánhalmi Norbert",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/leopold-neu-sachlich-becsi-szelet-source-excerpt.webp",
-          "width": 650,
-          "height": 39,
-          "name": "Headline of the Bécsi Szelet article about NEU. SACHLICH. at the Leopold Museum",
-          "isBasedOn": "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-leopold-neu-sachlich-2026.webp",
+          "width": 1280,
+          "height": 960,
+          "name": "Visitors at the entrance to NEU. SACHLICH. at Vienna’s Leopold Museum",
+          "isBasedOn": "https://static.wixstatic.com/media/d8992c_da6a0e388e744c8c870b8a773766dcad~mv2.jpeg",
+          "creditText": "Bánhalmi Norbert"
         }
       }
     },
@@ -7171,7 +7170,16 @@
           "name": "Norbert Bánhalmi"
         },
         "temporalCoverage": "2026-11-06",
-        "citation": []
+        "citation": [],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-om-system-day-the-one-shot-announcement-2026.webp",
+          "width": 1024,
+          "height": 1280,
+          "name": "Original AI-labelled programme poster for The One Shot at OM SYSTEM DAY",
+          "isBasedOn": "https://www.instagram.com/p/DfFwSVDtI_3/",
+          "caption": "Original Instagram announcement, labelled AI content by the platform; not a photograph of the lecture."
+        }
       }
     },
     {
@@ -7214,11 +7222,11 @@
         "citation": [],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/vfn-katy-atzberger-2026-article-headline.webp",
-          "width": 560,
-          "height": 56,
-          "name": "Headline excerpt from the VFN interview with Katy Atzberger, whose featured portrait was made by Norbert Bánhalmi.",
-          "isBasedOn": "https://viennafamilynetwork.com/5-minutes-with-katy-atzberger-member-business-coordinator/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-vienna-family-network-team-2026.webp",
+          "width": 1280,
+          "height": 853,
+          "name": "Vienna Family Network group portrait",
+          "creditText": "BANHALMI Photography"
         }
       }
     },
@@ -7332,7 +7340,16 @@
           "@type": "Organization",
           "name": "report.at"
         },
-        "temporalCoverage": "2026-09-30"
+        "temporalCoverage": "2026-09-30",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-michael-lackner-empowerus-keynote-2026.webp",
+          "width": 800,
+          "height": 533,
+          "name": "Michael Lackner speaking at the EmpowerUs kickoff at Webster Vienna, as shown in his LinkedIn post",
+          "isBasedOn": "https://www.linkedin.com/posts/michaeljglackner_ich-war-wahrscheinlich-einer-der-j%C3%BCngeren-ugcPost-7521589938379829251-lx38/",
+          "creditText": "Viko Speier, Norbert Banhalmi / BANHALMI Photography"
+        }
       }
     },
     {
@@ -7540,12 +7557,12 @@
         "creditText": "Norbert Bánhalmi / BANHALMI Photography",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/flickr-album-72177720334376008.webp",
-          "width": 679,
-          "height": 124,
-          "name": "Flickr album heading for the 2026 year-end celebration of Vienna Hungarian School, with no photograph reproduced",
-          "dateCreated": "2026-12-21",
-          "isBasedOn": "https://www.flickr.com/photos/vipach/albums/72177720334376008/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-nyar-unnep-vienna-2026.webp",
+          "width": 1024,
+          "height": 683,
+          "name": "Drummers from Regélő Fehér Táltos at the Hungarian School of Vienna’s summer celebration",
+          "isBasedOn": "https://www.flickr.com/photos/vipach/55354726745/",
+          "creditText": "BANHALMI Photography"
         }
       }
     },
@@ -8138,7 +8155,15 @@
           "@type": "Organization",
           "name": "W by Roadster"
         },
-        "datePublished": "2026-02-10"
+        "datePublished": "2026-02-10",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-banhalmi-kata-podcast-portrait-2026.webp",
+          "width": 853,
+          "height": 1280,
+          "name": "Studio portrait of podcast host Kata Bánhalmi",
+          "creditText": "Bánhalmi Norbert"
+        }
       }
     },
     {
@@ -8225,11 +8250,11 @@
         "citation": [],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/rolunk-aranyrozsa-svung-source-excerpt.webp",
-          "width": 480,
-          "height": 48,
-          "name": "Headline of the Rólunk report on SVUNG’s The Golden Rose",
-          "isBasedOn": "https://rolunk.at/magazin/az-aranyrozsa-a-svung-uj-eloadasa/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-aranyrozsa-svung-stage-2026.webp",
+          "width": 1280,
+          "height": 721,
+          "name": "Stage scene from SVUNG’s production of The Golden Rose",
+          "creditText": "Bánhalmi Norbert"
         }
       }
     },
@@ -8335,8 +8360,12 @@
         },
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/artineris-instagram-artist-source-excerpt.webp",
-          "isBasedOn": "https://www.instagram.com/artineris/p/Ddg0li7AEKt/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/owner-selected-artineris-banhalmi-selection-2026.webp",
+          "width": 1024,
+          "height": 1280,
+          "name": "Budapest Artineris selection announcement with Norbert Bánhalmi’s portfolio code",
+          "isBasedOn": "https://www.instagram.com/artineris/p/Ddg0li7AEKt/",
+          "caption": "Official Artineris selection graphic, shared jointly with Norbert Bánhalmi."
         },
         "citation": [
           "https://www.instagram.com/artineris/p/Ddg0li7AEKt/",

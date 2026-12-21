@@ -17,7 +17,7 @@ test('The dated-source catalogue has its own scope and accurate 1956 references'
  assert.match(records.find(x=>x.url.includes('egyeves-a-bmi-fotoklub')).image.contentUrl,/rolunk-as-i-like-it-exhibition-montage\.webp$/);
  assert.match(records.find(x=>x.url.endsWith('/Horizont.03.Web_.pdf')).image.contentUrl,/horizont-far-away-owner-edition\.webp$/);
  assert.ok(records.some(x=>x.url==='https://smartmigrate.eu/sources'));
- assert.ok(!records.find(x=>x.url.includes('72177720337197802')).image);
+ assert.equal(records.find(x=>x.url.includes('72177720337197802')).image.isBasedOn,'https://www.flickr.com/photos/vipach/55687053850/');
 
 });
 for(const [path,locale] of files)test('Visible reference and schema anchors agree: '+locale,()=>{

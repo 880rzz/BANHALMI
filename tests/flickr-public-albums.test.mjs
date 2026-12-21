@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import {referenceLinkKey} from '../tools/reference-link-identity.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const records=read('data/flickr-public-album-references.json');
+const selected=new Map(read('data/reference-owner-selected-covers.json').map(x=>[x.url,x]));
 const catalog=read('public-reference-catalog.json').itemListElement.map(x=>x.item);
 test('Public portfolio albums need no external publication and attachments do not create duplicate cards',()=>{
  for(const r of records){
@@ -13,7 +14,12 @@ test('Public portfolio albums need no external publication and attachments do no
   else {
    assert.equal(matches.length,1);
    assert.equal(matches[0].genre,'Portfolio archive');
-   if(r.photo){
+   const custom=selected.get(href);
+   if(custom){
+    assert.equal(matches[0].image.isBasedOn,custom.source);
+    assert.equal(matches[0].image.creditText,custom.credit);
+    assert.ok(matches[0].image.contentUrl.endsWith(custom.path));
+   }else if(r.photo){
     assert.equal(matches[0].image.creditText,r.photo.credit);
     assert.equal(matches[0].image.isBasedOn,'https://www.flickr.com/photos/vipach/'+r.photo.id+'/');
    }else{
@@ -21,7 +27,7 @@ test('Public portfolio albums need no external publication and attachments do no
     assert.equal(matches[0].image.dateCreated,r.sourceExcerpt.capturedOn);
     assert.ok(!matches[0].image.creditText);
    }
-   assert.match(matches[0].image.contentUrl,new RegExp('flickr-album-'+r.id+'\\.webp$'));
+   if(!custom)assert.match(matches[0].image.contentUrl,new RegExp('flickr-album-'+r.id+'\\.webp$'));
   }
   for(const p of ['event-references','de-at/eventreferenzen','hu/rendezvenyreferenciak']){
    const doc=fs.readFileSync(p+'/index.html','utf8');

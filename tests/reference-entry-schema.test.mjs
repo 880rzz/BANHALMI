@@ -86,6 +86,7 @@ test('A verified upload is not an event or publication date',()=>{
 test('The 39 Flickr albums are first-party evidence and not new publications or photographic claims',()=>{
  const snapshot=JSON.parse(fs.readFileSync('data/flickr-public-collection-snapshot.json','utf8'));
  const records=JSON.parse(fs.readFileSync('data/flickr-public-album-references.json','utf8'));
+ const selected=new Map(JSON.parse(fs.readFileSync('data/reference-owner-selected-covers.json','utf8')).map(x=>[x.url,x]));
  const ids=snapshot.albumIds.map(id=>'flickr-album:'+id).sort();
  for(const path of paths){
   const html=fs.readFileSync(path.slice(1)+'index.html','utf8'),canonical=base+path;
@@ -107,7 +108,13 @@ test('The 39 Flickr albums are first-party evidence and not new publications or 
     const row=html.indexOf('id="'+getId(id)+'"'), sub=html.indexOf('id="'+fixed+'"');
     assert.ok(row>0&&sub>row&&sub<html.indexOf('</details>',row), 'attached figure remains inside the containing project');
    }
-   if(record.sourceExcerpt){
+   const custom=selected.get(evidence.src.url);
+   if(custom){
+    assert.equal(evidence.node.image.isBasedOn,custom.source);
+    assert.equal(evidence.node.image.creditText,custom.credit);
+    assert.equal(evidence.node.image.name,custom.alt[paths.indexOf(path)]);
+    assert.ok(!evidence.node.image.dateCreated);
+   }else if(record.sourceExcerpt){
     const {image}=evidence.node;
     assert.equal(id,canonical+'#flickr-public-'+record.id);
     assert.equal(image.name,record.sourceExcerpt.labels[paths.indexOf(path)]);

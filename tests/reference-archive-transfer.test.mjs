@@ -64,7 +64,7 @@ for(const [locale,file] of Object.entries(files))test(`All old archive evidence 
  assert.equal(links(catalog).filter(x=>x==='https://www.becsinaplo.at/post/xxvii-becsi-magyar-tanchaztalalkozo').length,1);
  const studioAt=catalog.indexOf('data-media-project="artineris"');
  const studio=catalog.slice(catalog.lastIndexOf('<article ',studioAt),catalog.indexOf('</article>',studioAt));
- assert.match(studio,/artineris-instagram-artist-source-excerpt\.webp/);
+ assert.match(studio,/owner-selected-artineris-banhalmi-selection-2026\.webp/);
  assert.equal((studio.match(/<img\b/g)||[]).length,1);
  assert.ok(links(studio).includes('https://www.instagram.com/artineris/p/Ddg0li7AEKt/'));
  assert.match(catalog,/vfn-instagram-thanks-source-excerpt\.webp/);
