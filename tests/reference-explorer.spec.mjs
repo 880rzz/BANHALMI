@@ -21,9 +21,13 @@ for (const [route, service] of pages) {
       await page.goto(route,{waitUntil:'domcontentloaded'});
       const guest=page.locator('.event-reference-site-hero aside#reference-entry-29a64634706cb382bdde');
       await expect(guest.getByRole('heading')).toBeVisible();
-      await expect(guest).toContainText(/as guests|als Gäste|vendégek voltunk/);
+      await expect(guest).toContainText(/as guests|als Gäste|vendégként/);
       await expect(page.locator('#public-reference-catalog #reference-entry-29a64634706cb382bdde')).toHaveCount(0);
-      await expect(page.locator('a[href*="7539208761354256385"], .reference-hero-preview-link')).toHaveCount(0);
+      const more=guest.getByRole('link');
+      await expect(more).toHaveAttribute('href', /^https:\/\/www\.linkedin\.com\/posts\/vikospeier_.*7539208761354256385-iJFY\/$/);
+      await expect(more).toHaveAttribute('target','_blank');
+      await expect(page.locator('a[href*="7539208761354256385"]')).toHaveCount(1);
+      await expect(page.locator('.reference-hero-preview-link')).toHaveCount(0);
       expect(await guest.evaluate(el=>el.getBoundingClientRect().right<=innerWidth+.5)).toBe(true);
       const catalog=page.locator('#public-reference-catalog');
       const opened=catalog.locator('details[name="reference-year"][open]');
