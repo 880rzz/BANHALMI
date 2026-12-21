@@ -2,49 +2,15 @@
 import fs from 'node:fs';
 
 const pages = [
-  ['portrait/index.html', 'portrait', ['portrait-headshot-photography', 'vipach-photography-community']],
-  ['hu/portre/index.html', 'portrait', ['portre-es-headshotfotozas', 'vipach-fotografiai-kozosseg']],
-  ['de-at/portrait/index.html', 'portrait', ['portraet-headshotfotografie', 'vipach-fotografie-community']],
-  ['lifestyle/index.html', 'brand', ['portrait-portfolio-photography', 'vipach-photography-community']],
-  ['hu/brand/index.html', 'brand', ['lifestyle-es-portfoliofotozas', 'vipach-fotografiai-kozosseg']],
-  ['de-at/brand/index.html', 'brand', ['portraet-portfoliofotografie', 'vipach-fotografie-community']],
-  ['fine-art/index.html', 'fine', ['portrait-portfolio-photography', 'vipach-photography-community']],
-  ['hu/muveszi-fotografia/index.html', 'fine', ['lifestyle-es-portfoliofotozas', 'vipach-fotografiai-kozosseg']],
-  ['de-at/fine-art/index.html', 'fine', ['portraet-portfoliofotografie', 'vipach-fotografie-community']],
+  'portrait/index.html','hu/portre/index.html','de-at/portrait/index.html',
+  'lifestyle/index.html','hu/brand/index.html','de-at/brand/index.html',
+  'fine-art/index.html','hu/muveszi-fotografia/index.html','de-at/fine-art/index.html',
 ];
-// Event pages intentionally omit the journal/blog SSR block.
-
 const failures = [];
-for (const [file, type, needles] of pages) {
-  const html = fs.readFileSync(file, 'utf8');
-  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
-  if (!main) {
-    failures.push(`${file}: missing main`);
-    continue;
-  }
-  const body = main[1];
-  if (!body.includes('id="service-editorial"')) {
-    failures.push(`${file}: missing SSR #service-editorial in main`);
-  }
-  if (!body.includes(`data-service-editorial-type="${type}"`)) {
-    failures.push(`${file}: wrong editorial type`);
-  }
-  for (const n of needles) {
-    if (!body.includes(n)) failures.push(`${file}: main missing blog category token ${n}`);
-  }
-  const editorial = body.match(/id="service-editorial"[\s\S]*?<\/section>/)?.[0] || '';
-  if (
-    type === 'fine' &&
-    /fine-art-nude-photography|aktfotozas-muveszi-szemmel|kuenstlerische-aktfotografie/.test(editorial)
-  ) {
-    failures.push(`${file}: Professional fine editorial must not link artistic-nude blog category`);
-  }
-  if (!/blog\.banhalmi\.art\/[^"']*\/post\//.test(editorial) && !/blog\.banhalmi\.art\/post\//.test(editorial)) {
-    failures.push(`${file}: service-editorial must cite at least one specific blog post URL, not only categories`);
-  }
-  if (!editorial.includes('data-editorial-post="true"')) {
-    failures.push(`${file}: missing data-editorial-post marker on specific article link`);
-  }
+for (const file of pages) {
+  const body = fs.readFileSync(file, 'utf8').match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
+  if (!body.includes('id="service-editorial"')) failures.push(file+': legacy editorial fragment must resolve without injecting a block');
+  if (/data-service-editorial(?:-|=)|blog\.banhalmi\.art\/[^"']*\/(?:post|categories)\//.test(body)) failures.push(file+': retire standalone reading and publication project blocks on the service surface');
 }
 
 const menu = fs.readFileSync('assets/js/mega-menu.js', 'utf8');

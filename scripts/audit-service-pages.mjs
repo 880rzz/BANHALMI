@@ -42,10 +42,15 @@ for(const group of groups){
     for(const type of ['Person','Organization','WebPage','Service','BreadcrumbList'])check(types.has(type),path+': missing schema '+type);
     check(s.includes('Q56391118'),path+': verified person identifier');
     check(/Wien|Vienna|Bécs/.test(s)&&/Budapest/.test(s),path+': Vienna/Budapest intent');
-    if(groups.indexOf(group)<2){
-      check(s.includes('href="'+rapidReference+'"'),path+': rapid reference PDF link');
-      check(fs.existsSync(rapidReference.slice(1)) && fs.statSync(rapidReference.slice(1)).size>0,path+': rapid reference PDF exists and is nonempty');
-    }
+    const main=s.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] || '';
+    const archive=['/event-references/','/hu/rendezvenyreferenciak/','/de-at/eventreferenzen/'][i];
+    check(main.split('href="'+archive+'"').length===2 && !main.includes('href="'+archive+'#'),path+': exactly one complete localized reference archive link');
+    check(!main.includes('href="'+rapidReference+'"'),path+': no additional reference download on the service page');
+    check(fs.existsSync(rapidReference.slice(1)) && fs.statSync(rapidReference.slice(1)).size>0,path+': retained reference PDF resource exists and is nonempty');
+    const order=['data-service-pain','data-service-approach','data-service-decisions','data-service-gallery'].map(id=>main.indexOf(id));
+    check(order.every((x,j)=>x>=0 && (!j || x>order[j-1])),path+': common service order before the gallery');
+    const rows=[...main.matchAll(/<details\b[^>]*>/g)].map(m=>m[0]);
+    check(rows.length===5 && rows.every((tag,j)=>tag.includes('data-service-decision="'+(j+1)+'"') && !/\bopen[\s=>]/.test(tag)),path+': five closed native decision rows only');
     const images=tag(/<img\b[^>]*>/gi);
     check(images.length>0,path+': service image audit must inspect real tags');
     for(const image of images){

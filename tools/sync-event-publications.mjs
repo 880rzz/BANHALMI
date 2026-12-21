@@ -52,14 +52,13 @@ for(let i=0;i<sitePages.length;i++){
  const m=meta[i],l=locale[i];
  const referencePath=referencePages[i].slice(1)+'index.html';
  let reference=fs.readFileSync(referencePath,'utf8');
- const eventLink=['Event photography references','Referenzen zur Eventfotografie','Rendezvényfotózási referenciák'][i];
- const nav='<nav class="event-page-index" aria-label="'+escape(m.nav)+'"><div class="wrap"><a href="#event-film">'+escape(m.film)+'</a><a id="event-references" href="'+referencePages[i]+'#event-references">'+escape(eventLink)+'</a></div></nav>';
  const section='<div id="event-references" class="reference-deep-link"></div>';
+ // The gallery and the one full local archive link now sit together after
+ // the five service topics. Do not regenerate the pre-hero project navigation.
  const markerStart='<!-- EVENT-PAGE-INDEX:START -->', markerEnd='<!-- EVENT-PAGE-INDEX:END -->';
  if(html.includes(markerStart))html=html.slice(0,html.indexOf(markerStart))+html.slice(html.indexOf(markerEnd)+markerEnd.length);
- const hero=/<section[^>]*data-event-hero(?:[\s>])/.exec(html);
- if(!hero)throw Error('Missing hero in '+path);
- html=html.slice(0,hero.index)+between('','EVENT-PAGE-INDEX',nav)+html.slice(hero.index);
+ const archiveLink = '<p class="service-archive-link" id="event-references"><a class="editorial-inline-link" href="'+referencePages[i]+'">';
+ if(!html.includes(archiveLink) || html.includes('href="'+referencePages[i]+'#event-references"'))throw Error('Missing single full event reference archive link: '+path);
  if(html.includes('<!-- EVENT-PUBLICATION-TIMELINE:START -->') || html.includes('data-event-disclosure="references"'))throw Error('Service page contains the migrated reference list: '+path);
  reference=between(reference,'EVENT-PUBLICATION-TIMELINE',section);
  const localized={...graph,'@id':base+referencePages[i]+'#event-references',name:m.title,inLanguage:l,

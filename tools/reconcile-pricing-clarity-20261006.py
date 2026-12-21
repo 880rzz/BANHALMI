@@ -101,7 +101,10 @@ def reconcile(root):
         terms = (root/d['terms']).read_text()
         save(d['terms'], replace_one(terms, d['travelOld'], d['travel'], d['terms']+': travel'))
         fine = (root/d['fine']).read_text()
-        fine = sub_first(r'(<p class="lead">).*?(</p>)', lambda m:m[1]+html.escape(d['fineLead'])+m[2],fine,d['fine']+': career-facing hero')
+        # The localized service hero now explains the customer problem; check the
+        # retained price and career-facing package scope below, not the old lead.
+        if 'data-service-pain' not in fine:
+            fine = sub_first(r'(<p class="lead">).*?(</p>)', lambda m:m[1]+html.escape(d['fineLead'])+m[2],fine,d['fine']+': career-facing hero')
         fine = sub_one(r'(<div class="service-price-examples"><h2>).*?(</h2>)',
                        lambda m:m[1]+html.escape(d['finePriceTitle'])+m[2],fine,d['fine']+': portfolio-only price title')
         fine = sub_one(r'(<p class="prose" data-professional-package-inclusions>).*?(</p>)',

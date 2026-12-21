@@ -62,9 +62,8 @@ for (const path of trustPages) {
 
 for (const [path, cta] of eventPages) {
   const html = fs.readFileSync(path, 'utf8');
-  if (!html.includes(cta)) failures.push(`${path}: missing clarified Flickr CTA (${cta})`);
-  if (!html.includes(`href="${FLICKR}"`)) failures.push(`${path}: Flickr albums URL missing`);
-  if (!/VIPACH × BANHALMI/.test(html)) failures.push(`${path}: missing VIPACH × BANHALMI naming`);
+  const main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] || '';
+  if (!main.includes('class="service-archive-link"') || main.includes(`href="${FLICKR}"`)) failures.push(`${path}: one localized archive instead of a separate Flickr marketing link`);
   if (!/separate entit|külön entitás|getrennte Entit/i.test(html)) failures.push(`${path}: missing separate-entity clarification`);
   if (/iframe[^>]+flickr|platform\.twitter|linkedin\.com\/embed/i.test(html)) failures.push(`${path}: forbidden embed detected`);
 }
