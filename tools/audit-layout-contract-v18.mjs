@@ -51,7 +51,11 @@ for(const rel of ['index.html','hu/index.html','de-at/index.html']){
 }
 must(!hardener.includes('--homepage-hero-media-height'),'production hardener must not overwrite canonical homepage media geometry');
 must(hardener.includes("let canonicalCss = fs.readFileSync(siteCssPath, 'utf8')"),'production hardener must preserve the committed canonical stylesheet before scoped hardening');
-must(fluid.includes('--bn-editorial-heading-size:1rem')&&fluid.includes('inset-inline-start:-.625rem;')&&fluid.includes('background-color:var(--bn-editorial-rule);'),'editorial headings must use the shared heading scale and out-of-flow gutter rule');
+const headingRule=fluid.split("/* A short overline belongs to the heading's own content rail.")[1]?.split('/* Unwrapped project panels')[0]||'';
+must(fluid.includes('--bn-editorial-heading-size:1rem')&&headingRule.includes('display:block;')&&
+     headingRule.includes('position:static;')&&headingRule.includes('inset:auto;')&&headingRule.includes('block-size:1px;')&&
+     headingRule.includes('background-color:var(--bn-editorial-rule);')&&!headingRule.includes('inset-inline-start:'),
+     'editorial headings must use the shared heading scale and content-edge overline');
 must(fluid.includes('display:block;')&&fluid.includes('columns:3;')&&fluid.includes('column-count:3;')&&fluid.includes('column-gap:20px;'),'desktop mixed-aspect gallery three-column masonry contract missing');
 must(fluid.includes('margin:0 0 20px;')&&fluid.includes('break-inside:avoid;'),'gallery vertical 20px masonry rhythm contract missing');
 must(fluid.includes('width:calc(100vw - (2 * clamp(24px,2.5vw,48px)));')&&fluid.includes('margin-left:calc(50% - 50vw + clamp(24px,2.5vw,48px));')&&fluid.includes('max-width:none;'),'desktop gallery near-full-width full-bleed contract missing');

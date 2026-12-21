@@ -20,7 +20,7 @@ const firstTextX = (el) => {
   throw Error('Element has no visible text');
 };
 for(const [contact,portrait] of localized)for(const width of [390,820,1440]){
-  test(`headline, lead and the outer gold mark use separate rails: ${contact} ${width}`,async({page})=>{
+  test(`headline, lead and the short gold rule share a reading rail: ${contact} ${width}`,async({page})=>{
     await page.route('**/*',route=>{
       const host=new URL(route.request().url()).hostname;
       return ['localhost','127.0.0.1'].includes(host) ? route.continue() : route.abort();
@@ -32,11 +32,18 @@ for(const [contact,portrait] of localized)for(const width of [390,820,1440]){
     await expect(h).toBeVisible();
     await expect(p).toBeVisible();
     expect(Math.abs((await h.evaluate(firstTextX))-(await p.evaluate(firstTextX)))).toBeLessThan(1);
-    const mark=await h.evaluate(e=>{const s=getComputedStyle(e,'::before');return [s.position,parseFloat(s.insetInlineStart),parseFloat(getComputedStyle(e).paddingInlineStart)]});
-    expect(mark).toEqual(['absolute',-10,0]);
+    const mark=await h.evaluate(e=>{
+      const s=getComputedStyle(e,'::before'), heading=getComputedStyle(e);
+      return {position:s.position,display:s.display,height:parseFloat(s.blockSize),
+        x:e.getBoundingClientRect().left+parseFloat(heading.paddingLeft)+parseFloat(heading.borderLeftWidth)+parseFloat(s.marginLeft)};
+    });
+    expect(mark).toMatchObject({position:'static',display:'block',height:1});
+    expect(Math.abs(mark.x-(await p.evaluate(firstTextX)))).toBeLessThan(1);
     await page.goto(portrait);
-    const panels=page.locator('main .project-framework-content > section.section-band:has(> h2 + p)');
-    await panels.first().evaluate(e=>{for(let p=e.parentElement;p;p=p.parentElement)if(p.matches('details'))p.open=true;});
+    const pricing=page.locator('main details[data-pricing-disclosure="service"]');
+    await pricing.locator('summary').press('Enter');
+    const panels=pricing.locator('.service-price-examples:has(> h2 + p),section.section-band:has(> h2 + p)');
+    expect(await panels.count()).toBeGreaterThan(0);
     for(const panel of await panels.all()){
       const title=panel.locator(':scope > h2').first(), copy=panel.locator(':scope > h2+p').first();
       await expect(title).toBeVisible();

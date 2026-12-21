@@ -61,7 +61,8 @@ for(const route of decisionRoutes){
             measurements.push({
               sample:el.textContent.trim().slice(0,42),
               textDrift:Math.abs(x(el)-start),
-              markDrift:isHeading?Math.abs(left+parseFloat(marker.insetInlineStart)-(start-10)):0,
+              markDrift:isHeading?Math.abs(left+parseFloat(style.paddingInlineStart)+parseFloat(style.borderInlineStartWidth)+parseFloat(marker.marginInlineStart)-start):0,
+              markInFlow:!isHeading||(marker.position==='static'&&marker.display==='block'&&parseFloat(marker.blockSize)===1),
               align:style.textAlign,
               summaryHeight:summary.closest('summary').getBoundingClientRect().height,
               overflow:document.documentElement.scrollWidth>innerWidth,
@@ -76,6 +77,7 @@ for(const route of decisionRoutes){
       for(const sample of geometry){
         expect(sample.textDrift,sample.sample+' @'+width).toBeLessThan(1);
         expect(sample.markDrift,sample.sample+' rail @'+width).toBeLessThan(1);
+        expect(sample.markInFlow,sample.sample+' marker @'+width).toBe(true);
         expect(['start','left']).toContain(sample.align);
         expect(sample.summaryHeight).toBeGreaterThanOrEqual(44);
         expect(sample.divider).toBe('1px');

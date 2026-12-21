@@ -1,0 +1,242 @@
+import { expect,test } from '@playwright/test';
+
+const editions=[
+  ['/', '/event-references/', ['/portrait/','/lifestyle/','/event-photography/','/fine-art/']],
+  ['/hu/', '/hu/rendezvenyreferenciak/', ['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/','/hu/muveszi-fotografia/']],
+  ['/de-at/', '/de-at/eventreferenzen/', ['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/','/de-at/fine-art/']]
+];
+const viewportWidths=[320,390,820,1024,1440];
+const ruleForHeading=el=>{
+  const style=getComputedStyle(el), rule=getComputedStyle(el,'::before');
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  let glyph=null;
+  while(walker.nextNode()){
+    const n=walker.currentNode, i=n.data.search(/\S/);
+    if(i<0)continue;
+    const r=new Range();
+    r.setStart(n,i);r.setEnd(n,i+1);
+    const box=r.getBoundingClientRect();
+    if(box.width&&box.height){glyph=box.left;break;}
+  }
+  return {position:rule.position,display:rule.display,height:parseFloat(rule.blockSize),glyph,
+    x:el.getBoundingClientRect().left+parseFloat(style.paddingLeft)+parseFloat(style.borderLeftWidth)+parseFloat(rule.marginLeft)};
+};
+const checkRule=mark=>{
+  expect(mark).toMatchObject({position:'static',display:'block',height:1});
+  expect(mark.glyph).not.toBeNull();
+  expect(Math.abs(mark.x-mark.glyph)).toBeLessThanOrEqual(1);
+};
+
+
+test.beforeEach(async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.route('**/*',route=>{
+    const host=new URL(route.request().url()).hostname;
+    return ['localhost','127.0.0.1'].includes(host)&&route.request().method()==='GET'?route.continue():route.abort();
+  });
+});
+
+for(const [home,reference,services] of editions)for(const width of viewportWidths){
+  for(const pathname of services){
+    test(`service decoration protects the reading rail: ${pathname} @ ${width}`,async({page})=>{
+      await page.setViewportSize({width,height:900});
+      await page.goto(pathname,{waitUntil:'domcontentloaded'});
+      const decisions=page.locator('.service-decision');
+      await expect(decisions).toHaveCount(5);
+      await expect(page.locator('.service-decision[open]')).toHaveCount(0);
+      const surfaces=await page.evaluate(()=>{
+        const cut=q=>{
+          const el=document.querySelector(q),style=getComputedStyle(el);
+          const sizes=style.backgroundSize.split(',').map(s=>parseFloat(s.trim()));
+          const pseudo=getComputedStyle(el,'::before');
+          return {sizes,pos:style.backgroundPosition,images:style.backgroundImage,overlay:pseudo.content};
+        };
+        const frame=document.querySelector('[data-service-decisions] .wrap');
+        const end=getComputedStyle(frame).paddingInlineEnd;
+        return {main:cut('main'),hero:cut('[data-service-first-fold]'),approach:cut('[data-service-approach]'),
+          decisions:cut('[data-service-decisions]'),edge:parseFloat(end),
+          overflow:document.documentElement.scrollWidth-innerWidth,
+          galleryImages:document.querySelectorAll('[data-service-gallery] :is(button[data-lightbox-src],[data-lightbox-item])').length};
+      });
+      const clips=[surfaces.main.sizes[0],...surfaces.hero.sizes.slice(0,2),
+        surfaces.approach.sizes[0],...surfaces.decisions.sizes.slice(0,2)];
+      expect(clips.every(n=>n>=10&&n<=22.1),JSON.stringify(surfaces)).toBe(true);
+      for(const field of [surfaces.main,surfaces.hero,surfaces.approach,surfaces.decisions]){
+        expect(field.images).not.toBe('none');
+        expect(field.pos).toMatch(/^100% 0%/);
+      }
+      expect(surfaces.overflow).toBeLessThanOrEqual(1);
+      expect(surfaces.galleryImages).toBeGreaterThan(0);
+      const galleryGeometry=await page.locator('[data-service-gallery]').evaluate(el=>{
+        const head=el.querySelector('.section-head'), grid=el.querySelector('.collage-gallery');
+        const rect=x=>x.getBoundingClientRect();
+        const prose=[...head.querySelectorAll(':scope > :is(.eyebrow,h2,p)')];
+        const credits=el.querySelector('.service-photo-sources');
+        const title=rect(head.querySelector('h2'));
+        return {rail:[...prose,...(credits?[credits,...credits.querySelectorAll('p')]:[])].map(x=>rect(x).left-title.left),
+          caption:head.querySelectorAll('.service-gallery-caption').length,
+          titleWidth:rect(head).width,gridWidth:rect(grid).width};
+      });
+      expect(galleryGeometry.rail.every(x=>Math.abs(x)<=1)).toBe(true);
+      checkRule(await page.locator('[data-service-gallery] .section-head h2').first().evaluate(ruleForHeading));
+      if(pathname.includes('event')||pathname.includes('rendezvenyfotozas')){
+        expect(galleryGeometry.caption).toBe(1);
+        if(width>=1024)expect(galleryGeometry.gridWidth).toBeGreaterThan(galleryGeometry.titleWidth);
+      }
+      const observations=[];
+      for(const n of [0,4]){
+        const row=decisions.nth(n);
+        await row.locator('summary').press('Enter');
+        await expect(row).toHaveJSProperty('open',true);
+        observations.push(await row.locator('.service-decision__body').evaluate(body=>{
+          const visible=el=>!!el.getClientRects().length;
+          const rail=body.getBoundingClientRect().left;
+          const parts=[...body.querySelectorAll('.cards > .card,.card-grid > .card,.service-process-grid > .step')].filter(visible);
+          const titleBody=[...body.querySelectorAll(':is(h2,h3) + p')].filter(visible);
+          const glyph=el=>{
+            const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+            for(let n;n=w.nextNode();){
+              const j=n.data.search(/\S/);
+              if(j<0)continue;
+              const r=new Range();
+              r.setStart(n,j);r.setEnd(n,j+1);
+              return r.getBoundingClientRect().left;
+            }
+            return null;
+          };
+          const pairs=titleBody.map(p=>{
+            const title=p.previousElementSibling;
+            const style=getComputedStyle(title), mark=getComputedStyle(title,'::before');
+            const left=title.getBoundingClientRect().left+parseFloat(style.paddingLeft)+parseFloat(style.borderLeftWidth)+parseFloat(mark.marginLeft);
+            return {title:glyph(title),copy:glyph(p),mark:left,inFlow:mark.position==='static'&&mark.display==='block'&&parseFloat(mark.blockSize)===1,rail};
+          });
+          return {pairs,parts:parts.map(el=>{const style=getComputedStyle(el);return [style.backgroundImage,parseFloat(style.paddingInlineStart)];})};
+        }));
+        await row.locator('summary').press('Space');
+        await expect(row).toHaveJSProperty('open',false);
+      }
+      const pairs=observations.flatMap(x=>x.pairs);
+      expect(pairs.length).toBeGreaterThan(0);
+      for(const x of pairs.filter(pair=>pair.title!==null&&pair.copy!==null)){
+        expect(Math.abs(x.title-x.copy),JSON.stringify(x)).toBeLessThanOrEqual(1);
+        expect(x.inFlow,JSON.stringify(x)).toBe(true);
+        expect(Math.abs(x.mark-x.copy),JSON.stringify(x)).toBeLessThanOrEqual(1);
+      }
+      for(const [paint,inset] of observations.flatMap(x=>x.parts)){
+        // Flat prose must be plain; truly padded inset cards may own an 8px edge.
+        if(inset<8)expect(paint).toBe('none');
+      }
+    });
+  }
+
+  test(`home and references keep the motif away from text: ${home} @ ${width}`,async({page})=>{
+    await page.setViewportSize({width,height:900});
+    await page.goto(home,{waitUntil:'domcontentloaded'});
+    const homePaint=await page.locator('#services .cards > .card').first().evaluate(el=>{
+      const s=getComputedStyle(el);
+      return {layers:s.backgroundSize.split(',').map(x=>parseFloat(x)),pad:parseFloat(s.paddingInlineEnd),
+        pictureWidth:el.querySelector('img')?.getBoundingClientRect().width || 0};
+    });
+    expect(homePaint.layers.slice(0,2)).toEqual([8,8]);
+    expect(homePaint.pad).toBeGreaterThan(homePaint.layers[0]);
+    expect(homePaint.pictureWidth).toBeGreaterThan(100);
+    const railHeadings=page.locator('[data-homepage-archive-bridge] .section-head h2, [data-homepage-archive-bridge] .archive-card h3, #editorial-publication .section-head h2');
+    expect(await railHeadings.count()).toBeGreaterThanOrEqual(4);
+    for(const heading of await railHeadings.all()){
+      const nearCopy=heading.locator('xpath=following-sibling::p[1]');
+      const mark=await heading.evaluate(ruleForHeading);
+      checkRule(mark);
+      if(await nearCopy.count()){
+        expect(Math.abs((await nearCopy.evaluate(el=>el.getBoundingClientRect().left))-mark.x)).toBeLessThanOrEqual(1);
+      }
+    }
+    const learn=page.locator('#editorial-publication .section-head h2');
+    const learnCopy=page.locator('#editorial-publication .prose p').first();
+    expect(Math.abs((await learn.evaluate(ruleForHeading)).x-(await learnCopy.evaluate(el=>el.getBoundingClientRect().left)))).toBeLessThanOrEqual(1);
+    const serviceCards=page.locator('#services .cards').first();
+    const gridRule=await serviceCards.evaluate(el=>({border:getComputedStyle(el).borderTopWidth,before:getComputedStyle(el,'::before').content}));
+    expect(gridRule.border).toBe('0px');
+    expect(['none','normal']).toContain(gridRule.before);
+    await page.goto(reference,{waitUntil:'domcontentloaded'});
+    const archive=await page.evaluate(()=>{
+      const hero=document.querySelector('.event-reference-site-hero');
+      const heading=hero.querySelector('h1'), p=hero.querySelector('.lead');
+      const card=document.querySelector('.reference-work-list .reference-card');
+      const title=card.querySelector('.reference-card-title'), copy=card.querySelector('.reference-card-summary');
+      return {offset:heading.getBoundingClientRect().left-p.getBoundingClientRect().left,
+        rail:getComputedStyle(hero).backgroundSize.split(',').slice(0,2).map(x=>parseFloat(x)),
+        cardOffset:copy?title.getBoundingClientRect().left-copy.getBoundingClientRect().left:0,
+        overflow:document.documentElement.scrollWidth-innerWidth};
+    });
+    expect(Math.abs(archive.offset)).toBeLessThanOrEqual(1);
+    expect(Math.abs(archive.cardOffset)).toBeLessThanOrEqual(1);
+    checkRule(await page.locator('.event-reference-site-hero h1').evaluate(ruleForHeading));
+    checkRule(await page.locator('.reference-work-list .reference-card-title').first().evaluate(ruleForHeading));
+    expect(archive.rail.every(n=>n>=10&&n<=22.1)).toBe(true);
+    expect(archive.overflow).toBeLessThanOrEqual(1);
+  });
+}
+
+const compactWideMenus=[{width:1024,height:650},{width:1180,height:700},{width:1280,height:640},{width:1440,height:700},{width:1440,height:768}];
+for(const [home] of editions)for(const viewport of compactWideMenus){
+  test(`wide menu separates its groups, not its individual links: ${home} @ ${viewport.width}×${viewport.height}`,async({page})=>{
+    await page.setViewportSize(viewport);
+    await page.goto(home,{waitUntil:'domcontentloaded'});
+    await page.locator('.site-header .menu-btn').click();
+    const menu=page.locator('#bn-mega-menu');
+    await expect(menu.locator('details[open]')).toHaveCount(6);
+    await expect(menu.locator('.bn-mega-item > a:visible')).toHaveCount(22);
+    const read=await menu.evaluate(el=>{
+      const columns=[...el.querySelectorAll('.bn-mega-column')];
+      const rect=x=>x.getBoundingClientRect();
+      const bounds=rect(el);
+      return {
+        columns:columns.slice(0,-1).map((col,i)=>rect(columns[i+1]).left-rect(col).right),
+        groups:columns.filter(col=>col.children.length===2).map(col=>rect(col.children[1]).top-rect(col.children[0]).bottom),
+        itemGap:parseFloat(getComputedStyle(el.querySelector('.bn-mega-submenu')).rowGap),
+        allFit:[...el.querySelectorAll('summary,.bn-mega-item > a')].every(c=>rect(c).height>=44&&rect(c).bottom<=bounds.bottom),
+        overflow:el.scrollHeight-el.clientHeight
+      };
+    });
+    expect(read.columns).toHaveLength(3);
+    expect(read.groups).toHaveLength(2);
+    expect(read.columns.every(x=>x>=28&&x<=56.1)).toBe(true);
+    expect(read.groups.every(x=>x>=22&&x<=38.1)).toBe(true);
+    expect(read.itemGap).toBe(0);
+    expect(read.allFit).toBe(true);
+    expect(read.overflow).toBe(0);
+  });
+}
+
+for(const [home] of editions)for(const viewport of [{width:390,height:844},{width:844,height:390}]){
+  test(`narrow menu keeps its own scrollbar and one disclosure: ${home} @ ${viewport.width}×${viewport.height}`,async({page})=>{
+    await page.setViewportSize(viewport);
+    await page.goto(home,{waitUntil:'domcontentloaded'});
+    const trigger=page.locator('.site-header .menu-btn'), menu=page.locator('#bn-mega-menu');
+    await trigger.click();
+    await expect(menu.locator('details[open]')).toHaveCount(0);
+    const dimensions=()=>menu.evaluate(el=>({x:el.scrollWidth-el.clientWidth,y:el.scrollHeight-el.clientHeight,
+      position:el.scrollTop, scrollbar:getComputedStyle(el).overflowY,
+      rowsFit:[...el.querySelectorAll('summary')].every(row=>row.getBoundingClientRect().bottom<=el.getBoundingClientRect().bottom),
+      layout:getComputedStyle(el.querySelector('.bn-mega-stack')).gridTemplateColumns.split(' ').length}));
+    const initial=await dimensions();
+    expect(initial).toMatchObject({x:0,position:0,scrollbar:'auto',layout:1,rowsFit:true});
+    // The existing decorative seal can add up to 12px on very short landscape
+    // screens. All six controls still fit there; normal-height phones have no scroll.
+    if(viewport.height>=800)expect(initial.y).toBe(0);
+    else expect(initial.y).toBeLessThanOrEqual(12);
+    await menu.locator('[data-menu-group="services"] summary').press('Enter');
+    await expect(menu.locator('details[open]')).toHaveCount(1);
+    await menu.locator('[data-menu-group="contact"] summary').press('Enter');
+    await expect(menu.locator('details[open]')).toHaveCount(1);
+    const phone=menu.locator('a[data-menu-contact-role="phone"]');
+    await phone.focus();
+    await expect(phone).toBeInViewport();
+    expect((await dimensions()).x).toBe(0);
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await expect(menu.locator('details[open]')).toHaveCount(0);
+    expect(await dimensions()).toEqual(initial);
+  });
+}

@@ -224,17 +224,34 @@ for(const heading of document.querySelectorAll('main h1,main .section-head h2,ma
   const css=getComputedStyle(heading), rootSize=parseFloat(getComputedStyle(document.documentElement).fontSize);
   const hero=heading.closest('[data-bn-hero-edition]');
   const heroTitle=!!hero&&heading.matches('h1');
-  const quietLead=!!hero&&heading.matches('.lead,.lede');
   const size=heroTitle
     ?Math.min(2.7*rootSize,Math.max(1.7*rootSize,1.42*rootSize+innerWidth*.0115))
     :(title?1:1.0625)*rootSize;
   const weight=Number(css.fontWeight);
   const marker=getComputedStyle(heading,'::before');
   const contentInset=parseFloat(css.paddingInlineStart)+parseFloat(css.borderInlineStartWidth);
-  const correctRule=heroTitle
-    ?marker.position==='static'&&Math.abs(parseFloat(marker.inlineSize)-2.5*rootSize)<.5&&parseFloat(marker.blockSize)===1
-    :quietLead?marker.content==='none'
-    :marker.position==='absolute' && parseFloat(marker.insetInlineStart)<0 && parseFloat(marker.inlineSize)>=1;
+  const ornamentAbsent=marker.content==='none'||marker.content==='normal';
+  const overline=marker.position==='static'&&marker.display==='block'&&
+    Math.abs(parseFloat(marker.marginInlineStart))<=.5&&parseFloat(marker.blockSize)===1;
+  const centered=!!heading.closest('.cta-band,.statement,.editorial-statement,.text-center');
+  const expectedRule=title&&!centered;
+  let glyphStart=null;
+  if(expectedRule){
+    const walk=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
+    while(walk.nextNode()){
+      const node=walk.currentNode, i=node.data.search(/\S/);
+      if(i<0)continue;
+      const r=new Range();
+      r.setStart(node,i);r.setEnd(node,i+1);
+      const glyph=r.getBoundingClientRect();
+      if(glyph.width&&glyph.height){glyphStart=glyph.left;break;}
+    }
+  }
+  const ruleStart=heading.getBoundingClientRect().left+contentInset+parseFloat(marker.marginInlineStart);
+  const correctRule=expectedRule
+    ?overline&&Math.abs(parseFloat(marker.inlineSize)-(heroTitle?2.5:1.55)*rootSize)<.5&&
+      (glyphStart===null||Math.abs(ruleStart-glyphStart)<=1)
+    :ornamentAbsent;
   if(Math.abs(parseFloat(css.fontSize)-size)>.5 || (title?weight<650:weight>500) || contentInset>.5 || !correctRule)
     badOverlap.push(`${tag(heading)}: typography, aligned text or the editorial marker failed`);
   if(heroTitle && hero.matches('.quote-hero') && css.webkitTextFillColor!=='rgb(244, 246, 251)')
