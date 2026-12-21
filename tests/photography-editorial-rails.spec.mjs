@@ -177,34 +177,80 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
   });
 }
 
-const compactWideMenus=[{width:1024,height:650},{width:1180,height:700},{width:1280,height:640},{width:1440,height:700},{width:1440,height:768}];
-for(const [home] of editions)for(const viewport of compactWideMenus){
-  test(`wide menu separates its groups, not its individual links: ${home} @ ${viewport.width}×${viewport.height}`,async({page})=>{
+const compactWideMenus=[{width:1024,height:650},{width:1180,height:700},{width:1280,height:640},{width:1440,height:700}];
+const roomyWideMenus=[{width:1024,height:768},{width:1280,height:720},{width:1440,height:768},{width:1440,height:900},{width:1920,height:1080}];
+for(const [home] of editions) for(const [viewport,roomy] of [
+  ...compactWideMenus.map(size=>[size,false]),
+  ...roomyWideMenus.map(size=>[size,true])
+]){
+  test(`wide menu has distinct, fully visible groups: ${home} @ ${viewport.width}×${viewport.height}`,async({page})=>{
     await page.setViewportSize(viewport);
     await page.goto(home,{waitUntil:'domcontentloaded'});
     await page.locator('.site-header .menu-btn').click();
     const menu=page.locator('#bn-mega-menu');
     await expect(menu.locator('details[open]')).toHaveCount(6);
     await expect(menu.locator('.bn-mega-item > a:visible')).toHaveCount(22);
+    await page.evaluate(()=>document.fonts.ready);
     const read=await menu.evaluate(el=>{
       const columns=[...el.querySelectorAll('.bn-mega-column')];
       const rect=x=>x.getBoundingClientRect();
       const bounds=rect(el);
+      const primary=columns.map(col=>rect(col.firstElementChild.querySelector('summary')));
+      const secondary=columns.filter(col=>col.children.length===2);
       return {
-        columns:columns.slice(0,-1).map((col,i)=>rect(columns[i+1]).left-rect(col).right),
-        groups:columns.filter(col=>col.children.length===2).map(col=>rect(col.children[1]).top-rect(col.children[0]).bottom),
+        navigationWidth:rect(el.querySelector('.bn-mega-stack')).width,
+        columnGaps:columns.slice(0,-1).map((col,i)=>rect(columns[i+1]).left-rect(col).right),
+        groupGaps:secondary.map(col=>rect(col.children[1]).top-rect(col.children[0]).bottom),
+        firstRow:primary.map(row=>[row.top,row.bottom]),
+        secondRow:secondary.map(col=>rect(col.children[1]).top),
         itemGap:parseFloat(getComputedStyle(el.querySelector('.bn-mega-submenu')).rowGap),
-        allFit:[...el.querySelectorAll('summary,.bn-mega-item > a')].every(c=>rect(c).height>=44&&rect(c).bottom<=bounds.bottom),
-        overflow:el.scrollHeight-el.clientHeight
+        allFit:[...el.querySelectorAll('summary,.bn-mega-item > a,.bn-mega-desc')].every(c=>{
+          const box=rect(c);
+          return (c.matches('.bn-mega-desc') || box.height>=44)
+            && box.top>=bounds.top && box.bottom<=bounds.bottom
+            && box.left>=bounds.left && box.right<=bounds.right;
+        }),
+        overflow:[el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]
       };
     });
-    expect(read.columns).toHaveLength(3);
-    expect(read.groups).toHaveLength(2);
-    expect(read.columns.every(x=>x>=28&&x<=56.1)).toBe(true);
-    expect(read.groups.every(x=>x>=22&&x<=38.1)).toBe(true);
-    expect(read.itemGap).toBe(0);
+    expect(read.columnGaps).toHaveLength(3);
+    expect(read.groupGaps).toHaveLength(2);
+    expect(read.columnGaps.every(x=>x>=28&&x<=64.1)).toBe(true);
+    expect(read.groupGaps.every(x=>x>=(roomy?30:22))).toBe(true);
+    expect(read.itemGap).toBe(roomy?2:0);
     expect(read.allFit).toBe(true);
-    expect(read.overflow).toBe(0);
+    expect(read.overflow).toEqual([0,0]);
+    if(roomy){
+      expect(read.firstRow.every(([top,bottom])=>Math.abs(top-read.firstRow[0][0])<1&&Math.abs(bottom-read.firstRow[0][1])<1)).toBe(true);
+      expect(Math.abs(read.secondRow[0]-read.secondRow[1])).toBeLessThan(1);
+      expect(read.navigationWidth).toBeGreaterThan(viewport.width>=1920?1400:viewport.width*.94);
+    }
+  });
+}
+
+for(const [home] of editions){
+  test(`short desktop menu can reach the last contact link by keyboard: ${home}`,async({page})=>{
+    await page.setViewportSize({width:1024,height:420});
+    await page.goto(home,{waitUntil:'domcontentloaded'});
+    const trigger=page.locator('.site-header .menu-btn');
+    const menu=page.locator('#bn-mega-menu');
+    await trigger.press('Enter');
+    await expect(menu.locator('details[open]')).toHaveCount(6);
+    await expect(menu.locator('.bn-mega-item > a:visible')).toHaveCount(22);
+    const phone=menu.locator('a[data-menu-contact-role="phone"]');
+    await expect(phone).not.toBeInViewport();
+    await expect(menu.locator('[data-menu-group="services"] summary')).toBeFocused();
+    for(let i=0;i<27&&!(await phone.evaluate(el=>document.activeElement===el));i++){
+      await page.keyboard.press('Tab');
+    }
+    await expect(phone).toBeFocused();
+    await expect(phone).toBeInViewport();
+    const scroll=await menu.evaluate(el=>[el.scrollTop,el.scrollWidth-el.clientWidth]);
+    expect(scroll[0]).toBeGreaterThan(0);
+    expect(scroll[1]).toBe(0);
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await expect(menu).toBeHidden();
   });
 }
 

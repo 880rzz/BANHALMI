@@ -78,7 +78,7 @@ must(menuAuthority.visualTile===false&&menuAuthority.sloganTile===false,'mega me
 must(menuAuthority.decorativeSectionArrows===false,'non-functional section arrows must remain disabled');
 must(menuAuthority.mobileTextOnly===true,'mobile mega menu must remain text-first');
 must(!boot.includes('mega-menu-harmony-v31.css'),'separate menu harmony stylesheet loader returned');
-must(menuHarmony.includes('grid-template-columns:minmax(0,1fr)') && menuHarmony.includes('grid-template-columns:repeat(4,minmax(0,1fr))'),'one narrow and four wide navigation columns must share the same stylesheet');
+must(menuHarmony.includes('grid-template-columns:minmax(0,1fr)') && /\.bn-mega-stack\s*\{\s*grid-template-columns:(?:repeat\(4,minmax\(0,1fr\)\)|minmax\(0,[\d.]+fr\)(?:\s+minmax\(0,[\d.]+fr\)){3})\s*;/.test(menuHarmony),'one narrow and four wide navigation columns must share the same stylesheet');
 must(menuHarmony.includes('inset:var(--header-h,72px) 0 0 0'),'navigation must begin below the header on every viewport');
 must(menuHarmony.includes('.bn-mega-group:not([open]) .bn-mega-submenu{display:none}') && menuHarmony.includes('overflow-y:auto'),'collapsed groups are hidden and expanded content remains scrollable');
 must(menuAuthority.decorativeSealOnlyWhenCollapsed===true&&menuHarmony.includes(':has(.bn-mega-group[open]) .bn-mega-seal{display:none;}'),'decorative seal must leave space whenever a group opens');
