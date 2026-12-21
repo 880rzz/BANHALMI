@@ -699,6 +699,13 @@ function applyTransferredSources(model,r,i) {
  if(!t)return;
  const title=t.title?.[i];
  if(title)model.title=escape(title);
+ if(t.publicationPublisher&&t.publicationSource)
+  model.publication=referencePublicationLine(t.publicationPublisher,t.publicationSource,i);
+ if(t.venue?.[i]&&t.eventDate){
+  const dated='<p class="event-reference-meta">'+escape(labels[i].eventDate)+': <time datetime="'+escape(t.eventDate)+'">'+escape(localeDate(t.eventDate,languages[i]))+'</time>'+
+   (t.schedule?' · '+escape(t.schedule):'')+' · '+escape(t.venue[i])+'</p>';
+  model.meta=[model.meta||''].flat(Infinity).join('').replace(/<p class="event-reference-meta">[\s\S]*?<\/p>/,dated);
+ }
  if(t.cover&&!model.media?.toString().trim()){
   const exact=albumCoverMarkup(t.cover,i,title||r.title);
   // A published photograph remains independent of the contemporaneous album picture.
@@ -711,7 +718,7 @@ function applyTransferredSources(model,r,i) {
  if(t.sourceExcerpt){
   const m=t.sourceExcerpt, caption=m.caption?.[i]||['Flickr album title, text-only screenshot','Flickr-Albumtitel, reiner Textausschnitt','A Flickr-album címe, szöveges képernyőrészlet'][i];
   const photo=m.creditLabel?.[i]||['Photographer credited in the album','Fotocredit im Originalalbum','Az album feltüntetett fotósa'][i];
-  model.media='<figure class="event-reference-story-figure" data-source-text-excerpt><img src="'+escape(m.path)+'" width="'+m.width+'" height="'+m.height+'" loading="lazy" decoding="async" alt="'+escape(caption+': '+m.title[i])+'"><figcaption>'+externalMedia(m.source,caption)+' · '+escape(photo+': '+m.albumCredit)+'</figcaption></figure>';
+  model.media='<figure class="event-reference-story-figure" data-source-text-excerpt><img src="'+escape(m.path)+'" width="'+m.width+'" height="'+m.height+'" loading="lazy" decoding="async" alt="'+escape(caption+': '+m.title[i])+'"><figcaption>'+externalMedia(m.source,caption)+(m.albumCredit?' · '+escape(photo+': '+m.albumCredit):'')+'</figcaption></figure>';
   model.variant='illustrated';
  }
  if(t.story){
