@@ -21,6 +21,8 @@ for (const positive of [
   '/assets/img/brand/gallery/brand-gallery-01-800w.webp',
   '/assets/img/fine-art/archive-extended/banhalmi-art-archive-02-times-square-night-480w.webp',
   '/assets/img/fine-art/archive-extended/banhalmi-art-archive-19-monochrome-intimate-portrait.webp',
+  '/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-08-vertical-balanced-480w.webp',
+  '/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-08-vertical-balanced-800w.webp',
   '/assets/img/fine-art/age-preview/banhalmi-art-archive-19-monochrome-intimate-portrait-18-preview.webp',
   '/assets/img/fine-art/age-preview/banhalmi-art-archive-19-monochrome-intimate-portrait-18-preview-480w.webp',
   '/assets/img/fine-art/age-preview/banhalmi-art-archive-19-monochrome-intimate-portrait-18-preview-800w.webp',

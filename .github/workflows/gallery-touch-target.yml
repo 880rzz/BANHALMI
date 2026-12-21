@@ -8,6 +8,7 @@ on:
       - 'de-at/fine-art/index.html'
       - 'hu/muveszi-fotografia/index.html'
       - 'tools/audit-browser-layout.mjs'
+      - 'tests/fine-art-private-journey.spec.mjs'
       - '.github/workflows/gallery-touch-target.yml'
 permissions:
   contents: read
@@ -30,3 +31,5 @@ jobs:
         env:
           AUDIT_PATHS: /fine-art/,/de-at/fine-art/,/hu/muveszi-fotografia/
         run: node tools/audit-browser-layout.mjs
+      - name: Verify the localized public-only gallery and lightbox requests
+        run: npx playwright test tests/fine-art-private-journey.spec.mjs

@@ -1,60 +1,61 @@
 import { test, expect } from '@playwright/test';
 
-const routes=[
-  "/fine-art/",
-  "/hu/muveszi-fotografia/",
-  "/de-at/fine-art/"
-];
-for(const route of routes){
-  test(route+' keeps the private Fine Art journey focused and complete',async({page})=>{
+const routes=['/fine-art/','/hu/muveszi-fotografia/','/de-at/fine-art/'];
+
+for(const route of routes)for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
+  test(`${route} only serves the public Fine Art gallery at ${viewport.width}px`,async({page})=>{
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({reducedMotion:'reduce'});
     await page.addInitScript(()=>{
       const now=Date.now();
       localStorage.setItem('banhalmi_consent_v3',JSON.stringify({choice:'essential',version:'3.0',savedAt:now,expiresAt:now+180*24*60*60*1000}));
     });
-    await page.goto(route);
-    const hero=page.locator('[data-fine-art-private-journey="stage23"]');
-    await expect(hero).toHaveCount(1);
-    await expect(page.locator('.hero.service-hero [data-fine-art-resource]')).toHaveCount(0);
-    await expect(page.locator('#archive-references [data-fine-art-resource]')).toHaveCount(2);
-    await hero.locator('a[href="#fine-art-selected-work"]').click({force:true});
+    const requested=new Set();
+    page.on('request',request=>{
+      const path=new URL(request.url()).pathname;
+      if(/^\/assets\/img\/fine-art\/(?:archive-extended|service-gallery|age-preview)\//.test(path))requested.add(path);
+    });
+    await page.route('**/*',request=>{
+      const url=new URL(request.request().url());
+      return url.hostname==='127.0.0.1'?request.continue():request.abort();
+    });
+    await page.goto(route,{waitUntil:'domcontentloaded'});
+    await page.locator('[data-service-approach] a[href="#fine-art-selected-work"]').click();
     await expect(page).toHaveURL(/#fine-art-selected-work$/);
-    await expect(page.locator('#fine-art-selected-work')).toBeVisible();
-    await page.goto(route);
-    await page.locator('[data-fine-art-private-journey="stage23"] a[href="#private-conversation"]').click({force:true});
-    await expect(page).toHaveURL(/#private-conversation$/);
-    await expect(page.locator('#private-conversation')).toBeVisible();
-    await page.goto(route);
+    const gallery=page.locator('#fine-art-selected-work');
+    await expect(gallery).toBeVisible();
+    await expect(page.locator('#private-conversation,#personal-fine-art,#archive-references')).toHaveCount(3);
+    const quote=page.locator('a[data-service-custom-quote]').last();
+    const conversion=new URL(await quote.getAttribute('href'),page.url());
+    expect(conversion.searchParams.get('art_type')).toBe('performer');
+    expect(conversion.hash).toBe('#quote-calculator');
+    const buttons=gallery.locator('[data-universal-gallery-scope="public-art"] button[data-lightbox-src]');
+    await expect(buttons).toHaveCount(27);
+    const roster=await buttons.evaluateAll(items=>items.map(b=>b.getAttribute('data-lightbox-src')));
+    const responsive=await buttons.evaluateAll(items=>items.flatMap(b=>
+      [...b.querySelectorAll('img[srcset],source[srcset]')].flatMap(element=>
+        element.getAttribute('srcset').split(',').map(value=>value.trim().split(/\s+/)[0])
+      )
+    ));
+    const expectedRequests=new Set([...roster,...responsive]);
+    await expect(page.locator('#adult-artistic-work,[data-age-restricted],[data-universal-gallery-scope="adult-art"]')).toHaveCount(0);
 
-    const legacyDrawer=page.locator('details[data-fine-art-archive="stage23"]');
-    const continuous=page.locator('[data-fine-art-archive="stage79"]');
-    const drawerCount=await legacyDrawer.count();
-    const continuousCount=await continuous.count();
-    expect(drawerCount+continuousCount).toBe(1);
-
-    const extendedCount=await page.locator('[data-archive-extended]').count();
-    expect(extendedCount).toBeGreaterThan(0);
-    const archiveRoot=continuousCount?continuous:legacyDrawer;
-    await expect(archiveRoot.locator('[data-archive-extended]')).toHaveCount(extendedCount);
-
-    if(continuousCount){
-      await expect(page.locator('.fine-art-archive-summary-copy,.fine-art-archive-action,.fine-art-archive-toggle')).toHaveCount(0);
-      await expect(page.getByText(/Extended artistic archive|Bővített művészeti archívum|Erweitertes Kunstarchiv/i)).toHaveCount(0);
-    }else{
-      await expect(legacyDrawer).not.toHaveAttribute('open','');
+    const lightbox=page.locator('[data-universal-lightbox]');
+    const shown=lightbox.locator('img');
+    await buttons.first().click();
+    await expect(lightbox).toHaveAttribute('aria-hidden','false');
+    await expect(shown).toHaveAttribute('src',roster[0]);
+    await page.keyboard.press('ArrowLeft');
+    await expect(shown).toHaveAttribute('src',roster.at(-1));
+    for(const src of roster){
+      await page.keyboard.press('ArrowRight');
+      await expect(shown).toHaveAttribute('src',src);
     }
-
-    const restrictedCount=await page.locator('figure[data-age-restricted="true"]').count();
-    expect(restrictedCount).toBeGreaterThan(0);
-    await expect(page.locator('figure[data-age-restricted="true"] img.age-restricted-preview')).toHaveCount(restrictedCount);
-    const coreButton=page.locator('#fine-art-selected-work > .wrap > .collage-gallery > figure:not([data-age-restricted]) button[data-lightbox-src]').first();
-    await coreButton.click({force:true});
-    await expect(page.locator('[data-universal-lightbox]')).toHaveClass(/open/);
-    await page.locator('.universal-lightbox-close').click({force:true});
-    if(!continuousCount)await legacyDrawer.locator('summary').click({force:true});
-    if(!continuousCount)await expect(legacyDrawer).toHaveAttribute('open','');
-    const archiveButton=archiveRoot.locator('figure:not([data-age-restricted]) button[data-lightbox-src]').first();
-    await archiveButton.click({force:true});
-    await expect(page.locator('[data-universal-lightbox]')).toHaveClass(/open/);
-    await expect(page.locator('[data-universal-lightbox]')).toHaveAttribute('aria-hidden','false');
+    await expect(page.locator('.age-verification-dialog')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(lightbox).toHaveAttribute('aria-hidden','true');
+    await expect(buttons.first()).toBeFocused();
+    expect([...requested].filter(path=>!expectedRequests.has(path))).toEqual([]);
+    await expect.poll(()=>roster.filter(path=>!requested.has(path))).toEqual([]);
   });
 }
