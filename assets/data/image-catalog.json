@@ -7,7 +7,7 @@
   "creator": {
     "@id": "https://www.banhalmi.art/#about"
   },
-  "dateModified": "2026-12-15",
+  "dateModified": "2026-12-21",
   "dataFeedElement": [
     {
       "@type": "DataFeedItem",
@@ -6958,6 +6958,754 @@
             "addressCountry": "AT"
           }
         }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-beach-dance.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-beach-dance.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-beach-dance.webp",
+        "description": "Dancer in black beside driftwood on a beach",
+        "caption": "Dancer in black beside driftwood on a beach",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "dance",
+          "performance portrait"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1536,
+        "height": 1026
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-black-dress-stone-window.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-black-dress-stone-window.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-black-dress-stone-window.webp",
+        "description": "Woman in a long black dress framed by a stone window",
+        "caption": "Woman in a long black dress framed by a stone window",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "fashion portrait",
+          "editorial photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-waterfront-dance.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-waterfront-dance.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-waterfront-dance.webp",
+        "description": "Dancer lifting one leg high above a waterfront railing against a city skyline",
+        "caption": "Dancer lifting one leg high above a waterfront railing against a city skyline",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "dance",
+          "performance portrait"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-fence-fashion-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-fence-fashion-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-fence-fashion-portrait.webp",
+        "description": "Fashion portrait in a red roll-neck and black jacket at a wire fence",
+        "caption": "Fashion portrait in a red roll-neck and black jacket at a wire fence",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "fashion portrait",
+          "editorial photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-tree-side-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-tree-side-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-tree-side-portrait.webp",
+        "description": "Outdoor portrait of a woman beside a tree",
+        "caption": "Outdoor portrait of a woman beside a tree",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 2048,
+        "height": 1365
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-low-key-eyewear-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-low-key-eyewear-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-low-key-eyewear-portrait.webp",
+        "description": "Low-key portrait of a woman wearing glasses, with a hand near her chin",
+        "caption": "Low-key portrait of a woman wearing glasses, with a hand near her chin",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1365,
+        "height": 2048
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-flat-cap-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-flat-cap-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-flat-cap-portrait.webp",
+        "description": "Portrait of a bearded man touching the brim of a light flat cap",
+        "caption": "Portrait of a bearded man touching the brim of a light flat cap",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 2048,
+        "height": 1365
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-seated-eyewear-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-seated-eyewear-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-seated-eyewear-portrait.webp",
+        "description": "Outdoor urban portrait of a seated man wearing glasses",
+        "caption": "Outdoor urban portrait of a seated man wearing glasses",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 2048,
+        "height": 1365
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-branches-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-branches-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-branches-portrait.webp",
+        "description": "Black-and-white portrait of a woman framed by tree branches",
+        "caption": "Black-and-white portrait of a woman framed by tree branches",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-knit-hat-and-cup-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-knit-hat-and-cup-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-knit-hat-and-cup-portrait.webp",
+        "description": "Black-and-white portrait of a woman in a knit hat holding a cup",
+        "caption": "Black-and-white portrait of a woman in a knit hat holding a cup",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1335,
+        "height": 1536
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-straw-hat-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-straw-hat-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-straw-hat-portrait.webp",
+        "description": "Outdoor portrait of a woman in a straw hat",
+        "caption": "Outdoor portrait of a woman in a straw hat",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1125,
+        "height": 750
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-colourful-night-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-colourful-night-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-colourful-night-portrait.webp",
+        "description": "Night portrait of a woman raising both arms amid bright pink and gold lights",
+        "caption": "Night portrait of a woman raising both arms amid bright pink and gold lights",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-closed-eyes-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-closed-eyes-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-closed-eyes-portrait.webp",
+        "description": "Black-and-white close-up portrait with closed eyes",
+        "caption": "Black-and-white close-up portrait with closed eyes",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 745,
+        "height": 559
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-open-hoodie-studio-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-open-hoodie-studio-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-open-hoodie-studio-portrait.webp",
+        "description": "Black-and-white studio portrait of a man in an open hoodie and jeans",
+        "caption": "Black-and-white studio portrait of a man in an open hoodie and jeans",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-fractured-reflection-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-fractured-reflection-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-fractured-reflection-portrait.webp",
+        "description": "Black-and-white portrait of a face framed by fractured reflections",
+        "caption": "Black-and-white portrait of a face framed by fractured reflections",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-warm-sunglasses-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-warm-sunglasses-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-warm-sunglasses-portrait.webp",
+        "description": "Portrait in sunglasses in warm directional light",
+        "caption": "Portrait in sunglasses in warm directional light",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-violet-eyewear-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-violet-eyewear-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-violet-eyewear-portrait.webp",
+        "description": "Portrait of a person in glasses under violet light",
+        "caption": "Portrait of a person in glasses under violet light",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1536,
+        "height": 1536
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-table-violin-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-table-violin-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-table-violin-portrait.webp",
+        "description": "Portrait of a person seated at a table with a violin",
+        "caption": "Portrait of a person seated at a table with a violin",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-curve-of-light-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-curve-of-light-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-curve-of-light-portrait.webp",
+        "description": "Black-and-white portrait with a narrow curve of light",
+        "caption": "Black-and-white portrait with a narrow curve of light",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-backlit-profile-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-backlit-profile-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-backlit-profile-portrait.webp",
+        "description": "Profile portrait in soft backlight",
+        "caption": "Profile portrait in soft backlight",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-red-umbrella-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-red-umbrella-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-red-umbrella-portrait.webp",
+        "description": "Portrait of a person wearing glasses beneath a red umbrella",
+        "caption": "Portrait of a person wearing glasses beneath a red umbrella",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-pink-haired-street-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-pink-haired-street-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-pink-haired-street-portrait.webp",
+        "description": "Street portrait of a person with pink hair and a black outfit against blurred evening lights",
+        "caption": "Street portrait of a person with pink hair and a black outfit against blurred evening lights",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1024,
+        "height": 1536
       }
     }
   ]
