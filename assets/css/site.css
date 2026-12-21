@@ -6044,7 +6044,7 @@ html body .site-footer .banhalmi-ecosystem a+a::before{
     grid-auto-flow:row;
     grid-auto-rows:auto;
     column-gap:0;
-    row-gap:6px;
+    row-gap:0;
     inline-size:100%;
     max-inline-size:100%;
     min-inline-size:0;
@@ -6062,11 +6062,11 @@ html body .site-footer .banhalmi-ecosystem a+a::before{
     min-inline-size:0;
     justify-self:stretch;
   }
-  html body .site-footer .footer-brand-col{margin-block-end:6px;}
+  html body .site-footer .footer-brand-col{margin-block-end:12px;}
   html body .site-footer .brand{margin-block-end:10px;}
   html body .site-footer .footer-wko-profile{margin-block-start:10px;}
   html body .site-footer .footer-grid>div:has(.footer-contact-list),
-  html body .site-footer .footer-grid>div:has(.footer-legal-list){margin-block-start:16px;}
+  html body .site-footer .footer-grid>div:has(.footer-legal-list){margin-block-start:22px;}
   html body .site-footer .footer-entity{
     inline-size:100%;
     max-inline-size:none;
@@ -6075,7 +6075,37 @@ html body .site-footer .banhalmi-ecosystem a+a::before{
     word-break:normal;
     hyphens:none;
   }
-  html body .site-footer .footer-accordion>summary{inline-size:100%;min-block-size:44px;}
+  /* Mobile footer disclosures use a single 48px headline row, mirroring
+     the service decisions without changing the open desktop columns. */
+  html body .site-footer .footer-grid > details:is(.footer-accordion,.footer-accordion[data-memberships-footer]){
+    margin:0;
+    padding:0;
+    border:0;
+    border-block-start:1px solid #6f6147;
+  }
+  html body .site-footer .footer-grid > details.footer-accordion > summary{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 24px;
+    gap:10px;
+    align-items:center;
+    box-sizing:border-box;
+    inline-size:100%;
+    min-block-size:48px;
+    margin:0;
+    padding:8px 8px 8px 0;
+    line-height:1.35;
+    overflow-wrap:normal;
+    word-break:normal;
+    hyphens:none;
+  }
+  html body .site-footer .footer-grid > details.footer-accordion > summary::after{
+    justify-self:center;
+    margin:0;
+  }
+  html body .site-footer .footer-grid > details.footer-accordion > summary:focus-visible{
+    outline:2px solid currentColor;
+    outline-offset:-2px;
+  }
   html body .site-footer .footer-contact-list{
     grid-template-columns:minmax(0,1fr);
     inline-size:100%;

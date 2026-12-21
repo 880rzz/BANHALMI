@@ -256,3 +256,39 @@ for (const path of ['/about/', '/hu/eletmu/', '/de-at/werk/']) {
     await expect.poll(()=>requests.length).toBe(1);
   });
 }
+
+for(const route of ['/','/hu/','/de-at/'])for(const width of [320,390,720,721,1440]){
+  test(`even footer disclosure rows, keyboard and desktop preservation: ${route} at ${width}px`,async({page})=>{
+    await page.setViewportSize({width,height:900});
+    await page.goto(route,{waitUntil:'domcontentloaded'});
+    const disclosures=page.locator('.site-footer .footer-grid > details.footer-accordion');
+    await expect(disclosures).toHaveCount(5);
+    const summaries=disclosures.locator('summary');
+    await expect(summaries.first()).toHaveAttribute('aria-expanded',width<=720?'false':'true');
+    const rows=await disclosures.evaluateAll(list=>list.map(el=>{
+      const s=el.querySelector('summary'),box=el.getBoundingClientRect(),h=s.getBoundingClientRect(),marker=getComputedStyle(s,'::after');
+      return {y:box.y,block:box.height,heading:h.height,left:h.left,right:h.right,marker:marker.content,open:el.open};
+    }));
+    if(width<=720){
+      for(const [i,row] of rows.entries()){
+        expect(row).toMatchObject({heading:48,block:49,marker:'"+"',open:false});
+        expect(Math.abs(row.left-rows[0].left)).toBeLessThan(.25);
+        expect(Math.abs(row.right-rows[0].right)).toBeLessThan(.25);
+        if(i)expect(Math.abs(row.y-rows[i-1].y-49)).toBeLessThan(.25);
+      }
+      const last=summaries.last();
+      await last.focus();
+      await page.keyboard.press('Enter');
+      await expect(disclosures.last()).toHaveJSProperty('open',true);
+      await expect(last).toHaveAttribute('aria-expanded','true');
+      await expect(disclosures.last().locator('ul a').first()).toBeVisible();
+      await page.keyboard.press('Enter');
+      await expect(disclosures.last()).toHaveJSProperty('open',false);
+      await expect(last).toHaveAttribute('aria-expanded','false');
+    }else{
+      expect(rows.every(row=>row.heading===44&&row.open&&['none','normal','""'].includes(row.marker))).toBe(true);
+    }
+    await expect(page.locator('.site-footer .footer-contact-list')).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+  });
+}
