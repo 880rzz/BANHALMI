@@ -176,7 +176,7 @@ for (const file of ['event-photography/index.html', 'de-at/eventfotografie/index
   const hero = page.match(/<section\b[^>]*data-event-hero[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
   const gallery = page.match(/<section\b[^>]*data-service-gallery[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
   if (!hero.includes('id="event-film"') || !hero.includes('data-event-hero-showreel') ||
-      !hero.includes('src="/assets/img/events/event-film-youtube-poster.jpg"') || !hero.includes('data-youtube-id="WtcqlkGnmmY"') ||
+      !hero.includes('src="/assets/img/video/youtube-WtcqlkGnmmY-maxres.jpg"') || !hero.includes('data-youtube-id="WtcqlkGnmmY"') ||
       !hero.includes('href="https://www.youtube.com/watch?v=WtcqlkGnmmY"') ||
       !/<button\b[^>]*aria-label="[^"]+"[^>]*event-showreel-play/.test(hero) ||
       /<iframe/i.test(hero) || hero.includes('service-hero-image') || gallery.includes('id="event-film"'))
@@ -197,7 +197,7 @@ for (const file of ['event-photography/index.html', 'de-at/eventfotografie/index
   if(schema['@type']!=='VideoObject' || !schema['@id'].endsWith('#event-film') ||
       schema.url!=='https://www.youtube.com/watch?v=WtcqlkGnmmY' ||
       schema.embedUrl!=='https://www.youtube-nocookie.com/embed/WtcqlkGnmmY' ||
-      !schema.thumbnailUrl.endsWith('/assets/img/events/event-film-youtube-poster.jpg'))
+      !schema.thumbnailUrl.endsWith('/assets/img/video/youtube-WtcqlkGnmmY-maxres.jpg'))
     throw Error(file+': VideoObject must still describe the actual localized hero film');
   if (/<(?:script|iframe|img)[^>]+src="https:\/\/(?:[^/"]*\.)?(?:youtube(?:-nocookie)?\.com|ytimg\.com|linkedin\.com|facebook\.com|flickr\.com)\//i.test(page))
     throw Error(file+': no third-party media auto-load for film or reference publications');

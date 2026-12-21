@@ -36,9 +36,9 @@ for (const [home,page] of [
  const hero=pageHtml.match(/<section\b[^>]*data-event-hero[^>]*>[\s\S]*?<\/section>/)?.[0]||'';
  const gallery=pageHtml.match(/<button[^>]+data-lightbox-src="\/assets\/img\/events\/hero\/events-hero\.webp"[^>]*>[\s\S]*?<\/button>/g)||[];
  assert.ok(homeHtml.includes(panel+'-480w.webp'),home+': selected image used for the card');
- assert.ok(hero.includes('id="event-film"')&&hero.includes('src="/assets/img/events/event-film-youtube-poster.jpg"'),page+': the existing local event reel poster must take the hero media slot');
+ assert.ok(hero.includes('id="event-film"')&&hero.includes('src="/assets/img/video/youtube-WtcqlkGnmmY-maxres.jpg"'),page+': the original local event reel poster must take the hero media slot');
  assert.ok(!hero.includes(panel)&&!hero.includes(race),page+': neither static photo should occupy the reel hero slot');
- assert.match(pageHtml,/<link[^>]*data-banhalmi-lcp-preload[^>]*href="\/assets\/img\/events\/event-film-youtube-poster\.jpg"/,page+': only the actual new hero poster is preloaded');
+ assert.match(pageHtml,/<link[^>]*data-banhalmi-lcp-preload[^>]*href="\/assets\/img\/video\/youtube-WtcqlkGnmmY-maxres\.jpg"/,page+': only the actual new hero poster is preloaded');
  assert.equal(gallery.length,1,page+': former hero appears once in the photo gallery');
  assert.ok(gallery[0].includes('src="'+race+'.webp"'),page+': gallery opens the same old photo it shows');
  assert.ok(!pageHtml.includes('data-lightbox-src="'+panel+'.webp"'),page+': selected photo no longer duplicated in the gallery');

@@ -287,7 +287,7 @@ if(eventHero){
   const gallery=document.querySelector('section[data-service-gallery]');
   const film=eventHero.querySelector('#event-film[data-event-hero-showreel]');
   const player=film?.querySelector('figure[data-youtube-id="WtcqlkGnmmY"]');
-  const poster=player?.querySelector('img[src="/assets/img/events/event-film-youtube-poster.jpg"]');
+  const poster=player?.querySelector('img[src="/assets/img/video/youtube-WtcqlkGnmmY-maxres.jpg"]');
   const play=player?.querySelector('[data-event-showreel-play][aria-haspopup="dialog"][aria-controls="event-showreel-dialog"]');
   const dialog=document.querySelector('#event-showreel-dialog');
   const fallback=film?.querySelector('a[href="https://www.youtube.com/watch?v=WtcqlkGnmmY"]');

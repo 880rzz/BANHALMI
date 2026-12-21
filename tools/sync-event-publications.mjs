@@ -71,7 +71,7 @@ for(let i=0;i<sitePages.length;i++){
      'Eventfilm mit ausgewählten Veranstaltungen für Führungskräfte in Wien und Budapest.',
      'Rendezvényfilm válogatott bécsi és budapesti vezetői és zártkörű eseményekről.'
    ][i],
-   thumbnailUrl:base+'/assets/img/events/event-film-youtube-poster.jpg',
+   thumbnailUrl:base+'/assets/img/video/youtube-WtcqlkGnmmY-maxres.jpg',
    uploadDate:'2026-01-29T22:30:20-08:00',duration:'PT1M28S',
    url:'https://www.youtube.com/watch?v=WtcqlkGnmmY',
    embedUrl:'https://www.youtube-nocookie.com/embed/WtcqlkGnmmY',
