@@ -146,8 +146,15 @@ if(await decisionRegion.count()){
   const baseline=await page.evaluate(()=>{
     const ordered=['[data-service-pain]','[data-service-approach]','[data-service-decisions]','section[data-service-gallery]'].map(sel=>document.querySelector(sel));
     const sizes=[...ordered[2].querySelectorAll('summary')].map(n=>n.getBoundingClientRect());
+    const links=[...document.querySelectorAll('main .service-archive-link a')].map(a=>a.getAttribute('href'));
+    const referencesByLanguage={en:'/event-references/','hu-HU':'/hu/rendezvenyreferenciak/','de-AT':'/de-at/eventreferenzen/'};
+    const locale=document.documentElement.lang;
+    const gallery=ordered[3];
+    // Fine Art carries both the localized archive link and an in-page shortcut to its gallery.
+    const expected=gallery?.id==='fine-art-selected-work'
+      ? ['#fine-art-selected-work',referencesByLanguage[locale]] : [referencesByLanguage[locale]];
     return ordered.every((n,i)=>n && (!i || ordered[i-1].compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING)) &&
-      document.querySelectorAll('main .service-archive-link a').length===1 &&
+      links.length===expected.length && expected.every(href=>href && links.includes(href)) &&
       sizes.every(r=>r.height>=44 && Math.abs(r.left-sizes[0].left)<=1 && Math.abs(r.right-sizes[0].right)<=1);
   });
   if(!baseline || await folds.locator('details').count() || await decisionRegion.locator('details[open]').count())
