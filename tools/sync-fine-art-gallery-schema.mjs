@@ -69,7 +69,7 @@ for(const route of routes){
   const gallery={'@context':'https://schema.org','@graph':[
     {'@type':'ImageGallery','@id':galleryId,url:page+'#fine-art-selected-work',
      name:text(route.name,route.lang),inLanguage:route.lang,isPartOf:{'@id':page+'#webpage'},
-     publisher:{'@id':origin+'/#organization'},hasPart:refs,associatedMedia:refs,numberOfItems:refs.length},
+     publisher:{'@id':origin+'/#organization'},hasPart:refs,associatedMedia:refs},
     ...photos,
   ]};
   const canonical='<script type="application/ld+json" data-fine-art-gallery-graph="">'+JSON.stringify(gallery)+'</script>';

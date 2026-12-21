@@ -73,7 +73,9 @@ for(const page of pages){
  assert.deepEqual(gallery.hasPart,refs,page+": schema hasPart must completely cover the display");
  assert.deepEqual(gallery.associatedMedia,refs,page+": associatedMedia must completely cover the display");
  assert.deepEqual(images.map(x=>({"@id":x["@id"]})),refs,page+": canonical image ID conflict");
- assert.equal(gallery.numberOfItems,expectedImageCount,page+": count mismatch");
+ assert.equal(images.length,expectedImageCount,page+": real ImageObject count mismatch");
+ assert.equal(gallery.hasPart.length,expectedImageCount,page+": hasPart count mismatch");
+ assert.ok(!Object.hasOwn(gallery,"numberOfItems"),page+": numberOfItems belongs to ItemList, not ImageGallery");
  const thumbs=[...publicGallery.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]);
  assert.equal(new Set(images.map(x=>x.caption["@value"])).size,expectedImageCount,page+": captions must describe the individual photos");
  for(const [i,image] of images.entries()){
