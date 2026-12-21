@@ -100,11 +100,17 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
               const inner = card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
               return {inner, pictureWidth:picture.getBoundingClientRect().width, imageWidth:img.getBoundingClientRect().width,
                 imageHeight:img.getBoundingClientRect().height, ratio:img.naturalWidth/img.naturalHeight,
-                objectFit:getComputedStyle(img).objectFit};
+                objectFit:getComputedStyle(img).objectFit,source:img.currentSrc,mode:picture.dataset.homeServiceImage};
             });
             assert.ok(Math.abs(size.inner-size.pictureWidth)<=1,lang+' photo fills the shared card width at '+width);
-            assert.ok(Math.abs(size.imageWidth/size.ratio-size.imageHeight)<=1,lang+' the source ratio is preserved at '+width);
-            assert.equal(size.objectFit,'contain',lang+' the picture is not cropped');
+            if (size.mode === 'brand-square') {
+              assert.match(size.source,/\/brand-hero-(?:640|960)\.webp$/,lang+' keeps the authentic Brand photo');
+              assert.ok(Math.abs(size.imageWidth-size.imageHeight)<=1,lang+' Brand photo is framed square at '+width);
+              assert.equal(size.objectFit,'cover',lang+' Brand framing crops without distortion');
+            } else {
+              assert.ok(Math.abs(size.imageWidth/size.ratio-size.imageHeight)<=1,lang+' the source ratio is preserved at '+width);
+              assert.equal(size.objectFit,'contain',lang+' other service photos are not cropped');
+            }
             const [frame, image] = await Promise.all([card.boundingBox(),photo.boundingBox()]);
             assert.ok(image.width > 0 && image.x >= frame.x && image.x+image.width <= frame.x+frame.width+1,lang+' image fits card at '+width);
           }
