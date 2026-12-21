@@ -757,6 +757,7 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
  const witness=archiveEvidenceMarkers.get(identity(r.url));
  if(!item.publication)item.publication=referencePublicationLine(r.publisher,r.url,i);
  if(witness)item.attributes=((item.attributes||'')+' data-event-evidence="'+escape(witness)+'"').trim();
+ item.personScope=[...(item.personScope||[]),identity(r.url),r.url,r.slug].filter(Boolean);
  return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'>'+renderReferenceCard({...item,subordinate,onNarrative})+'</li>';
 }
 

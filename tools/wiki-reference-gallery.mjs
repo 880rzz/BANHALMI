@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {uniqueReferenceLinks} from './reference-link-identity.mjs';
 import {renderReferenceCard,referenceSourceLabel,referencePublicationLine} from './reference-card-content.mjs';
 export const wikiTitle=['Wikipedia use','Wikipedia-Nutzung','Wikipédia-használat'];
 export const wikiId='wikipedia-uses';
@@ -35,9 +36,9 @@ export function renderWikiPortraitIndex(i,escape){
   const c=portraitPreview(r), license=r.photoLicense===by?'CC BY 4.0':'CC BY-SA 4.0';
   if(!c)throw Error('Missing selected Wikipedia portrait '+r.id);
   const media='<figure><img src="'+escape(c.path)+'" width="'+c.width+'" height="'+c.height+'" alt="'+escape(r.name[i]+' · '+c.label[i])+'" loading="lazy" decoding="async"><figcaption>'+escape(L.photo+': '+r.credits)+' · '+wikiExternal(escape,r.photoLicense,license,' license')+'<br>'+escape(L.article)+' · '+wikiExternal(escape,sa,'CC BY-SA 4.0',' license')+'</figcaption></figure>';
-  return '<li>'+renderReferenceCard({variant:'wiki-index',media,title:escape(r.name[i]),publication:referencePublicationLine('Wikipedia',c.url,i),meta:'<p class="event-reference-meta">'+escape(wikiTitle[i])+'</p>',
+  return '<li>'+uniqueReferenceLinks(renderReferenceCard({variant:'wiki-index',personScope:['wikipedia-'+r.id],media,title:escape(r.name[i]),publication:referencePublicationLine('Wikipedia',c.url,i),meta:'<p class="event-reference-meta">'+escape(wikiTitle[i])+'</p>',
    summary:'<p class="event-reference-story">'+escape(c.label[i])+'</p>',label:referenceSourceLabel[i],
-   primary:[wikiExternal(escape,c.url,c.label[i]),'<a href="#wikipedia-'+r.id+'">'+escape(detail)+'</a>']})+'</li>';
+   primary:[wikiExternal(escape,c.url,c.label[i]),'<a href="#wikipedia-'+r.id+'">'+escape(detail)+'</a>']}))+'</li>';
  }).join('');
  return '<section class="section wiki-portrait-index" id="'+wikiId+'" aria-labelledby="wiki-portrait-title" tabindex="-1"><div class="container wrap"><h2 id="wiki-portrait-title">'+escape(wikiPortraitTitle[i])+'</h2>'+navigation()+'<ul>'+photos+'</ul>'+navigation()+'</div></section>';
 }

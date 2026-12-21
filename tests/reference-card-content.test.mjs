@@ -31,13 +31,20 @@ test('Hungarian dates, names and the source count preserve meaningful wrapping; 
 });
 test('Scope verified people and keep one clickable canonical URL even when source chips add spans',()=>{
  const card=renderReferenceCard({title:'Known scope',attributes:'id="published-amcham-empowerus-launch"',
-  summary:'<p><strong>Kami Witmer</strong> · Marco Porak · Unknown Person</p>',
+  summary:'<p><strong>Kami Witmer</strong> · Marco Porak · Marco Porak · Unknown Person</p>',
   primary:['<a href="https://at.usembassy.gov/deputy-chief-of-mission-kami-witmer/">Profile copy</a>']});
  const final=uniqueReferenceLinks(card);
- assert.match(final,/<a data-reference-person[^>]*>Kami\u00a0Witmer<\/a>/);
- assert.match(final,/<a data-reference-person[^>]*>Marco\u00a0Porak<\/a>/);
+ assert.match(final,/<a data-reference-person[^>]*>Kami\u00a0Witmer&#8239;<svg .*?<\/svg><\/a>/);
+ assert.match(final,/<strong><a data-reference-person[^>]*>Marco\u00a0Porak&#8239;<svg .*?<\/svg><\/a><\/strong> ·\s<strong>Marco\u00a0Porak<\/strong>/);
+ assert.equal([...final.matchAll(/<svg class="reference-person-arrow" aria-hidden="true" focusable="false"/g)].length,2);
+ assert.doesNotMatch(final,/<strong><strong>/);
  assert.equal([...final.matchAll(/href="https:\/\/at.usembassy.gov\/deputy-chief-of-mission-kami-witmer\/"/g)].length,1);
  assert.doesNotMatch(final,/data-repeat-reference|<\/span><\/div><\/details>/);
  assert.match(final,/Unknown Person/);
  assert.doesNotMatch(renderReferenceCard({title:'Wrong scope',summary:'<p>Kami Witmer</p>'}),/data-reference-person/);
+});
+
+test('A name-only reference heading can carry the verified profile when the story has no such link',()=>{
+ const card=renderReferenceCard({title:'Kami Witmer · Interview',attributes:'id="published-amcham-empowerus-launch"',linkTitlePeople:true});
+ assert.match(card,/<h3[^>]*><strong><a data-reference-person[^>]*>Kami Witmer&#8239;<svg .*?<\/svg><\/a><\/strong>/);
 });

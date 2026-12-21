@@ -135,13 +135,16 @@
   {
     "name": "Magyar Péter",
     "aliases": [
-      "Péter Magyar"
+      "Péter Magyar",
+      "Magyar Péterről"
     ],
     "url": "https://en.wikipedia.org/wiki/P%C3%A9ter_Magyar",
     "projects": [
       "peter-magyar-official-vienna-visit-2026",
       "euforia",
-      "March portrait and exact reuse"
+      "March portrait and exact reuse",
+      "om-system-day-2026-the-one-shot",
+      "wikipedia-magyar"
     ],
     "locales": {
       "hu": "https://hu.wikipedia.org/wiki/Magyar_P%C3%A9ter",
@@ -403,6 +406,377 @@
     "url": "https://www.adlittle.com/us-en/management-team/dr-karim-taga",
     "projects": [
       "reference-album-72177720332243431"
+    ]
+  },
+  {
+    "name": "Bánhalmi Norbert",
+    "aliases": [
+      "Norbert Bánhalmi",
+      "Norbert Banhalmi",
+      "Bánhalmi Norbertnek"
+    ],
+    "url": "https://mfvsz.com/hu/tagsag/uj-tagok/825",
+    "projects": [
+      "om-system-day-2026-the-one-shot",
+      "budapest-fotosviadal-jury-2020",
+      "budapest-fotosviadal-jury-2025",
+      "budapest-fotosviadal-jury-2026"
+    ]
+  },
+  {
+    "name": "Horváth Dániel",
+    "aliases": [
+      "Dániel Horváth",
+      "Daniel Horvath"
+    ],
+    "url": "https://hu.linkedin.com/in/danielhorvathofficial",
+    "projects": [
+      "budapest-fotosviadal-jury-2020"
+    ]
+  },
+  {
+    "name": "Ruppert Tamás",
+    "aliases": [
+      "Tamás Ruppert"
+    ],
+    "url": "https://75.uni-pannon.hu/kutatas-kattintas-kozosseg-interju-ruppert-tamassal/",
+    "projects": [
+      "budapest-fotosviadal-jury-2020"
+    ]
+  },
+  {
+    "name": "Gauder Milán",
+    "aliases": [
+      "Milán Gauder"
+    ],
+    "url": "https://hu.wikipedia.org/wiki/Gauder_Mil%C3%A1n",
+    "projects": [
+      "wikipedia-gauder"
+    ]
+  },
+  {
+    "name": "Deák Ernő",
+    "aliases": [
+      "Ernő Deák"
+    ],
+    "url": "https://hu.wikipedia.org/wiki/De%C3%A1k_Ern%C5%91",
+    "projects": [
+      "wikipedia-deak"
+    ]
+  },
+  {
+    "name": "Azahriah",
+    "aliases": [
+      "Baukó Attila",
+      "Attila Baukó"
+    ],
+    "url": "https://telex.hu/podcast/2023/05/11/after-podcast-azahriah-interju",
+    "projects": [
+      "wikipedia-azahriah"
+    ]
+  },
+  {
+    "name": "Péter Bence",
+    "aliases": [
+      "Bence Péter"
+    ],
+    "url": "https://hu.wikipedia.org/wiki/P%C3%A9ter_Bence",
+    "projects": [
+      "wikipedia-peter-bence"
+    ]
+  },
+  {
+    "name": "Fellegi Ádám",
+    "aliases": [
+      "Ádám Fellegi"
+    ],
+    "url": "https://hu.wikipedia.org/wiki/Fellegi_%C3%81d%C3%A1m",
+    "projects": [
+      "wikipedia-fellegi"
+    ]
+  },
+  {
+    "name": "Nemanja Lazendić",
+    "aliases": [
+      "Nemanja Lazendic",
+      "Nemanja Lazendićs"
+    ],
+    "url": "https://www.donau-uni.ac.at/de/universitaet/fakultaeten/wirtschaft-globalisierung/departments/wirtschafts-und-managementwissenschaften/career-stories/nemanja-lazendic.html",
+    "projects": [
+      "nemanja-lazendic-references"
+    ]
+  },
+  {
+    "name": "Heimo Scheuch",
+    "aliases": [],
+    "url": "https://www.businesscircle.at/people/heimo-scheuch",
+    "projects": [
+      "published-destination-usa-vienna"
+    ]
+  },
+  {
+    "name": "Kun Szabó István",
+    "aliases": [
+      "István Kun Szabó"
+    ],
+    "url": "https://honvedelem.hu/dr-kun-szabo-istvan-altabornagy.html",
+    "projects": [
+      "military-sports-awards-2026",
+      "story-military-sports-awards-2026"
+    ]
+  },
+  {
+    "name": "Baráth Ernő",
+    "aliases": [
+      "Ernő Baráth"
+    ],
+    "url": "https://hu.linkedin.com/in/ern%C5%91-bar%C3%A1th-93328622",
+    "projects": [
+      "military-sports-awards-2026",
+      "story-military-sports-awards-2026"
+    ]
+  },
+  {
+    "name": "Guzi Blanka",
+    "aliases": [
+      "Blanka Guzi"
+    ],
+    "url": "https://www.uipmworld.org/athlete/blanka-guzi",
+    "projects": [
+      "military-sports-awards-2026",
+      "story-military-sports-awards-2026"
+    ]
+  },
+  {
+    "name": "Dósa Dániel",
+    "aliases": [
+      "Dániel Dósa"
+    ],
+    "url": "https://fie.org/athletes/29031",
+    "projects": [
+      "military-sports-awards-2026",
+      "story-military-sports-awards-2026"
+    ]
+  },
+  {
+    "name": "Vincent Bohanan",
+    "aliases": [],
+    "url": "https://ism.yale.edu/posts/2022-11-22-ism-to-welcome-donald-lawrence-and-vincent-bohanan-for-a-celebration-of-gospel",
+    "projects": [
+      "becsiszelet.at/de/post/gospel-christmas-wien-vincent-bohanan-2026"
+    ]
+  },
+  {
+    "name": "Gangel Péter",
+    "aliases": [
+      "Péter Gangel",
+      "Gangel Péterrel"
+    ],
+    "url": "https://bizalmikor.hu/eloado-gangel-peter/",
+    "projects": [
+      "linkedin:7454039068788629504"
+    ]
+  },
+  {
+    "name": "Neta Arubas",
+    "aliases": [],
+    "url": "https://www.netaarubas.com/about/",
+    "projects": [
+      "featured-vfn-charity-portraits"
+    ]
+  },
+  {
+    "name": "Habsburg-Lotharingiai Mihály",
+    "aliases": [
+      "Habsburg Mihály",
+      "Mihály főherceg",
+      "Archduke Mihály",
+      "Archduke Mihály of Austria",
+      "Erzherzog Mihály"
+    ],
+    "url": "https://www.mindszentyalapitvany.hu/aktualis/habsburg-lotharingiai-mihaly-2017",
+    "projects": [
+      "featured-st-stephens-ball"
+    ]
+  },
+  {
+    "name": "Czebe Adél",
+    "aliases": [
+      "Adél Czebe",
+      "Adel Czebe"
+    ],
+    "url": "https://hu.linkedin.com/in/adelczebe",
+    "projects": [
+      "kreativ.hu/cikk/young-lions-speier-viktoria-czebe-adel"
+    ]
+  },
+  {
+    "name": "Recski Gábor",
+    "aliases": [
+      "Gábor Recski",
+      "Recski Gáborral"
+    ],
+    "url": "https://informatics.tuwien.ac.at/people/gabor-recski/",
+    "projects": [
+      "rolunk.at/magazin/mesterseges-intelligencia-oruljunk-vagy-feljunk-interju-recski-gaborral"
+    ]
+  },
+  {
+    "name": "Zádory Édua",
+    "aliases": [
+      "Édua Zádory",
+      "Édua Amarilla Zádory",
+      "Zádory Édua Amarilla"
+    ],
+    "url": "https://info.bmc.hu/en/musicians/1930-zadory-edua-amarilla",
+    "projects": [
+      "tenger.media/2024/08/09/zadory-edua-violin-podcast",
+      "epa.oszk.hu/02900/02964/00054/pdf/EPA02964_gramofon_2024_02.pdf"
+    ]
+  },
+  {
+    "name": "Lengyel György",
+    "aliases": [
+      "György Lengyel"
+    ],
+    "url": "https://archeodatabase.mnm.hu/en/node/75555",
+    "projects": [
+      "transferred-reference-27"
+    ]
+  },
+  {
+    "name": "Végh Ildikó",
+    "aliases": [
+      "Ildikó Végh",
+      "Ildiko Vegh"
+    ],
+    "url": "https://bewusst-sein-im-fokus.at/anbieterinnen/ildiko-vegh/",
+    "projects": [
+      "touch"
+    ]
+  },
+  {
+    "name": "Konstantin Dellbrügge",
+    "aliases": [],
+    "url": "https://sexualassistenz.de/sedcard/24-konstantin-dellbruegge-nuernberg",
+    "projects": [
+      "touch"
+    ]
+  },
+  {
+    "name": "Papp László",
+    "aliases": [
+      "László Papp",
+      "Laszlo George Papp"
+    ],
+    "url": "https://memoryproject.online/laszlo-papp/",
+    "projects": [
+      "youtube:Q9vXitVpo7Y"
+    ]
+  },
+  {
+    "name": "Lovas György",
+    "aliases": [
+      "György Lovas"
+    ],
+    "url": "https://mandiner.hu/kultura/2016/10/lovas-gyorgy-1956-usa-interju-avosokra-lott-letepte-a-komcsi-zaszlot",
+    "projects": [
+      "mandiner.hu/belfold/2024/10/azt-akartam-hogy-ez-vilagga-menjen-harom-hos-new-york-kornyekerol",
+      "youtube:Q9vXitVpo7Y"
+    ]
+  },
+  {
+    "name": "Tarcsai Helga",
+    "aliases": [
+      "Helga Tarcsai"
+    ],
+    "url": "https://rolunk.at/aktualis/elhunyt-tarcsai-helga-a-napraforgok-egykori-elnoke/",
+    "projects": [
+      "rolunk.at/aktualis/elhunyt-tarcsai-helga-a-napraforgok-egykori-elnoke/",
+      "rolunk.at/aktualis/elhunyt-tarcsai-helga-a-napraforgok-egykori-elnoke",
+      "transferred-reference-4",
+      "becsinaplo.at/post/tarcsai-helga-1970-2026-egy-%C3%A9let-a-k%C3%B6z%C3%B6ss%C3%A9g%C3%A9rt-a-n%C3%A9pt%C3%A1nc%C3%A9rt-%C3%A9s-a-magyar-kult%C3%BAr%C3%A1%C3%A9rt"
+    ]
+  },
+  {
+    "name": "Mindszenty József",
+    "aliases": [
+      "József Mindszenty",
+      "Cardinal József Mindszenty",
+      "Mindszenty Józsefre"
+    ],
+    "url": "https://en.wikipedia.org/wiki/J%C3%B3zsef_Mindszenty",
+    "projects": [
+      "reference-album-72177720336292582"
+    ]
+  },
+  {
+    "name": "Ladislaus E. Batthyány-Strattmann",
+    "aliases": [
+      "Ladislaus Batthyány-Strattmann",
+      "Batthyány-Strattmann László"
+    ],
+    "url": "https://www.schlossgumpoldskirchen.at/en/ihre-gastgeber-2/",
+    "projects": [
+      "featured-st-stephens-ball"
+    ]
+  },
+  {
+    "name": "Michael Brönner",
+    "aliases": [
+      "Michael Broenner",
+      "Michael Brönners"
+    ],
+    "url": "https://www.mastercard.com/news/europe/de-at/newsroom/pressemitteilungen/de-at/2022/mai/michael-bronner-wird-country-manager/",
+    "projects": [
+      "published-amcham-future-of-trust-2025"
+    ]
+  },
+  {
+    "name": "Vikó Speier",
+    "aliases": [
+      "Speier Viktória",
+      "Viktória Speier",
+      "Speier Vikó",
+      "Viko Speier"
+    ],
+    "url": "https://hu.linkedin.com/in/vikospeier",
+    "projects": [
+      "kreativ.hu/cikk/young-lions-speier-viktoria-czebe-adel"
+    ]
+  },
+  {
+    "name": "Méhes Márton",
+    "aliases": [
+      "Márton Méhes",
+      "Marton Mehes"
+    ],
+    "url": "https://at.linkedin.com/in/marton-mehes-7887a619a",
+    "projects": [
+      "published-hungarian-school-centenary",
+      "reference-album-72177720333284169",
+      "reference-album-72177720336292582"
+    ]
+  },
+  {
+    "name": "Kókayné Lányi Marietta",
+    "aliases": [
+      "Marietta Kókayné Lányi",
+      "Marietta Lányi Kókayné"
+    ],
+    "url": "https://www.forbes.hu/lists/forbes-lista-2026-az-50-legbefolyasosabb-magyar/kokayne-lanyi-marietta/",
+    "projects": [
+      "published-hungarian-school-centenary"
+    ]
+  },
+  {
+    "name": "Szűcs Ádám Imre",
+    "aliases": [
+      "Ádám Imre Szűcs"
+    ],
+    "url": "https://hu.linkedin.com/in/szucs-adamimre",
+    "projects": [
+      "reference-album-72177720333284169"
     ]
   }
 ]
