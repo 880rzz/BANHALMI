@@ -165,8 +165,7 @@
         "yt-m1-kunszt-portrait-psychology",
         "yt-retouching-cover-ideals",
         "yt-complete-playlists",
-        "moka-podcast-106-2022",
-        "yt-samsung-s22-ultra-training-series-2022"
+        "moka-podcast-106-2022"
       ],
       "archivedEvidenceIds": [],
       "pricingContext": {
@@ -450,7 +449,6 @@
         "yt-retouching-cover-ideals",
         "yt-complete-playlists",
         "moka-podcast-309-2026",
-        "yt-samsung-s22-ultra-training-series-2022",
         "yt-pannon-fotosviadal-jury-profile-2021"
       ],
       "archivedEvidenceIds": [
@@ -5019,36 +5017,6 @@
       "evidenceType": [
         "INTERVIEW",
         "PROFESSIONAL-PUBLICATION"
-      ]
-    },
-    {
-      "id": "yt-samsung-s22-ultra-training-series-2022",
-      "title": "Élet a Samsung Galaxy S22 Ultra-val — photography training/test series",
-      "publisher": "Norbert Bánhalmi / YouTube",
-      "url": "https://www.youtube.com/watch?v=4c6FidjvCa0&list=PLwsdxt-KFeDhqj9pZzXuXXRzLTh0NM6jr",
-      "datePublished": "2022-02",
-      "verificationStatus": "FIRST-PARTY-OUTPUT-CORPORATE-PROVENANCE-VERIFIED",
-      "sourceStrength": "medium-high provenance / low independent authority",
-      "evidenceType": [
-        "FIRST-PARTY",
-        "PROJECT-COVERAGE"
-      ],
-      "services": [
-        "brand",
-        "visualStrategy",
-        "generalAuthority"
-      ],
-      "serviceRelevance": [
-        "brand",
-        "visualStrategy",
-        "generalAuthority"
-      ],
-      "evidenceSummary": "Preserved public moving-image output linked to a directly verified Samsung corporate training/content project.",
-      "corroboratingUrls": [
-        "https://youtu.be/39fg_bvbCxI",
-        "https://youtu.be/GsuAi-MwSbU",
-        "https://youtu.be/JxRTdmGDGyg",
-        "https://youtu.be/BhcItsyOi5c"
       ]
     },
     {

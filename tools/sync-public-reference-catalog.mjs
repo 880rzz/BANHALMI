@@ -312,15 +312,19 @@ const exactMediaImage=m=>m && !['archival-portrait','archival-studio'].includes(
  (!m.url.startsWith('https://rolunk.at/kultura/egyeves-a-bmi-fotoklub-') ||
   (m.image.path==='/assets/img/references/media/rolunk-as-i-like-it-exhibition-montage.webp'&&m.image.publicationImage==='https://rolunk.at/wp-content/uploads/2025/11/Bild5.jpg')) &&
  !m.url.includes('/1956-ujra-elmeselve-egy-forradalom-a-tudomany-es-a-kultura-tukreben');
+const timelineGroupRows=read('data/reference-timeline-groups.json');
 const supplementalCoverByUrl=new Map(), supplementalCoverByPath=new Map();
 for(const image of read('data/reference-priority-covers.json')){
  const url=normalize(image.url), source=image.photoSource&&normalize(image.photoSource);
  const primary=items.find(r=>url&&identity(r.url)===identity(url));
  const excerptPage=image.sourcePage&&normalize(image.sourcePage);
- const knownRelatedPage=excerptPage&&primary&&mediaEntry(primary)?.related?.some(u=>identity(u)===identity(excerptPage));
+ const isSamePdfPage=excerptPage&&primary&&/\.pdf#page=[1-9]\d*$/.test(excerptPage)&&excerptPage.split('#')[0]===primary.url;
+ const relatedSourcePage=excerptPage&&primary&&timelineGroupRows.some(g=>identity(g.primary)===identity(primary.url)&&
+   g.related.some(u=>u===excerptPage||g.relatedPages?.[u]&&excerptPage===u+'#page='+g.relatedPages[u]));
+ const knownRelatedPage=isSamePdfPage||relatedSourcePage||excerptPage&&primary&&mediaEntry(primary)?.related?.some(u=>identity(u)===identity(excerptPage));
  if(!primary||(image.sourcePage&&(!knownRelatedPage||image.photoSource))||supplementalCoverByUrl.has(primary.url)||supplementalCoverByPath.has(image.path)||
    !/^\/assets\/img\/events\/reference-covers\/[a-z0-9-]+\.webp$/.test(image.path)||!fs.existsSync(image.path.slice(1))||
-   !Number.isInteger(image.width)||image.width<250||!Number.isInteger(image.height)||image.height<30||
+   !Number.isInteger(image.width)||image.width<(image.photoSource?250:170)||!Number.isInteger(image.height)||image.height<30||
    !Array.isArray(image.alt)||image.alt.length!==3||!image.alt.every(x=>text(x))||
    (image.photoSource?(!source||new URL(source).origin!==new URL(url).origin||image.credit!==primary.credit):!!image.credit))
   throw Error('Invalid matched supplemental cover: '+image.url);
@@ -610,7 +614,7 @@ function mediaModel(r,i,m){
 // These are explicitly matched events or the same recorded publication, not
 // title similarity: similarly named 1956 commemorations remain separate.
 const timelineGroups=new Map(), groupedSources=new Set();
-for(const group of read('data/reference-timeline-groups.json')){
+for(const group of timelineGroupRows){
  const primary=items.find(r=>identity(r.url)===identity(group.primary));
  if(!primary||timelineGroups.has(primary.url)||group.eventDate&&!date(group.eventDate))
   throw Error('Invalid timeline group '+group.primary);
@@ -621,6 +625,12 @@ for(const group of read('data/reference-timeline-groups.json')){
   return record;
  });
  if(group.illustrated?.some(u=>!related.some(x=>x.url===u)||!reviewByUrl.get(u)?.photo.license))throw Error('Missing publication-specific reuse evidence '+primary.url);
+ if(group.printedPage&&(!Number.isInteger(group.printedPage)||group.printedPage<1||
+    ![primary,...related].every(x=>x.url.endsWith('.pdf'))||group.archiveLabels?.length!==related.length+1||
+    !group.archiveLabels.every(x=>Array.isArray(x)&&x.length===3&&x.every(y=>text(y)))))
+  throw Error('Invalid printed citation subgroup '+primary.url);
+ if(group.relatedPages&&Object.entries(group.relatedPages).some(([u,p])=>!u.endsWith('.pdf')||!Number.isInteger(p)||p<1||!related.some(x=>x.url===u)))
+  throw Error('Invalid related printed citation '+primary.url);
  timelineGroups.set(primary.url,{...group,related});
 }
 for(const key of timelineGroups.keys())if(groupedSources.has(key))throw Error('Nested timeline groups: '+key);
@@ -738,7 +748,7 @@ function applyRelatedAppearances(model,r,i){
  const originalLinks=citationKeys(renderReferenceCard(model));
  const lookup=u=>new URL(u).hostname.replace(/^www\./,'');
  const detail=[], aliases=[];
- for(const src of group.related){
+ for(const [index,src] of group.related.entries()){
   if(src.slug)aliases.push('<span id="'+escape(src.slug)+'" data-legacy-anchor></span>');
   if(group.preserveRecordAnchors)aliases.push('<span id="'+referenceRecordAnchor(identity(src.url))+'" data-legacy-anchor tabindex="-1"></span>');
   if(originalLinks.has(citationKey(src.url))||group.album&&citationKey(src.url)===citationKey(group.album))continue;
@@ -747,7 +757,10 @@ function applyRelatedAppearances(model,r,i){
   const title=mediaEntry(src)?.title[i]||reviewByUrl.get(src.url)?.titles[i]||src.title;
   const sourceDateLabel=mediaEntry(src)?.dateKind==='upload'?['Uploaded','Hochgeladen','Feltöltve'][i]:src.dateKind==='event'?labels[i].eventDate:labels[i].publicDate;
   const illustratedSource=group.illustrated?.includes(src.url)?renderStory(src,i):'';
-  detail.push('<li>'+externalMedia(src.url,title+' · '+lookup(src.url))+(src.date?' <span class="reference-source-date">'+escape(sourceDateLabel)+': <time datetime="'+src.date+'">'+escape(localeDate(src.date,languages[i]))+'</time></span>':'')+illustratedSource+'</li>');
+  const printedPage=group.printedPage||group.relatedPages?.[src.url];
+  const target=printedPage?src.url+'#page='+printedPage:src.url;
+  const linkLabel=group.archiveLabels?.[index+1]?.[i]||title+' · '+lookup(src.url);
+  detail.push('<li>'+externalMedia(target,linkLabel)+(src.date?' <span class="reference-source-date">'+escape(sourceDateLabel)+': <time datetime="'+src.date+'">'+escape(localeDate(src.date,languages[i]))+'</time></span>':'')+illustratedSource+'</li>');
  }
  if(group.album&&!originalLinks.has(citationKey(group.album)))
   detail.push('<li>'+externalMedia(group.album,eventMeta[i].album)+'</li>');
@@ -848,6 +861,11 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
  if(albumStory&&!item.summary&&!item.details)item.summary='<p class="event-reference-story">'+escape(albumStory[i])+'</p>';
  if(!item.publication)item.publication=referencePublicationLine(r.publisher,r.url,i);
  if(witness)item.attributes=((item.attributes||'')+' data-event-evidence="'+escape(witness)+'"').trim();
+ if(r.url==='https://mokapodcast.libsyn.com/website/115-speier-vik'){
+  const former='https://mokapodcast.libsyn.com/website/2022/07';
+  item.aliases=(item.aliases||'')+'<span id="'+referenceRecordAnchor(identity(former))+'" data-legacy-anchor tabindex="-1"></span>';
+  item.personScope=[...(item.personScope||[]),identity(former),former];
+ }
  item.personScope=[...(item.personScope||[]),identity(r.url),r.url,r.slug].filter(Boolean);
  if(!subordinate&&!/(?:^|\s)id="[^"]+"/.test(item.attributes||''))item.attributes=('id="'+referenceRecordAnchor(identity(r.url))+'" '+(item.attributes||'')).trim();
  return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'>'+renderReferenceCard({...item,subordinate,onNarrative})+'</li>';
@@ -1071,8 +1089,9 @@ function recordModel(r,i){
  const description=[venue,types[reviewByUrl.get(r.url)?.photo.scope==='embedded'?'press':r.kind][i]].filter(Boolean).join(' · ');
  const dateLabel=r.date?escape(r.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>'+(r.primaryPublicationDate?' · '+escape(l.publicDate)+': <time datetime="'+r.primaryPublicationDate+'">'+escape(localeDate(r.primaryPublicationDate,languages[i]))+'</time>':''):'';
  const archiveOwner=archiveCases.get(identity(r.url));
- const galleryCaption=archiveOwner?.primaryLabels?.[i]||(curatedAlb.has(identity(r.url))?l.gallery:l.link);
- const languagePrimary=r.url===newArchiveCase.url?archiveOwner?.links.slice(1)[i]?.url:null;
+ const printed=timelineGroups.get(r.url);
+ const galleryCaption=printed?.archiveLabels?.[0]?.[i]||archiveOwner?.primaryLabels?.[i]||(curatedAlb.has(identity(r.url))?l.gallery:l.link);
+ const languagePrimary=printed?.printedPage?r.url+'#page='+printed.printedPage:r.url===newArchiveCase.url?archiveOwner?.links.slice(1)[i]?.url:null;
  const originalSource=externalMedia(languagePrimary||r.url,galleryCaption);
  const linkedAlbumSlug=r.url.includes('7534142063668326401')?'amcham-retail-battleground':r.url.includes('7440776079557939200')?'amcham-power-of-art':r.url.includes('7511696380088700929')||r.url.includes('report.at/markt/amerikanische-handelskammer-start-von-talente-programm')?'amcham-empowerus-launch':'';
  const linkedAlbum=featured.find(x=>x.slug===linkedAlbumSlug);
