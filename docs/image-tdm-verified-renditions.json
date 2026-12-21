@@ -512,6 +512,22 @@
       "renditionSha256": "dfa201b60a15fbc9e6f53bf7ebc756d540cf997e2646c8edd41bb403bccf6df5",
       "aspectDelta": 0.0,
       "rgbMeanDelta": 0.817
+    },
+    {
+      "original": "/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-08-vertical-balanced.webp",
+      "rendition": "/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-08-vertical-balanced-480w.webp",
+      "originalSha256": "e812e0fdf5944fd528e8fbe92d84200c7cc8e323182dc825fc0d3258b4a7ea1f",
+      "renditionSha256": "5738876e534788c3df4a167dd05fbacad4b4cd2b24b7dbf14d994bb8e9d9cb9a",
+      "aspectDelta": 0.0004,
+      "rgbMeanDelta": 0.967
+    },
+    {
+      "original": "/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-08-vertical-balanced.webp",
+      "rendition": "/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-08-vertical-balanced-800w.webp",
+      "originalSha256": "e812e0fdf5944fd528e8fbe92d84200c7cc8e323182dc825fc0d3258b4a7ea1f",
+      "renditionSha256": "0afaa9cb1c54d86dd29dfd09d8ee7dc98bc5a2ee297fc060817fe4d86d0d46d7",
+      "aspectDelta": 3e-05,
+      "rgbMeanDelta": 0.626
     }
   ]
 }
