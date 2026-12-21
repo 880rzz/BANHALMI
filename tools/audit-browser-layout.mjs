@@ -251,12 +251,23 @@ if(homeServices){
 }
 const eventHero=document.querySelector('[data-event-hero]');
 if(eventHero){
-  const photo=eventHero.querySelector('.service-hero-image');
-  const film=document.querySelector('section[data-service-gallery] #event-film');
-  const price=document.querySelector('[data-pricing-disclosure="service"]');
-  const sources=document.querySelectorAll('section[data-service-gallery] .service-photo-sources a[data-banhalmi-link-arrow]');
-  if(!photo||!film||!price?.querySelector('[href$="#quote-calculator"]')||sources.length!==2)
-    badOverlap.push('event service: preserve hero photo, gallery film, price calculator and two credited photo sources');
+  const photo=eventHero.querySelector('.service-hero-image img');
+  const gallery=document.querySelector('section[data-service-gallery]');
+  const film=gallery?.querySelector('#event-film');
+  const figures=film?.querySelectorAll('figure[data-youtube-id]') || [];
+  const sources=[...(gallery?.querySelectorAll('.service-photo-sources a') || [])];
+  const creditUrls=['https://www.flickr.com/photos/vipach/55548217073/','https://www.flickr.com/photos/vipach/55547083552/'];
+  if(!photo || !photo.getAttribute('src') || !photo.alt || !visible(photo))
+    badOverlap.push('event service: missing visible hero photo or description');
+  if(!film || !visible(film) || figures.length!==1 || !film.querySelector('img[src="/assets/img/events/event-film-youtube-poster.jpg"]') || film.querySelector('iframe'))
+    badOverlap.push('event service: missing gallery film or click-to-load poster');
+  if(sources.length!==creditUrls.length || creditUrls.some(url=>{
+    const a=sources.find(link=>link.href===url);
+    return !a || !a.textContent.trim() || !visible(a);
+  }))
+    badOverlap.push('event service: both exact Wiesn image credits must remain visible and linked');
+  if(sources.some(a=>!a.hasAttribute('data-banhalmi-link-arrow') || a.querySelectorAll('svg.banhalmi-link-arrow[aria-hidden="true"]').length!==1))
+    badOverlap.push('event service: each credited photo link must keep one canonical decorative arrow after runtime normalization');
 }
 const header=document.querySelector('header.site-header');
 const firstTextNodes=[...document.querySelectorAll('body > section h2,main h1,main h2,main p,main nav.crumb')].filter(visible);
@@ -289,5 +300,32 @@ for (const card of document.querySelectorAll('main article.partner-card')) {
 }
 return{overflow,headerGap,badAlign:[...new Set(badAlign)].slice(0,80),badTargets:[...new Set(badTargets)].slice(0,80),badOverlap:[...new Set(badOverlap)].slice(0,80),badContrast:[...new Set(badContrast)].slice(0,120)};
 });
-if(result.headerGap!==null&&result.headerGap<12){summary.checks.headerGap++;failures.push(`${width}px ${pathname}: first text only ${result.headerGap.toFixed(1)}px below header`)}if(result.overflow>2){summary.checks.overflow++;failures.push(`${width}px ${pathname}: horizontal overflow ${result.overflow}px`)}if(result.badAlign.length){summary.checks.alignment++;failures.push(`${width}px ${pathname}: alignment ${result.badAlign.join(' | ')}`)}if(result.badTargets.length){summary.checks.targets++;failures.push(`${width}px ${pathname}: target size ${result.badTargets.join(' | ')}`)}if(result.badOverlap.length){summary.checks.overlap++;failures.push(`${width}px ${pathname}: block overlap ${result.badOverlap.join(' | ')}`)}if(result.badContrast.length){summary.checks.contrast++;failures.push(`${width}px ${pathname}: contrast ${result.badContrast.join(' | ')}`)}if(jsErrors.length){summary.checks.runtime++;failures.push(`${width}px ${pathname}: page errors ${[...new Set(jsErrors)].slice(0,12).join(' | ')}`)}if(screenshotWidths.has(width)){const safe=pathname==='/'?'home':pathname.replace(/^\/+|\/+$/g,'').replace(/[^a-z0-9]+/gi,'-').slice(0,120);await page.screenshot({path:path.join('artifacts/browser-layout',`${width}-${safe}.png`),fullPage:true})}await page.close()}await context.close()}
+if(result.headerGap!==null&&result.headerGap<12){summary.checks.headerGap++;failures.push(`${width}px ${pathname}: first text only ${result.headerGap.toFixed(1)}px below header`)}if(result.overflow>2){summary.checks.overflow++;failures.push(`${width}px ${pathname}: horizontal overflow ${result.overflow}px`)}if(result.badAlign.length){summary.checks.alignment++;failures.push(`${width}px ${pathname}: alignment ${result.badAlign.join(' | ')}`)}if(result.badTargets.length){summary.checks.targets++;failures.push(`${width}px ${pathname}: target size ${result.badTargets.join(' | ')}`)}if(result.badOverlap.length){summary.checks.overlap++;failures.push(`${width}px ${pathname}: block overlap ${result.badOverlap.join(' | ')}`)}if(result.badContrast.length){summary.checks.contrast++;failures.push(`${width}px ${pathname}: contrast ${result.badContrast.join(' | ')}`)}if(jsErrors.length){summary.checks.runtime++;failures.push(`${width}px ${pathname}: page errors ${[...new Set(jsErrors)].slice(0,12).join(' | ')}`)}if(screenshotWidths.has(width)){const safe=pathname==='/'?'home':pathname.replace(/^\/+|\/+$/g,'').replace(/[^a-z0-9]+/gi,'-').slice(0,120);await page.screenshot({path:path.join('artifacts/browser-layout',`${width}-${safe}.png`),fullPage:true})}
+const eventQuotePaths={
+  '/event-photography/':'/requestaquote/',
+  '/de-at/eventfotografie/':'/de-at/anfrage/',
+  '/hu/rendezvenyfotozas/':'/hu/ajanlatkeres/'
+};
+if(Object.hasOwn(eventQuotePaths,pathname)){
+  const issue=message=>failures.push(`${width}px ${pathname}: event service ${message}`);
+  const pricing=page.locator('details[data-pricing-disclosure="service"]');
+  const control=pricing.locator(':scope > summary');
+  const quotePath=eventQuotePaths[pathname];
+  if(await page.locator('[data-event-hero]').count()!==1)issue('missing canonical hero');
+  if(await pricing.count()!==1 || await control.count()!==1 || !await control.isVisible()) issue('missing visible native pricing control');
+  else {
+    if(await pricing.evaluate(d=>d.open))issue('pricing disclosure must start closed');
+    else await control.press('Enter');
+    if(!await pricing.evaluate(d=>d.open))issue('pricing disclosure cannot open from the keyboard');
+    for(const query of ['service=event','service=event&event_duration=event60']){
+      const link=pricing.locator('.service-price-examples a[href="'+quotePath+'?'+query+'#quote-calculator"]');
+      if(await link.count()!==1 || !await link.isVisible())issue('missing advertised calculator link for '+query);
+    }
+    if(await pricing.evaluate(d=>d.open)){
+      await control.press('Space');
+      if(await pricing.evaluate(d=>d.open))issue('pricing disclosure cannot close from the keyboard');
+    }
+  }
+}
+await page.close()}await context.close()}
 await browser.close();fs.writeFileSync('artifacts/browser-layout/summary.json',JSON.stringify({...summary,failures},null,2));if(failures.length){console.error(`Exhaustive BANHALMI browser QA found ${failures.length} failing render checks across ${summary.pages} pages / ${summary.renders} renders.`);console.error(failures.join('\n'));process.exit(1)}console.log(`Exhaustive BANHALMI browser QA passed: ${summary.pages} content pages × ${widths.length} widths = ${summary.renders} renders; screenshots at 390/768/1440.`);
