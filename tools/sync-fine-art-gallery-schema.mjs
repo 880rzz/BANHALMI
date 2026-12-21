@@ -13,7 +13,8 @@ const json=path=>JSON.parse(fs.readFileSync(path,'utf8'));
 const decode=value=>String(value??'').replace(/&(amp|quot|lt|gt|#x27|#39);/g,(_,name)=>({amp:'&',quot:'"',lt:'<',gt:'>','#x27':"'",'#39':"'"})[name]);
 const attr=(tag,name)=>decode(tag.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`))?.[1]);
 const text=(value,lang)=>({'@value':value,'@language':lang});
-const owner=json('data/image-rights-owner-policy.json').copyrightHolder.personId;
+const ownerProfile=json('data/image-rights-owner-policy.json').copyrightHolder;
+const owner=ownerProfile.personId;
 const evidence=new Map();
 for(const photo of [
   ...json('data/image-catalog.json').dataFeedElement.map(entry=>entry.item),
@@ -52,7 +53,7 @@ for(const route of routes){
       assert.ok(shown!==caption,src+': readers should see the verified credit in the lightbox');
       assert.equal(attr(button,'data-lightbox-link-1'),route.license,src+': missing localized rights link');
       assert.equal(attr(button,'data-lightbox-link-2'),route.quote,src+': missing localized rights inquiry');
-      Object.assign(photo,{creator:{'@id':rights.creator['@id']},copyrightHolder:{'@id':rights.copyrightHolder['@id']},
+      Object.assign(photo,{creator:{'@id':owner,'@type':'Person',name:ownerProfile.legalName},copyrightHolder:{'@id':rights.copyrightHolder['@id']},
         creditText:rights.creditText,copyrightNotice:rights.copyrightNotice,license:origin+route.license,acquireLicensePage:origin+route.quote});
     }else{
       assert.equal(src,existingUnattributed,src+': new or unattributed photo needs rights review');

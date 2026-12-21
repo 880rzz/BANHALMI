@@ -30,7 +30,7 @@ for(const route of routes)for(const viewport of [{width:390,height:844},{width:1
     expect(conversion.searchParams.get('art_type')).toBe('performer');
     expect(conversion.hash).toBe('#quote-calculator');
     const buttons=gallery.locator('[data-universal-gallery-scope="public-art"] button[data-lightbox-src]');
-    await expect(buttons).toHaveCount(35);
+    await expect(buttons).toHaveCount(39);
     const roster=await buttons.evaluateAll(items=>items.map(b=>b.getAttribute('data-lightbox-src')));
     const responsive=await buttons.evaluateAll(items=>items.flatMap(b=>
       [...b.querySelectorAll('img[srcset],source[srcset]')].flatMap(element=>
@@ -61,6 +61,13 @@ for(const route of routes)for(const viewport of [{width:390,height:844},{width:1
     for(const src of roster){
       await page.keyboard.press('ArrowRight');
       await expect(shown).toHaveAttribute('src',src);
+      if(/(?:alley-beige-coat|windblown-close-up|longboard-city|curly-haired-upward-gaze)-portrait\.webp$/.test(src)){
+        const thumb=buttons.nth(roster.indexOf(src));
+        await expect(caption).toHaveText(await thumb.getAttribute('data-lightbox-cap'));
+        await expect(rightsLinks).toHaveCount(2);
+        await expect(rightsLinks.first()).toHaveAttribute('href',await thumb.getAttribute('data-lightbox-link-1'));
+        await expect(rightsLinks.last()).toHaveAttribute('href',await thumb.getAttribute('data-lightbox-link-2'));
+      }
     }
     await expect(page.locator('.age-verification-dialog')).toHaveCount(0);
     await page.keyboard.press('Escape');
