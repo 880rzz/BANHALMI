@@ -96,3 +96,23 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
  const october=html.slice(octoberIndex,html.indexOf('</article>',octoberIndex));
  assert.ok(octoberIndex>0&&october.includes('datetime="2026-10-20"')&&october.includes('pfbid02Me9xLb')&&!october.includes('pfbid0HsjDoV8ASs1oUX1'));
 });
+
+for(const [path,locale] of files)test('Consolidated archival references preserve project sources and older anchors: '+locale,()=>{
+ const html=fs.readFileSync(path.slice(1)+'index.html','utf8');
+ const cards=[...html.matchAll(/<article\b[^>]*\bclass="reference-card[^"]*"[^>]*>[\s\S]*?<\/article>/g)].map(x=>x[0]);
+ const withSource=part=>cards.filter(x=>x.includes(part));
+ const sameCard=(parts)=>{
+  const owners=withSource(parts[0]);
+  assert.equal(owners.length,1,parts[0]);
+  for(const part of parts.slice(1))assert.ok(owners[0].includes(part),part);
+  return owners[0];
+ };
+ const milestones=sameCard(['Q9vXitVpo7Y','/legacy-lovas.webp','hungaryfoundation.org/milestones-hungarian-house-ny','mandiner.hu/kultura/2016/10/liptak-bela-mozi-helyett-forradalom','maszol.ro/kulfold/A-magyar-autonomia-eselye','id="reference-entry-999d5263dd0a10a34bb3"','id="reference-entry-ad30ebfcfe37d85f00e8"']);
+ assert.equal((milestones.match(/<img\b/g)||[]).length,1);
+ sameCard(['banhalmi-art-2018-a-no-vilaga-original-book-cover.webp','mindennapkonyv.hu/mindennapi/olvastuk/a-noi-let-kilenc-fordulopontja']);
+ sameCard(['bn2025-6.pdf#page=8','talalunk-kozos-nevezot','becsinaplo-2025-kufstein-magyarok-ausztriaban-headline.webp']);
+ const zarido=sameCard(['id="reference-entry-e414ce7f314896a3c5b7"','/web/20210723222905/https://zarido.hu/','/web/20210723223130/https://zarido.hu/','/web/20210723223124/https://zarido.hu/']);
+ assert.equal((zarido.match(/href="https:\/\/web\.archive\.org\/web\//g)||[]).length,3);
+ assert.doesNotMatch(zarido,/href="https:\/\/zarido\.hu\//);
+ assert.doesNotMatch(sameCard(['https://hivatasunk.hu/uploads/2022/06/HIV_2021_3-4_reklam_mentes-1.pdf#page=29']),/<img\b/);
+});

@@ -675,7 +675,8 @@
     ],
     "url": "https://memoryproject.online/laszlo-papp/",
     "projects": [
-      "youtube:Q9vXitVpo7Y"
+      "youtube:Q9vXitVpo7Y",
+      "mandiner.hu/belfold/2024/10/azt-akartam-hogy-ez-vilagga-menjen-harom-hos-new-york-kornyekerol"
     ]
   },
   {
@@ -820,6 +821,29 @@
     "projects": [
       "epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf",
       "likebalaton.hu/telepules/tihany/hireink/specialis-virtualis-kiallitas-lathato-tihanyban-interju-a-festonovel-228645"
+    ]
+  },
+  {
+    "name": "Rába Tímea",
+    "aliases": [
+      "Tímea Rába",
+      "Rába Timi",
+      "Timi Rába"
+    ],
+    "url": "https://nlc.hu/sztarok/20211110/raba-timi-csalad-konyhafonok-vip-interju/",
+    "projects": [
+      "story.hu/cimlapsztori/2024/03/22/raba-timea-onbizalomhiany-anyasag-modell-szepsegkiralyno",
+      "glamour.hu/sztarhirek/raba-timi-interju-karrier-csalad/pbsyz0x"
+    ]
+  },
+  {
+    "name": "Gönczi Rebeka",
+    "aliases": [
+      "Rebeka Gönczi"
+    ],
+    "url": "https://kincsempark.hu/2023/05/15/a-harmadik-noi-szazadosunk-gonczi-rebeka-100-sikere/",
+    "projects": [
+      "origo.hu/sport/sport-egyeni/2023/05/lovassport-gonczi-rebeka-kincsem-park-cantel-racing"
     ]
   }
 ]

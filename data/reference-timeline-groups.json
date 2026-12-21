@@ -142,7 +142,31 @@
       "https://zarido.hu/muvesz-az-uzlet-mogott-1-resz/",
       "https://zarido.hu/muvesz-az-uzlet-mogott-2-resz/"
     ],
-    "preserveRecordAnchors": true
+    "preserveRecordAnchors": true,
+    "archiveMirrors": {
+      "https://zarido.hu/muvesz-az-uzlet-mogott-3-resz-a-nagykovet/": "https://web.archive.org/web/20210723223124/https://zarido.hu/muvesz-az-uzlet-mogott-3-resz-a-nagykovet/",
+      "https://zarido.hu/muvesz-az-uzlet-mogott-1-resz/": "https://web.archive.org/web/20210723222905/https://zarido.hu/muvesz-az-uzlet-mogott-1-resz/",
+      "https://zarido.hu/muvesz-az-uzlet-mogott-2-resz/": "https://web.archive.org/web/20210723223130/https://zarido.hu/muvesz-az-uzlet-mogott-2-resz/"
+    },
+    "sourceLabels": {
+      "https://zarido.hu/muvesz-az-uzlet-mogott-1-resz/": [
+        "Záridő · Part I: New York (archive)",
+        "Záridő · Teil I: New York (Archiv)",
+        "Záridő · I. rész: New York (archívum)"
+      ],
+      "https://zarido.hu/muvesz-az-uzlet-mogott-2-resz/": [
+        "Záridő · Part II: portraying women (archive)",
+        "Záridő · Teil II: Frauenporträts (Archiv)",
+        "Záridő · II. rész: Fókuszban a női lélek (archívum)"
+      ]
+    },
+    "archiveLabels": [
+      [
+        "Záridő · Part III: the ambassador (archive)",
+        "Záridő · Teil III: der Botschafter (Archiv)",
+        "Záridő · III. rész: A nagykövet (archívum)"
+      ]
+    ]
   },
   {
     "primary": "https://kultura.hu/percenkent-valtozo-kiallitas-nyilik-a-balatonnal/",
@@ -155,9 +179,14 @@
     "preserveRecordAnchors": true
   },
   {
-    "primary": "https://www.hungaryfoundation.org/milestones-hungarian-house-ny/",
+    "primary": "https://mandiner.hu/belfold/2024/10/azt-akartam-hogy-ez-vilagga-menjen-harom-hos-new-york-kornyekerol",
     "related": [
-      "https://kanadaihirlap.com/2016/10/25/lovas-gyorgy-56-os-gyilkossagaival-dicsekszik/"
+      "https://www.hungaryfoundation.org/milestones-hungarian-house-ny/",
+      "https://www.youtube.com/watch?v=Q9vXitVpo7Y",
+      "https://kanadaihirlap.com/2016/10/25/lovas-gyorgy-56-os-gyilkossagaival-dicsekszik/",
+      "https://mandiner.hu/kultura/2016/10/mismas-gyorgy-1956-usa-corvin-koz",
+      "https://mandiner.hu/kultura/2016/10/liptak-bela-mozi-helyett-forradalom",
+      "https://maszol.ro/kulfold/A-magyar-autonomia-eselye"
     ],
     "eventDate": "2016-10-22",
     "preserveRecordAnchors": true,
@@ -166,6 +195,31 @@
         "Canadian Hungarian Herald · editorial commentary",
         "Kanadischer Ungarischer Herald · redaktioneller Kommentar",
         "Kanadai Magyar Hírlap · véleménycikk, kontextus"
+      ],
+      "https://mandiner.hu/kultura/2016/10/mismas-gyorgy-1956-usa-corvin-koz": [
+        "Mandiner · György Mismás interview",
+        "Mandiner · Interview mit György Mismás",
+        "Mandiner · interjú Mismás Györggyel"
+      ],
+      "https://mandiner.hu/kultura/2016/10/liptak-bela-mozi-helyett-forradalom": [
+        "Mandiner · Béla Lipták interview with original credited portrait",
+        "Mandiner · Béla Lipták im Interview mit dem ursprünglich veröffentlichten Porträt",
+        "Mandiner · interjú Lipták Bélával, az eredeti fotóval"
+      ],
+      "https://maszol.ro/kulfold/A-magyar-autonomia-eselye": [
+        "Maszol · later editorial reuse of the Béla Lipták portrait",
+        "Maszol · spätere redaktionelle Verwendung des Béla-Lipták-Porträts",
+        "Maszol · a Lipták Béla-portré későbbi szerkesztőségi közlése"
+      ],
+      "https://www.hungaryfoundation.org/milestones-hungarian-house-ny/": [
+        "Hungary Foundation · exhibition report",
+        "Hungary Foundation · Ausstellungsporträt",
+        "Hungary Foundation · kiállítási beszámoló"
+      ],
+      "https://www.youtube.com/watch?v=Q9vXitVpo7Y": [
+        "YouTube · original project film",
+        "YouTube · ursprünglicher Projektfilm",
+        "YouTube · a projekt eredeti filmje"
       ]
     }
   },
@@ -175,5 +229,141 @@
       "https://vehir.hu/cikk/70153-a-muveszet-segitsegevel-leplezik-le-az-ai-hazugsagait"
     ],
     "preserveRecordAnchors": true
+  },
+  {
+    "primary": "https://story.hu/cimlapsztori/2024/03/22/raba-timea-onbizalomhiany-anyasag-modell-szepsegkiralyno/",
+    "related": [
+      "https://www.blikk.hu/sztarvilag/hazai-sztarok/raba-timea-napjainkban-szepsegverseny/he2xs0b"
+    ],
+    "preserveRecordAnchors": true
+  },
+  {
+    "primary": "https://www.milcclub.com/mostvagysoha",
+    "related": [
+      "https://www.milcclub.com/post/a-pillanat-ami-majd-lesz-az-most-volt"
+    ],
+    "preserveRecordAnchors": true,
+    "sourceLabels": {
+      "https://www.milcclub.com/post/a-pillanat-ami-majd-lesz-az-most-volt": [
+        "Milcclub · workshop and exhibition report",
+        "Milcclub · Bericht über Workshop und Ausstellung",
+        "Milcclub · workshop- és kiállítási beszámoló"
+      ]
+    }
+  },
+  {
+    "primary": "https://rolunk.at/nepcsoportunk/talalunk-kozos-nevezot/",
+    "related": [
+      "https://www.becsinaplo.eu/newspaper_archive/bn2025-6.pdf"
+    ],
+    "eventDate": "2025-11-21",
+    "relatedPages": {
+      "https://www.becsinaplo.eu/newspaper_archive/bn2025-6.pdf": 8
+    },
+    "preserveRecordAnchors": true,
+    "sourceLabels": {
+      "https://www.becsinaplo.eu/newspaper_archive/bn2025-6.pdf": [
+        "Bécsi Napló · print report, p. 8",
+        "Bécsi Napló · gedruckter Bericht, S. 8",
+        "Bécsi Napló · nyomtatott beszámoló, 8. oldal"
+      ]
+    }
+  },
+  {
+    "primary": "https://www.banhalmi.art/hu/exhibitions/mas-kepp-mas.html",
+    "related": [
+      "https://vehir.hu/cikk/76376-mindenki-maskeppen-mas"
+    ],
+    "eventDate": "2025",
+    "preserveRecordAnchors": true,
+    "sourceLabels": {
+      "https://vehir.hu/cikk/76376-mindenki-maskeppen-mas": [
+        "Vehír · exhibition preview",
+        "Vehír · Vorbericht zur Ausstellung",
+        "Vehír · kiállítási előzetes"
+      ]
+    }
+  },
+  {
+    "primary": "https://www.artisbusiness.hu/hu/hireink/muveszet-elvitelre-a-hazai-starbucks-kavezokban-629/",
+    "related": [
+      "https://esemenymenedzser.hu/esemeny/promociok-akciok/eleteket-menthet-az-uj-muveszeti-projekt.html",
+      "https://web.archive.org/web/20211025051114/https://zarido.hu/a-nagy-mentoakcio-muveszet-elvitelre/"
+    ],
+    "eventDate": "2021-09-20",
+    "preserveRecordAnchors": true,
+    "sourceLabels": {
+      "https://esemenymenedzser.hu/esemeny/promociok-akciok/eleteket-menthet-az-uj-muveszeti-projekt.html": [
+        "Eseménymenedzser · campaign report",
+        "Eseménymenedzser · Bericht zur Spendenaktion",
+        "Eseménymenedzser · beszámoló a gyűjtésről"
+      ],
+      "https://web.archive.org/web/20211025051114/https://zarido.hu/a-nagy-mentoakcio-muveszet-elvitelre/": [
+        "Záridő · Art to Go campaign report (archive)",
+        "Záridő · Bericht zu Kunst zum Mitnehmen (Archiv)",
+        "Záridő · Művészet Elvitelre-beszámoló (archívum)"
+      ]
+    }
+  },
+  {
+    "primary": "https://viennafamilynetwork.com/5-minutes-with-katy-atzberger-member-business-coordinator/",
+    "related": [
+      "https://viennafamilynetwork.com/about-us/"
+    ],
+    "preserveRecordAnchors": true,
+    "sourceLabels": {
+      "https://viennafamilynetwork.com/about-us/": [
+        "Vienna Family Network · committee credits",
+        "Vienna Family Network · Fotocredit des Vorstands",
+        "Vienna Family Network · a vezetőség portréfotóinak kreditje"
+      ]
+    }
+  },
+  {
+    "primary": "https://volksgruppen.orf.at/magyarok/stories/3327245/",
+    "related": [],
+    "eventDate": "2025-10-23"
+  },
+  {
+    "primary": "https://www.banhalmi.art/hu/books/book-anovilaga.html",
+    "related": [
+      "https://mindennapkonyv.hu/mindennapi/olvastuk/a-noi-let-kilenc-fordulopontja-banhalmi-norbert-a-no-vilaga"
+    ],
+    "eventDate": "2018",
+    "preserveRecordAnchors": true,
+    "sourceLabels": {
+      "https://mindennapkonyv.hu/mindennapi/olvastuk/a-noi-let-kilenc-fordulopontja-banhalmi-norbert-a-no-vilaga": [
+        "Mindennapi Könyv · book review",
+        "Mindennapi Könyv · Buchbesprechung",
+        "Mindennapi Könyv · könyvajánló"
+      ]
+    }
+  },
+  {
+    "primary": "https://www.youtube.com/watch?v=AfK29ELPWBY",
+    "related": [
+      "https://nlc.hu/foto/20150306/a-no-otven-arnyalata-foto/"
+    ],
+    "eventDate": "2015",
+    "preserveRecordAnchors": true,
+    "sourceLabels": {
+      "https://nlc.hu/foto/20150306/a-no-otven-arnyalata-foto/": [
+        "NLC · photo feature on the same series",
+        "NLC · Fotoreportage über dieselbe Serie",
+        "NLC · képriport ugyanarról a fotósorozatról"
+      ]
+    }
+  },
+  {
+    "primary": "https://hivatasunk.hu/uploads/2022/06/HIV_2021_3-4_reklam_mentes-1.pdf",
+    "related": [],
+    "printedPage": 29,
+    "archiveLabels": [
+      [
+        "Hivatásunk · print p. 26 (PDF p. 29)",
+        "Hivatásunk · gedruckte S. 26 (PDF-S. 29)",
+        "Hivatásunk · nyomtatott 26. oldal (PDF 29. oldal)"
+      ]
+    ]
   }
 ]

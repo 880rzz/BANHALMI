@@ -529,5 +529,86 @@
       "Titelausschnitt aus dem VFN-Interview mit Katy Atzberger, deren Porträt von Norbert Bánhalmi stammt.",
       "Katy Atzberger VFN-interjújának címkivágása; a cikk Bánhalmi Norbert portréját használja."
     ]
+  },
+  {
+    "url": "https://rolunk.at/nepcsoportunk/talalunk-kozos-nevezot/",
+    "path": "/assets/img/events/reference-covers/becsinaplo-2025-kufstein-magyarok-ausztriaban-headline.webp",
+    "width": 443,
+    "height": 44,
+    "alt": [
+      "Printed headline from Bécsi Napló’s report on the 2025 Kufstein conference, ‘Magyarok Ausztriában’.",
+      "Gedruckter Titel „Magyarok Ausztriában“ aus dem Bericht der Bécsi Napló zur Kufstein-Tagung 2025.",
+      "A Bécsi Napló Magyarok Ausztriában című, 2025-ös Kufstein-beszámolójának nyomtatott címe."
+    ],
+    "sourcePage": "https://www.becsinaplo.eu/newspaper_archive/bn2025-6.pdf#page=8"
+  },
+  {
+    "url": "https://volksgruppen.orf.at/magyarok/stories/3327245/",
+    "path": "/assets/img/events/reference-covers/orf-2025-collegium-hungaricum-commemoration-headline.webp",
+    "width": 492,
+    "height": 54,
+    "alt": [
+      "ORF headline excerpt on the 23 October 2025 commemoration at Collegium Hungaricum Vienna.",
+      "ORF-Titelausschnitt zur Gedenkfeier im Collegium Hungaricum Wien am 23. Oktober 2025.",
+      "Az ORF cikkcíme a Collegium Hungaricum 2025. október 23-i bécsi megemlékezéséről."
+    ]
+  },
+  {
+    "url": "https://www.banhalmi.art/hu/exhibitions/mas-kepp-mas.html",
+    "path": "/assets/img/events/reference-covers/vehir-2024-mindenki-maskeppen-mas-headline.webp",
+    "width": 560,
+    "height": 53,
+    "alt": [
+      "Headline excerpt from Vehír’s ‘Mindenki másképpen más’ preview of the Más/KÉPp/Más exhibition.",
+      "Titelausschnitt aus dem Vehír-Vorbericht „Mindenki másképpen más“ zur Ausstellung Más/KÉPp/Más.",
+      "A Vehír Mindenki másképpen más című előzetesének címkivágása a Más/KÉPp/Más kiállításról."
+    ],
+    "sourcePage": "https://vehir.hu/cikk/76376-mindenki-maskeppen-mas"
+  },
+  {
+    "url": "https://www.tixa.hu/mituzensz_akepeiddel_workshop_besmartklub20171028",
+    "path": "/assets/img/events/reference-covers/tixa-2017-mit-uzensz-a-kepeiddel-workshop-headline.webp",
+    "width": 560,
+    "height": 64,
+    "alt": [
+      "Original Tixa listing title for the ‘Mit üzensz a képeiddel?’ photography workshop on 28 October 2017.",
+      "Originaltitel des Tixa-Eintrags zum Fotoworkshop „Mit üzensz a képeiddel?“ am 28. Oktober 2017.",
+      "A 2017. október 28-i Mit üzensz a képeiddel? műhely eredeti Tixa-programcíme."
+    ]
+  },
+  {
+    "url": "https://www.milcclub.com/post/%C3%BAton-a-f%C3%B6ld-k%C3%B6z%C3%A9ppontja-fel%C3%A9",
+    "path": "/assets/img/events/reference-covers/milcclub-2020-uton-a-fold-kozeppontja-fele-headline.webp",
+    "width": 382,
+    "height": 43,
+    "alt": [
+      "Headline excerpt from the Milc Club article on Olympus field testing with the Ariadne cave research association.",
+      "Titelausschnitt des Milc-Club-Artikels zu Olympus-Praxistests mit dem Höhlenforschungsverein Ariadne.",
+      "Az Olympus és az Ariadne barlangfotós terepmunkájáról szóló Milc Club-cikk címkivágása."
+    ]
+  },
+  {
+    "url": "https://www.banhalmi.art/hu/books/book-anovilaga.html",
+    "path": "/assets/img/events/reference-covers/banhalmi-art-2018-a-no-vilaga-original-book-cover.webp",
+    "width": 1106,
+    "height": 1096,
+    "alt": [
+      "Original cover of the 2018 photobook A Nő világa.",
+      "Originalumschlag des Fotobuchs A Nő világa aus dem Jahr 2018.",
+      "A Nő világa című, 2018-as fotókönyv eredeti borítója."
+    ],
+    "photoSource": "https://www.banhalmi.art/assets/img/books/book-anovilaga/book-anovilaga-01.webp",
+    "credit": "Bánhalmi Norbert"
+  },
+  {
+    "url": "https://www.artisbusiness.hu/hu/hireink/muveszet-elvitelre-a-hazai-starbucks-kavezokban-629/",
+    "path": "/assets/img/events/reference-covers/art-is-business-2021-starbucks-exhibition-headline.webp",
+    "width": 750,
+    "height": 80,
+    "alt": [
+      "Art is Business headline on the Olympus and Starbucks charity exhibition in 2021.",
+      "Titel des Art-is-Business-Berichts über die Benefizausstellung von Olympus und Starbucks 2021.",
+      "Az Art is Business cikkcíme az Olympus és a Starbucks 2021-es jótékonysági kiállításáról."
+    ]
   }
 ]
