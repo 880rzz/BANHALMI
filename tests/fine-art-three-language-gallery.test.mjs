@@ -3,8 +3,8 @@ import {readFileSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
 const pages=["fine-art/index.html","de-at/fine-art/index.html","hu/muveszi-fotografia/index.html"];
 const expectedHero="/assets/img/fine-art/hero/fine-art-hero-960.webp";
-const expectedImageCount=35;
-const suppliedStems=["beach-dance","black-dress-stone-window","waterfront-dance","fence-fashion-portrait","tree-side-portrait","low-key-eyewear-portrait","flat-cap-portrait","seated-eyewear-portrait","pink-haired-street-portrait","branches-portrait","knit-hat-and-cup-portrait","straw-hat-portrait","colourful-night-portrait","closed-eyes-portrait","open-hoodie-studio-portrait","fractured-reflection-portrait","warm-sunglasses-portrait","violet-eyewear-portrait","table-violin-portrait","curve-of-light-portrait","backlit-profile-portrait","red-umbrella-portrait"];
+const expectedImageCount=39;
+const suppliedStems=["beach-dance","black-dress-stone-window","waterfront-dance","fence-fashion-portrait","tree-side-portrait","low-key-eyewear-portrait","flat-cap-portrait","seated-eyewear-portrait","pink-haired-street-portrait","branches-portrait","knit-hat-and-cup-portrait","straw-hat-portrait","colourful-night-portrait","closed-eyes-portrait","open-hoodie-studio-portrait","fractured-reflection-portrait","warm-sunglasses-portrait","violet-eyewear-portrait","table-violin-portrait","curve-of-light-portrait","backlit-profile-portrait","red-umbrella-portrait","alley-beige-coat-portrait","windblown-close-up-portrait","longboard-city-portrait","curly-haired-upward-gaze-portrait"];
 const supplied=suppliedStems.map(name=>"/assets/img/fine-art/service-gallery/banhalmi-fine-art-"+name+".webp");
 const removedPublic=[
  "/assets/img/fine-art/archive-extended/banhalmi-art-archive-19-monochrome-intimate-portrait.webp",
@@ -29,7 +29,7 @@ for(const page of pages){
  const paths=[...publicGallery.matchAll(/data-lightbox-src="([^"]+)"/g)].map(m=>m[1]);
  const sources=[...section.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map(m=>m[1]);
  assert.equal(paths.length,expectedImageCount,page+": selected public roster count changed");
- assert.equal(createHash("sha256").update(paths.join("\n")).digest("hex"),"b1ddc1b8e6c7b6dd85e073d3719090cd51a1d44a10b728a72ebad8c8b2a08a81",page+": reviewed public lightbox order changed");
+ assert.equal(createHash("sha256").update(paths.join("\n")).digest("hex"),"22321beac3c9aa3cf199178dc2270707d1be00f52f8d4b3462efb86152746188",page+": reviewed public lightbox order changed");
  assert.doesNotMatch(html,/SN 365_7_23_01_07|COMMIT TO SOMETHING|woman-and-child-portrait|IMG_7168\.jpg|9E0E9A75-15BF-48E8-A7C7-1B16E301A3AC/,page+": held artwork and the skipped duplicate upload must stay out");
  assert.deepEqual(sources,paths,page+": public image source and lightbox order diverge");
  assert.deepEqual(paths.filter(path=>supplied.includes(path)).toSorted(),supplied.toSorted(),page+": owner-supplied photographs must each appear once");
@@ -84,14 +84,18 @@ for(const page of pages){
   if(graphPaths[i].endsWith("study-01-horizontal-light.webp")){
    for(const prop of ["creator","copyrightHolder","creditText","license","acquireLicensePage"])assert.ok(!image[prop],page+": unverified basketball rights were attributed");
   }else{
-   assert.ok(image.creator?.["@id"]==="https://www.banhalmi.art/#about"&&image.license&&image.acquireLicensePage&&image.creditText,page+": verified rights missing");
+   assert.ok(image.creator?.["@id"]==="https://www.banhalmi.art/#about"&&image.creator?.["@type"]==="Person"&&image.creator?.name==="Bánhalmi Norbert"&&image.license&&image.acquireLicensePage&&image.creditText&&image.copyrightNotice,page+": verified rights missing");
+  }
+  if(!graphPaths[i].endsWith("study-01-horizontal-light.webp")){
+   const rights={en:["/terms-conditions/","/requestaquote/"],hu:["/hu/aszf/","/hu/ajanlatkeres/"],"de-AT":["/de-at/agb/","/de-at/anfrage/"]}[gallery.inLanguage];
+   assert.deepEqual([image.license,image.acquireLicensePage],rights.map(path=>canon+path),page+": licensing and acquisition must use the localized first-party URLs");
   }
   for(const prop of ["contentLocation","locationCreated","digitalSourceType","dateCreated"])assert.ok(!image[prop],page+": unsupported capture or AI claim: "+prop);
  }
  const webpage=graphs.find(x=>x["@type"]==="WebPage"&&x.mainEntity);
  assert.equal(webpage.mainEntity["@id"],gallery["@id"],page+": page must connect its public gallery");
  assert.ok(!existsSync("assets/img/fine-art/service-gallery/banhalmi-fine-art-woman-and-child-portrait.webp"),page+": privacy-held image must not be in the working source");
- console.log(page+": 35 people-led public images, hero, structured media and locale parity verified");
+ console.log(page+": 39 people-led public images, hero, structured media and locale parity verified");
 }
 
 // Only sanitized WebP is published, never the owner's source JPEG or embedded EXIF/GPS/IPTC/XMP.

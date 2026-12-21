@@ -7707,6 +7707,142 @@
         "width": 1024,
         "height": 1536
       }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-alley-beige-coat-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-alley-beige-coat-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-alley-beige-coat-portrait.webp",
+        "description": "Smiling woman in a beige coat in a narrow, graffiti-lined street",
+        "caption": "Smiling woman in a beige coat in a narrow, graffiti-lined street",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-windblown-close-up-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-windblown-close-up-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-windblown-close-up-portrait.webp",
+        "description": "Close-up portrait of a woman with windblown hair and her hands framing her face",
+        "caption": "Close-up portrait of a woman with windblown hair and her hands framing her face",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-longboard-city-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-longboard-city-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-longboard-city-portrait.webp",
+        "description": "Woman in a red jacket sitting with a longboard among high-rise buildings",
+        "caption": "Woman in a red jacket sitting with a longboard among high-rise buildings",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-21",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-curly-haired-upward-gaze-portrait.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-curly-haired-upward-gaze-portrait.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-curly-haired-upward-gaze-portrait.webp",
+        "description": "Curly-haired woman looking up and smiling on a city street",
+        "caption": "Curly-haired woman looking up and smiling on a city street",
+        "genre": "fine-art photography",
+        "keywords": [
+          "fine art",
+          "editorial portrait",
+          "portrait photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Norbert Bánhalmi"
+        },
+        "width": 1536,
+        "height": 1024
+      }
     }
   ]
 }
