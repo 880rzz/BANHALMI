@@ -81,7 +81,9 @@ test('without native timeline support the original static fade stays in place',a
   await page.goto('/event-references/',{waitUntil:'domcontentloaded'});
   const hero=page.locator('.event-reference-site-hero');
   await expect(hero).not.toHaveAttribute('data-bn-diagonal-motion');
-  await expect(hero).toHaveCSS('background-image',/navy-rail-fade\.svg/);
+  await expect(hero).toHaveCSS('background-image',/blue-index\.svg/);
+  await expect(hero).toHaveCSS('background-size',/auto, 100% 100%/);
+  await expect(hero).not.toHaveCSS('background-image',/navy-rail-fade/);
 });
 
 test('sparse upper strokes fade on the photographed home and portrait surfaces',async({page})=>{

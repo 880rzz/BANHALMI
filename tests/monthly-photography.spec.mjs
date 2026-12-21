@@ -107,10 +107,14 @@ for (const [plan,quote] of routes) for (const width of [820,1024]) {
       if(card === '.ro-notes'){
         expect(layers.overlay||layers.base).toMatch(/diagonal\/blue-index\.svg/);
         if(layers.overlay) expect(layers.mask).toMatch(/linear-gradient\(.*98%/);
-      }else expect(layers.base).toMatch(/editorial-card-contour\.svg/);
+      }else{
+        expect(layers.overlay).toBe('');
+        expect(layers.base).toMatch(/^linear-gradient\(135deg, rgb\(246, 247, 248\) 16%/);
+        expect(layers.base).not.toContain('url(');
+      }
       expect(layers.base).toMatch(/linear-gradient/);
     }
-    const asset = await page.request.get('/assets/img/brand/editorial-card-contour.svg');
+    const asset = await page.request.get('/assets/img/brand/diagonal/blue-index.svg?v=quiet-v3-sparse');
     expect(asset.ok()).toBe(true);
     await page.emulateMedia({forcedColors:'active'});
     await expect(page.locator('.ro-card.ro-notes')).toHaveCSS('background-image','none');
