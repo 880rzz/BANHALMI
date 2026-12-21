@@ -8,8 +8,7 @@
     "url": "https://at.usembassy.gov/ambassador-art-fisher/",
     "projects": [
       "published-selectusa-investors-luncheon",
-      "published-destination-usa-vienna",
-      "linkedin:7539208761354256385"
+      "published-destination-usa-vienna"
     ]
   },
   {
@@ -37,8 +36,7 @@
     "aliases": [],
     "url": "https://at.linkedin.com/in/karin-zeltner",
     "projects": [
-      "published-selectusa-investors-luncheon",
-      "linkedin:7539208761354256385"
+      "published-selectusa-investors-luncheon"
     ]
   },
   {
@@ -55,8 +53,7 @@
     "url": "https://de.newsroom.ibm.com/Marco-Porak",
     "projects": [
       "published-amcham-empowerus-launch",
-      "amcham-destination-vienna-song-contest",
-      "linkedin:7539208761354256385"
+      "amcham-destination-vienna-song-contest"
     ],
     "locales": {
       "en": "https://at.linkedin.com/in/marco-porak"
@@ -194,7 +191,8 @@
       "baka-vienna-community-reception-2026",
       "published-hungarian-school-centenary",
       "reference-album-72177720333284169",
-      "featured-st-stephens-ball"
+      "featured-st-stephens-ball",
+      "https://www.becsinaplo.at/post/advent-a-belvederenel-csaszarvarosi-karacsony-a-k-k-weihnachtsmarkton"
     ]
   },
   {
@@ -851,14 +849,6 @@
     ]
   },
   {
-    "name": "Erich Arthold",
-    "aliases": [],
-    "url": "https://www.wpcf.at/de/prof-ericharthold",
-    "projects": [
-      "linkedin:7539208761354256385"
-    ]
-  },
-  {
     "name": "Palya Bea",
     "aliases": [
       "Bea Palya"
@@ -916,6 +906,16 @@
     "url": "https://hu.linkedin.com/in/%C3%B6rs-czenczer-26b59b113",
     "projects": [
       "reference-entry-e742f404c8da96bc6104"
+    ]
+  },
+  {
+    "name": "Karl von Habsburg",
+    "aliases": [
+      "Habsburg Károly"
+    ],
+    "url": "https://karlvonhabsburg.at/leben/aemter-funktionen/",
+    "projects": [
+      "https://www.becsinaplo.at/post/advent-a-belvederenel-csaszarvarosi-karacsony-a-k-k-weihnachtsmarkton"
     ]
   }
 ]

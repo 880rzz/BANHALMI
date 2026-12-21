@@ -11,6 +11,25 @@ const paths=['/event-references/','/de-at/eventreferenzen/','/hu/rendezvenyrefer
 const locale=['en','de-AT','hu-HU'];
 const json=JSON.parse(fs.readFileSync('public-reference-catalog.json','utf8'));
 const getId=url=>new URL(url).hash.slice(1);
+test('guest gala is only a personal header note; the Belvedere working reference keeps verified people',()=>{
+ const guest='reference-entry-29a64634706cb382bdde';
+ const raw=JSON.stringify(json);
+ assert.ok(!raw.includes(guest)&&!raw.includes('7539208761354256385')&&!raw.includes('amcham-jahresausklang-vereinte'));
+ for(const path of paths){
+  const html=fs.readFileSync(path.slice(1)+'index.html','utf8');
+  assert.equal(html.split('id="'+guest+'"').length,2,'one compatible fragment');
+  assert.match(html,new RegExp('<section[^>]*event-reference-site-hero[^>]*>[\\s\\S]*?<aside[^>]*id="'+guest+'"[^>]*aria-labelledby="reference-year-end-title"'));
+  for(const entry of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))assert.ok(!entry[1].includes(guest));
+  assert.doesNotMatch(html,/7539208761354256385|amcham-jahresausklang-vereinte|id="latest-reference-title"/);
+  const card=html.match(/<article[^>]*id="reference-entry-9eaf46acf580d49a33db"[^>]*>[\s\S]*?<\/article>/)?.[0];
+  assert.ok(card);
+  assert.match(card,/<time datetime="2026-11-27">[\s\S]*?<time datetime="2026-11-30">/);
+  assert.match(card,/data-reference-slot="summary"[\s\S]*?<strong><a data-reference-person[^>]*karlvonhabsburg\.at[\s\S]*?<strong><a data-reference-person[^>]*rolunk\.at/);
+  assert.equal(card.split('becsiszelet.at/de/post/advent-belvedere-wien-2026-eroeffnung').length,2);
+  assert.match(html,/id="published-amcham-empowerus-launch"/);
+ }
+});
+
 const same=content=>[...content.matchAll(/<article\b[^>]*\bdata-reference-card="([^"]*)"([^>]*)>/g)]
  .filter(m=>m[1]!=='wiki-index'&&!m[2].includes('data-reference-appearance'))
  .map(m=>m[2].match(/(?:^|\s)id="([^"]+)"/)?.[1]);

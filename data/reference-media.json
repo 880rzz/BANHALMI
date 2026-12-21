@@ -1857,9 +1857,9 @@
       "Advent a Belvederénél – Császárvárosi karácsony a K&K Weihnachtsmarkton"
     ],
     "description": [
-      "At Vienna’s Upper Belvedere, the Bécsi Napló’s report follows the Christmas market and the flavours it brought to the palace grounds. The article credits Norbert Bánhalmi. The image shown here is the official cover of our gallery for the opening on 27 November.",
-      "Der Bécsi Napló berichtet vom Weihnachtsmarkt und seinen kulinarischen Angeboten vor dem Oberen Belvedere in Wien. Der Artikel nennt Norbert Bánhalmi als Fotografen. Hier ist das offizielle Titelbild unseres Albums zur Eröffnung am 27. November zu sehen.",
-      "A Bécsi Napló a bécsi Felső-Belvedere előtti karácsonyi vásárról és az oda érkező ízekről írt. A lap Bánhalmi Norbertet nevezi meg fotósként. Itt a november 27-i megnyitó saját albumának hivatalos borítója látható."
+      "Karl von Habsburg, patron of the market, and Edit Szilágyiné Bátorfi, Hungary’s ambassador to Austria, attended the official opening. The image shown here is the official Flickr album cover for the opening.",
+      "Bei der feierlichen Eröffnung waren der Schirmherr Karl von Habsburg und Edit Szilágyiné Bátorfi, Ungarns Botschafterin in Österreich, zu Gast. Hier ist das offizielle Titelbild des Flickr-Albums zur Eröffnung zu sehen.",
+      "A hivatalos megnyitón a vásár fővédnöke, Habsburg Károly, valamint Szilágyiné Bátorfi Edit, Magyarország ausztriai nagykövete is részt vett. Itt a megnyitóról készült Flickr-album hivatalos borítója látható."
     ],
     "image": {
       "path": "/assets/img/references/media/kiskegyed-belvedere-cover.webp",
@@ -1876,6 +1876,11 @@
     },
     "related": [
       "https://www.flickr.com/photos/vipach/albums/72177720337063390/"
+    ],
+    "eventVenue": [
+      "Upper Belvedere, Vienna",
+      "Oberes Belvedere, Wien",
+      "Felső-Belvedere, Bécs"
     ]
   },
   {
