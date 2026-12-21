@@ -296,5 +296,61 @@
     "credit": "Norbert Bánhalmi",
     "date": "2026-04-23",
     "dateKind": "event"
+  },
+  {
+    "url": "https://www.instagram.com/p/DfFwSVDtI_3/",
+    "title": "OM SYSTEM DAY 2026 · The One Shot",
+    "publisher": "Norbert Bánhalmi",
+    "kind": "event",
+    "date": "2026-11-06",
+    "dateKind": "event",
+    "titles": [
+      "OM SYSTEM DAY 2026 · The One Shot",
+      "OM SYSTEM DAY 2026 · The One Shot",
+      "OM SYSTEM DAY 2026 · The One Shot"
+    ],
+    "sources": []
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=0yOP1w9dKvw",
+    "title": "IV Budapest Fotósviadal · Jury member",
+    "publisher": "Pannon Fényképészkör Egyesület · YouTube",
+    "kind": "authority",
+    "date": "2020-09-19",
+    "dateKind": "event",
+    "titles": [
+      "IV Budapest Fotósviadal · Jury member",
+      "IV. Budapester Fotósviadal · Jurymitglied",
+      "IV. Budapesti Fotósviadal · zsűritagság"
+    ],
+    "sources": []
+  },
+  {
+    "url": "https://bevasarloutca.hu/cikkek/ix-fotosviadal-2025",
+    "title": "IX Budapest Fotósviadal · Jury member",
+    "publisher": "Bevásárló és Tematikus Utcák (BUM)",
+    "kind": "authority",
+    "date": "2025-05-24",
+    "dateKind": "event",
+    "titles": [
+      "IX Budapest Fotósviadal · Jury member",
+      "IX. Budapester Fotósviadal · Jurymitglied",
+      "IX. Budapesti Fotósviadal · zsűritagság"
+    ],
+    "sources": []
+  },
+  {
+    "url": "https://bevasarloutca.hu/cikkek/x-fotosviadal-rovid-beszamolo",
+    "title": "X Budapest Fotósviadal · Jury member",
+    "publisher": "Bevásárló és Tematikus Utcák (BUM)",
+    "kind": "authority",
+    "date": "2026-05-09",
+    "dateKind": "event",
+    "titles": [
+      "X Budapest Fotósviadal · Jury member",
+      "X. Budapester Fotósviadal · Jurymitglied",
+      "X. Budapesti Fotósviadal · zsűritagság"
+    ],
+    "sources": []
   }
 ]

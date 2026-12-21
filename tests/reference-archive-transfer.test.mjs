@@ -64,8 +64,13 @@ for(const [locale,file] of Object.entries(files))test(`All old archive evidence 
  assert.equal(links(catalog).filter(x=>x==='https://www.becsinaplo.at/post/xxvii-becsi-magyar-tanchaztalalkozo').length,1);
  const studioAt=catalog.indexOf('data-media-project="artineris"');
  const studio=catalog.slice(catalog.lastIndexOf('<article ',studioAt),catalog.indexOf('</article>',studioAt));
- assert.match(studio,/artineris-first-party-source-excerpt\.webp/);
+ assert.match(studio,/artineris-instagram-artist-source-excerpt\.webp/);
+ assert.equal((studio.match(/<img\b/g)||[]).length,1);
+ assert.ok(links(studio).includes('https://www.instagram.com/artineris/p/Ddg0li7AEKt/'));
+ assert.match(catalog,/vfn-instagram-thanks-source-excerpt\.webp/);
+ assert.equal((catalog.match(/<img[^>]+vfn-instagram-thanks-source-excerpt\.webp/g)||[]).length,1);
+ assert.doesNotMatch(catalog,/undefined<\/figcaption/);
  assert.doesNotMatch(studio,/artineris-banhalmi-archive\.webp|budapest\.artineris\.com\/[^"]*codice=/);
  assert.ok(links(studio).some(x=>x.endsWith('/artineris-evidence.json')));
- assert.ok(links(studio).some(x=>x==='https://www.banhalmi.art/writing.html#budapest-artineris'));
+ assert.ok(links(studio).some(x=>x==='https://www.banhalmi.art'+({'en':'','de-AT':'/de-at','hu':'/hu'}[locale])+'/writing.html#budapest-artineris'));
 });
