@@ -42,7 +42,7 @@ export function referenceLinkKey(input, page='https://www.banhalmiphotography.co
   return url.protocol+'//'+url.host+normalizedPath+url.search+url.hash;
 }
 const anchors=/<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
-const marker=/<span data-repeat-reference>([\s\S]*?)<\/span>/g;
+const marker=/<del data-repeat-reference>([\s\S]*?)<\/del>/g;
 const attribute=(attrs,key)=>attrs.match(new RegExp('(?:^|\\s)'+key+'=(["\'])(.*?)\\1','i'))?.[2];
 const isLicence=attrs=>attribute(attrs,'rel')?.split(/\s+/).includes('license');
 // Preserve visible captions, dates, roles and anchors when a source is already clickable elsewhere on the card.
@@ -52,14 +52,14 @@ export function uniqueReferenceLinks(html, page, canonicalize){
     if(isLicence(match[1]))continue; // Legal attribution belongs to each individual image, not the reference list.
     const key=referenceLinkKey(attribute(match[1],'href'),page,canonicalize);
     if(!key)continue;
-    const rank=/\bdata-reference-primary\b/.test(match[1])?3:/\bpublic-reference-name\b/.test(attribute(match[1],'class')||'')?2:1;
+    const rank=/\bdata-reference-person\b/.test(match[1])?4:/\bdata-reference-primary\b/.test(match[1])?3:/\bpublic-reference-name\b/.test(attribute(match[1],'class')||'')?2:1;
     if(!best.has(key)||rank>best.get(key).rank)best.set(key,{at:match.index,rank});
   }
   let out=html.replace(anchors,(anchor,attrs,content,at)=>{
     const key=referenceLinkKey(attribute(attrs,'href'),page,canonicalize);
     if(!key||isLicence(attrs)||best.get(key)?.at===at)return anchor;
     const id=attribute(attrs,'id');
-    return id?'<span id="'+id+'">'+content+'</span>':'<span data-repeat-reference>'+content+'</span>';
+    return id?'<span id="'+id+'">'+content+'</span>':'<del data-repeat-reference>'+content+'</del>';
   });
   // These generated containers are evidence-link lists, not editorial prose.
   const sourceClass=/\b(?:event-reference-sources|reference-primary-publication|public-reference-direct-post)\b/;
@@ -73,7 +73,7 @@ export function uniqueReferenceLinks(html, page, canonicalize){
     return content?'<'+tag+attrs+'>'+content+'</'+tag+'>':'';
   });
   // If a list item had no evidence beyond the duplicate link, remove the redundant row too.
-  out=out.replace(/<li>\s*<span data-repeat-reference>[^<]*<\/span>\s*<\/li>/gi,'')
+  out=out.replace(/<li>\s*<del data-repeat-reference>(?:(?!<\/del>)[\s\S])*<\/del>\s*<\/li>/gi,'')
     .replace(/<ul>\s*<\/ul>/gi,'')
     .replace(marker,'$1')
     .replace(/<div data-reference-slot="sources"[^>]*>\s*<\/div>/gi,'');

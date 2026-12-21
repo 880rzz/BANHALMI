@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import {renderReferenceCard,referenceSourceLabel} from './reference-card-content.mjs';
+import {renderReferenceCard,referenceSourceLabel,referencePublicationLine} from './reference-card-content.mjs';
 export const wikiTitle=['Wikipedia use','Wikipedia-Nutzung','Wikipédia-használat'];
 export const wikiId='wikipedia-uses';
 export const wikiRecords=JSON.parse(fs.readFileSync('data/wiki-portrait-uses.json','utf8')).sort((a,b)=>b.uploadDate.localeCompare(a.uploadDate)||a.id.localeCompare(b.id));
@@ -35,13 +35,13 @@ export function renderWikiPortraitIndex(i,escape){
   const c=portraitPreview(r), license=r.photoLicense===by?'CC BY 4.0':'CC BY-SA 4.0';
   if(!c)throw Error('Missing selected Wikipedia portrait '+r.id);
   const media='<figure><img src="'+escape(c.path)+'" width="'+c.width+'" height="'+c.height+'" alt="'+escape(r.name[i]+' · '+c.label[i])+'" loading="lazy" decoding="async"><figcaption>'+escape(L.photo+': '+r.credits)+' · '+wikiExternal(escape,r.photoLicense,license,' license')+'<br>'+escape(L.article)+' · '+wikiExternal(escape,sa,'CC BY-SA 4.0',' license')+'</figcaption></figure>';
-  return '<li>'+renderReferenceCard({variant:'wiki-index',media,title:escape(r.name[i]),meta:'<p class="event-reference-meta">'+escape(wikiTitle[i])+'</p>',
+  return '<li>'+renderReferenceCard({variant:'wiki-index',media,title:escape(r.name[i]),publication:referencePublicationLine('Wikipedia',c.url,i),meta:'<p class="event-reference-meta">'+escape(wikiTitle[i])+'</p>',
    summary:'<p class="event-reference-story">'+escape(c.label[i])+'</p>',label:referenceSourceLabel[i],
    primary:[wikiExternal(escape,c.url,c.label[i]),'<a href="#wikipedia-'+r.id+'">'+escape(detail)+'</a>']})+'</li>';
  }).join('');
  return '<section class="section wiki-portrait-index" id="'+wikiId+'" aria-labelledby="wiki-portrait-title" tabindex="-1"><div class="container wrap"><h2 id="wiki-portrait-title">'+escape(wikiPortraitTitle[i])+'</h2>'+navigation()+'<ul>'+photos+'</ul>'+navigation()+'</div></section>';
 }
-export function renderWikiEntry(r,i,escape,dateText,{extra=null,captureDate=''}={}){
+export function renderWikiEntry(r,i,escape,dateText,{extra=null,captureDate='',subordinate=false,onNarrative}={}){
  const L=labels[i], external=(u,t,attr)=>wikiExternal(escape,u,t,attr);
  const photoLicense=r.photoLicense===by?'CC BY 4.0':'CC BY-SA 4.0';
  const shown=r.id==='magyar'?[portraitPreview(r)]:r.captures;
@@ -54,9 +54,9 @@ export function renderWikiEntry(r,i,escape,dateText,{extra=null,captureDate=''}=
  const time='<p class="event-reference-meta">'+escape(upload)+': <time datetime="'+r.uploadDate+'">'+escape(dateText)+'</time></p>';
  const source=['Wikimedia Commons file history','Dateiversionen auf Wikimedia Commons','A Wikimedia Commons fájltörténete'][i];
  return renderReferenceCard({variant:'wiki',classes:'reference-media-project wiki-timeline-entry',attributes:'id="wikipedia-'+r.id+'"',
-  media:[extra?.media||'',captures],title:extra?.title||escape(r.name[i]+' · '+wikiTitle[i]),titleId:extra?.titleId,
+  media:[extra?.media||'',captures],subordinate,onNarrative,publication:referencePublicationLine('Wikipedia',shown[0]?.url,i),title:extra?.title||escape(r.name[i]+' · '+wikiTitle[i]),titleId:extra?.titleId,
   meta:[captureDate,time],summary:extra?.summary||'<p class="event-reference-story">'+escape(shown[0].label[i])+'</p>',label:referenceSourceLabel[i],
-  primary:[...publicationLinks,external(r.source,'Wikimedia Commons'),external(r.source+'#filehistory',source)],
+  personScope:r.id==='magyar'?['March portrait and exact reuse']:[],primary:[...publicationLinks,external(r.source,'Wikimedia Commons'),external(r.source+'#filehistory',source)],
   sources:[extra?.sources||'',sourcesIndex]});
 }
 export function wikiPublicationLinks(record,i){

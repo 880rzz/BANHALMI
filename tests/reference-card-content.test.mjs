@@ -1,12 +1,43 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {renderReferenceCard,referenceSlotOrder} from '../tools/reference-card-content.mjs';
-test('Shared reference card has the same semantic order and only renders supplied data',()=>{
- const full=renderReferenceCard({title:'One project',media:'<figure><img alt="Exact photo"><figcaption>Photo by Author <a href="https://example.com/image">Exact file</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">License</a></figcaption></figure>',
-  meta:'<p>Organisation <time datetime="2026-12-20">20 December</time></p>',summary:'<p>Verified summary</p>',details:'<details><summary>More</summary><p>Verified context</p></details>',primary:['<a href="https://example.com/report">Original report</a>']});
+import {renderReferenceCard,referenceSlotOrder,referenceSourceLabel} from '../tools/reference-card-content.mjs';
+import {uniqueReferenceLinks} from '../tools/reference-link-identity.mjs';
+test('Shared reference card has one cover, visible story/credit, and a single source disclosure',()=>{
+ const full=renderReferenceCard({title:'One project',media:['<figure><img alt="Exact photo"><figcaption>Photo by Author <a href="https://example.com/image">Exact file</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">License</a></figcaption></figure>','<figure id="second-photo"><img src="/assets/archive.webp" alt="Secondary photo"><figcaption>Separate photo credit</figcaption></figure>'],
+  publication:'<p>Publication: Example</p>',meta:'<p>Organisation <time datetime="2026-12-20">20 December</time></p>',summary:'<p>Verified summary</p>',details:'<details><summary>More</summary><p>Verified context</p></details>',primary:['<a href="https://example.com/report">Original report</a>']});
  assert.deepEqual([...full.matchAll(/data-reference-slot="([^"]+)"/g)].map(x=>x[1]),referenceSlotOrder);
- assert.match(full,/<figcaption>Photo by Author Exact file <a .*rel="license">License<\/a><\/figcaption>/);
- assert.match(full,/data-reference-slot="sources".*href="https:\/\/example.com\/image"/);
+ assert.match(full,/<div class="reference-image-credit">Photo by Author Exact file <a .*rel="license">License<\/a><\/div>/);
+ assert.doesNotMatch(full,/<figcaption\b/);
+ assert.equal([...full.matchAll(/<img\b/g)].length,1);
+ assert.equal([...full.matchAll(/<details\b/g)].length,1);
+ assert.equal([...full.matchAll(/<summary\b/g)].length,1);
+ assert.match(full,/data-reference-slot="sources".*href="https:\/\/example.com\/image"[^>]*data-reference-source-name>Exact file <span class="reference-source-name">\(example\.com\)/);
+ assert.match(full,/id="second-photo".*Separate photo credit.*href="\/assets\/archive.webp"/);
+ assert.doesNotMatch(full,/undefined|data-repeat-reference/);
  const bare=renderReferenceCard({title:'Archival project',primary:['<a href="https://example.com">Source</a>']});
  assert.deepEqual([...bare.matchAll(/data-reference-slot="([^"]+)"/g)].map(x=>x[1]),['title','sources']);
+});
+test('Hungarian dates, names and the source count preserve meaningful wrapping; alternate media is preserved by link',()=>{
+ let narrative='';
+ const appearance=renderReferenceCard({title:'Magyar Péter',label:referenceSourceLabel[2],subordinate:true,
+  summary:'<p>Megjelent 2026. március 15. után.</p>',media:'<figure id="alternate"><img src="/archive.webp" alt="Exact photo"><figcaption>Photo credit</figcaption></figure>',
+  primary:['<a href="https://youtube.com/watch?v=abcdefghijk">Videó</a>'],onNarrative:(_,text)=>{narrative=text}});
+ assert.match(narrative,/2026\.\u00a0március\u00a015\./); assert.match(appearance,/Magyar\u00a0Péter/);
+ assert.doesNotMatch(appearance,/<(?:img|details|summary)\b/);
+ assert.match(appearance,/id="alternate".*href="\/archive.webp"/);
+ const group=renderReferenceCard({title:'Projekt',label:referenceSourceLabel[2],count:2,sources:appearance});
+ assert.match(group,/források\u00a0<span class="reference-source-count">\(2\)<\/span>/);
+ assert.equal([...group.matchAll(/<details\b/g)].length,1);
+});
+test('Scope verified people and keep one clickable canonical URL even when source chips add spans',()=>{
+ const card=renderReferenceCard({title:'Known scope',attributes:'id="published-amcham-empowerus-launch"',
+  summary:'<p><strong>Kami Witmer</strong> · Marco Porak · Unknown Person</p>',
+  primary:['<a href="https://at.usembassy.gov/deputy-chief-of-mission-kami-witmer/">Profile copy</a>']});
+ const final=uniqueReferenceLinks(card);
+ assert.match(final,/<a data-reference-person[^>]*>Kami\u00a0Witmer<\/a>/);
+ assert.match(final,/<a data-reference-person[^>]*>Marco\u00a0Porak<\/a>/);
+ assert.equal([...final.matchAll(/href="https:\/\/at.usembassy.gov\/deputy-chief-of-mission-kami-witmer\/"/g)].length,1);
+ assert.doesNotMatch(final,/data-repeat-reference|<\/span><\/div><\/details>/);
+ assert.match(final,/Unknown Person/);
+ assert.doesNotMatch(renderReferenceCard({title:'Wrong scope',summary:'<p>Kami Witmer</p>'}),/data-reference-person/);
 });

@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import {renderReferenceCard,referenceSourceLabel} from './reference-card-content.mjs';
+import {renderReferenceCard,referenceSourceLabel,referencePublicationLine} from './reference-card-content.mjs';
 const expected=new Map([['hipstudio',14],['werk',14],['rise',9],['snow',9],['roxy',16],['monster',19],['coke',49]]);
 export const archiveFilms=JSON.parse(fs.readFileSync('data/reference-historical-films.json','utf8'));
 const id=/^[0-9A-Za-z_-]{11}$/;
@@ -95,7 +95,7 @@ export function historicalFilmGroups(excludedIds){
  return years;
 }
 const names=[['Archival films','Archivfilme','Archív filmek'],['Project period','Projektzeitraum','A projekt időszaka']];
-export function renderHistoricalFilm({collection,video:v,date:timelineDate,carriesPlaylist},i,e){
+export function renderHistoricalFilm({collection,video:v,date:timelineDate,carriesPlaylist},i,e,subordinate=false,onNarrative){
  const l=labels[i],prefix=['','/de-at','/hu'][i];
  const link=(u,t)=>'<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(t)+'</a>';
    const brand=v.brands.length?v.brands.join(' · '):l.unknown;
@@ -107,11 +107,12 @@ export function renderHistoricalFilm({collection,video:v,date:timelineDate,carri
    const p=v.art?link('https://www.banhalmi.art'+prefix+'/exhibitions/'+v.art+'.html',l.art)+(v.art==='ebredes'?' · '+link('https://www.banhalmi.art'+prefix+'/books/book-ebredes.html',l.book):''):'';
    const media='<figure><img src="'+e(v.thumb.path)+'" width="'+v.thumb.width+'" height="'+v.thumb.height+'" alt="'+e(l.thumbnail+': '+v.title)+'" loading="lazy" decoding="async"><figcaption>'+link(v.thumb.source,l.thumbnail)+'</figcaption></figure>';
    const meta='<p class="event-reference-meta">'+e(names[0][i])+(eventDate?' · '+eventDate:'')+(date?' · '+date:'')+'</p>'+
-    (v.brands.length?'<p><strong>'+e(l.brand)+':</strong> '+e(brand)+'</p>':'')+'<p>'+e(l.uploader+': '+v.uploader)+'</p>';
+    (subordinate?'<p><strong>'+e(l.uploader)+':</strong> '+e(v.uploader)+'</p>':'')+
+    (v.brands.length?'<p><strong>'+e(l.brand)+':</strong> '+e(brand)+'</p>':'');
    const summary='<p class="event-reference-story">'+e(productionLabels[v.production][i])+'</p>';
    const playlistContext=carriesPlaylist?'<p>'+e(descriptions[collection.id][i])+'</p>':'';
    const details=v.otherCredit?'<details class="reference-publication-links project-story"><summary>'+e(['Project details','Projektdetails','A projekt részletei'][i])+'</summary><p>'+e(l.other+': '+v.otherCredit)+'</p></details>':'';
-   const card=renderReferenceCard({variant:'film',media,title:e(v.title),meta,summary,details,label:referenceSourceLabel[i],
+   const card=renderReferenceCard({variant:'film',media,title:e(v.title),meta,summary,details,publication:referencePublicationLine(v.uploader,sourceFilmURL(v.id),i),subordinate,onNarrative,label:referenceSourceLabel[i],
     primary:[link(sourceFilmURL(v.id),['Original video','Originalvideo','Eredeti videó'][i]),carriesPlaylist?link(collection.url,collection.title):'',p],
     sources:playlistContext,
     aliases:carriesPlaylist&&collection.id==='hipstudio'?'<span data-reference-legacy id="historical-film-archive" tabindex="-1"></span><span data-reference-legacy id="historical-film-heading" tabindex="-1"></span>':''});

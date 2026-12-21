@@ -26,10 +26,14 @@
     if (!target || (!root.contains(target) && !target.closest('.reference-supplement'))) return;
     const group = target.closest('details[name="reference-year"]');
     if (group) showYear(group);
+    if (id === 'peter-magyar-portrait-sources' || target.matches('[data-legacy-anchor],[data-reference-legacy]')) {
+      const sources = target.closest('[data-reference-card]')?.querySelector(':scope > [data-reference-slot=sources] > details');
+      if (sources) sources.open = true;
+    }
     for (let details = target.parentElement?.closest('details'); details; details = details.parentElement?.closest('details')) details.open = true;
     syncYear();
     requestAnimationFrame(() => {
-      const legacy=target.hasAttribute('data-reference-legacy');
+      const legacy=target.matches('[data-legacy-anchor],[data-reference-legacy]');
       const focusTarget=legacy?(target.closest('[data-reference-card]')||root.querySelector('#public-reference-title')):target;
       if (legacy || target.closest('.grouped-reference-project')) {
         focusTarget.tabIndex = -1;
