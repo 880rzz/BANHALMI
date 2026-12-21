@@ -5,7 +5,7 @@
   "providerId": "https://www.banhalmiphotography.com/#organization",
   "areaServed": {"city": "Vienna", "countryCode": "AT"},
   "eligibility": {"companyBasedInServiceArea": true, "outsideServiceArea": "individual-quote-by-agreement"},
-  "minimumHoursPerMonth": 10,
+  "minimumHoursPerMonth": null,
   "purchaseIncrementHours": 1,
   "termMonths": [3, 6, 12],
   "unusedHoursCarryOver": false,
