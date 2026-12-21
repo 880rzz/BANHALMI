@@ -889,7 +889,8 @@
         "IV. Budapesti Fotósviadal · zsűritagság"
       ],
       "aliases": [
-        "budapest-fotosviadal-jury-2020"
+        "budapest-fotosviadal-jury-2020",
+        "reference-entry-a39fade50d32e7424fcb"
       ],
       "eventDate": "2020-09-19",
       "eventDateSource": "https://www.youtube.com/watch?v=0yOP1w9dKvw",
@@ -924,7 +925,8 @@
             "MILC Club · event report",
             "MILC Club · Veranstaltungsbericht",
             "MILC Club · eseménybeszámoló"
-          ]
+          ],
+          "datePublished": "2020-09-20"
         },
         {
           "url": "https://www.facebook.com/events/718402945665343/",
@@ -956,7 +958,10 @@
           "Reiner Textausschnitt aus der Quelle, kein Foto",
           "Szöveges forráskivágás, nem fotó"
         ]
-      }
+      },
+      "omit": [
+        "https://www.milcclub.com/post/talp-alatt-a-v%C3%A1ros"
+      ]
     },
     {
       "url": "https://bevasarloutca.hu/cikkek/ix-fotosviadal-2025",

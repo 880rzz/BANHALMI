@@ -79,16 +79,6 @@
     ]
   },
   {
-    "primary": "https://www.veol.hu/helyi-kultura/2021/06/digitalis-kiallitas-nyilt-a-tihanyi-apatsagi-galeriaban",
-    "related": [
-      "https://www.milcclub.com/theframe",
-      "https://zarido.hu/the-frame-digitalis-fotomuveszeti-kiallitas-tihanyban/",
-      "https://kultura.hu/percenkent-valtozo-kiallitas-nyilik-a-balatonnal/",
-      "https://www.youtube.com/watch?v=cv4ylqkvNo4",
-      "https://www.youtube.com/watch?v=xmZXqdL82-U"
-    ]
-  },
-  {
     "primary": "https://jazzy.hu/adasok/banhalmi-norbert-fotomuvesz",
     "related": [
       "https://podiverzum.hu/podcast/90-9-jazzy-dr-jazzy/banhalmi-norbert-fotomuvesz-2684b15a"
@@ -129,6 +119,46 @@
     "preserveRecordAnchors": true,
     "relatedPages": {
       "https://epa.oszk.hu/05300/05335/00143/pdf/EPA05335_verocei_tukor_2022_09_szeptember.pdf": 10
+    }
+  },
+  {
+    "primary": "https://www.veol.hu/helyi-kultura/2021/06/digitalis-kiallitas-nyilt-a-tihanyi-apatsagi-galeriaban",
+    "related": [
+      "https://www.veol.hu/helyi-kultura/2021/06/micsoda-hangulat-holdfenyszonata-a-balaton-kiralyi-paholyaban"
+    ],
+    "preserveRecordAnchors": true
+  },
+  {
+    "primary": "https://zarido.hu/muvesz-az-uzlet-mogott-3-resz-a-nagykovet/",
+    "related": [
+      "https://zarido.hu/muvesz-az-uzlet-mogott-1-resz/",
+      "https://zarido.hu/muvesz-az-uzlet-mogott-2-resz/"
+    ],
+    "preserveRecordAnchors": true
+  },
+  {
+    "primary": "https://kultura.hu/percenkent-valtozo-kiallitas-nyilik-a-balatonnal/",
+    "related": [
+      "https://www.milcclub.com/theframe",
+      "https://zarido.hu/the-frame-digitalis-fotomuveszeti-kiallitas-tihanyban/",
+      "https://www.youtube.com/watch?v=cv4ylqkvNo4",
+      "https://www.youtube.com/watch?v=xmZXqdL82-U"
+    ],
+    "preserveRecordAnchors": true
+  },
+  {
+    "primary": "https://www.hungaryfoundation.org/milestones-hungarian-house-ny/",
+    "related": [
+      "https://kanadaihirlap.com/2016/10/25/lovas-gyorgy-56-os-gyilkossagaival-dicsekszik/"
+    ],
+    "eventDate": "2016-10-22",
+    "preserveRecordAnchors": true,
+    "sourceLabels": {
+      "https://kanadaihirlap.com/2016/10/25/lovas-gyorgy-56-os-gyilkossagaival-dicsekszik/": [
+        "Canadian Hungarian Herald · editorial commentary",
+        "Kanadischer Ungarischer Herald · redaktioneller Kommentar",
+        "Kanadai Magyar Hírlap · véleménycikk, kontextus"
+      ]
     }
   }
 ]
