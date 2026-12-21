@@ -162,7 +162,7 @@ for (const path of ['/event-photography/','/hu/rendezvenyfotozas/','/de-at/event
     const album=hero.locator('[data-service-pain] + [data-event-album-action] a.btn-primary');
     const fallback=film.locator('a[href="https://www.youtube.com/watch?v=WtcqlkGnmmY"]');
     await expect(page.locator('#event-film')).toHaveCount(1);
-    await expect(film.locator('img')).toHaveAttribute('src','/assets/img/events/event-film-youtube-poster.jpg');
+    await expect(film.locator('img')).toHaveAttribute('src','/assets/img/video/youtube-WtcqlkGnmmY-maxres.jpg');
     await expect(film.locator('img')).toHaveJSProperty('complete',true);
     await expect(button).toBeInViewport();
     await expect(button).toHaveAttribute('aria-label',/\S/);
@@ -232,3 +232,27 @@ test('event hero modal fallback covers fixed header and restores the underlying 
   await expect(play).toBeFocused();
   await expect(dialog.locator('iframe')).toHaveCount(0);
 });
+
+for (const path of ['/about/', '/hu/eletmu/', '/de-at/werk/']) {
+  test(`biography YouTube uses the original local poster before playback: ${path}`, async ({page}) => {
+    const requests=[];
+    await page.route(/https:\/\/[^/]*(?:youtube(?:-nocookie)?\.com|ytimg\.com)\//, route => {
+      requests.push(route.request().url());
+      return route.fulfill({contentType:'text/html',body:'<!doctype html><title>Local mocked player</title>'});
+    });
+    await page.goto(path);
+    const poster=page.locator('figure[data-youtube-id="npJ6YeYxQ64"]');
+    const play=poster.getByRole('button');
+    const image=poster.locator('img');
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveAttribute('src','/assets/img/video/youtube-npJ6YeYxQ64-maxres.jpg');
+    await expect(image).toHaveJSProperty('naturalWidth',1280);
+    await expect(image).toHaveJSProperty('naturalHeight',720);
+    await expect(poster.locator('iframe')).toHaveCount(0);
+    expect(requests).toEqual([]);
+    await play.focus();
+    await page.keyboard.press('Enter');
+    await expect(poster.locator('iframe')).toHaveAttribute('src',/^https:\/\/www\.youtube-nocookie\.com\/embed\/npJ6YeYxQ64\?/);
+    await expect.poll(()=>requests.length).toBe(1);
+  });
+}
