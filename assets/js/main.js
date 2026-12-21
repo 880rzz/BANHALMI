@@ -1703,7 +1703,7 @@
     var service=host.matches('.hero[data-service-first-fold][data-bn-hero-edition], main:has(> [data-service-first-fold]) section[data-surface="dark"]:not(.service-decision__body > section)');
     if(service){
       var before=getComputedStyle(host,'::before');
-      if(!before.backgroundImage.includes('repeating-linear-gradient(45deg'))return;
+      if(!isDecorative(before.backgroundImage))return;
       return {host:host,image:before.backgroundImage,base:null,staticHost:style.position==='static'};
     }
     var layers=backgroundLayers(style.backgroundImage);

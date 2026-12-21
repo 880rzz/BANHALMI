@@ -1,10 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="192" viewBox="0 0 420 192">
   <defs>
     <linearGradient id="veil"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="tail" x2="0%" y2="100%"><stop stop-color="#fff"/><stop offset="88%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="tail-mask" mask-type="alpha"><rect width="420" height="192" fill="url(#tail)"/></mask>
     <mask id="fade"><rect width="420" height="192" fill="url(#veil)"/></mask>
   </defs>
-  <g mask="url(#fade)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25">
+  <g mask="url(#tail-mask)"><g mask="url(#fade)" opacity=".55" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25">
     <path d="M76 171 216 31h195M111 182 245 48h170M163 165 274 64h147 M221 149l69-68h132" stroke="#bfd8ef" opacity=".19"/>
     <path d="M284 42h24m-12-12v24m31 66h35l45-45" stroke="#dec28a" opacity=".20"/>
   </g>
+</g>
 </svg>

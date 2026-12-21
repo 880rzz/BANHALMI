@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 340" preserveAspectRatio="none">
   <defs>
     <linearGradient id="tail" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="36%" stop-color="#fff"/>
-      <stop offset="98%" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="12%" stop-color="#fff"/>
+      <stop offset="88%" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <mask id="fade" mask-type="alpha">
       <rect width="100%" height="100%" fill="url(#tail)"/>
     </mask>
-    <pattern id="ink" patternUnits="userSpaceOnUse" width="48" height="48" patternTransform="rotate(45)">
-      <rect x="11" width="9" height="48" fill="#a7c7e3" fill-opacity=".07451"/>
-      <rect x="34" width="1" height="48" fill="#d2b778" fill-opacity=".21569"/>
-    </pattern>
   </defs>
-  <rect width="100%" height="100%" fill="url(#ink)" mask="url(#fade)"/>
+  <g mask="url(#fade)" fill="none" stroke-width="1" stroke-linecap="round">
+    <path d="M1 29l18 18" stroke="#a9c5df" stroke-opacity="0.109" vector-effect="non-scaling-stroke"/>
+    <path d="M3 91l16 16" stroke="#a9c5df" stroke-opacity="0.09" vector-effect="non-scaling-stroke"/>
+    <path d="M2 147l18 18" stroke="#cfb580" stroke-opacity="0.08" vector-effect="non-scaling-stroke"/>
+  </g>
 </svg>
