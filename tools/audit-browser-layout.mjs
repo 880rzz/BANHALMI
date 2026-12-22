@@ -288,11 +288,12 @@ if(eventHero){
   const description=eventHero.querySelector('[data-service-pain]');
   const gallery=document.querySelector('section[data-service-gallery]');
   const film=eventHero.querySelector('#event-film[data-event-hero-showreel]');
-  const player=film?.querySelector('figure[data-youtube-id="WtcqlkGnmmY"]');
-  const poster=player?.querySelector('img[src="/assets/img/video/youtube-WtcqlkGnmmY-maxres.jpg"]');
-  const play=player?.querySelector('[data-event-showreel-play][aria-haspopup="dialog"][aria-controls="event-showreel-dialog"]');
-  const dialog=document.querySelector('#event-showreel-dialog');
-  const fallback=film?.querySelector('a[href="https://www.youtube.com/watch?v=WtcqlkGnmmY"]');
+  const player=film?.querySelector('video[data-event-native-player]');
+  const videoPath='/assets/video/banhalmi-event-showreel.mp4';
+  const posterPath='/assets/img/video/banhalmi-event-showreel-poster.webp';
+  const source=player?.querySelector('source[type="video/mp4"]');
+  const fallback=player?.querySelector('a[href="'+videoPath+'"]');
+  const label=document.getElementById(player?.getAttribute('aria-labelledby') || '');
   const album=eventHero.querySelector('[data-event-album-action] .btn-primary[href="https://www.flickr.com/photos/vipach/albums"]');
   const sources=[...(gallery?.querySelectorAll('.service-photo-sources a') || [])];
   const creditUrls=['https://www.flickr.com/photos/vipach/55548217073/','https://www.flickr.com/photos/vipach/55547083552/'];
@@ -301,12 +302,16 @@ if(eventHero){
       album.parentElement.previousElementSibling!==description || album.getBoundingClientRect().height<43.5 ||
       document.querySelectorAll('main a[href="https://www.flickr.com/photos/vipach/albums"]').length!==1)
     badOverlap.push('event service: one prominent Flickr album action must follow the visible hero description');
-  if(!film || !visible(film) || !poster || !visible(poster) || !play || !visible(play) || !play.getAttribute('aria-label') ||
-      !fallback || !visible(fallback) || document.querySelectorAll('#event-film').length!==1 ||
-      document.querySelectorAll('figure[data-youtube-id]').length!==1 || film.querySelector('iframe') ||
-      !dialog || visible(dialog) || dialog.querySelector('iframe') || !dialog.querySelector('[data-event-showreel-close]') ||
+  if(!film || !visible(film) || !player || !visible(player) ||
+      !player.controls || !player.playsInline || player.autoplay || player.preload!=='none' ||
+      player.getAttribute('poster')!==posterPath || source?.getAttribute('src')!==videoPath ||
+      !fallback?.textContent.trim() || !label?.textContent.trim() || !film.contains(label) || !visible(label) ||
+      document.querySelectorAll('#event-film').length!==1 ||
+      document.querySelectorAll('video[data-event-native-player]').length!==1 ||
+      film.querySelector('iframe,[data-youtube-id],[data-event-showreel-play]') ||
+      document.querySelector('#event-showreel-dialog') ||
       eventHero.querySelector('.service-hero-image') || gallery?.querySelector('#event-film'))
-    badOverlap.push('event service: one visible click-to-load hero film with an accessible play control and YouTube fallback, no old hero or gallery embed');
+    badOverlap.push('event service: one visible native hero video with local poster, accessible controls and MP4 fallback, without a modal, old hero or gallery embed');
   else {
     const media=player.getBoundingClientRect(), region=film.getBoundingClientRect(), copy=description?.getBoundingClientRect();
     const heroBox=eventHero.getBoundingClientRect();
