@@ -447,6 +447,37 @@ function applyOwnerCover(item,r,i){
  if(cover.source&&new URL(cover.source).hostname==='www.flickr.com')
   item.primary=[...(item.primary||[]),externalMedia(cover.source,['Selected photograph · Flickr','Ausgewähltes Foto · Flickr','Kiválasztott fotó · Flickr'][i])];
 }
+const amchamTaggedByCard=new Map();
+for(const rec of read('data/reference-amcham-post-tags.json')){
+ const post=normalize(rec.url);
+ if(!/^[a-z0-9-]+$/.test(rec.card)||amchamTaggedByCard.has(rec.card)||!post||
+    !identity(post).startsWith('linkedin:')||!Array.isArray(rec.people)||!rec.people.length||
+    new Set(rec.people.map(p=>p.tagged)).size!==rec.people.length||
+    rec.people.some(p=>!text(p.name)||!/^https:\/\/(?:[a-z]+\.)?linkedin\.com\/in\//.test(p.tagged)||
+      p.profile&&!normalize(p.profile)||p.role&&!albumText(p.role)))throw Error('Invalid matched AmCham post: '+rec.card);
+ amchamTaggedByCard.set(rec.card,rec);
+}
+// Give a missing verified organizer post one citation on its existing album.
+// Editions already represented as catalogue sources do not need a second entry.
+const cataloguedSourceIds=new Set(items.map(row=>identity(row.url)));
+function taggedAlbumCitation(row){
+ if(row.kind!=='portfolio')return {};
+ const card=row.slug||referenceRecordAnchor(identity(row.url));
+ const post=amchamTaggedByCard.get(card)?.url;
+ const known=firstPartyAlbumByUrl.get(row.url)?.publication?.url;
+ if(!post||cataloguedSourceIds.has(identity(post)))return known?{citation:[known]}:{};
+ const existing=known?[known]:(selectedByUrl.get(row.url)?.sources||mediaEntry(row)?.related||[]);
+ const seen=new Set();
+ const citation=[...existing,post].filter(raw=>{
+  const url=normalize(raw);
+  if(!url)return false;
+  const key=identity(url);
+  if(seen.has(key))return false;
+  seen.add(key);
+  return true;
+ });
+ return {citation};
+}
 const json={
  '@context':'https://schema.org','@type':'ItemList','@id':uri,name:'BANHALMI Photography: public references and evidence',
  url:uri,description:'Public editorial, institutional and partner sources with documented chronology where available. Dates sort newest first; undated records follow. Source roles are not endorsements.',
@@ -464,7 +495,7 @@ const json={
     isBasedOn:reviewByUrl.get(x.url).photo.source,
     ...(reviewByUrl.get(x.url).photo.license?{license:reviewByUrl.get(x.url).photo.license}:{})}}:{}),
   ...(firstPartyAlbumByUrl.has(x.url)?{image:firstPartyAlbumImage(firstPartyAlbumByUrl.get(x.url))}:{}),
-  ...(firstPartyAlbumByUrl.get(x.url)?.publication?{citation:[firstPartyAlbumByUrl.get(x.url).publication.url]}:{}),
+  ...taggedAlbumCitation(x),
   ...(supplementalCoverByUrl.has(x.url)?{image:supplementalImage(supplementalCoverByUrl.get(x.url),0)}:{}),
   ...(x.url===nemanjaForbes.url?{image:{'@type':'ImageObject',contentUrl:base+nemanjaForbes.image,isBasedOn:nemanjaForbes.source,width:764,height:501,creditText:'BANHALMI Photography'}}:{}),
   ...(selectedImages.has(x.url)&&!mediaEntry(x)?{image:{'@type':'ImageObject',contentUrl:base+selectedImages.get(x.url).path,
@@ -1022,16 +1053,6 @@ const referencePermalinks=new Map([
  ["https://fotoshow.hu/jelentkezes/?ee=3","https://fotoshow.hu/programlista/"],
  ["https://tamron.hu/hirek/new-york-i-lanyok-es-sok-homok-tamron-24-70-mm-g2-teszt-elesben","https://tamron.hu/2018/06/27/new-york-i-lanyok-es-sok-homok-tamron-24-70-mm-g2-teszt-elesben/"]
 ]);
-const amchamTaggedByCard=new Map();
-for(const rec of read('data/reference-amcham-post-tags.json')){
- const post=normalize(rec.url);
- if(!/^[a-z0-9-]+$/.test(rec.card)||amchamTaggedByCard.has(rec.card)||!post||
-    !identity(post).startsWith('linkedin:')||!Array.isArray(rec.people)||!rec.people.length||
-    new Set(rec.people.map(p=>p.tagged)).size!==rec.people.length||
-    rec.people.some(p=>!text(p.name)||!/^https:\/\/(?:[a-z]+\.)?linkedin\.com\/in\//.test(p.tagged)||
-      p.profile&&!normalize(p.profile)||p.role&&!albumText(p.role)))throw Error('Invalid matched AmCham post: '+rec.card);
- amchamTaggedByCard.set(rec.card,rec);
-}
 function appendAmchamPeople(item,i){
  const id=item.attributes.match(/(?:^|\s)id="([^"]+)"/)?.[1];
  const rec=amchamTaggedByCard.get(id);
