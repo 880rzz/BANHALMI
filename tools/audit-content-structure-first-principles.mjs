@@ -1,3 +1,4 @@
+import {isPublicVerificationArtifact} from './public-verification-artifact.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
@@ -28,6 +29,7 @@ function langFor(rel,html){const m=html.match(/<html\b[^>]*\blang=["']([^"']+)/i
 function normalize(s){return strip(s).toLowerCase().replace(/[.!?:;,…–—→+]+$/u,'').replace(/\s+/g,' ').trim()}
 function visibleMain(html){const m=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);return m?.[1]||html}
 function inspect(rel,abs){
+  if(isPublicVerificationArtifact(abs,root))return;
   const html=fs.readFileSync(abs,'utf8');
   if(isRedirect(html)) return;
   const main=visibleMain(html);const text=strip(main);

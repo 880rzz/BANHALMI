@@ -1,3 +1,4 @@
+import {isPublicVerificationArtifact} from './public-verification-artifact.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -24,7 +25,7 @@ function walk(dir) {
 }
 
 const contentPages = walk(root).filter(file => {
-  if (!file.endsWith('.html')) return false;
+  if (!file.endsWith('.html') || isPublicVerificationArtifact(file, root)) return false;
   const html = fs.readFileSync(file, 'utf8');
   return /<html\b/i.test(html) && !/http-equiv=["']refresh["']/i.test(html);
 });

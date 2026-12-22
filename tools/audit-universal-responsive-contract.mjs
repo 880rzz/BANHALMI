@@ -1,9 +1,10 @@
+import {isPublicVerificationArtifact} from './public-verification-artifact.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const root='.';
 const pages=[];
-function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){if(['.git','node_modules','_site','dist'].includes(entry.name))continue;const full=path.join(dir,entry.name);if(entry.isDirectory())walk(full);else if(entry.isFile()&&entry.name.endsWith('.html'))pages.push(full)}}
+function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){if(['.git','node_modules','_site','dist'].includes(entry.name))continue;const full=path.join(dir,entry.name);if(entry.isDirectory())walk(full);else if(entry.isFile()&&entry.name.endsWith('.html')&&!isPublicVerificationArtifact(full))pages.push(full)}}
 walk(root);
 const fail=(ok,msg)=>{if(!ok){console.error(`UNIVERSAL RESPONSIVE FAIL: ${msg}`);process.exitCode=1;}};
 const css=fs.readFileSync('assets/css/site.css','utf8');

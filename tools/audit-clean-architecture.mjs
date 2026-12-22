@@ -1,3 +1,4 @@
+import {isPublicVerificationArtifact} from './public-verification-artifact.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -20,7 +21,7 @@ if (cssRel.length !== approvedCss.length || cssRel.some((p, i) => p !== approved
   fail.push(`expected the single maintained site.css, found ${css.length}: ${cssRel.join(', ')}`);
 }
 
-for (const f of files.filter(f => f.endsWith('.html'))) {
+for (const f of files.filter(f => f.endsWith('.html') && !isPublicVerificationArtifact(f, root))) {
   const h = fs.readFileSync(f, 'utf8');
   const local = [...h.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["'](?!https?:|\/\/)([^"']+)/gi)];
   const siteSheets = local.filter(x => x[1].includes('/assets/css/site.css'));

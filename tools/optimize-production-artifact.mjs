@@ -1,3 +1,4 @@
+import {isPublicVerificationArtifact} from './public-verification-artifact.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -65,6 +66,7 @@ function quotePdfLoader(src) {
 }
 
 for (const file of htmlFiles) {
+  if (isPublicVerificationArtifact(file, root)) continue;
   let html = fs.readFileSync(file, 'utf8');
   const rel = path.relative(root, file).replaceAll('\\', '/');
   const isHome = rel === 'index.html' || rel === 'hu/index.html' || rel === 'de-at/index.html';

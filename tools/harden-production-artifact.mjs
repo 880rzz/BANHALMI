@@ -1,3 +1,4 @@
+import {isPublicVerificationArtifact} from './public-verification-artifact.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { generateMachineProjections } from './generate-machine-projections.mjs';
@@ -117,6 +118,7 @@ let skipLinksAdded = 0;
 let buttonTypesAdded = 0;
 let vikoRelationshipFixes = 0;
 for (const file of walkHtml(root)) {
+  if (isPublicVerificationArtifact(file, root)) continue;
   let html = fs.readFileSync(file, 'utf8');
   const skip = ensureSkipLink(html);
   if (skip.changed && !/class=["'][^"']*\bskip-link\b/i.test(html)) skipLinksAdded += 1;
@@ -180,6 +182,7 @@ for (const rel of required) {
 
 const directAmchamAffiliation = /"affiliation"\s*:\s*\[\s*\{\s*"@id"\s*:\s*"https:\/\/www\.wikidata\.org\/wiki\/Q138413481"/;
 for (const file of walkHtml(root)) {
+  if (isPublicVerificationArtifact(file, root)) continue;
   const html = fs.readFileSync(file, 'utf8');
   if (!html.includes('speier-viko/#person')) continue;
   if (directAmchamAffiliation.test(html)) throw new Error(`${path.relative(root, file)}: Viko must not be serialized as directly affiliated with AmCham Austria; the relationship is through BANHALMI.`);

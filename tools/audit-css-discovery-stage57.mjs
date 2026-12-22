@@ -1,3 +1,4 @@
+import {isPublicVerificationArtifact} from './public-verification-artifact.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -17,6 +18,7 @@ walk(root);
 
 let audited=0;
 for(const file of files){
+  if(isPublicVerificationArtifact(file,root))continue;
   const html=fs.readFileSync(file,'utf8');
   if(!/<html\b/i.test(html)||!/<\/head\s*>/i.test(html))continue;
   const rel=path.relative(root,file).replaceAll('\\','/');

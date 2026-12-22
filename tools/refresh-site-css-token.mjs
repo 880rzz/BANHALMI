@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Update the canonical CSS cache token across all published HTML files.
 // Usage: node tools/refresh-site-css-token.mjs design-YYYYMMDD-description --write
+import {isPublicVerificationArtifact} from './public-verification-artifact.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 const [token, mode] = process.argv.slice(2);
@@ -15,7 +16,7 @@ function walk(dir) {
     if (skip.has(item.name)) continue;
     const file = path.join(dir,item.name);
     if (item.isDirectory()) walk(file);
-    else if (item.isFile() && item.name.endsWith('.html')) pages.push(file);
+    else if (item.isFile() && item.name.endsWith('.html') && !isPublicVerificationArtifact(file)) pages.push(file);
   }
 }
 walk('.');
