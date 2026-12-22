@@ -118,7 +118,7 @@ function build(initialOpen){
   if(!window.BANHALMI_CONTACT_ACTIONS)document.addEventListener('banhalmi-contact-actions-ready',syncContact,{once:true});
   var seal=document.createElement('span');
   seal.className='bn-mega-seal';
-  seal.setAttribute('aria-hidden','true');
+  seal.dataset.since={hu:'1999-től',de:'Seit 1999',en:'Since 1999'}[l];
   // Keep the visual reading and keyboard order identical in both layouts.
   [[groups[0],groups[1]],[groups[2]],[groups[3]],[groups[4],groups[5]]].forEach(function(entries){
     var column=document.createElement('div');
