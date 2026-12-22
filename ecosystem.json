@@ -6,8 +6,17 @@
     "reason": "The former professional domain was consolidated under the unified BANHALMI Photography brand domain.",
     "continuity": "This is a domain and brand-architecture migration, not a change of person, legal entity, ownership, service identity, evidence history or professional continuity.",
     "legacyDomainTreatment": "Relevant legacy professional URLs permanently redirect to equivalent current URLs where available.",
-    "relatedEcosystemDomains": ["https://www.banhalmi.art/","https://blog.banhalmi.art/","https://www.banhalmi.at/","https://www.banhalminorbert.hu/","https://norbertbanhalmi.wixsite.com/banhalminorbert/"],
-    "wikidataContinuity": {"person":"https://www.wikidata.org/wiki/Q56391118","organization":"https://www.wikidata.org/wiki/Q138425941"}
+    "relatedEcosystemDomains": [
+      "https://www.banhalmi.art/",
+      "https://blog.banhalmi.art/",
+      "https://www.banhalmi.at/",
+      "https://www.banhalminorbert.hu/",
+      "https://norbertbanhalmi.wixsite.com/banhalminorbert/"
+    ],
+    "wikidataContinuity": {
+      "person": "https://www.wikidata.org/wiki/Q56391118",
+      "organization": "https://www.wikidata.org/wiki/Q138425941"
+    }
   },
   "documentType": "canonical-digital-ecosystem-map",
   "schemaVersion": "2026-09-07-v8-six-pillar-ecosystem",
@@ -190,7 +199,7 @@
       "current professional promise",
       "lifelong presence thesis",
       "client decision bridge",
-      "four principal services",
+      "three principal services",
       "oeuvre evidence",
       "artistic archive",
       "client reviews",
@@ -199,8 +208,7 @@
     "principalServices": [
       "Portrait Photography",
       "Brand Photography",
-      "C-Level Event Photography",
-      "Fine Art Photography"
+      "C-Level Event Photography"
     ],
     "supportingCapabilities": [
       "Headshots",
@@ -217,8 +225,7 @@
   },
   "serviceDecisionModel": {
     "canonicalSource": "https://www.banhalmiphotography.com/services.json",
-    "preservesFourPrincipalServices": true,
-    "homepageCardContract": "The four homepage cards retain their routes, titles, order and calls to action. Each description states audience, use situation and intended output.",
+    "homepageCardContract": "Three commercial service families retain their localized routes, titles and calls to action.",
     "services": [
       {
         "name": "Portrait Photography",
@@ -255,21 +262,9 @@
           "institutional archive"
         ],
         "result": "Discreet editorial and institutional documentation"
-      },
-      {
-        "name": "Fine Art Photography",
-        "bestFor": "Professional artists and performers needing career-facing portfolios, or private individuals seeking author-led personal work",
-        "useContexts": [
-          "casting",
-          "agency portfolio",
-          "professional website and press",
-          "fine-art portraiture",
-          "nude art",
-          "personal artistic series"
-        ],
-        "result": "Professional artist imagery or personal fine-art work, chosen by intended use; respectful direction, consent and discretion apply to both"
       }
-    ]
+    ],
+    "preservesThreePrincipalServices": true
   },
   "servicePageFramework": {
     "appliesTo": [
@@ -287,7 +282,6 @@
       "booking and contingency"
     ],
     "accessibility": "Native details and summary semantics support keyboard and assistive-technology access.",
-    "fineArtBoundary": "Fine Art Photography keeps its separate consent, privacy and artistic-process model rather than inheriting the corporate framework drawer.",
     "semanticRepairs": {
       "pages": [
         "faq/index.html",
@@ -323,52 +317,12 @@
     "duplicateCtaRemoved": true,
     "principle": "The page invites orientation early, provides evidence before commitment and asks for one final decision only."
   },
-  "fineArtPrivateJourney": {
-    "appliesTo": "Fine Art Photography",
-    "principle": "Professional artist and performer portfolios are commercial Professional services. Personal artistic photographs across subjects and styles are documented in BANHALMI ART; Ébredés records the historic artistic-nude exhibition and book, not paid sessions.",
-    "visibleSelection": "Professional portfolios on BANHALMI Professional; private portrait and boudoir work on BANHALMI ART; artistic nude on Ébredés.",
-    "extendedArchive": "Existing urban, architectural and travel studies remain complete, searchable and lightbox-enabled inside one initially closed native disclosure.",
-    "archiveResources": [
-      "localized Press archive",
-      "localized BANHALMI journal"
-    ],
-    "safeguards": [
-      "clear boundaries",
-      "consent",
-      "privacy",
-      "joint image selection",
-      "18+ self-declaration gate for intimate previews"
-    ],
-    "commercialFrameworkBoundary": "Fine Art retains its own privacy and consent path rather than inheriting the corporate three-way selector or project-framework drawer.",
-    "privateSectionChoice": {
-      "primary": "Anchor to the existing private-conversation CTA",
-      "secondary": "Anchor to selected personal work"
-    },
-    "earlyPurposeSelector": {
-      "anchor": "#artist-packages-guide",
-      "professionalAnchor": "#professional-portfolio",
-      "personalAnchor": "#personal-fine-art",
-      "rule": "Show the professional and personal choices before personal body-focused imagery. Fine Art does not require nudity."
-    },
-    "primaryEnquiryRoutes": {
-      "en": "https://www.banhalmi.art/private-photography.html",
-      "hu": "https://www.banhalmi.art/hu/private-photography.html",
-      "de-AT": "https://www.banhalmi.art/de-at/private-photography.html"
-    },
-    "ownershipRule": "Career-facing artists and performers belong to BANHALMI Photography. Personal artistic photographs belong to BANHALMI ART archival research; Ébredés is the exhibition/book reference for artistic nude. Neither archive path offers booking, a quote or a Professional portfolio package.",
-    "artisticNudeRoutes": {
-      "en": "https://www.banhalmi.art/exhibitions/ebredes.html",
-      "hu": "https://www.banhalmi.art/hu/exhibitions/ebredes.html",
-      "de-AT": "https://www.banhalmi.art/de-at/exhibitions/ebredes.html"
-    }
-  },
   "quoteServiceContext": {
     "publicParameter": "service",
     "allowlist": {
       "portrait": "individual",
       "brand": "brand",
       "event": "event",
-      "fine-art": "art",
       "private-event": "event"
     },
     "sourcePages": [
@@ -380,10 +334,7 @@
       "hu/rendezvenyfotozas/index.html",
       "de-at/portrait/index.html",
       "de-at/brand/index.html",
-      "de-at/eventfotografie/index.html",
-      "fine-art/index.html",
-      "hu/muveszi-fotografia/index.html",
-      "de-at/fine-art/index.html"
+      "de-at/eventfotografie/index.html"
     ],
     "scopedLinks": 42,
     "behavior": "The allowlisted service context selects the matching existing quote category before the first calculator paint. Unknown or missing values leave the existing individual-portrait default unchanged.",
@@ -415,24 +366,17 @@
       "event_duration": {
         "requiresService": "event",
         "formField": "event_duration",
-        "allowedValues": ["eventBusiness", "event60", "event120", "event180", "event240", "eventFullDay"]
-      },
-      "art_type": {
-        "requiresService": "fine-art",
-        "formField": "art_type",
         "allowedValues": [
-          "actor",
-          "dance",
-          "performer",
-          "model-editorial",
-          "artportrait",
-          "lingerie",
-          "nude",
-          "other"
+          "eventBusiness",
+          "event60",
+          "event120",
+          "event180",
+          "event240",
+          "eventFullDay"
         ]
       }
     },
-    "audienceSelectionRule": "Only allowlisted values select existing controls before the first estimate. Language switching preserves valid choices; a change of service removes incompatible audience parameters. Canonical and hreflang URLs remain query-free. The event_duration parameter applies only to public Business and C-Level packages, not private celebrations. No new backend price authority is introduced."
+    "audienceSelectionRule": "Service choices are Portrait, Brand and Event; historical fine-art bookmarks navigate to relevant existing services or the BANHALMI ART archive without estimating a retired package."
   },
   "canonicalConsultation": {
     "type": "video-call",

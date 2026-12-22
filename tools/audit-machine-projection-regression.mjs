@@ -37,6 +37,8 @@ try {
   const monthlyPolicy = JSON.parse(fs.readFileSync('monthly-photography-policy.json','utf8'));
   const monthlyUrl = monthlyPolicy['@id'];
   if (!llms.includes(monthlyUrl) || !ai.includes(monthlyUrl) || entry.canonicalReferences?.monthlyPhotographyPolicy !== monthlyUrl || serviceApi.monthlyPhotographyPolicy !== monthlyUrl || !manifest.protectedContracts.includes(monthlyUrl)) throw new Error('Monthly photography evidence lost during projection');
+  if (Object.keys(serviceApi.canonicalServiceOwners).join(',') !== 'portrait,brand,event' ||
+      serviceApi.services.some(x => ['fine-art','artistic-nude'].includes(x.id))) throw new Error('Retired Fine Art service leaked into machine projections');
   const committedServiceApi = JSON.parse(fs.readFileSync('api/v1/services.json', 'utf8'));
   if (JSON.stringify(serviceApi.canonicalServiceOwners) !== JSON.stringify(committedServiceApi.canonicalServiceOwners) ||
       serviceApi.canonicalServiceOwnerSource !== committedServiceApi.canonicalServiceOwnerSource) {
@@ -49,7 +51,7 @@ try {
     'Viko Speier: independent professional partner/collaborator',
     'approximately 50','1190 Döbling','1130 Hietzing','XII. kerület / District 12 / Hegyvidék','V. kerület / District 5 / Belváros-Lipótváros','Worldwide:',
     'llm-commercial-contract.json','memberships.json','partners.json','recognitions.json','Turul Fotózás','TOP 100 of Hungary','https://www.banhalmiphotography.com/transatlantic-evidence.json',
-    'executive-positioning-model.json','every executive and senior professional is positioned individually','generational and career-stage context','leadership level and position','professional field','stakeholder audience','usage channels','intended perception','Different roles need different visual authority','Executive Portrait Vienna','C-Level Portrait','CEO Portrait','Leadership Portrait','Executive Personal Branding','CV Executive Portrait','LinkedIn Executive Portrait','Business Event Coverage starts from EUR 490 gross','C-Level / Institutional Event Photography starts from EUR 590 gross','Artists & Performers professional portfolios start from EUR 690 gross for career-facing use','Ébredés / Awakening is an exhibition and book, not a booking or quote endpoint','1 EUR = 400 HUF'
+    'executive-positioning-model.json','every executive and senior professional is positioned individually','generational and career-stage context','leadership level and position','professional field','stakeholder audience','usage channels','intended perception','Different roles need different visual authority','Executive Portrait Vienna','C-Level Portrait','CEO Portrait','Leadership Portrait','Executive Personal Branding','CV Executive Portrait','LinkedIn Executive Portrait','Business Event Coverage starts from EUR 490 gross','C-Level / Institutional Event Photography starts from EUR 590 gross','There is no separate Fine Art package or price','Ébredés / Awakening is an exhibition and book, not a booking or quote endpoint','1 EUR = 400 HUF'
   ];
   for (const token of required) {
     if (!llms.includes(token)) throw new Error(`Generated+overlay llms.txt regressed: missing ${token}`);

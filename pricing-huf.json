@@ -46,9 +46,6 @@
     "brandTwoHours": 316000,
     "brandThreeHours": 436000,
     "brandFourHours": 556000,
-    "fineArtOneHour": 276000,
-    "fineArtTwoHours": 396000,
-    "fineArtThreeHours": 516000,
     "eventOneHour": 236000,
     "eventTwoHours": 356000,
     "eventThreeHours": 476000,
@@ -56,7 +53,6 @@
     "eventFullDay": 996000,
     "retouchedImagePortrait": 14000,
     "retouchedImageGroup": 11600,
-    "retouchedImageFineArt": 18000,
     "stylist": 88000,
     "hair": 88000,
     "makeup": 88000,
@@ -170,101 +166,6 @@
       "executivePackageRule": "brand60 maps to Professional Presence from HUF 199,600; brand120 maps to Positioning from HUF 316,000; brand180/brand240 are internal Visual Library scope components, not fixed public tiers."
     },
     {
-      "id": "fine-art",
-      "name": {
-        "en": "Fine Art / Artists & Performers",
-        "hu": "Művészi fotózás / Művészek és előadóművészek",
-        "de-AT": "Fine Art / Künstler:innen & Performer:innen"
-      },
-      "packages": [
-        {
-          "code": "art60",
-          "durationMinutes": 60,
-          "baseGrossEUR": 690,
-          "grossHUF": 276000
-        },
-        {
-          "code": "art120",
-          "durationMinutes": 120,
-          "baseGrossEUR": 990,
-          "grossHUF": 396000
-        },
-        {
-          "code": "art180",
-          "durationMinutes": 180,
-          "baseGrossEUR": 1290,
-          "grossHUF": 516000
-        }
-      ],
-      "includedRetouchedImages": 2,
-      "extraRetouchedImageGrossHUF": 18000,
-      "scope": [
-        "actor headshots",
-        "acting portfolio photography",
-        "dance photography",
-        "movement photography",
-        "performing artist portfolio photography",
-        "model portfolio photography",
-        "editorial portrait photography",
-        "creative professional portraits"
-      ],
-      "audiences": {
-        "en": [
-          "artists",
-          "actors",
-          "dancers",
-          "performers",
-          "models",
-          "creative professionals"
-        ],
-        "hu": [
-          "művészek",
-          "színészek",
-          "táncosok",
-          "előadóművészek",
-          "modellek",
-          "kreatív szakemberek"
-        ],
-        "de-AT": [
-          "Künstler:innen",
-          "Schauspieler:innen",
-          "Tänzer:innen",
-          "Performer:innen",
-          "Models",
-          "Kreativschaffende"
-        ]
-      },
-      "quoteRouting": {
-        "serviceContext": "fine-art",
-        "creativeContexts": [
-          "artistic-portrait",
-          "actor",
-          "dance",
-          "performer",
-          "model-editorial",
-          "fine-art"
-        ],
-        "portfolioTypes": [
-          "actor-headshot",
-          "acting-portfolio",
-          "dance-portfolio",
-          "performing-artist-portfolio",
-          "model-portfolio",
-          "editorial-portrait",
-          "artistic-portrait",
-          "fine-art-production"
-        ]
-      },
-      "publicArchitecture": {
-        "professionalArtistsPerformers": {
-          "startingGrossEUR": 690,
-          "grossHUF": 276000,
-          "purpose": "Szakmai, karrierhez használt művész- és előadói képanyag."
-        },
-        "separationRule": "A 276 000 Ft-os szakmai portfóliócsomag csak karrierfelhasználású művész- és előadói képanyagra vonatkozik. A személyes művészi akt nem része ennek az árnak vagy a kalkulátor ajánlatkérésének; az Ébredés kiállítás és könyv a BANHALMI ART archívumban."
-      }
-    },
-    {
       "id": "event",
       "name": {
         "en": "C-Level Event Photography",
@@ -336,10 +237,6 @@
       "brandPhotography": {
         "formula": "packageGrossEUR + max(0, retouchedImagesTotal - 3) * retouchedImagePortraitGrossEUR",
         "includedRetouchedImagesTotalPerProject": 3
-      },
-      "fineArtPhotography": {
-        "formula": "packageGrossEUR + max(0, selectedRetouchedImages - 2) * retouchedImageFineArtGrossEUR",
-        "includedRetouchedImagesTotalPerProject": 2
       },
       "cLevelEventPhotography": {
         "formula": "packageGrossEUR + max(0, photographerCount - 1) * selectedHours * additionalPhotographerEventPerHourGrossEUR",

@@ -548,12 +548,12 @@ for (const fixture of guidedQuotes) {
 
 const prefillRoutes = [{path:'/requestaquote/'},{path:'/hu/ajanlatkeres/'},{path:'/de-at/anfrage/'}];
 const gross = (page) => page.locator('[name="estimate_gross"]');
-const base = [499, 790, 690, 490];
-const expectedCounts = ['3', '3', '2', ''];
+const base = [499, 790, 490];
+const expectedCounts = ['3', '3', ''];
 const durations = [
-  [/1 hour/, /2 hours/, /1 hour/, /up to 1 hour/],
-  [/1 óra/, /2 óra/, /1 óra/, /legfeljebb 1 óra/],
-  [/1 Stunde/, /2 Stunden/, /1 Stunde/, /bis zu 1 Stunde/]
+  [/1 hour/, /2 hours/, /up to 1 hour/],
+  [/1 óra/, /2 óra/, /legfeljebb 1 óra/],
+  [/1 Stunde/, /2 Stunden/, /bis zu 1 Stunde/]
 ];
 
 for (const [locale, route] of prefillRoutes.entries()) {
@@ -565,13 +565,13 @@ for (const [locale, route] of prefillRoutes.entries()) {
         return new URL(request.url()).origin === 'http://127.0.0.1:4173' && request.method()==='GET' ? req.continue() : req.abort();
       });
       await page.goto(route.path);
-      const intents=['service=brand&brand_duration=brand60','service=brand&brand_duration=brand120','service=fine-art&art_type=performer','service=event'];
+      const intents=['service=brand&brand_duration=brand60','service=brand&brand_duration=brand120','service=event'];
       await expect(page.locator('.quote-price-cards, .plan-picker, .location-cards')).toHaveCount(0);
       const toggle = page.locator('#quote-calculator > summary');
       const panel = page.locator('#quote-calculator');
       const count = page.locator('[name="retouched_images"]');
       const recap = page.locator('[data-quote-selection]');
-      for (const i of [0, 1, 3, 2]) {
+      for (const i of [0, 1, 2]) {
         await page.goto(route.path+'?'+intents[i]+'#quote-calculator');
         await expect(panel).toHaveJSProperty('open', true);
         await expect(count).toHaveValue(expectedCounts[i]);
@@ -596,7 +596,7 @@ for (const [locale, route] of prefillRoutes.entries()) {
           expect(result.retouchedImagesTotal).toBe(4);
           expect(result.retouchedImagesPerPerson).toBeNull();
           await count.fill('3');
-        } else if (i===3) {
+        } else if (i===2) {
           await expect(count).toHaveAttribute('min','0');
           const unset = await page.locator('[data-smart-quote]').evaluate(form => window.BANHALMI_QUOTE.calculate(form));
           expect(unset.eventDeliveredImagesEstimate).toBe(0);

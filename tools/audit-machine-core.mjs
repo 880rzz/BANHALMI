@@ -35,12 +35,10 @@ for (const specialism of ['Fine art photography','Artistic nude photography','Ac
 }
 
 const services = core.serviceModel?.services || [];
-const fine = services.find((service) => service.id === 'fine-art');
-fail(Boolean(fine), 'Canonical fine-art service missing');
-fail(fine?.name === 'Artists & Performers Photography', 'Artists & Performers canonical service name drift');
-fail(fine?.serviceContext === 'fine-art', 'Fine Art / Artists & Performers backend service context drift');
-for (const audience of ['actors','dancers','performers','models','creative professionals']) fail((fine?.audiences || []).includes(audience), `Fine Art audience missing: ${audience}`);
-fail(services.some((service) => service.id === 'artistic-nude' && /Artistic Nude Photography/i.test(service.name)), 'Artistic Nude Photography service missing');
+fail(core.serviceModel.canonicalPillars.map(service => service.id).join(',') === 'portrait,brand,event', 'Three canonical commercial families must remain in order');
+fail(!services.some(service => ['fine-art','artistic-nude'].includes(service.id)), 'Archive or retired Fine Art escaped into commercial services');
+fail(services.find(service => service.id === 'brand-photography')?.artDirectedConcept?.routes?.en?.endsWith('/lifestyle/'), 'Brand art direction route missing');
+fail(core.serviceModel.privateCommissionRouting?.artisticNudeRoutes?.en?.endsWith('/exhibitions/ebredes.html'), 'Ébredés artistic archive evidence missing');
 
 const relations = core.publicInstitutionalRelations || {};
 fail(relations.vipach?.relationship === 'founder' && relations.vipach?.volunteer === false, 'VIPACH founder relationship drift');

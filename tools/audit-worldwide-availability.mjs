@@ -26,7 +26,15 @@ for (const file of ['ai-entry.json', 'entity-identity-contract.json', 'llms.txt'
 
 const services = JSON.parse(fs.readFileSync(path.join(root, 'services.json'), 'utf8'));
 const principalServices = Array.isArray(services.itemListElement) ? services.itemListElement : [];
-if (principalServices.length !== 4) failures.push(`services.json: expected 4 principal services, found ${principalServices.length}`);
+// The old commercial art landing pages are transfer pages; worldwide availability
+// applies to each of the three active Photography routes, not to the ART archive.
+const expectedRoutes = ['/portrait/', '/lifestyle/', '/event-photography/']
+  .map(route => 'https://www.banhalmiphotography.com' + route);
+const presentedRoutes = principalServices.map(service => service.url);
+if (principalServices.length !== expectedRoutes.length ||
+    expectedRoutes.some(route => !presentedRoutes.includes(route))) {
+  failures.push(`services.json: principal services must be exactly the three active canonical routes (found ${presentedRoutes.join(', ')})`);
+}
 for (const service of principalServices) {
   const areaServed = Array.isArray(service.areaServed) ? service.areaServed : service.areaServed ? [service.areaServed] : [];
   if (!areaServed.some((value) => typeof value === 'string' && value.toLowerCase() === 'worldwide')) {

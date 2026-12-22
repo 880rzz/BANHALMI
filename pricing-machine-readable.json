@@ -85,24 +85,6 @@
     },
     {
       "@type": "Offer",
-      "name": "Artists & Performers",
-      "price": 690,
-      "priceCurrency": "EUR",
-      "priceHUF": 276000,
-      "description": "Creative portrait production for artists and performers; 2 retouched images.",
-      "url": "https://www.banhalmiphotography.com/hu/ajanlatkeres/"
-    },
-    {
-      "@type": "Offer",
-      "name": "Personal Fine Art",
-      "price": 690,
-      "priceCurrency": "EUR",
-      "priceHUF": 276000,
-      "description": "Fine-art portrait production; any nude or boudoir direction is agreed in advance.",
-      "url": "https://www.banhalmiphotography.com/hu/ajanlatkeres/"
-    },
-    {
-      "@type": "Offer",
       "name": "Private celebration photography / 1 hour",
       "price": 390,
       "priceCurrency": "EUR",

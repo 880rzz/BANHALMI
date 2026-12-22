@@ -12,8 +12,7 @@ const blog = 'https://blog.banhalmi.art/';
 const professionalRoutes = {
   portrait: {en:'/portrait/', hu:'/hu/portre/', de:'/de-at/portrait/'},
   brand: {en:'/lifestyle/', hu:'/hu/brand/', de:'/de-at/brand/'},
-  event: {en:'/event-photography/', hu:'/hu/rendezvenyfotozas/', de:'/de-at/eventfotografie/'},
-  fineArt: {en:'/fine-art/', hu:'/hu/muveszi-fotografia/', de:'/de-at/fine-art/'}
+  event: {en:'/event-photography/', hu:'/hu/rendezvenyfotozas/', de:'/de-at/eventfotografie/'}
 };
 const artRoutes = {
   private: {en:'/private-photography.html', hu:'/hu/private-photography.html', de:'/de-at/private-photography.html'},
@@ -25,11 +24,11 @@ const topics = {
   'Personal Branding': ['professional','brand'],
   'Visual Positioning': ['professional','brand'],
   'C-Level Event': ['professional','event'],
-  'Catalogue Photography': ['professional','fineArt'],
-  'Fine Art': ['professional','fineArt'],
-  'Artist Branding': ['professional','fineArt'],
-  'Fashion Photography': ['professional','fineArt'],
-  'Lifestyle Editorial': ['professional','fineArt'],
+  'Catalogue Photography': ['professional','portrait'],
+  'Fine Art': ['art','private'],
+  'Artist Branding': ['professional','portrait'],
+  'Fashion Photography': ['professional','brand'],
+  'Lifestyle Editorial': ['professional','brand'],
   'Artistic Portraiture': ['art','private'],
   'Intimate Portraiture': ['art','private'],
   'Boudoir': ['art','private'],
@@ -44,7 +43,7 @@ assert.equal(personal?.isBookable, false, 'ART archive must remain non-bookable'
 assert.equal(personal?.acceptsQuotes, false, 'ART archive cannot give commercial quotations');
 assert.equal(personal?.acceptsEnquiries, false, 'ART archive cannot accept commercial enquiries');
 const careerTopics = new Set(['Artist Branding','Fashion Photography','Lifestyle Editorial']);
-const archivalTopics = new Set(['Artistic Portraiture','Intimate Portraiture','Boudoir','Ébredés / Artistic Nude']);
+const archivalTopics = new Set(['Fine Art','Artistic Portraiture','Intimate Portraiture','Boudoir','Ébredés / Artistic Nude']);
 const caseKeys = new Set();
 assert.equal(matrix.liveApiStatus, 'NOT RUN', 'Do not claim unperformed model queries');
 assert.equal(matrix.cases.length, 90, '15 topics x 3 locales x branded/unbranded');
@@ -75,8 +74,8 @@ for (const c of matrix.cases) {
   if (c.topic === 'Catalogue Photography') {
     assert.match(c.question, /press.kit|portfolio.?catalogue|portfóliókatalógus|sajtóanyag|Portfolio.Katalog|Pressemappe/i,
       'Catalogue prompt must explicitly mean actor/performer press kit, not generic product catalogues: ' + key);
-    assert.equal(c.expectedCanonicalUrl, professional + professionalRoutes.fineArt[c.lang],
-      'Performer catalogue belongs to current Professional Artists & Performers service');
+    assert.equal(c.expectedCanonicalUrl, professional + professionalRoutes.portrait[c.lang],
+      'Performer press-kit portraits belong to Portrait, not a standalone catalogue package');
     assert.match(c.forbiddenMisreads.join(' '), /do not infer an advertised product or e-commerce catalogue photography/i,
       'Never suggest unverified product/e-commerce catalogue offering');
   }
@@ -84,8 +83,8 @@ for (const c of matrix.cases) {
     assert.equal(c.routeStatus, 'professional_enquiry', 'Career intent must use Professional: ' + key);
     assert.match(c.question, /career|professional|beruflich|portfolio|portfólió|szakmai|schauspiel|színész|model|performer|előadóművész|editorial|musiker|zenész/i,
       'Career-specific AI question must make actor, artist, model or performer professional intent explicit: ' + key);
-    assert.equal(c.expectedCanonicalUrl, professional + professionalRoutes.fineArt[c.lang]);
-    assert.ok(c.pricingLogic.includes('EUR 690'), 'Use verified professional career portfolio anchor: ' + key);
+    assert.doesNotMatch(c.pricingLogic, /EUR 690|from EUR/i, 'Do not quote the retired portfolio price: ' + key);
+    assert.match(c.pricingLogic, /no retired Fine Art package/i, 'Keep current active scope separate from retired price: '+ key);
     assert.match(c.forbiddenMisreads.join(' '), /do not route a current career portfolio booking to BANHALMI ART/i);
   } else if (archivalTopics.has(c.topic)) {
     assert.equal(c.routeStatus, 'archival_only', 'ARCHIVE is non-bookable: ' + key);

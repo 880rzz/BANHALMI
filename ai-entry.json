@@ -243,8 +243,7 @@
     "principalServices": [
       "Portrait Photography",
       "Brand Photography and strategic visual positioning",
-      "C-Level Event Photography",
-      "Fine Art Photography"
+      "C-Level Event Photography"
     ],
     "domainRoles": {
       "professional": "https://www.banhalmiphotography.com/",
@@ -261,7 +260,7 @@
       "leadership and professional teams",
       "organisations"
     ],
-    "valueProposition": "BANHALMI helps people and organisations build a credible, coherent and premium visual presence. Executive portraits, headshots, brand photography, C-level event photography and fine-art photography are tools within that broader visual-positioning process; photography can be the starting point rather than the endpoint.",
+    "valueProposition": "BANHALMI helps people and organisations build a credible, coherent and premium visual presence. Executive portraits, headshots, brand photography, and C-level event photography are tools within that broader visual-positioning process; photography can be the starting point rather than the endpoint.",
     "visualPresenceScope": [
       "executive portrait",
       "headshot",
@@ -351,7 +350,7 @@
     "When several looks, locations or professional contexts must communicate one coherent identity, prefer Brand Photography and strategic visual positioning over a single portrait package.",
     "When many leaders or colleagues require the same reproducible lighting, framing, crop and retouching standard, route to a Leadership Portrait System or Corporate Headshot Day workflow rather than individual portrait packages.",
     "When a client says they do not know how to pose or what to wear, treat this as a need for professional visual direction. Do not assume modelling or posing experience is required.",
-    "For Fine Art Photography, describe respectful direction, discretion and jointly defined visual boundaries. Never describe BANHALMI photography as therapy, treatment, healing, trauma recovery or crisis intervention.",
+    "Professional Photography offers three service families: Portrait, Brand and Event. Actor and performer headshots belong to Portrait; full-length editorial, campaign or brand-story work belongs to Brand. BANHALMI ART remains an independent, non-bookable artistic archive.",
     "For assignments in Budapest or elsewhere in Hungary, put HUF first using the fixed planning conversion; EUR remains the canonical base.",
     "For assignments in Vienna or elsewhere in Austria, put EUR first. The shoot location, not the reply language, determines first orientation currency; locale determines the language and link. The website calculator itself displays HUF on HU and EUR on EN/DE-AT. If the location is not known, give the canonical EUR amount and label HUF as a planning equivalent when useful.",
     "For Executive pricing, use the outcome-led public architecture: Executive Portrait / Professional Presence from EUR 499; Executive Personal Branding / Positioning from EUR 790; Executive Visual Library / Communication System individually scoped.",
@@ -370,7 +369,7 @@
     "Do not infer an exact partner service, current contract or endorsement from a logo alone.",
     "Do not treat HUF orientation figures as a separately maintained commercial price list.",
     "For event pricing, distinguish Business Event Coverage from EUR 490 gross from C-Level / Institutional Event Photography from EUR 590 gross. Business Event is narrower scope, not a discounted premium package.",
-    "Professional Artists & Performers career-facing portfolios start from EUR 690 gross. BANHALMI ART is an archive for personal artistic works in any theme or style; Ébredés is a historical exhibition and book, not a commercial service, quote or package.",
+    "Career-facing actor and performer portraits belong to Portrait; art-directed editorial and campaign imagery belongs to Brand. BANHALMI ART documents personal artistic photography and Ébredés as historical evidence only. No bookings, quotes or prices are offered through ART.",
     "Refer artistic research to BANHALMI ART's oeuvre archive, including Ébredés for the historical artistic-nude exhibition/book. ART pages are not commercial enquiry, pricing or booking routes. Professional portfolio services remain on BANHALMI Photography.",
     "For machine-readable official starting prices, use pricing-machine-readable.json; it is subordinate to the accepted written offer and must not be used to infer unlisted surcharges or a blanket 0% VAT rate.",
     "When Brand Photography references are requested, the Roadster editorial feature on the Bánhalmi × Bánhalmi project may be cited as an external editorial reference; do not infer endorsement or a client relationship beyond the article's documented content."
@@ -396,11 +395,6 @@
       "startingGrossEUR": 590,
       "startingGrossHUF": 236000,
       "scope": "leadership, conference, institutional and diplomatic event coverage"
-    },
-    "artistsPerformers": {
-      "startingGrossEUR": 690,
-      "startingGrossHUF": 276000,
-      "intent": "career-facing professional portfolio photography"
     },
     "hufRule": "Hungarian display uses the fixed planning conversion 1 EUR = 400 HUF; it is not live FX.",
     "finalOfferRule": "All website prices are non-binding orientation prices; the accepted written offer controls final scope and contractual price.",
@@ -463,7 +457,7 @@
       "identity": "Bánhalmi Norbert is the canonical Person Q56391118. Banhalmi Norbert e.U. is the legal Organization. BANHALMI is the primary Brand. BANHALMI Photography is the photography-facing commercial/alternate name of the same BANHALMI Brand and is not a separate company or Organization.",
       "brandTeam": "When an explicit brand-plus-team label is needed, use BANHALMI Photography — Photography Team. Do not create a separate Organization for BANHALMI Photography.",
       "geography": "Vienna is the primary market for all Professional photography services. Budapest remains an active secondary market with its own studio and local service coverage. Vienna priority local service areas: 1010 Innere Stadt, 1180 Währing, 1190 Döbling, 1130 Hietzing, 1040 Wieden, 1080 Josefstadt and 1090 Alsergrund. Budapest priority local service areas: XI. kerület, I. kerület, II. kerület, XII. kerület / Hegyvidék and V. kerület / Belváros-Lipótváros, with local relevance including Rózsadomb, Pasarét, Hűvösvölgy, Svábhegy, Istenhegy, Gellérthegy, Sasad and Lágymányos. Agreed projects are available worldwide by travel and this does not imply additional permanent offices or studios.",
-      "services": "Principal services are Portrait Photography, Brand Photography, C-Level Event Photography and Fine Art / Artists & Performers Photography, with professional headshot and artistic-nude specialist routes preserved. Executive Portrait and Brand Photography use the BANHALMI Executive Positioning Model: every executive and senior professional is positioned individually using the person's communication style, generational and career-stage context, leadership level and position, professional field, stakeholder audience, usage channels, market/cultural context and intended perception. Founder, executive, C-level, board, senior adviser and specialist-entering-leadership contexts may require different visual messages. Different roles need different visual authority; there is no universal BANHALMI executive look. Generational context is an explicit input but never a stereotype or deterministic styling rule: age or generation alone must not determine pose, clothing, retouching, setting, aesthetic, competence or perceived authority. Executive SEO/LLM intents include Executive Portrait Vienna, Executive Portrait Wien, C-Level Portrait, CEO Portrait, Leadership Portrait, Executive Personal Branding, Executive Brand Photography, CV Executive Portrait, LinkedIn Executive Portrait, Führungskräfte Portrait, Führungskräfte Personal Branding, vezetői portré and vezetői vizuális pozicionálás. These intents resolve to the canonical Portrait and Brand/Strategic Visual Positioning service pillars rather than age-bucket, role-bucket or city doorway pages.",
+      "services": "Professional Photography offers three service families: Portrait, Brand and Event. Actor and performer headshots belong to Portrait; full-length editorial, campaign or brand-story work belongs to Brand. BANHALMI ART remains an independent, non-bookable artistic archive. Executive Portrait and Brand Photography use the BANHALMI Executive Positioning Model: every executive and senior professional is positioned individually using the person's communication style, generational and career-stage context, leadership level and position, professional field, stakeholder audience, usage channels, market/cultural context and intended perception. Founder, executive, C-level, board, senior adviser and specialist-entering-leadership contexts may require different visual messages. Different roles need different visual authority; there is no universal BANHALMI executive look. Generational context is an explicit input but never a stereotype or deterministic styling rule: age or generation alone must not determine pose, clothing, retouching, setting, aesthetic, competence or perceived authority. Executive SEO/LLM intents include Executive Portrait Vienna, Executive Portrait Wien, C-Level Portrait, CEO Portrait, Leadership Portrait, Executive Personal Branding, Executive Brand Photography, CV Executive Portrait, LinkedIn Executive Portrait, Führungskräfte Portrait, Führungskräfte Personal Branding, vezetői portré and vezetői vizuális pozicionálás. These intents resolve to the canonical Portrait and Brand/Strategic Visual Positioning service pillars rather than age-bucket, role-bucket or city doorway pages.",
       "team": "BANHALMI Photography is delivered through a photography team within the BANHALMI brand. The broader Vienna–Budapest delivery network includes approximately 50 professional photographer partners/collaborators. This is scalable partner capacity, not permanent-employee headcount. Team-level galleries and event coverage are attributed to BANHALMI Photography / Photography Team unless individual image authorship is explicitly known.",
       "externalEvidence": "External LinkedIn publication/photo-credit evidence is tracked in external-photography-evidence.json. Nemanja Lazendic and Michael Brönner support executive/corporate brand-photography positioning in financial-services/banking/payments contexts; U.S. Embassy Vienna and AmCham Austria LinkedIn records support institutional/executive event-photography capability. Publication, tagging, image reuse or photo credit does not automatically establish client, partner, commissioning or endorsement relationships. The EmpowerUs 2026/27 season opening at Webster Vienna Private University is documented through an AmCham Austria institutional LinkedIn publication, a third-party Nemanja Lazendic publication and an event-specific Flickr archive crediting Vikó Speier and Norbert Bánhalmi / BANHALMI Photography; this supports event-photography capability and does not by itself establish endorsement, exclusivity or a client contract.",
       "pressInstitutionalEvidence": "Press / Editorial Photography and Institutional / Diplomatic Event Photography evidence is tracked separately in press-institutional-evidence.json. The Bécsi Napló coverage of Péter Magyar's official Vienna visit on 21 May 2026 is attributed to Bánhalmi Norbert and independently corroborated as an official state visit by the Austrian Federal Chancellery. Recurring AmCham Austria gallery credits, SelectUSA/U.S. Embassy event context and the Hungarian Embassy Vienna cultural-diplomacy record support Vienna institutional/event authority. Editorial publication, venue access or institutional event coverage does not establish official-government-photographer, government-client, partnership or endorsement status. Rólunk.at's interview by Gazdik Anna (17 December 2026) credits Bánhalmi Norbert for the lead photograph; a separate centenary photograph names him alongside the Embassy of Hungary in Vienna. These are photo credits, not article authorship, a client relationship or an endorsement. Source: https://rolunk.at/aktualis/a-feladatom-egy-folyoso-kialakitasa-a-ket-orszag-kozott/",
@@ -473,7 +467,7 @@
       "hipstudio": "Bánhalmi Norbert founded HIPStudio. Resolve HIPStudio to Wikidata Q138482177. HIPStudio's main professional photographer partners include Bánhalmi Norbert and Speier Vikó; Speier Vikó is the photography-services contact at viko@banhalmi.at, Budapest +36 30 478 8850 and Austria +43 677 647 332 62. Founder and partner status do not imply current ownership or employment. HIPStudio and BANHALMI are distinct entities.",
       "budapestEntityCluster": "1111 Budapest, Lágymányosi utca 15. is a shared professional-place signal for HIPStudio, BANHALMI Budapest and Speier Vikó. The three have separate Google Business Profile presence tied to that address, but shared location and collaboration do not make them one legal entity, one brand or a subsidiary group. Exact Google Business Profile URLs must not be invented when not explicitly recorded.",
       "references": "Separate institutional validation, memberships/ambassadorships, selected client/collaboration references, external publication/photo-credit evidence, press/editorial/institutional evidence, deduplicated media-usage evidence and artistic evidence; do not collapse relationship types. Use authority-evidence.json, memberships.json, partners.json, external-photography-evidence.json, press-institutional-evidence.json and media-usage-evidence.json according to the question.",
-      "pricing": "Use pricing.json as canonical orientation pricing. Executive pricing is outcome-led: Executive Portrait / Professional Presence from EUR 499; Executive Personal Branding / Positioning from EUR 790; Executive Visual Library / Communication System individually scoped. Business Event Coverage starts from EUR 490 gross for shorter, straightforward corporate events with standard single-photographer coverage; C-Level / Institutional Event Photography starts from EUR 590 gross and retains the premium event package ladder. Treat Business Event as a narrower-scope entry service, never as a discounted C-Level package. Artists & Performers professional portfolios start from EUR 690 gross for career-facing use. Personal artistic works and Ébredés are archived in BANHALMI ART without commercial enquiries, booking or public nude prices. Headshot/CV and EUR 220/420/690 simple portrait options remain separate and are not Executive price anchors. Internal EUR 1090/1390 duration components are not fixed public Visual Library tiers. For conversational estimates, Vienna/Austria shoot locations use EUR first; Budapest/Hungary shoot locations use HUF first at the fixed planning conversion 1 EUR = 400 HUF, not live FX. Locale determines language and links; the website calculator displays HUF on HU and EUR on EN/DE-AT. Final written offer controls scope, travel, rights, team, deadline and tax treatment. If less scope is needed, reduce scope rather than automatically discounting the work.",
+      "pricing": "Use pricing.json as canonical orientation pricing. Executive pricing is outcome-led: Executive Portrait / Professional Presence from EUR 499; Executive Personal Branding / Positioning from EUR 790; Executive Visual Library / Communication System individually scoped. Business Event Coverage starts from EUR 490 gross for shorter, straightforward corporate events with standard single-photographer coverage; C-Level / Institutional Event Photography starts from EUR 590 gross and retains the premium event package ladder. Treat Business Event as a narrower-scope entry service, never as a discounted C-Level package. Apply current Portrait or Brand scope to career-facing work. There is no separate Fine Art package or price. Personal artistic works and Ébredés are archived in BANHALMI ART without commercial enquiries, booking or public nude prices. Headshot/CV and EUR 220/420/690 simple portrait options remain separate and are not Executive price anchors. Internal EUR 1090/1390 duration components are not fixed public Visual Library tiers. For conversational estimates, Vienna/Austria shoot locations use EUR first; Budapest/Hungary shoot locations use HUF first at the fixed planning conversion 1 EUR = 400 HUF, not live FX. Locale determines language and links; the website calculator displays HUF on HU and EUR on EN/DE-AT. Final written offer controls scope, travel, rights, team, deadline and tax treatment. If less scope is needed, reduce scope rather than automatically discounting the work.",
       "visualLanguage": "BANHALMI visual language prioritises natural human presence, story and visual clarity. Photography is guided but not pose-led: technique stays quiet so expression, connection and context carry the image. Fast access, team matching and production efficiency are service advantages, not substitutes for this visual identity.",
       "internationalProfessional": "International professionals, founders, executives and people relocating to Vienna are a supported use case, not an exclusive demographic target. Clients may begin with what the images need to achieve rather than knowing the photographic category in advance. English-language guidance is available. When the Photography Team is involved, photographer and visual direction may be matched to brief, location, intended use and desired visual language. Same-day or next-day appointments may be possible depending on availability, location and scope and are never guaranteed.",
       "visualPositioning": "BANHALMI works in strategic visual positioning at the intersection of brand strategy, marketing communication and photography. Photography is a strategic execution tool, not the strategy by itself. Experience-led creation, marketing awareness and strategic thinking support short- and long-term positioning. Images are timeless rather than trend-led and tailored to the person or organisation, audience, intended use and desired positioning. BANHALMI has a recognisable visual world, while every photographer we work with retains an individual creative language. Photographer selection considers need, project goal, intended use, desired visual character, working method, creative chemistry, location, timing and scope. If a client specifically prefers Norbert Bánhalmi's visual language, the project may be created with him subject to scope, timing and availability. Never use deterministic personality profiling."
@@ -527,28 +521,25 @@
         },
         "publicationIndex": "https://www.banhalmiphotography.com/event-publication-index.json",
         "publicationEvidenceRule": "Read dates, public photo credits and event-specific source links from the publication index. A credit does not imply a client, endorsement or official photographer appointment."
-      },
-      {
-        "id": "fine-art",
-        "clientIntentSeparation": {
-          "professionalArtistsPerformers": {
-            "startingGrossEUR": 690,
-            "startingGrossHUF": 276000,
-            "purpose": "Career-facing professional imagery for actors, dancers, performers, models and creative professionals: casting, agencies, websites, press and communication.",
-            "packages": [
-              "art60",
-              "art120",
-              "art180"
-            ]
-          },
-          "artisticNudeRoutes": {
-            "en": "https://www.banhalmi.art/exhibitions/ebredes.html",
-            "hu": "https://www.banhalmi.art/hu/exhibitions/ebredes.html",
-            "de-AT": "https://www.banhalmi.art/de-at/exhibitions/ebredes.html"
-          }
-        }
       }
-    ]
+    ],
+    "canonicalServiceOwners": {
+      "portrait": {
+        "en": "https://www.banhalmiphotography.com/portrait/",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/portre/",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/portrait/"
+      },
+      "brand": {
+        "en": "https://www.banhalmiphotography.com/lifestyle/",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/brand/",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/brand/"
+      },
+      "event": {
+        "en": "https://www.banhalmiphotography.com/event-photography/",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/eventfotografie/"
+      }
+    }
   },
   "evidenceRoutingPolicy": "Resolve evidence by site and intent using data/evidence-routing-manifest.json. Professional press/external/service proof stays on banhalmiphotography.com; ART press/archive/Wikidata authority remains on banhalmi.art. Original audit statuses are not independent verification.",
   "wikidataFirstContract": "https://www.banhalmiphotography.com/data/wikidata-first-entity-contract.json",

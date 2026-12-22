@@ -102,7 +102,7 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
     const references={'/':'/event-references/','/hu/':'/hu/rendezvenyreferenciak/','/de-at/':'/de-at/eventreferenzen/'};
     const partners={'/':'/partners/','/hu/':'/hu/partnerek/','/de-at/':'/de-at/partner/'};
     const referenceLabels={'/':'References','/hu/':'Referenciák','/de-at/':'Referenzen'};
-    for(const [group,count] of [['services',4],['prices',2],['work',4],['journal',4],['about',3],['contact',4]]){
+    for(const [group,count] of [['services',3],['prices',2],['work',4],['journal',4],['about',3],['contact',4]]){
       const chapter=overlay.locator('[data-menu-group="'+group+'"]');
       await chapter.locator('summary').press('Enter');
       const described=await chapter.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{
@@ -152,10 +152,7 @@ if(await decisionRegion.count()){
     const links=[...document.querySelectorAll('main .service-archive-link a')].map(a=>a.getAttribute('href'));
     const referencesByLanguage={en:'/event-references/','hu-HU':'/hu/rendezvenyreferenciak/','de-AT':'/de-at/eventreferenzen/'};
     const locale=document.documentElement.lang;
-    const gallery=ordered[3];
-    // Fine Art carries both the localized archive link and an in-page shortcut to its gallery.
-    const expected=gallery?.id==='fine-art-selected-work'
-      ? ['#fine-art-selected-work',referencesByLanguage[locale]] : [referencesByLanguage[locale]];
+    const expected=[referencesByLanguage[locale]];
     return ordered.every((n,i)=>n && (!i || ordered[i-1].compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING)) &&
       links.length===expected.length && expected.every(href=>href && links.includes(href)) &&
       sizes.every(r=>r.height>=44 && Math.abs(r.left-sizes[0].left)<=1 && Math.abs(r.right-sizes[0].right)<=1);
@@ -265,7 +262,7 @@ const homeServices=document.querySelector('main[data-homepage-redesign] > #servi
 if(homeServices){
   const media=[...homeServices.querySelectorAll('.card > picture[data-home-service-image]')];
   const prices=[...homeServices.querySelectorAll('.card > .home-service-price')];
-  if(media.length!==4 || prices.length!==5)
+  if(media.length!==3 || prices.length!==4)
     badOverlap.push('homepage service photos or price lines missing');
   const rootSize=parseFloat(getComputedStyle(document.documentElement).fontSize);
   for(const image of media){

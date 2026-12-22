@@ -9,21 +9,22 @@ const pages = [
   '/event-photography/', '/hu/rendezvenyfotozas/', '/de-at/eventfotografie/'
 ];
 
-const personaHomes = [
-  { path: '/', artist: '/fine-art/', artistText: 'Artists & Performers' },
-  { path: '/hu/', artist: '/hu/muveszi-fotografia/', artistText: 'Művészek és előadók' },
-  { path: '/de-at/', artist: '/de-at/fine-art/', artistText: 'Kunstschaffende' }
+const consolidatedHomes = [
+  { path: '/', former: '/fine-art/', portrait: '/portrait/' },
+  { path: '/hu/', former: '/hu/muveszi-fotografia/', portrait: '/hu/portre/' },
+  { path: '/de-at/', former: '/de-at/fine-art/', portrait: '/de-at/portrait/' }
 ];
 
-for (const home of personaHomes) {
-  test(`artist service remains a first-class homepage door: ${home.path}`, async ({ page }) => {
+for (const home of consolidatedHomes) {
+  test(`three services are visible and the former artist route leaves the homepage: ${home.path}`, async ({ page }) => {
     await page.goto(home.path);
     await expect(page.locator('[data-persona-path]')).toHaveCount(0);
-    const artist = page.locator(`#services a.card[href="${home.artist}"]`);
-    await expect(artist).toBeVisible();
-    await expect(artist.locator('h3')).toContainText(new RegExp(home.artistText, 'i'));
-    await artist.click();
-    await expect(page).toHaveURL(new RegExp(home.artist.replace(/\//g, '\\/') + '$'));
+    await expect(page.locator('#services .cards > a.card')).toHaveCount(3);
+    await expect(page.locator(`#services a[href="${home.former}"]`)).toHaveCount(0);
+    const portrait=page.locator(`#services a.card[href="${home.portrait}"]`);
+    await expect(portrait).toBeVisible();
+    await portrait.click();
+    await expect(page).toHaveURL(new RegExp(home.portrait+'$'));
     await expect(page.locator('h1')).toBeVisible();
   });
 }

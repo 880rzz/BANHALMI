@@ -1,16 +1,16 @@
 import {test,expect} from '@playwright/test';
 const locales=[['/','/portrait/','/lifestyle/'],['/hu/','/hu/portre/','/hu/brand/'],['/de-at/','/de-at/portrait/','/de-at/brand/']];
 const approvedPortraitH1={
- '/portrait/':'Business portraits for leaders and professionals.',
- '/hu/portre/':'Üzleti portrék vezetőknek és szakembereknek.',
- '/de-at/portrait/':'Business-Porträts für Führungskräfte und Fachleute.'
+ '/portrait/':'Business headshots and executive portraits',
+ '/hu/portre/':'Üzleti portré és headshot',
+ '/de-at/portrait/':'Businessporträts und Headshots'
 };
 for(const [home,portrait,brand] of locales){
- test(home+' exposes four localized service owners without duplicate quick links',async({page})=>{
+ test(home+' exposes three localized service owners without duplicate quick links',async({page})=>{
   await page.goto(home);
   await expect(page.locator('[data-service-owner-links]')).toHaveCount(0);
   const links=page.locator('#services .cards > a.card:not(.home-cv-package)');
-  await expect(links).toHaveCount(4);
+  await expect(links).toHaveCount(3);
   for(const width of [375,768,1440,3840]){
    await page.setViewportSize({width,height:1000});
    await expect(links.first()).toBeVisible();

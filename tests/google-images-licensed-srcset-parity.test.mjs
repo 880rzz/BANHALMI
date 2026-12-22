@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const routes=["portrait/index.html","hu/portre/index.html","de-at/portrait/index.html","lifestyle/index.html","hu/brand/index.html","de-at/brand/index.html","fine-art/index.html","hu/muveszi-fotografia/index.html","de-at/fine-art/index.html","event-photography/index.html","hu/rendezvenyfotozas/index.html","de-at/eventfotografie/index.html"];
+const routes=["portrait/index.html","hu/portre/index.html","de-at/portrait/index.html","lifestyle/index.html","hu/brand/index.html","de-at/brand/index.html","event-photography/index.html","hu/rendezvenyfotozas/index.html","de-at/eventfotografie/index.html"];
 for(const rel of routes){
  const html=fs.readFileSync(rel,'utf8');
  const valid=new Set();
@@ -20,7 +20,7 @@ for(const rel of routes){
  }
  assert.ok(matched>=3,rel+': source/schema/srcset parity lost');
 }
-console.log('Professional 12/12 licensed canonical image fallback / responsive srcset source parity PASS');
+console.log(`Professional ${routes.length}/${routes.length} active service pages: licensed canonical image fallback / responsive srcset source parity PASS`);
 
 // The selected panel still supplies the home card and social preview, not
 // a duplicated Event hero. The event reel uses its actual local thumbnail.

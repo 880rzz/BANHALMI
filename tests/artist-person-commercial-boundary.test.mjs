@@ -1,48 +1,22 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {assertRetiredCreativeBridges,readRoute,retiredCreativeRoutes} from '../tools/retired-creative-routes.mjs';
 
-const variants=[
-  ['fine-art/index.html',/any theme or style/i,/no public artistic-nude price/i],
-  ['hu/muveszi-fotografia/index.html',/bármilyen témát és stílust/i,/nincs nyilvános aktfotózási ára/i],
-  ['de-at/fine-art/index.html',/jedes Thema und jeden Stil/i,/keinen veröffentlichten Aktfotografie-Preis/i]
-];
-for(const [path,scope,unpriced] of variants){
-  const html=fs.readFileSync(path,'utf8');
-  assert.match(html,scope,path+': open artistic theme/style scope missing');
-  assert.match(html,unpriced,path+': nude pricing boundary missing');
-  assert.doesNotMatch(html,/Artistic nude\? Enquire|Művészi akt\? Érdeklődés|Künstlerischer Akt\? Anfrage/,path+': transactional nude CTA reintroduced');
-  assert.match(html,/id="professional-portfolio"/,path+': career-facing commercial portfolio route missing');
-  assert.match(html,/https:\/\/www\.banhalmi\.art\//,path+': personal ART archive must remain visible as distinct provenance');
-  assert.match(html,/data-pricing-disclosure="service"/,path+': legitimate Professional portfolio pricing disclosure missing');
-  const locale=path.startsWith('hu/')?'hu':path.startsWith('de-at/')?'de':'en';
-  const archiveLabel={en:'Personal artistic photography in the ART archive',hu:'Személyes művészi fotográfia az ART archívumban',de:'Persönliche künstlerische Fotografie im ART-Archiv'}[locale];
-  assert.ok(html.includes(archiveLabel),path+': ART link must describe the destination as an artistic archive');
-  assert.doesNotMatch(html,/(?:A personal project begins with a private conversation|Személyes projekthez először beszélünk|Ein persönliches Projekt beginnt mit einem vertraulichen Gespräch)/i,path+': ART archival destination must not be described as a commercial enquiry landing page');
-}
-
-// The professional Artists & Performers portfolio has a genuine commercial
-// package; personal artistic-nude work has no advertised price or quote funnel.
-// Check the machine-readable HU offer summary, not only visible copy.
-const huQuote=fs.readFileSync('hu/ajanlatkeres/index.html','utf8');
-assert.ok(huQuote.includes('Művészek és előadók szakmai portfóliócsomagja 276 000 Ft-tól (€690).'),
-  'HU offer must attach the EUR 690 starting price only to professional artist portfolios');
-assert.ok(!huQuote.includes('Művészek & előadók és külön Fine Art / művészi akt út 276 000 Ft-tól (€690).'),
-  'HU quote OfferCatalog must not price artistic nude');
-
-
-// Artistic nude as archive not lead: HU/EN/de-AT prices describe only
-// professional career-facing portfolios; Ébredés is an art exhibition/book.
-const clarity=JSON.parse(fs.readFileSync('tools/content/pricing-clarity-20261006.json','utf8'));
-for(const [locale,route] of [['en','requestaquote/index.html'],['hu','hu/ajanlatkeres/index.html'],['de','de-at/anfrage/index.html']]){
-  const html=fs.readFileSync(route,'utf8');
-  for(const key of ['artTip','artGuide','artPrivateLabel','artNudeLabel']) {
-    assert.ok(html.includes(clarity[locale][key]),route+': '+key+' must match approved archive description');
+assertRetiredCreativeBridges();
+for(const {quote} of retiredCreativeRoutes){
+  const html=readRoute(quote);
+  assert.doesNotMatch(html,/<input\b[^>]*\bvalue=["']fine-art["']/i,quote+': no fourth commercial choice');
+  for(const [,raw] of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)){
+    const data=JSON.parse(raw);
+    if(data['@type']==='OfferCatalog'){
+      assert.ok(data.itemListElement?.length>0,quote+': other quote components remain public');
+      assert.doesNotMatch(JSON.stringify(data),/professional artist portfolio|művészek és előadók szakmai portfóliócsomagja|professionelle fotografie für kunstschaffende|artistic nude/i,quote+': no price for retired offers or archival works');
+    }
   }
-  assert.doesNotMatch(clarity[locale].artNudeLabel,/Enquire|Érdeklődjön|Anfrage über/i,locale+': no Ébredés enquiry CTA');
-  assert.match(clarity[locale].artNudeLabel,/exhibition|kiállítás|Ausstellung/i,locale+': the link leads to an art exhibition');
 }
-const huf=JSON.parse(fs.readFileSync('pricing-huf.json','utf8'));
-assert.match(huf.services.find(s=>s.id==='fine-art').publicArchitecture.separationRule,/nem része ennek az árnak/i,
-  'HU career portfolio price cannot also cover artistic nude');
-
-console.log('Professional vs personal artistic roles: 3-language content is clear; nude is unpriced, career portfolios remain commercial.');
+for(const file of ['pricing.json','pricing-huf.json']){
+  const pricing=JSON.parse(fs.readFileSync(file,'utf8'));
+  assert.ok(pricing.services.length>0,file+': ordinary price data remains');
+  assert.ok(!pricing.services.some(s=>s.id==='fine-art'),file+': no fourth price list');
+}
+console.log('Retired Fine Art: three localized transfers, ordinary portrait and brand options, independent ART and no retired calculator pricing.');

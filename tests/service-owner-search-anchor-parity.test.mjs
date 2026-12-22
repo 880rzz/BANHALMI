@@ -8,20 +8,17 @@ const sites = [
   { path: 'index.html', labels: [
     ['/portrait/', 'Portrait Photography'],
     ['/lifestyle/', 'Brand Photography'],
-    ['/event-photography/', 'Event Photography'],
-    ['/fine-art/', 'Artists &amp; Performers Photography']
+    ['/event-photography/', 'Event Photography']
   ]},
   { path: 'hu/index.html', labels: [
     ['/hu/portre/', 'Portréfotózás'],
     ['/hu/brand/', 'Brandfotózás'],
-    ['/hu/rendezvenyfotozas/', 'Rendezvényfotózás'],
-    ['/hu/muveszi-fotografia/', 'Művészek és előadók fotózása']
+    ['/hu/rendezvenyfotozas/', 'Rendezvényfotózás']
   ]},
   { path: 'de-at/index.html', labels: [
     ['/de-at/portrait/', 'Porträtfotografie'],
     ['/de-at/brand/', 'Brandfotografie'],
-    ['/de-at/eventfotografie/', 'Eventfotografie'],
-    ['/de-at/fine-art/', 'Fotografie für Kunstschaffende &amp; Performer:innen']
+    ['/de-at/eventfotografie/', 'Eventfotografie']
   ]}
 ];
 const protectedTitles = {
@@ -35,7 +32,7 @@ for(const site of sites) {
   assert.ok(block,site.path+': service cards missing');
   assert.doesNotMatch(html,/<p[^>]+data-service-owner-links\b/,site.path+': removed quick links must not return');
   const links=[...block.matchAll(/<a class="card reveal" href="([^"]+)"><h3>([^<]+)<\/h3>/g)];
-  assert.equal(links.length,4,site.path+': must preserve four accessible service owners');
+  assert.equal(links.length,3,site.path+': must preserve three accessible service owners');
   assert.deepEqual(links.map(m=>[m[1],m[2]]),site.labels,site.path+': wrong localized semantic owner');
   assert.match(html,/<h1\b[^>]*>[\s\S]*?<\/h1>/i,site.path+': hero missing');
   assert.ok(html.includes('<title>'+protectedTitles[site.path]+'</title>'),site.path+': protected title changed');
@@ -45,4 +42,4 @@ for(const site of sites) {
     assert.ok(target.includes('https://www.banhalmiphotography.com'+url),url+': target canonical source missing');
   }
 }
-console.log('Search-intent link anchor parity PASS: 12 localized owners, unchanged protected homepage titles.');
+console.log('Search-intent link anchor parity PASS: 9 localized owners, unchanged protected homepage titles.');

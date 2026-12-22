@@ -63,28 +63,10 @@ const pages={
     "category": "event",
     "quote": "/de-at/anfrage/",
     "kind": "commercial"
-  },
-  "fine-art/index.html": {
-    "service": "fine-art",
-    "category": "art",
-    "quote": "/requestaquote/",
-    "kind": "fine-art"
-  },
-  "hu/muveszi-fotografia/index.html": {
-    "service": "fine-art",
-    "category": "art",
-    "quote": "/hu/ajanlatkeres/",
-    "kind": "fine-art"
-  },
-  "de-at/fine-art/index.html": {
-    "service": "fine-art",
-    "category": "art",
-    "quote": "/de-at/anfrage/",
-    "kind": "fine-art"
   }
 };
 const quotePages=["requestaquote/index.html","hu/ajanlatkeres/index.html","de-at/anfrage/index.html"];
-const allowed={portrait:'individual',brand:'brand',event:'event','fine-art':'art'};
+const allowed={portrait:'individual',brand:'brand',event:'event'};
 const contextualOccurrences=[];
 function metadataWithoutJsonLd(html){
   const head=html.slice(0,html.indexOf('</head>'));
@@ -92,11 +74,13 @@ function metadataWithoutJsonLd(html){
 }
 for(const [relative,config] of Object.entries(pages)){
   const html=fs.readFileSync(path.join(root,relative),'utf8');
-  const expected=config.quote+'?service='+config.service+(config.packageSelection?'&amp;brand_duration='+config.packageSelection:config.kind==='fine-art'?'&amp;art_type=performer':'')+'#quote-calculator';
-  const expectedCount=config.kind==='commercial'?3:2;
+  const expected=config.quote+'?service='+config.service+(config.packageSelection?'&amp;brand_duration='+config.packageSelection:'')+'#quote-calculator';
+  const expectedCount=3;
   if((html.split('href="'+expected+'"').length-1)!==expectedCount) errors.push(relative+': expected '+expectedCount+' service-context quote links');
   if(config.kind==='commercial'&&!html.includes('data-service-custom-quote="true" href="'+expected+'"')) errors.push(relative+': service custom-quote handoff missing');
   if(config.packageSelection==='brand60'){
+    const actorPort=html.match(/<details id="professional-portfolio"[^>]*>[\s\S]*?<\/details>/)?.[0]||'';
+    if(!actorPort.includes('href="'+config.quote+'?service=portrait#quote-calculator"')) errors.push(relative+': performer Portrait handoff missing from its own decision');
     const shortcut=config.quote+'?service=portrait&amp;portrait_mode=headshotcv#quote-calculator';
     const choices=html.match(/<details[^>]*data-pricing-disclosure="service"[^>]*>[\s\S]*?<\/details>/)?.[0] || '';
     if (choices.split('href="'+shortcut+'"').length!==3 ||
@@ -104,7 +88,6 @@ for(const [relative,config] of Object.entries(pages)){
         html.split('href="'+shortcut+'"').length!==3)
       errors.push(relative+': Headshot / CV and Executive choices in the shared pricing row must retain their exact separate calculator selections');
   }
-  if(config.kind==='fine-art'&&!html.includes('data-art-quote="professional" href="'+config.quote+'?service=fine-art&amp;art_type=performer#quote-calculator"')) errors.push(relative+': professional portfolio quote handoff missing');
   const footer=html.slice(html.indexOf('<footer class="site-footer">'));
   if(!footer.includes('href="'+config.quote+'"')) errors.push(relative+': generic footer quote link missing');
   if(footer.includes('?service=')) errors.push(relative+': service query leaked into footer');
@@ -116,21 +99,19 @@ for(const [relative,config] of Object.entries(pages)){
       : (html.match(/<details[^>]*data-pricing-disclosure="service"[^>]*>[\s\S]*?<\/details>/)||[''])[0];
     if(!selector.includes('href="'+expected+'"')) errors.push(relative+': final package link lacks service context');
     if(!pricing.includes('href="'+expected+'"')) errors.push(relative+': pricing quote link lacks service context');
-  }else{
-    const pricing=(html.match(/<details class="quote-decision-guide"[\s\S]*?<\/details>/)||html.match(/<details[^>]*data-pricing-disclosure="service"[^>]*>[\s\S]*?<\/details>/)||[''])[0];
-    if(!pricing.includes('href="'+expected+'"')) errors.push(relative+': Fine Art pricing quote link lacks service context');
   }
   for(const match of html.matchAll(/href="([^"]+\?service=([^"&#]+))/g)) contextualOccurrences.push({file:relative,href:match[1],service:match[2]});
 }
-const expectedScopes=42+Object.values(pages).filter(p=>p.packageSelection==='brand60').length;
+const expectedScopes=36+2*Object.values(pages).filter(p=>p.packageSelection==='brand60').length;
 if(contextualOccurrences.length!==expectedScopes) errors.push('expected exactly '+expectedScopes+' scoped service-context links, found '+contextualOccurrences.length);
 for(const item of contextualOccurrences) if(!Object.prototype.hasOwnProperty.call(allowed,item.service)) errors.push(item.file+': unsupported public service context '+item.service);
 const engine=fs.readFileSync(path.join(root,'assets/js/quote-calculator.js'),'utf8');
-for(const token of ['serviceContextToCategory','categoryToServiceContext','new URLSearchParams(window.location.search)','Object.prototype.hasOwnProperty.call(serviceContextToCategory','applyRequestedServiceContext(f)','syncServiceContextFromCategory(f,true)','input[name="service_context"]','updateServiceContextLanguageLinks','window.history.replaceState','brand_duration','ensureBrandDurationDefault']) if(!engine.includes(token)) errors.push('quote-calculator.js: missing '+token);
+for(const token of ['serviceContextToCategory','categoryToServiceContext','new URLSearchParams(window.location.search)','Object.prototype.hasOwnProperty.call(serviceContextToCategory','applyRequestedServiceContext(f)','syncServiceContextFromCategory(f,true)','input[name="service_context"]','updateServiceContextLanguageLinks','window.history.replaceState','brand_duration','ensureBrandDurationDefault','legacyArtDestination','private-photography.html']) if(!engine.includes(token)) errors.push('quote-calculator.js: missing '+token);
 for(const [service,category] of Object.entries(allowed)) if(!engine.includes((service.includes('-')?"'"+service+"'":service)+":'"+category+"'")) errors.push('quote-calculator.js: missing allowlist mapping '+service+' → '+category);
 for(const relative of quotePages){
   const html=fs.readFileSync(path.join(root,relative),'utf8');
-  if(!html.includes('/assets/js/quote-calculator.js?v=20261124-intent-prefill-v3')) errors.push(relative+': current quote engine version missing');
+  if(!html.includes('/assets/js/quote-calculator.js?v=20261222-retired-service-bridge-v1')) errors.push(relative+': current quote engine version missing');
+  if(/name="art_(?:type|duration)"|data-panel="art"|value="art" data-audience=/.test(html)) errors.push(relative+': retired package leaked into calculator source');
   if(!html.includes('id="quote-calculator" open')) errors.push(relative+': service deep link must land on the open calculator');
   const head=(html.match(/<head>[\s\S]*?<\/head>/)||[''])[0];
   if(metadataWithoutJsonLd(html).includes('?service=')) errors.push(relative+': source metadata must stay query-free');
@@ -139,4 +120,4 @@ for(const relative of quotePages){
   if((html.match(/name="category"[^>]*value="individual"|value="individual"[^>]*name="category"/g)||[]).length<1) errors.push(relative+': individual fallback category missing');
 }
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
-console.log('Stage-twenty-four quote service-context audit passed: 45 scoped links map four public services safely across three localized quote builders.');
+console.log('Stage-twenty-four quote service-context audit passed: 42 scoped links map three public services safely across three localized quote builders.');

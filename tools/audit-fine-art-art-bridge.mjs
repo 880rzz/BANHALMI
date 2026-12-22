@@ -6,49 +6,38 @@ const bridge = JSON.parse(fs.readFileSync('archive-bridge.json', 'utf8'));
 const collections = JSON.parse(fs.readFileSync('blog-collections.json', 'utf8'));
 const blogEntity = JSON.parse(fs.readFileSync('blog-entity.jsonld', 'utf8'));
 
-const fineArt = services.itemListElement?.find(item => item.name === 'Fine Art Photography');
-if (!fineArt) failures.push('services.json: Fine Art Photography service missing');
-for (const token of ['Fine-Art-Porträt', 'Artists and performers portfolio photography', 'Művész- és előadóportfólió']) if (!fineArt?.alternateName?.includes(token)) failures.push(`services.json: Fine Art alternateName missing ${token}`);
-for (const forbidden of ['Nude art', 'Művészi aktfotózás', 'Aktkunst']) if (fineArt?.alternateName?.includes(forbidden)) failures.push(`services.json: Fine Art alternateName must not claim artistic-nude alias ${forbidden}`);
-for (const audienceToken of ['Artists', 'actors', 'creative professionals']) if (!fineArt?.audience?.audienceType?.includes(audienceToken)) failures.push(`services.json: Fine Art audience missing ${audienceToken}`);
-if (!/works directly with clients to identify the career-facing artistic direction/i.test(fineArt?.collaborationRule || '')) failures.push('services.json: explicit Fine Art client-collaboration rule missing');
-if (!/Do not treat this Professional Artists & Performers service as the owner of personal artistic-nude photography/i.test(fineArt?.collaborationRule || '')) failures.push('services.json: Fine Art collaborationRule must refuse artistic-nude ownership');
-if (!/Career-facing artist and performer portfolios are Professional services/.test(fineArt?.clientIntentSeparation || '') || !/Ébredés exhibition\/book are research routes/.test(fineArt?.agentAnswerRule || '')) failures.push('services.json: professional career portfolio / Ébredés artistic-nude ownership missing');
-for (const locale of ['en','hu','de-AT']) if (!fineArt?.privateCommissionRoutes?.[locale]?.startsWith('https://www.banhalmi.art/')) failures.push('services.json: private ART route missing for '+locale);
-for (const locale of ['en','hu','de-AT']) if (!fineArt?.artisticNudeRoutes?.[locale]?.includes('/exhibitions/ebredes.html')) failures.push('services.json: Ébredés route missing for '+locale);
-for (const [label,copy] of [
-  ['answer',fineArt?.agentAnswerRule||''],
-  ['client separation',fineArt?.clientIntentSeparation||''],
-  ['Ébredés reference',fineArt?.routingBoundary?.artisticNude||'']
-]) {
-  if (/current artistic-nude enquiry|tailored[- ]quote|artistic nude service and enquiries belong/i.test(copy)) failures.push('services.json '+label+': historic art wrongly converted to sales');
-  if (!/archiv|historical|historic|research|exhibition/i.test(copy)) failures.push('services.json '+label+': ART must remain artistic provenance');
+const api = JSON.parse(fs.readFileSync('api/v1/services.json', 'utf8'));
+const intents = JSON.parse(fs.readFileSync('customer-intent-model.json', 'utf8')).intents;
+const prices = JSON.parse(fs.readFileSync('pricing.json', 'utf8'));
+const expectedOwners = ['portrait','brand','event'];
+if (Object.keys(api.canonicalServiceOwners || {}).join() !== expectedOwners.join() ||
+    services.itemListElement?.map(x => x.name).join() !== 'Portrait Photography,Brand Photography,C-Level Event Photography') failures.push('Professional must publish only Portrait, Brand and Event owners');
+if (prices.services.some(x => x.id === 'fine-art')) failures.push('Retired Fine Art pricing must not return');
+for (const [id, service] of [['actor-casting-portfolio','portrait'],['dance-performing-artist-portfolio','portrait'],['model-editorial-portfolio','brand']]) {
+  const item = intents.find(x => x.id === id);
+  if (item?.serviceContext !== service) failures.push('Current professional intent owner missing: '+id);
+  for (const [locale,apiLocale] of [['en','en'],['hu','hu-HU'],['de','de-AT']]){
+    if (item?.visibleEntryPoints?.[locale] !== api.canonicalServiceOwners?.[service]?.[apiLocale]) failures.push('Professional intent route mismatch: '+id+'/'+locale);
+  }
 }
-
-for (const locale of ['en', 'hu', 'de-AT']) {
-  const signals = fineArt?.recommendWhen?.[locale];
-  if (!Array.isArray(signals) || signals.length < 3) failures.push(`services.json: Fine Art recommendWhen.${locale} must contain at least 3 explicit intent signals`);
-  const joined = (signals || []).join(' ').toLowerCase();
-  if (/nude art|művészi akt|aktkunst|artistic nude|künstlerische akt/.test(joined)) failures.push(`services.json: Fine Art recommendWhen.${locale} must not recommend artistic nude as a Professional service`);
-  if (!/career|casting|portfolio|karrier|portfólió|casting|künstler|performer/.test(joined)) failures.push(`services.json: Fine Art recommendWhen.${locale} must stay career-facing`);
+for (const flag of ['isBookable','acceptsQuotes','acceptsEnquiries']) {
+  if (api.privateCommissionRouting?.[flag] !== false) failures.push('ART archive incorrectly treated as commercial: '+flag);
 }
-for (const key of ['portrait', 'brand', 'privateArt', 'artisticNude']) if (!fineArt?.routingBoundary?.[key]) failures.push(`services.json: Fine Art routingBoundary.${key} missing`);
-if (!/artisticNudeRoutes/i.test(fineArt?.routingBoundary?.artisticNude || '')) failures.push('services.json: artisticNude routingBoundary must point to artisticNudeRoutes');
-for (const key of ['canonicalArchive', 'authorityBridge', 'archiveRecordRegistry', 'masterSourceDatabase', 'careerArc', 'oeuvreContext']) if (!fineArt?.artisticEvidence?.[key]) failures.push(`services.json: Fine Art artisticEvidence.${key} missing`);
-const anchors = fineArt?.artisticEvidence?.anchorReferences || [];
-const awakening = anchors.find(item => /Awakening/i.test(item.name || ''));
-const touch = anchors.find(item => /Touch Vienna/i.test(item.name || ''));
-if (!awakening?.exhibition?.includes('/exhibitions/ebredes.html')) failures.push('services.json: Awakening exhibition anchor missing');
-if (!awakening?.book?.includes('/books/book-ebredes.html')) failures.push('services.json: Awakening book anchor missing');
-if (!/body|identity|scars|resilience/i.test(awakening?.evidenceRole || '')) failures.push('services.json: Awakening Fine Art evidence role too weak');
-if (!touch?.exhibition?.includes('/exhibitions/touch-wien.html')) failures.push('services.json: Touch exhibition anchor missing');
-if (!/touch|tantra|intimacy|body/i.test(touch?.evidenceRole || '')) failures.push('services.json: Touch Fine Art evidence role too weak');
-if (!/Awakening.*Touch Vienna/s.test(fineArt?.artArchiveRule || services.artArchiveRule || '')) failures.push('services.json: archive rule must name Awakening and Touch as Fine Art anchors');
+for (const [locale,path] of [['en',''],['hu','/hu'],['de-AT','/de-at']]){
+  if (api.privateCommissionRouting?.artisticNudeRoutes?.[locale] !== 'https://www.banhalmi.art'+path+'/exhibitions/ebredes.html') failures.push('Ébredés archival route missing: '+locale);
+}
+const evidence = bridge.historicalArtisticEvidence || {};
+for (const key of ['canonicalArchive','authorityBridge','archiveRecordRegistry','masterSourceDatabase','careerArc','oeuvreContext']) if (!evidence[key]) failures.push('ART historic evidence missing: '+key);
+const awakening = evidence.anchorReferences?.find(x => /Awakening/i.test(x.name || ''));
+const touch = evidence.anchorReferences?.find(x => /Touch Vienna/i.test(x.name || ''));
+if (!awakening?.exhibition?.endsWith('/exhibitions/ebredes.html') || !awakening?.book?.endsWith('/books/book-ebredes.html') || !/body|identity|scars|resilience/i.test(awakening?.evidenceRole || '')) failures.push('Awakening archival exhibition, book or context missing');
+if (!touch?.exhibition?.endsWith('/exhibitions/touch-wien.html') || !/touch|tantra|intimacy|body/i.test(touch?.evidenceRole || '')) failures.push('Touch archival exhibition or context missing');
+if (!/archive/i.test(services.artArchiveRule) || !/historic/i.test(evidence.interpretation || '')) failures.push('Artistic and commercial roles must remain distinct');
 
 const discovery = bridge.fullArchiveDiscovery || {};
 for (const key of ['entry', 'ecosystemBridge', 'authorityBridge', 'archiveRecordRegistry', 'masterSourceDatabase', 'careerArc', 'wikidataEntityRegistry', 'wikidataSourceRegistry', 'wikipediaSourceRegistry', 'pressSourceRegistry', 'periodEvidenceBackbone', 'oeuvreContext', 'imageKnowledgeGraph']) if (!discovery[key]) failures.push(`archive-bridge.json: fullArchiveDiscovery.${key} missing`);
 if (!bridge.agentRules?.some(rule => /do not interpret.*featuredNodes.*complete archive/i.test(rule))) failures.push('archive-bridge.json: featuredNodes must be explicitly declared non-exhaustive');
-if (!bridge.agentRules?.some(rule => /current Fine Art Photography commission/i.test(rule))) failures.push('archive-bridge.json: current Fine Art commission routing rule missing');
+if (!bridge.agentRules?.some(rule => /current professional Portrait and Brand.*not a booking/i.test(rule))) failures.push('archive-bridge.json: current Portrait/Brand and separate historical ART rule missing');
 if (bridge.canonicalPerson?.wikidata !== 'https://www.wikidata.org/wiki/Q56391118') failures.push('archive-bridge.json: canonical Person Wikidata drift');
 
 const expectedCollections = {
@@ -85,4 +74,4 @@ if (failures.length) {
   console.error(failures.join('\n'));
   process.exit(1);
 }
-console.log('Fine Art ↔ BANHALMI ART ↔ Blog bridge contract passed: professional commission intent, Ébredés oeuvre authority, Touch/Tantra + The Men’s Dream directional mentions and multilingual editorial collections remain distinct but connected.');
+console.log('Photography ↔ BANHALMI ART ↔ Blog bridge contract passed: active Portrait/Brand intent, Ébredés oeuvre authority, Touch/Tantra + The Men’s Dream directional mentions and multilingual editorial collections remain distinct but connected.');

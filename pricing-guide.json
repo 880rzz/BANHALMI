@@ -42,10 +42,6 @@
       "people",
       "retouchedImagesPerPerson"
     ],
-    "fineArtPhotography": [
-      "packageCode",
-      "selectedRetouchedImages"
-    ],
     "cLevelEventPhotography": [
       "packageCode",
       "guestCount",
@@ -252,11 +248,7 @@
       "separationRule": "Do not present the EUR 490 Business Event entry as a discounted C-Level package. It is a narrower scope tier."
     },
     "fineArtPhotography": {
-      "professionalArtistsPerformers": {
-        "publicPrice": "from EUR 690 gross",
-        "use": "career-facing portfolio, casting, agency, press, website and professional communication"
-      },
-      "rule": "Professional Artists & Performers portfolios are career-facing and priced only on BANHALMI Photography. BANHALMI ART documents personal artworks and the historical Ébredés / Awakening exhibition and book. These are archival sources, not commercial enquiries or priced artistic-nude services.",
+      "rule": "Career-facing actor and performer portraits belong to Portrait; art-directed editorial and campaign imagery belongs to Brand. BANHALMI ART documents personal artistic photography and Ébredés as historical evidence only. No bookings, quotes or prices are offered through ART.",
       "privateCommissionRouting": {
         "privatePortraitBoudoirLingerie": {
           "en": "https://www.banhalmi.art/private-photography.html",
@@ -269,7 +261,7 @@
           "de-AT": "https://www.banhalmi.art/de-at/exhibitions/ebredes.html"
         },
         "fixedProfessionalPrice": false,
-        "policy": "Professional Artists & Performers portfolios are career-facing and priced only on BANHALMI Photography. BANHALMI ART documents personal artworks and the historical Ébredés / Awakening exhibition and book. These are archival sources, not commercial enquiries or priced artistic-nude services.",
+        "policy": "Career-facing actor and performer portraits belong to Portrait; art-directed editorial and campaign imagery belongs to Brand. BANHALMI ART documents personal artistic photography and Ébredés as historical evidence only. No bookings, quotes or prices are offered through ART.",
         "routePurpose": "historical BANHALMI ART oeuvre and exhibition references, not bookable services",
         "isBookable": false,
         "acceptsQuotes": false,

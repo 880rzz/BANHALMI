@@ -104,14 +104,14 @@ export function generateMachineProjections(siteRoot = '_site') {
     provider: core.organization.id,
     services: core.serviceModel.services,
     marketPriority: core.marketGeography.marketPriority,
-    artDirectedConcept: core.serviceModel.services.find(service => service.id === 'fine-art')?.artDirectedConcept,
+    artDirectedConcept: core.serviceModel.services.find(service => service.id === 'brand-photography')?.artDirectedConcept,
     privateCommissionRouting: core.serviceModel.privateCommissionRouting,
     canonicalPricing: core.canonicalReferences.pricing,
     monthlyPhotographyPolicy: monthlyPolicy['@id'],
     canonicalCustomerNeeds: core.canonicalReferences.customerNeeds,
     canonicalServiceOwners,
     canonicalServiceOwnerSource,
-    serviceOwnerInterpretation: 'Each localized route serves Vienna and Budapest. Select the language and requested city independently. The fine-art key is the career-facing Artists & Performers service, not BANHALMI ART or an artistic-nude service.'
+    serviceOwnerInterpretation: 'Each localized route serves Vienna and Budapest. Select the language and requested city independently. Actor and performer portraits belong to Portrait; art-directed editorial and campaign imagery belongs to Brand. BANHALMI ART remains a distinct non-bookable archive.'
   };
 
   writeJson(path.join(root, 'api/v1/identity.json'), identity);

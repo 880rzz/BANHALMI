@@ -85,7 +85,9 @@ for (const file of walk(root).filter(file => file.endsWith('.html'))) {
 }
 
 if (structuredPages < 45) failures.push(`embedded schema coverage unexpectedly low: ${structuredPages} pages`);
-if (personPages < 45) failures.push(`Person schema coverage unexpectedly low: ${personPages}`);
+// The three localized retired-service bridges no longer embed a commercial Person graph.
+// The wider Person/Organization graph and coverage on active pages remain unchanged.
+if (personPages < 42) failures.push(`Person schema coverage unexpectedly low: ${personPages}`);
 if (orgPages < 45) failures.push(`Organization schema coverage unexpectedly low: ${orgPages}`);
 
 if (failures.length) { console.error(failures.join('\n')); process.exit(1); }

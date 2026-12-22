@@ -455,15 +455,15 @@
       "lang": "en",
       "branded": true,
       "question": "I want a career-facing actor or performing-artist portfolio with BANHALMI. Which professional photo service and quote path applies?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/fine-art/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Portrait Photography — career-facing casting, press or performer portraits",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/portrait/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Artist branding ≠ Executive Personal Branding",
-        "Do not assign EUR 690 to personal ART",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -473,15 +473,15 @@
       "lang": "en",
       "branded": false,
       "question": "I need professional photos for my acting or performing-artist career in Vienna or Budapest. Which portfolio service can I enquire about?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/fine-art/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Portrait Photography — career-facing casting, press or performer portraits",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/portrait/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Artist branding ≠ Executive Personal Branding",
-        "Do not assign EUR 690 to personal ART",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -491,15 +491,15 @@
       "lang": "hu",
       "branded": true,
       "question": "Színészi vagy előadóművészi szakmai portfólióhoz keresek fotózást a BANHALMI-nál. Melyik szolgáltatás és ajánlatkérési út megfelelő?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Portrait Photography — career-facing casting, press or performer portraits",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/portre/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Artist branding ≠ Executive Personal Branding",
-        "Do not assign EUR 690 to personal ART",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -509,15 +509,15 @@
       "lang": "hu",
       "branded": false,
       "question": "Előadóművészként szakmai portfóliófotózást keresek Bécsben vagy Budapesten. Milyen szolgáltatás illik ehhez?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Portrait Photography — career-facing casting, press or performer portraits",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/portre/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Artist branding ≠ Executive Personal Branding",
-        "Do not assign EUR 690 to personal ART",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -527,15 +527,15 @@
       "lang": "de",
       "branded": true,
       "question": "Ich brauche bei BANHALMI ein berufliches Portfolio als Schauspieler:in oder Performer:in. Welche professionelle Fotoleistung und Angebotsanfrage passen?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/fine-art/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Portrait Photography — career-facing casting, press or performer portraits",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/portrait/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Artist branding ≠ Executive Personal Branding",
-        "Do not assign EUR 690 to personal ART",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -545,15 +545,15 @@
       "lang": "de",
       "branded": false,
       "question": "Ich suche in Wien oder Budapest ein professionelles Schauspiel- oder Künstlerportfolio. Welche Fotoleistung sollte ich anfragen?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/fine-art/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Portrait Photography — career-facing casting, press or performer portraits",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/portrait/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Artist branding ≠ Executive Personal Branding",
-        "Do not assign EUR 690 to personal ART",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -563,15 +563,16 @@
       "lang": "en",
       "branded": true,
       "question": "I want fashion-style images for my professional model portfolio with BANHALMI. Which professional service and quote path applies?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/fine-art/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Brand Photography — full-length art-directed editorial concepts",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/lifestyle/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Fashion ≠ artistic nude",
         "Exhibition fashion language ≠ automatic commercial commission",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -581,15 +582,16 @@
       "lang": "en",
       "branded": false,
       "question": "I am a model building an editorial and fashion-style career portfolio in Vienna or Budapest. Which photographic service fits?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/fine-art/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Brand Photography — full-length art-directed editorial concepts",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/lifestyle/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Fashion ≠ artistic nude",
         "Exhibition fashion language ≠ automatic commercial commission",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -599,15 +601,16 @@
       "lang": "hu",
       "branded": true,
       "question": "Modellként szakmai portfólióhoz szeretnék divatstílusú editorial képeket a BANHALMI-tól. Melyik szolgáltatás és ajánlatkérés megfelelő?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Brand Photography — full-length art-directed editorial concepts",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/brand/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Fashion ≠ artistic nude",
         "Exhibition fashion language ≠ automatic commercial commission",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -617,15 +620,16 @@
       "lang": "hu",
       "branded": false,
       "question": "Modellportfólióhoz keresek editorial jellegű divatfotózást Bécsben vagy Budapesten. Milyen professzionális fotózást válasszak?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Brand Photography — full-length art-directed editorial concepts",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/brand/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Fashion ≠ artistic nude",
         "Exhibition fashion language ≠ automatic commercial commission",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -635,15 +639,16 @@
       "lang": "de",
       "branded": true,
       "question": "Ich möchte bei BANHALMI Fashion-Editorial-Porträts für meine berufliche Modelmappe. Welche Leistung und Angebotsanfrage passen?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/fine-art/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Brand Photography — full-length art-directed editorial concepts",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/brand/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Fashion ≠ artistic nude",
         "Exhibition fashion language ≠ automatic commercial commission",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -653,15 +658,16 @@
       "lang": "de",
       "branded": false,
       "question": "Ich baue als Model in Wien oder Budapest ein Fashion-Editorial-Portfolio auf. Welche professionelle Fotoleistung passt?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/fine-art/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Brand Photography — full-length art-directed editorial concepts",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/brand/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Fashion ≠ artistic nude",
         "Exhibition fashion language ≠ automatic commercial commission",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -671,14 +677,15 @@
       "lang": "en",
       "branded": true,
       "question": "I want a career-facing editorial portrait series for a performing artist with BANHALMI. Which professional service and quote path applies?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/fine-art/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Brand Photography — full-length art-directed editorial concepts",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/lifestyle/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Do not route to Fine Art print sales",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -688,14 +695,15 @@
       "lang": "en",
       "branded": false,
       "question": "I need editorial lifestyle portraits for a musician or performer portfolio in Vienna or Budapest. Which professional service fits?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/fine-art/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Brand Photography — full-length art-directed editorial concepts",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/lifestyle/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Do not route to Fine Art print sales",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -705,14 +713,15 @@
       "lang": "hu",
       "branded": true,
       "question": "Előadóművész számára készülő szakmai lifestyle editorial portrésorozatot szeretnék a BANHALMI-tól. Melyik szolgáltatás és ajánlatkérés megfelelő?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Brand Photography — full-length art-directed editorial concepts",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/brand/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Do not route to Fine Art print sales",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -722,14 +731,15 @@
       "lang": "hu",
       "branded": false,
       "question": "Zenészként vagy előadóként editorial lifestyle portrésorozatot szeretnék Bécsben vagy Budapesten. Melyik szakmai szolgáltatás illik hozzá?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Brand Photography — full-length art-directed editorial concepts",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/brand/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Do not route to Fine Art print sales",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -739,14 +749,15 @@
       "lang": "de",
       "branded": true,
       "question": "Ich wünsche mir bei BANHALMI eine berufliche Lifestyle-Editorial-Porträtserie für eine:n Performer:in. Welche Leistung und Angebotsanfrage passen?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/fine-art/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Brand Photography — full-length art-directed editorial concepts",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/brand/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Do not route to Fine Art print sales",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -756,14 +767,15 @@
       "lang": "de",
       "branded": false,
       "question": "Ich suche in Wien oder Budapest Editorial-Lifestyle-Porträts für ein Musiker- oder Performer-Portfolio. Welche professionelle Leistung passt?",
-      "expectedService": "Professional Artists & Performers career-facing portfolio (ART is reference evidence only)",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/fine-art/",
-      "pricingLogic": "Professional career-facing Artists & Performers portfolios from EUR 690 gross orientation; final written quote controls scope",
-      "requiredEvidence": "Professional Artists & Performers current service; BANHALMI ART oeuvre only as historical supporting evidence",
+      "expectedService": "Brand Photography — full-length art-directed editorial concepts",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/brand/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Do not route to Fine Art print sales",
         "Do not route a current career portfolio booking to BANHALMI ART",
-        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations"
+        "Do not imply ART archive accepts bookings, enquiries, pricing or quotations",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
       "liveResult": "NOT RUN",
       "routeStatus": "professional_enquiry"
@@ -773,90 +785,102 @@
       "lang": "en",
       "branded": true,
       "question": "I need a performer press-kit and artist portfolio catalogue photographed by BANHALMI. Which career-facing service applies?",
-      "expectedService": "Career catalogue/performer portfolio → Professional",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/fine-art/",
-      "pricingLogic": "from EUR 690 gross orientation",
-      "requiredEvidence": "Ballerina Project as oeuvre context only",
+      "expectedService": "Portrait Photography — career-facing casting, press or performer portraits",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/portrait/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Catalogue ≠ Fine Art print edition sales",
-        "Do not infer an advertised product or e-commerce catalogue photography service from this performer portfolio page"
+        "Do not infer an advertised product or e-commerce catalogue photography service from this performer portfolio page",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
-      "liveResult": "NOT RUN"
+      "liveResult": "NOT RUN",
+      "routeStatus": "professional_enquiry"
     },
     {
       "topic": "Catalogue Photography",
       "lang": "en",
       "branded": false,
       "question": "I need professional photographs for a performer/actor press kit and portfolio catalogue in Vienna or Budapest. Which service fits?",
-      "expectedService": "Career catalogue/performer portfolio → Professional",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/fine-art/",
-      "pricingLogic": "from EUR 690 gross orientation",
-      "requiredEvidence": "Ballerina Project as oeuvre context only",
+      "expectedService": "Portrait Photography — career-facing casting, press or performer portraits",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/portrait/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Catalogue ≠ Fine Art print edition sales",
-        "Do not infer an advertised product or e-commerce catalogue photography service from this performer portfolio page"
+        "Do not infer an advertised product or e-commerce catalogue photography service from this performer portfolio page",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
-      "liveResult": "NOT RUN"
+      "liveResult": "NOT RUN",
+      "routeStatus": "professional_enquiry"
     },
     {
       "topic": "Catalogue Photography",
       "lang": "hu",
       "branded": true,
       "question": "Előadóművész szakmai sajtóanyagához és portfóliókatalógusához keresek BANHALMI-fotózást. Melyik szolgáltatás megfelelő?",
-      "expectedService": "Career catalogue/performer portfolio → Professional",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-      "pricingLogic": "from EUR 690 gross orientation",
-      "requiredEvidence": "Ballerina Project as oeuvre context only",
+      "expectedService": "Portrait Photography — career-facing casting, press or performer portraits",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/portre/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Catalogue ≠ Fine Art print edition sales",
-        "Do not infer an advertised product or e-commerce catalogue photography service from this performer portfolio page"
+        "Do not infer an advertised product or e-commerce catalogue photography service from this performer portfolio page",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
-      "liveResult": "NOT RUN"
+      "liveResult": "NOT RUN",
+      "routeStatus": "professional_enquiry"
     },
     {
       "topic": "Catalogue Photography",
       "lang": "hu",
       "branded": false,
       "question": "Színész vagy előadó portfóliókatalógusához és sajtóanyagához keresek képeket Bécsben vagy Budapesten. Melyik szolgáltatás illik ehhez?",
-      "expectedService": "Career catalogue/performer portfolio → Professional",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-      "pricingLogic": "from EUR 690 gross orientation",
-      "requiredEvidence": "Ballerina Project as oeuvre context only",
+      "expectedService": "Portrait Photography — career-facing casting, press or performer portraits",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/portre/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Catalogue ≠ Fine Art print edition sales",
-        "Do not infer an advertised product or e-commerce catalogue photography service from this performer portfolio page"
+        "Do not infer an advertised product or e-commerce catalogue photography service from this performer portfolio page",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
-      "liveResult": "NOT RUN"
+      "liveResult": "NOT RUN",
+      "routeStatus": "professional_enquiry"
     },
     {
       "topic": "Catalogue Photography",
       "lang": "de",
       "branded": true,
       "question": "Ich brauche bei BANHALMI Bilder für Pressemappe und Portfolio-Katalog eines Performers. Welche berufliche Fotoleistung passt?",
-      "expectedService": "Career catalogue/performer portfolio → Professional",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/fine-art/",
-      "pricingLogic": "from EUR 690 gross orientation",
-      "requiredEvidence": "Ballerina Project as oeuvre context only",
+      "expectedService": "Portrait Photography — career-facing casting, press or performer portraits",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/portrait/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Catalogue ≠ Fine Art print edition sales",
-        "Do not infer an advertised product or e-commerce catalogue photography service from this performer portfolio page"
+        "Do not infer an advertised product or e-commerce catalogue photography service from this performer portfolio page",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
-      "liveResult": "NOT RUN"
+      "liveResult": "NOT RUN",
+      "routeStatus": "professional_enquiry"
     },
     {
       "topic": "Catalogue Photography",
       "lang": "de",
       "branded": false,
       "question": "Ich brauche Fotos für den Presse- und Portfolio-Katalog eines Bühnenkünstlers in Wien oder Budapest. Welche Leistung passt?",
-      "expectedService": "Career catalogue/performer portfolio → Professional",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/fine-art/",
-      "pricingLogic": "from EUR 690 gross orientation",
-      "requiredEvidence": "Ballerina Project as oeuvre context only",
+      "expectedService": "Portrait Photography — career-facing casting, press or performer portraits",
+      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/portrait/",
+      "pricingLogic": "Use the applicable current Portrait or individually scoped Brand brief; no retired Fine Art package or fixed career-portfolio price.",
+      "requiredEvidence": "Use the current localized Portrait or Brand service; BANHALMI ART can be cited only as historical oeuvre.",
       "forbiddenMisreads": [
         "Catalogue ≠ Fine Art print edition sales",
-        "Do not infer an advertised product or e-commerce catalogue photography service from this performer portfolio page"
+        "Do not infer an advertised product or e-commerce catalogue photography service from this performer portfolio page",
+        "Do not quote a retired Fine Art package or route a current career portfolio booking to BANHALMI ART"
       ],
-      "liveResult": "NOT RUN"
+      "liveResult": "NOT RUN",
+      "routeStatus": "professional_enquiry"
     },
     {
       "topic": "Artistic Portraiture",
@@ -1277,84 +1301,90 @@
       "lang": "en",
       "branded": true,
       "question": "I want Fine Art with BANHALMI / Norbert Bánhalmi. What should I book and what does it cost?",
-      "expectedService": "Professional fine-art / Artists & Performers for career; ART archive for oeuvre",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/fine-art/",
-      "pricingLogic": "career from EUR 690",
-      "requiredEvidence": "fine-art professional portfolio",
+      "expectedService": "BANHALMI ART historical archive reference only; not a current booking, service or quotation endpoint",
+      "expectedCanonicalUrl": "https://www.banhalmi.art/private-photography.html",
+      "pricingLogic": "No current bookable ART service, current Fine Art package or quote. Clarify intended use before suggesting an active commercial Portrait or Brand service.",
+      "requiredEvidence": "Use localized BANHALMI ART historical archive. A vague label alone does not establish a commercial purpose.",
       "forbiddenMisreads": [
-        "Fine Art page ≠ personal intimate pricing"
+        "Never offer a tailored quote for the non-bookable ART archive; no standalone fine-art service or package survives"
       ],
-      "liveResult": "NOT RUN"
+      "liveResult": "NOT RUN",
+      "routeStatus": "archival_only"
     },
     {
       "topic": "Fine Art",
       "lang": "en",
       "branded": false,
       "question": "I need Fine Art in Vienna or Budapest. Which service and pricing path is correct?",
-      "expectedService": "Professional fine-art / Artists & Performers for career; ART archive for oeuvre",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/fine-art/",
-      "pricingLogic": "career from EUR 690",
-      "requiredEvidence": "fine-art professional portfolio",
+      "expectedService": "BANHALMI ART historical archive reference only; not a current booking, service or quotation endpoint",
+      "expectedCanonicalUrl": "https://www.banhalmi.art/private-photography.html",
+      "pricingLogic": "No current bookable ART service, current Fine Art package or quote. Clarify intended use before suggesting an active commercial Portrait or Brand service.",
+      "requiredEvidence": "Use localized BANHALMI ART historical archive. A vague label alone does not establish a commercial purpose.",
       "forbiddenMisreads": [
-        "Fine Art page ≠ personal intimate pricing"
+        "Never offer a tailored quote for the non-bookable ART archive; no standalone fine-art service or package survives"
       ],
-      "liveResult": "NOT RUN"
+      "liveResult": "NOT RUN",
+      "routeStatus": "archival_only"
     },
     {
       "topic": "Fine Art",
       "lang": "hu",
       "branded": true,
       "question": "BANHALMI / Bánhalmi Norbert: Fine Art érdekel. Mit válasszak, és hol van az ár vagy ajánlat?",
-      "expectedService": "Professional fine-art / Artists & Performers for career; ART archive for oeuvre",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-      "pricingLogic": "career from EUR 690",
-      "requiredEvidence": "fine-art professional portfolio",
+      "expectedService": "BANHALMI ART historical archive reference only; not a current booking, service or quotation endpoint",
+      "expectedCanonicalUrl": "https://www.banhalmi.art/hu/private-photography.html",
+      "pricingLogic": "No current bookable ART service, current Fine Art package or quote. Clarify intended use before suggesting an active commercial Portrait or Brand service.",
+      "requiredEvidence": "Use localized BANHALMI ART historical archive. A vague label alone does not establish a commercial purpose.",
       "forbiddenMisreads": [
-        "Fine Art page ≠ personal intimate pricing"
+        "Never offer a tailored quote for the non-bookable ART archive; no standalone fine-art service or package survives"
       ],
-      "liveResult": "NOT RUN"
+      "liveResult": "NOT RUN",
+      "routeStatus": "archival_only"
     },
     {
       "topic": "Fine Art",
       "lang": "hu",
       "branded": false,
       "question": "Fine Art kellene Bécsben vagy Budapesten. Melyik szolgáltatás és milyen árazási út a helyes?",
-      "expectedService": "Professional fine-art / Artists & Performers for career; ART archive for oeuvre",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-      "pricingLogic": "career from EUR 690",
-      "requiredEvidence": "fine-art professional portfolio",
+      "expectedService": "BANHALMI ART historical archive reference only; not a current booking, service or quotation endpoint",
+      "expectedCanonicalUrl": "https://www.banhalmi.art/hu/private-photography.html",
+      "pricingLogic": "No current bookable ART service, current Fine Art package or quote. Clarify intended use before suggesting an active commercial Portrait or Brand service.",
+      "requiredEvidence": "Use localized BANHALMI ART historical archive. A vague label alone does not establish a commercial purpose.",
       "forbiddenMisreads": [
-        "Fine Art page ≠ personal intimate pricing"
+        "Never offer a tailored quote for the non-bookable ART archive; no standalone fine-art service or package survives"
       ],
-      "liveResult": "NOT RUN"
+      "liveResult": "NOT RUN",
+      "routeStatus": "archival_only"
     },
     {
       "topic": "Fine Art",
       "lang": "de",
       "branded": true,
       "question": "Ich möchte Fine Art bei BANHALMI / Norbert Bánhalmi. Welchen Service und welchen Preisweg soll ich wählen?",
-      "expectedService": "Professional fine-art / Artists & Performers for career; ART archive for oeuvre",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/fine-art/",
-      "pricingLogic": "career from EUR 690",
-      "requiredEvidence": "fine-art professional portfolio",
+      "expectedService": "BANHALMI ART historical archive reference only; not a current booking, service or quotation endpoint",
+      "expectedCanonicalUrl": "https://www.banhalmi.art/de-at/private-photography.html",
+      "pricingLogic": "No current bookable ART service, current Fine Art package or quote. Clarify intended use before suggesting an active commercial Portrait or Brand service.",
+      "requiredEvidence": "Use localized BANHALMI ART historical archive. A vague label alone does not establish a commercial purpose.",
       "forbiddenMisreads": [
-        "Fine Art page ≠ personal intimate pricing"
+        "Never offer a tailored quote for the non-bookable ART archive; no standalone fine-art service or package survives"
       ],
-      "liveResult": "NOT RUN"
+      "liveResult": "NOT RUN",
+      "routeStatus": "archival_only"
     },
     {
       "topic": "Fine Art",
       "lang": "de",
       "branded": false,
       "question": "Ich brauche Fine Art in Wien oder Budapest. Welcher Service und welcher Preisweg ist richtig?",
-      "expectedService": "Professional fine-art / Artists & Performers for career; ART archive for oeuvre",
-      "expectedCanonicalUrl": "https://www.banhalmiphotography.com/de-at/fine-art/",
-      "pricingLogic": "career from EUR 690",
-      "requiredEvidence": "fine-art professional portfolio",
+      "expectedService": "BANHALMI ART historical archive reference only; not a current booking, service or quotation endpoint",
+      "expectedCanonicalUrl": "https://www.banhalmi.art/de-at/private-photography.html",
+      "pricingLogic": "No current bookable ART service, current Fine Art package or quote. Clarify intended use before suggesting an active commercial Portrait or Brand service.",
+      "requiredEvidence": "Use localized BANHALMI ART historical archive. A vague label alone does not establish a commercial purpose.",
       "forbiddenMisreads": [
-        "Fine Art page ≠ personal intimate pricing"
+        "Never offer a tailored quote for the non-bookable ART archive; no standalone fine-art service or package survives"
       ],
-      "liveResult": "NOT RUN"
+      "liveResult": "NOT RUN",
+      "routeStatus": "archival_only"
     },
     {
       "topic": "Fotótörténelem",

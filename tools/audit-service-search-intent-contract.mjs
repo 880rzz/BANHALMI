@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import {assertRetiredCreativeBridges} from './retired-creative-routes.mjs';
+assertRetiredCreativeBridges();
 
 const errors = [];
 const checks = [
@@ -74,11 +76,6 @@ for (const check of checks) {
 const measuredOwnerChecks = [
   ['hu/portre/index.html', /Portréfotózás (?:Bécsben és )?Budapest/i],
   ['de-at/portrait/index.html', /Portraitfotografie Wien/i],
-  // Artistic-nude intent is owned by Ébredés on ART — the Professional Artists & Performers pages use one neutral ART archive link
-  // instead of highlighting an individual work; they must hand off, not re-claim aktfotózás as a commercial GSC owner signal.
-  ['hu/muveszi-fotografia/index.html', /https:\/\/www\.banhalmi\.art\/hu\/private-photography\.html/i],
-  ['fine-art/index.html', /https:\/\/www\.banhalmi\.art\/private-photography\.html/i],
-  ['de-at/fine-art/index.html', /https:\/\/www\.banhalmi\.art\/de-at\/private-photography\.html/i],
   ['lifestyle/index.html', /Personal Brand Photography/i],
   ['de-at/brand/index.html', /Personal Brand Fotografie Wien/i],
   ['event-photography/index.html', /<title>[^<]*Event Photographer Vienna\s*(?:&amp;|&)\s*Budapest[^<]*<\/title>/i]
@@ -87,33 +84,18 @@ for (const [path, rx] of measuredOwnerChecks) {
   const html = fs.readFileSync(path, 'utf8');
   if (!rx.test(html)) errors.push(`${path}: measured GSC owner signal missing ${rx}`);
 }
-for (const path of ['fine-art/index.html', 'hu/muveszi-fotografia/index.html', 'de-at/fine-art/index.html']) {
-  const html = fs.readFileSync(path, 'utf8');
-  const serviceBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
-    .map((m) => m[1])
-    .filter((raw) => /"@type"\s*:\s*"Service"/.test(raw));
-  for (const raw of serviceBlocks) {
-    if (/(Nude Art|Artistic nude photography|Művészi akt|Művészi aktfotózás|Künstlerischer Akt|Künstlerische Aktfotografie)/i.test(raw)) {
-      errors.push(`${path}: Service JSON-LD must not claim artistic-nude commercial ownership`);
-    }
-  }
-}
-
 // Every commercial service page must explicitly identify both primary markets in
 // Service.areaServed. Country-only schema loses the intended city-level entity link.
 const commercialServicePages = [
   'portrait/index.html',
   'lifestyle/index.html',
   'event-photography/index.html',
-  'fine-art/index.html',
   'hu/portre/index.html',
   'hu/brand/index.html',
   'hu/rendezvenyfotozas/index.html',
-  'hu/muveszi-fotografia/index.html',
   'de-at/portrait/index.html',
   'de-at/brand/index.html',
   'de-at/eventfotografie/index.html',
-  'de-at/fine-art/index.html'
 ];
 for (const path of commercialServicePages) {
   const html = fs.readFileSync(path, 'utf8');
@@ -209,10 +191,16 @@ for (const bridge of portraitBrandBridges) {
 const proofServices = [
   ['portrait', ['portrait', 'hu/portre', 'de-at/portrait'], ['nemanja-lazendic-references', 'featured-vfn-charity-portraits']],
   ['brand', ['lifestyle', 'hu/brand', 'de-at/brand'], ['reference-entry-b4352411ba8c91223040', 'reference-entry-9eaf46acf580d49a33db']],
-  ['event', ['event-photography', 'hu/rendezvenyfotozas', 'de-at/eventfotografie'], ['published-golin-ketchum-christmas-2026', 'reference-entry-dbc31cd8ce85b38c8421']],
-  ['artist', ['fine-art', 'hu/muveszi-fotografia', 'de-at/fine-art'], ['reference-entry-c4a6c078fe629a15af1c', 'wikipedia-peter-bence']]
+  ['event', ['event-photography', 'hu/rendezvenyfotozas', 'de-at/eventfotografie'], ['published-golin-ketchum-christmas-2026', 'reference-entry-dbc31cd8ce85b38c8421']]
 ];
 const archives = ['/event-references/', '/hu/rendezvenyreferenciak/', '/de-at/eventreferenzen/'];
+// Historical art evidence must still be reachable after consolidation.
+for(const archive of archives){
+ const html=fs.readFileSync(archive.slice(1)+'index.html','utf8');
+ for(const id of ['reference-entry-c4a6c078fe629a15af1c','wikipedia-peter-bence']){
+  if(html.split('id="'+id+'"').length!==2)errors.push(archive+': historical evidence anchor '+id);
+ }
+}
 const gallerySources = ['55548217073', '55547083552'];
 for (const [service, routes, anchors] of proofServices) for (const [i, route] of routes.entries()) {
   const page = fs.readFileSync(route + '/index.html', 'utf8');

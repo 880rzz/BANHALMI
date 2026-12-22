@@ -25,11 +25,6 @@ const contexts=[
     "service": "event",
     "category": "event",
     "panel": "event"
-  },
-  {
-    "service": "fine-art",
-    "category": "art",
-    "panel": "art"
   }
 ];
 function amount(text){const cleaned=String(text).replace(/[^0-9,.-]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.');return Number.parseFloat(cleaned);}
@@ -48,6 +43,21 @@ for(const quoteRoute of quoteRoutes){
     await page.goto(quoteRoute+'?service=fine-art&art_type=nude');
     await openDetailedCalculator(page);
     await expect(page).toHaveURL(nudeUrl);
+  });
+  test(quoteRoute+' retires the old calculator without carrying old pricing or query data',async({page})=>{
+    const hu=quoteRoute.startsWith('/hu/'),de=quoteRoute.startsWith('/de-at/');
+    const portrait=hu?'/hu/portre/':de?'/de-at/portrait/':'/portrait/';
+    const brand=hu?'/hu/brand/':de?'/de-at/brand/':'/lifestyle/';
+    const requests=[];
+    page.on('request',req=>{if(req.method()!=='GET')requests.push(req.url());});
+    await page.goto(quoteRoute);
+    await expect(page.locator('[name="category"][value="art"],[data-panel="art"],[name="art_type"],[name="art_duration"]')).toHaveCount(0);
+    for(const [suffix, expected] of [['?art_type=performer&service=fine-art&art_duration=art120#quote-calculator',portrait],['?art_type=actor',portrait],['?service=fine-art',portrait],['?service=art&art_type=model-editorial&ref=ignored',brand]]){
+      await page.goto(quoteRoute+suffix);
+      await expect(page).toHaveURL(new URL(expected,page.url()).href);
+      await expect(page.locator('[data-smart-quote]')).toHaveCount(0);
+    }
+    expect(requests).toEqual([]);
   });
   for(const context of contexts){
     test(quoteRoute+' applies '+context.service+' before the first estimate',async({page})=>{
@@ -175,33 +185,15 @@ const serviceRoutes=[
     "service": "event",
     "category": "event",
     "kind": "commercial"
-  },
-  {
-    "route": "/fine-art/index.html",
-    "service": "fine-art",
-    "category": "art",
-    "kind": "fine-art"
-  },
-  {
-    "route": "/hu/muveszi-fotografia/index.html",
-    "service": "fine-art",
-    "category": "art",
-    "kind": "fine-art"
-  },
-  {
-    "route": "/de-at/fine-art/index.html",
-    "service": "fine-art",
-    "category": "art",
-    "kind": "fine-art"
   }
 ];
 for(const item of serviceRoutes){
   test(item.route+' carries its service into the localized quote builder',async({page})=>{
     await page.goto(item.route);
     await openDetailedCalculator(page);
-    const selector=item.kind==='commercial'?'#next-step article.card:first-child a.btn-link':'a[data-art-quote="professional"]';
+    const selector='#next-step article.card:first-child a.btn-link';
     const link=page.locator(selector).first();
-    const serviceHref=item.kind==='commercial'?'\\?service='+item.service+(item.brandDuration?'&brand_duration='+item.brandDuration:'')+'(?:#quote-calculator)?$':'\\?service=fine-art&art_type=performer(?:#quote-calculator)?$';
+    const serviceHref='\\?service='+item.service+(item.brandDuration?'&brand_duration='+item.brandDuration:'')+'(?:#quote-calculator)?$';
     await expect(link).toHaveAttribute('href',new RegExp(serviceHref));
     await link.click();
     await expect(page).toHaveURL(new RegExp('service='+item.service));

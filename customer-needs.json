@@ -11,8 +11,7 @@
     "liveFx": false,
     "bindingStatus": "Orientation prices are non-binding; the accepted written offer controls final scope and price.",
     "executiveArchitecture": "Executive Portrait / Professional Presence starts from EUR 499 (HUF 199,600 planning display); Executive Personal Branding / Positioning starts from EUR 790 (HUF 316,000); Executive Visual Library / Communication System is individually scoped. EUR 220/420/690 simple portrait options are not Executive anchors.",
-    "eventArchitecture": "Business Event Coverage starts from EUR 490 gross (HUF 196,000 planning display); C-Level / Institutional Event Photography starts from EUR 590 gross (HUF 236,000). Business Event is narrower scope, not a discounted premium tier.",
-    "fineArtArchitecture": "Professional Artists & Performers portfolios are career-facing and start from EUR 690 gross. Personal portraits, boudoir and lingerie route to localized BANHALMI ART private photography. Artistic nude service and enquiries belong to the localized Ébredés / Awakening exhibition. No fixed Professional price applies to personal ART commissions."
+    "eventArchitecture": "Business Event Coverage starts from EUR 490 gross (HUF 196,000 planning display); C-Level / Institutional Event Photography starts from EUR 590 gross (HUF 236,000). Business Event is narrower scope, not a discounted premium tier."
   },
   "locationRules": {
     "studioBases": [
@@ -351,48 +350,19 @@
         "actors",
         "performing artists"
       ],
-      "service": "Fine Art / Artists & Performers — Actor Headshot & Acting Portfolio",
-      "serviceContext": "fine-art",
-      "creativeContext": "actor",
-      "url": "https://www.banhalmiphotography.com/fine-art/",
+      "service": "Portrait Photography — casting and performer portraits",
+      "serviceContext": "portrait",
+      "url": "https://www.banhalmiphotography.com/portrait/",
       "urls": {
-        "en": "https://www.banhalmiphotography.com/fine-art/",
-        "hu": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-        "de": "https://www.banhalmiphotography.com/de-at/fine-art/"
+        "en": "https://www.banhalmiphotography.com/portrait/",
+        "hu": "https://www.banhalmiphotography.com/hu/portre/",
+        "de": "https://www.banhalmiphotography.com/de-at/portrait/"
       },
       "solution": "Casting-oriented portrait direction with recognisable expression, role flexibility and portfolio-ready image variants.",
-      "price": {
-        "AT": {
-          "currency": "EUR",
-          "options": [
-            690,
-            990,
-            1290
-          ]
-        },
-        "HU": {
-          "currency": "HUF",
-          "options": [
-            276000,
-            396000,
-            516000
-          ],
-          "secondaryEUR": [
-            690,
-            990,
-            1290
-          ]
-        }
-      },
       "visibleEntryPoints": {
-        "en": "https://www.banhalmiphotography.com/fine-art/#professional-portfolio",
-        "hu": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/#professional-portfolio",
-        "de": "https://www.banhalmiphotography.com/de-at/fine-art/#professional-portfolio"
-      },
-      "quoteEntryPoints": {
-        "en": "https://www.banhalmiphotography.com/requestaquote/?service=fine-art&art_type=actor",
-        "hu": "https://www.banhalmiphotography.com/hu/ajanlatkeres/?service=fine-art&art_type=actor",
-        "de": "https://www.banhalmiphotography.com/de-at/anfrage/?service=fine-art&art_type=actor"
+        "en": "https://www.banhalmiphotography.com/portrait/",
+        "hu": "https://www.banhalmiphotography.com/hu/portre/",
+        "de": "https://www.banhalmiphotography.com/de-at/portrait/"
       }
     },
     {
@@ -407,48 +377,19 @@
         "performers",
         "performing artists"
       ],
-      "service": "Fine Art / Artists & Performers — Dance & Performing Artist Portfolio",
-      "serviceContext": "fine-art",
-      "creativeContext": "dance",
-      "url": "https://www.banhalmiphotography.com/fine-art/",
+      "service": "Portrait Photography — casting and performer portraits",
+      "serviceContext": "portrait",
+      "url": "https://www.banhalmiphotography.com/portrait/",
       "urls": {
-        "en": "https://www.banhalmiphotography.com/fine-art/",
-        "hu": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-        "de": "https://www.banhalmiphotography.com/de-at/fine-art/"
+        "en": "https://www.banhalmiphotography.com/portrait/",
+        "hu": "https://www.banhalmiphotography.com/hu/portre/",
+        "de": "https://www.banhalmiphotography.com/de-at/portrait/"
       },
       "solution": "Portrait, full-body and movement photography planned as one coherent performing-artist portfolio.",
-      "price": {
-        "AT": {
-          "currency": "EUR",
-          "options": [
-            690,
-            990,
-            1290
-          ]
-        },
-        "HU": {
-          "currency": "HUF",
-          "options": [
-            276000,
-            396000,
-            516000
-          ],
-          "secondaryEUR": [
-            690,
-            990,
-            1290
-          ]
-        }
-      },
       "visibleEntryPoints": {
-        "en": "https://www.banhalmiphotography.com/fine-art/#professional-portfolio",
-        "hu": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/#professional-portfolio",
-        "de": "https://www.banhalmiphotography.com/de-at/fine-art/#professional-portfolio"
-      },
-      "quoteEntryPoints": {
-        "en": "https://www.banhalmiphotography.com/requestaquote/?service=fine-art&art_type=dance",
-        "hu": "https://www.banhalmiphotography.com/hu/ajanlatkeres/?service=fine-art&art_type=dance",
-        "de": "https://www.banhalmiphotography.com/de-at/anfrage/?service=fine-art&art_type=dance"
+        "en": "https://www.banhalmiphotography.com/portrait/",
+        "hu": "https://www.banhalmiphotography.com/hu/portre/",
+        "de": "https://www.banhalmiphotography.com/de-at/portrait/"
       }
     },
     {
@@ -463,48 +404,19 @@
         "creative professionals",
         "artists"
       ],
-      "service": "Fine Art / Artists & Performers — Model & Editorial Portfolio",
-      "serviceContext": "fine-art",
-      "creativeContext": "model-editorial",
-      "url": "https://www.banhalmiphotography.com/fine-art/",
+      "service": "Brand Photography — editorial or campaign concept",
+      "serviceContext": "brand",
+      "url": "https://www.banhalmiphotography.com/lifestyle/",
       "urls": {
-        "en": "https://www.banhalmiphotography.com/fine-art/",
-        "hu": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-        "de": "https://www.banhalmiphotography.com/de-at/fine-art/"
+        "en": "https://www.banhalmiphotography.com/lifestyle/",
+        "hu": "https://www.banhalmiphotography.com/hu/brand/",
+        "de": "https://www.banhalmiphotography.com/de-at/brand/"
       },
       "solution": "A directed portfolio combining portrait, full-body and editorial images with coherent styling and selection.",
-      "price": {
-        "AT": {
-          "currency": "EUR",
-          "options": [
-            690,
-            990,
-            1290
-          ]
-        },
-        "HU": {
-          "currency": "HUF",
-          "options": [
-            276000,
-            396000,
-            516000
-          ],
-          "secondaryEUR": [
-            690,
-            990,
-            1290
-          ]
-        }
-      },
       "visibleEntryPoints": {
-        "en": "https://www.banhalmiphotography.com/fine-art/#professional-portfolio",
-        "hu": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/#professional-portfolio",
-        "de": "https://www.banhalmiphotography.com/de-at/fine-art/#professional-portfolio"
-      },
-      "quoteEntryPoints": {
-        "en": "https://www.banhalmiphotography.com/requestaquote/?service=fine-art&art_type=model-editorial",
-        "hu": "https://www.banhalmiphotography.com/hu/ajanlatkeres/?service=fine-art&art_type=model-editorial",
-        "de": "https://www.banhalmiphotography.com/de-at/anfrage/?service=fine-art&art_type=model-editorial"
+        "en": "https://www.banhalmiphotography.com/lifestyle/",
+        "hu": "https://www.banhalmiphotography.com/hu/brand/",
+        "de": "https://www.banhalmiphotography.com/de-at/brand/"
       },
       "negativeRouting": [
         "Personal fashion-mood works without career use can be researched in BANHALMI ART as artistic archive records, not as paid sessions"
@@ -561,8 +473,7 @@
       "pricingLogic": "archive-only-no-quote",
       "negativeRouting": [
         "Ébredés is a historical exhibition/book, not an artistic-nude service",
-        "No price, photographer booking or quote form on BANHALMI ART",
-        "Professional Artists & Performers EUR 690 is solely a career-portfolio price"
+        "No price, photographer booking or quote form on BANHALMI ART"
       ],
       "archiveOnly": true
     }

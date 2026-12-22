@@ -1,37 +1,32 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {assertRetiredCreativeBridges} from './retired-creative-routes.mjs';
+assertRetiredCreativeBridges();
 const read=p=>fs.readFileSync(p,'utf8');
 const prose=html=>html.replace(/<\/?strong(?:\s[^>]*)?>/gi,'');
 const copy=JSON.parse(read('tools/content/audience-journeys-20261006.json'));
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#x27;');
 for(const [lang,d] of Object.entries(copy)){
- const h=read(d.home),portrait=read(d.portrait),art=read(d.fine),quote=read(d.quote.slice(1)+'index.html');
+ const h=read(d.home),portrait=read(d.portrait),quote=read(d.quote.slice(1)+'index.html');
  assert.equal((h.match(/data-homepage-quote-cta="true"/g)||[]).length,0,lang+' homepage no longer keeps a redundant services quote CTA');
  assert.ok(!h.includes('services-quote-cta')&&!h.includes('client-decision-bridge')&&!h.includes('presence-thesis'),lang+' homepage filler sections removed');
  assert.ok(h.includes('href="'+d.quote+'"')&&h.includes(esc(d.quoteCta)),lang+' homepage hero quote CTA uses the shared quote label and route');
  assert.ok(!h.includes('data-persona-path="everyday-portrait"'),lang+' homepage no longer shows a detached everyday-portrait price row');
  assert.ok(portrait.includes('id="portrait-options"')&&prose(portrait).includes(esc(d.portraitLead)),lang+' non-executive meaning is visible');
  assert.ok(portrait.includes('?service=portrait&amp;portrait_mode=headshotcv'),lang+' explicit CV link selects CV, not executive pricing');
- const main=art.slice(art.indexOf('<main'),art.indexOf('</main>')),heroImage=main.indexOf('<figure class="service-hero-image editorial-hero reveal" data-service-hero-image="fine-art-professional"'),guide=main.indexOf('id="artist-packages-guide"'),professional=main.indexOf('id="professional-portfolio"'),personal=main.indexOf('id="personal-fine-art"'),gallery=main.indexOf('data-service-gallery');
- assert.ok(heroImage>0&&heroImage<guide&&guide<professional&&professional<personal&&personal<gallery,lang+' professional portfolio comes before the concise ART handoff and gallery');
- assert.equal((art.match(/id="artist-packages-guide"/g)||[]).length,1,lang+' existing guide moved, not copied');
- assert.ok(art.includes('id="personal-fine-art"')&&art.includes(d.privateUrl),lang+' personal ART services have the correct owner');
- assert.match(main, /data-service-pain/); // Service-specific client problem, distinct from the professional package boundary.
- assert.ok(art.includes('data-professional-package-inclusions')&&art.indexOf('data-professional-package-inclusions')>professional,lang+' image inclusions are disclosed in the pricing section');
- assert.ok(prose(art).includes(esc(d.professionalIncluded)),lang+' total included images, extras and estimate status are visible');
- assert.ok(art.includes('data-art-quote="professional" href="'+d.quote+'?service=fine-art&amp;art_type=performer#quote-calculator"'),lang+' professional portfolio quote handoff');
- assert.ok(art.includes('href="'+d.quote+'?service=fine-art&amp;art_type=performer#quote-calculator"'),lang+' professional portfolio estimate preserves performer intent');
- assert.ok(quote.includes('id="art_type-performer"'),lang+' artist quote keeps a dedicated performer choice');
- assert.ok(art.includes(d.privateUrl),lang+' private portrait/boudoir/lingerie route');
- assert.ok(!main.includes(d.nudeUrl),lang+' service shows only the neutral artistic archive gateway; dedicated ART route remains in intent files');
- assert.ok(quote.includes('/assets/js/quote-calculator.js?v=20261124-intent-prefill-v3'),lang+' revised calculator is cache-safe');
+ assert.ok(portrait.includes('id="professional-portfolio"'),lang+' performer intent belongs to Portrait');
+ assert.ok(portrait.includes(d.quote+'?service=portrait#quote-calculator'),lang+' performer uses standard Portrait estimate');
+ assert.doesNotMatch(quote,/<input[^>]*(?:id="art_type-performer"|value="fine-art")/i,lang+' no retired selectable package');
+ assert.match(quote,/\/assets\/js\/quote-calculator\.js\?v=20261222-retired-service-bridge-v1/,lang+' updated calculator is cache-safe');
 }
 for(const [file,key] of [['customer-intent-model.json','intents'],['customer-needs.json','needs']]){
  const d=JSON.parse(read(file));assert.ok(d[key].some(i=>i.id==='everyday-personal-portrait'));
  for(const item of d[key])for(const [lang,url] of Object.entries(item.visibleEntryPoints||{})){
   const u=new URL(url);
   if(u.origin==='https://www.banhalmiphotography.com'){
-   const text=read(u.pathname.slice(1)+'index.html');assert.ok(text.includes('id="'+u.hash.slice(1)+'"'),file+' '+item.id+' has a real '+lang+' destination');
+   const text=read(u.pathname.slice(1)+'index.html');
+   if(u.hash)assert.ok(text.includes('id="'+u.hash.slice(1)+'"'),file+' '+item.id+' has a real '+lang+' anchor');
+   else assert.ok(/<link[^>]*rel="canonical"/.test(text)&&text.includes(u.origin+u.pathname),file+' '+item.id+' has a real '+lang+' canonical destination');
   }else{
    assert.equal(u.origin,'https://www.banhalmi.art',file+' '+item.id+' must route private commission to ART');
    assert.ok(/private-photography\.html|\/exhibitions\/ebredes\.html$/.test(u.pathname),file+' '+item.id+' has an ART destination');
@@ -42,16 +37,12 @@ const needs=JSON.parse(read('customer-needs.json')).needs;
 assert.ok(!needs.find(n=>n.id==='fast-cv-linkedin-headshot').routingRule.includes('30-minute executive'));
 const ecosystem=JSON.parse(read('ecosystem.json'));
 const consultation=ecosystem.canonicalConsultation;
-assert.equal(ecosystem.fineArtPrivateJourney.earlyPurposeSelector.professionalAnchor,'#professional-portfolio');
-assert.ok(!ecosystem.fineArtPrivateJourney.principle.includes('primary service path'));
-assert.equal(ecosystem.quoteServiceContext.audienceParameters.art_type.requiresService,'fine-art');
 assert.deepEqual(ecosystem.quoteServiceContext.audienceParameters.portrait_mode.allowedValues,['headshotcv','quick30','guided60','guided120']);
 assert.equal(consultation.durationMinutes,15);
 assert.ok(consultation.interpretation.includes('not a photography session')&&!/30.minute Executive/i.test(consultation.interpretation),'orientation call is not an Executive session');
 const p=JSON.parse(read('pricing.json'));
-assert.deepEqual(p.services.find(s=>s.id==='fine-art').packages.map(s=>s.grossEUR),[690,990,1290]);
-assert.equal(p.services.find(s=>s.id==='fine-art').includedRetouchedImages,2);
-assert.equal(p.services.find(s=>s.id==='fine-art').extraRetouchedImageGrossEUR,45);
+assert.ok(!p.services.some(service=>service.id==='fine-art'),'pricing contains only active types');
+assert.ok(!ecosystem.fineArtPrivateJourney,'machine model must not restore retired journey');
 const runtime=read('assets/js/quote-calculator.js');
 for(const token of ['applyAudienceSelection','syncAudienceSelectionUrl','portrait_mode','brand_duration','art_type','ensureBrandDurationDefault'])assert.ok(runtime.includes(token));
 assert.deepEqual(ecosystem.quoteServiceContext.audienceParameters.brand_duration.allowedValues,['brand60','brand120']);
@@ -64,4 +55,4 @@ for (const [lang, d] of Object.entries(copy)) {
   assert.deepEqual(durations,eventDurationValues,lang+' exact event option values match public locale handoff; DOM IDs are not package values');
 }
 assert.ok(runtime.includes('values:['+eventDurationValues.map(code=>"'"+code+"'").join(',')+']'),'runtime event handoff preserves every published package code');
-console.log('Audience journey contract PASS: three-language visible paths, optional nude boundary, package inclusion, real machine anchors and allowlisted quote handoff.');
+console.log('Audience journey contract PASS: three-language visible paths, independent ART boundary, real machine anchors and allowlisted quote handoff.');

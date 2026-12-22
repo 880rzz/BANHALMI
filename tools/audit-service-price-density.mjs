@@ -2,9 +2,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
 const pages = [
-  'portrait/index.html', 'lifestyle/index.html', 'event-photography/index.html', 'fine-art/index.html',
-  'hu/portre/index.html', 'hu/brand/index.html', 'hu/rendezvenyfotozas/index.html', 'hu/muveszi-fotografia/index.html',
-  'de-at/portrait/index.html', 'de-at/brand/index.html', 'de-at/eventfotografie/index.html', 'de-at/fine-art/index.html',
+  'portrait/index.html', 'lifestyle/index.html', 'event-photography/index.html',
+  'hu/portre/index.html', 'hu/brand/index.html', 'hu/rendezvenyfotozas/index.html',
+  'de-at/portrait/index.html', 'de-at/brand/index.html', 'de-at/eventfotografie/index.html',
 ];
 
 for (const file of pages) {

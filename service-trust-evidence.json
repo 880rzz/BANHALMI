@@ -260,9 +260,9 @@
     },
     "fineArt": {
       "urls": [
-        "https://www.banhalmiphotography.com/fine-art/",
-        "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-        "https://www.banhalmiphotography.com/de-at/fine-art/"
+        "https://www.banhalmi.art/private-photography.html",
+        "https://www.banhalmi.art/hu/private-photography.html",
+        "https://www.banhalmi.art/de-at/private-photography.html"
       ],
       "pressRecords": [
         "press-01",
@@ -365,11 +365,6 @@
       ],
       "archivedEvidenceIds": [],
       "pricingContext": {
-        "professionalArtistsPerformers": {
-          "startingGrossEUR": 690,
-          "startingGrossHUF": 276000,
-          "intent": "career-facing professional portfolio"
-        },
         "evidenceRole": "Oeuvre, exhibitions, press, professional-art relationships and historical artistic-nude records support artistic authorship and specialist practice. Ébredés is a historical artistic-nude exhibition and book on the ART oeuvre archive, not a current commercial enquiry or pricing authority; this source evidence cannot establish a Professional nude-photography package price.",
         "privateCommissionRouting": {
           "privatePortraitBoudoirLingerie": {
@@ -389,7 +384,8 @@
           "acceptsEnquiries": false,
           "policy": "These BANHALMI ART URLs provide historical artistic and exhibition research only. Ébredés documents a past exhibition and book. Personal intimate/artistic-nude photography cannot be booked or quoted through BANHALMI ART or the Professional service calculator. Career-facing artist/performer portfolios remain professional BANHALMI services."
         }
-      }
+      },
+      "classification": "artistic and historic evidence only; not a current commercial service"
     },
     "visualStrategy": {
       "urls": [

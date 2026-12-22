@@ -21,7 +21,8 @@
         "en": "/portrait/",
         "hu": "/hu/portre/",
         "de": "/de-at/portrait/"
-      }
+      },
+      "intentRule": "Actor or performer casting, press and representation portraits belong to Portrait, not a separate service."
     },
     {
       "service": "brand",
@@ -29,7 +30,8 @@
         "en": "/lifestyle/",
         "hu": "/hu/brand/",
         "de": "/de-at/brand/"
-      }
+      },
+      "intentRule": "Full-length editorial or campaign imagery belongs to Brand where visual positioning and story are the brief."
     },
     {
       "service": "event",
@@ -37,14 +39,6 @@
         "en": "/event-photography/",
         "hu": "/hu/rendezvenyfotozas/",
         "de": "/de-at/eventfotografie/"
-      }
-    },
-    {
-      "service": "fine-art",
-      "routes": {
-        "en": "/fine-art/",
-        "hu": "/hu/muveszi-fotografia/",
-        "de": "/de-at/fine-art/"
       }
     }
   ]

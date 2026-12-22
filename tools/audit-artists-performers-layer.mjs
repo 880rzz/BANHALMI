@@ -1,40 +1,43 @@
 import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {assertRetiredCreativeBridges,readRoute,retiredCreativeRoutes} from './retired-creative-routes.mjs';
 
-const errors = [];
-const fail = (c,m) => { if (!c) errors.push(m); };
-const core = JSON.parse(fs.readFileSync('data/machine-core.json','utf8'));
-const intent = JSON.parse(fs.readFileSync('customer-intent-model.json','utf8'));
-const needs = JSON.parse(fs.readFileSync('customer-needs.json','utf8'));
-const pricing = JSON.parse(fs.readFileSync('pricing.json','utf8'));
-const fine = core.serviceModel.services.find(s => s.id === 'fine-art');
-fail(fine?.serviceContext === 'fine-art', 'fine-art backend contract drift');
-fail(/Artists & Performers/.test(fine?.name || ''), 'Artists & Performers public meaning missing from canonical core');
-for (const token of ['Actor headshot photography','Dance photography','Performing artist portfolio photography','Model portfolio photography','Editorial portrait photography']) fail(core.person.specialisms.includes(token), 'canonical specialism missing: ' + token);
-for (const id of ['actor-casting-portfolio','dance-performing-artist-portfolio','model-editorial-portfolio']) {
-  fail(intent.intents.some(x => x.id === id && x.serviceContext === 'fine-art'), 'intent route missing: ' + id);
-  fail(needs.needs.some(x => x.id === id && x.serviceContext === 'fine-art'), 'customer need missing: ' + id);
+const read=p=>fs.readFileSync(p,'utf8');
+const json=p=>JSON.parse(read(p));
+assertRetiredCreativeBridges();
+const core=json('data/machine-core.json');
+const intent=json('customer-intent-model.json');
+const needs=json('customer-needs.json');
+const pricing=json('pricing.json');
+assert.deepEqual(new Set(core.serviceModel.services.map(s=>s.id)),new Set(['executive-portrait','professional-headshot','brand-photography','c-level-event']));
+for(const token of ['Actor headshot photography','Dance photography','Performing artist portfolio photography','Model portfolio photography','Editorial portrait photography']){
+  assert.ok(core.person.specialisms.includes(token),'preserve a verified speciality, not a fourth product: '+token);
 }
-const p = (pricing.services || []).find(x => x.id === 'fine-art');
-fail(p?.quoteRouting?.serviceContext === 'fine-art', 'pricing quote route drift');
-fail(JSON.stringify((p?.packages || []).map(x => [x.code,x.grossEUR])) === JSON.stringify([['art60',690],['art120',990],['art180',1290]]), 'Fine Art package pricing drift');
-const localizedPackageContracts = {
-  'fine-art/index.html': ['PLAIN-LANGUAGE-ARTIST-PACKAGES:START','Focused Artist Session — 1 hour','Artist Portfolio — 2 hours','Complete Artist Portfolio — 3 hours','Personal photography on BANHALMI ART'],
-  'hu/muveszi-fotografia/index.html': ['PLAIN-LANGUAGE-ARTIST-PACKAGES:START','Fókuszált művészfotózás — 1 óra','Művészportfólió — 2 óra','Teljes művészportfólió — 3 óra','Személyes fotózás a BANHALMI ART oldalán'],
-  'de-at/fine-art/index.html': ['PLAIN-LANGUAGE-ARTIST-PACKAGES:START','Fokussiertes Künstler:innen-Shooting — 1 Stunde','Künstler:innen-Portfolio — 2 Stunden','Komplettes Künstler:innen-Portfolio — 3 Stunden','Persönliche Fotografie auf BANHALMI ART']
-};
-for (const file of ['fine-art/index.html','hu/muveszi-fotografia/index.html','de-at/fine-art/index.html']) {
-  const h = fs.readFileSync(file,'utf8');
-  fail(h.includes('data-artists-performers-semantic'), file + ': semantic marker missing');
-  fail(/actor|színész|Schauspiel/i.test(h), file + ': actor intent missing');
-  fail(/dance|tánc|Tanz/i.test(h), file + ': dance intent missing');
-  for (const token of localizedPackageContracts[file]) fail(h.includes(token), file + ': plain-language package contract missing: ' + token);
-  fail(!/Fine Art &amp; Artistic Nude — personal artistic work|Fine Art &amp; művészi akt — személyes művészeti projekt/.test(h), file + ': personal ART service still presented as a Professional package');
-  const offer=h.match(/<script[^>]*data-fine-art-pricing-v1[^>]*>([\s\S]*?)<\/script>/);
-  if(offer)try{const catalog=JSON.parse(offer[1]);fail(catalog.itemListElement?.length===1,file+': personal ART offer remains in Professional OfferCatalog');}catch{fail(false,file+': Fine Art OfferCatalog is invalid JSON');}
+for(const [id,dest] of [
+  ['actor-casting-portfolio','portrait'],
+  ['dance-performing-artist-portfolio','portrait'],
+  ['model-editorial-portfolio','brand']
+]){
+  for(const rows of [intent.intents,needs.needs]){
+    const record=rows.find(x=>x.id===id);
+    assert.equal(record?.serviceContext,dest,id+': map to established service');
+    const entries=Object.values(record.visibleEntryPoints||{});
+    assert.equal(entries.length,3,id+': preserve three localized destinations');
+    for(const entry of entries){
+      const url=new URL(entry);
+      assert.equal(url.origin,'https://www.banhalmiphotography.com');
+      assert.ok(retiredCreativeRoutes.some(row=>row[dest]===url.pathname),id+': canonical service not a legacy page');
+    }
+    assert.ok(!JSON.stringify(record.quoteEntryPoints||{}).includes('fine-art'),id+': stale price handoff');
+  }
 }
-const generator = fs.readFileSync('tools/generate-machine-projections.mjs','utf8');
-fail(generator.includes('core.serviceModel.services.map'), 'production projection no longer derives service semantics from canonical core');
-const hardener = fs.readFileSync('tools/harden-production-artifact.mjs','utf8');
-fail(hardener.includes('generateMachineProjections(root)'), 'production hardener no longer regenerates machine projections');
-if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log('Artists & Performers SEO/GEO/Schema/LLM and plain-language package contract passed: canonical core, intent routing, pricing, localized pages and deployment projection ownership are aligned.');
+assert.ok(!pricing.services.some(s=>s.id==='fine-art'));
+assert.ok(!Object.keys(pricing.priceComponentsGrossEUR).some(key=>/^fineArt|FineArt$/.test(key)));
+for(const {portrait,brand,old} of retiredCreativeRoutes){
+  assert.match(readRoute(portrait),/actor|színész|Schauspiel/i,portrait+': professional artist portrait intent remains visible');
+  assert.match(readRoute(brand),/visual concept|képi koncepció|Bildkonzept/i,brand+': creative concept remains visible as Brand');
+  assert.doesNotMatch(readRoute(old),/OfferCatalog|data-fine-art-pricing|data-professional-package-inclusions/);
+}
+assert.ok(read('tools/generate-machine-projections.mjs').includes('core.serviceModel.services.map'));
+assert.ok(read('tools/harden-production-artifact.mjs').includes('generateMachineProjections(root)'));
+console.log('Retired Artists & Performers package: distinct audience routing, archived ART and canonical machine projections verified.');

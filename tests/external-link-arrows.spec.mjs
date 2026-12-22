@@ -5,7 +5,6 @@ const routes=[
  '/portrait/','/hu/portre/','/de-at/portrait/',
  '/lifestyle/','/hu/brand/','/de-at/brand/',
  '/event-photography/','/hu/rendezvenyfotozas/','/de-at/eventfotografie/',
- '/fine-art/','/hu/muveszi-fotografia/','/de-at/fine-art/',
  '/contact/','/hu/kapcsolat/','/de-at/kontakt/',
  '/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/'
 ];

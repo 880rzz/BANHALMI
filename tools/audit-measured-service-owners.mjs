@@ -11,7 +11,7 @@ for(const [locale,home] of [['en','index.html'],['hu','hu/index.html'],['de','de
  assert.ok(block,`${home}: service cards missing`);
  assert.doesNotMatch(html,/<p[^>]+data-service-owner-links\b/,`${home}: repeated quick links must stay removed`);
  const links=[...block.matchAll(/<a class="card reveal" href="([^"]+)"><h3>/g)].map(m=>m[1]);
- assert.equal(links.length,4);
+ assert.equal(links.length,3);
  for(const owner of routing.owners){
   const route=owner.routes[locale];assert.ok(links.includes(route),`${home}: missing ${owner.service}`);
   const target=read(route.slice(1)+'index.html');
@@ -32,4 +32,4 @@ for(const [locale,home] of [['en','index.html'],['hu','hu/index.html'],['de','de
  }
 }
 assert.ok(read('llms.txt').includes('https://www.banhalmiphotography.com/service-owner-routing.json'));
-console.log('Measured service-owner audit PASS: localized service-card links, live targets, self-canonicals, six explicit H1/headline pairs and nine Service alias sets.');
+console.log('Measured service-owner audit PASS: localized service-card links, live targets, self-canonicals, six explicit H1/headline pairs and six Service alias sets.');

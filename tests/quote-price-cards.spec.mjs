@@ -9,9 +9,9 @@ async function ready(page){
 }
 
 const routes=[
-  {path:'/requestaquote/', currency:'EUR', executive:499, branding:790, art:690, event:490},
-  {path:'/hu/ajanlatkeres/', currency:'HUF', executive:199600, branding:316000, art:276000, event:196000},
-  {path:'/de-at/anfrage/', currency:'EUR', executive:499, branding:790, art:690, event:490}
+  {path:'/requestaquote/', currency:'EUR', executive:499, branding:790, event:490},
+  {path:'/hu/ajanlatkeres/', currency:'HUF', executive:199600, branding:316000, event:196000},
+  {path:'/de-at/anfrage/', currency:'EUR', executive:499, branding:790, event:490}
 ];
 
 for(const route of routes){
@@ -44,12 +44,6 @@ for(const route of routes){
     await expect(page.locator('[name="brand_duration"][value="brand120"]')).toBeChecked();
     const branding=Number.parseFloat((await page.locator(`[data-estimate-gross] [data-currency="${route.currency}"]`).textContent()).replace(/[^0-9,.-]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.'));
     expect(branding).toBe(route.branding);
-
-    await page.goto(route.path+'?service=fine-art&art_type=performer#quote-calculator');
-    await ready(page);
-    await expect(page.locator('[name="category"][value="art"]')).toBeChecked();
-    const art=Number.parseFloat((await page.locator(`[data-estimate-gross] [data-currency="${route.currency}"]`).textContent()).replace(/[^0-9,.-]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.'));
-    expect(art).toBe(route.art);
 
     await page.goto(route.path+'?service=event#quote-calculator');
     await ready(page);

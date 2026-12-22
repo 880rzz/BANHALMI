@@ -61,12 +61,9 @@ for (const record of [...catalog, ...archive]) {
 const knownFirstPartyHero = new Set([
   '/assets/img/portraits/hero/portrait-hero.webp',
   '/assets/img/brand/hero/brand-hero.webp',
-  '/assets/img/events/hero/events-hero.webp',
-  '/assets/img/fine-art/hero/fine-art-hero.webp'
+  '/assets/img/events/hero/events-hero.webp'
 ]);
 const heroFallbackToOriginal = new Map([...knownFirstPartyHero].map(p => [p, p]));
-heroFallbackToOriginal.set('/assets/img/fine-art/hero/fine-art-hero-960.webp',
-  '/assets/img/fine-art/hero/fine-art-hero.webp');
 const heroBases = new Set();
 const heroRenditions = new Set();
 const derived = new Set();
@@ -116,6 +113,50 @@ for (const file of tracked) {
   }
 }
 assert.deepEqual(heroBases, knownFirstPartyHero, 'Reviewed hero fallback missing from current markup');
+// Retirement removes the old HTML owners, not the rights on their shipped URLs.
+const retiredHero = '/assets/img/fine-art/hero/fine-art-hero.webp';
+const retiredHeroRenditions = [640,960,1440,1900].flatMap(width =>
+  ['webp','avif'].map(ext => `/assets/img/fine-art/hero/fine-art-hero-${width}.${ext}`));
+for (const legacy of [retiredHero,...retiredHeroRenditions]) {
+  assert(asset(legacy) && !excluded(legacy), 'Previously reviewed retained hero is missing: ' + legacy);
+  if (legacy === retiredHero) {
+    // The audited original predates embedded XMP; verify its exact reviewed bytes.
+    assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,legacy.slice(1)))).digest('hex'), '80b3b5a1d54587f77172ac929ce1a924c48fbf156594ebc1134639cf125a9db4');
+  } else if (legacy.endsWith('.webp')) {
+    const xmp=fs.readFileSync(path.join(root,legacy.slice(1))).toString('utf8');
+    assert(xmp.includes('<xmpRights:WebStatement>' + license + '</xmpRights:WebStatement>') &&
+           xmp.includes('<rdf:li>Bánhalmi Norbert</rdf:li>'), 'Retained hero rights missing: ' + legacy);
+  }
+}
+heroBases.add(retiredHero);
+for (const legacy of retiredHeroRenditions) heroRenditions.add(legacy);
+// These previously shipped, reviewed responsive renditions remain public bytes
+// after their old HTML references disappeared; preserve their exact TDM rules.
+const retainedGalleryRenditions = [
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-backlit-profile-portrait-480w.webp",
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-backlit-profile-portrait-800w.webp",
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-closed-eyes-portrait-480w.webp",
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-curve-of-light-portrait-480w.webp",
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-curve-of-light-portrait-800w.webp",
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-fence-fashion-portrait-480w.webp",
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-fence-fashion-portrait-800w.webp",
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-fractured-reflection-portrait-480w.webp",
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-fractured-reflection-portrait-800w.webp",
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-open-hoodie-studio-portrait-480w.webp",
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-open-hoodie-studio-portrait-800w.webp",
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-violet-eyewear-portrait-480w.webp",
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-violet-eyewear-portrait-800w.webp",
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-waterfront-dance-480w.webp",
+  "/assets/img/fine-art/service-gallery/banhalmi-fine-art-waterfront-dance-800w.webp"
+];
+for (const rendition of retainedGalleryRenditions) {
+  const original = rendition.replace(/-\d+w(?=\.webp$)/, '');
+  assert(qualified.has(original) && asset(rendition) && !excluded(rendition) && isRenditionOf(rendition, original),
+    'Retained gallery rendition no longer matches an owned original: ' + rendition);
+  derived.add(rendition);
+}
+
+
 const sha256 = p => createHash('sha256').update(fs.readFileSync(path.join(root, p.slice(1)))).digest('hex');
 for (const record of json('docs/image-tdm-verified-renditions.json').records) {
   const {original, rendition, originalSha256, renditionSha256} = record;

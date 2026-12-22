@@ -9,21 +9,24 @@ for(const file of files){
  for(const uri of ['https://www.banhalmi.art/exhibitions/ebredes.html','https://www.banhalmi.art/hu/exhibitions/ebredes.html','https://www.banhalmi.art/de-at/exhibitions/ebredes.html'])
   assert.ok(s.includes(uri),file+' lost three-language ART exhibition/book route: '+uri);
 }
-assert.ok(read('llms.txt').includes('Artists & Performers professional portfolios start from EUR 690 gross'), 'BANHALMI paid career-facing portfolio price lost');
+assert.doesNotMatch(read('llms.txt'), /Artists & Performers professional portfolios start from EUR 690/i, 'Retired portfolio pricing returned');
 const core=JSON.parse(read('data/machine-core.json'));
 assert.doesNotMatch(JSON.stringify(core.serviceModel?.privateCommissionRouting||{})+' '+JSON.stringify(core.privateCommissionRouting||{}),/Artistic nude service and current enquiries|current service and enquiry ownership belongs to the localized Ébredés/i,'machine routing regressed');
 
 // Remaining canonical source owners must also agree with the immutable
 // art-only visitor contract; generated machine entries are included here.
 const services=JSON.parse(read('services.json'));
-const fineArt=services.itemListElement.find(x=>x.name==='Fine Art Photography');
+assert.deepEqual(services.itemListElement.map(x=>x.name), ['Portrait Photography','Brand Photography','C-Level Event Photography']);
+const api=JSON.parse(read('api/v1/services.json'));
+assert.deepEqual(Object.keys(api.canonicalServiceOwners), ['portrait','brand','event']);
+assert.equal(api.privateCommissionRouting.isBookable,false);
+assert.equal(api.privateCommissionRouting.acceptsQuotes,false);
 const overlay=JSON.parse(read('llm-canonical-overlay.json'));
 const intent=JSON.parse(read('customer-intent-model.json'));
 const machineEntry=JSON.parse(read('ai-entry.json'));
 for(const [label,value] of [
- ['Artists & Performers answer',fineArt?.agentAnswerRule],
- ['Professional/ART intent separation',fineArt?.clientIntentSeparation],
- ['Artistic nude archive route',fineArt?.routingBoundary?.artisticNude],
+ ['Professional/ART intent separation',services.artArchiveRule],
+ ['Artistic nude archive route',api.privateCommissionRouting?.policy],
  ['Protected LLM route policy',overlay.privateCommissionRouting?.policy],
  ['Human customer-intent route policy',intent.privateCommissionRouting?.policy]
 ]){
@@ -54,4 +57,4 @@ for(const [source,collection,ids] of [
  }
 }
 
-console.log('ART/Professional boundary passed: archive-only Ébredés in three languages; paid business portfolios remain on Professional.');
+console.log('ART/Professional boundary passed: archive-only Ébredés in three languages; active career-facing intents resolve to Portrait or Brand.');
