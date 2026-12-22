@@ -61,7 +61,7 @@ test('Public discovery and calculator agree without changing one-off terms', () 
   for(const {page} of Object.values(policy.locales)) {
     const source = read(new URL(page).pathname.slice(1)+'index.html');
     assert(!/name="art"|for="art"/.test(source), 'retired art service is not selectable in any locale');
-    assert(source.includes('monthly-photography.js?v=20261222-three-service-comparison-v1'), 'calculator asset refresh is versioned per locale');
+    assert(source.includes('monthly-photography.js?v=20261222-confirmed-monthly-lead-v1'), 'calculator asset refresh is versioned per locale');
   }
 
   assert.equal(policy.delivery.timeUsedIncrementMinutes,30);

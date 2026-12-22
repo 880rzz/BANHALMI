@@ -126,6 +126,21 @@
     a.href = url; a.download = 'BANHALMI-draft.txt'; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
+  // The form's privacy checkbox is not analytics permission. Check the
+  // optional analytics consent at delivery time and send no form fields.
+  function trackVerifiedMonthlyLead() {
+    try {
+      if (window.BANHALMI_ANALYTICS?.hasConsent?.() !== true || typeof window.gtag !== 'function') return;
+      const locale = ({en:'en', hu:'hu', 'de-AT':'de'})[form.dataset.lang];
+      if (!locale) return;
+      window.gtag('event', 'generate_lead', {
+        lead_type: 'monthly_enquiry',
+        form_language: locale,
+        event_category: 'monthly_enquiry',
+        event_label: locale + '_monthly'
+      });
+    } catch { /* Analytics must not alter a successful enquiry. */ }
+  }
   form.addEventListener('submit',async event => {
     event.preventDefault();
     if (locked || !form.reportValidity() || fields.website.value) return;
@@ -153,6 +168,7 @@
       if (verification.isRateLimited?.(response.status, result)) { show('RateLimit'); return; }
       if (!response.ok || !result || result.ok !== true || result.adminEmailSent !== true || result.unverified === true) throw new Error('not confirmed');
       show(result.customerEmailSent === true ? 'Received' : 'Partial');
+      trackVerifiedMonthlyLead();
       form.reset();
       paint();
     } catch { show('Fail'); }

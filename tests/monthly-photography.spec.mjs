@@ -323,3 +323,58 @@ for (const [plan, quote] of routes) for (const width of [320, 390, 820, 1440]) {
     await expect(page.locator('[aria-labelledby="plan-enquiry"] > h2')).toHaveCSS('background-image','none');
   });
 }
+
+for (const [plan] of routes) {
+  const language = plan.startsWith('/hu/') ? 'hu' : plan.startsWith('/de-at/') ? 'de' : 'en';
+  const accepted = {ok:true, adminEmailSent:true, customerEmailSent:true};
+  const cases = [
+    {name:'accepted', consent:true, receipt:accepted, copy:'received', lead:true, concurrent:true},
+    {name:'team accepted but copy not sent', consent:true, receipt:{...accepted,customerEmailSent:false}, copy:'partial', lead:true},
+    {name:'no analytics consent', consent:false, receipt:accepted, copy:'received'},
+    {name:'consent revoked before confirmation', consent:true, revoke:true, receipt:accepted, copy:'received'},
+    {name:'unconfirmed team delivery', consent:true, receipt:{...accepted,adminEmailSent:false}, copy:'fail'},
+    {name:'explicitly unverified receipt', consent:true, receipt:{...accepted,unverified:true}, copy:'fail'},
+    {name:'HTTP failure even with success fields', consent:true, status:500, receipt:accepted, copy:'fail'},
+    {name:'optional tracker throws without affecting verified receipt', consent:true, trackerThrows:true, receipt:accepted, copy:'received'}
+  ];
+  for (const sample of cases) test('monthly lead / '+language+' / '+sample.name, async ({page}) => {
+    let calls=0, release;
+    const receipt = new Promise(resolve => { release = resolve; });
+    await page.route(/googletagmanager|google-analytics|doubleclick|clarity\.ms/, r => r.abort());
+    await page.route(/banhalmi-form-gateway.*\/api\/banhalmi-form/, async r => {
+      if (r.request().method()==='GET') return r.fulfill({ json:{turnstile:{required:false,action:'banhalmi_form'}} });
+      calls++;
+      await receipt;
+      return r.fulfill({status:sample.status || 200,json:{...sample.receipt,submissionId:'synthetic-secret'}});
+    });
+    await page.goto(plan);
+    await page.evaluate(({consent,trackerThrows}) => {
+      window.__monthConsent=consent;
+      window.__monthLeadEvents=[];
+      window.BANHALMI_ANALYTICS={hasConsent:() => window.__monthConsent};
+      window.gtag=(...args) => {
+        if (trackerThrows) throw new Error('test analytics failure');
+        window.__monthLeadEvents.push(args);
+      };
+    },sample);
+    const form=page.locator('form[data-monthly-plan]');
+    for (const [id,value] of Object.entries({hours:'1',company:'Test Company',address:'Test Address',name:'Test Name',email:'synthetic@example.invalid'})) {
+      await form.locator('#'+id).fill(value);
+    }
+    await form.locator('#term').selectOption('3');
+    await form.locator('#membership').selectOption('standard');
+    await form.locator('#privacy').check();
+    await form.locator('button[type="submit"]').click();
+    try {
+      await expect.poll(() => calls).toBe(1);
+      expect(await page.evaluate(() => window.__monthLeadEvents)).toEqual([]);
+      if (sample.concurrent) await form.evaluate(node => node.requestSubmit());
+      if (sample.revoke) await page.evaluate(() => {window.__monthConsent=false;});
+    } finally { release(); }
+    await expect(form.locator('[data-plan-note]')).toHaveText(await form.getAttribute('data-copy-'+sample.copy));
+    expect(calls).toBe(1);
+    expect(await page.evaluate(() => window.__monthLeadEvents)).toEqual(sample.lead ? [['event','generate_lead',{
+      lead_type:'monthly_enquiry',form_language:language,event_category:'monthly_enquiry',event_label:language+'_monthly'
+    }]] : []);
+  });
+}
