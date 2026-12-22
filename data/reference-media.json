@@ -1124,9 +1124,9 @@
       "Megőrülnek a magyar lángosért Bécsben"
     ],
     "description": [
-      "Kiskegyed covered Hungarian lángos at the Wiener Kaiser Wiesn and published photographs credited to Bánhalmi. The cover here comes from the matching event album.",
-      "Kiskegyed berichtete über ungarische Lángos auf der Wiener Kaiser Wiesn und veröffentlichte Fotos mit Bánhalmi-Credit. Das Titelbild stammt aus dem passenden Veranstaltungsalbum.",
-      "A Kiskegyed a Wiener Kaiser Wiesn magyar lángosáról írt, Bánhalmi-kredites képekkel. Itt a hozzá tartozó eseményalbum valódi borítója látható."
+      "The Balaton Lángos stand brought a taste of the Balaton region to the opening of the Wiener Kaiser Wiesn. VisitBalaton365’s head of international marketing Kristóf Sztojanovits and its campaign partner Balázs Kovács attended, alongside festival managing director Johann Pittermann. Kiskegyed published photographs from the event; the cover shown here is from the Flickr album.",
+      "Der Stand Balaton Lángos brachte bei der Eröffnung der Wiener Kaiser Wiesn einen Vorgeschmack auf die Balaton-Region. Mit dabei waren Kristóf Sztojanovits, Leiter des internationalen Marketings bei VisitBalaton365, Projektpartner Balázs Kovács und Wiesn-Geschäftsführer Johann Pittermann. Kiskegyed veröffentlichte Fotos vom Auftakt; das Titelbild hier stammt aus dem Flickr-Album.",
+      "A Balaton Lángos stand a Wiener Kaiser Wiesn megnyitóján a balatoni régiót mutatta be. Ott volt Sztojanovits Kristóf, a VisitBalaton365 nemzetközi marketingvezetője, Kovács Balázs, a kampány szakmai partnere és Johann Pittermann, a fesztivál ügyvezetője. A Kiskegyed képeket közölt a megnyitóról; az itt látható borító a Flickr-albumból származik."
     ],
     "publisher": "Kiskegyed",
     "date": "2026-09-28",
@@ -1148,7 +1148,25 @@
     "dateKind": "publication",
     "credit": "Bánhalmi Norbert / BANHALMI Photography",
     "related": [
-      "https://www.flickr.com/photos/vipach/albums/72177720335803138/"
+      "https://www.flickr.com/photos/vipach/albums/72177720335803138/",
+      "https://www.becsiszelet.at/post/a-balaton-b%C3%A9csig-%C3%A9rt-%C3%ADgy-%C3%BCnnepelt%C3%BCnk-a-wiener-kaiser-wiesnen"
+    ],
+    "eventVenue": [
+      "Prater, Vienna",
+      "Prater, Wien",
+      "Práter, Bécs"
+    ],
+    "relatedLabels": [
+      [
+        "Event album · Flickr",
+        "Veranstaltungsalbum · Flickr",
+        "Eseményalbum · Flickr"
+      ],
+      [
+        "Opening recap · Bécsi Szelet",
+        "Bericht zur Eröffnung · Bécsi Szelet",
+        "Beszámoló a megnyitóról · Bécsi Szelet"
+      ]
     ]
   },
   {

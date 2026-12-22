@@ -625,5 +625,18 @@
       "Zwei Porträts von Tímea Rába aus dem Story-Beitrag",
       "Rába Tímea két portréja a Story cikkéből"
     ]
+  },
+  {
+    "url": "https://www.tripont.hu/rgb-fotozas-az-uj-trend--b1051.html",
+    "path": "/assets/img/events/reference-covers/tripont-rgb-outdoor-portrait.webp",
+    "width": 1200,
+    "height": 800,
+    "photoSource": "https://www.tripont.hu/images/blog/gizmologia/_2021/12december/banhalmi3.jpg",
+    "credit": "Bánhalmi Norbert",
+    "alt": [
+      "Anita Varga-Szömös in a winter coat, lit with magenta and blue RGB light outdoors in Budapest",
+      "Anita Varga-Szömös im Wintermantel, draußen in Budapest mit magentafarbenem und blauem RGB-Licht beleuchtet",
+      "Varga-Szömös Anita kabátban, magenta és kék RGB-fénnyel megvilágítva egy budapesti szabadtéri portrén"
+    ]
   }
 ]

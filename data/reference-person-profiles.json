@@ -1010,5 +1010,46 @@
     "projects": [
       "origo.hu/tafelspicc/2017/03/gasztrofoto-palyazat-the-famous-grouse"
     ]
+  },
+  {
+    "name": "Varga-Szömös Anita",
+    "aliases": [
+      "Anita Varga-Szömös"
+    ],
+    "url": "https://www.instagram.com/vargaszomos/",
+    "projects": [
+      "tripont.hu/rgb-fotozas-az-uj-trend--b1051.html"
+    ]
+  },
+  {
+    "name": "Sztojanovits Kristóf",
+    "aliases": [
+      "Kristóf Sztojanovits"
+    ],
+    "url": "https://dmsz.visitbalaton365.hu/munkatarsaink",
+    "projects": [
+      "kiskegyed.hu/eletmod/becs-wiener-kaiser-wiesn/dzv9m3j"
+    ]
+  },
+  {
+    "name": "Johann Pittermann",
+    "aliases": [],
+    "url": "https://kaiserwiesn.at/team/",
+    "projects": [
+      "kiskegyed.hu/eletmod/becs-wiener-kaiser-wiesn/dzv9m3j"
+    ],
+    "locales": {
+      "en": "https://kaiserwiesn.at/en/team/"
+    }
+  },
+  {
+    "name": "Kovács Balázs",
+    "aliases": [
+      "Balázs Kovács"
+    ],
+    "url": "https://www.turizmus.com/arcok/kovacs-balazs",
+    "projects": [
+      "kiskegyed.hu/eletmod/becs-wiener-kaiser-wiesn/dzv9m3j"
+    ]
   }
 ]
