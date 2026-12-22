@@ -359,10 +359,30 @@ const exactMediaImage=m=>m && !['archival-portrait','archival-studio'].includes(
   (m.image.path==='/assets/img/references/media/rolunk-as-i-like-it-exhibition-montage.webp'&&m.image.publicationImage==='https://rolunk.at/wp-content/uploads/2025/11/Bild5.jpg')) &&
  !m.url.includes('/1956-ujra-elmeselve-egy-forradalom-a-tudomany-es-a-kultura-tukreben');
 const timelineGroupRows=read('data/reference-timeline-groups.json');
+// Exact credited publisher leads. These two delivery hosts differ from their article origins.
+const exactSupplementalPressLeads=new Map([
+ [
+  "https://www.glamour.hu/sztarhirek/raba-timi-interju-karrier-csalad/pbsyz0x",
+  [
+   "https://image.glamour.hu/1/b9yktlzaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMtdHJhbnNmb3Jtcy8xLzYyWmt0a3FUVVJCWHk4Mk4yTmhaRGhtWVRkaU5UYzNObUpoTmpJME1UTTFZalZqWldFeU0yTXlaaTVxY0dWbmtaVURBQUROQlV6TkF2c5GTBc0EsM0Cdg",
+   "/assets/img/events/reference-covers/raba-timea-glamour.webp"
+  ]
+ ],
+ [
+  "https://story.hu/cimlapsztori/2024/03/22/raba-timea-onbizalomhiany-anyasag-modell-szepsegkiralyno/",
+  [
+   "https://images.story.hu/1/VPNk9mIaHR0cHM6Ly9pbWFnZXMuc3RvcnkuaHUvMS9NTDRrOWxHYUhSMGNITTZMeTl2WTJSdUxtVjFMM0IxYkhOamJYTXZUVVJCWHk5ak4yUTVNekpoTmkxaVpXVXlMVFF4WmprdFlUTTFPUzAyWVRWaE5HTTFNVEkyTWpVdWFuQmxaNURlQUFHaE1RUZGVAs0EsADCw94AAqEwBaExBA",
+   "/assets/img/events/reference-covers/raba-timea-story.webp"
+  ]
+ ]
+]);
 const supplementalCoverByUrl=new Map(), supplementalCoverByPath=new Map();
 for(const image of read('data/reference-priority-covers.json')){
  const url=normalize(image.url), source=image.photoSource&&normalize(image.photoSource);
  const primary=items.find(r=>url&&identity(r.url)===identity(url));
+ const verifiedLead=exactSupplementalPressLeads.get(url);
+ const approvedPhotoSource=url&&source&&(new URL(source).origin===new URL(url).origin||
+   (source===verifiedLead?.[0]&&image.path===verifiedLead[1]));
  const excerptPage=image.sourcePage&&normalize(image.sourcePage);
  const isSamePdfPage=excerptPage&&primary&&/\.pdf#page=[1-9]\d*$/.test(excerptPage)&&excerptPage.split('#')[0]===primary.url;
  const relatedSourcePage=excerptPage&&primary&&timelineGroupRows.some(g=>identity(g.primary)===identity(primary.url)&&
@@ -373,7 +393,7 @@ for(const image of read('data/reference-priority-covers.json')){
    !/^\/assets\/img\/events\/reference-covers\/[a-z0-9-]+\.webp$/.test(image.path)||!fs.existsSync(image.path.slice(1))||
    !Number.isInteger(image.width)||image.width<(image.photoSource?250:110)||!Number.isInteger(image.height)||image.height<(image.photoSource?170:15)||
    !Array.isArray(image.alt)||image.alt.length!==3||!image.alt.every(x=>text(x))||
-   (image.photoSource?(!source||new URL(source).origin!==new URL(url).origin||image.credit!==primary.credit):!!image.credit))
+   (image.photoSource?(!approvedPhotoSource||image.credit!==primary.credit):!!image.credit))
   throw Error('Invalid matched supplemental cover: '+image.url);
  supplementalCoverByUrl.set(primary.url,image);
  supplementalCoverByPath.set(image.path,image);
