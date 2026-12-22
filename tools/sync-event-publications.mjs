@@ -63,18 +63,18 @@ for(let i=0;i<sitePages.length;i++){
  reference=between(reference,'EVENT-PUBLICATION-TIMELINE',section);
  const localized={...graph,'@id':base+referencePages[i]+'#event-references',name:m.title,inLanguage:l,
    isBasedOn:id,itemListElement:graph.itemListElement.map((entry,j)=>({...entry,item:{...entry.item,name:rows[j].name[i],description:rows[j].description[i]}}))};
- // Metadata from the creator-published YouTube watch page WtcqlkGnmmY.
+ // Asset metadata from the creator-uploaded MP4 and matching poster.
  const film={'@type':'VideoObject','@id':base+sitePages[i]+'#event-film',
-   name:'Executive Event Photography | C-Level & Private Leadership Forum – Vienna & Budapest',
+   name:['Event photography showreel','Showreel zur Eventfotografie','Rendezvényfotózás: bemutatófilm'][i],
    description:[
-     'Event photography film from selected executive and private events in Vienna and Budapest.',
-     'Eventfilm mit ausgewählten Veranstaltungen für Führungskräfte in Wien und Budapest.',
-     'Rendezvényfilm válogatott bécsi és budapesti vezetői és zártkörű eseményekről.'
+     'Selected event photography from Vienna and Budapest.',
+     'Ein Einblick in unsere Eventfotografie in Wien und Budapest.',
+     'Válogatás a bécsi és budapesti rendezvényfotózásainkból.'
    ][i],
-   thumbnailUrl:base+'/assets/img/video/youtube-WtcqlkGnmmY-maxres.jpg',
-   uploadDate:'2026-01-29T22:30:20-08:00',duration:'PT1M28S',
-   url:'https://www.youtube.com/watch?v=WtcqlkGnmmY',
-   embedUrl:'https://www.youtube-nocookie.com/embed/WtcqlkGnmmY',
+   thumbnailUrl:base+'/assets/img/video/banhalmi-event-showreel-poster.webp',
+   uploadDate:'2026-12-21',duration:'PT1M27S',
+   url:base+sitePages[i]+'#event-film',
+   contentUrl:base+'/assets/video/banhalmi-event-showreel.mp4',
    publisher:{'@id':base+'/#organization'}
  };
  const script=(properties,attribute)=>'<script type="application/ld+json" '+attribute+'="true">'+JSON.stringify({'@context':'https://schema.org',...properties},null,2).replace(/</g,'\\u003c')+'</script>';
