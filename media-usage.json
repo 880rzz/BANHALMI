@@ -3,11 +3,19 @@
   "@type": "DataFeed",
   "@id": "https://www.banhalmiphotography.com/media-usage.json#dataset",
   "name": "Documented media use of Peter-Magyar-portrait-2026.jpg",
-  "description": "A neutral, source-based record of project context, case studies, press coverage and editorial reuse of Norbert Banhalmi’s 15 March 2026 portrait of Péter Magyar. Inclusion records image use or discussion only and does not endorse the political claims or editorial position of any publication.",
+  "description": "A neutral, source-based record of project context, case studies, press coverage and editorial reuse of Norbert Banhalmi’s 15 March 2026 portrait of Péter Magyar. Inclusion records image use or discussion only and does not endorse the political claims or editorial position of any publication. The DataFeed license applies to this evidence compilation; the identified portrait has its own license.",
   "url": "https://www.banhalmiphotography.com/media-usage.json",
   "dateModified": "2026-07-12T12:00:00+02:00",
   "about": {
-    "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026"
+    "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026",
+    "@type": "ImageObject",
+    "sameAs": "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg",
+    "copyrightHolder": {
+      "@id": "https://www.banhalmi.art/#about"
+    },
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg",
+    "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. Licensed under CC BY-SA 4.0."
   },
   "license": "https://www.banhalmiphotography.com/terms-conditions/",
   "isBasedOn": [
@@ -33,7 +41,7 @@
       "image": {
         "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026"
       },
-      "creditText": "Primary project source documenting creation context, exact location and date, protected original photography with permission required, and the later public history of the portrait.",
+      "creditText": "Primary project source documenting creation context, exact location and date, and the later public history of the portrait. The exact Commons portrait has a separate CC BY-SA 4.0 license.",
       "usageCategory": "projectSource",
       "creditLevel": "primary-source"
     },
@@ -202,7 +210,7 @@
       "image": {
         "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026"
       },
-      "creditText": "Visible credit names Norbert Bánhalmi, all-rights-reserved; prior written permission required, via Wikimedia Commons, and states the image is unaltered.",
+      "creditText": "The live publisher caption credits Norbert Bánhalmi and specifies CC BY-SA 4.0 via Wikimedia Commons.",
       "usageCategory": "editorialUse",
       "creditLevel": "creator-named"
     },
@@ -223,7 +231,7 @@
       "image": {
         "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026"
       },
-      "creditText": "Archived page capture visibly credits the photograph to Norbert Banhalmi and all-rights-reserved; prior written permission required via Wikimedia Commons.",
+      "creditText": "The archived page capture credits the photograph to Norbert Banhalmi via Wikimedia Commons; the current publisher page does not display a license.",
       "usageCategory": "editorialUse",
       "creditLevel": "creator-named"
     }
