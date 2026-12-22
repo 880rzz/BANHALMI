@@ -17,6 +17,9 @@ const portraitProfiles=new Map(JSON.parse(fs.readFileSync(new URL('../data/refer
 }));
 
 const personArrow='&#8239;<svg class="reference-person-arrow" aria-hidden="true" focusable="false" width=".65em" height=".65em" viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+export function referencePersonAnchor(name,url){
+ return '<strong><a data-reference-person class="editorial-inline-link" href="'+escape(url)+'" rel="noopener noreferrer" target="_blank">'+escape(name.replaceAll(' ',' '))+personArrow+'</a></strong>';
+}
 const nameRegExp=s=>s.replace(/[.*+?^\$\{\}()|[\]\\]/g,'\\$&');
 function visiblePeople(fragment,scope,i,seen){
  const map=new Map();
