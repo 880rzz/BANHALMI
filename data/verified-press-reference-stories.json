@@ -306,5 +306,32 @@
         "Orbán Anita a 2026. május 21-i bécsi látogatáson"
       ]
     }
+  },
+  {
+    "url": "https://www.origo.hu/tafelspicc/2017/03/gasztrofoto-palyazat-the-famous-grouse",
+    "publisher": "ORIGO / Táfelspicc",
+    "titles": [
+      "Gourmet Pillanatok food photography contest",
+      "Food-Fotowettbewerb Gourmet Pillanatok",
+      "Gourmet Pillanatok gasztrofotó-pályázat"
+    ],
+    "story": [
+      "The challenge was to tell the story of a whisky-inspired dish in a single photograph. Photographer Norbert Bánhalmi and Malackaraj food blogger Anna Péter drew up the shortlist; the public voted on the finalists.",
+      "Die Aufgabe: Ein von Whisky inspiriertes Gericht in einem einzigen Foto erzählen. Der Fotograf Norbert Bánhalmi und die Foodbloggerin Anna Péter von Malackaraj trafen die Vorauswahl; über die Finalistinnen und Finalisten stimmte das Publikum ab.",
+      "Egy whisky ihlette fogás történetét kellett elmesélni egyetlen képpel. Bánhalmi Norbert fotográfus és Péter Anna, a Malackaraj gasztrobloggere válogatta ki a döntős képeket; a helyezésekről a közönség szavazott."
+    ],
+    "photo": {
+      "path": "/assets/img/events/reference-covers/origo-gasztrofoto-2017.webp",
+      "source": "https://cdn.origo.hu/2026/11/xWCV4FN8aZrIORgCs-hHIR_1xX11NLNHP-E1otdv4nk/fit/1200/801/no/1/czM6Ly9jbXMtcHJvZC1vcmlnby9pbWFnZXMvMjAxNy8wMy8zMS8wNjM3N2E1MTYxZWU5OWY1YmRmM2RkNjY0YzZhYjk1ZWMxMTQ5MGQ5YmEwYTUyOTI5ODEwZTMxZDBhZGZiMjVi.webp",
+      "width": 1200,
+      "height": 800,
+      "scope": "embedded",
+      "alts": [
+        "A plated dish and whisky bottle on a set table in the Origo article",
+        "Ein serviertes Gericht und eine Whiskyflasche auf einem gedeckten Tisch im Origo-Beitrag",
+        "Tálalt fogás és egy üveg whisky a terített asztalon az Origo cikkében"
+      ],
+      "creditText": "Bánhalmi Norbert / BANHALMI Photography"
+    }
   }
 ]

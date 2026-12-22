@@ -299,6 +299,7 @@ const pressPhotoHosts=new Map([
  ['kisalfold.hu','cdn.kisalfold.hu'],['kiskegyed.hu','image.kiskegyed.hu'],
  ['turizmusonline.hu','turizmusonline.hu'],['turizmus.com','turizmus.com'],['tenger.media','m.blog.hu']
 ]);
+const origoFoodReference="https://www.origo.hu/tafelspicc/2017/03/gasztrofoto-palyazat-the-famous-grouse";
 const reviewByUrl=new Map(), reviewSources=new Set(), reviewPhotos=new Set();
 for(const row of read('data/verified-press-reference-stories.json')){
  const url=normalize(row.url), photo=row.photo;
@@ -311,6 +312,9 @@ for(const row of read('data/verified-press-reference-stories.json')){
   ['https://mandiner.hu/belfold/2024/10/azt-akartam-hogy-ez-vilagga-menjen-harom-hos-new-york-kornyekerol', ['https://mandiner.hu/kepek/4f/4fd8fb2b84584286825e81a3aeccd5f7.jpg','/assets/img/events/reference-covers/legacy-lovas.webp']],
  ]).get(url);
  const exactIssueCover=photo?.scope==='issue-cover'&&url==='https://epa.oszk.hu/02900/02964/00054/pdf/EPA02964_gramofon_2024_02.pdf'&&source==='https://epa.oszk.hu/02900/02964/00054/pdf/EPA02964_gramofon_2024_02.pdf#page=1'&&photo.path==='/assets/img/events/reference-covers/legacy-gramofon-zadory.webp';
+ const exactOrigoFood=photo?.scope==='embedded'&&url===origoFoodReference&&
+  source==="https://cdn.origo.hu/2026/11/xWCV4FN8aZrIORgCs-hHIR_1xX11NLNHP-E1otdv4nk/fit/1200/801/no/1/czM6Ly9jbXMtcHJvZC1vcmlnby9pbWFnZXMvMjAxNy8wMy8zMS8wNjM3N2E1MTYxZWU5OWY1YmRmM2RkNjY0YzZhYjk1ZWMxMTQ5MGQ5YmEwYTUyOTI5ODEwZTMxZDBhZGZiMjVi.webp"&&
+  photo.path==="/assets/img/events/reference-covers/origo-gasztrofoto-2017.webp";
  const exactLegacyPress=photo?.scope==='embedded'&&source===verifiedLegacyPress?.[0]&&photo.path===verifiedLegacyPress[1];
  const exactPress=source&&['lead','embedded'].includes(photo.scope)&&
   new URL(source).hostname===pressPhotoHosts.get(host)&&
@@ -333,7 +337,7 @@ for(const row of read('data/verified-press-reference-stories.json')){
   photo.publishedImage==='https://rolunk.at/wp-content/uploads/2026/06/Peter-Magyar-portrait-2026-768x1024.jpg'&&
   photo.path==='/assets/img/events/reference-covers/peter-magyar-commons-reference.webp';
  if(!matching||matching.url!==row.url||reviewByUrl.has(url)||
-    !(exactPress||exactAlbum||exactCommons||exactLegacyPress||exactIssueCover||exactAnitaReuse)||reviewSources.has(source)||reviewPhotos.has(photo.path)||
+    !(exactPress||exactAlbum||exactCommons||exactLegacyPress||exactIssueCover||exactAnitaReuse||exactOrigoFood)||reviewSources.has(source)||reviewPhotos.has(photo.path)||
     !fs.existsSync(photo.path.slice(1))||!Number.isInteger(photo.width)||!Number.isInteger(photo.height)||
     photo.width<200||photo.height<200||photo.creditText!=='Bánhalmi Norbert / BANHALMI Photography'||
     (photo.publishedCredit&&(!exactLegacyPress||photo.path!=='/assets/img/events/reference-covers/legacy-recski.webp'||photo.publishedCredit!=='Bánhalmi Norbert, Svung'))||
@@ -683,7 +687,7 @@ function renderStory(r,i){
   })[photo.scope][i]+(photo.scope==='album'?'':review.label||review.publisher);
   const links=photo.captureDate?' · '+escape(['Photographed','Aufgenommen','Készült'][i])+': <time datetime="'+photo.captureDate+'">'+escape(localeDate(photo.captureDate,languages[i]))+'</time> · '+externalMedia(photo.source,['Original published photo','Veröffentlichtes Originalfoto','Eredeti megjelent fotó'][i])+' · <a href="'+escape(photo.license)+'" rel="license">CC BY-SA 4.0</a> · '+escape(['Converted to WebP, uncropped','In WebP konvertiert, unbeschnitten','WebP-formátum, vágás nélkül'][i]):photo.scope==='commons'?' · <a href="'+escape(photo.source)+'" rel="noopener noreferrer" target="_blank">Wikimedia Commons</a> · <a href="'+escape(photo.license)+'" rel="license">CC BY-SA 4.0</a> · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):
    photo.scope==='album'?' · <a href="'+escape(photo.source)+'" rel="noopener noreferrer" target="_blank">Flickr</a>':'';
-  return '<figure class="event-reference-story-figure" data-verified-press-photo><img src="'+escape(photo.path)+'" width="'+photo.width+'" height="'+photo.height+'" loading="lazy" decoding="async" alt="'+escape(photo.alts[i])+'"><figcaption>'+escape(caption)+' · '+escape(photo.publishedCredit||photo.creditText)+links+'</figcaption></figure><p class="event-reference-story">'+emphasizeReference(review.story[i],r,i)+'</p>';
+  return '<figure class="event-reference-story-figure" data-verified-press-photo><img src="'+escape(photo.path)+'" width="'+photo.width+'" height="'+photo.height+'" loading="lazy" decoding="async" alt="'+escape(photo.alts[i])+'"><figcaption>'+escape(caption)+(r.url===origoFoodReference?'':' · '+escape(photo.publishedCredit||photo.creditText))+links+'</figcaption></figure><p class="event-reference-story">'+emphasizeReference(review.story[i],r,i)+'</p>';
  }
  const story=storyByUrl.get(identity(r.url));
  if(!story)return '';
@@ -1222,6 +1226,7 @@ function recordModel(r,i){
   key==='flickr-album:72177720337226963'?['Embassy of Hungary in Vienna','Ungarische Botschaft in Wien','Magyarország bécsi nagykövetsége'][i]:'');
  const description=[venue,types[reviewByUrl.get(r.url)?.photo.scope==='embedded'?'press':r.kind][i]].filter(Boolean).join(' · ');
  const dateLabel=r.date?escape(r.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>'+(r.primaryPublicationDate?' · '+escape(l.publicDate)+': <time datetime="'+r.primaryPublicationDate+'">'+escape(localeDate(r.primaryPublicationDate,languages[i]))+'</time>':''):'';
+ const photoCredit=r.credit||(r.url===origoFoodReference?reviewByUrl.get(r.url)?.photo.creditText:null);
  const archiveOwner=archiveCases.get(identity(r.url));
  const printed=timelineGroups.get(r.url);
  const galleryCaption=printed?.archiveLabels?.[0]?.[i]||archiveOwner?.primaryLabels?.[i]||(curatedAlb.has(identity(r.url))?l.gallery:l.link);
@@ -1246,7 +1251,7 @@ function recordModel(r,i){
    isEmpower?['EmpowerUs 2026/27 season opening','Auftakt der EmpowerUs-Saison 2026/27','Az EmpowerUs 2026/27-es évadnyitója'][i]:
    selectedByUrl.get(r.url)?.titles[i]||reviewByUrl.get(r.url)?.titles[i]||story?.title||r.title),label:referenceSourceLabel[i],
   meta:[(description||dateLabel)?'<p class="event-reference-meta">'+dateLabel+(description&&dateLabel?' · ':'')+escape(description)+'</p>':'',
-   r.credit?'<p class="event-reference-credit">'+escape(c.photo)+': '+escape(r.credit)+'</p>':''],
+   photoCredit?'<p class="event-reference-credit">'+escape(c.photo)+': '+escape(photoCredit)+'</p>':''],
   summary:lead+renderConsolidatedPeople(r,i),publication:referencePublicationLine(r.publisher,languagePrimary||r.url,i),primary:[originalSource,contextLinks],sources:renderSheArt(r,i)};
 }
 for(const [i,path] of paths.entries()){
