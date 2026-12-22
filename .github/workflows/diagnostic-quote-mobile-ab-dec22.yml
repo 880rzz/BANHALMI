@@ -1,0 +1,57 @@
+name: German quote mobile exact comparison (no deployment)
+on:
+  push:
+    branches: [diagnostic/quote-mobile-ab-dec22]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 8
+          persist-credentials: false
+      - name: Compare exact snapshots on one runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/quote-ab"
+          mkdir -p "$ROOT"
+          npm install --prefix "$ROOT/lh" --no-audit --no-fund @lhci/cli@0.15.1
+          export CHROME_PATH="$(command -v google-chrome)"
+          "$CHROME_PATH" --version
+          uname -m
+          grep -m1 'model name' /proc/cpuinfo
+          for pairing in baseline:b52957d64b14ef7c2cd0644af36a41ea42285ae1 candidate:aabfdfcd9463c4224a24d2a7f67a0de6990cec51; do
+            label="${pairing%%:*}"; sha="${pairing#*:}"
+            mkdir "$ROOT/$label"
+            git archive "$sha" | tar -xf - -C "$ROOT/$label"
+          done
+          i=0
+          for label in baseline candidate candidate baseline baseline candidate; do
+            i=$((i+1))
+            source_dir="$ROOT/$label"
+            out="$ROOT/run-$i-$label"
+            mkdir "$out"
+            cat >"$out/config.cjs" <<EOF
+          const c=require('$source_dir/lighthouserc.mobile.cjs');
+          c.ci.collect.startServerCommand='node $source_dir/tools/perf-static-server.mjs $source_dir 4175';
+          c.ci.collect.url=['http://127.0.0.1:4175/de-at/anfrage/'];
+          c.ci.collect.numberOfRuns=1;
+          module.exports=c;
+          EOF
+            cd "$out"
+            "$ROOT/lh/node_modules/.bin/lhci" collect --config=config.cjs
+            node - "$label" <<'JS'
+          const fs=require('node:fs');
+          const file=fs.readdirSync('.lighthouseci').find(f=>/^lhr-.*\.json$/.test(f));
+          if(!file) throw new Error('Missing Lighthouse report');
+          const d=JSON.parse(fs.readFileSync('.lighthouseci/'+file));const a=d.audits;
+          const values=Object.fromEntries(['first-contentful-paint','largest-contentful-paint','speed-index','total-blocking-time','cumulative-layout-shift'].map(k=>[k,a[k].numericValue]));
+          const phases=(a['lcp-phases-insight']?.details?.items?.[0]?.items||[]).map(x=>[x.phase||x.label,x.timing??x.duration??null]);
+          const resources=(a['render-blocking-insight']?.details?.items||[]).filter(x=>x.url?.startsWith('http://127.0.0.1:4175/')).map(x=>[new URL(x.url).pathname,x.totalBytes,x.wastedMs]);
+          console.log('QUOTE_AB',JSON.stringify({label:process.argv[2],perf:d.categories.performance.score,version:d.lighthouseVersion,values,phases,resources}));
+          JS
+          done
