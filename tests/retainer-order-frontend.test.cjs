@@ -76,7 +76,8 @@ test('old client portal links lead to e-mail, with no public portal entry', {tim
         assert.match(await panel.evaluate(el=>getComputedStyle(el).backgroundImage),/linear-gradient|url\(/);
         if (width === 390 || width === 1024 || width === 1440) {
           const cards = page.locator('#services .cards > a.card');
-          assert.equal(await cards.count(),4,lang+' service entry count');
+          assert.equal(await cards.count(),3,lang+' current service entry count');
+          assert.equal(await cards.filter({hasText:/Artists & Performers|Művészek és előadók|Kunstschaffende & Performer/}).count(),0,lang+' retirement must not reintroduce a fourth card');
           const surface = await page.locator('#services').evaluate(el=>{
             const ink=el.querySelector(':scope > .bn-diagonal-motion-clip > .bn-diagonal-motion-ink');
             return {base:getComputedStyle(el).backgroundImage,ink:ink&&getComputedStyle(ink).backgroundImage};
@@ -198,7 +199,7 @@ test('single-column menu fits a short viewport and expanded routes scroll in eve
         '/hu/': '/hu/rendezvenyreferenciak/',
         '/de-at/': '/de-at/eventreferenzen/'
       };
-      for(const [group,count] of [['services',4],['prices',2],['work',4],['journal',4],['about',3],['contact',4]]){
+      for(const [group,count] of [['services',3],['prices',2],['work',4],['journal',4],['about',3],['contact',4]]){
         const chapter=menu.locator('[data-menu-group="'+group+'"]');
         await chapter.locator('summary').press('Enter');
         assert.equal(await menu.locator('details[open]').count(),1,home+' single open group');
