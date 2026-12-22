@@ -8957,6 +8957,14 @@ html body main .hero.service-hero.service-editorial-hero[data-event-hero] > .wra
   margin-block-start:clamp(18px,3vw,30px);
   scroll-margin-block-start:calc(var(--header-h,64px) + 1rem);
 }
+html body main [data-event-hero] .event-hero-film video[data-event-native-player]{
+  display:block;
+  inline-size:100%;
+  block-size:auto;
+  aspect-ratio:16 / 9;
+  border-radius:clamp(10px,1.3vw,18px);
+  background:#101722;
+}
 html body main [data-event-hero] .event-hero-film-copy{min-inline-size:0;}
 html body main [data-event-hero] .event-hero-film-copy h2{
   margin:0 0 .25rem;
