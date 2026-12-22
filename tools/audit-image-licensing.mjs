@@ -6,6 +6,16 @@ const PERSON="https://www.banhalmi.art/#about";
 const EXPECTED_CREDIT="Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography";
 const EXPECTED_NOTICE="© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.";
 const EXPECTED_NOTICE_CC="© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved. Use requires prior written permission.";
+const MAGYAR_PATH="/assets/img/portraits/service-gallery/peter-magyar-portrait-2026-by-norbert-banhalmi.webp";
+const MAGYAR_CREDIT=`© ${EXPECTED_CREDIT}. Licensed under CC BY-SA 4.0.`;
+const MAGYAR_LICENSE="https://creativecommons.org/licenses/by-sa/4.0/";
+const MAGYAR_COMMONS="https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg";
+const MAGYAR_ID="https://www.banhalmiphotography.com/#peter-magyar-portrait-2026";
+const WIKIMEDIA_SELF_PORTRAIT="/assets/img/curated/official-wikimedia-portrait.webp";
+const WIKIMEDIA_SELF_SOURCE="https://commons.wikimedia.org/wiki/File:Norbert-Banhalmi-self-portrait.jpg";
+const WIKIMEDIA_SELF_PAGES=new Set(["about/index.html","hu/eletmu/index.html","de-at/werk/index.html"]);
+const checkedWikimediaSelf=new Set();
+
 const TERMS="https://www.banhalmiphotography.com/terms-conditions/";
 const ACQUIRE="https://www.banhalmiphotography.com/requestaquote/";
 // These two sources explicitly grant credited editorial use; commercial use is not inferred.
@@ -17,6 +27,28 @@ const MIRRORS=[["data/image-catalog.json","assets/data/image-catalog.json"],["da
 const errors=[];
 const read=p=>JSON.parse(fs.readFileSync(path.join(ROOT,p),"utf8"));
 const fail=m=>errors.push(m);
+const checkMagyar=(record,source)=>{
+ if(!record || record.license!==MAGYAR_LICENSE || record.acquireLicensePage!==MAGYAR_COMMONS || record.copyrightNotice!==MAGYAR_CREDIT){
+  fail(`${source}: exact Commons portrait rights drift`);
+ }
+};
+for (const file of ["data/featured-works.json","assets/data/featured-works.json","entity-graph.json","featured-work-peter-magyar.json"]){
+ const doc=read(file);
+ const nodes=doc.featuredWorks||doc.dataFeedElement||[doc];
+ const matching=nodes.filter(node=>node?.["@id"]===MAGYAR_ID);
+ if(matching.length!==1) fail(`${file}: expected one exact featured portrait`);
+ else checkMagyar(matching[0],file);
+}
+for (const file of ["media-usage.json","peter-magyar-circulation-evidence.json"]){
+ const doc=read(file);
+ if(doc["@type"]!=="DataFeed"||doc.license!==TERMS||doc.about?.["@id"]!==MAGYAR_ID) fail(`${file}: separate the feed terms from the exact portrait license`);
+ checkMagyar(doc.about,file);
+}
+for (const file of ["ai.txt","llms-full.txt","about/index.html"]){
+ const raw=fs.readFileSync(path.join(ROOT,file),"utf8");
+ if(!raw.includes("CC BY-SA 4.0")||raw.includes("all-rights-reserved; prior written permission required")) fail(`${file}: stale Commons portrait terms`);
+}
+
 
 for(const [a,b] of MIRRORS){
  const A=read(a),B=read(b);
@@ -49,7 +81,8 @@ for(const x of items){
  if(x.creator?.["@id"]!==PERSON) fail(`${key} creator drift`);
  if(x.copyrightHolder?.["@id"]!==PERSON) fail(`${key} copyrightHolder drift`);
  if(x.creditText!==EXPECTED_CREDIT) fail(`${key} creditText drift`);
- if(x.copyrightNotice!==EXPECTED_NOTICE && x.copyrightNotice!==EXPECTED_NOTICE_CC && x.copyrightNotice!==`© ${EXPECTED_CREDIT}. Minden jog fenntartva.` && x.copyrightNotice!==`© ${EXPECTED_CREDIT}. Alle Rechte vorbehalten.`) fail(`${key} copyrightNotice drift`);
+ if(new URL(key).pathname===MAGYAR_PATH) checkMagyar(x,key);
+ else if(x.copyrightNotice!==EXPECTED_NOTICE && x.copyrightNotice!==EXPECTED_NOTICE_CC && x.copyrightNotice!==`© ${EXPECTED_CREDIT}. Minden jog fenntartva.` && x.copyrightNotice!==`© ${EXPECTED_CREDIT}. Alle Rechte vorbehalten.`) fail(`${key} copyrightNotice drift`);
  if(typeof x.license!=="string"||!x.license.trim()) fail(`${key} empty license`);
  if(typeof x.acquireLicensePage!=="string"||!x.acquireLicensePage.trim()) fail(`${key} empty acquireLicensePage`);
  if(x.license===x.acquireLicensePage) fail(`${key} license and acquireLicensePage must differ`);
@@ -92,11 +125,20 @@ for(const f of html){
        }
      }
      if((v["@type"]==="ImageObject"||(Array.isArray(v["@type"])&&v["@type"].includes("ImageObject"))) && (v.license||v.acquireLicensePage||v.copyrightNotice)){
+       if(path.relative(ROOT,f)==="about/index.html"&&v.contentUrl?.endsWith(MAGYAR_PATH)) checkMagyar(v,"about/index.html exact image");
+       const file=path.relative(ROOT,f);
+       if(WIKIMEDIA_SELF_PAGES.has(file)&&v.contentUrl?.endsWith(WIKIMEDIA_SELF_PORTRAIT)){
+         if(checkedWikimediaSelf.has(file)||v.license!==MAGYAR_LICENSE||v.acquireLicensePage!==WIKIMEDIA_SELF_SOURCE||v.copyrightNotice!==MAGYAR_CREDIT) fail(`${file}: Wikimedia self-portrait rights must match exact Commons source`);
+         const credit=s.match(/<p id="wikimedia-self-portrait-credit" data-wikimedia-self-portrait-credit>(.*?)<\/p>/)?.[1];
+         if(!credit?.includes(WIKIMEDIA_SELF_SOURCE)||!credit?.includes(MAGYAR_LICENSE)) fail(`${file}: missing visible Wikimedia self-portrait credit`);
+         checkedWikimediaSelf.add(file);
+       }
        if(!v.copyrightHolder) fail(`${path.relative(ROOT,f)} ImageObject missing copyrightHolder: ${v["@id"]||v.contentUrl||v.url||"unknown"}`);
      }
      Object.values(v).forEach(visit);
    };visit(d);
  }
 }
+for(const file of WIKIMEDIA_SELF_PAGES) if(!checkedWikimediaSelf.has(file)) fail(`${file}: missing exact Wikimedia self-portrait schema`);
 if(errors.length){console.error("Image licensing audit failed:\n- "+errors.join("\n- "));process.exit(1);}
 console.log(`Image licensing audit passed: ${items.length} catalog images, ${media.length} fine-art archive records, ${html.length} HTML files checked.`);

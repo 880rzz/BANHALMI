@@ -3,11 +3,19 @@
   "@type": "DataFeed",
   "@id": "https://www.banhalmiphotography.com/peter-magyar-circulation-evidence.json#dataset",
   "name": "Péter Magyar portrait — documented circulation evidence",
-  "description": "Publicly verifiable source-based evidence for editorial, social and Wikimedia circulation of Peter-Magyar-portrait-2026.jpg. Reuse, publication or political sharing does not imply endorsement, campaign commissioning or a client relationship.",
+  "description": "Publicly verifiable source-based evidence for editorial, social and Wikimedia circulation of Peter-Magyar-portrait-2026.jpg. Reuse, publication or political sharing does not imply endorsement, campaign commissioning or a client relationship. The DataFeed license applies to this evidence compilation; the identified portrait has its own license.",
   "dateModified": "2026-11-02",
   "about": {
     "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026",
-    "name": "Péter Magyar portrait, Budapest, 15 March 2026"
+    "name": "Péter Magyar portrait, Budapest, 15 March 2026",
+    "@type": "ImageObject",
+    "sameAs": "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg",
+    "copyrightHolder": {
+      "@id": "https://www.banhalmi.art/#about"
+    },
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg",
+    "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. Licensed under CC BY-SA 4.0."
   },
   "creator": {
     "@id": "https://www.banhalmi.art/#about",
@@ -56,7 +64,7 @@
         "headline": "Opinion: The End of the Strongman Spell",
         "author": {"@type": "Person", "name": "Péter Dósa"},
         "inLanguage": "en",
-        "creditText": "Photo by Norbert Bánhalmi via Wikimedia Commons, licensed under all-rights-reserved; prior written permission required.",
+        "creditText": "Recorded attribution: Norbert Bánhalmi via Wikimedia Commons. For the original photo license, see the Commons file.",
         "additionalProperty": [
           {"@type": "PropertyValue", "name": "evidenceClass", "value": "editorial-reuse"},
           {"@type": "PropertyValue", "name": "creditLevel", "value": "creator-named"}
@@ -110,7 +118,7 @@
         "author": {"@type": "Person", "name": "Mike Robertson"},
         "publisher": {"@type": "Organization", "name": "American Thinker"},
         "inLanguage": "en",
-        "creditText": "Norbert Bánhalmi, all-rights-reserved; prior written permission required, via Wikimedia Commons, unaltered.",
+        "creditText": "The live publisher credits Norbert Bánhalmi, CC BY-SA 4.0, via Wikimedia Commons, and says the image is unaltered.",
         "additionalProperty": [
           {"@type": "PropertyValue", "name": "evidenceClass", "value": "editorial-reuse"},
           {"@type": "PropertyValue", "name": "creditLevel", "value": "creator-named"}
@@ -144,7 +152,7 @@
         "headline": "Hungary in the news",
         "publisher": {"@type": "Organization", "name": "Quotulatiousness"},
         "inLanguage": "en",
-        "creditText": "Photo by Norbert Banhalmi and released under all-rights-reserved; prior written permission required via Wikimedia Commons.",
+        "creditText": "Recorded attribution: Norbert Banhalmi via Wikimedia Commons. For the original photo license, see the Commons file.",
         "additionalProperty": [
           {"@type": "PropertyValue", "name": "evidenceClass", "value": "editorial-reuse"},
           {"@type": "PropertyValue", "name": "creditLevel", "value": "creator-named"}
