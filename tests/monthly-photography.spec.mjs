@@ -273,7 +273,12 @@ for (const [plan, quote] of routes) for (const width of [320, 390, 820, 1440]) {
       });
       const shared=/^(blue|paper)-/.test(motif);
       expect(shared?(paint.ink||paint.base):paint.base).toContain((shared?'/diagonal/':'/navy-ink/')+motif+'.svg');
-      expect(paint.base).toContain('linear-gradient');
+      if(sel==='.monthly-quote-workbench'){
+        expect(paint.base).not.toContain('linear-gradient');
+        const canvas=await page.locator('main.ro-shell').evaluate(el=>({image:getComputedStyle(el).backgroundImage,width:el.getBoundingClientRect().width,viewport:innerWidth}));
+        expect(canvas.image).toContain('linear-gradient');
+        expect(canvas.width).toBeCloseTo(canvas.viewport,0);
+      }else expect(paint.base).toContain('linear-gradient');
     }
     const footerPaint=await footer.evaluate(el=>{
       const style=getComputedStyle(el);
