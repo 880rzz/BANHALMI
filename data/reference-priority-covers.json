@@ -627,16 +627,36 @@
     ]
   },
   {
-    "url": "https://www.tripont.hu/rgb-fotozas-az-uj-trend--b1051.html",
-    "path": "/assets/img/events/reference-covers/tripont-rgb-outdoor-portrait.webp",
-    "width": 1200,
-    "height": 800,
-    "photoSource": "https://www.tripont.hu/images/blog/gizmologia/_2021/12december/banhalmi3.jpg",
-    "credit": "Bánhalmi Norbert",
+    "url": "https://www.origo.hu/sport/sport-egyeni/2023/05/lovassport-gonczi-rebeka-kincsem-park-cantel-racing",
+    "path": "/assets/img/events/reference-covers/origo-gonczi-rebeka-desktop-screenshot.webp",
+    "width": 675,
+    "height": 536,
     "alt": [
-      "Anita Varga-Szömös in a winter coat, lit with magenta and blue RGB light outdoors in Budapest",
-      "Anita Varga-Szömös im Wintermantel, draußen in Budapest mit magentafarbenem und blauem RGB-Licht beleuchtet",
-      "Varga-Szömös Anita kabátban, magenta és kék RGB-fénnyel megvilágítva egy budapesti szabadtéri portrén"
+      "Desktop screenshot of the Origo article showing Rebeka Gönczi on horseback and Norbert Bánhalmi’s photo credit",
+      "Desktop-Screenshot des Origo-Beitrags mit Rebeka Gönczi zu Pferd und dem Fotocredit für Norbert Bánhalmi",
+      "Az Origo cikkének asztali képernyőképe Gönczi Rebeka lovas portréjával és Bánhalmi Norbert fotókreditjével"
+    ]
+  },
+  {
+    "url": "https://she.life.hu/nofilter/2017/03/banhalmi-norbert-profi-fotos-interju-modell-belso-szepseg-szepnek-latni-magad",
+    "path": "/assets/img/events/reference-covers/she-banhalmi-interview-desktop-screenshot.webp",
+    "width": 747,
+    "height": 512,
+    "alt": [
+      "Desktop screenshot of the SHE interview showing the outdoor portrait and its Norbert Bánhalmi photo credit",
+      "Desktop-Screenshot des SHE-Interviews mit dem Außenporträt und dem Fotocredit für Norbert Bánhalmi",
+      "A SHE-interjú asztali képernyőképe a szabadtéri portréval és Bánhalmi Norbert fotókreditjével"
+    ]
+  },
+  {
+    "url": "https://www.tripont.hu/rgb-fotozas-az-uj-trend--b1051.html",
+    "path": "/assets/img/events/reference-covers/tripont-rgb-desktop-screenshot.webp",
+    "width": 760,
+    "height": 507,
+    "alt": [
+      "Desktop screenshot of the Tripont RGB lighting article with its title and outdoor portrait",
+      "Desktop-Screenshot des Tripont-Beitrags über RGB-Licht mit Artikeltitel und Außenporträt",
+      "A Tripont RGB-világításról szóló cikkének asztali képernyőképe a címmel és a szabadtéri portréval"
     ]
   }
 ]

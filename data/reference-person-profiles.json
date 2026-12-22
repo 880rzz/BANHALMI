@@ -192,8 +192,12 @@
       "published-hungarian-school-centenary",
       "reference-album-72177720333284169",
       "featured-st-stephens-ball",
-      "https://www.becsinaplo.at/post/advent-a-belvederenel-csaszarvarosi-karacsony-a-k-k-weihnachtsmarkton"
-    ]
+      "https://www.becsinaplo.at/post/advent-a-belvederenel-csaszarvarosi-karacsony-a-k-k-weihnachtsmarkton",
+      "rolunk.at/aktualis/a-feladatom-egy-folyoso-kialakitasa-a-ket-orszag-kozott"
+    ],
+    "projectUrls": {
+      "rolunk.at/aktualis/a-feladatom-egy-folyoso-kialakitasa-a-ket-orszag-kozott": "https://wien.mfa.gov.hu/hu/munkatarsak"
+    }
   },
   {
     "name": "Gerhard Baumgartner",
@@ -426,7 +430,12 @@
       "om-system-day-2026-the-one-shot",
       "budapest-fotosviadal-jury-2020",
       "budapest-fotosviadal-jury-2025",
-      "budapest-fotosviadal-jury-2026"
+      "budapest-fotosviadal-jury-2026",
+      "published-golin-ketchum-christmas-2026",
+      "she.life.hu/nofilter/2017/03/banhalmi-norbert-profi-fotos-interju-modell-belso-szepseg-szepnek-latni-magad",
+      "zarido.hu/muvesz-az-uzlet-mogott-3-resz-a-nagykovet",
+      "kiskegyed.hu/kepernyo/sulyos-baleset-vilaghiru-magyar-fotomuvesz/1dl719d",
+      "youtube:RZQba2sYtW8"
     ]
   },
   {
@@ -750,7 +759,12 @@
     ],
     "url": "https://hu.linkedin.com/in/vikospeier",
     "projects": [
-      "kreativ.hu/cikk/young-lions-speier-viktoria-czebe-adel"
+      "kreativ.hu/cikk/young-lions-speier-viktoria-czebe-adel",
+      "published-golin-ketchum-christmas-2026",
+      "linkedin:7454039068788629504",
+      "linkedin:7420771927390269440",
+      "linkedin:7490857990481395712",
+      "mokapodcast.libsyn.com/website/115-speier-vik"
     ]
   },
   {
@@ -763,7 +777,8 @@
     "projects": [
       "published-hungarian-school-centenary",
       "reference-album-72177720333284169",
-      "reference-album-72177720336292582"
+      "reference-album-72177720336292582",
+      "volksgruppen.orf.at/magyarok/stories/3214004"
     ]
   },
   {
@@ -794,7 +809,8 @@
     ],
     "url": "https://geschichte.univie.ac.at/en/persons/andrea-seidler",
     "projects": [
-      "flickr-public-72177720334376008"
+      "flickr-public-72177720334376008",
+      "becsinaplo.at/post/1956-ujra-elmeselve-egy-forradalom-a-tudomany-es-a-kultura-tukreben"
     ]
   },
   {
@@ -1049,7 +1065,8 @@
     ],
     "url": "https://www.turizmus.com/arcok/kovacs-balazs",
     "projects": [
-      "kiskegyed.hu/eletmod/becs-wiener-kaiser-wiesn/dzv9m3j"
+      "kiskegyed.hu/eletmod/becs-wiener-kaiser-wiesn/dzv9m3j",
+      "volksgruppen.orf.at/magyarok/stories/3214004"
     ]
   }
 ]

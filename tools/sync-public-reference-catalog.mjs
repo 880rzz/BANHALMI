@@ -121,6 +121,9 @@ function add(o){
  if(/publisher unresolved|aggregated Google reviews|photography reviews — Budapest/i.test(title))return null;
  if(!url||!title||!types[o.kind])return null;
  const k=identity(url);
+ // Directory and portfolio profiles remain identity evidence elsewhere, not public appearances.
+ if(k==='behance.net/norbertbanhalmi'||
+    (new URL(url).hostname==='firmen.wko.at'&&url.includes('12bd142c-5fcf-4457-9a90-47fbff162b40')))return null;
  const override=reviewedDates.find(([fragment])=>url.includes(fragment));
  const d=date(override?.[1]||o.date);
  const value={
