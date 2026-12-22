@@ -16,6 +16,12 @@ const WIKIMEDIA_SELF_SOURCE="https://commons.wikimedia.org/wiki/File:Norbert-Ban
 const WIKIMEDIA_SELF_PAGES=new Set(["about/index.html","hu/eletmu/index.html","de-at/werk/index.html"]);
 const checkedWikimediaSelf=new Set();
 
+// These specific public gallery assets have credit and terms on their
+// current pages but no independently evidenced way to acquire reuse rights.
+const SERVICE_ACQUISITION_UNKNOWN=new Set([
+ ...Array.from({length:5},(_,i)=>`/assets/img/portraits/service-gallery/cv-reference-0${i+1}.webp`),
+ ...Array.from({length:3},(_,i)=>`/assets/img/brand/gallery/brand-reference-0${i+1}.webp`)
+]);
 const TERMS="https://www.banhalmiphotography.com/terms-conditions/";
 const ACQUIRE="https://www.banhalmiphotography.com/requestaquote/";
 // These two sources explicitly grant credited editorial use; commercial use is not inferred.
@@ -120,7 +126,13 @@ for(const f of html){
        if(v.numberOfItems!==undefined&&v.numberOfItems!==v.associatedMedia.length) fail(`${path.relative(ROOT,f)} ImageGallery count mismatch: ${v.numberOfItems} != ${v.associatedMedia.length}`);
        for(const media of v.associatedMedia){
          if(media?.["@type"]!=="ImageObject") continue;
-         for(const field of ["creator","copyrightHolder","copyrightNotice","creditText","license","acquireLicensePage"]) if(!media?.[field]) fail(`${path.relative(ROOT,f)} gallery ImageObject missing ${field}: ${media.contentUrl||media.url||"unknown"}`);
+         const acquisitionUnknown=SERVICE_ACQUISITION_UNKNOWN.has(new URL(media.contentUrl||media.url||"/",TERMS).pathname);
+         const fields=["creator","copyrightHolder","copyrightNotice","creditText","license"];
+         if(acquisitionUnknown){
+           if(media.acquireLicensePage) fail(`${path.relative(ROOT,f)} must not imply unsupported reuse acquisition: ${media.contentUrl}`);
+           if(!Number.isInteger(media.width)||!Number.isInteger(media.height)||media.width<1||media.height<1) fail(`${path.relative(ROOT,f)} gallery image needs exact inherent dimensions: ${media.contentUrl}`);
+         }else fields.push("acquireLicensePage");
+         for(const field of fields) if(!media?.[field]) fail(`${path.relative(ROOT,f)} gallery ImageObject missing ${field}: ${media.contentUrl||media.url||"unknown"}`);
          if(media.copyrightHolder?.["@id"]!==PERSON) fail(`${path.relative(ROOT,f)} gallery copyrightHolder drift: ${media.contentUrl||media.url||"unknown"}`);
        }
      }

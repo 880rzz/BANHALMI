@@ -901,6 +901,50 @@ function renderConsolidatedPeople(r,i){
 }
 const projectStoryByUrl=new Map();
 const trilingual=value=>Array.isArray(value)&&value.length===languages.length&&value.every(x=>typeof x==='string'&&x.trim().length);
+// Only these five rendered covers have an exact URL match against the
+// reviewed Photography image-rights catalog. Screenshots, external
+// film thumbnails and lookalike files do not inherit these rights.
+const exactReferenceLicensedCovers=new Set([
+ '/assets/img/events/gallery/vienna-stephansdom-1956-memorial-interior.webp',
+ '/assets/img/events/gallery/vienna-indigo-denim-conversation.webp',
+ '/assets/img/events/gallery/vienna-collegium-hungaricum-remembrance-audience.webp',
+ '/assets/img/events/gallery/balaton-tekerj-a-sereggel-cyclists.webp',
+ '/assets/img/events/gallery/vienna-hungarian-delegation-greeting.webp'
+].map(path=>base+path));
+const exactReferenceCoverRights=new Map();
+const imageRightsFields=['creator','copyrightHolder','creditText','copyrightNotice','license','acquireLicensePage'];
+for(const {item} of read('data/image-catalog.json').dataFeedElement){
+ if(!exactReferenceLicensedCovers.has(item.contentUrl))continue;
+ if(exactReferenceCoverRights.has(item.contentUrl)||imageRightsFields.some(key=>!item[key]))throw Error('Incomplete or ambiguous exact image rights: '+item.contentUrl);
+ exactReferenceCoverRights.set(item.contentUrl,Object.fromEntries(imageRightsFields.map(key=>[key,item[key]])));
+}
+if(exactReferenceCoverRights.size!==exactReferenceLicensedCovers.size)throw Error('Missing reviewed reference image catalog record');
+const verifiedPublicFacts=new Map();
+for(const fact of read('data/reference-verified-public-facts.json')){
+ if(!fact.id||verifiedPublicFacts.has(fact.id)||!trilingual(fact.eventName)||!trilingual(fact.city)||!fact.venue||
+    !/^[A-Z]{2}$/.test(fact.country)||!date(fact.eventDate)||!normalize(fact.source)||
+    (fact.visibleIntro&&!trilingual(fact.visibleIntro))||
+    (fact.press&&(!fact.press.publisher||!fact.press.inLanguage||!date(fact.press.datePublished)))) throw Error('Invalid public reference fact: '+fact.id);
+ verifiedPublicFacts.set(fact.id,fact);
+}
+function attachPublicFacts(node,card,i,canonical){
+ const fact=verifiedPublicFacts.get(card.id);
+ if(!fact)return;
+ if(!card.visibleSourceURLs.some(url=>referenceLinkKey(url,canonical)===referenceLinkKey(fact.source,canonical))) throw Error('Missing matching visible event source: '+card.id);
+ const event={'@type':'Event','@id':canonical+'#'+card.id+'-event',name:fact.eventName[i],startDate:fact.eventDate,
+  location:{'@type':'Place',name:fact.venue,address:{'@type':'PostalAddress',addressLocality:fact.city[i],addressCountry:fact.country}},
+  ...(fact.organizer?{organizer:{'@type':'Organization',name:fact.organizer}}:{}),citation:fact.source};
+ if(node.about)throw Error('Verified events must not overwrite an existing topic: '+card.id);
+ node.about=event;
+ if(fact.press){
+  if(node.subjectOf)throw Error('Verified article must not overwrite an existing press relationship: '+card.id);
+  const article=fact.press;
+  node.subjectOf={'@type':'Article',url:fact.source,...(article.title?{name:article.title}:{}),
+   datePublished:article.datePublished,inLanguage:article.inLanguage,
+   publisher:{'@type':'Organization',name:article.publisher},about:{'@id':event['@id']}};
+ }
+}
+
 for(const project of read('data/reference-project-stories.json')){
  const exact=identity(project.url);
  const records=timelineItems.filter(r=>{
@@ -1094,6 +1138,9 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
  }
  item.personScope=[...(item.personScope||[]),identity(r.url),r.url,r.slug].filter(Boolean);
  if(!subordinate&&!/(?:^|\s)id="[^"]+"/.test(item.attributes||''))item.attributes=('id="'+referenceRecordAnchor(identity(r.url))+'" '+(item.attributes||'')).trim();
+ const exactCardId=item.attributes?.match(/(?:^|\s)id="([^"]+)"/)?.[1];
+ const knownIntro=verifiedPublicFacts.get(exactCardId)?.visibleIntro?.[i];
+ if(!subordinate&&knownIntro&&!item.summary&&!item.details)item.summary='<p class="event-reference-story">'+escape(knownIntro)+'</p>';
  if(!subordinate)appendAmchamPeople(item,i);
  return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'>'+renderReferenceCard({...item,subordinate,onNarrative})+'</li>';
 }
@@ -1403,6 +1450,11 @@ for(const [i,path] of paths.entries()){
    if(!parent)throw Error('Missing reference chronology item '+id);
    const itemListElement=cards.map((card,k)=>{
      const node=card.schema||richCards.get(card.id);
+     if(!card.schema&&card.mentions.length){
+       const previous=[node.mentions||[]].flat();
+       const existing=new Set(previous.map(person=>JSON.stringify([person.name,person.subjectOf?.url])));
+       node.mentions=[...previous,...card.mentions.filter(person=>!existing.has(JSON.stringify([person.name,person.subjectOf.url])))];
+     }
      const ownAlbum=firstPartyAlbumByAnchor.get(card.id);
      if(ownAlbum){
        // A licensed gallery photograph and a text-only screenshot are different assets.
@@ -1431,6 +1483,9 @@ for(const [i,path] of paths.entries()){
        if(asset&&(asset.origin!==base||!asset.pathname.startsWith('/assets/img/')||!fs.existsSync(asset.pathname.slice(1))))throw Error('Nonlocal reference hero visual');
        renderedHero.push({name:card.name,id:card.id,asset:asset?.pathname,width:cover?.width,height:cover?.height,date:timeline[k].date});
      }
+     const imageRights=exactReferenceCoverRights.get(node.image?.contentUrl);
+     if(imageRights)node.image={...node.image,...imageRights};
+     attachPublicFacts(node,card,i,canonical);
      if(card.schema)entryNodes.push(card.schema);
      const url=canonical+'#'+card.id;
      return {'@type':'ListItem',position:k+1,name:card.name,url,item:{'@id':url}};

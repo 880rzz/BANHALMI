@@ -4,10 +4,19 @@
 const text=s=>s.replace(/&(?:amp|lt|gt|quot|apos|#39);/g,x=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'",'&#39;':"'"})[x]).replace(/\s+/g,' ').trim();
 const attr=(s,k)=>s.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"'))?.[1];
 const token=/<(\/?)([a-z][\w:-]*)([^<>]*)>|([^<]+)/gi;
+// A public interview or profile is a subject-of page, not proof of
+// identity equivalence, an event role, or attendance.
+const personLink=href=>{
+ try{
+  const url=new URL(href.replaceAll('&amp;','&'));
+  return url.protocol==='https:'&&!url.username&&!url.password?url.href:null;
+ }catch{return null;}
+};
+const personName=parts=>text(parts.join('').replace(/&(?:#8239|#x202f|#160|#xa0|nbsp);/gi,' ')).normalize('NFC');
 const voidElements=new Set(['img','br','hr','input','source','meta','link','wbr','col','embed','area','track','param']);
 export function referenceElement(html,canonical,language,{referenceLinkKey,ignoreIds=new Set(),firstPartyAlbumKeys=new Set()}){
  const slots={title:[],summary:[],details:[]};
- const stack=[], links=new Map(), firstPartyAlbums=new Map();
+ const stack=[], links=new Map(), firstPartyAlbums=new Map(), mentions=new Map();
  let id,image,done=false,inArticle=0;
  for(const [,slash,tag,attributes,raw] of html.matchAll(token)){
   if(done)break;
@@ -15,12 +24,18 @@ export function referenceElement(html,canonical,language,{referenceLinkKey,ignor
    if(inArticle===1){
     const stackSlot=stack.findLast(x=>x.slot)?.slot;
     if(stackSlot in slots)slots[stackSlot].push(raw);
+    const link=stack.findLast(x=>x.person)?.person;
+    if(link&&!stack.some(x=>x.hidden))link.parts.push(raw);
    }
    continue;
   }
   if(slash){
    while(stack.length){
     const el=stack.pop();
+    if(el.person){
+     const name=personName(el.person.parts),url=el.person.url;
+     if(name)mentions.set(JSON.stringify([name,url]),{'@type':'Person',name,subjectOf:{'@type':'WebPage',url}});
+    }
     if(el.tag==='article'&&el.reference){
      inArticle--;
      if(inArticle===0)done=true;
@@ -48,18 +63,23 @@ export function referenceElement(html,canonical,language,{referenceLinkKey,ignor
     else if(key&&!links.has(key))links.set(key,href);
    }
   }
-  if(!voidElements.has(tag))stack.push({tag,slot,reference});
+  const markedPerson=inArticle===1&&tag==='a'&&/(?:^|\s)data-reference-person(?:[=\s]|$)/.test(attributes);
+  const person=markedPerson&&personLink(attr(attributes,'href')||'');
+  const hidden=attr(attributes,'aria-hidden')==='true'||/(?:^|\s)hidden(?:[=\s]|$)/.test(attributes);
+  if(!voidElements.has(tag))stack.push({tag,slot,reference,hidden,...(person?{person:{url:person,parts:[]}}:{})});
  }
  const name=text(slots.title.join(''));
  if(!id||!name)throw Error('Missing identifiable rendered reference card');
  const albums=[...firstPartyAlbums.values()];
- if(ignoreIds.has(id))return {id,name,albums};
+ const mentioned=[...mentions.values()];
+ const visibleSourceURLs=[...links.values(),...albums];
+ if(ignoreIds.has(id))return {id,name,albums,mentions:mentioned,visibleSourceURLs};
  // Detailed narrative stays in the server HTML rather than being repeated
  // at full length in JSON-LD. Use the same opening, and keep source identity
  // on the card's canonical URL; only the first three citations are projected.
  const narrative=text([text(slots.summary.join('')),text(slots.details.join(' '))].filter(Boolean).join(' '));
  const description=narrative.length<=220?narrative:narrative.slice(0,221).replace(/\s+\S*$/,'')+'…';
  const url=canonical+'#'+id;
- return {id,name,albums,schema:{'@type':'WebPageElement','@id':url,url,inLanguage:language,name,
-  isPartOf:{'@id':canonical+'#webpage'},...(description?{description}:{}),...(image?{image}:{}),...(links.size?{citation:[...links.values()].slice(0,3)}:{})}};
+ return {id,name,albums,visibleSourceURLs,schema:{'@type':'WebPageElement','@id':url,url,inLanguage:language,name,
+  isPartOf:{'@id':canonical+'#webpage'},...(description?{description}:{}),...(image?{image}:{}),...(mentioned.length?{mentions:mentioned}:{}),...(links.size?{citation:[...links.values()].slice(0,3)}:{})}};
 }

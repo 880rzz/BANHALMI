@@ -1,0 +1,66 @@
+[
+  {
+    "id": "reference-entry-dbc31cd8ce85b38c8421",
+    "eventName": ["AmCham EmpowerUs 2026/27 season opening", "Auftakt von AmCham EmpowerUs 2026/27", "Az AmCham EmpowerUs 2026/27-es évadnyitója"],
+    "eventDate": "2026-09-30",
+    "venue": "Webster Vienna Private University",
+    "city": ["Vienna", "Wien", "Bécs"],
+    "country": "AT",
+    "organizer": "AmCham Austria",
+    "source": "https://www.report.at/markt/amerikanische-handelskammer-start-von-talente-programm",
+    "press": {
+      "title": "Amerikanische Handelskammer: Start von Talente-Programm",
+      "publisher": "REPORT",
+      "datePublished": "2026-10-05",
+      "inLanguage": "de"
+    }
+  },
+  {
+    "id": "published-vienna-1956-wreath-laying",
+    "eventName": ["1956 remembrance: wreath-laying in Vienna", "Gedenken an 1956: Kranzniederlegung in Wien", "1956-os megemlékezés: koszorúzás Bécsben"],
+    "eventDate": "2026-11-09",
+    "venue": "Weghuberpark",
+    "city": ["Vienna", "Wien", "Bécs"],
+    "country": "AT",
+    "source": "https://www.wien.gv.at/en/politics/international-activities-historical-ties-vienna-budapest"
+  },
+  {
+    "id": "reference-entry-8e6620da7b98c27a0d41",
+    "eventName": ["Opening of NEU. SACHLICH. at the Leopold Museum", "Eröffnung von NEU. SACHLICH. im Leopold Museum", "A NEU. SACHLICH. megnyitója a Leopold Museumban"],
+    "eventDate": "2026-11-13",
+    "venue": "Leopold Museum",
+    "city": ["Vienna", "Wien", "Bécs"],
+    "country": "AT",
+    "source": "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026",
+    "visibleIntro": [
+      "The exhibition opened at Vienna’s Leopold Museum on 13 November 2026. It examines photography of the 1920s and 1930s.",
+      "Die Ausstellung wurde am 13. November 2026 im Wiener Leopold Museum eröffnet. Sie widmet sich der Fotografie der 1920er- und 1930er-Jahre.",
+      "A bécsi Leopold Museumban 2026. november 13-án nyílt meg az 1920-as és 1930-as évek fotográfiáját bemutató kiállítás."
+    ],
+    "press": {
+      "publisher": "Bécsi Szelet",
+      "datePublished": "2026-11-16",
+      "inLanguage": "de"
+    }
+  },
+  {
+    "id": "reference-entry-493f4be13893290acff9",
+    "eventName": ["Premiere of SVUNG’s Az aranyrózsa", "Premiere von SVUNGs Az aranyrózsa", "A SVUNG Az aranyrózsa című előadásának bemutatója"],
+    "eventDate": "2026-01-11",
+    "venue": "Pygmalion Theater",
+    "city": ["Vienna", "Wien", "Bécs"],
+    "country": "AT",
+    "source": "https://rolunk.at/magazin/az-aranyrozsa-a-svung-uj-eloadasa/",
+    "visibleIntro": [
+      "SVUNG premiered Az aranyrózsa at Vienna’s Pygmalion Theater on 11 January 2026.",
+      "SVUNG brachte Az aranyrózsa am 11. Jänner 2026 im Wiener Pygmalion Theater zur Premiere.",
+      "A SVUNG 2026. január 11-én mutatta be Az aranyrózsát a bécsi Pygmalion Theaterben."
+    ],
+    "press": {
+      "title": "Az aranyrózsa – a SVUNG új előadása",
+      "publisher": "Rólunk.at",
+      "datePublished": "2026-01-20",
+      "inLanguage": "hu"
+    }
+  }
+]
