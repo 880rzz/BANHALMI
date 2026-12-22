@@ -4,7 +4,7 @@ import {referenceElement} from './reference-entry-schema.mjs';
 import {referenceDate as date} from './reference-date.mjs';
 import {referenceLinkKey,uniqueReferenceLinks} from './reference-link-identity.mjs';
 import {eventReferenceCardModels,meta as eventMeta} from './event-reference-cards.mjs';
-import {renderReferenceCard,referenceSourceLabel,referencePublicationLine} from './reference-card-content.mjs';
+import {renderReferenceCard,referenceSourceLabel,referencePublicationLine,referencePersonAnchor} from './reference-card-content.mjs';
 import {renderWikiEntry,renderWikiPortraitIndex,wikiGallerySchema,wikiRecords,wikiPublicationLinks,wikiPortraitTitle} from './wiki-reference-gallery.mjs';
 import {mediaRows, projects, mediumLabels, visualLabels, videoPlaylist, artLinks} from './reference-media.mjs';
 import {historicalFilmGroups,renderHistoricalFilm} from './reference-historical-films.mjs';
@@ -894,9 +894,9 @@ function applyProjectStory(model,r,i){
    'Az AmCham Austria megnyitotta az EmpowerUs mentorprogram új évadát.'
   ][i];
   const detail=[
-   '<strong>Kami Witmer</strong>, <strong class="reference-person-role">Deputy Chief of Mission at the U.S. Embassy in Vienna</strong>, and <strong>Samuel R. Schubert</strong>, <strong class="reference-person-role">Chief Academic Officer of Webster Vienna</strong>, welcomed guests. <strong>Marco Porak</strong>, <strong class="reference-person-role">AmCham Austria president and IBM Austria Country General Manager</strong>, introduced the programme. <strong>Michael Lackner</strong>, <strong class="reference-person-role">managing director at Dr. Sasse Facility Management</strong>, delivered the keynote.',
-   '<strong>Kami Witmer</strong>, <strong class="reference-person-role">stellvertretende Missionsleiterin der US-Botschaft in Wien</strong>, und <strong>Samuel R. Schubert</strong>, <strong class="reference-person-role">akademischer Leiter an der Webster Vienna</strong>, begrüßten die Gäste. <strong>Marco Porak</strong>, <strong class="reference-person-role">Präsident von AmCham Austria und Country General Manager von IBM Österreich</strong>, stellte das Programm vor. <strong>Michael Lackner</strong>, <strong class="reference-person-role">Geschäftsführer bei Dr. Sasse Facility Management</strong>, hielt die Keynote.',
-   '<strong>Kami Witmer</strong>, <strong class="reference-person-role">az Egyesült Államok bécsi nagykövetségének misszióvezető-helyettese</strong> és <strong>Samuel R. Schubert</strong>, <strong class="reference-person-role">a Webster Vienna akadémiai vezetője</strong> köszöntötte a vendégeket. <strong>Marco Porak</strong>, <strong class="reference-person-role">az AmCham Austria elnöke és az IBM Austria országigazgatója</strong> ismertette a programot. <strong>Michael Lackner</strong>, <strong class="reference-person-role">a Dr. Sasse Facility Management ügyvezetője</strong> tartotta a nyitóelőadást.'
+   '<strong>Kami Witmer</strong>, <strong class="reference-person-role">Deputy Chief of Mission at the U.S. Embassy in Vienna</strong>, welcomed guests. <strong>Marco Porak</strong>, <strong class="reference-person-role">AmCham Austria president and IBM Austria Country General Manager</strong>, introduced the programme. <strong>Michael Lackner</strong>, <strong class="reference-person-role">managing director at Dr. Sasse Facility Management</strong>, delivered the keynote.',
+   '<strong>Kami Witmer</strong>, <strong class="reference-person-role">stellvertretende Missionsleiterin der US-Botschaft in Wien</strong>, begrüßte die Gäste. <strong>Marco Porak</strong>, <strong class="reference-person-role">Präsident von AmCham Austria und Country General Manager von IBM Österreich</strong>, stellte das Programm vor. <strong>Michael Lackner</strong>, <strong class="reference-person-role">Geschäftsführer bei Dr. Sasse Facility Management</strong>, hielt die Keynote.',
+   '<strong>Kami Witmer</strong>, <strong class="reference-person-role">az Egyesült Államok bécsi nagykövetségének misszióvezető-helyettese</strong> köszöntötte a vendégeket. <strong>Marco Porak</strong>, <strong class="reference-person-role">az AmCham Austria elnöke és az IBM Austria országigazgatója</strong> ismertette a programot. <strong>Michael Lackner</strong>, <strong class="reference-person-role">a Dr. Sasse Facility Management ügyvezetője</strong> tartotta a nyitóelőadást.'
   ][i];
   model.summary='<p class="event-reference-story">'+focusStory(intro,story.id,i)+'</p>';
   model.publication=referencePublicationLine('REPORT',r.url,i);
@@ -1022,6 +1022,28 @@ const referencePermalinks=new Map([
  ["https://fotoshow.hu/jelentkezes/?ee=3","https://fotoshow.hu/programlista/"],
  ["https://tamron.hu/hirek/new-york-i-lanyok-es-sok-homok-tamron-24-70-mm-g2-teszt-elesben","https://tamron.hu/2018/06/27/new-york-i-lanyok-es-sok-homok-tamron-24-70-mm-g2-teszt-elesben/"]
 ]);
+const amchamTaggedByCard=new Map();
+for(const rec of read('data/reference-amcham-post-tags.json')){
+ const post=normalize(rec.url);
+ if(!/^[a-z0-9-]+$/.test(rec.card)||amchamTaggedByCard.has(rec.card)||!post||
+    !identity(post).startsWith('linkedin:')||!Array.isArray(rec.people)||!rec.people.length||
+    new Set(rec.people.map(p=>p.tagged)).size!==rec.people.length||
+    rec.people.some(p=>!text(p.name)||!/^https:\/\/(?:[a-z]+\.)?linkedin\.com\/in\//.test(p.tagged)||
+      p.profile&&!normalize(p.profile)||p.role&&!albumText(p.role)))throw Error('Invalid matched AmCham post: '+rec.card);
+ amchamTaggedByCard.set(rec.card,rec);
+}
+function appendAmchamPeople(item,i){
+ const id=item.attributes.match(/(?:^|\s)id="([^"]+)"/)?.[1];
+ const rec=amchamTaggedByCard.get(id);
+ if(!rec)return;
+ const title=['Also tagged by AmCham Austria','Von AmCham Austria ebenfalls markiert','Az AmCham Austria által még megjelöltek'][i];
+ const tags=rec.people.map(p=>referencePersonAnchor(p.name,p.profile||p.tagged)+(p.role?' ('+escape(p.role[i])+')':''));
+ item.details=[item.details||'','<div class="reference-amcham-tags" data-amcham-tagged-people><strong>'+escape(title)+':</strong> '+tags.join('; ')+'.</div>'];
+ if(!citationKeys(renderReferenceCard(item)).has(citationKey(rec.url))){
+  item.primary=[externalMedia(rec.url,['AmCham Austria post · LinkedIn','Beitrag von AmCham Austria · LinkedIn','AmCham Austria-poszt · LinkedIn'][i]),item.primary||[]];
+  item.publication=referencePublicationLine('AmCham Austria',rec.url,i);
+ }
+}
 function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
  const firstParty=firstPartyAlbumByUrl.get(r.url);
  const item=firstParty?firstPartyAlbumCard(r,i,firstParty):r.url===nemanjaForbes.url?nemanjaModel(r,i):
@@ -1051,6 +1073,7 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
  }
  item.personScope=[...(item.personScope||[]),identity(r.url),r.url,r.slug].filter(Boolean);
  if(!subordinate&&!/(?:^|\s)id="[^"]+"/.test(item.attributes||''))item.attributes=('id="'+referenceRecordAnchor(identity(r.url))+'" '+(item.attributes||'')).trim();
+ if(!subordinate)appendAmchamPeople(item,i);
  return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'>'+renderReferenceCard({...item,subordinate,onNarrative})+'</li>';
 }
 
