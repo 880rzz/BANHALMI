@@ -8818,15 +8818,16 @@ html body main[data-homepage-redesign] .hero-copy-only[data-bn-hero-edition]{
   background-size:var(--bn-diagonal-field-size),100% 100%;
 }
 html body main :is(.service-editorial-hero,.service-hero)[data-bn-hero-edition]{--bn-hero-backdrop:var(--bn-diagonal-blue-index);}
+html body main .quote-hero.ro-intro[data-bn-hero-edition]{--bn-hero-backdrop:var(--bn-diagonal-blue-register);}
 /* Keep the quote title and introduction as the first meaningful paint.
    Draw the sparse editorial strokes without a separate image request. */
-html body main .quote-hero[data-bn-hero-edition]{
+html body main .quote-hero:not(.ro-intro)[data-bn-hero-edition]{
   --bn-hero-backdrop:none;
   position:relative;
   isolation:isolate;
 }
 @media screen and (not (forced-colors:active)){
-  html body main .quote-hero[data-bn-hero-edition]::after{
+  html body main .quote-hero:not(.ro-intro)[data-bn-hero-edition]::after{
     content:"";
     position:absolute;
     inset:0 0 auto auto;
@@ -8844,8 +8845,8 @@ html body main .quote-hero[data-bn-hero-edition]{
 }
 @supports (animation-timeline:view()) and (view-timeline-name:--bn-quote-ink-view){
   @media screen and (prefers-reduced-motion:no-preference) and (not (forced-colors:active)){
-    html body main .quote-hero[data-bn-hero-edition]{view-timeline-name:--bn-quote-ink-view;}
-    html body main .quote-hero[data-bn-hero-edition]::after{
+    html body main .quote-hero:not(.ro-intro)[data-bn-hero-edition]{view-timeline-name:--bn-quote-ink-view;}
+    html body main .quote-hero:not(.ro-intro)[data-bn-hero-edition]::after{
       animation:bn-quote-ink-drift auto linear both;
       animation-timeline:--bn-quote-ink-view;
       animation-range:cover 0% cover 100%;
