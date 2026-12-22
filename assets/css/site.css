@@ -8818,7 +8818,42 @@ html body main[data-homepage-redesign] .hero-copy-only[data-bn-hero-edition]{
   background-size:var(--bn-diagonal-field-size),100% 100%;
 }
 html body main :is(.service-editorial-hero,.service-hero)[data-bn-hero-edition]{--bn-hero-backdrop:var(--bn-diagonal-blue-index);}
-html body main .quote-hero[data-bn-hero-edition]{--bn-hero-backdrop:var(--bn-diagonal-blue-register);}
+html body main .quote-hero.ro-intro[data-bn-hero-edition]{--bn-hero-backdrop:var(--bn-diagonal-blue-register);}
+/* Keep the quote title and introduction as the first meaningful paint.
+   Draw the sparse editorial strokes without a separate image request. */
+html body main .quote-hero:not(.ro-intro)[data-bn-hero-edition]{
+  --bn-hero-backdrop:none;
+  position:relative;
+  isolation:isolate;
+}
+@media screen and (not (forced-colors:active)){
+  html body main .quote-hero:not(.ro-intro)[data-bn-hero-edition]::after{
+    content:"";
+    position:absolute;
+    inset:0 0 auto auto;
+    inline-size:min(100%,52.5rem);
+    block-size:100%;
+    z-index:-1;
+    pointer-events:none;
+    background:
+      linear-gradient(45deg,transparent 49.5%,rgb(169 197 223 / .11) 49.75% 50.25%,transparent 50.5%) 49% 7% / clamp(42px,14vw,119px) clamp(42px,14vw,119px),
+      linear-gradient(45deg,transparent 49.5%,rgb(169 197 223 / .09) 49.75% 50.25%,transparent 50.5%) 80% 16% / clamp(50px,16vw,133px) clamp(50px,16vw,133px),
+      linear-gradient(45deg,transparent 49.4%,rgb(207 181 128 / .08) 49.7% 50.3%,transparent 50.6%) 96% 38% / clamp(34px,10vw,82px) clamp(34px,10vw,82px);
+    background-repeat:no-repeat;
+    mask-image:linear-gradient(to bottom,#000 12%,transparent 82%);
+  }
+}
+@supports (animation-timeline:view()) and (view-timeline-name:--bn-quote-ink-view){
+  @media screen and (prefers-reduced-motion:no-preference) and (not (forced-colors:active)){
+    html body main .quote-hero:not(.ro-intro)[data-bn-hero-edition]{view-timeline-name:--bn-quote-ink-view;}
+    html body main .quote-hero:not(.ro-intro)[data-bn-hero-edition]::after{
+      animation:bn-quote-ink-drift auto linear both;
+      animation-timeline:--bn-quote-ink-view;
+      animation-range:cover 0% cover 100%;
+    }
+    @keyframes bn-quote-ink-drift{from{background-position-y:4%,13%,35%;}to{background-position-y:10%,19%,41%;}}
+  }
+}
 html body main[data-homepage-redesign] > #services{--bn-section-diagonal:var(--bn-diagonal-paper-fold);}
 html body main[data-homepage-redesign] > #editorial-publication{--bn-section-diagonal:var(--bn-diagonal-paper-counter);}
 html body main .next-step-selector{--bn-section-diagonal:var(--bn-diagonal-paper-counter);}
