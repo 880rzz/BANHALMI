@@ -3616,8 +3616,8 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
     transform:translateX(var(--bn-menu-seal-offset,0px));
   }
   html body #bn-mega-menu .bn-mega-panel{
-    --bn-wide-menu-column-gap:clamp(28px,3.2vw,64px);
-    --bn-wide-menu-group-gap:clamp(22px,4.2dvh,38px);
+    --bn-wide-menu-column-gap:clamp(34px,3.75vw,72px);
+    --bn-wide-menu-group-gap:clamp(26px,4.65dvh,42px);
     inline-size:min(100%,96rem);
     margin-inline:auto;
     padding:clamp(56px,12dvh,110px) clamp(24px,2.4vw,48px) max(16px,env(safe-area-inset-bottom));
@@ -3636,7 +3636,7 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
   html body #bn-mega-menu .bn-mega-row{
     padding:5px 16px 5px 22px;
     border-block-end:1px solid var(--bn-nav-rule);
-    font-size:clamp(1.2rem,1.65vw,1.55rem);
+    font-size:clamp(1.125rem,1.52vw,1.43rem);
   }
   html body #bn-mega-menu .bn-mega-row::before{inset-inline-start:0;}
   html body #bn-mega-menu .bn-mega-submenu{
@@ -3666,7 +3666,7 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
    tallest section never makes the opposite side unnecessarily taller. */
 @media (min-width:960px) and (min-height:740px), (min-width:1240px) and (min-height:720px){
   html body #bn-mega-menu .bn-mega-panel{
-    --bn-wide-menu-group-gap:clamp(30px,4.15dvh,46px);
+    --bn-wide-menu-group-gap:clamp(34px,4.8dvh,52px);
   }
   @supports (grid-template-rows:subgrid){
     html body #bn-mega-menu .bn-mega-stack{
@@ -8327,8 +8327,13 @@ html body.monthly-photography :is(main,#main).ro-shell :is(.ro-card-main,.ro-not
 html body.monthly-photography{
   background-color:#f3f3f5;
 }
+/* One tonal surface across the full width; the centered workbench carries
+   only its quiet line artwork, so its gutters no longer make a white seam. */
 html body.monthly-photography > main.ro-shell{
-  background:transparent;
+  background:var(--bn-diagonal-paper);
+}
+@media (forced-colors:active),print{
+  html body.monthly-photography > main.ro-shell{background:none;}
 }
 html body.monthly-photography .ro-shell .plan-details > summary{
   padding:.56rem .82rem;
@@ -8340,16 +8345,16 @@ html body main [data-quote-next-steps]{padding-block:clamp(23px,3.3vw,48px);}
 html body main:has(> .quote-deep-details){padding-block-end:0;}
 html body main:has(> .quote-deep-details) > .quote-deep-details:last-child{
   margin-block:0;
-  border-block-color:var(--bn-editorial-rule);
-  background-color:#142439;
+  border-block-color:#d6dde4;
+  background-color:#fff;
 }
 html body main > .quote-deep-details:last-child > summary{
-  color:#f4f6fb;
-  background:var(--bn-ink-fold) right center / min(50%,280px) auto no-repeat,linear-gradient(112deg,#142439,#233b55);
+  color:#182f49;
+  background:#fff;
   -webkit-text-fill-color:currentColor;
   padding-inline-start:var(--bn-page-gutter,16px);
 }
-html body main > .quote-deep-details:last-child > summary::after{color:var(--gold,#B79C44);}
+html body main > .quote-deep-details:last-child > summary::after{color:#182f49;}
 html body main > .quote-deep-details:last-child > summary:focus-visible{outline-offset:-3px;}
 html body main > .quote-deep-details:last-child > section{background-color:#f3f3f5;}
 html body main :is(.hero[data-bn-hero-edition],.contact-location-list) :is(.btn-link,.map-card-link)[href]:not([data-banhalmi-link-arrow])::after{
@@ -8858,12 +8863,17 @@ html body main[data-homepage-redesign] > #services{--bn-section-diagonal:var(--b
 html body main[data-homepage-redesign] > #editorial-publication{--bn-section-diagonal:var(--bn-diagonal-paper-counter);}
 html body main .next-step-selector{--bn-section-diagonal:var(--bn-diagonal-paper-counter);}
 html body main[data-homepage-redesign] > section:is(#services,#editorial-publication),
-html body main > .next-step-selector,
-html body.monthly-photography > main.ro-shell > .monthly-quote-workbench{
+html body main > .next-step-selector{
   background-image:var(--bn-section-diagonal),var(--bn-diagonal-paper);
   background-repeat:no-repeat;
   background-position:var(--bn-diagonal-placement),center;
   background-size:var(--bn-diagonal-field-size),100% 100%;
+}
+html body.monthly-photography > main.ro-shell > .monthly-quote-workbench{
+  background-image:var(--bn-section-diagonal);
+  background-repeat:no-repeat;
+  background-position:var(--bn-diagonal-placement);
+  background-size:var(--bn-diagonal-field-size);
 }
 @media (forced-colors:active),print{
   html body main :is(.hero-copy-only,.service-editorial-hero,.service-hero,.quote-hero)[data-bn-hero-edition],
