@@ -9391,7 +9391,16 @@
         },
         "datePublished": "2024-03-29",
         "creditText": "Bánhalmi Norbert",
-        "citation": []
+        "citation": [],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/raba-timea-glamour.webp",
+          "width": 1200,
+          "height": 630,
+          "name": "Portrait of Tímea Rába from the GLAMOUR interview",
+          "isBasedOn": "https://image.glamour.hu/1/b9yktlzaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMtdHJhbnNmb3Jtcy8xLzYyWmt0a3FUVVJCWHk4Mk4yTmhaRGhtWVRkaU5UYzNObUpoTmpJME1UTTFZalZqWldFeU0yTXlaaTVxY0dWbmtaVURBQUROQlV6TkF2c5GTBc0EsM0Cdg",
+          "creditText": "Bánhalmi Norbert"
+        }
       }
     },
     {
@@ -9408,7 +9417,16 @@
         },
         "datePublished": "2024-03-22",
         "creditText": "Bánhalmi Norbert",
-        "citation": []
+        "citation": [],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/raba-timea-story.webp",
+          "width": 990,
+          "height": 556,
+          "name": "Tímea Rába in two portraits from the Story article",
+          "isBasedOn": "https://images.story.hu/1/VPNk9mIaHR0cHM6Ly9pbWFnZXMuc3RvcnkuaHUvMS9NTDRrOWxHYUhSMGNITTZMeTl2WTJSdUxtVjFMM0IxYkhOamJYTXZUVVJCWHk5ak4yUTVNekpoTmkxaVpXVXlMVFF4WmprdFlUTTFPUzAyWVRWaE5HTTFNVEkyTWpVdWFuQmxaNURlQUFHaE1RUZGVAs0EsADCw94AAqEwBaExBA",
+          "creditText": "Bánhalmi Norbert"
+        }
       }
     },
     {
