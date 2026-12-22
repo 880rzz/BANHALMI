@@ -104,7 +104,7 @@ export function wikiGallerySchema(base,path,i){
   return {...about,url:page+'#wikipedia-'+r.id,subjectOf:article,
    image:{'@type':'ImageObject',name:r.name[i]+' · '+c.label[i],contentUrl:base+c.path,width:c.width,height:c.height,
     creditText:credit,license:sa,copyrightHolder:[photographer,textContributors],isBasedOn:[c.url,...(c.revision?[c.revision]:[]),r.source],
-    about:{'@type':'ImageObject',url:r.source,license:r.photoLicense,creator:photographer,copyrightHolder:photographer}}};
+    about:{'@type':'ImageObject',url:r.source,license:r.photoLicense,creator:photographer,copyrightHolder:photographer,...(r.id==='azahriah'?{dateCreated:'2026-04-10'}:{})}}};
  });
  return {'@context':'https://schema.org','@type':'ItemList','@id':referenceId,url:referenceId,name:wikiPortraitTitle[i],
   description:labels[i].intro,numberOfItems:visible.length,

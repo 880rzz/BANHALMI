@@ -1170,28 +1170,115 @@
             "Fotósviadal · offizielles Programm",
             "Fotósviadal · hivatalos program"
           ]
+        },
+        {
+          "url": "https://www.instagram.com/reel/DX3nrW0iNoM/",
+          "labels": [
+            "Instagram · jury introduction",
+            "Instagram · Vorstellung des Jurymitglieds",
+            "Instagram · zsűritag-bemutató"
+          ]
         }
       ],
-      "sourceExcerpt": {
-        "path": "/assets/img/references/media/fotosviadal-2026-source-excerpt.webp",
-        "width": 793,
-        "height": 133,
-        "source": "https://bevasarloutca.hu/cikkek/x-fotosviadal-rovid-beszamolo",
-        "capturedOn": "2026-12-21",
+      "sourceCapture": {
+        "source": "https://www.instagram.com/reel/DX3nrW0iNoM/",
+        "path": "/assets/img/references/media/fotosviadal-2026-instagram-preview.webp",
+        "kind": "video-preview",
+        "width": 1000,
+        "height": 597,
         "title": [
-          "X Budapest Fotósviadal · source heading",
-          "X. Budapester Fotósviadal · Überschrift der Quelle",
-          "A X. Fotósviadal beszámolójának fejléce, benne az esemény 2026. május 9-i dátuma."
+          "X Budapest Fotósviadal jury introduction · Instagram video preview",
+          "Juryvorstellung des X. Budapester Fotósviadal · Instagram-Videovorschau",
+          "A X. Budapesti Fotósviadal zsűritag-bemutatója · Instagram-videó előképe"
         ],
-        "caption": [
-          "BUM · event report",
-          "BUM · Veranstaltungsbericht",
-          "BUM · beszámoló"
+        "linkPreview": true
+      }
+    },
+    {
+      "url": "https://fenyrajz.hu/#2022-01/14/",
+      "title": [
+        "My World: New York · Fényrajz",
+        "Meine Welt: New York · Fényrajz",
+        "Az én világom: New York · Fényrajz"
+      ],
+      "publicationSource": "https://fenyrajz.hu/#2022-01/14/",
+      "publicationPublisher": "Fényrajz",
+      "primaryLabels": [
+        "Fényrajz · 2022/01, pages 13–14",
+        "Fényrajz · 2022/01, Seiten 13–14",
+        "Fényrajz · 2022/01, 13–14. oldal"
+      ],
+      "story": {
+        "summary": [
+          "In the first 2022 issue of Fényrajz, Norbert Bánhalmi writes about his connection to New York and what he looks for when he photographs there.",
+          "In der ersten Ausgabe 2022 von Fényrajz schreibt Norbert Bánhalmi über seine Verbindung zu New York und darüber, wonach er dort beim Fotografieren sucht.",
+          "A Fényrajz 2022-es első számában Bánhalmi Norbert arról ír, mi köti New Yorkhoz, és mit keres ott, amikor fényképez."
         ],
-        "description": [
-          "Text-only source excerpt, no photo",
-          "Reiner Textausschnitt aus der Quelle, kein Foto",
-          "Szöveges forráskivágás, nem fotó"
+        "detail": [
+          "The essay opens on the published spread on pages 13–14, with a portrait in Dumbo, Brooklyn.",
+          "Der Beitrag beginnt auf der Doppelseite 13–14 mit einem Porträt in Dumbo, Brooklyn.",
+          "Az írás a magazin 13–14. oldalán indul, egy Dumbo negyedben, Brooklynban készült portréval."
+        ]
+      },
+      "links": [
+        {
+          "url": "https://fenyrajz.hu/fenyrajzmagazin/2022-01.pdf#page=8",
+          "labels": [
+            "Fényrajz · original PDF, opening spread",
+            "Fényrajz · Original-PDF, erste Doppelseite",
+            "Fényrajz · eredeti PDF, a cikk nyitóoldalpárja"
+          ]
+        }
+      ],
+      "sourceCapture": {
+        "source": "https://fenyrajz.hu/#2022-01/14/",
+        "path": "/assets/img/references/media/fenyrajz-2022-01-new-york-spread.webp",
+        "kind": "publication-spread",
+        "width": 1280,
+        "height": 907,
+        "title": [
+          "Fényrajz 2022/01 spread: My World: New York, by Norbert Bánhalmi",
+          "Fényrajz 2022/01: Meine Welt: New York von Norbert Bánhalmi",
+          "Fényrajz 2022/01: Az én világom: New York, Bánhalmi Norbert írása"
+        ]
+      }
+    },
+    {
+      "url": "https://volksgruppen.orf.at/magyarok/stories/3354195/",
+      "publicationSource": "https://volksgruppen.orf.at/magyarok/stories/3354195/",
+      "publicationPublisher": "ORF Volksgruppen",
+      "story": {
+        "summary": [
+          "ORF reported on how the Be Smart Kids Club turned disused phones into tools for creative photography with VIPACH PhotoStudio, an app the team developed.",
+          "ORF berichtete, wie der Be Smart Kids Club ausgediente Handys mit seiner selbst entwickelten App VIPACH PhotoStudio als kreative Fotowerkzeuge weiter nutzt.",
+          "Az ORF bemutatta, hogyan adott új szerepet a régi telefonoknak a Be Smart Kids Club a saját fejlesztésű VIPACH PhotoStudio fotós alkalmazásával."
+        ],
+        "detail": [
+          "The article introduces Norbert Bánhalmi as the project lead. The club developed the browser-based app as a shared educational project.",
+          "Der Beitrag nennt Norbert Bánhalmi als Projektleiter. Der Club entwickelte die Browser-App als gemeinsames Bildungsprojekt.",
+          "A cikk Bánhalmi Norbertet projektvezetőként mutatja be. A böngészőben használható alkalmazást a klub közös oktatási projektként fejlesztette."
+        ]
+      },
+      "links": [
+        {
+          "url": "https://photostudio.vipach.at/",
+          "labels": [
+            "VIPACH PhotoStudio · open the app",
+            "VIPACH PhotoStudio · App öffnen",
+            "VIPACH PhotoStudio · az alkalmazás megnyitása"
+          ]
+        }
+      ],
+      "sourceCapture": {
+        "source": "https://volksgruppen.orf.at/magyarok/stories/3354195/",
+        "path": "/assets/img/references/media/orf-2026-phones-article-capture.webp",
+        "kind": "publisher-headline",
+        "width": 1100,
+        "height": 213,
+        "title": [
+          "Headline detail from the ORF article on reusing older phones",
+          "Überschriftausschnitt des ORF-Artikels zur Wiederverwendung alter Handys",
+          "Kivágás az ORF régi telefonok újrahasznosításáról szóló cikkéből"
         ]
       }
     }

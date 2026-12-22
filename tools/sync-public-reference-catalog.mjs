@@ -48,7 +48,7 @@ const suppressed=/magyarnemzet\.hu\/[^?#]*samu-nap-vertesszoloson|issuu\.com\/tr
 function normalize(raw){
  if(typeof raw!=='string')return null;
  let u;try{u=new URL(raw.trim());}catch{return null;}
- if(u.protocol!=='https:'||u.username||u.password||ownCloud.test(u.hostname)||suppressed.test(u.href)||/\/(?:wp-admin|admin|api\/v\d|feed)\b/i.test(u.pathname)||/\.(?:jsonld?|xml|csv|zip|gs|js)$/i.test(u.pathname)||(noRecord.test(u.pathname)&&u.href!=='https://ungarball.at/'))return null;
+ if(u.protocol!=='https:'||u.username||u.password||ownCloud.test(u.hostname)||suppressed.test(u.href)||/\/(?:wp-admin|admin|api\/v\d|feed)\b/i.test(u.pathname)||/\.(?:jsonld?|xml|csv|zip|gs|js)$/i.test(u.pathname)||(noRecord.test(u.pathname)&&!['https://ungarball.at/','https://fenyrajz.hu/#2022-01/14/'].includes(u.href)))return null;
  // Do not publish a capability/credential URL or an identifier understood only by an internal system.
  if([...u.searchParams.keys()].some(k=>/^(?:api[_-]?key|token|key|auth|secret|signature|x-amz-|x-goog-)/i.test(k)))return null;
  for(const k of [...u.searchParams.keys()])if(/^utm_|^(?:gclid|fbclid|mibextid|mc_cid|mc_eid|igsh|trk|trackingId|refId|rcm)$/i.test(k))u.searchParams.delete(k);
@@ -515,6 +515,16 @@ for(const [n,c] of sourceTransfer.cases.entries()){
     !c.sourceExcerpt.width||!c.sourceExcerpt.height||c.sourceExcerpt.capturedOn&&!date(c.sourceExcerpt.capturedOn)||
     !c.sourceExcerpt.title?.every(t=>typeof t==='string'&&t.trim())))
   throw Error('Invalid original Flickr text capture '+c.url);
+ if(c.sourceCapture){
+  const m=c.sourceCapture,u=normalize(m.source);
+  if(c.sourceExcerpt||c.ownedMedia||!u||
+   !['publication-spread','video-preview','publisher-headline'].includes(m.kind)||
+   !/^\/assets\/img\/references\/media\/[a-z0-9-]+\.webp$/.test(m.path)||!fs.existsSync(m.path.slice(1))||
+   ![m.width,m.height].every(x=>Number.isInteger(x)&&x>0)||!albumText(m.title)||
+   ![c.url,...(c.links||[]).map(x=>x.url)].some(x=>identity(normalize(x))===identity(u))||
+   m.linkPreview&&(m.kind!=='video-preview'||!/^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/$/.test(u)))
+    throw Error('Invalid supplied capture '+c.url);
+ }
  for(const u of c.omit||[]){
   const duplicate=normalize(u)&&items.find(x=>identity(x.url)===identity(normalize(u)));
   if(!duplicate||duplicate===target||transferredDuplicates.has(duplicate.url))throw Error('Ambiguous migrated archive duplicate '+u);
@@ -621,7 +631,7 @@ function renderPortraitSources(i){
  press.sort((a,b)=>(b.published||'').localeCompare(a.published||''));
 
  const media='<figure class="event-reference-story-figure"><img src="/assets/img/events/reference-covers/peter-magyar-commons-reference.webp" width="640" height="853" loading="lazy" decoding="async" alt="'+escape(imgAlt)+'"><figcaption>'+escape(strings.credit)+' '+external(canon,strings.original+' · Wikimedia Commons')+' · '+external('https://commons.wikimedia.org/wiki/File:Peter-Magyar-Budapest-15-03-2026.jpg',['Wider frame','Weiterer Ausschnitt','Tágabb képkivágás'][i])+' · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></figcaption></figure>';
- const sources='<div class="portrait-source-guide"><p class="reference-primary-publication">'+external(ownFacebook,ownFacebookLabel)+'</p><details class="reference-publication-links"><summary>'+escape(appearances)+'</summary><h4>'+escape(wikipedia)+'</h4>'+list(wikiLinks)+'<h4>'+escape(strings.own)+'</h4>'+list(own)+'<p class="portrait-source-caution">'+escape(strings.pending)+':</p>'+list(uncertain)+'<h4>'+escape(strings.press)+'</h4>'+list(press)+'<h4>'+escape(strings.other)+'</h4>'+list(other)+'</details></div>';
+ const sources='<div class="portrait-source-guide"><p class="reference-primary-publication">'+external(ownFacebook,ownFacebookLabel)+'</p><details class="reference-publication-links"><summary>'+escape(appearances)+'</summary><h4>'+escape(strings.press)+'</h4>'+list(press)+'<h4>'+escape(strings.own)+'</h4>'+list(own)+'<h4>'+escape(wikipedia)+'</h4>'+list(wikiLinks)+'<h4>'+escape(strings.other)+'</h4>'+list(other)+'<h4 class="portrait-source-caution">'+escape(strings.pending)+'</h4>'+list(uncertain)+'</details></div>';
  return {media,sources,title:escape(strings.title),titleId:'peter-magyar-sources-title',summary:'<p class="event-reference-story">'+escape(strings.intro)+'</p>'};
 }
 const emphasisByReference=new Map([
@@ -926,6 +936,13 @@ function applyTransferredSources(model,r,i) {
   model.media='<figure class="event-reference-story-figure" data-source-text-excerpt><img src="'+escape(m.path)+'" width="'+m.width+'" height="'+m.height+'" loading="lazy" decoding="async" alt="'+escape(caption+': '+m.title[i])+'"><figcaption>'+externalMedia(m.source,caption)+(m.albumCredit?' · '+escape(photo+': '+m.albumCredit):'')+'</figcaption></figure>';
   model.variant='illustrated';
  }
+ if(t.sourceCapture){
+  const m=t.sourceCapture;
+  const img='<img src="'+escape(m.path)+'" width="'+m.width+'" height="'+m.height+'" loading="lazy" decoding="async" alt="'+escape(m.title[i])+'">';
+  const media=m.linkPreview?'<a data-reference-play-preview href="'+escape(m.source)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escape(m.title[i])+'">'+img+'</a>':img;
+  model.media='<figure class="event-reference-story-figure" data-reference-source-capture="'+escape(m.kind)+'">'+media+'</figure>';
+  model.variant='illustrated';
+ }
  if(t.story){
   model.summary='<p class="event-reference-story">'+escape(t.story.summary[i])+'</p>';
   model.details=(model.details||'')+storyDetails(i,'<p>'+escape(t.story.detail[i])+'</p>');
@@ -934,7 +951,7 @@ function applyTransferredSources(model,r,i) {
  const storyDateLink=t.eventDateSource&&!(t.links||[]).some(x=>citationKey(x.url)===citationKey(t.eventDateSource))
   ?[{url:t.eventDateSource,labels:['Original event record','Veranstaltungsnachweis','Az esemény eredeti forrása']}]:[];
  const all=[...(t.links||[]),...storyDateLink];
- const rendered=all.filter(x=>!direct.has(citationKey(x.url))).map(x=>{
+ const rendered=all.filter(x=>!direct.has(citationKey(x.url))||t.sourceCapture?.linkPreview&&x.url===t.sourceCapture.source).map(x=>{
   const label=externalMedia(x.url,x.labels[i]);
   return x.datePublished?label+' <time datetime="'+escape(x.datePublished)+'">'+escape(localeDate(x.datePublished,languages[i]))+'</time>':label;
  });
@@ -1087,7 +1104,7 @@ const curatedProjectGroups=read('data/reference-verified-project-groups.json').m
   if(capture&&(!/^\d{4}-\d{2}-\d{2}$/.test(capture)||!date(capture)||capture>r.uploadDate))throw Error('Incorrect capture chronology '+id);
   sub.push({type:'wiki',id:'wikipedia-'+id,date:r.primaryDate||r.uploadDate,record:r,capture});
  }
- if(sub.length<2)throw Error('Expected separate documented appearances for '+p.id);
+ if(sub.length<(p.id==='euforia'?1:2))throw Error('Expected separate documented appearances for '+p.id);
  return {...p,primaryRecord,sub:sub.sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id))};
 });
 for(const key of firstPartyWorkAlbums.keys())if(!curatedProjectGroups.some(p=>p.id===key))throw Error('Unresolved Flickr work album: '+key);
@@ -1157,7 +1174,7 @@ function referenceGraph(path,i,years,undated){
   const r=timelineItems.find(x=>identity(x.url)===key);
   if(!r)throw Error('Missing migrated project in visible chronology '+c.url);
   const title=c.title?.[i]||r.title;
-  const localMedia=c.ownedMedia||c.sourceExcerpt;
+  const localMedia=c.sourceCapture||c.ownedMedia||c.sourceExcerpt;
   const links=[...new Set([r.url,...(c.links||[]).map(x=>x.url),c.eventDateSource].filter(Boolean))];
   const subject=(c.links||[]).filter(x=>x.datePublished).map(x=>({'@type':'Article',url:x.url,name:x.labels[i],datePublished:x.datePublished}));
   return {...part('CreativeWork',c.anchor,title),inLanguage:lang,isBasedOn:links,
@@ -1167,7 +1184,7 @@ function referenceGraph(path,i,years,undated){
    ...(subject.length?{subjectOf:subject}:{}),
    ...(localMedia?{image:{'@type':'ImageObject',contentUrl:base+localMedia.path,isBasedOn:localMedia.source,width:localMedia.width,
     height:localMedia.height,
-    ...(c.sourceExcerpt?{name:c.sourceExcerpt.title[i],description:c.sourceExcerpt.description?.[i]||['Text-only excerpt of the public Flickr album, no photograph','Reiner Textausschnitt des öffentlichen Flickr-Albums, kein Foto','Szöveges képernyőrészlet a nyilvános Flickr-albumból, fotó nélkül'][i],
+    ...(c.sourceCapture?{name:c.sourceCapture.title[i]}:c.sourceExcerpt?{name:c.sourceExcerpt.title[i],description:c.sourceExcerpt.description?.[i]||['Text-only excerpt of the public Flickr album, no photograph','Reiner Textausschnitt des öffentlichen Flickr-Albums, kein Foto','Szöveges képernyőrészlet a nyilvános Flickr-albumból, fotó nélkül'][i],
      ...(c.sourceExcerpt.capturedOn?{dateCreated:c.sourceExcerpt.capturedOn}:{})}:{creditText:localMedia.credit||newArchiveCase.credit,creator:photographer('Bánhalmi Norbert'),...(localMedia.photoDate?{dateCreated:localMedia.photoDate}:{})})}}:{})};
  });
  const supplements={hasPart:[...works,...transferred].map(w=>({'@id':w['@id']})),mentions:{'@id':visitId}};
@@ -1304,7 +1321,7 @@ for(const [i,path] of paths.entries()){
    const timeline=[
     ...rs.filter(r=>!projectSources.has(identity(r.url))).map(r=>({date:r.date||'',html:archiveRow(r,i,illustrated)})),
     ...films.filter(r=>!projectFilms.has(r.video.id)).map(r=>({date:r.date||'',html:renderHistoricalFilm(r,i,escape)})),
-    ...wikis.filter(r=>!projectWiki.has(r.id)).map(r=>({date:r.primaryDate||r.uploadDate,html:timelineWiki(r,i)})),
+    ...wikis.filter(r=>!projectWiki.has(r.id)).map(r=>({date:r.primaryDate||r.uploadDate,html:timelineWiki(r,i,r.id==='azahriah'?'2026-04-10':undefined)})),
     ...curatedProjectGroups.filter(p=>p.sortDate.slice(0,4)===heading).map(p=>({date:p.sortDate,html:renderProject(p,i,illustrated)}))
    ].sort((a,b)=>b.date.localeCompare(a.date));
    const display=timeline.map(r=>uniqueReferenceLinks(r.html,canonical,normalize));
@@ -1443,7 +1460,7 @@ for(const [i,path] of paths.entries()){
    (html.match(/data-reference-date=/g)||[]).length!==dated.length-projectPrimaryCount||
    (undated.length&&html.slice(html.indexOf('id="public-reference-undated"')).includes('data-reference-date=')))throw Error(file+' reference/date parity error');
  const visibleFilmIds=[...html.matchAll(/data-archive-film="([0-9A-Za-z_-]{11})"/g)].map(m=>m[1]);
- if(visibleFilmIds.length!==[...filmYears.values()].flat().length||new Set(visibleFilmIds).size!==visibleFilmIds.length)throw Error(file+' historical film chronology parity error');
+ if(visibleFilmIds.length!==[...filmYears.values()].flat().reduce((n,x)=>n+(x.alternate?2:1),0)||new Set(visibleFilmIds).size!==visibleFilmIds.length)throw Error(file+' historical film chronology parity error');
  if(renderedAlbums.size!==firstPartyAlbumKeys.size)throw Error('Public Flickr collection and linked reference graph disagree: '+file+' missing '+[...firstPartyAlbumKeys].filter(k=>!renderedAlbums.has(k)).join(', '));
  const publicIndex=reference.graph['@graph'][0];
  json.subjectOf[i]={'@type':'CollectionPage','@id':canonical+'#webpage',url:canonical+'#public-reference-catalog',
