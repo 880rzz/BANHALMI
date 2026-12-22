@@ -53,11 +53,13 @@ test('ConnectUs keeps the credited AmCham post under the existing album in each 
  const url=r.publication.url;
  const album=catalog.find(x=>x.url==='https://www.flickr.com/photos/vipach/albums/'+r.id+'/');
  assert.deepEqual(album.citation,[url]);
+ assert.equal(album.temporalCoverage,'2026-12-17');
  assert.equal(catalog.filter(x=>x.url===url).length,0);
  for(const p of ['event-references','de-at/eventreferenzen','hu/rendezvenyreferenciak']){
   const doc=fs.readFileSync(p+'/index.html','utf8');
   const card=doc.split('id="flickr-public-'+r.id+'"')[1].split('</article>')[0];
   assert.equal(doc.split('href="'+url+'"').length-1,1,p);
+  assert.match(card,/<time datetime="2026-12-17">/);
   assert.match(card,/data-reference-slot="publication"[^>]*>.*AmCham Austria.*LinkedIn/);
   assert.match(card,/data-reference-person[^>]*href="https:\/\/at.linkedin.com\/in\/christianwinkelhofer"/);
   assert.match(card,/data-reference-person[^>]*href="https:\/\/at.linkedin.com\/in\/saskia-wallner-a3599640"/);
