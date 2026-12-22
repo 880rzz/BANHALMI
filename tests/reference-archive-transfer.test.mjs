@@ -74,3 +74,30 @@ for(const [locale,file] of Object.entries(files))test(`All old archive evidence 
  assert.ok(links(studio).some(x=>x.endsWith('/artineris-evidence.json')));
  assert.ok(links(studio).some(x=>x==='https://www.banhalmi.art'+({'en':'','de-AT':'/de-at','hu':'/hu'}[locale])+'/writing.html#budapest-artineris'));
 });
+
+test('verified AmCham posts are catalog citations on their existing album projects',()=>{
+ const catalog=read('public-reference-catalog.json');
+ const registry=read('data/reference-amcham-post-tags.json');
+ const cases=[
+  ['72177720335829969','7509254328193298432'],
+  ['72177720336290536','7519388327616131072'],
+ ];
+ const routeItems=catalog.itemListElement.map(row=>row.item);
+ assert.equal(catalog.numberOfItems,routeItems.length);
+ for(const [album,post] of cases){
+  const albumKey=key('https://www.flickr.com/photos/vipach/albums/'+album);
+  const postKey='linkedin-post:'+post;
+  const source=registry.filter(x=>key(x.url)===postKey);
+  const albumRows=routeItems.filter(x=>key(x.url)===albumKey);
+  assert.equal(source.length,1,post+' has one verified source entry');
+  assert.equal(albumRows.length,1,album+' remains a single project');
+  assert.equal(routeItems.filter(x=>key(x.url)===postKey).length,0,post+' is not a separate project');
+  assert.equal(albumRows[0].citation.filter(u=>key(u)===postKey).length,1,post+' is one catalog citation');
+  for(const [locale,file] of Object.entries(files)){
+   const card=around(fs.readFileSync(file,'utf8'),source[0].card);
+   const cited=links(card).map(key);
+   assert.equal(cited.filter(k=>k===postKey).length,1,locale+' cites its own publisher source once');
+   assert.equal(cited.filter(k=>k===albumKey).length,1,locale+' retains its exact album');
+  }
+ }
+});
