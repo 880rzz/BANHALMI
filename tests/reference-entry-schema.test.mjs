@@ -11,6 +11,14 @@ const paths=['/event-references/','/de-at/eventreferenzen/','/hu/rendezvenyrefer
 const locale=['en','de-AT','hu-HU'];
 const json=JSON.parse(fs.readFileSync('public-reference-catalog.json','utf8'));
 const getId=url=>new URL(url).hash.slice(1);
+const reviewedCoverURLs=new Set([
+ '/assets/img/events/gallery/vienna-stephansdom-1956-memorial-interior.webp',
+ '/assets/img/events/gallery/vienna-indigo-denim-conversation.webp',
+ '/assets/img/events/gallery/vienna-collegium-hungaricum-remembrance-audience.webp',
+ '/assets/img/events/gallery/balaton-tekerj-a-sereggel-cyclists.webp',
+ '/assets/img/events/gallery/vienna-hungarian-delegation-greeting.webp'
+].map(path=>base+path));
+const verifiedFacts=new Map(JSON.parse(fs.readFileSync('data/reference-verified-public-facts.json','utf8')).map(f=>[f.id,f]));
 test('guest gala is only a personal header note; the Belvedere working reference keeps verified people',()=>{
  const guest='reference-entry-29a64634706cb382bdde';
  const raw=JSON.stringify(json);
@@ -66,7 +74,14 @@ function inspect(path,i){
    assert.equal(detail.inLanguage,locale[i]);
    if(detail['@type']==='WebPageElement'){
     assert.equal(detail.isPartOf['@id'],canonical+'#webpage');
-    assert.doesNotMatch(JSON.stringify(detail),/"(?:author|creator|publisher|datePublished|startDate|endDate|copyrightHolder|location)"/);
+    const {about,subjectOf,image,...unqualified}=detail;
+    if(image){
+     const {creator,copyrightHolder,...imageFacts}=image;
+     assert.doesNotMatch(JSON.stringify(imageFacts),/"(?:author|publisher|datePublished|startDate|endDate|location)"/);
+     if(creator||copyrightHolder)assert.ok(reviewedCoverURLs.has(image.contentUrl), 'No generic image ownership assertions on unmapped reference cards');
+    }
+    assert.doesNotMatch(JSON.stringify(unqualified),/"(?:author|creator|publisher|datePublished|startDate|endDate|copyrightHolder|location)"/);
+    if(!verifiedFacts.has(id))assert.ok(!about&&!subjectOf,'fallback must not invent an event or publisher: '+id);
     if(detail.image){
      assert.ok(detail.image.contentUrl.startsWith(base+'/assets/'));
      assert.ok(detail.image.height>0&&detail.image.width>0&&detail.image.name);
@@ -151,5 +166,92 @@ test('The 39 Flickr albums are first-party evidence and not new publications or 
     assert.equal(image.isBasedOn,'https://www.flickr.com/photos/vipach/'+record.photo.id+'/');
    }
   }
+ }
+});
+
+test('Primary reference cards project only the same visibly linked people, not roles or event attendance',()=>{
+ for(const path of paths){
+  const html=fs.readFileSync(path.slice(1)+'index.html','utf8'), canonical=base+path;
+  const graph=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([,raw])=>{
+   const node=JSON.parse(raw);
+   return node['@graph']||[node];
+  });
+  const primary=new Set(same(html));
+  let checked=0;
+  for(const [,attributes,body] of html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)){
+   const id=attributes.match(/(?:^|\s)id="([^"]+)"/)?.[1];
+   if(!primary.has(id))continue;
+   const node=graph.find(x=>x['@id']===canonical+'#'+id);
+   const fromMarkup=Array.from(new Map([...body.matchAll(/<a\b[^>]*\bdata-reference-person\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(([,href,inside])=>{
+    const url=new URL(href.replaceAll('&amp;','&')).href;
+    const name=inside.replace(/<span\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/span>/g,'').replace(/<[^>]+>/g,'').replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/\s+/gu,' ').trim().normalize('NFC');
+    return [JSON.stringify([name,url]),{'@type':'Person',name,subjectOf:{'@type':'WebPage',url}}];
+   })).values());
+   assert.deepEqual(node?.mentions||[],fromMarkup,id);
+   checked+=fromMarkup.length;
+  }
+  assert.equal(checked,190,path+' expected verified profile mentions');
+ }
+});
+
+test('Mention parser ignores decorative text, hidden and unsafe person links and de-duplicates equivalent links',()=>{
+ const card=referenceElement('<article data-reference-card="event" id="sample"><h3 data-reference-slot="title">Sample</h3><a data-reference-person href="https://example.test/interview?a=1&amp;b=2">Test&nbsp;Name<span aria-hidden="true">↗</span></a><a href="https://example.test/interview?a=1&amp;b=2" data-reference-person>Test Name</a><a data-reference-person href="https://name:password@example.test/">Do not include</a><div hidden><a data-reference-person href="https://outside.test/">Hide this</a></div><article data-reference-card="entry" id="child"><a data-reference-person href="https://outside.test/">Another card</a></article><a href="https://outside.test/">Unmarked</a></article>',base+paths[0],locale[0],{referenceLinkKey});
+ assert.deepEqual(card.schema.mentions,[{'@type':'Person',name:'Test Name',subjectOf:{'@type':'WebPage',url:'https://example.test/interview?a=1&b=2'}}]);
+});
+
+test('Opt-in event facts and press references preserve visible evidence and separate dates and roles',()=>{
+ assert.equal(verifiedFacts.size,4);
+ for(const [i,path] of paths.entries()){
+  const canonical=base+path,html=fs.readFileSync(path.slice(1)+'index.html','utf8');
+  const graph=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([,raw])=>{
+   const node=JSON.parse(raw);
+   return node['@graph']||[node];
+  });
+  for(const [id,fact] of verifiedFacts){
+   const pageNode=graph.find(n=>n['@id']===canonical+'#'+id);
+   const attrs=html.match(new RegExp('<article\\b[^>]*\\bid="'+id+'"[^>]*>[\\s\\S]*?<\\/article>'))?.[0];
+   assert.ok(attrs?.includes(fact.source),id+' checked source remains visible');
+   if(fact.visibleIntro)assert.ok(attrs.includes(fact.venue)&&pageNode.description.includes(fact.venue));
+   const event=pageNode.about;
+   assert.deepEqual(event,{
+    '@type':'Event','@id':canonical+'#'+id+'-event',name:fact.eventName[i],startDate:fact.eventDate,
+    location:{'@type':'Place',name:fact.venue,address:{'@type':'PostalAddress',addressLocality:fact.city[i],addressCountry:fact.country}},
+    ...(fact.organizer?{organizer:{'@type':'Organization',name:fact.organizer}}:{}),citation:fact.source
+   });
+   assert.equal(pageNode.organizer,undefined);
+   assert.equal(pageNode.publisher,undefined);
+   if(fact.press){
+    assert.notEqual(fact.press.datePublished,fact.eventDate,id+' publication is a separate date');
+    assert.deepEqual(pageNode.subjectOf,{
+     '@type':'Article',url:fact.source,...(fact.press.title?{name:fact.press.title}:{}),
+     datePublished:fact.press.datePublished,inLanguage:fact.press.inLanguage,publisher:{'@type':'Organization',name:fact.press.publisher},about:{'@id':event['@id']}
+    });
+   }else assert.equal(pageNode.subjectOf,undefined);
+  }
+ }
+});
+
+test('Reference covers use the exact six catalog rights fields for the five reviewed URLs only',()=>{
+ const catalog=JSON.parse(fs.readFileSync('data/image-catalog.json','utf8'));
+ const fields=['creator','copyrightHolder','creditText','copyrightNotice','license','acquireLicensePage'];
+ for(const path of paths){
+  const html=fs.readFileSync(path.slice(1)+'index.html','utf8'), canonical=base+path;
+  const primary=new Set(same(html));
+  const graph=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([,raw])=>{
+   const node=JSON.parse(raw);
+   return node['@graph']||[node];
+  });
+  const primaryImages=graph.filter(n=>n['@id']?.startsWith(canonical+'#')&&primary.has(n['@id'].split('#')[1])&&n.image).map(n=>n.image);
+  const mapped=primaryImages.filter(image=>reviewedCoverURLs.has(image.contentUrl));
+  assert.deepEqual(new Set(mapped.map(x=>x.contentUrl)),reviewedCoverURLs);
+  assert.equal(mapped.length,5);
+  for(const image of mapped){
+   const record=catalog.dataFeedElement.find(({item})=>item.contentUrl===image.contentUrl).item;
+   for(const field of fields){
+    assert.ok(record[field],image.contentUrl+' '+field);
+    assert.deepEqual(image[field],record[field],image.contentUrl+' '+field);
+   }
+  }
+  assert.equal(primaryImages.filter(x=>x.acquireLicensePage&&!reviewedCoverURLs.has(x.contentUrl)).length,0);
  }
 });
