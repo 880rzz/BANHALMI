@@ -1185,7 +1185,9 @@
         "exactLiveAtBaseline": true
       },
       "evaluationStatus": "offline_evidence_only_not_an_external_model_recommendation"
-    },
+    }
+  ],
+  "retiredArtistIntentBaseline": [
     {
       "intentId": "artists.vienna.en",
       "customerProblem": "An actor, musician, dancer or performer needs photographs for casting, a press kit or a professional portfolio.",
@@ -1243,7 +1245,9 @@
         "ctaInStaticHtml": true,
         "exactLiveAtBaseline": true
       },
-      "evaluationStatus": "offline_evidence_only_not_an_external_model_recommendation"
+      "evaluationStatus": "offline_evidence_only_not_an_external_model_recommendation",
+      "currentPortraitDestination": "https://www.banhalmiphotography.com/portrait/",
+      "interpretation": "Historical query observation before migration; do not treat as a fourth commercial owner or overwrite old ranking values."
     },
     {
       "intentId": "artists.budapest.en",
@@ -1302,7 +1306,9 @@
         "ctaInStaticHtml": true,
         "exactLiveAtBaseline": true
       },
-      "evaluationStatus": "offline_evidence_only_not_an_external_model_recommendation"
+      "evaluationStatus": "offline_evidence_only_not_an_external_model_recommendation",
+      "currentPortraitDestination": "https://www.banhalmiphotography.com/portrait/",
+      "interpretation": "Historical query observation before migration; do not treat as a fourth commercial owner or overwrite old ranking values."
     },
     {
       "intentId": "artists.vienna.hu-HU",
@@ -1361,7 +1367,9 @@
         "ctaInStaticHtml": true,
         "exactLiveAtBaseline": true
       },
-      "evaluationStatus": "offline_evidence_only_not_an_external_model_recommendation"
+      "evaluationStatus": "offline_evidence_only_not_an_external_model_recommendation",
+      "currentPortraitDestination": "https://www.banhalmiphotography.com/hu/portre/",
+      "interpretation": "Historical query observation before migration; do not treat as a fourth commercial owner or overwrite old ranking values."
     },
     {
       "intentId": "artists.budapest.hu-HU",
@@ -1420,7 +1428,9 @@
         "ctaInStaticHtml": true,
         "exactLiveAtBaseline": true
       },
-      "evaluationStatus": "offline_evidence_only_not_an_external_model_recommendation"
+      "evaluationStatus": "offline_evidence_only_not_an_external_model_recommendation",
+      "currentPortraitDestination": "https://www.banhalmiphotography.com/hu/portre/",
+      "interpretation": "Historical query observation before migration; do not treat as a fourth commercial owner or overwrite old ranking values."
     },
     {
       "intentId": "artists.vienna.de-AT",
@@ -1479,7 +1489,9 @@
         "ctaInStaticHtml": true,
         "exactLiveAtBaseline": true
       },
-      "evaluationStatus": "offline_evidence_only_not_an_external_model_recommendation"
+      "evaluationStatus": "offline_evidence_only_not_an_external_model_recommendation",
+      "currentPortraitDestination": "https://www.banhalmiphotography.com/de-at/portrait/",
+      "interpretation": "Historical query observation before migration; do not treat as a fourth commercial owner or overwrite old ranking values."
     },
     {
       "intentId": "artists.budapest.de-AT",
@@ -1538,7 +1550,9 @@
         "ctaInStaticHtml": true,
         "exactLiveAtBaseline": true
       },
-      "evaluationStatus": "offline_evidence_only_not_an_external_model_recommendation"
+      "evaluationStatus": "offline_evidence_only_not_an_external_model_recommendation",
+      "currentPortraitDestination": "https://www.banhalmiphotography.com/de-at/portrait/",
+      "interpretation": "Historical query observation before migration; do not treat as a fourth commercial owner or overwrite old ranking values."
     }
   ]
 }

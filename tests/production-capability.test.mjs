@@ -19,14 +19,10 @@ assert.match(capability.experience.attribution, /not project clients or scope/);
 assert.match(capability.historicalPhotography.description, /ShootEasy/);
 assert.match(capability.historicalPhotography.description, /not evidence/);
 
-const paths = {
-  en: ['index.html', 'fine-art/index.html', 'classic car', 'not a client project'],
-  'de-AT': ['de-at/index.html','de-at/fine-art/index.html','Oldtimer','kein Kundenprojekt'],
-  'hu-HU': ['hu/index.html','hu/muveszi-fotografia/index.html','oldtimer','nem ügyfélreferencia']
-};
+const paths = {en:'index.html','de-AT':'de-at/index.html','hu-HU':'hu/index.html'};
 const section = (s, id) => s.match(new RegExp('<section[^>]*id="'+id+'"[^>]*>[\\s\\S]*?</section>'))?.[0];
 const pathFile = url => new URL(url).pathname.slice(1)+'index.html';
-for (const [l,[home, fine,exampleLabel, exampleBoundary]] of Object.entries(paths)) {
+for (const [l,home] of Object.entries(paths)) {
   const details = new URL(capability.routes[l].details);
   const enquiry = new URL(capability.routes[l].enquiry);
   assert.equal(details.origin, enquiry.origin);
@@ -34,16 +30,18 @@ for (const [l,[home, fine,exampleLabel, exampleBoundary]] of Object.entries(path
   assert.match(enquiry.pathname, /contact|kontakt|kapcsolat/);
   assert.ok(read(pathFile(enquiry.href)).includes('id="'+enquiry.hash.slice(1)+'"'), l+' existing enquiry anchor');
   assert.ok(section(read(home),'professional-continuity').includes('href="'+details.pathname+details.hash+'"'));
-  assert.ok(section(read(fine),'art-directed-concept').includes('href="'+details.pathname+details.hash+'"'));
   const brand = read(pathFile(details.href));
+  const concept=brand.match(/<details id="art-directed-concept"[^>]*>[\s\S]*?<\/details>/)?.[0];
+  assert.ok(concept,l+': the Brand decision hosts the migrated creative brief');
+  assert.match(concept,/visual concept|képi koncepció|Bildkonzept/i);
   const scoped = section(brand, 'production-capability');
   assert.ok(scoped.includes(capability.localizedNames[l]));
   assert.ok(scoped.includes('href="'+enquiry.pathname+enquiry.hash+'"'));
   assert.doesNotMatch(scoped, /data-production-reference|data-production-example|Join the Wave|KNVB|ShootEasy/, l + ': service pricing and production descriptions must not spotlight a project');
   assert.doesNotMatch(scoped, /#quote-calculator|data-pricing-disclosure|OfferCatalog|"@type":"Service"/i);
   const cards = section(read(home), 'services');
-  assert.equal((cards.match(/class="card reveal"/g)||[]).length, 4);
+  assert.equal((cards.match(/class="card reveal"/g)||[]).length, 3);
   assert.doesNotMatch(cards, /production-capability/);
   for (const f of ['llms.txt','llms-full.txt','ai.txt']) assert.ok(read(f).includes(details.href));
 }
-console.log('Full production capability: localized on-demand team, precise attribution, existing contact, prices and four services remain separate.');
+console.log('Full production capability: localized on-demand team, precise attribution, existing contact, prices and three services remain separate.');

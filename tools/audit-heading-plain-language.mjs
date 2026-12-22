@@ -23,9 +23,6 @@ const expected={
   'event-photography/index.html':{h1:'Event photography for conferences and corporate events',h2:['Speakers, guests, atmosphere and key moments.']},
   'hu/rendezvenyfotozas/index.html':{h1:'Rendezvényfotózás konferenciákhoz és céges eseményekhez',h2:['Előadók, vendégek, hangulat és fontos pillanatok.']},
   'de-at/eventfotografie/index.html':{h1:'Eventfotografie für Konferenzen und Firmenveranstaltungen',h2:['Redner:innen, Gäste, Atmosphäre und wichtige Momente.']},
-  'fine-art/index.html':{h1:'Artist portraits and performer portfolios',h2:['A photographic concept made for its intended use','Photographs for press, casting, websites and promotion.']},
-  'hu/muveszi-fotografia/index.html':{h1:'Művészportré és előadói portfólió',h2:['Fotókoncepció a tényleges felhasználáshoz','Fotók sajtóhoz, castinghoz, weboldalhoz és promócióhoz.']},
-  'de-at/fine-art/index.html':{h1:'Künstlerporträts und Portfolios für Bühnenberufe',h2:['Ein Fotokonzept für den tatsächlichen Einsatz','Fotos für Presse, Casting, Website und Promotion.']},
   'about/index.html':{h1:'Norbert Bánhalmi',h2:['How I work with people in front of the camera.','Turning points in my work.','Studios and office in Vienna and Budapest']},
   'hu/eletmu/index.html':{h1:'Norbert Bánhalmi',h2:['Hogyan dolgozom azokkal, akiket fényképezek.','Szakmai fordulópontok.','Stúdiók és iroda Bécsben és Budapesten']},
   'de-at/werk/index.html':{h1:'Norbert Bánhalmi',h2:['Wie ich mit Menschen vor der Kamera arbeite.','Wichtige Wendepunkte meiner Arbeit.','Studios und Büro in Wien und Budapest']}
@@ -51,6 +48,25 @@ for(const [file,contract] of Object.entries(expected)){
   if(got.h1[0]!==contract.h1)failures.push(`${file}: H1 mismatch: "${got.h1[0]||''}"`);
   for(const h2 of contract.h2||[])if(!got.h2.includes(h2))failures.push(`${file}: required plain-language H2 missing: ${h2}`);
   for(const phrase of forbidden)if(got.text.includes(phrase))failures.push(`${file}: retired abstract/marketing heading remains: ${phrase}`);
+}
+// Preserve exactly one useful, translated heading on each moved service address.
+const retiredBridges=[
+  ['fine-art/index.html','The Photography service has moved','/portrait/'],
+  ['hu/muveszi-fotografia/index.html','A fotózási szolgáltatás új helyre költözött','/hu/portre/'],
+  ['de-at/fine-art/index.html','Die Fotoleistung ist umgezogen','/de-at/portrait/']
+];
+for(const [file,title,dest] of retiredBridges){
+  const got=headings(file);
+  const html=fs.readFileSync(file,'utf8');
+  if(got.h1.length!==1||got.h1[0]!==title)failures.push(`${file}: localized move heading missing`);
+  if(got.h2.length)failures.push(`${file}: retired address must not restore commercial sections`);
+  for(const phrase of forbidden)if(got.text.includes(phrase))failures.push(`${file}: retired abstract/marketing heading remains: ${phrase}`);
+  const host='https://www.banhalmiphotography.com';
+  const target=host+dest;
+  const refresh=html.match(/<meta\s+http-equiv="refresh"\s+content="0;url=([^"]+)"/i)?.[1];
+  if(!html.includes(`<link rel="canonical" href="${target}">`)||!refresh||URL.parse(refresh,host)?.href!==target){
+    failures.push(`${file}: same-language Portrait canonical and fallback redirect required`);
+  }
 }
 if(failures.length){console.error(failures.join('\n'));process.exit(1);}
 console.log(`Plain-human heading gate PASS: ${Object.keys(expected).length} Professional EN/HU/DE priority routes use concrete H1/H2 copy and retired abstract headings cannot return.`);

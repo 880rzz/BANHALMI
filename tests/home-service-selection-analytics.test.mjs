@@ -3,19 +3,19 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const source = readFileSync('assets/js/home-service-analytics.js', 'utf8');
-const script = '/assets/js/home-service-analytics.js?v=20261118-service-choice-v1';
+const script = '/assets/js/home-service-analytics.js?v=20261222-service-choice-v2';
 const locales = {
   '/': { code: 'en', file: 'index.html', paths: {
     '/portrait/': 'portrait', '/lifestyle/': 'brand',
-    '/event-photography/': 'event', '/fine-art/': 'artists'
+    '/event-photography/': 'event'
   }},
   '/hu/': { code: 'hu', file: 'hu/index.html', paths: {
     '/hu/portre/': 'portrait', '/hu/brand/': 'brand',
-    '/hu/rendezvenyfotozas/': 'event', '/hu/muveszi-fotografia/': 'artists'
+    '/hu/rendezvenyfotozas/': 'event'
   }},
   '/de-at/': { code: 'de', file: 'de-at/index.html', paths: {
     '/de-at/portrait/': 'portrait', '/de-at/brand/': 'brand',
-    '/de-at/eventfotografie/': 'event', '/de-at/fine-art/': 'artists'
+    '/de-at/eventfotografie/': 'event'
   }}
 };
 assert.ok(!/fetch\s*\(|XMLHttpRequest|sendBeacon|localStorage\.setItem/.test(source),
@@ -25,8 +25,8 @@ for (const [pathname, locale] of Object.entries(locales)) {
   const html = readFileSync(locale.file, 'utf8');
   assert.equal(html.split(script).length - 1, 1, pathname + ' analytics script is loaded once');
   const serviceSection = html.match(/<section id="services"[\s\S]*?<\/section>/)?.[0] || '';
-  assert.equal((serviceSection.match(/class="card reveal"/g) || []).length, 4,
-    pathname + ' keeps four existing service cards');
+  assert.equal((serviceSection.match(/class="card reveal"/g) || []).length, 3,
+    pathname + ' keeps three current service cards');
 
 
   assert.doesNotMatch(serviceSection, /home-cv-package|portrait_mode=headshotcv/, 'one localized portrait entry covers both offerings');
@@ -35,14 +35,14 @@ for (const [pathname, locale] of Object.entries(locales)) {
   assert.ok(portrait?.includes('href="' + portraitPath + '"'), 'the combined portrait card goes to the service page top');
   assert.match(portrait, /cv-homepage-portrait-960\.webp[^>]+width="960" height="960"/);
   const expectedPrices = {
-    '/': ['CV / Headshot: €120', 'Executive: from €499', 'From €790', 'From €490', 'From €690'],
-    '/hu/': ['CV / Headshot: 120 €', 'Vezetői portré: 499 €-tól', '790 €-tól', '490 €-tól', '690 €-tól'],
-    '/de-at/': ['Bewerbungsfoto / Headshot: 120 €', 'Executive-Porträt: ab 499 €', 'Ab 790 €', 'Ab 490 €', 'Ab 690 €']
+    '/': ['CV / Headshot: €120', 'Executive: from €499', 'From €790', 'From €490'],
+    '/hu/': ['CV / Headshot: 120 €', 'Vezetői portré: 499 €-tól', '790 €-tól', '490 €-tól'],
+    '/de-at/': ['Bewerbungsfoto / Headshot: 120 €', 'Executive-Porträt: ab 499 €', 'Ab 790 €', 'Ab 490 €']
   };
   const renderedPrices = Array.from(serviceSection.matchAll(/<small class="home-service-price"><strong>([^<]+)<\/strong>/g), match => match[1]);
   assert.deepEqual(renderedPrices, expectedPrices[pathname], pathname + ' shows each price in EUR');
   if (pathname === '/hu/') {
-    assert.equal((serviceSection.match(/Ft(?:-tól)?, tájékoztató ár/g) || []).length, 5);
+    assert.equal((serviceSection.match(/Ft(?:-tól)?, tájékoztató ár/g) || []).length, 4);
   }
 
   let onClick;
@@ -91,10 +91,11 @@ for (const [pathname, locale] of Object.entries(locales)) {
     consent = false;
   }
   consent = true;
+  for (const retired of ['/fine-art/','/hu/muveszi-fotografia/','/de-at/fine-art/']) click(retired);
   click('/requestaquote/');
   click('/requestaquote/?service=portrait&portrait_mode=headshotcv#quote-calculator');
   click('/portrait/', false);
-  assert.equal(calls.length, 0, 'only the exact four cards can be counted');
+  assert.equal(calls.length, 0, 'only the exact three cards can be counted');
   window.BANHALMI_ANALYTICS = null;
   click(Object.keys(locale.paths)[0]);
   assert.equal(calls.length, 0, 'no event without loaded consent API');
@@ -107,4 +108,4 @@ runInNewContext(source, {
 });
 assert.equal(outsideHomeListeners, 0, 'service tracker does not bind on non-homepage routes');
 
-console.log('Homepage service selection analytics PASS: all 12 paths, consent deny/grant/revoke, allowlisted labels, no PII and no off-homepage listeners.');
+console.log('Homepage service selection analytics PASS: all nine paths, consent deny/grant/revoke, allowlisted labels, no PII and no off-homepage listeners.');

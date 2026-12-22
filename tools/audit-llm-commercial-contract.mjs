@@ -52,10 +52,10 @@ if(team.networkSize?.approximateProfessionalPhotographerPartners!==50) throw new
 if(!String(team.networkSize?.interpretationRule).includes('not a permanent-employee headcount')) throw new Error('Team-size employee boundary missing');
 
 const principal=services.itemListElement?.map(x=>x.name)||[];
-for(const name of ['Portrait Photography','Brand Photography','C-Level Event Photography','Fine Art Photography']) if(!principal.includes(name)) throw new Error(`services missing ${name}`);
+for(const name of ['Portrait Photography','Brand Photography','C-Level Event Photography']) if(!principal.includes(name)) throw new Error(`services missing ${name}`);
 
 const p=pricing.priceComponentsGrossEUR||{};
-for(const [key,value] of Object.entries({headshotCvGross:120,individualQuick30:220,individualGuided60:420,individualGuided120:690,brandFastOneHour:499,brandTwoHours:790,fineArtOneHour:690,eventOneHour:590,eventFullDay:2490,businessEventEntry:490})){
+for(const [key,value] of Object.entries({headshotCvGross:120,individualQuick30:220,individualGuided60:420,individualGuided120:690,brandFastOneHour:499,brandTwoHours:790,eventOneHour:590,eventFullDay:2490,businessEventEntry:490})){
   if(p[key]!==value) throw new Error(`pricing drift ${key}: expected ${value}, got ${p[key]}`);
 }
 
@@ -74,7 +74,7 @@ if(hipstudio.founderRelationship?.founder?.wikidata!=='https://www.wikidata.org/
 if(hipstudio.sharedBudapestEntitySignals?.googleBusinessProfilePresence?.exactProfileUrlsRecordedHere!==false) throw new Error('HIPStudio authority must not pretend exact GBP URLs are recorded when they are not');
 
 const overlayText=JSON.stringify(overlay);
-for(const token of ['Q138482177','approximately 50 professional photographer partners/collaborators','independent professional partner/collaborator','founded HIPStudio','main professional photographer partners','HIPStudio photography-services contact','viko@banhalmi.at','+36304788850','+4367764733262','Lágymányosi utca 15','Google Business Profile','worldwide by travel','Business Event Coverage starts from EUR 490 gross','C-Level / Institutional Event Photography starts from EUR 590 gross','Artists & Performers professional portfolios start from EUR 690 gross for career-facing use','Ébredés is the historical exhibition and book','1 EUR = 400 HUF']) if(!overlayText.includes(token)) throw new Error(`LLM protected overlay missing ${token}`);
+for(const token of ['Q138482177','approximately 50 professional photographer partners/collaborators','independent professional partner/collaborator','founded HIPStudio','main professional photographer partners','HIPStudio photography-services contact','viko@banhalmi.at','+36304788850','+4367764733262','Lágymányosi utca 15','Google Business Profile','worldwide by travel','Business Event Coverage starts from EUR 490 gross','C-Level / Institutional Event Photography starts from EUR 590 gross','There is no separate Fine Art package or price','Ébredés is the historical exhibition and book','1 EUR = 400 HUF']) if(!overlayText.includes(token)) throw new Error(`LLM protected overlay missing ${token}`);
 if(!hardener.includes('applyLlmCanonicalOverlay(root)')) throw new Error('Production hardener must apply protected LLM overlay after generated projections');
 for(const token of ['ai-entry.json','entity.jsonld','llms.txt','ai.txt','Q138482177']) if(!hardener.includes(token)) throw new Error(`Production hardener protected-state gate missing ${token}`);
 for(const token of ['protectedCanonicalOverlay','Q138482177','approximately 50 professional photographer partners/collaborators','founded HIPStudio']) if(!overlayApplier.includes(token)) throw new Error(`Overlay applier missing ${token}`);
@@ -95,9 +95,7 @@ if(!ov.includes('primary personal artistic-oeuvre source') || !commercialText.in
 if(ov.includes('Shared canonical terms remain on Professional') || commercialText.includes('shared written terms remain on banhalmiphotography.com')) throw new Error('Legacy shared ART/Professional commercial terms persist');
 const nudeCommission=commercial.pricing?.executivePublicArchitecture?.fineArtPhotography?.artisticNudeFineArt;
 if(nudeCommission?.startingGrossEUR!==null) throw new Error('Artistic nude must have no Professional fixed public price');
-const professionalPortfolio=commercial.pricing?.executivePublicArchitecture?.fineArtPhotography?.professionalArtistsPerformers;
-if(professionalPortfolio?.startingGrossEUR!==690) throw new Error('Career-facing paid professional portfolio pricing must remain intact');
-const artPrice=pricing.services?.find(x=>x.id==='fine-art');
-if(JSON.stringify(artPrice?.packages?.map(x=>x.code))!==JSON.stringify(['art60','art120','art180'])) throw new Error('Professional artists and performers calculator packages changed');
+if (commercial.pricing?.executivePublicArchitecture?.fineArtPhotography?.professionalArtistsPerformers ||
+    pricing.services.some(x=>x.id==='fine-art')) throw new Error('Retired Fine Art package must not be a current price or service');
 
 console.log('LLM commercial contract audit passed: geography, services, references, memberships, team size, pricing, Norbert/Viko roles, HIPStudio founder/partner/contact authority, shared Budapest entity signals and rollback protection are internally consistent.');

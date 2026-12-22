@@ -1,6 +1,6 @@
 {
-  "version": "2026-10-18",
-  "rule": "Four primary professional choices; simple headshot and organiser paths remain visible secondary entries. Private artistic photography belongs to ART; pricing and contract data remain shared, unchanged.",
+  "version": "2026-12-22",
+  "rule": "Three primary professional choices. Performer portraits belong to Portrait, campaign concepts to Brand, and independent artistic work to BANHALMI ART. Simple headshot and organiser paths remain available.",
   "locales": {
     "en": {
       "home": "index.html",
@@ -22,12 +22,6 @@
           "label": "Event photography",
           "description": "People, conversations and defining moments at your business event.",
           "url": "/event-photography/"
-        },
-        {
-          "id": "artists",
-          "label": "Artists & performers",
-          "description": "Portraits and portfolios for casting, agencies, press and your work on stage.",
-          "url": "/fine-art/#artist-packages-guide"
         }
       ],
       "secondary": {
@@ -57,12 +51,6 @@
           "label": "Rendezvényfotózás",
           "description": "Emberek, találkozások és meghatározó pillanatok az üzleti eseményén.",
           "url": "/hu/rendezvenyfotozas/"
-        },
-        {
-          "id": "artists",
-          "label": "Művészek és előadók",
-          "description": "Portrék és portfólió castinghoz, ügynökségnek, sajtóhoz és színpadi munkához.",
-          "url": "/hu/muveszi-fotografia/#artist-packages-guide"
         }
       ],
       "secondary": {
@@ -92,12 +80,6 @@
           "label": "Eventfotografie",
           "description": "Menschen, Begegnungen und wichtige Momente bei Ihrer Geschäftsveranstaltung.",
           "url": "/de-at/eventfotografie/"
-        },
-        {
-          "id": "artists",
-          "label": "Kunst & Performance",
-          "description": "Porträts und Portfolios für Casting, Agenturen, Presse und Bühnenarbeit.",
-          "url": "/de-at/fine-art/#artist-packages-guide"
         }
       ],
       "secondary": {

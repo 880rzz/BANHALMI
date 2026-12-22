@@ -14,10 +14,10 @@ const locales = { en: 'en', de: 'de-AT', hu: 'hu-HU' };
 const cities = { vienna: { en: 'Vienna', de: 'Wien', hu: 'Bécs' }, budapest: { en: 'Budapest', de: 'Budapest', hu: 'Budapest' } };
 const sitemap=read('sitemap.xml');
 assert.equal(api.canonicalServiceOwnerSource, base+'/service-owner-routing.json');
-assert.equal(owners.length,4);
-assert.equal(Object.keys(api.canonicalServiceOwners).length,4);
-assert.equal(registry.records.length,24);
-assert.equal(new Set(registry.records.map(x=>x.intentId)).size,24);
+assert.equal(owners.length,3);
+assert.equal(Object.keys(api.canonicalServiceOwners).length,3);
+assert.equal(registry.records.length,18);
+assert.equal(new Set(registry.records.map(x=>x.intentId)).size,18);
 const articles = ['llms.txt','ai.txt'].map(read).map(x => x.split('## Canonical service routing by language\n')[1].split('\n\n')[0]);
 for (const service of owners) {
   for (const [code, locale] of Object.entries(locales)) {
@@ -39,7 +39,7 @@ for (const service of owners) {
     assert.equal(svc.length,1);
     assert.equal(svc[0].provider?.['@id'],people);
     for (const [market, labels] of Object.entries(cities)) {
-      const id=(service.service==='fine-art'?'artists':service.service)+'.'+market+'.'+locale;
+      const id=service.service+'.'+market+'.'+locale;
       const rec=registry.records.find(x=>x.intentId===id);
       assert.equal(rec?.primaryLandingPage,url);
       assert.equal(rec.city,labels[code]); assert.equal(rec.locale,locale); assert.equal(rec.desiredRankingUrl,url);
@@ -57,5 +57,7 @@ for (const service of owners) {
     }
   }
 }
+assert.equal(registry.retiredArtistIntentBaseline.length,6);
+assert.ok(registry.retiredArtistIntentBaseline.every(x => x.intentId.startsWith('artists.') && Object.values(api.canonicalServiceOwners.portrait).includes(x.currentPortraitDestination)));
 assert.doesNotMatch(articles.join('\n'),/\/fine-art\/ route is legacy/i);
-console.log('PASS: 24/24 offline intent-location-language routes, live-compatible SEO contracts and supported CTA targets; no external AI result implied.');
+console.log('PASS: 18/18 offline intent-location-language routes, live-compatible SEO contracts and supported CTA targets; no external AI result implied.');

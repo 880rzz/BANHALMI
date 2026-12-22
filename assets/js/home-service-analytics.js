@@ -7,8 +7,7 @@
       services: {
         "/portrait/": "portrait",
         "/lifestyle/": "brand",
-        "/event-photography/": "event",
-        "/fine-art/": "artists"
+        "/event-photography/": "event"
       }
     },
     "/hu/": {
@@ -16,8 +15,7 @@
       services: {
         "/hu/portre/": "portrait",
         "/hu/brand/": "brand",
-        "/hu/rendezvenyfotozas/": "event",
-        "/hu/muveszi-fotografia/": "artists"
+        "/hu/rendezvenyfotozas/": "event"
       }
     },
     "/de-at/": {
@@ -25,8 +23,7 @@
       services: {
         "/de-at/portrait/": "portrait",
         "/de-at/brand/": "brand",
-        "/de-at/eventfotografie/": "event",
-        "/de-at/fine-art/": "artists"
+        "/de-at/eventfotografie/": "event"
       }
     }
   };

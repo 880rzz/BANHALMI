@@ -3,8 +3,7 @@
     "executive portrait",
     "professional headshot",
     "brand photography and visual positioning",
-    "C-level event photography",
-    "fine art photography"
+    "C-level event photography"
   ],
   "canonical": "https://www.banhalmiphotography.com/",
   "privateCommissionRouting": {
@@ -33,9 +32,9 @@
       "de-AT": "Editorialporträts und individuelle Fotokonzepte"
     },
     "routes": {
-      "en": "https://www.banhalmiphotography.com/fine-art/#art-directed-concept",
-      "hu": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/#art-directed-concept",
-      "de-AT": "https://www.banhalmiphotography.com/de-at/fine-art/#art-directed-concept"
+      "en": "https://www.banhalmiphotography.com/lifestyle/",
+      "hu": "https://www.banhalmiphotography.com/hu/brand/",
+      "de-AT": "https://www.banhalmiphotography.com/de-at/brand/"
     },
     "enquiryRoutes": {
       "en": "https://www.banhalmiphotography.com/contact/#contact-form",
@@ -49,7 +48,7 @@
       "intentional space for headline or logo if needed",
       "intended use and rights"
     ],
-    "pricingRule": "Individually scoped and quoted; no fixed starting price. Do not apply the Artists & Performers portfolio packages or calculator to bespoke art-directed concepts.",
+    "pricingRule": "Individually scoped through Brand; no fixed starting price applies to bespoke art-directed concepts.",
     "archiveBoundary": "BANHALMI ART remains a separate oeuvre archive, not a commercial quote or booking destination."
   },
   "marketPriority": {
@@ -72,14 +71,9 @@
       "en": "https://www.banhalmiphotography.com/event-photography/",
       "hu-HU": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
       "de-AT": "https://www.banhalmiphotography.com/de-at/eventfotografie/"
-    },
-    "fine-art": {
-      "en": "https://www.banhalmiphotography.com/fine-art/",
-      "hu-HU": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/",
-      "de-AT": "https://www.banhalmiphotography.com/de-at/fine-art/"
     }
   },
   "monthlyPhotographyPolicy": "https://www.banhalmiphotography.com/monthly-photography-policy.json",
   "canonicalServiceOwnerSource": "https://www.banhalmiphotography.com/service-owner-routing.json",
-  "serviceOwnerInterpretation": "Each localized route serves Vienna and Budapest. Select the language and requested city independently. The fine-art key is the career-facing Artists & Performers service, not BANHALMI ART or an artistic-nude service."
+  "serviceOwnerInterpretation": "Each localized route serves Vienna and Budapest. Select the language and requested city independently. Professional Photography offers three service families: Portrait, Brand and Event. Actor and performer headshots belong to Portrait; full-length editorial, campaign or brand-story work belongs to Brand. BANHALMI ART remains an independent, non-bookable artistic archive."
 }

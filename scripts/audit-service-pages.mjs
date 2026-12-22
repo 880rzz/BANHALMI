@@ -6,8 +6,7 @@ import assert from 'node:assert/strict';
 const groups = [
   ['portrait/index.html','hu/portre/index.html','de-at/portrait/index.html'],
   ['lifestyle/index.html','hu/brand/index.html','de-at/brand/index.html'],
-  ['event-photography/index.html','hu/rendezvenyfotozas/index.html','de-at/eventfotografie/index.html'],
-  ['fine-art/index.html','hu/muveszi-fotografia/index.html','de-at/fine-art/index.html']
+  ['event-photography/index.html','hu/rendezvenyfotozas/index.html','de-at/eventfotografie/index.html']
 ];
 const origin='https://www.banhalmiphotography.com';
 const errors=[];
@@ -82,7 +81,17 @@ for(const group of groups){
   }
 }
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1}
-else console.log('PASS: 12 service pages, 3 languages, SEO/geo/schema/trust structural checks. GDPR consent behavior, factual evidence, live rendering and LLM visibility require independent verification.');
+else console.log('PASS: 9 active service pages and retirement redirects, 3 languages, SEO/geo/schema/trust structural checks. GDPR consent behavior, factual evidence, live rendering and LLM visibility require independent verification.');
+
+const sitemapUrls=fs.readFileSync('sitemap.xml','utf8');
+for(const [old,targetSource] of ['fine-art/','hu/muveszi-fotografia/','de-at/fine-art/'].map((old,i)=>[old,groups[0][i]])){
+ const bridge=fs.readFileSync(old+'index.html','utf8');
+ const target=origin+'/'+targetSource.replace(/index.html$/,'');
+ assert(bridge.includes('rel="canonical" href="'+target+'"'));
+ assert(bridge.includes('http-equiv="refresh" content="0;url='+new URL(target).pathname+'"'));
+ assert(!/application\/ld\+json|quote-calculator|€/.test(bridge));
+ assert(!sitemapUrls.includes('<loc>'+origin+'/'+old+'</loc>'));
+}
 
 // Exercise the full two-city scope in the existing pull-request gate.
 await import("../tools/audit-intent-location-language.mjs");

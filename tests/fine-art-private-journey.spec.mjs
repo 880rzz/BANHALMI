@@ -1,79 +1,72 @@
 import { test, expect } from '@playwright/test';
 
-const routes=['/fine-art/','/hu/muveszi-fotografia/','/de-at/fine-art/'];
+const locales=[
+  ['/fine-art/','/portrait/','/lifestyle/','/terms-conditions/','/requestaquote/','https://www.banhalmi.art/#works'],
+  ['/hu/muveszi-fotografia/','/hu/portre/','/hu/brand/','/hu/aszf/','/hu/ajanlatkeres/','https://www.banhalmi.art/hu/#works'],
+  ['/de-at/fine-art/','/de-at/portrait/','/de-at/brand/','/de-at/agb/','/de-at/anfrage/','https://www.banhalmi.art/de-at/#works']
+];
 
-for(const route of routes)for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
-  test(`${route} only serves the public Fine Art gallery at ${viewport.width}px`,async({page})=>{
-    await page.setViewportSize(viewport);
-    await page.emulateMedia({reducedMotion:'reduce'});
-    await page.addInitScript(()=>{
-      const now=Date.now();
-      localStorage.setItem('banhalmi_consent_v3',JSON.stringify({choice:'essential',version:'3.0',savedAt:now,expiresAt:now+180*24*60*60*1000}));
-    });
-    const requested=new Set();
-    page.on('request',request=>{
-      const path=new URL(request.url()).pathname;
-      if(/^\/assets\/img\/fine-art\/(?:archive-extended|service-gallery|age-preview)\//.test(path))requested.add(path);
-    });
-    await page.route('**/*',request=>{
-      const url=new URL(request.request().url());
-      return url.hostname==='127.0.0.1'?request.continue():request.abort();
-    });
-    await page.goto(route,{waitUntil:'domcontentloaded'});
-    await page.locator('[data-service-approach] a[href="#fine-art-selected-work"]').click();
-    await expect(page).toHaveURL(/#fine-art-selected-work$/);
-    const gallery=page.locator('#fine-art-selected-work');
-    await expect(gallery).toBeVisible();
-    await expect(page.locator('#private-conversation,#personal-fine-art,#archive-references')).toHaveCount(3);
-    const quote=page.locator('a[data-service-custom-quote]').last();
-    const conversion=new URL(await quote.getAttribute('href'),page.url());
-    expect(conversion.searchParams.get('art_type')).toBe('performer');
-    expect(conversion.hash).toBe('#quote-calculator');
-    const buttons=gallery.locator('[data-universal-gallery-scope="public-art"] button[data-lightbox-src]');
-    await expect(buttons).toHaveCount(39);
-    const roster=await buttons.evaluateAll(items=>items.map(b=>b.getAttribute('data-lightbox-src')));
-    const responsive=await buttons.evaluateAll(items=>items.flatMap(b=>
-      [...b.querySelectorAll('img[srcset],source[srcset]')].flatMap(element=>
-        element.getAttribute('srcset').split(',').map(value=>value.trim().split(/\s+/)[0])
-      )
-    ));
-    const expectedRequests=new Set([...roster,...responsive]);
-    await expect(page.locator('#adult-artistic-work,[data-age-restricted],[data-universal-gallery-scope="adult-art"]')).toHaveCount(0);
-
-    const lightbox=page.locator('[data-universal-lightbox]');
-    const shown=lightbox.locator('img');
-    await buttons.first().click();
-    await expect(lightbox).toHaveAttribute('aria-hidden','false');
-    await expect(shown).toHaveAttribute('src',roster[0]);
-    const caption=lightbox.locator('figcaption');
-    await expect(caption).toBeVisible();
-    await expect(caption).toHaveText(await buttons.first().getAttribute('data-lightbox-cap'));
-    const rightsLinks=lightbox.locator('.universal-lightbox-links a');
-    await expect(rightsLinks).toHaveCount(2);
-    await expect(rightsLinks.first()).toHaveAttribute('href',await buttons.first().getAttribute('data-lightbox-link-1'));
-    await expect(rightsLinks.last()).toHaveAttribute('href',await buttons.first().getAttribute('data-lightbox-link-2'));
-    await page.keyboard.press('ArrowLeft');
-    await expect(shown).toHaveAttribute('src',roster.at(-1));
-    expect(roster.at(-1)).toMatch(/study-01-horizontal-light\.webp$/);
-    await expect(caption).toBeVisible();
-    await expect(caption).toHaveText(await buttons.last().getAttribute('data-lightbox-cap'));
-    await expect(rightsLinks).toHaveCount(0);
-    for(const src of roster){
-      await page.keyboard.press('ArrowRight');
-      await expect(shown).toHaveAttribute('src',src);
-      if(/(?:alley-beige-coat|windblown-close-up|longboard-city|curly-haired-upward-gaze)-portrait\.webp$/.test(src)){
-        const thumb=buttons.nth(roster.indexOf(src));
-        await expect(caption).toHaveText(await thumb.getAttribute('data-lightbox-cap'));
-        await expect(rightsLinks).toHaveCount(2);
-        await expect(rightsLinks.first()).toHaveAttribute('href',await thumb.getAttribute('data-lightbox-link-1'));
-        await expect(rightsLinks.last()).toHaveAttribute('href',await thumb.getAttribute('data-lightbox-link-2'));
+for(const [old,portrait,brand,terms,quote,art] of locales){
+  for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
+    test(`${old} navigates to current service galleries with readable credits at ${viewport.width}px`,async({page})=>{
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await page.addInitScript(()=>{
+        const now=Date.now();
+        localStorage.setItem('banhalmi_consent_v3',JSON.stringify({choice:'essential',version:'3.0',savedAt:now,expiresAt:now+180*24*60*60*1000}));
+      });
+      const requested=new Set();
+      page.on('request',req=>{
+        const path=new URL(req.url()).pathname;
+        if(/^\/assets\/img\/fine-art\//.test(path))requested.add(path);
+      });
+      await page.route('**/*',route=>{
+        const url=new URL(route.request().url());
+        if (url.href===art.split('#')[0]) return route.fulfill({contentType:'text/html',body:'<h1>ART route fixture</h1>'});
+        return url.hostname==='127.0.0.1'?route.continue():route.abort();
+      });
+      const absolute=route=>new URL(route,'http://127.0.0.1:4173').href;
+      await page.goto(old);
+      await expect(page).toHaveURL(absolute(portrait));
+      await expect(page.locator('details[open][data-service-decision]')).toHaveCount(0);
+      await page.goto(old+'#professional-portfolio');
+      await expect(page).toHaveURL(absolute(portrait+'#professional-portfolio'));
+      await expect(page.locator('#professional-portfolio')).toHaveAttribute('open','');
+      await page.goto(old+'#personal-fine-art');
+      await expect(page).toHaveURL(art);
+      const allowed=new Set();
+      for(const [dest,amount] of [[portrait,16],[brand,6]]){
+        if (dest===brand) {
+          await page.goto(old+'#art-directed-concept');
+          await expect(page).toHaveURL(absolute(brand+'#art-directed-concept'));
+          await expect(page.locator('#art-directed-concept')).toHaveAttribute('open','');
+        } else {
+          await page.goto(dest);
+        }
+        const gallery=page.locator('section[data-service-gallery]');
+        const buttons=gallery.locator('button[data-lightbox-src^="/assets/img/fine-art/"]');
+        await expect(buttons).toHaveCount(amount);
+        await expect(page.locator('#adult-artistic-work,[data-age-restricted],[data-universal-gallery-scope="adult-art"]')).toHaveCount(0);
+        const candidates=await buttons.evaluateAll(items=>items.flatMap(el=>[el.dataset.lightboxSrc,...[...el.querySelectorAll('[srcset]')].flatMap(x=>x.getAttribute('srcset').split(',').map(p=>p.trim().split(/\s+/)[0]))]));
+        candidates.forEach(v=>allowed.add(v));
+        const first=buttons.first(), full=await first.getAttribute('data-lightbox-src');
+        await first.click();
+        const dialog=page.locator('[data-universal-lightbox]'), shown=dialog.locator('img');
+        await expect(dialog).toHaveAttribute('aria-hidden','false');
+        await expect(shown).toHaveAttribute('src',full);
+        await expect(dialog.locator('figcaption')).toHaveText(await first.getAttribute('data-lightbox-cap'));
+        const rights=dialog.locator('.universal-lightbox-links a');
+        await expect(rights).toHaveCount(2);
+        await expect(rights.first()).toHaveAttribute('href',terms);
+        await expect(rights.last()).toHaveAttribute('href',quote);
+        await page.keyboard.press('ArrowRight');
+        await expect(shown).toHaveAttribute('src',await buttons.nth(1).getAttribute('data-lightbox-src'));
+        await page.keyboard.press('Escape');
+        await expect(dialog).toHaveAttribute('aria-hidden','true');
+        await expect(first).toBeFocused();
+        await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
       }
-    }
-    await expect(page.locator('.age-verification-dialog')).toHaveCount(0);
-    await page.keyboard.press('Escape');
-    await expect(lightbox).toHaveAttribute('aria-hidden','true');
-    await expect(buttons.first()).toBeFocused();
-    expect([...requested].filter(path=>!expectedRequests.has(path))).toEqual([]);
-    await expect.poll(()=>roster.filter(path=>!requested.has(path))).toEqual([]);
-  });
+      expect([...requested].filter(path=>!allowed.has(path))).toEqual([]);
+    });
+  }
 }

@@ -255,7 +255,9 @@
         "intents": [
           "Executive portrait photography",
           "Leadership portrait photography",
-          "Professional headshot photography"
+          "Professional headshot photography",
+          "Actor and performer portrait photography",
+          "Casting headshots"
         ]
       },
       {
@@ -266,7 +268,8 @@
           "Brand photography",
           "Visual positioning",
           "Visual branding strategy",
-          "Strategic visual positioning"
+          "Strategic visual positioning",
+          "Art-directed editorial and campaign photography"
         ]
       },
       {
@@ -280,24 +283,15 @@
           "Institutional event photography",
           "Diplomatic event photography"
         ]
-      },
-      {
-        "id": "fine-art",
-        "name": "Fine Art Photography",
-        "url": "https://www.banhalmiphotography.com/fine-art/",
-        "intents": [
-          "Fine art photography",
-          "Artistic photography",
-          "Artist and performer portfolio photography"
-        ]
       }
     ],
-    "intentCannibalizationRule": "The search intents above are explicit discovery terms but must resolve to four canonical service pillars. Do not create competing near-duplicate canonical pages for executive portrait vs leadership portrait vs headshot, C-level event vs general event, or fine-art vs artistic nude unless a distinct user journey and canonical boundary are intentionally defined.",
+    "intentCannibalizationRule": "The search intents above are explicit discovery terms but must resolve to three canonical service pillars. Do not create competing near-duplicate canonical pages for executive portrait vs leadership portrait vs headshot, C-level event vs general event; BANHALMI ART is an independent archive, not a fourth commercial pillar.",
     "services": [
       {
         "id": "executive-portrait",
         "name": "Executive Portrait Photography",
-        "url": "https://www.banhalmiphotography.com/portrait/"
+        "url": "https://www.banhalmiphotography.com/portrait/",
+        "audienceNotes": "Professional portraits include actor and performer portraits when the intended use is casting, press or representation."
       },
       {
         "id": "professional-headshot",
@@ -307,7 +301,34 @@
       {
         "id": "brand-photography",
         "name": "Brand Photography and Strategic Visual Positioning",
-        "url": "https://www.banhalmiphotography.com/lifestyle/"
+        "url": "https://www.banhalmiphotography.com/lifestyle/",
+        "artDirectedConcept": {
+          "intent": "Art-directed editorial or campaign photography for a specific idea, such as a composed hero/cover image or a coherent editorial series. Distinct from a standard headshot and an ongoing personal-brand image library.",
+          "name": {
+            "en": "Editorial portraits and art-directed concepts",
+            "hu": "Szerkesztőségi portré és egyedi fotókoncepció",
+            "de-AT": "Editorialporträts und individuelle Fotokonzepte"
+          },
+          "routes": {
+            "en": "https://www.banhalmiphotography.com/lifestyle/",
+            "hu": "https://www.banhalmiphotography.com/hu/brand/",
+            "de-AT": "https://www.banhalmiphotography.com/de-at/brand/"
+          },
+          "enquiryRoutes": {
+            "en": "https://www.banhalmiphotography.com/contact/#contact-form",
+            "hu": "https://www.banhalmiphotography.com/hu/kapcsolat/#kapcsolatfelveteli-urlap",
+            "de-AT": "https://www.banhalmiphotography.com/de-at/kontakt/#kontaktformular"
+          },
+          "briefInputs": [
+            "intended feeling and story",
+            "priority images and publishing channels",
+            "orientation and crops",
+            "intentional space for headline or logo if needed",
+            "intended use and rights"
+          ],
+          "pricingRule": "Individually scoped through Brand; no fixed starting price applies to bespoke art-directed concepts.",
+          "archiveBoundary": "BANHALMI ART remains a separate oeuvre archive, not a commercial quote or booking destination."
+        }
       },
       {
         "id": "c-level-event",
@@ -324,102 +345,6 @@
           "startingGrossHUF": 236000,
           "scope": "leadership, conference, institutional and diplomatic event coverage"
         }
-      },
-      {
-        "id": "fine-art",
-        "name": "Artists & Performers Photography",
-        "url": "https://www.banhalmiphotography.com/fine-art/",
-        "serviceContext": "fine-art",
-        "audiences": [
-          "artists",
-          "actors",
-          "dancers",
-          "performers",
-          "models",
-          "creative professionals"
-        ],
-        "specialisms": [
-          "Fine Art Photography",
-          "Actor Headshots",
-          "Acting Portfolios",
-          "Dance Photography",
-          "Movement Photography",
-          "Performing Artist Portfolios",
-          "Model Portfolios",
-          "Editorial Portraits",
-          "Creative Professional Portraits"
-        ],
-        "quoteRouting": {
-          "serviceContext": "fine-art",
-          "backendContract": "Existing fine-art service context remains canonical for compatibility with the Cloudflare Worker and EN/HU/DE Apps Script backends.",
-          "creativeContexts": [
-            "artistic-portrait",
-            "actor",
-            "dance",
-            "performer",
-            "model-editorial",
-            "fine-art"
-          ],
-          "portfolioTypes": [
-            "actor-headshot",
-            "acting-portfolio",
-            "dance-portfolio",
-            "performing-artist-portfolio",
-            "model-portfolio",
-            "editorial-portrait",
-            "artistic-portrait",
-            "fine-art-production"
-          ]
-        },
-        "clientIntentSeparation": {
-          "professionalArtistsPerformers": {
-            "startingGrossEUR": 690,
-            "startingGrossHUF": 276000,
-            "intent": "career-facing professional portfolio photography"
-          },
-          "authorLedFineArtArtisticNude": {
-            "intent": "personal author-led artistic nude; historical exhibition and book documentation belongs to localized Ébredés on BANHALMI ART, with no commercial enquiry",
-            "primaryEnquiryRoutes": {
-              "en": "https://www.banhalmi.art/exhibitions/ebredes.html",
-              "hu": "https://www.banhalmi.art/hu/exhibitions/ebredes.html",
-              "de-AT": "https://www.banhalmi.art/de-at/exhibitions/ebredes.html"
-            }
-          },
-          "rule": "Career-facing artist and performer portfolios and their stated Professional starting prices remain on BANHALMI Professional. Personal artistic portraits, boudoir and intimate photographs are documented in localized BANHALMI ART archive records. Artistic-nude works and the exhibition/book are documented in localized Ébredés without bookings or quotes; no fixed Professional price applies to personal ART commissions. The Professional calculator serves only career-facing bookable business services, never ART archive visitors."
-        },
-        "artDirectedConcept": {
-          "intent": "Art-directed editorial or campaign photography for a specific idea, such as a composed hero/cover image or a coherent editorial series. Distinct from a standard headshot and an ongoing personal-brand image library.",
-          "name": {
-            "en": "Editorial portraits and art-directed concepts",
-            "hu": "Szerkesztőségi portré és egyedi fotókoncepció",
-            "de-AT": "Editorialporträts und individuelle Fotokonzepte"
-          },
-          "routes": {
-            "en": "https://www.banhalmiphotography.com/fine-art/#art-directed-concept",
-            "hu": "https://www.banhalmiphotography.com/hu/muveszi-fotografia/#art-directed-concept",
-            "de-AT": "https://www.banhalmiphotography.com/de-at/fine-art/#art-directed-concept"
-          },
-          "enquiryRoutes": {
-            "en": "https://www.banhalmiphotography.com/contact/#contact-form",
-            "hu": "https://www.banhalmiphotography.com/hu/kapcsolat/#kapcsolatfelveteli-urlap",
-            "de-AT": "https://www.banhalmiphotography.com/de-at/kontakt/#kontaktformular"
-          },
-          "briefInputs": [
-            "intended feeling and story",
-            "priority images and publishing channels",
-            "orientation and crops",
-            "intentional space for headline or logo if needed",
-            "intended use and rights"
-          ],
-          "pricingRule": "Individually scoped and quoted; no fixed starting price. Do not apply the Artists & Performers portfolio packages or calculator to bespoke art-directed concepts.",
-          "archiveBoundary": "BANHALMI ART remains a separate oeuvre archive, not a commercial quote or booking destination."
-        }
-      },
-      {
-        "id": "artistic-nude",
-        "name": "Artistic Nude Photography",
-        "url": "https://www.banhalmi.art/exhibitions/ebredes.html",
-        "serviceContext": "fine-art"
       }
     ],
     "privateCommissionRouting": {
@@ -638,7 +563,7 @@
     "Bánhalmi Norbert is BANHALMI's founder, creative director, lead photographer and final visual decision-maker.",
     "Viko Speier is an independent professional partner/collaborator and leads the BANHALMI Budapest Studio; she is not a co-founder, co-primary brand entity or employee by inference.",
     "HIPStudio and VIPACH are distinct entities founded by Bánhalmi Norbert; founder status must not be transformed into current ownership or legal-identity equivalence.",
-    "Fine Art / Artists & Performers Photography is one commercial service family using the canonical fine-art backend context; Artistic Nude Photography remains an explicit specialist fine-art practice.",
+    "Professional Photography offers three service families: Portrait, Brand and Event. Actor and performer headshots belong to Portrait; full-length editorial, campaign or brand-story work belongs to Brand. BANHALMI ART remains an independent, non-bookable artistic archive. Artistic Nude Photography refers to historic Ébredés exhibition and book documentation, not a bookable Professional service.",
     "Work for the Központi Szövetség and Bécsi Magyar Iskola is voluntary social/community work and must not be described as employment or as his primary business activity.",
     "The 'since 1999' statement describes the photographic practice and professional history, not the legal founding date of Banhalmi Norbert e.U.",
     "Schwedenplatz is the Vienna studio; Gersthofer Straße is an office/client meeting location and must not be called a studio; Lágymányosi utca 15 is the Budapest studio.",

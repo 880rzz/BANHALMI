@@ -1,9 +1,9 @@
 import {expect,test} from '@playwright/test';
 
 const locales=[
-  ['/','/event-photography/','/fine-art/'],
-  ['/hu/','/hu/rendezvenyfotozas/','/hu/muveszi-fotografia/'],
-  ['/de-at/','/de-at/eventfotografie/','/de-at/fine-art/']
+  ['/','/event-photography/'],
+  ['/hu/','/hu/rendezvenyfotozas/'],
+  ['/de-at/','/de-at/eventfotografie/']
 ];
 const theming={
   dark:{color:'rgb(229, 204, 145)',background:'rgb(20, 40, 63)',hover:'rgb(32, 60, 87)',outline:'rgb(243, 217, 161)'},
@@ -50,7 +50,7 @@ test.beforeEach(async({page})=>{
     return (['localhost','127.0.0.1'].includes(url.hostname)&&route.request().method()==='GET')?route.continue():route.abort();
   });
 });
-for(const [home,event,fine] of locales)for(const viewport of [{width:390,height:844},{width:1024,height:650},{width:1440,height:768}]){
+for(const [home,event] of locales)for(const viewport of [{width:390,height:844},{width:1024,height:650},{width:1440,height:768}]){
   test(`editorial destinations follow the light and navy surfaces: ${event} ${viewport.width}`,async({page})=>{
     await page.setViewportSize(viewport);
     await page.goto(event,{waitUntil:'domcontentloaded'});
@@ -68,12 +68,6 @@ for(const [home,event,fine] of locales)for(const viewport of [{width:390,height:
     await expect(page.locator('#event-showreel-dialog')).toBeHidden();
     const inline=hero.locator('a[href^="https://www.youtube.com/"]');
     await expect(inline).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
-
-    await page.goto(fine,{waitUntil:'domcontentloaded'});
-    const white=page.locator('.service-closing a.btn-primary').first();
-    await checkAction(page,white,theming.light,true);
-    const secondary=page.locator('.service-closing a.btn-ghost').first();
-    await checkAction(page,secondary,theming.light,true);
 
     await page.goto(home,{waitUntil:'domcontentloaded'});
     const engagement=page.locator('.hero-copy-only .home-photography-paths');
@@ -126,7 +120,6 @@ const serviceMediaRoutes=[
  ['portrait', '/portrait/','/de-at/portrait/','/hu/portre/'],
  ['brand','/lifestyle/','/de-at/brand/','/hu/brand/'],
  ['event','/event-photography/','/de-at/eventfotografie/','/hu/rendezvenyfotozas/'],
- ['artist','/fine-art/','/de-at/fine-art/','/hu/muveszi-fotografia/']
 ];
 for(const [kind,...routes] of serviceMediaRoutes)for(const route of routes)for(const [width,height] of [[320,720],[390,844],[820,1180],[1024,768],[1440,900],[2560,1440]]){
   test(`service hero shows original ${kind} frame and the navy overlay ends above the bottom: ${route} ${width}×${height}`,async({page})=>{
@@ -177,9 +170,9 @@ for(const [kind,...routes] of serviceMediaRoutes)for(const route of routes)for(c
 }
 
 const readingRoutes=[
- ['/fine-art/','/faq/','/monthly-photography/','/about/','/event-references/','/terms-conditions/'],
- ['/de-at/fine-art/','/de-at/faq/','/de-at/fotografie-monatskontingent/','/de-at/werk/','/de-at/eventreferenzen/','/de-at/agb/'],
- ['/hu/muveszi-fotografia/','/hu/gyik/','/hu/havi-ceges-fotokeret/','/hu/eletmu/','/hu/rendezvenyreferenciak/','/hu/aszf/']
+ ['/lifestyle/','/faq/','/monthly-photography/','/about/','/event-references/','/terms-conditions/'],
+ ['/de-at/brand/','/de-at/faq/','/de-at/fotografie-monatskontingent/','/de-at/werk/','/de-at/eventreferenzen/','/de-at/agb/'],
+ ['/hu/brand/','/hu/gyik/','/hu/havi-ceges-fotokeret/','/hu/eletmu/','/hu/rendezvenyreferenciak/','/hu/aszf/']
 ];
 const firstTextX=loc=>loc.evaluate(el=>{
   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
@@ -199,24 +192,23 @@ async function openByKeyboard(disclosure){
   expect((await summary.boundingBox()).height).toBeGreaterThanOrEqual(44);
   return summary;
 }
-for(const [fine,faq,monthly,bio,archive,terms] of readingRoutes)for(const [width,height] of [[390,844],[1024,768],[1440,900]]){
-  test(`editorial text shares the reading edge and nested destinations use their painted surface: ${fine} ${width}`,async({page})=>{
+for(const [brand,faq,monthly,bio,archive,terms] of readingRoutes)for(const [width,height] of [[390,844],[1024,768],[1440,900]]){
+  test(`editorial text shares the reading edge and nested destinations use their painted surface: ${brand} ${width}`,async({page})=>{
     await page.setViewportSize({width,height});
-    await page.goto(fine,{waitUntil:'domcontentloaded'});
+    await page.goto(brand,{waitUntil:'domcontentloaded'});
     const consent=page.locator('.cookie.show [data-decline]');
     if(await consent.isVisible())await consent.click();
     const decision=page.locator('.service-decision[data-service-decision="4"]');
     const summary=await openByKeyboard(decision);
-    const heading=decision.locator('#private-conversation h2');
+    const heading=decision.locator('[data-client-needs="delivery-usage-credit"] h2');
     const prose=decision.locator('p[data-photography-method]');
-    const cta=decision.locator('#personal-fine-art');
+    const link=prose.locator('a').first();
     const rail=await firstTextX(summary);
     expect(Math.abs(await firstTextX(heading)-rail)).toBeLessThan(1);
     expect(Math.abs(await firstTextX(prose)-rail)).toBeLessThan(1);
-    expect(Math.abs((await cta.boundingBox()).x-rail)).toBeLessThan(1);
-    const labelInset=await cta.evaluate(a=>parseFloat(getComputedStyle(a).paddingInlineStart)+parseFloat(getComputedStyle(a).borderInlineStartWidth));
-    expect(Math.abs(await firstTextX(cta)-rail-labelInset)).toBeLessThan(1);
-    await checkAction(page,cta,theming.light);
+    await expect(link).toBeVisible();
+    await expect(link).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+    await expect(link).toHaveCSS('border-top-width','0px');
 
     await page.goto(faq,{waitUntil:'domcontentloaded'});
     const questions=[];

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import {assertRetiredCreativeBridges} from './retired-creative-routes.mjs';
+assertRetiredCreativeBridges();
 
 const pages = [
   'portrait/index.html','hu/portre/index.html','de-at/portrait/index.html',
   'lifestyle/index.html','hu/brand/index.html','de-at/brand/index.html',
-  'fine-art/index.html','hu/muveszi-fotografia/index.html','de-at/fine-art/index.html',
 ];
 const failures = [];
 for (const file of pages) {
@@ -14,11 +15,10 @@ for (const file of pages) {
 }
 
 const menu = fs.readFileSync('assets/js/mega-menu.js', 'utf8');
-if (!menu.includes("'/fine-art'")) failures.push('mega-menu: /fine-art missing from serviceEditorialType');
-if (!menu.includes("return'event'")) failures.push('mega-menu: event serviceEditorialType missing');
-if (!menu.includes('fine:[0,4]')) {
-  failures.push('mega-menu: fine editorial must use portfolio+vipach indexes, not nude');
+for(const group of menu.matchAll(/services:\[\[.*?\]\]/g)){
+  if(/['"]\/(?:fine-art|hu\/muveszi-fotografia|de-at\/fine-art|glamour)\//.test(group[0])) failures.push('mega-menu: retired service must not reappear');
 }
+if (!menu.includes("return'event'")) failures.push('mega-menu: event serviceEditorialType missing');
 if (!menu.includes('event:[]')) failures.push('mega-menu: event editorial must stay empty (no blog block)');
 for (const file of ['event-photography/index.html', 'hu/rendezvenyfotozas/index.html', 'de-at/eventfotografie/index.html']) {
   const html = fs.readFileSync(file, 'utf8');

@@ -20,7 +20,14 @@ for(const file of htmlFiles){
   if(/class="[^"]*\bfooter-location-profile\b/.test(html))failures.push(`${file}: office-specific company profile link remains`);
   if(!/class="[^"]*\bfooter-office\b[^>]*>[\s\S]*?<a\b[^>]*class="[^"]*footer-location-link/.test(html))failures.push(`${file}: office location link was removed with its profile link`);
 }
-if(officePages!==67)failures.push(`expected the 67 localized/source office footer pages, found ${officePages}`);
+// Only these three moved service addresses are non-service bridges with no office footer.
+const retiredBridges=['fine-art/index.html','hu/muveszi-fotografia/index.html','de-at/fine-art/index.html'];
+for(const bridge of retiredBridges){
+  const html=fs.readFileSync(bridge,'utf8');
+  if(/class="[^"]*\bfooter-office\b/.test(html))failures.push(`${bridge}: retired-service bridge must not restore an active office footer`);
+}
+const expectedOfficePages=67-retiredBridges.length;
+if(officePages!==expectedOfficePages)failures.push(`expected the ${expectedOfficePages} localized/source office footer pages, found ${officePages}`);
 
 const css=fs.readFileSync('assets/css/site.css','utf8');
 const footerGenerator=fs.readFileSync('tools/normalize-executive-footer.mjs','utf8');

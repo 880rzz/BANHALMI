@@ -1,9 +1,9 @@
 import { expect,test } from '@playwright/test';
 
 const editions=[
-  ['/', '/event-references/', ['/portrait/','/lifestyle/','/event-photography/','/fine-art/']],
-  ['/hu/', '/hu/rendezvenyreferenciak/', ['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/','/hu/muveszi-fotografia/']],
-  ['/de-at/', '/de-at/eventreferenzen/', ['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/','/de-at/fine-art/']]
+  ['/', '/event-references/', ['/portrait/','/lifestyle/','/event-photography/']],
+  ['/hu/', '/hu/rendezvenyreferenciak/', ['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/']],
+  ['/de-at/', '/de-at/eventreferenzen/', ['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/']]
 ];
 const viewportWidths=[320,390,820,1024,1440];
 const ruleForHeading=el=>{

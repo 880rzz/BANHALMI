@@ -4,7 +4,7 @@
   "dateModified": "2026-09-30",
   "publisher": {
     "@id": "https://www.banhalmiphotography.com/#organization",
-    "description": "BANHALMI is an executive-first photography and visual-branding practice led by Norbert Banhalmi, providing professional headshots, executive portraits, C-level business and event photography, brand photography, Fine Art / Artists & Performers photography and strategic visual positioning in Vienna and Budapest, with agreed projects available worldwide.",
+    "description": "BANHALMI is an executive-first photography and visual-branding practice led by Norbert Banhalmi, providing professional headshots, executive portraits, C-level business and event photography, brand photography and strategic visual positioning in Vienna and Budapest, with agreed projects available worldwide.",
     "slogan": [
       "BANHALMI | Executive Portraiture & Visual Branding",
       "BANHALMI | Executive portréfotózás és vizuális brandstratégia",
@@ -46,9 +46,6 @@
     "brandTwoHours": 790,
     "brandThreeHours": 1090,
     "brandFourHours": 1390,
-    "fineArtOneHour": 690,
-    "fineArtTwoHours": 990,
-    "fineArtThreeHours": 1290,
     "eventOneHour": 590,
     "eventTwoHours": 890,
     "eventThreeHours": 1190,
@@ -56,7 +53,6 @@
     "eventFullDay": 2490,
     "retouchedImagePortrait": 35,
     "retouchedImageGroup": 29,
-    "retouchedImageFineArt": 45,
     "stylist": 220,
     "hair": 220,
     "makeup": 220,
@@ -203,110 +199,6 @@
       "executivePackageRule": "brand60 is the Professional Presence starting component at EUR 499; brand120 is the Positioning starting component at EUR 790; brand180/brand240 are internal scope components only and must not be exposed as fixed Visual Library tiers."
     },
     {
-      "id": "fine-art",
-      "name": {
-        "en": "Fine Art / Artists & Performers",
-        "hu": "Művészi fotózás / Művészek és előadóművészek",
-        "de-AT": "Fine Art / Künstler:innen & Performer:innen"
-      },
-      "packages": [
-        {
-          "code": "art60",
-          "durationMinutes": 60,
-          "grossEUR": 690,
-          "grossHUF": 276000
-        },
-        {
-          "code": "art120",
-          "durationMinutes": 120,
-          "grossEUR": 990,
-          "grossHUF": 396000
-        },
-        {
-          "code": "art180",
-          "durationMinutes": 180,
-          "grossEUR": 1290,
-          "grossHUF": 516000
-        }
-      ],
-      "includedRetouchedImages": 2,
-      "extraRetouchedImageGrossEUR": 45,
-      "extraRetouchedImageGrossHUF": 18000,
-      "scope": [
-        "actor headshots",
-        "acting portfolio photography",
-        "dance photography",
-        "movement photography",
-        "performing artist portfolio photography",
-        "model portfolio photography",
-        "editorial portrait photography",
-        "creative professional portraits"
-      ],
-      "audiences": {
-        "en": [
-          "artists",
-          "actors",
-          "dancers",
-          "performers",
-          "models",
-          "creative professionals"
-        ],
-        "hu": [
-          "művészek",
-          "színészek",
-          "táncosok",
-          "előadóművészek",
-          "modellek",
-          "kreatív szakemberek"
-        ],
-        "de-AT": [
-          "Künstler:innen",
-          "Schauspieler:innen",
-          "Tänzer:innen",
-          "Performer:innen",
-          "Models",
-          "Kreativschaffende"
-        ]
-      },
-      "quoteRouting": {
-        "serviceValue": "art",
-        "interfaceLabel": {
-          "en": "Artists & Performers",
-          "hu": "Művészek és előadók",
-          "de-AT": "Kunstschaffende & Performer:innen"
-        },
-        "note": "Actor, dance, performer and model/editorial portfolio requests use the existing artistic-production calculation route so the submission backend and delivery contract remain unchanged.",
-        "serviceContext": "fine-art",
-        "creativeContexts": [
-          "actor",
-          "dance",
-          "performer",
-          "model-editorial"
-        ],
-        "portfolioTypes": [
-          "actor-headshot",
-          "acting-portfolio",
-          "dance-portfolio",
-          "performing-artist-portfolio",
-          "model-portfolio",
-          "editorial-portrait"
-        ]
-      },
-      "publicArchitecture": {
-        "professionalArtistsPerformers": {
-          "startingGrossEUR": 690,
-          "startingGrossHUF": 276000,
-          "purpose": "Career-facing professional imagery for actors, dancers, performers, models and creative professionals: casting, agencies, websites, press and communication.",
-          "packages": [
-            "art60",
-            "art120",
-            "art180"
-          ]
-        },
-        "separationRule": "Professional Artists & Performers portfolios are career-facing and priced only on BANHALMI Photography. BANHALMI ART documents personal artworks and the historical Ébredés / Awakening exhibition and book. These are archival sources, not commercial enquiries or priced artistic-nude services."
-      }
-    },
-    {
       "id": "event",
       "name": {
         "en": "C-Level Event Photography",
@@ -404,8 +296,7 @@
     "includedRetouchInterpretation": "Included retouched-image quantities are totals per project package, not per person, unless a field explicitly says per person.",
     "hungarianDisplay": "The Hungarian interface displays HUF using the fixed planning conversion 1 EUR = 400 HUF. EUR remains the canonical base price. Convert gross first, then derive HUF net and VAT so the HUF figures reconcile exactly.",
     "usageLicence": "The standard organisational licence is included and unlimited in time and territory for the agreed client and channels. Exceptional transfer, resale, sublicensing or out-of-scope use is reviewed in the final written offer.",
-    "executiveArchitecture": "Public/AI Executive pricing is outcome-led: Professional Presence from EUR 499; Positioning from EUR 790; Communication System / Visual Library individually scoped. The EUR 220/420/690 portrait options remain separate non-executive portrait calculator options. EUR 1090/1390 brand duration components are internal scope components, not public Executive tiers.",
-    "fineArtIntentPolicy": "The fineArt package components price career-facing Artists & Performers portfolios in the Professional calculator. They never establish a price, personal photography service or booking for artistic works archived on BANHALMI ART, including the historical Ébredés project."
+    "executiveArchitecture": "Public/AI Executive pricing is outcome-led: Professional Presence from EUR 499; Positioning from EUR 790; Communication System / Visual Library individually scoped. The EUR 220/420/690 portrait options remain separate non-executive portrait calculator options. EUR 1090/1390 brand duration components are internal scope components, not public Executive tiers."
   },
   "calculationRules": {
     "individualPortrait": {
@@ -419,10 +310,6 @@
     "brandPhotography": {
       "formula": "packageGrossEUR + max(0, retouchedImagesTotal - 3) * retouchedImagePortraitGrossEUR",
       "includedRetouchedImagesTotalPerProject": 3
-    },
-    "fineArtPhotography": {
-      "formula": "packageGrossEUR + max(0, selectedRetouchedImages - 2) * retouchedImageFineArtGrossEUR",
-      "includedRetouchedImagesTotalPerProject": 2
     },
     "cLevelEventPhotography": {
       "formula": "packageGrossEUR + max(0, photographerCount - 1) * selectedHours * additionalPhotographerEventPerHourGrossEUR",
@@ -489,9 +376,6 @@
     "brandTwoHours": 316000,
     "brandThreeHours": 436000,
     "brandFourHours": 556000,
-    "fineArtOneHour": 276000,
-    "fineArtTwoHours": 396000,
-    "fineArtThreeHours": 516000,
     "eventOneHour": 236000,
     "eventTwoHours": 356000,
     "eventThreeHours": 476000,
@@ -499,7 +383,6 @@
     "eventFullDay": 996000,
     "retouchedImagePortrait": 14000,
     "retouchedImageGroup": 11600,
-    "retouchedImageFineArt": 18000,
     "stylist": 88000,
     "hair": 88000,
     "makeup": 88000,

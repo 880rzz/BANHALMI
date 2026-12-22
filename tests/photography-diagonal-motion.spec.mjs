@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 const editions=[
  ['/','main #services','h2'],
  ['/hu/rendezvenyreferenciak/','.event-reference-site-hero','h1'],
- ['/de-at/fine-art/','[data-service-first-fold]','h1'],
+ ['/de-at/brand/','[data-service-first-fold]','h1'],
  ['/event-photography/','[data-service-first-fold]','h1'],
 ];
 test.beforeEach(async({page})=>{

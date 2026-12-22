@@ -216,7 +216,11 @@
       "@type": "Brand",
       "@id": "https://www.banhalmiphotography.com/#brand",
       "name": "BANHALMI Photography",
-      "alternateName": ["BANHALMI", "Norbert Bánhalmi", "Bánhalmi Norbert"],
+      "alternateName": [
+        "BANHALMI",
+        "Norbert Bánhalmi",
+        "Bánhalmi Norbert"
+      ],
       "url": "https://www.banhalmiphotography.com/",
       "owner": {
         "@id": "https://www.banhalmiphotography.com/#organization"
@@ -357,7 +361,6 @@
         "Professional headshot photography",
         "Brand photography",
         "C-level event photography",
-        "Fine-art photography",
         "Strategic visual positioning"
       ],
       "description": "A strategic visual partnership for executives, founders, experts, professionals, artists, actors, creative professionals, teams and organisations. A project can begin with an executive portrait or professional headshot and develop into a coherent visual presence across personal branding, brand communication, press, campaigns, employer branding, team imagery and C-level events.",

@@ -35,34 +35,31 @@ const homes = [
   {
     path: 'index.html',
     title: 'BANHALMI | Portrait & brand photography | Vienna–Budapest',
-    routes: ["/portrait/","/lifestyle/","/event-photography/","/fine-art/"],
+    routes: ["/portrait/","/lifestyle/","/event-photography/"],
     anchors: [
       'Portrait photography in Vienna &amp; Budapest ›',
       'Personal branding in Vienna &amp; Budapest ›',
-      'Event photography in Vienna &amp; Budapest ›',
-      'Artist portfolio photography ›'
+      'Event photography in Vienna &amp; Budapest ›'
     ]
   },
   {
     path: 'hu/index.html',
     title: 'BANHALMI | Portréfotózás és brandfotózás | Bécs–Budapest',
-    routes: ["/hu/portre/","/hu/brand/","/hu/rendezvenyfotozas/","/hu/muveszi-fotografia/"],
+    routes: ["/hu/portre/","/hu/brand/","/hu/rendezvenyfotozas/"],
     anchors: [
       'Portréfotózás Bécsben és Budapesten ›',
       'Personal branding fotózás Bécsben és Budapesten ›',
-      'Rendezvényfotózás Bécsben és Budapesten ›',
-      'Portfóliófotózás művészeknek ›'
+      'Rendezvényfotózás Bécsben és Budapesten ›'
     ]
   },
   {
     path: 'de-at/index.html',
     title: 'BANHALMI | Porträt- & Brandfotografie | Wien–Budapest',
-    routes: ["/de-at/portrait/","/de-at/brand/","/de-at/eventfotografie/","/de-at/fine-art/"],
+    routes: ["/de-at/portrait/","/de-at/brand/","/de-at/eventfotografie/"],
     anchors: [
       'Porträtfotografie in Wien &amp; Budapest ›',
       'Personal Branding in Wien &amp; Budapest ›',
-      'Eventfotografie &amp; Reportage in Wien &amp; Budapest ›',
-      'Portfoliofotografie für Kunstschaffende ›'
+      'Eventfotografie &amp; Reportage in Wien &amp; Budapest ›'
     ]
   }
 ];
@@ -85,10 +82,7 @@ const serviceOwners = [
   ['de-at/brand/index.html','https://www.banhalmiphotography.com/de-at/brand/','Brandfotografie in Wien und Budapest'],
   ['event-photography/index.html','https://www.banhalmiphotography.com/event-photography/','Event photography in Vienna and Budapest'],
   ['hu/rendezvenyfotozas/index.html','https://www.banhalmiphotography.com/hu/rendezvenyfotozas/','Rendezvényfotózás Bécsben és Budapesten'],
-  ['de-at/eventfotografie/index.html','https://www.banhalmiphotography.com/de-at/eventfotografie/','Eventfotografie in Wien und Budapest'],
-  ['fine-art/index.html','https://www.banhalmiphotography.com/fine-art/','Fine Art photography in Vienna and Budapest'],
-  ['hu/muveszi-fotografia/index.html','https://www.banhalmiphotography.com/hu/muveszi-fotografia/','Művészi fotózás Bécsben és Budapesten'],
-  ['de-at/fine-art/index.html','https://www.banhalmiphotography.com/de-at/fine-art/','Fine-Art-Fotografie in Wien und Budapest']
+  ['de-at/eventfotografie/index.html','https://www.banhalmiphotography.com/de-at/eventfotografie/','Eventfotografie in Wien und Budapest']
 ];
 for (const [path, canonical, phrase] of serviceOwners) {
   const html = read(path);
@@ -103,35 +97,22 @@ const machineOwners = new Map((intents.searchOwnerAliases?.owners || []).map(row
 for (const [service, routes] of [
   ['portrait',{en:'/portrait/',hu:'/hu/portre/',de:'/de-at/portrait/'}],
   ['brand',{en:'/lifestyle/',hu:'/hu/brand/',de:'/de-at/brand/'}],
-  ['event',{en:'/event-photography/',hu:'/hu/rendezvenyfotozas/',de:'/de-at/eventfotografie/'}],
-  ['fine-art',{en:'/fine-art/',hu:'/hu/muveszi-fotografia/',de:'/de-at/fine-art/'}]
+  ['event',{en:'/event-photography/',hu:'/hu/rendezvenyfotozas/',de:'/de-at/eventfotografie/'}]
 ]) {
   if (JSON.stringify(machineOwners.get(service)) !== JSON.stringify(routes)) errors.push(`Machine route mismatch for ${service}`);
 }
-const fineArt = (intents.searchOwnerAliases?.owners || []).find(row => row.service === 'fine-art');
-if (!/not synonymous with nudity/i.test(fineArt?.guardrail || '')) errors.push('Fine Art/nudity guardrail missing');
+if (machineOwners.has('fine-art')) errors.push('Retired Fine Art returned as a current search owner');
 
 for (const term of ['produktfotos wien','fotós tanfolyam','fényképész tanfolyam']) {
   if (!(matrix.latestWizardSnapshot?.remediation?.excludedFromTargeting || []).includes(term)) errors.push(`Non-service query exclusion missing: ${term}`);
 }
 
-// A portfolio enquiry is a photography intent, not the name of the homepage.
-// Artist/performer sessions and brand image libraries must stay distinct.
-for (const [home, artist, brand, label] of [
-  ['index.html','/fine-art/','/lifestyle/','Artist portfolio photography'],
-  ['hu/index.html','/hu/muveszi-fotografia/','/hu/brand/','Portfóliófotózás művészeknek'],
-  ['de-at/index.html','/de-at/fine-art/','/de-at/brand/','Portfoliofotografie für Kunstschaffende']
-]) {
-  const matchContext = url => read(url.slice(1)+'index.html').match(/<p class="service-search-context">([^]*?)<\/p>/)?.[1] || '';
-  if (!matchContext(artist).includes('href="'+brand+'"') || !matchContext(brand).includes('href="'+artist+'"')) {
-    errors.push(home+': local portfolio/brand intent must link in both directions');
-  }
-  if (!read(home).includes(label) || /<h[12][^>]*>[^<]*\bportf[oó]lio\b/i.test(read(home))) {
-    errors.push(home+': homepage cannot target bare portfolio in prominent headlines');
-  }
+// Keep historical query measurements unchanged; only current landing ownership changes.
+for (const home of homes) {
+  if (/<h[12][^>]*>[^<]*\bportf[oó]lio\b/i.test(read(home.path))) errors.push(home.path+': homepage cannot target bare portfolio in prominent headlines');
 }
 if (errors.length) {
   console.error('GSC owner-routing audit FAILED:\n' + errors.map(x => ' - ' + x).join('\n'));
   process.exit(1);
 }
-console.log('GSC owner-routing audit passed: protected homepage winners are locked; 12 localized canonical service owners, current Wizard evidence and machine routing are aligned.');
+console.log('GSC owner-routing audit passed: protected homepage winners are locked; 9 localized canonical service owners, current Wizard evidence and machine routing are aligned.');

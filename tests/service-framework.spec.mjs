@@ -19,7 +19,7 @@ for(const route of routes){
     await expect(page.locator('main')).not.toContainText(/Private and family occasions|Privát és családi alkalmak|Private und familiäre Anlässe/i);
   });
 }
-for(const [route,id] of [['/portrait/','executive-portraits'],['/hu/portre/','headshot-fotozas'],['/de-at/portrait/','executive-portraets'],['/lifestyle/','production-capability'],['/hu/brand/','production-capability'],['/de-at/brand/','production-capability'],['/fine-art/','art-directed-concept'],['/hu/muveszi-fotografia/','professional-portfolio'],['/de-at/fine-art/','personal-fine-art']]){
+for(const [route,id] of [['/portrait/','executive-portraits'],['/hu/portre/','headshot-fotozas'],['/de-at/portrait/','executive-portraets'],['/lifestyle/','production-capability'],['/hu/brand/','production-capability'],['/de-at/brand/','production-capability']]){
   test(route+' opens the appropriate decision for legacy #'+id,async({page})=>{
     await page.goto(route+'#'+id);
     const focus=page.locator('[id="'+id+'"]');
@@ -28,7 +28,7 @@ for(const [route,id] of [['/portrait/','executive-portraits'],['/hu/portre/','he
   });
 }
 
-const decisionRoutes=[...routes,'/fine-art/','/hu/muveszi-fotografia/','/de-at/fine-art/'];
+const decisionRoutes=routes;
 for(const route of decisionRoutes){
   test(route+' aligns service disclosure text, heading marks and pricing copy on one reading axis',async({page,baseURL})=>{
     if(baseURL){

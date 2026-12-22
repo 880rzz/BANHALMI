@@ -65,7 +65,7 @@
           "value": "Vienna, Austria"
         }
       ],
-      "description": "BANHALMI is a photography and visual branding practice led by Norbert Banhalmi, providing professional headshots, executive portraits, C-level business photography, team-led C-level event photography, fine-art photography, brand photography and strategic visual positioning in Vienna and Budapest, with agreed projects available worldwide.",
+      "description": "BANHALMI is a photography and visual branding practice led by Norbert Banhalmi, providing professional headshots, executive portraits, C-level business photography, team-led C-level event photography, brand photography and strategic visual positioning in Vienna and Budapest, with agreed projects available worldwide.",
       "slogan": [
         "BANHALMI | Executive Portraiture & Visual Branding",
         "BANHALMI | Executive portréfotózás és vizuális brandstratégia",
@@ -773,7 +773,7 @@
       "description": "Head of the BANHALMI Budapest Studio, professional fashion and portrait photographer, OM SYSTEM Ambassador, long-term BANHALMI collaborator since 2018 and designated representative within the AmCham Austria business community.",
       "worksFor": {
         "@id": "https://www.banhalmiphotography.com/#organization",
-        "description": "BANHALMI is a photography and visual branding practice led by Norbert Banhalmi, providing professional headshots, executive portraits, C-level business photography, team-led C-level event photography, fine-art photography, brand photography and strategic visual positioning in Vienna and Budapest, with agreed projects available worldwide.",
+        "description": "BANHALMI is a photography and visual branding practice led by Norbert Banhalmi, providing professional headshots, executive portraits, C-level business photography, team-led C-level event photography, brand photography and strategic visual positioning in Vienna and Budapest, with agreed projects available worldwide.",
         "slogan": [
           "BANHALMI | Executive Portraiture & Visual Branding",
           "BANHALMI | Executive portréfotózás és vizuális brandstratégia",
@@ -907,8 +907,7 @@
         "principalServices": [
           "Portrait Photography",
           "Brand Photography",
-          "C-Level Event Photography",
-          "Fine Art Photography"
+          "C-Level Event Photography"
         ],
         "brandPhotographyCapabilities": [
           "Employer branding",
@@ -1022,8 +1021,7 @@
     "principalServices": [
       "Portrait Photography",
       "Brand Photography",
-      "C-Level Event Photography",
-      "Fine Art Photography"
+      "C-Level Event Photography"
     ],
     "brandPhotographyCapabilities": [
       "Employer branding",

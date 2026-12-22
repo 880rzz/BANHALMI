@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-export const serviceRoutes=['portrait','lifestyle','event-photography','fine-art','hu/portre','hu/brand','hu/rendezvenyfotozas','hu/muveszi-fotografia','de-at/portrait','de-at/brand','de-at/eventfotografie','de-at/fine-art'];
+export const serviceRoutes=['portrait','lifestyle','event-photography','hu/portre','hu/brand','hu/rendezvenyfotozas','de-at/portrait','de-at/brand','de-at/eventfotografie'];
 export const quoteRoutes=['requestaquote','hu/ajanlatkeres','de-at/anfrage'];
 for(const route of [...serviceRoutes,...quoteRoutes]){
  const html=fs.readFileSync(`${route}/index.html`,'utf8');
@@ -36,7 +36,7 @@ for(const route of [...serviceRoutes,...quoteRoutes]){
  }
  for(const script of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))JSON.parse(script[1]);
 }
-console.log('Pricing disclosure audit passed: 15 localized pages, closed native panels, pricing within the five service topics, retained calculator and JSON-LD.');
+console.log('Pricing disclosure audit passed: 12 localized pages, closed native panels, pricing within the five service topics, retained calculator and JSON-LD.');
 
 // On Brand only, the concise scope choice is always visible; the existing
 // closed disclosure still owns the focused portrait price and tax details.

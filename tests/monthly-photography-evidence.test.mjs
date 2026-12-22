@@ -56,6 +56,14 @@ test('Public discovery and calculator agree without changing one-off terms', () 
   assert(calculator.includes(`fields.membership.value === 'member' ? ${verifiedAmChamAustriaMember} : ${standard}`));
   assert(calculator.includes('gross / '+(1+policy.pricing.vatPercent/100)));
   assert(calculator.includes("get('/pricing.json')"),'one-off reference still reads its own pricing');
+  assert(calculator.includes("const names = ['people','images','events','brand'];"), 'monthly comparisons and enquiry drafts use only active services');
+  assert(!calculator.includes('fineArtOneHour'), 'retired pricing must not block live one-off comparison');
+  for(const {page} of Object.values(policy.locales)) {
+    const source = read(new URL(page).pathname.slice(1)+'index.html');
+    assert(!/name="art"|for="art"/.test(source), 'retired art service is not selectable in any locale');
+    assert(source.includes('monthly-photography.js?v=20261222-three-service-comparison-v1'), 'calculator asset refresh is versioned per locale');
+  }
+
   assert.equal(policy.delivery.timeUsedIncrementMinutes,30);
   assert.equal(policy.delivery.photographersIncluded,1);
   assert.equal(policy.scheduling.requestAtLeastDaysAhead,14);

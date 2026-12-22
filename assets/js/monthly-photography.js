@@ -23,7 +23,7 @@
     if (node.textContent !== label) node.textContent = label;
   };
   const output = (name, value) => showAmount(form.querySelector('[data-total="'+name+'"]'), value);
-  const names = ['people','images','events','brand','art'];
+  const names = ['people','images','events','brand'];
   function calculations() {
     const pending = fields.hours.value === '' && !fields.hours.validity.badInput;
     const hours = number('hours');
@@ -35,12 +35,12 @@
     const counts = names.map(number);
     let comparison = null;
     if (!counts.includes(null)) {
-      const [people,images,events,brand,art] = counts;
-      if (!(people || events || brand || art)) comparison = 0;
+      const [people,images,events,brand] = counts;
+      if (!(people || events || brand)) comparison = 0;
       else if (prices) {
         comparison = (people ? prices.groupSetupLaterRetouching + people *
           (prices.groupPerPersonLaterRetouching + (images - 1) * prices.retouchedImageGroup) : 0)
-          + events * prices.eventOneHour + brand * prices.brandFastOneHour + art * prices.fineArtOneHour;
+          + events * prices.eventOneHour + brand * prices.brandFastOneHour;
       }
     }
     return {pending,hours,term,rate,gross,net,tax:net === null ? null : gross-net,commit:gross === null || term === null ? null : gross*term,compare:comparison};
@@ -58,7 +58,7 @@
   }
   get('/pricing.json').then(data => {
     const p = data.priceComponentsGrossEUR;
-    if (p && ['groupSetupLaterRetouching','groupPerPersonLaterRetouching','retouchedImageGroup','eventOneHour','brandFastOneHour','fineArtOneHour'].every(key => Number.isFinite(p[key]) && p[key] > 0)) { prices = p; paint(); }
+    if (p && ['groupSetupLaterRetouching','groupPerPersonLaterRetouching','retouchedImageGroup','eventOneHour','brandFastOneHour'].every(key => Number.isFinite(p[key]) && p[key] > 0)) { prices = p; paint(); }
   }).catch(() => {});
   get('/assets/js/amcham-company-directory.json').then(data => {
     if (!Array.isArray(data.companies)) return;

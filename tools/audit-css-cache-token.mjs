@@ -33,13 +33,14 @@ if(!css.includes('GLOBAL-TEXT-LINK-ARROW-V2-20261101'))
 if(!css.includes(':is(.more,.partner-name):has(> .banhalmi-link-arrow)')||!css.includes('white-space:nowrap'))
   throw Error('External-link arrow must stay inside label hosts with nowrap');
 for(const [route,phrases] of [
-  ['index.html',['Portrait photography','Brand Photography','Event Photography','Artists &amp; Performers']],
-  ['hu/index.html',['Portréfotózás','Brandfotózás','Rendezvényfotózás','Művészek és előadók']],
-  ['de-at/index.html',['Porträtfotografie','Brandfotografie','Eventfotografie','Kunstschaffende &amp; Performer:innen']]
+  ['index.html',['Portrait photography','Brand Photography','Event Photography']],
+  ['hu/index.html',['Portréfotózás','Brandfotózás','Rendezvényfotózás']],
+  ['de-at/index.html',['Porträtfotografie','Brandfotografie','Eventfotografie']]
 ]){
   const html=fs.readFileSync(route,'utf8');
   const services=html.match(/<section id="services"[\s\S]*?<\/section>/i)?.[0];
   if(!services)throw Error(route+': missing service section');
+  if ((services.match(/class="card reveal"/g)||[]).length!==3 || /href="\/(?:fine-art|hu\/muveszi-fotografia|de-at\/fine-art)\//.test(services)) throw Error(route+': exactly three current service cards required');
   for(const phrase of phrases)if(!services.includes(phrase))
     throw Error(route+': missing service name '+phrase);
 }

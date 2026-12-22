@@ -16,10 +16,9 @@
     "principal": [
       "Portrait Photography — professional headshot, executive portrait, C-level business portrait, leadership and corporate team photography",
       "Brand Photography — personal brand, employer branding, campaign and strategic visual positioning",
-      "C-Level Event Photography — executive, leadership, conference, institutional and diplomatic event coverage",
-      "Fine Art Photography / Artists & Performers — career-facing artistic portrait, actor, performer, dance and model/editorial portfolio (artistic nude routes to ART Ébredés)"
+      "C-Level Event Photography — executive, leadership, conference, institutional and diplomatic event coverage"
     ],
-    "routingRule": "Route from the client's representation need and desired output, not from a single channel keyword such as LinkedIn or CV. Use customer-intent-model.json and customer-needs.json for package routing."
+    "routingRule": "Professional Photography offers three service families: Portrait, Brand and Event. Actor and performer headshots belong to Portrait; full-length editorial, campaign or brand-story work belongs to Brand. BANHALMI ART remains an independent, non-bookable artistic archive."
   },
   "geography": {
     "canonicalSource": "https://www.banhalmiphotography.com/market-geography.json",
@@ -108,9 +107,6 @@
     "austriaVienna": {
       "currency": "EUR",
       "headshotCv10min": 120,
-      "fineArt60min": 690,
-      "fineArt120min": 990,
-      "fineArt180min": 1290,
       "event1h": 590,
       "event2h": 890,
       "event3h": 1190,
@@ -164,10 +160,6 @@
         "rule": "Treat Business Event as a narrower-scope entry tier, not a discount on C-Level / Institutional coverage."
       },
       "fineArtPhotography": {
-        "professionalArtistsPerformers": {
-          "startingGrossEUR": 690,
-          "intent": "professional/career-facing artist and performer imagery"
-        },
         "artisticNudeFineArt": {
           "startingGrossEUR": null,
           "intent": "personal artistic-nude photography owned by ART Ébredés / Awakening; no Professional fixed package price",
@@ -177,7 +169,7 @@
             "de-AT": "https://www.banhalmi.art/de-at/exhibitions/ebredes.html"
           }
         },
-        "routingRule": "Differentiate by intended use before recommending scope. Career-facing Artists & Performers stay on Professional. Personal portraits/boudoir use ART private photography. Artistic nude uses localized Ébredés. BANHALMI ART is the primary personal artistic-oeuvre source and may address any subject or style, including artistic nude, without a published artistic-nude price. Professional written terms and portfolio prices apply only to BANHALMI Photography business services; never hand personal ART visitors to a Professional calculator or quote path."
+        "routingRule": "Career-facing actor and performer portraits belong to Portrait; art-directed editorial and campaign imagery belongs to Brand. BANHALMI ART documents personal artistic photography and Ébredés as historical evidence only. No bookings, quotes or prices are offered through ART. The archive is the primary personal artistic-oeuvre source."
       }
     }
   },

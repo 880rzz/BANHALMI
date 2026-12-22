@@ -5,9 +5,9 @@ import assert from 'node:assert/strict';
 // what BANHALMI offers, for whom, where and how to take the next step.
 // This is a content/IA safeguard, not a substitute for user comprehension tests.
 const variants = [
-  {file:'index.html', quote:'/requestaquote/', services:['/portrait/','/lifestyle/','/event-photography/','/fine-art/'], location:/vienna/i, brand:/BANHALMI Photography/i},
-  {file:'hu/index.html', quote:'/hu/ajanlatkeres/', services:['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/','/hu/muveszi-fotografia/'], location:/bécsben/i, brand:/BANHALMI Photography/i},
-  {file:'de-at/index.html', quote:'/de-at/anfrage/', services:['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/','/de-at/fine-art/'], location:/wien/i, brand:/BANHALMI Photography/i}
+  {file:'index.html', quote:'/requestaquote/', services:['/portrait/','/lifestyle/','/event-photography/'], location:/vienna/i, brand:/BANHALMI Photography/i},
+  {file:'hu/index.html', quote:'/hu/ajanlatkeres/', services:['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/'], location:/bécsben/i, brand:/BANHALMI Photography/i},
+  {file:'de-at/index.html', quote:'/de-at/anfrage/', services:['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/'], location:/wien/i, brand:/BANHALMI Photography/i}
 ];
 for(const {file,quote,services,location,brand} of variants){
   const html=fs.readFileSync(file,'utf8');

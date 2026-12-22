@@ -35,7 +35,6 @@ for (const route of routes) {
       ['individual', /1/, /14\s?000|35|€35/],
       ['group', /person|fő|Person/i, /person|fő|Person/i],
       ['brand', /3/, /project|projektenként|Projekt/i],
-      ['art', /2/, /project|projektenként|Projekt/i],
       ['event', /event|esemény|Event/i, /image|kép|Bild/i]
     ];
     for (const [category, required, extraCopy] of cases) {
@@ -49,7 +48,7 @@ for (const route of routes) {
       await expect(extraLine).not.toBeEmpty();
       if (category === 'individual') await expect(extraLine).toContainText(extraCopy);
       if (category === 'group') await expect(extraLine).toContainText(extraCopy);
-      if (category === 'brand' || category === 'art') await expect(extraLine).toContainText(extraCopy);
+      if (category === 'brand') await expect(extraLine).toContainText(extraCopy);
       if (category === 'event') await expect(extraLine).toContainText(extraCopy);
     }
   });
@@ -205,7 +204,6 @@ test.describe('complete quote calculation strategy', () => {
         individual: calculate({ category:'individual', individual_mode:'quick30', retouched_images:3 }),
         group: calculate({ category:'group', people_count:12, group_hours:1, retouched_images:2 }),
         brand: calculate({ category:'brand', brand_duration:'brand120', brand_people_count:2, retouched_images:4 }),
-        art: calculate({ category:'art', art_duration:'art120', retouched_images:5 }),
         event: calculate({ category:'event', event_duration:'event120', event_guest_count:600, event_parallel_tracks:1, event_extra_photographers:0, retouched_images:100 })
       };
     });
@@ -216,7 +214,6 @@ test.describe('complete quote calculation strategy', () => {
     expect(results.brand.gross).toBe(825);
     expect(results.brand.retouchedImagesTotal).toBe(4);
     expect(results.brand.retouchedImagesPerPerson).toBeNull();
-    expect(results.art.gross).toBe(1125);
     expect(results.event.gross).toBe(1370);
     expect(results.event.photographerCount).toBe(3);
     expect(results.event.eventDeliveredImagesEstimate).toBe(100);

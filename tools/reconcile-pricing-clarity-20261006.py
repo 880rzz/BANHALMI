@@ -15,17 +15,6 @@ import sys
 HERE = Path(__file__).resolve()
 SCRIPT = 'tools/reconcile-pricing-clarity-20261006.py'
 COPY = json.loads((HERE.parent / 'content/pricing-clarity-20261006.json').read_text())
-CONCISE_FINE_ART_LEADS = {
-    'en': 'Career-facing portfolios for artists and performers, created for casting, agencies, websites and press. For a personal artistic portrait, boudoir or lingerie, use BANHALMI ART private photography; artistic nude begins with Ébredés.',
-    'hu': 'Művészek és előadók szakmai portfóliója castinghoz, ügynökséghez, weboldalra és sajtóhoz. Személyes művészi portréhoz, boudoirhoz vagy fehérneműs fotózáshoz a BANHALMI ART privát fotózása; művészi akt: Ébredés.',
-    'de': 'Berufliche Portfolios für Kunstschaffende und Performer:innen – für Casting, Agenturen, Websites und Presse. Persönliche künstlerische Porträts, Boudoir oder Lingerie: private Fotografie auf BANHALMI ART; künstlerischer Akt: Ébredés.'
-}
-PREVIOUS_FINE_ART_LEADS = {
-    'en': 'Professional portfolios for artists and performers, or personal Fine Art projects. We agree the visual concept, boundaries and image use before the shoot.',
-    'hu': 'Szakmai portfólió művészeknek és előadóknak, vagy személyes Fine Art projekt. A képi koncepciót, a határokat és a felhasználást előre egyeztetjük.',
-    'de': 'Professionelle Portfolios für Kunstschaffende und Performer:innen oder persönliche Fine-Art-Projekte. Konzept, Grenzen und Bildnutzung vereinbaren wir vor dem Shooting.'
-}
-
 def replace_one(text, old, new, label):
     if old == new or new in text and old not in text:
         return text
@@ -62,7 +51,7 @@ def reconcile(root):
         quote = d['quote']
         q = (root/quote).read_text()
         # Matching selected category cards leaves radio values and submission fields intact.
-        for key in ('art', 'event'):
+        for key in ('event',):
             def card(m, key=key):
                 body = m[0]
                 body = sub_one(r'<strong>.*?</strong>', lambda _: '<strong>'+html.escape(d[key+'Title'])+'</strong>', body, quote+': category title')
@@ -76,17 +65,6 @@ def reconcile(root):
             marker = f'<p class="microcopy" data-pricing-clarity="{category}">{html.escape(copy)}</p>'
             pattern = r'(<div\b[^>]*\bdata-panel="'+category+r'"[^>]*>)(?:<p class="microcopy" data-pricing-clarity="'+category+r'">.*?</p>)?'
             q = sub_one(pattern, lambda m: m[1]+marker, q, quote+': inclusions '+category)
-        # Purpose-neutral durations also work when a personal Fine Art or nude option is chosen.
-        for code, value in zip(('art60','art120','art180'), d['artDuration']):
-            q = sub_one(r'(<option\b[^>]*\bvalue="'+code+r'"[^>]*>).*?(</option>)', lambda m,value=value: m[1]+html.escape(value)+m[2], q, quote+': duration '+code)
-        q = sub_one(r'(<select\b[^>]*\bid="art_duration"[^>]*>.*?</select>)<p class="microcopy">.*?</p>', lambda m: m[1]+'<p class="microcopy">'+html.escape(d['artMicro'])+'</p>', q, quote+': duration explanation')
-        def purpose(m):
-            return m[1]+'<div class="quote-decision-guide" role="note" aria-label="'+html.escape(d['artGuideTitle'],quote=True)+'"><strong>'+html.escape(d['artGuideTitle'])+'</strong><p>'+html.escape(d['artGuide'])+'</p></div>'
-        q = sub_one(r'(<div\b[^>]*\bdata-panel="art"[^>]*>\s*)(<div\b[^>]*\bclass="quote-decision-guide"[^>]*>.*?</div>)', purpose, q, quote+': purpose guide')
-        for code in ('artportrait','lingerie','nude'):
-            q = sub_optional(r'<label\b[^>]*\bfor="art_type-'+code+r'"[^>]*>.*?</label>', '', q, quote+': personal '+code+' option')
-        q = sub_optional(r'<p><a href="https://www\.banhalmi\.art/(?:hu/|de-at/)?" rel="me">.*?</a></p>',
-                    '<p><a href="'+d['artPrivateUrl']+'" rel="me">'+html.escape(d['artPrivateLabel'])+'</a><br/><a href="'+d['artNudeUrl']+'" rel="me">'+html.escape(d['artNudeLabel'])+'</a></p>',q,quote+': ART private and Ébredés routes')
         # The localized quote pages own their current heading, layout and introductory copy.
         # This pricing reconciliation must not regenerate retired hero or package cards.
         q=sub_optional(r'<details class="quote-decision-guide" data-pricing-disclosure="comparison" data-pricing-choice-guide="20261006-closure">.*?</details>', '',q,quote+': remove duplicate long price table')
@@ -100,18 +78,6 @@ def reconcile(root):
         save(quote, q)
         terms = (root/d['terms']).read_text()
         save(d['terms'], replace_one(terms, d['travelOld'], d['travel'], d['terms']+': travel'))
-        fine = (root/d['fine']).read_text()
-        # The localized service hero now explains the customer problem; check the
-        # retained price and career-facing package scope below, not the old lead.
-        if 'data-service-pain' not in fine:
-            fine = sub_first(r'(<p class="lead">).*?(</p>)', lambda m:m[1]+html.escape(d['fineLead'])+m[2],fine,d['fine']+': career-facing hero')
-        fine = sub_one(r'(<div class="service-price-examples"><h2>).*?(</h2>)',
-                       lambda m:m[1]+html.escape(d['finePriceTitle'])+m[2],fine,d['fine']+': portfolio-only price title')
-        fine = sub_one(r'(<p class="prose" data-professional-package-inclusions>).*?(</p>)',
-                       lambda m:m[1]+html.escape(d['professionalPriceScope'])+m[2],fine,d['fine']+': price ownership')
-        if 'eyebrowOld' in d:
-            fine = replace_one(fine, d['eyebrowOld'], html.escape(d['eyebrow']), d['fine']+': eyebrow')
-        save(d['fine'], fine)
         literal_pairs.append((d['archiveOld'],d['archiveNew']))
         # The same travel boundary must hold on every public service page.
         for service_path in d['serviceTravelPages']:
@@ -143,7 +109,7 @@ def reconcile(root):
     save(file, json.dumps(guide,ensure_ascii=False,indent=2)+'\n')
     file = 'project-policy.json'
     policy = json.loads((root/file).read_text())
-    policy['commercialInterpretation']['travel'] = 'For portrait, branding, Fine Art and corporate-event bookings, the selected package covers the agreed photographic work. Studio sessions in Vienna or Budapest have no travel surcharge. For a client office or another venue, travel and any venue costs are separate items in the estimate and final written offer. Private celebrations include local travel within Vienna or Budapest. Enter the exact venue address and select its area; outside these cities the standard travel rules apply. Venue hire and optional production services are not included.'
+    policy['commercialInterpretation']['travel'] = 'For portrait, brand and corporate-event bookings, the selected package covers the agreed photographic work. Studio sessions in Vienna or Budapest have no travel surcharge. For a client office or another venue, travel and any venue costs are separate items in the estimate and final written offer. Private celebrations include local travel within Vienna or Budapest. Enter the exact venue address and select its area; outside these cities the standard travel rules apply. Venue hire and optional production services are not included.'
     policy['dateModified'] = max(policy.get('dateModified', ''), '2026-10-06')
     save(file, json.dumps(policy,ensure_ascii=False,indent=2)+'\n')
     # Reconcile literal legacy generators rather than adding a runtime override.
@@ -168,7 +134,7 @@ def reconcile(root):
         save('package.json',json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     # Monetary truth is read-only; no formula, price table, IDs, tax rate or conversion changes.
     prices=json.loads((root/'pricing.json').read_text())
-    expected={'headshotCvGross':120,'individualQuick30':220,'individualGuided60':420,'individualGuided120':690,'brandFastOneHour':499,'brandTwoHours':790,'fineArtOneHour':690,'fineArtTwoHours':990,'fineArtThreeHours':1290,'businessEventEntry':490,'eventOneHour':590,'travelPerVehicleGross':240,'retouchedImagePortrait':35,'retouchedImageFineArt':45,'retouchedImageGroup':29}
+    expected={'headshotCvGross':120,'individualQuick30':220,'individualGuided60':420,'individualGuided120':690,'brandFastOneHour':499,'brandTwoHours':790,'businessEventEntry':490,'eventOneHour':590,'travelPerVehicleGross':240,'retouchedImagePortrait':35,'retouchedImageGroup':29}
     for key,value in expected.items():
         if prices['priceComponentsGrossEUR'][key]!=value:
             raise ValueError('Approved price changed; review copy before proceeding: '+key)
