@@ -39,7 +39,7 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
  assert.deepEqual(index.itemListElement.map(x=>getId(x.url)),years);
  assert.equal(index.numberOfItems,years.length);
 
- for(const [id,count] of [['ebredes',10],['euforia',2],['touch',2]]){
+ for(const [id,count] of [['ebredes',10],['euforia',1],['touch',2]]){
   const node=find('project-'+id);anchor('project-'+id);
   assert.equal(node.inLanguage,locale);
   assert.equal(node.hasPart.length,count);
@@ -53,7 +53,8 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
  const ebredes=find('project-ebredes').hasPart;
  assert.equal(ebredes.filter(x=>x.isBasedOn.startsWith('https://she.life.hu/')).length,4);
  assert.equal(ebredes.find(x=>x.isBasedOn.includes('veol.hu')).datePublished,'2018-03-08');
- assert.equal(find('project-euforia').hasPart.find(x=>x['@id'].endsWith('#wikipedia-azahriah')).image.dateCreated,'2026-04-10');
+ assert.ok(!find('project-euforia').hasPart.some(x=>x['@id'].endsWith('#wikipedia-azahriah')));
+ assert.ok(find('wikipedia-azahriah').image.contentUrl.endsWith('/wiki-azahriah.webp'));
  const portrait=find('project-euforia').hasPart.find(x=>x['@id'].endsWith('#wikipedia-magyar'));
  const derivative=portrait.subjectOf.find(x=>x.isBasedOn==='https://magyarjelen.hu/velemeny/33151-tiszavirag-eletu-lesz-a-tisza');
  anchor(getId(derivative.url));
@@ -68,6 +69,7 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
 
 
  const wiki=find('wikipedia-uses');
+ assert.equal(wiki.itemListElement.find(x=>x.item.url.endsWith('#wikipedia-azahriah')).item.image.about.dateCreated,'2026-04-10');
  assert.equal(wiki.numberOfItems,6);
  const htmlIndex=html.slice(html.indexOf('id="wikipedia-uses"'),html.indexOf('id="public-reference-catalog"'));
  for(const {item} of wiki.itemListElement){
