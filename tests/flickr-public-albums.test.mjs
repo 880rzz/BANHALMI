@@ -64,3 +64,23 @@ test('ConnectUs keeps the credited AmCham post under the existing album in each 
   assert.equal((card.match(/<img\b/g)||[]).length,1);
  }
 });
+
+test('reviewed AmCham photo publications add tagged people on the existing cards only',()=>{
+ const rows=read('data/reference-amcham-post-tags.json');
+ assert.equal(rows.length,10);
+ for(const p of ['event-references','de-at/eventreferenzen','hu/rendezvenyreferenciak']){
+  const doc=fs.readFileSync(p+'/index.html','utf8');
+  assert.equal(doc.split('data-amcham-tagged-people').length-1,rows.length);
+  for(const row of rows){
+   const card=doc.split('id="'+row.card+'"')[1]?.split('</article>')[0];
+   assert.ok(card,p+' missing '+row.card);
+   assert.equal((card.match(/<img\b/g)||[]).length,1);
+   assert.equal(card.split('href="'+row.url+'"').length-1,1);
+   const tags=card.split('data-amcham-tagged-people>')[1].split('</p>')[0];
+   assert.equal((tags.match(/data-reference-person\b/g)||[]).length,row.people.length);
+   for(const person of row.people)assert.ok(tags.includes('href="'+(person.profile||person.tagged)+'"'));
+  }
+  assert.ok(!doc.split('id="reference-entry-dbc31cd8ce85b38c8421"')[1].split('</article>')[0].includes('Samuel R. Schubert'));
+  assert.ok(!doc.split('id="reference-entry-40a530e51b337ef79ce1"')[1].split('</article>')[0].includes('Stöferle'));
+ }
+});
