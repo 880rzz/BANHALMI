@@ -185,6 +185,11 @@ for (const [plan] of routes) for (const width of [320,390,1440]) {
     await form.locator('#membership').selectOption('member');
     await expectPlan(0);
     await form.locator('#events').fill('1');
+    await expect(form.locator('[name="art"],[for="art"]')).toHaveCount(0);
+    await expect(total('compare')).toHaveText(eur(590));
+    await form.locator('#brand').fill('1');
+    await expect(total('compare')).toHaveText(eur(1089));
+    await form.locator('#brand').fill('0');
     await expect(total('compare')).toHaveText(eur(590));
     await expectPlan(0);
     const submit=form.locator('button[type="submit"]');
