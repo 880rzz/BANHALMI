@@ -162,20 +162,19 @@
     "art": "/exhibitions/euforia.html",
     "primarySource": "https://www.banhalmi.art/exhibitions/euforia.html",
     "title": [
-      "EUFÓRIA / The Anatomy of Presence",
-      "EUFÓRIA / Anatomie der Präsenz",
-      "EUFÓRIA – a Jelenlét anatómiája"
+      "Péter Magyar · EUFÓRIA portrait",
+      "Péter Magyar · EUFÓRIA-Porträt",
+      "Magyar Péter · EUFÓRIA-portré"
     ],
     "description": [
-      "The photographs of Péter Magyar and Azahriah belong to this project, but were made at different events. Their separate dates, photo credits and documented uses appear below.",
-      "Die Fotografien von Péter Magyar und Azahriah gehören zu diesem Projekt, entstanden aber bei unterschiedlichen Veranstaltungen. Ihre jeweiligen Daten, Fotocredits und belegten Nutzungen stehen unten.",
-      "Magyar Péter és Azahriah képe ugyanahhoz a projekthez tartozik, de két külön eseményen készült. A saját dátumaik, fotókreditjeik és igazolt felhasználásaik külön találhatók alább."
+      "Péter Magyar’s portrait and the publications that used this photograph.",
+      "Das Porträt von Péter Magyar und die Veröffentlichungen, die dieses Foto nutzten.",
+      "Magyar Péter portréja és azok a megjelenések, amelyek ezt a képet közölték."
     ],
     "records": [],
     "films": [],
     "wiki": [
-      "magyar",
-      "azahriah"
+      "magyar"
     ],
     "cover": {
       "path": "/assets/img/events/reference-covers/peter-magyar-commons-reference.webp",
@@ -191,13 +190,12 @@
       ]
     },
     "caseDates": {
-      "magyar": "2026-03-15",
-      "azahriah": "2026-04-10"
+      "magyar": "2026-03-15"
     },
     "story": [
-      "EUFÓRIA documents how presence is felt in public. For Work No. 1, Bánhalmi photographed Péter Magyar at Heroes’ Square, Budapest, on 15 March 2026. A second photograph shows Azahriah performing at the Rendszerbontó concert at the same square on 10 April 2026. These are separate moments and images. The photographs’ circulation documents where they appeared, not a commission or political endorsement.",
-      "EUFÓRIA zeigt, wie Präsenz im öffentlichen Raum spürbar wird. Für Werk Nr. 1 fotografierte Bánhalmi Péter Magyar am 15. März 2026 auf dem Budapester Heldenplatz. Eine zweite Aufnahme zeigt Azahriah beim Rendszerbontó-Konzert am 10. April 2026 am selben Platz. Das sind zwei getrennte Momente und Bilder. Die Nachnutzung dokumentiert die Veröffentlichungen, keinen Auftrag und keine politische Unterstützung.",
-      "Az EUFÓRIA azt vizsgálja, hogyan válik érezhetővé a jelenlét a nyilvános térben. Az 1. számú mű Magyar Péterről készült 2026. március 15-én, a budapesti Hősök terén. Bánhalmi ugyanott, de egy másik eseményen, az április 10-i Rendszerbontó Nagykoncerten fotózta Azahriah-t. Két külön pillanat és két külön kép. A megjelenések a képek útját igazolják, nem megbízást vagy politikai támogatást."
+      "For EUFÓRIA Work No. 1, Bánhalmi photographed Péter Magyar at Heroes’ Square, Budapest, on 15 March 2026. The publications below document the use of this image, not a commission or political endorsement.",
+      "Für EUFÓRIA, Werk Nr. 1, fotografierte Bánhalmi Péter Magyar am 15. März 2026 auf dem Budapester Heldenplatz. Die Veröffentlichungen unten dokumentieren die Verwendung dieses Fotos, keinen Auftrag und keine politische Unterstützung.",
+      "Az EUFÓRIA első képét Bánhalmi 2026. március 15-én készítette Magyar Péterről a budapesti Hősök terén. Az alábbi megjelenések ennek a képnek az útját mutatják, nem megbízást vagy politikai támogatást."
     ],
     "sources": [
       {
@@ -206,14 +204,6 @@
           "BANHALMI ART · project and Work No. 1",
           "BANHALMI ART · Projekt und Werk Nr. 1",
           "BANHALMI ART · a projekt és az 1. mű"
-        ]
-      },
-      {
-        "url": "https://commons.wikimedia.org/wiki/File:Azahriah,_Rendszerbont%C3%B3_Nagykoncert._2026.04.10._Budapest,_Hero_square.jpg",
-        "labels": [
-          "Wikimedia Commons · original Azahriah photo",
-          "Wikimedia Commons · Originalaufnahme von Azahriah",
-          "Wikimedia Commons · az eredeti Azahriah-fotó"
         ]
       }
     ]

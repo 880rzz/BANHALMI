@@ -47,9 +47,12 @@ const attribute=(attrs,key)=>attrs.match(new RegExp('(?:^|\\s)'+key+'=(["\'])(.*
 const isLicence=attrs=>attribute(attrs,'rel')?.split(/\s+/).includes('license');
 // Preserve visible captions, dates, roles and anchors when a source is already clickable elsewhere on the card.
 export function uniqueReferenceLinks(html, page, canonicalize){
+  // The explicitly linked Fotósviadal play preview and its named source are distinct affordances.
+  const juryPreview=(attrs)=>/\bdata-reference-play-preview\b/.test(attrs)&&attribute(attrs,'href')==='https://www.instagram.com/reel/DX3nrW0iNoM/';
+
   const best=new Map();
   for(const match of html.matchAll(anchors)){
-    if(isLicence(match[1]))continue; // Legal attribution belongs to each individual image, not the reference list.
+    if(isLicence(match[1])||juryPreview(match[1]))continue; // Legal attribution belongs to each individual image, not the reference list.
     const key=referenceLinkKey(attribute(match[1],'href'),page,canonicalize);
     if(!key)continue;
     const rank=/\bdata-reference-person\b/.test(match[1])?4:/\bdata-reference-primary\b/.test(match[1])?3:/\bpublic-reference-name\b/.test(attribute(match[1],'class')||'')?2:1;
@@ -57,7 +60,7 @@ export function uniqueReferenceLinks(html, page, canonicalize){
   }
   let out=html.replace(anchors,(anchor,attrs,content,at)=>{
     const key=referenceLinkKey(attribute(attrs,'href'),page,canonicalize);
-    if(!key||isLicence(attrs)||best.get(key)?.at===at)return anchor;
+    if(!key||isLicence(attrs)||juryPreview(attrs)||best.get(key)?.at===at)return anchor;
     const id=attribute(attrs,'id');
     return id?'<span id="'+id+'">'+content+'</span>':'<del data-repeat-reference>'+content+'</del>';
   });

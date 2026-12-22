@@ -235,8 +235,9 @@ for (const [route, service] of pages) {
     await expect(opening).toContainText('2026-10-28');
     await page.goto(route+'#wikipedia-azahriah');
     await expect(catalog.locator('#wikipedia-azahriah')).toBeFocused();
-    await expect(catalog.locator('#project-euforia .project-appearances')).toHaveAttribute('open','');
-    await expect(catalog.locator('#wikipedia-azahriah time[datetime="2026-04-10"]')).toBeVisible();
+    await expect(catalog.locator('#project-euforia #wikipedia-azahriah')).toHaveCount(0);
+    await expect(catalog.locator('.reference-work-list > li > #wikipedia-azahriah time[datetime="2026-04-10"]')).toBeVisible();
+    await catalog.locator('#project-euforia .project-appearances > summary').click();
     await expect(catalog.locator('#wikipedia-magyar > .reference-card-content > [data-reference-slot="meta"] time[datetime="2026-03-15"]')).toBeVisible();
     const vienna=catalog.locator('#public-reference-2026 .reference-work-list > li').filter({has:page.locator('a[href*="becsi-magyar-latogatas-a-protokollon-tul"]')});
     await expect(vienna).toHaveCount(1);
