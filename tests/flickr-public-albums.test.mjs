@@ -47,3 +47,20 @@ test('Every album in the verified public collection appears exactly once in each
   for(const id of snapshot.albumIds)assert.equal(refs.filter(key=>key==='flickr-album:'+id).length,1,p+' '+id);
  }
 });
+
+test('ConnectUs keeps the credited AmCham post under the existing album in each language',()=>{
+ const r=records.find(x=>x.id==='72177720337623409');
+ const url=r.publication.url;
+ const album=catalog.find(x=>x.url==='https://www.flickr.com/photos/vipach/albums/'+r.id+'/');
+ assert.deepEqual(album.citation,[url]);
+ assert.equal(catalog.filter(x=>x.url===url).length,0);
+ for(const p of ['event-references','de-at/eventreferenzen','hu/rendezvenyreferenciak']){
+  const doc=fs.readFileSync(p+'/index.html','utf8');
+  const card=doc.split('id="flickr-public-'+r.id+'"')[1].split('</article>')[0];
+  assert.equal(doc.split('href="'+url+'"').length-1,1,p);
+  assert.match(card,/data-reference-slot="publication"[^>]*>.*AmCham Austria.*LinkedIn/);
+  assert.match(card,/data-reference-person[^>]*href="https:\/\/at.linkedin.com\/in\/christianwinkelhofer"/);
+  assert.match(card,/data-reference-person[^>]*href="https:\/\/at.linkedin.com\/in\/saskia-wallner-a3599640"/);
+  assert.equal((card.match(/<img\b/g)||[]).length,1);
+ }
+});

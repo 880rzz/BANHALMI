@@ -250,6 +250,10 @@ for(const entry of read('data/flickr-public-album-references.json')){
   continue;
  }
  const media=photo||sourceExcerpt;
+ const publication=entry.publication;
+ if(publication&&(!text(publication.publisher)||!normalize(publication.url)||!albumText(publication.labels)||
+   !identity(publication.url).startsWith('linkedin:')||claimed.has(identity(publication.url))||rows.has(identity(publication.url))))
+  throw Error('Invalid or already represented album publication: '+id);
  if(!['titles','places','summaries','details'].every(k=>albumText(entry[k]))||entry.programme&&(!normalize(entry.programme.url)||!albumText(entry.programme.labels))||entry.date&&!date(entry.date)||!media||photo&&sourceExcerpt||
     photo&&(!/^\d{11}$/.test(photo.id)||!text(photo.credit))||sourceExcerpt&&(!albumText(sourceExcerpt.labels)||!text(sourceExcerpt.albumCredit)||date(sourceExcerpt.capturedOn)?.length!==10)||
     !Number.isInteger(media.width)||!Number.isInteger(media.height)||media.width<240||media.height<32||!fs.existsSync(albumPhotoPath(id).slice(1))||
@@ -460,6 +464,7 @@ const json={
     isBasedOn:reviewByUrl.get(x.url).photo.source,
     ...(reviewByUrl.get(x.url).photo.license?{license:reviewByUrl.get(x.url).photo.license}:{})}}:{}),
   ...(firstPartyAlbumByUrl.has(x.url)?{image:firstPartyAlbumImage(firstPartyAlbumByUrl.get(x.url))}:{}),
+  ...(firstPartyAlbumByUrl.get(x.url)?.publication?{citation:[firstPartyAlbumByUrl.get(x.url).publication.url]}:{}),
   ...(supplementalCoverByUrl.has(x.url)?{image:supplementalImage(supplementalCoverByUrl.get(x.url),0)}:{}),
   ...(x.url===nemanjaForbes.url?{image:{'@type':'ImageObject',contentUrl:base+nemanjaForbes.image,isBasedOn:nemanjaForbes.source,width:764,height:501,creditText:'BANHALMI Photography'}}:{}),
   ...(selectedImages.has(x.url)&&!mediaEntry(x)?{image:{'@type':'ImageObject',contentUrl:base+selectedImages.get(x.url).path,
@@ -1007,8 +1012,8 @@ function firstPartyAlbumCard(r,i,entry){
   media:'<figure class="event-reference-story-figure"'+(excerpt?' data-source-text-excerpt':'')+'><img src="'+albumPhotoPath(entry.id)+'" width="'+image.width+'" height="'+image.height+'" alt="'+escape(excerpt?excerpt.labels[i]+' · '+title:title)+'" loading="lazy" decoding="async"></figure>',
   meta:'<p class="event-reference-meta">'+meta+'</p><p class="event-reference-credit">'+escape((excerpt?['Photographer credited in the album','Fotocredit im Originalalbum','Az album feltüntetett fotósa'][i]:copy[i].photo)+': '+(photo?.credit||excerpt.albumCredit))+'</p>',
   summary:'<p class="event-reference-story">'+focusStory(entry.summaries[i],entry.id,i)+'</p>',details:'<p>'+focusStory(entry.details[i],entry.id,i,true)+'</p>',
-  publication:referencePublicationLine('Flickr',r.url,i),
-  primary:[externalMedia(r.url,flickrAlbumLabel[i]),...(photo?[externalMedia(image.isBasedOn,['Cover photograph · Flickr','Titelfoto · Flickr','Borítókép · Flickr'][i])]:[]),...(entry.programme?[externalMedia(entry.programme.url,entry.programme.labels[i])]:[])]};
+  publication:entry.publication?referencePublicationLine(entry.publication.publisher,entry.publication.url,i):referencePublicationLine('Flickr',r.url,i),
+  primary:[...(entry.publication?[externalMedia(entry.publication.url,entry.publication.labels[i])]:[]),externalMedia(r.url,flickrAlbumLabel[i]),...(photo?[externalMedia(image.isBasedOn,['Cover photograph · Flickr','Titelfoto · Flickr','Borítókép · Flickr'][i])]:[]),...(entry.programme?[externalMedia(entry.programme.url,entry.programme.labels[i])]:[])]};
 }
 const referencePermalinks=new Map([
  ["https://open.spotify.com/episode/4r1M10P4Gcuu6HlAaBxwNv","https://jazzy.hu/adasok/banhalmi-norbert-fotomuvesz"],
