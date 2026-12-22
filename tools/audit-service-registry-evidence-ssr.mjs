@@ -175,30 +175,33 @@ for (const file of ['event-photography/index.html', 'de-at/eventfotografie/index
   const page = fs.readFileSync(file, 'utf8');
   const hero = page.match(/<section\b[^>]*data-event-hero[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
   const gallery = page.match(/<section\b[^>]*data-service-gallery[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+  const poster='/assets/img/video/banhalmi-event-showreel-poster.webp';
+  const source='/assets/video/banhalmi-event-showreel.mp4';
+  const players=[...hero.matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/g)];
   if (!hero.includes('id="event-film"') || !hero.includes('data-event-hero-showreel') ||
-      !hero.includes('src="/assets/img/video/youtube-WtcqlkGnmmY-maxres.jpg"') || !hero.includes('data-youtube-id="WtcqlkGnmmY"') ||
-      !hero.includes('href="https://www.youtube.com/watch?v=WtcqlkGnmmY"') ||
-      !/<button\b[^>]*aria-label="[^"]+"[^>]*event-showreel-play/.test(hero) ||
-      /<iframe/i.test(hero) || hero.includes('service-hero-image') || gallery.includes('id="event-film"'))
-    throw Error(file+': the one local click-to-load event film must occupy the hero media slot with a fallback link');
-  const modal=page.match(/<dialog[^>]*id="event-showreel-dialog"[^>]*>[\s\S]*?<\/dialog>/)?.[0] || '';
-  if(!modal || /<dialog[^>]*\sopen[\s=>]/.test(modal) || /<iframe/i.test(modal) ||
-      !modal.includes('data-event-showreel-close') || !modal.includes('data-event-showreel-player') ||
-      !hero.includes('aria-controls="event-showreel-dialog"') || !page.includes('src="/assets/js/event-showreel.js?'))
-    throw Error(file+': the hero play button must target one initially closed, unloaded fullscreen dialog');
+      players.length!==1 || /<iframe/i.test(hero) || hero.includes('service-hero-image') || gallery.includes('id="event-film"'))
+    throw Error(file+': one native video must occupy the existing hero media slot');
+  const [,attrs,body]=players[0];
+  if (!/\bcontrols\b/.test(attrs) || !/\bplaysinline\b/.test(attrs) ||
+      !attrs.includes('preload="none"') || !attrs.includes('poster="'+poster+'"') ||
+      !attrs.includes('aria-labelledby="event-film-title"') ||
+      /\b(?:autoplay|nofullscreen)\b/.test(attrs) ||
+      !body.includes('<source src="'+source+'" type="video/mp4">') || !body.includes('<a href="'+source+'">'))
+    throw Error(file+': use the uploaded poster and MP4, native fullscreen controls and a local fallback');
+  if(/WtcqlkGnmmY|event-showreel-dialog|event-showreel\.js/.test(page))
+    throw Error(file+': the superseded event YouTube popup must not be mounted');
   if (!/<p[^>]*data-service-pain[^>]*>[\s\S]*?<\/p><div[^>]*data-event-album-action[^>]*><a[^>]*class="btn btn-primary"[^>]*href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/.test(hero) ||
       [...hero.matchAll(/href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/g)].length!==1)
     throw Error(file+': the one Flickr album action must immediately follow the service description');
   const ids = [...page.matchAll(/\bid="event-film"/g)];
   const video = [...page.matchAll(/<script[^>]*data-banhalmi-event-film[^>]*>([\s\S]*?)<\/script>/g)];
-  if (ids.length!==1 || video.length!==1 || [...page.matchAll(/data-youtube-id="WtcqlkGnmmY"/g)].length!==1)
+  if (ids.length!==1 || video.length!==1 || [...page.matchAll(/\bdata-event-native-player\b/g)].length!==1)
     throw Error(file+': retain one stable event-film fragment, player and VideoObject');
   const schema=JSON.parse(video[0][1]);
-  if(schema['@type']!=='VideoObject' || !schema['@id'].endsWith('#event-film') ||
-      schema.url!=='https://www.youtube.com/watch?v=WtcqlkGnmmY' ||
-      schema.embedUrl!=='https://www.youtube-nocookie.com/embed/WtcqlkGnmmY' ||
-      !schema.thumbnailUrl.endsWith('/assets/img/video/youtube-WtcqlkGnmmY-maxres.jpg'))
-    throw Error(file+': VideoObject must still describe the actual localized hero film');
+  const root='https://www.banhalmiphotography.com';
+  if(schema['@type']!=='VideoObject' || schema['@id']!==root+'/'+file.replace(/index\.html$/,'')+'#event-film' ||
+      schema.url!==schema['@id'] || schema.contentUrl!==root+source || schema.thumbnailUrl!==root+poster || schema.embedUrl)
+    throw Error(file+': VideoObject must describe the uploaded localized hero film');
   if (/<(?:script|iframe|img)[^>]+src="https:\/\/(?:[^/"]*\.)?(?:youtube(?:-nocookie)?\.com|ytimg\.com|linkedin\.com|facebook\.com|flickr\.com)\//i.test(page))
     throw Error(file+': no third-party media auto-load for film or reference publications');
 }
