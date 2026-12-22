@@ -10710,14 +10710,24 @@
       "position": 190,
       "item": {
         "@type": "CreativeWork",
-        "name": "Főzünk, fotózunk, megosztunk, aztán eszünk",
+        "name": "Gourmet Pillanatok food photography contest",
         "url": "https://www.origo.hu/tafelspicc/2017/03/gasztrofoto-palyazat-the-famous-grouse",
-        "genre": "Event publication",
+        "genre": "Press publication",
         "publisher": {
           "@type": "Organization",
           "name": "ORIGO / Táfelspicc"
         },
-        "datePublished": "2017-03-31"
+        "datePublished": "2017-03-31",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/origo-gasztrofoto-2017.webp",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          },
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "isBasedOn": "https://cdn.origo.hu/2026/11/xWCV4FN8aZrIORgCs-hHIR_1xX11NLNHP-E1otdv4nk/fit/1200/801/no/1/czM6Ly9jbXMtcHJvZC1vcmlnby9pbWFnZXMvMjAxNy8wMy8zMS8wNjM3N2E1MTYxZWU5OWY1YmRmM2RkNjY0YzZhYjk1ZWMxMTQ5MGQ5YmEwYTUyOTI5ODEwZTMxZDBhZGZiMjVi.webp"
+        }
       }
     },
     {
