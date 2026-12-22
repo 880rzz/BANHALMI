@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from "node:fs";
 import {renderReferenceCard,referenceSlotOrder,referenceSourceLabel,referencePublicationLine} from '../tools/reference-card-content.mjs';
 import {uniqueReferenceLinks} from '../tools/reference-link-identity.mjs';
 test('Shared reference card has one cover, visible story/credit, and a single source disclosure',()=>{
@@ -58,4 +59,27 @@ test('Emphasis identifies the main date, publisher and evidence link without bol
  assert.match(full,/<a data-reference-primary href="https:\/\/example\.com\/report" data-reference-source-name><strong>Original publication<\/strong> /);
  assert.match(full,/<a href="https:\/\/example\.com\/album" data-reference-source-name>Related album /);
  assert.match(full,/<p>Plain archived context\.<\/p>/);
+});
+
+test('Each edition links the verified people whose names are already in the project descriptions',()=>{
+ const locales=['event-references','hu/rendezvenyreferenciak','de-at/eventreferenzen'];
+ const checks={
+  'reference-entry-d9e8fb6c570c0ac63201':'https://geschichte.univie.ac.at/en/persons/andrea-seidler',
+  'reference-entry-8b43d3efa9096a1a7fd5':'https://hu.linkedin.com/in/vikospeier',
+  'reference-entry-5b60df86113adc871eb1':'https://hu.linkedin.com/in/vikospeier',
+  'reference-entry-76b2eb2ac781761e5b11':'https://mfvsz.com/hu/tagsag/uj-tagok/825',
+  'reference-entry-e414ce7f314896a3c5b7':'https://mfvsz.com/hu/tagsag/uj-tagok/825',
+ };
+ for (const locale of locales) {
+  const page=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');
+  for (const [id,url] of Object.entries(checks)) {
+   const start=page.indexOf('id="'+id+'"');
+   assert.notEqual(start,-1,locale+': '+id);
+   const card=page.slice(start,page.indexOf('</article>',start));
+   const summary=card.match(/data-reference-slot="summary"[^>]*>(.*?)<\/div>/)?.[1];
+   assert.ok(summary,locale+': '+id+' missing synopsis');
+   const links=[...summary.matchAll(/<strong><a data-reference-person [^>]*href="([^"]*)"[^>]*>[^<]+<svg class="reference-person-arrow"/g)];
+   assert.deepEqual(links.map(([,profile])=>profile),[url],locale+': '+id);
+  }
+ }
 });
