@@ -6,7 +6,7 @@
   "url": "https://www.banhalmiphotography.com/public-reference-catalog.json",
   "description": "Public editorial, institutional and partner sources with documented chronology where available. Dates sort newest first; undated records follow. Source roles are not endorsements.",
   "itemListOrder": "https://schema.org/ItemListOrderDescending",
-  "numberOfItems": 241,
+  "numberOfItems": 239,
   "subjectOf": [
     {
       "@type": "CollectionPage",
@@ -1897,7 +1897,7 @@
             "item": {
               "@type": "ItemList",
               "@id": "https://www.banhalmiphotography.com/event-references/#public-reference-undated",
-              "numberOfItems": 46,
+              "numberOfItems": 44,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -1952,271 +1952,257 @@
                   "@type": "ListItem",
                   "position": 8,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ff18fb5ab7488e32b431"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-kL5Wjj1lCa8"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 9,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-8a8ebe747d8c287ca196"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-XbYEqSck8cY"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 10,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-kL5Wjj1lCa8"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-ssIa8LFioqU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 11,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-XbYEqSck8cY"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-fTw8aRSr0r4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 12,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-ssIa8LFioqU"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-bv5GRK9xP5c"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 13,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-fTw8aRSr0r4"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-ofqtrYdQNk4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 14,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-bv5GRK9xP5c"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-a75AwUZ4bNw"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 15,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-ofqtrYdQNk4"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-PK5k_79-3aE"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 16,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-a75AwUZ4bNw"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-OzsJgYlwWAU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 17,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-PK5k_79-3aE"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-l5aUdwRizJA"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 18,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-OzsJgYlwWAU"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-ujWBH9-Pvew"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 19,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-l5aUdwRizJA"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-SfaarkDQdXY"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 20,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-ujWBH9-Pvew"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-1xiQGpn2NyQ"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 21,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-SfaarkDQdXY"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-gFGISk9yV_c"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 22,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-1xiQGpn2NyQ"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-VBNuAZRMvws"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 23,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-gFGISk9yV_c"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-rEUviejY-v8"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 24,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-VBNuAZRMvws"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-n9ufxJ8Qos0"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 25,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-rEUviejY-v8"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-f-4qkJ9sjD8"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 26,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-n9ufxJ8Qos0"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-pw0dJw2GQkA"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 27,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-f-4qkJ9sjD8"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-95Yac7Chloo"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 28,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-pw0dJw2GQkA"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-GnO9mi7Un20"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 29,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-95Yac7Chloo"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-PMO1yJbE5DU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 30,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-GnO9mi7Un20"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-z2Tn4hZLUyg"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 31,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-PMO1yJbE5DU"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-39D2Bb8U6sE"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 32,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-z2Tn4hZLUyg"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-mXXGmjsnxsE"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 33,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-39D2Bb8U6sE"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-tjffaCV_dk4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 34,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-mXXGmjsnxsE"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-WN1mNEE1RfY"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 35,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-tjffaCV_dk4"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-xhYowyDedAk"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 36,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-WN1mNEE1RfY"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-QAQ5pldg0A8"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 37,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-xhYowyDedAk"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-7R2v0p7zCBc"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 38,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-QAQ5pldg0A8"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-zo6TbJpMcGI"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 39,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-7R2v0p7zCBc"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-xybbrNusPCI"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 40,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-zo6TbJpMcGI"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-xqSY6wYrj9E"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 41,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-xybbrNusPCI"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-jAwxc6Ao75Q"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 42,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-xqSY6wYrj9E"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-EPHtG8nVZaw"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 43,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-jAwxc6Ao75Q"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 44,
-                  "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-EPHtG8nVZaw"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 45,
-                  "item": {
                     "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-NQWSxEP6VNc"
                   }
                 },
                 {
                   "@type": "ListItem",
-                  "position": 46,
+                  "position": 44,
                   "item": {
                     "@id": "https://www.banhalmiphotography.com/event-references/#reference-film-1XIdl98m77c"
                   }
@@ -4117,7 +4103,7 @@
             "item": {
               "@type": "ItemList",
               "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#public-reference-undated",
-              "numberOfItems": 46,
+              "numberOfItems": 44,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -4172,271 +4158,257 @@
                   "@type": "ListItem",
                   "position": 8,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ff18fb5ab7488e32b431"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-kL5Wjj1lCa8"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 9,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-8a8ebe747d8c287ca196"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-XbYEqSck8cY"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 10,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-kL5Wjj1lCa8"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-ssIa8LFioqU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 11,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-XbYEqSck8cY"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-fTw8aRSr0r4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 12,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-ssIa8LFioqU"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-bv5GRK9xP5c"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 13,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-fTw8aRSr0r4"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-ofqtrYdQNk4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 14,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-bv5GRK9xP5c"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-a75AwUZ4bNw"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 15,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-ofqtrYdQNk4"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-PK5k_79-3aE"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 16,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-a75AwUZ4bNw"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-OzsJgYlwWAU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 17,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-PK5k_79-3aE"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-l5aUdwRizJA"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 18,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-OzsJgYlwWAU"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-ujWBH9-Pvew"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 19,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-l5aUdwRizJA"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-SfaarkDQdXY"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 20,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-ujWBH9-Pvew"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-1xiQGpn2NyQ"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 21,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-SfaarkDQdXY"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-gFGISk9yV_c"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 22,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-1xiQGpn2NyQ"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-VBNuAZRMvws"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 23,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-gFGISk9yV_c"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-rEUviejY-v8"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 24,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-VBNuAZRMvws"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-n9ufxJ8Qos0"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 25,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-rEUviejY-v8"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-f-4qkJ9sjD8"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 26,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-n9ufxJ8Qos0"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-pw0dJw2GQkA"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 27,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-f-4qkJ9sjD8"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-95Yac7Chloo"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 28,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-pw0dJw2GQkA"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-GnO9mi7Un20"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 29,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-95Yac7Chloo"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-PMO1yJbE5DU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 30,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-GnO9mi7Un20"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-z2Tn4hZLUyg"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 31,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-PMO1yJbE5DU"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-39D2Bb8U6sE"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 32,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-z2Tn4hZLUyg"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-mXXGmjsnxsE"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 33,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-39D2Bb8U6sE"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-tjffaCV_dk4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 34,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-mXXGmjsnxsE"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-WN1mNEE1RfY"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 35,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-tjffaCV_dk4"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-xhYowyDedAk"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 36,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-WN1mNEE1RfY"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-QAQ5pldg0A8"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 37,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-xhYowyDedAk"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-7R2v0p7zCBc"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 38,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-QAQ5pldg0A8"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-zo6TbJpMcGI"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 39,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-7R2v0p7zCBc"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-xybbrNusPCI"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 40,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-zo6TbJpMcGI"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-xqSY6wYrj9E"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 41,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-xybbrNusPCI"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-jAwxc6Ao75Q"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 42,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-xqSY6wYrj9E"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-EPHtG8nVZaw"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 43,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-jAwxc6Ao75Q"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 44,
-                  "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-EPHtG8nVZaw"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 45,
-                  "item": {
                     "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-NQWSxEP6VNc"
                   }
                 },
                 {
                   "@type": "ListItem",
-                  "position": 46,
+                  "position": 44,
                   "item": {
                     "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-film-1XIdl98m77c"
                   }
@@ -6337,7 +6309,7 @@
             "item": {
               "@type": "ItemList",
               "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#public-reference-undated",
-              "numberOfItems": 46,
+              "numberOfItems": 44,
               "itemListElement": [
                 {
                   "@type": "ListItem",
@@ -6392,271 +6364,257 @@
                   "@type": "ListItem",
                   "position": 8,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ff18fb5ab7488e32b431"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-kL5Wjj1lCa8"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 9,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-8a8ebe747d8c287ca196"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-XbYEqSck8cY"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 10,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-kL5Wjj1lCa8"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-ssIa8LFioqU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 11,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-XbYEqSck8cY"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-fTw8aRSr0r4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 12,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-ssIa8LFioqU"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-bv5GRK9xP5c"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 13,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-fTw8aRSr0r4"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-ofqtrYdQNk4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 14,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-bv5GRK9xP5c"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-a75AwUZ4bNw"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 15,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-ofqtrYdQNk4"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-PK5k_79-3aE"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 16,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-a75AwUZ4bNw"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-OzsJgYlwWAU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 17,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-PK5k_79-3aE"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-l5aUdwRizJA"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 18,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-OzsJgYlwWAU"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-ujWBH9-Pvew"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 19,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-l5aUdwRizJA"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-SfaarkDQdXY"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 20,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-ujWBH9-Pvew"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-1xiQGpn2NyQ"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 21,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-SfaarkDQdXY"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-gFGISk9yV_c"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 22,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-1xiQGpn2NyQ"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-VBNuAZRMvws"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 23,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-gFGISk9yV_c"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-rEUviejY-v8"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 24,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-VBNuAZRMvws"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-n9ufxJ8Qos0"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 25,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-rEUviejY-v8"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-f-4qkJ9sjD8"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 26,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-n9ufxJ8Qos0"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-pw0dJw2GQkA"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 27,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-f-4qkJ9sjD8"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-95Yac7Chloo"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 28,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-pw0dJw2GQkA"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-GnO9mi7Un20"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 29,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-95Yac7Chloo"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-PMO1yJbE5DU"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 30,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-GnO9mi7Un20"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-z2Tn4hZLUyg"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 31,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-PMO1yJbE5DU"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-39D2Bb8U6sE"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 32,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-z2Tn4hZLUyg"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-mXXGmjsnxsE"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 33,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-39D2Bb8U6sE"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-tjffaCV_dk4"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 34,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-mXXGmjsnxsE"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-WN1mNEE1RfY"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 35,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-tjffaCV_dk4"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-xhYowyDedAk"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 36,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-WN1mNEE1RfY"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-QAQ5pldg0A8"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 37,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-xhYowyDedAk"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-7R2v0p7zCBc"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 38,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-QAQ5pldg0A8"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-zo6TbJpMcGI"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 39,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-7R2v0p7zCBc"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-xybbrNusPCI"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 40,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-zo6TbJpMcGI"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-xqSY6wYrj9E"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 41,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-xybbrNusPCI"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-jAwxc6Ao75Q"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 42,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-xqSY6wYrj9E"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-EPHtG8nVZaw"
                   }
                 },
                 {
                   "@type": "ListItem",
                   "position": 43,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-jAwxc6Ao75Q"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 44,
-                  "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-EPHtG8nVZaw"
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 45,
-                  "item": {
                     "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-NQWSxEP6VNc"
                   }
                 },
                 {
                   "@type": "ListItem",
-                  "position": 46,
+                  "position": 44,
                   "item": {
                     "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-film-1XIdl98m77c"
                   }
@@ -9510,12 +9468,11 @@
         "citation": [],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/tripont-rgb-outdoor-portrait.webp",
-          "width": 1200,
-          "height": 800,
-          "name": "Anita Varga-Szömös in a winter coat, lit with magenta and blue RGB light outdoors in Budapest",
-          "isBasedOn": "https://www.tripont.hu/images/blog/gizmologia/_2021/12december/banhalmi3.jpg",
-          "creditText": "Bánhalmi Norbert"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/tripont-rgb-desktop-screenshot.webp",
+          "width": 760,
+          "height": 507,
+          "name": "Desktop screenshot of the Tripont RGB lighting article with its title and outdoor portrait",
+          "isBasedOn": "https://www.tripont.hu/rgb-fotozas-az-uj-trend--b1051.html"
         }
       }
     },
@@ -9621,7 +9578,15 @@
         },
         "datePublished": "2023-05-15",
         "creditText": "Bánhalmi Norbert",
-        "citation": []
+        "citation": [],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/origo-gonczi-rebeka-desktop-screenshot.webp",
+          "width": 675,
+          "height": 536,
+          "name": "Desktop screenshot of the Origo article showing Rebeka Gönczi on horseback and Norbert Bánhalmi’s photo credit",
+          "isBasedOn": "https://www.origo.hu/sport/sport-egyeni/2023/05/lovassport-gonczi-rebeka-kincsem-park-cantel-racing"
+        }
       }
     },
     {
@@ -10805,7 +10770,15 @@
           "@type": "Organization",
           "name": "SHE.hu"
         },
-        "datePublished": "2017-03-10"
+        "datePublished": "2017-03-10",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/she-banhalmi-interview-desktop-screenshot.webp",
+          "width": 747,
+          "height": 512,
+          "name": "Desktop screenshot of the SHE interview showing the outdoor portrait and its Norbert Bánhalmi photo credit",
+          "isBasedOn": "https://she.life.hu/nofilter/2017/03/banhalmi-norbert-profi-fotos-interju-modell-belso-szepseg-szepnek-latni-magad"
+        }
       }
     },
     {
@@ -11543,34 +11516,6 @@
       "position": 234,
       "item": {
         "@type": "CreativeWork",
-        "name": "Norbert Banhalmi — Visual Artist & Executive Portrait Photographer",
-        "url": "https://www.behance.net/norbertbanhalmi",
-        "genre": "Portfolio archive",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Behance"
-        }
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 235,
-      "item": {
-        "@type": "WebPage",
-        "name": "Norbert Banhalmi | WKO Firmen A-Z",
-        "url": "https://firmen.wko.at/norbert-banhalmi-visuelle-strategische-partnerschaft-f%C3%BCr-f%C3%BChrungskr%C3%A4fte/wien/?firmaid=12bd142c-5fcf-4457-9a90-47fbff162b40",
-        "genre": "Professional recognition or affiliation",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Wirtschaftskammer Österreich / WKO Firmen A-Z"
-        }
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 236,
-      "item": {
-        "@type": "CreativeWork",
         "name": "Olympus X Samsung • The Frame - Digitális Fotóművészeti kiállítás - Tihany",
         "url": "https://www.milcclub.com/theframe",
         "genre": "Event publication",
@@ -11582,7 +11527,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 237,
+      "position": 235,
       "item": {
         "@type": "CreativeWork",
         "name": "Péter Magyar’s EUFÓRIA portrait in the SmartMigrate study guide",
@@ -11610,7 +11555,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 238,
+      "position": 236,
       "item": {
         "@type": "CreativeWork",
         "name": "The Frame – Digitális Fotóművészeti Kiállítás Tihanyban",
@@ -11624,7 +11569,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 239,
+      "position": 237,
       "item": {
         "@type": "CreativeWork",
         "name": "Vienna Family Network",
@@ -11639,7 +11584,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 240,
+      "position": 238,
       "item": {
         "@type": "CreativeWork",
         "name": "Visit of Hungarian Prime Minister Péter Magyar to Vienna",
@@ -11654,7 +11599,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 241,
+      "position": 239,
       "item": {
         "@type": "CreativeWork",
         "name": "Wiener Kaiser Wiesn 2026 – Opening Day & Hungarian Lángos at the Wiesn Dorf",

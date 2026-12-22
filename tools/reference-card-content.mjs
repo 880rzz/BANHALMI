@@ -38,7 +38,8 @@ function visiblePeople(fragment,scope,i,seen){
    const label=name.replaceAll(' ',' ');
    const known=seen.has(p.name);
    if(!known)seen.add(p.name);
-   const visible=known?label:'<a data-reference-person class="editorial-inline-link" href="'+escape(p.locales?.[personLang[i]]||p.url)+'" rel="noopener noreferrer" target="_blank">'+label+personArrow+'</a>';
+   const target=Object.entries(p.projectUrls||{}).find(([key])=>scope.has(key))?.[1]||p.locales?.[personLang[i]]||p.url;
+   const visible=known?label:'<a data-reference-person class="editorial-inline-link" href="'+escape(target)+'" rel="noopener noreferrer" target="_blank">'+label+personArrow+'</a>';
    return strongDepth?visible:'<strong>'+visible+'</strong>';
   });
  }).join('');
