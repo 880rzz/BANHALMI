@@ -76,7 +76,7 @@ test('reviewed AmCham photo publications add tagged people on the existing cards
    assert.ok(card,p+' missing '+row.card);
    assert.equal((card.match(/<img\b/g)||[]).length,1);
    assert.equal(card.split('href="'+row.url+'"').length-1,1);
-   const tags=card.split('data-amcham-tagged-people>')[1].split('</p>')[0];
+   const tags=card.split('data-amcham-tagged-people>')[1].split('</div>')[0];
    assert.equal((tags.match(/data-reference-person\b/g)||[]).length,row.people.length);
    for(const person of row.people)assert.ok(tags.includes('href="'+(person.profile||person.tagged)+'"'));
   }

@@ -1038,7 +1038,7 @@ function appendAmchamPeople(item,i){
  if(!rec)return;
  const title=['Also tagged by AmCham Austria','Von AmCham Austria ebenfalls markiert','Az AmCham Austria által még megjelöltek'][i];
  const tags=rec.people.map(p=>referencePersonAnchor(p.name,p.profile||p.tagged)+(p.role?' ('+escape(p.role[i])+')':''));
- item.details=[item.details||'','<p class="reference-amcham-tags" data-amcham-tagged-people><strong>'+escape(title)+':</strong> '+tags.join('; ')+'.</p>'];
+ item.details=[item.details||'','<div class="reference-amcham-tags" data-amcham-tagged-people><strong>'+escape(title)+':</strong> '+tags.join('; ')+'.</div>'];
  if(!citationKeys(renderReferenceCard(item)).has(citationKey(rec.url))){
   item.primary=[externalMedia(rec.url,['AmCham Austria post · LinkedIn','Beitrag von AmCham Austria · LinkedIn','AmCham Austria-poszt · LinkedIn'][i]),item.primary||[]];
   item.publication=referencePublicationLine('AmCham Austria',rec.url,i);
