@@ -3604,6 +3604,17 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
 @media (min-width:960px){
   /* The inert consent prompt resumes when the modal closes; it must not cover Contact. */
   html body.bn-mega-open .cookie{visibility:hidden;}
+  html body #bn-mega-menu .bn-mega-seal{
+    align-content:center;
+    gap:8px;
+  }
+  html body #bn-mega-menu .bn-mega-seal::after{
+    content:attr(data-since);
+    color:#e6cf9d;
+    font-size:.9375rem;
+    letter-spacing:.06em;
+    transform:translateX(var(--bn-menu-seal-offset,0px));
+  }
   html body #bn-mega-menu .bn-mega-panel{
     --bn-wide-menu-column-gap:clamp(28px,3.2vw,64px);
     --bn-wide-menu-group-gap:clamp(22px,4.2dvh,38px);
@@ -3625,7 +3636,7 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
   html body #bn-mega-menu .bn-mega-row{
     padding:5px 16px 5px 22px;
     border-block-end:1px solid var(--bn-nav-rule);
-    font-size:clamp(1rem,1.3vw,1.2rem);
+    font-size:clamp(1.2rem,1.65vw,1.55rem);
   }
   html body #bn-mega-menu .bn-mega-row::before{inset-inline-start:0;}
   html body #bn-mega-menu .bn-mega-submenu{
@@ -3639,7 +3650,8 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
     padding-block:2px;
   }
   html body #bn-mega-menu .bn-mega-desc{
-    font-size:clamp(.78rem,.95vw,.875rem);
+    font-size:clamp(.8125rem,1vw,.925rem);
+    font-weight:400;
     line-height:1.35;
     margin:-6px 0 2px;
   }
@@ -8639,7 +8651,7 @@ html body > .banhalmi-contact-dock .banhalmi-contact-panel{
   overflow:auto;
   overscroll-behavior:contain;
   padding:clamp(12px,3vw,16px);
-  background:var(--bn-diagonal-blue-register) right top / 100% 100% no-repeat,#14243b;
+  background:#14243b;
   border-color:#5b7089;
   color:#f4f6fb;
 }
@@ -8651,9 +8663,9 @@ html body > .banhalmi-contact-dock .banhalmi-contact-head strong{
 }
 html body > .banhalmi-contact-dock .banhalmi-contact-close{
   flex:none;
-  color:#182b43;
-  border:1px solid #c5cfdb;
-  background:#fff;
+  color:#fff;
+  border:0;
+  background:transparent;
   display:grid;
   place-items:center;
   line-height:1;
@@ -8667,10 +8679,10 @@ html body > .banhalmi-contact-dock :is(.banhalmi-contact-primary,.banhalmi-conta
 }
 html body > .banhalmi-contact-dock .banhalmi-contact-primary{
   margin:0;
-  padding:7px;
-  border:1px solid #647991;
+  padding:0;
+  border:0;
   border-radius:12px;
-  background:rgb(219 231 248 / .07);
+  background:transparent;
 }
 html body > .banhalmi-contact-dock :is(.banhalmi-contact-action,.banhalmi-contact-studio){
   box-sizing:border-box;
@@ -8678,7 +8690,10 @@ html body > .banhalmi-contact-dock :is(.banhalmi-contact-action,.banhalmi-contac
   min-block-size:44px;
   padding:8px 11px;
   column-gap:10px;
-  border-radius:9px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:inset 0 -1px rgb(215 228 246 / .19);
   text-decoration:none;
 }
 html body > .banhalmi-contact-dock :is(.banhalmi-contact-action,.banhalmi-contact-studio) > :is(strong,span){
@@ -8686,25 +8701,10 @@ html body > .banhalmi-contact-dock :is(.banhalmi-contact-action,.banhalmi-contac
   overflow-wrap:anywhere;
 }
 html body > .banhalmi-contact-dock :is(.banhalmi-contact-action,.banhalmi-contact-studio) > strong{
-  color:#172a42;
+  color:#fff;
 }
 html body > .banhalmi-contact-dock :is(.banhalmi-contact-action,.banhalmi-contact-studio) > span{
-  color:#45566a;
-}
-html body > .banhalmi-contact-dock .banhalmi-contact-primary > .banhalmi-contact-action{
-  min-height:44px;
-  background:#f4f6fb;
-  border-color:#d6dfea;
-}
-html body > .banhalmi-contact-dock .banhalmi-contact-secondary > .banhalmi-contact-action{
-  min-height:44px;
-  background:#e9eef4;
-  border-color:#c7d1de;
-}
-html body > .banhalmi-contact-dock .banhalmi-contact-studio{
-  min-height:44px;
-  background:#fff;
-  border-color:#d3d9e2;
+  color:#d6e2f3;
 }
 html body > .banhalmi-contact-dock .banhalmi-contact-sep{
   margin-block:11px 9px;
@@ -8728,10 +8728,7 @@ html body > .banhalmi-contact-dock #banhalmi-contact-panel :is(.banhalmi-contact
   }
 }
 @media (hover:hover){
-  html body > .banhalmi-contact-dock .banhalmi-contact-close:hover{background:#e9eef4;}
-  html body > .banhalmi-contact-dock .banhalmi-contact-primary > .banhalmi-contact-action:hover{background:#e5edf7;}
-  html body > .banhalmi-contact-dock .banhalmi-contact-secondary > .banhalmi-contact-action:hover{background:#dce5ef;}
-  html body > .banhalmi-contact-dock .banhalmi-contact-studio:hover{border-color:#a58748;}
+  html body > .banhalmi-contact-dock :is(.banhalmi-contact-close,.banhalmi-contact-action,.banhalmi-contact-studio):hover{background:#263d58;}
 }
 @media (forced-colors:active){
   html body > .banhalmi-contact-dock :is(.banhalmi-contact-panel,.banhalmi-contact-primary,.banhalmi-contact-close,.banhalmi-contact-action,.banhalmi-contact-studio){
@@ -8950,7 +8947,7 @@ html body main .event-reference-sources a:focus-visible {outline:2px solid #172a
    The click-to-load player and explicit link stay independent. */
 html body main .hero.service-hero.service-editorial-hero[data-event-hero] > .wrap > .event-hero-film{
   display:grid;
-  gap:.625rem;
+  gap:22px;
   inline-size:100%;
   max-inline-size:560px;
   min-inline-size:0;
@@ -9003,9 +9000,26 @@ html body main [data-event-hero] .event-showreel-play:is(:hover,:focus-visible) 
   transform:scale(1.06);background:#fff;
 }
 @media (min-width:761px){
+  html body main [data-event-hero] > .wrap > .event-hero-summary{
+    row-gap:22px;
+    display:grid;
+    grid-row:3 / 5;
+    grid-template-rows:subgrid;
+  }
+  html body main [data-event-hero] .event-hero-summary > .service-hero-actions{
+    align-self:center;
+    margin-block:0;
+  }
+  html body main [data-event-hero] .event-hero-film video[data-event-native-player]{
+    grid-row:1 / 4;
+    align-self:end;
+  }
+  html body main [data-event-hero] .event-hero-film-copy{align-self:center;}
+
   html body main .hero.service-hero.service-editorial-hero[data-event-hero] > .wrap > .event-hero-film{
     grid-area:1 / 2 / span 4 / 3;
-    align-self:center;
+    grid-template-rows:subgrid;
+    align-self:stretch;
     justify-self:end;
     margin-block-start:0;
   }
