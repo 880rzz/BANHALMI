@@ -35,7 +35,8 @@
     requestAnimationFrame(() => {
       const legacy=target.matches('[data-legacy-anchor],[data-reference-legacy]');
       const focusTarget=legacy?(target.closest('[data-reference-card]')||root.querySelector('#public-reference-title')):target;
-      if (legacy || target.closest('.grouped-reference-project')) {
+      // An independently listed portrait is a destination, not a tab stop.
+      if (legacy || target.matches('.wiki-timeline-entry') || target.closest('.grouped-reference-project')) {
         focusTarget.tabIndex = -1;
         focusTarget.focus({preventScroll:true});
       }

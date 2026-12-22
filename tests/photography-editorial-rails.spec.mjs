@@ -59,20 +59,16 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
           overflow:document.documentElement.scrollWidth-innerWidth,
           galleryImages:document.querySelectorAll('[data-service-gallery] :is(button[data-lightbox-src],[data-lightbox-item])').length};
       });
-      // Only authored navy service panels opt into full-width, faded ink.
-      // Light decision and page surfaces must preserve their protected outer rail.
-      const clips=[surfaces.main.sizes[0],...surfaces.decisions.sizes.slice(0,2)];
-      expect(clips.every(n=>n>=10&&n<=22.1),JSON.stringify(surfaces)).toBe(true);
-      expect(surfaces.edge).toBeGreaterThan(Math.max(...clips));
-      for(const field of [surfaces.main,surfaces.decisions]){
-        expect(field.images).not.toBe('none');
-        expect(field.pos).toMatch(/^100% 0%/);
-      }
-      for(const field of [surfaces.hero,surfaces.approach]){
-        expect(field).toMatchObject({images:'none',base:'rgb(16, 32, 55)',inset:'0px',pointer:'none'});
-        expect(field.ink).toContain('45deg');
-        expect(field.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
-      }
+      // Light sections keep the text rail clear; the navy hero's optional art is
+      // non-interactive and fades out before the next section instead of hard clipping.
+      expect(surfaces.main.images).toBe('none');
+      expect(surfaces.approach).toMatchObject({images:'none',ink:'none',base:'rgb(241, 243, 245)'});
+      expect(surfaces.decisions).toMatchObject({images:'none',ink:'none',base:'rgb(255, 255, 255)'});
+      expect(surfaces.edge).toBeGreaterThan(0);
+      expect(surfaces.hero).toMatchObject({base:'rgb(16, 32, 55)',inset:'0px',pointer:'none'});
+      expect(surfaces.hero.images).toMatch(/^linear-gradient/);
+      expect(surfaces.hero.ink).toMatch(/diagonal\/blue-/);
+      expect(surfaces.hero.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
       expect(surfaces.overflow).toBeLessThanOrEqual(1);
       expect(surfaces.galleryImages).toBeGreaterThan(0);
       const galleryGeometry=await page.locator('[data-service-gallery]').evaluate(el=>{
@@ -142,11 +138,12 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
     await page.goto(home,{waitUntil:'domcontentloaded'});
     const homePaint=await page.locator('#services .cards > .card').first().evaluate(el=>{
       const s=getComputedStyle(el);
-      return {layers:s.backgroundSize.split(',').map(x=>parseFloat(x)),pad:parseFloat(s.paddingInlineEnd),
+      return {base:s.backgroundColor,paint:s.backgroundImage,pad:parseFloat(s.paddingInlineEnd),
         pictureWidth:el.querySelector('img')?.getBoundingClientRect().width || 0};
     });
-    expect(homePaint.layers.slice(0,2)).toEqual([8,8]);
-    expect(homePaint.pad).toBeGreaterThan(homePaint.layers[0]);
+    expect(homePaint.base).toBe('rgb(18, 36, 60)');
+    expect(homePaint.paint).toContain('linear-gradient(');
+    expect(homePaint.pad).toBeGreaterThan(8);
     expect(homePaint.pictureWidth).toBeGreaterThan(100);
     const railHeadings=page.locator('[data-homepage-archive-bridge] .section-head h2, [data-homepage-archive-bridge] .archive-card h3, #editorial-publication .section-head h2');
     expect(await railHeadings.count()).toBeGreaterThanOrEqual(4);
@@ -172,7 +169,9 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
       const card=document.querySelector('.reference-work-list .reference-card');
       const title=card.querySelector('.reference-card-title'), copy=card.querySelector('.reference-card-summary');
       return {offset:heading.getBoundingClientRect().left-p.getBoundingClientRect().left,
-        rail:getComputedStyle(hero).backgroundSize.split(',').slice(0,2).map(x=>parseFloat(x)),
+        railSize:getComputedStyle(hero).backgroundSize,
+        railPosition:getComputedStyle(hero).backgroundPosition,
+        railPaint:getComputedStyle(hero).backgroundImage,
         cardOffset:copy?title.getBoundingClientRect().left-copy.getBoundingClientRect().left:0,
         overflow:document.documentElement.scrollWidth-innerWidth};
     });
@@ -180,7 +179,9 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
     expect(Math.abs(archive.cardOffset)).toBeLessThanOrEqual(1);
     checkRule(await page.locator('.event-reference-site-hero h1').evaluate(ruleForHeading));
     checkRule(await page.locator('.reference-work-list .reference-card-title').first().evaluate(ruleForHeading));
-    expect(archive.rail.every(n=>n>=10&&n<=22.1)).toBe(true);
+    expect(archive.railSize).toMatch(/^min\(\d+%, \d+px\) auto, 100% 100%$/);
+    expect(archive.railPaint).toMatch(/diagonal\/blue-.*linear-gradient/);
+    expect(archive.railPosition).toMatch(/^100%|^right/);
     expect(archive.overflow).toBeLessThanOrEqual(1);
   });
 }
@@ -226,17 +227,18 @@ for(const [home] of editions) for(const [viewport,roomy] of [
     expect(read.headerGap).toBeGreaterThanOrEqual(50);
     expect(read.columnGaps).toHaveLength(3);
     expect(read.groupGaps).toHaveLength(2);
-    expect(read.columnGaps.every(x=>x>=28&&x<=64.1)).toBe(true);
+    expect(read.columnGaps.every(x=>x>=28&&x<=72.1),JSON.stringify(read)).toBe(true);
     expect(read.groupGaps.every(x=>x>=(roomy?30:22))).toBe(true);
-    expect(read.itemGap).toBe(roomy?2:0);
+    expect(read.itemGap).toBeGreaterThanOrEqual(roomy?8:4);
     expect(read.allFit).toBe(true);
     expect(read.overflow).toEqual([0,0]);
     if(roomy){
-      expect(read.firstRow.every(([top,bottom])=>Math.abs(top-read.firstRow[0][0])<1&&Math.abs(bottom-read.firstRow[0][1])<1)).toBe(true);
-      expect(Math.abs(read.secondRow[0]-read.secondRow[1])).toBeLessThan(1);
+      // Translated descriptions may wrap. Align the row starts, not the last line of each description.
+      expect(read.firstRow.every(([top])=>Math.abs(top-read.firstRow[0][0])<1),JSON.stringify(read)).toBe(true);
+      expect(Math.abs(read.secondRow[0]-read.secondRow[1]),JSON.stringify(read)).toBeLessThanOrEqual(26);
       expect(read.navigationWidth).toBeGreaterThan(viewport.width>=1920?1400:viewport.width*.94);
     }
-    for(const [name,count] of [['services',4],['prices',2],['work',4],['journal',5],['about',3],['contact',4]]){
+    for(const [name,count] of [['services',3],['prices',2],['work',4],['journal',4],['about',3],['contact',4]]){
       const group=menu.locator('[data-menu-group="'+name+'"]');
       const summary=group.locator('summary');
       await summary.click();

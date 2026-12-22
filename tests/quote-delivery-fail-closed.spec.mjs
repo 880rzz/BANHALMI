@@ -89,8 +89,8 @@ async function analyticsEvents(page) {
 }
 
 for (const locale of routes) {
-  test(locale.lang + ': show checking and sending on the mobile button', async ({ browser }) => {
-    const context = await browser.newContext({ baseURL: 'http://127.0.0.1:4173', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  test(locale.lang + ': show checking and sending on the mobile button', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const page = await context.newPage();
     let releaseCheck, releaseSend;
     const check = new Promise(resolve => { releaseCheck = resolve; });
@@ -378,7 +378,7 @@ async function openGuidedQuote(page, fixture) {
 async function mockOnlyQuoteNetwork(page, onSubmit = null) {
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
-    if (url.origin === 'http://127.0.0.1:4173') {
+    if (url.origin === new URL(test.info().project.use.baseURL).origin) {
       if (route.request().method() === 'GET') return route.continue();
       throw new Error('Unexpected request to the isolated local site');
     }
@@ -562,7 +562,7 @@ for (const [locale, route] of prefillRoutes.entries()) {
       await page.setViewportSize({width, height: width < 500 ? 780 : 1000});
       await page.route('**/*', req => {
         const request=req.request();
-        return new URL(request.url()).origin === 'http://127.0.0.1:4173' && request.method()==='GET' ? req.continue() : req.abort();
+        return new URL(request.url()).origin === new URL(test.info().project.use.baseURL).origin && request.method()==='GET' ? req.continue() : req.abort();
       });
       await page.goto(route.path);
       const intents=['service=brand&brand_duration=brand60','service=brand&brand_duration=brand120','service=event'];

@@ -51,7 +51,11 @@ for (const [route, service] of pages) {
       const dates=await year(2026).locator('.reference-work-list > li').evaluateAll(rows=>rows.map(r=>r.dataset.referenceDate||r.dataset.timelineDate||''));
       expect(dates).toEqual([...dates].sort().reverse());
       await expect(year(2026).locator('.wiki-timeline-row')).toHaveCount(6);
-      await expect(year(2026).locator('.wiki-reference-capture')).toHaveCount(4);
+      await expect(year(2026).locator('.wiki-reference-capture')).toHaveCount(5);
+      const azahriah=year(2026).locator('#wikipedia-azahriah');
+      await expect(azahriah).toHaveAttribute('data-reference-card','wiki');
+      await expect(catalog.locator('#project-euforia #wikipedia-azahriah')).toHaveCount(0);
+      await expect(azahriah.locator('img[src*="wiki-azahriah"]')).toHaveCount(1);
       await expect(year(2026).locator('#wikipedia-gauder time')).toHaveAttribute('datetime','2026-12-08');
       const portrait=year(2026).locator('#wikipedia-magyar');
       await year(2026).locator('#project-euforia .project-appearances > summary').click();
@@ -115,6 +119,10 @@ for (const [route, service] of pages) {
       await expect(portraits.locator('img[src*="wiki-magyar"]')).toHaveCount(1);
       await expect(portraits.locator('img[src*="frontpage-2026_April_13.webp"]')).toBeVisible();
       await expect(portraits.locator('img[src*="wiki-azahriah"]')).toHaveCount(1);
+      await expect(portraits.locator('h3 a[data-reference-person][href="https://novekedes.hu/interju/egyedulallo-koncert-zongoraval-sutemennyel"]')).toBeVisible();
+      const fellegi=year(2026).locator('#wikipedia-fellegi');
+      await expect(fellegi.locator('[data-reference-slot="sources"] a[href="https://volksgruppen.orf.at/magyarok/stories/3372658/"]')).toHaveCount(1);
+      await expect(fellegi.locator('a[href*="1000797133690"]')).toHaveCount(0);
       const wikiReturn=portraits.locator('a[href="#reference-menu"]');
       await expect(wikiReturn).toHaveCount(2);
       await wikiReturn.last().click();
@@ -210,7 +218,7 @@ for (const [route, service] of pages) {
     await page.setViewportSize({width:390,height:900});
     await page.goto(route,{waitUntil:'domcontentloaded'});
     const catalog=page.locator('#public-reference-catalog');
-    for(const [id,count] of [['ebredes',10],['touch',2],['euforia',2]]) {
+    for(const [id,count] of [['ebredes',10],['touch',2],['euforia',1]]) {
       const project=catalog.locator(`[data-reference-project="${id}"]`);
       await expect(project).toHaveCount(1);
       await expect(project.locator('.project-cover img')).toHaveCount(1);
@@ -354,7 +362,7 @@ for (const [route, service] of pages) {
     const cards=catalog.locator('.reference-work-list > li');
     const projects=await cards.evaluateAll(rows=>rows.map(row=>({
       name:row.querySelector('h3')?.textContent.trim(),
-      links:[...row.querySelectorAll('a[href]:not([rel~="license"])')].map(a=>a.href)
+      links:[...row.querySelectorAll('a[href]:not([rel~="license"]):not([data-reference-play-preview])')].map(a=>a.href)
     })));
     const chronology=await catalog.evaluate(el=>[...el.querySelectorAll('details[name="reference-year"]')].reduce((n,year)=>n+Number(year.querySelector('summary .public-reference-count').textContent),0));
     expect(chronology).toBeGreaterThanOrEqual(281);
@@ -366,6 +374,14 @@ for (const [route, service] of pages) {
       return dup;
     });
     expect(duplicates).toEqual([]);
+    // Explicit owner instruction: the jury video may also be opened from its
+    // image. This is one source entry plus one labelled media control, not two sources.
+    const juryPreview=catalog.locator('a[data-reference-play-preview]');
+    const juryUrl='https://www.instagram.com/reel/DX3nrW0iNoM/';
+    await expect(juryPreview).toHaveCount(1);
+    await expect(juryPreview).toHaveAttribute('href',juryUrl);
+    await expect(juryPreview).toHaveAttribute('aria-label',/Instagram/);
+    await expect(catalog.locator('[data-reference-slot="sources"] a[href="'+juryUrl+'"]')).toHaveCount(1);
     const golin=cards.filter({has:page.locator('#published-golin-ketchum-christmas-2026')});
     await expect(golin).toHaveCount(1);
     await expect(golin.locator('a[href*="7539696963684896768"]')).toHaveCount(1);
@@ -383,7 +399,8 @@ for (const [route, service] of pages) {
     await expect(botond).toContainText('Botond');
     await expect(catalog.locator('#peter-magyar-portrait-sources a[href="#story-peter-magyar-official-vienna-visit-2026"]')).toHaveCount(0);
     await expect(catalog.locator('#nemanja-lazendic-references a[href="#published-amcham-empowerus-launch"]')).toHaveCount(0);
-    await expect(catalog.locator('#project-euforia a[href*="oldid=1378062236"]')).toHaveCount(1);
+    await expect(catalog.locator('#project-euforia a[href*="oldid=1378062236"]')).toHaveCount(0);
+    await expect(catalog.locator('#wikipedia-azahriah a[href*="oldid=1378062236"]')).toHaveCount(1);
     await expect(catalog.locator('#reference-magyar-jelen-20260829 a[href*="magyarjelen.hu/velemeny/33151"]')).toHaveCount(1);
   });
   test(`uniform reference content, alternating peer surfaces and remaining menu actions: ${route}`,async({page})=>{
@@ -392,6 +409,7 @@ for (const [route, service] of pages) {
     const catalog=page.locator('#public-reference-catalog');
     const order=['media','title','meta','summary','details','publication','sources'];
     const audit=async scope=>scope.locator('[data-reference-card]').evaluateAll(cards=>cards.map(card=>({
+      id:card.id,
       variant:card.dataset.referenceCard,
       order:[...card.querySelectorAll(':scope > [data-reference-slot], :scope > .reference-card-content > [data-reference-slot]')].map(e=>e.dataset.referenceSlot),
       empty:[...card.querySelectorAll(':scope > [data-reference-slot], :scope > .reference-card-content > [data-reference-slot]')].map(n=>n.textContent.trim()||n.querySelector('img')?'':n.dataset.referenceSlot).filter(Boolean),
@@ -401,7 +419,7 @@ for (const [route, service] of pages) {
       unlabelled:card.querySelectorAll('.reference-source-disclosure a:not([data-reference-source-name]):not([data-reference-person])').length,
       appearance:card.hasAttribute('data-reference-appearance'),
       title:card.querySelector(':scope > .reference-card-content > :is(h3,h4)')?.textContent,
-      escapedLinks:[...card.querySelectorAll('a[href]:not([rel~="license"]):not([data-reference-person])')].filter(a=>a.closest('[data-reference-card]')===card&&!a.closest('[data-reference-slot="sources"]')).map(a=>a.getAttribute('href'))
+      escapedLinks:[...card.querySelectorAll('a[href]:not([rel~="license"]):not([data-reference-person]):not([data-reference-play-preview])')].filter(a=>a.closest('[data-reference-card]')===card&&!a.closest('[data-reference-slot="sources"]')).map(a=>a.getAttribute('href'))
     })));
     const assertCard=card=>{
       expect(card.order).toEqual(order.filter(x=>card.order.includes(x)));
@@ -422,7 +440,7 @@ for (const [route, service] of pages) {
     for(const card of cards)assertCard(card);
     expect(cards.filter(c=>c.order.includes('media')).length).toBeGreaterThan(200);
     const linkOnly=cards.filter(c=>!c.appearance&&!c.order.includes('media'));
-    expect(linkOnly.some(c=>c.title.includes("Főzünk, fotózunk"))).toBe(true);
+    expect(linkOnly.map(c=>c.id).sort()).toEqual(['reference-entry-e414ce7f314896a3c5b7','reference-entry-f93e4b8800f85c1580c4']);
     expect(linkOnly.every(c=>c.images===0&&c.order.includes('sources'))).toBe(true);
     await expect(catalog.locator('.reference-work-list > li > article > [data-reference-slot="media"] img[src*="owner-selected-"]')).toHaveCount(12);
     const lackner=catalog.locator('#reference-entry-dbc31cd8ce85b38c8421');
@@ -461,7 +479,11 @@ for (const [route, service] of pages) {
     await expect(empowerment.locator('[data-reference-slot="meta"]')).toContainText('Webster Vienna Private University');
     await expect(empowerment.locator('[data-reference-slot="publication"]')).toContainText('REPORT');
     await expect(empowerment.locator('strong [data-reference-person]').first()).toBeVisible();
-    await expect(empowerment.locator('strong.reference-person-role')).toHaveCount(4);
+    // The owner limits the participant paragraph to people tagged in the published post.
+    await expect(empowerment.locator('strong.reference-person-role')).toHaveCount(3);
+    const taggedParagraph=empowerment.locator('.event-reference-people').filter({has:page.locator('.reference-person-role')});
+    const names=(await taggedParagraph.locator('a[data-reference-person]').allTextContents()).map(text=>text.trim().replace(/\s+/g,' '));
+    expect(names).toEqual(['Kami Witmer','Marco Porak','Michael Lackner']);
     await expect(empowerment.locator('.reference-source-disclosure')).not.toHaveAttribute('open','');
     const toggle=empowerment.locator('.reference-source-disclosure > summary');
     expect((await toggle.boundingBox()).height).toBeGreaterThanOrEqual(44);

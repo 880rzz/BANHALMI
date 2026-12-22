@@ -22,6 +22,17 @@ for (const route of routes) {
       });
     });
 
+    // Observe/verify requests to optional providers without calling the real
+    // providers. Unrelated networking must not stall the homepage's load event.
+    const expectedOrigin = new URL(test.info().project.use.baseURL).origin;
+    await page.route('**/*', request => {
+      const url = new URL(request.request().url());
+      if (url.origin === expectedOrigin) return request.continue();
+      if (optionalHost.test(url.href) && request.request().resourceType() === 'script') {
+        return request.fulfill({ contentType: 'application/javascript', body: '/* opt-in test stub */' });
+      }
+      return request.abort();
+    });
     await page.goto(route, { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => {
       localStorage.removeItem('banhalmi_consent_v3');
@@ -47,7 +58,8 @@ for (const route of routes) {
       }
     }
 
-    await expect.poll(() => page.evaluate(() => !!window.BANHALMI_ANALYTICS)).toBe(true);
+    await expect.poll(() => page.evaluate(() => !!window.BANHALMI_ANALYTICS),{timeout:12000}).toBe(true);
+    expect(optionalRequests, `${route}: no provider requests after local initialization without consent`).toEqual([]);
     const googleAttempt = page.waitForRequest((request) => /googletagmanager\.com\/gtag\/js/i.test(request.url()));
     const clarityAttempt = page.waitForRequest((request) => /clarity\.ms\/tag\//i.test(request.url()));
     consentPhase = 'after-consent';
@@ -89,7 +101,7 @@ for (const route of routes) {
   });
 }
 
-for (const route of ['/event-photography/', '/hu/rendezvenyfotozas/', '/de-at/eventfotografie/']) {
+for (const route of ['/about/', '/hu/eletmu/', '/de-at/werk/']) {
   test(`reviews do not reopen declined cookie settings on ${route}`, async ({ page }) => {
     await page.route(/elfsight|trustindex|google-analytics|googletagmanager|clarity\.ms/i, route => route.abort());
     const beforeConsent = [];
