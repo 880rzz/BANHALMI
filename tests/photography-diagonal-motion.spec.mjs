@@ -118,3 +118,34 @@ test('sparse upper strokes fade on the photographed home and portrait surfaces',
     expect(asset,{name}).toEqual({paths:3,pattern:false,tail:'88%'});
   }
 });
+
+for(const route of ['/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/']){
+  test(`quote decoration stays behind the copy without an image: ${route}`,async({page})=>{
+    await page.setViewportSize({width:390,height:844});
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.goto(route,{waitUntil:'domcontentloaded'});
+    const hero=page.locator('.quote-hero');
+    const capture=()=>hero.evaluate(el=>{
+      const ink=getComputedStyle(el,'::after');
+      const heading=el.querySelector('h1'), bounds=heading.getBoundingClientRect();
+      return { ink:ink.backgroundImage, position:ink.backgroundPositionY,
+        animation:ink.animationName, mask:ink.maskImage, pointer:ink.pointerEvents,
+        hero:getComputedStyle(el).backgroundImage, heading:[bounds.x,bounds.width,bounds.height] };
+    });
+    const first=await capture();
+    expect(first.ink.match(/linear-gradient/g)).toHaveLength(3);
+    expect(first.ink).not.toContain('url(');
+    expect(first.hero).not.toContain('url(');
+    expect(first.mask).toMatch(/rgba\(0, 0, 0, 0\) 82%/);
+    expect(first.pointer).toBe('none');
+    expect(first.animation).toBe('bn-quote-ink-drift');
+    await positionAt(hero,180);
+    const second=await capture();
+    expect(second.position).not.toBe(first.position);
+    expect(second.heading).toEqual(first.heading);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    expect((await capture()).animation).toBe('none');
+    await page.emulateMedia({forcedColors:'active'});
+    expect((await capture()).ink).toBe('none');
+  });
+}

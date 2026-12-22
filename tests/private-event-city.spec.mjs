@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {mockTurnstile,mockFormPost} from './helpers/turnstile.mjs';
 
 async function openDetailedCalculator(page) {
   const summary = page.locator('#quote-calculator > summary');
@@ -70,6 +71,7 @@ for(const path of routes){
   expect((await estimate(page)).gross).toBe(590);
  });
  test(path+' private quote PDF and intercepted submission use the same identity and amounts',async({page},testInfo)=>{
+  await mockTurnstile(page);
   const form=await privateVenue(page,path);
   await form.locator('[name="name"]').fill('Automated QA - not a booking');
   await form.locator('[name="email"]').fill('qa@example.com');
@@ -94,11 +96,11 @@ for(const path of routes){
   expect(text.replace(/\s+/g,' ')).toContain(name.replace(/\s+/g,' '));
   expect(text).toContain(path.startsWith('/hu/')?'236': '590');
   let payload;
-  await page.route('**/*',async route=>{
-   if(route.request().method()==='POST'){
-    payload=route.request().postDataJSON();
-    await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,submissionId:'LOCAL-QA-NO-EMAIL'})});
-   }else await route.continue();
+  await mockFormPost(page,async route=>{
+   payload=route.request().postDataJSON();
+   // This receipt deliberately lacks verified delivery flags: inspect the
+   // payload, but keep the entered details instead of clearing the draft.
+   await route.fulfill({json:{ok:true,submissionId:'LOCAL-QA-NO-EMAIL'}});
   });
   await form.locator('[type="submit"]').click();
   await expect.poll(()=>payload?.serviceContext).toBe('private-event');
