@@ -190,7 +190,7 @@ test('Primary reference cards project only the same visibly linked people, not r
    assert.deepEqual(node?.mentions||[],fromMarkup,id);
    checked+=fromMarkup.length;
   }
-  assert.equal(checked,190,path+' expected verified profile mentions');
+  assert.equal(checked,191,path+' expected verified profile mentions');
  }
 });
 

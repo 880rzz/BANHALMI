@@ -513,5 +513,60 @@
       }
     ],
     "uploadDate": "2026-10-15"
+  },
+  {
+    "id": "seidler",
+    "name": [
+      "Andrea Seidler",
+      "Andrea Seidler",
+      "Seidler Andrea"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Seidler-Andrea-portr%C3%A9.jpg",
+    "photoLicense": "https://creativecommons.org/licenses/by/4.0/",
+    "credits": "Bánhalmi Norbert",
+    "uploadDate": "2026-12-22",
+    "photoDate": "2026-12-21",
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Seidler-Andrea-portr%C3%A9.jpg",
+      "width": 5184,
+      "height": 3888,
+      "sha1": "428e58542a29080b2afed5212c31b0cc940e3c91",
+      "location": {
+        "name": [
+          "Vienna",
+          "Wien",
+          "Bécs"
+        ],
+        "country": "AT"
+      }
+    },
+    "captures": [
+      {
+        "path": "/assets/img/references/media/wiki-seidler.webp",
+        "width": 309,
+        "height": 267,
+        "url": "https://hu.wikipedia.org/wiki/Seidler_Andrea",
+        "lang": "hu",
+        "label": [
+          "Hungarian Wikipedia · portrait in the infobox",
+          "Ungarische Wikipedia · Porträt in der Infobox",
+          "Magyar Wikipédia · portré az infoboxban"
+        ],
+        "revision": "https://hu.wikipedia.org/w/index.php?title=Seidler_Andrea&oldid=29625345",
+        "capturedOn": "2026-12-23"
+      }
+    ],
+    "sourceIndex": [
+      {
+        "title": "Seidler-Andrea-portré.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Seidler-Andrea-portr%C3%A9.jpg",
+        "links": [
+          [
+            "Seidler Andrea",
+            "https://hu.wikipedia.org/wiki/Seidler_Andrea"
+          ]
+        ]
+      }
+    ]
   }
 ]

@@ -70,7 +70,16 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
 
  const wiki=find('wikipedia-uses');
  assert.equal(wiki.itemListElement.find(x=>x.item.url.endsWith('#wikipedia-azahriah')).item.image.about.dateCreated,'2026-04-10');
- assert.equal(wiki.numberOfItems,6);
+ const seidler=wiki.itemListElement.find(({item})=>item.url.endsWith('#wikipedia-seidler')).item;
+ assert.equal(seidler.image.license,'https://creativecommons.org/licenses/by-sa/4.0/');
+ assert.equal(seidler.image.dateCreated,'2026-12-23');
+ assert.equal(seidler.image.about.license,'https://creativecommons.org/licenses/by/4.0/');
+ assert.equal(seidler.image.about.dateCreated,'2026-12-21');
+ assert.equal(seidler.image.about.locationCreated.address.addressCountry,'AT');
+ assert.equal(seidler.image.about.locationCreated.name,({en:'Vienna','de-AT':'Wien','hu-HU':'Bécs'})[locale]);
+ assert.match(seidler.image.about.contentUrl,/\/5\/56\/Seidler-Andrea-portr%C3%A9\.jpg$/);
+ assert.ok(seidler.image.isBasedOn.some(url=>url.includes('oldid=29625345')));
+ assert.equal(wiki.numberOfItems,7);
  const htmlIndex=html.slice(html.indexOf('id="wikipedia-uses"'),html.indexOf('id="public-reference-catalog"'));
  for(const {item} of wiki.itemListElement){
   assert.equal(item['@type'],'Person');
@@ -83,7 +92,7 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
   assert.equal(item.image.copyrightHolder[1].name,'Wikipedia contributors');
   assert.equal(item.image.about.copyrightHolder.name,item.image.about.creator.name);
  }
- assert.equal(new Set(wiki.itemListElement.map(x=>x.item.name)).size,6);
+ assert.equal(new Set(wiki.itemListElement.map(x=>x.item.name)).size,7);
  const visit=find('story-peter-magyar-official-vienna-visit-2026');
  anchor(getId(visit['@id']));
  assert.equal(visit.startDate,'2026-05-21');

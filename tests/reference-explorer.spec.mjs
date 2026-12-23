@@ -50,8 +50,8 @@ for (const [route, service] of pages) {
       expect(await year(2026).locator('.reference-work-list > li').count()).toBeGreaterThan(45);
       const dates=await year(2026).locator('.reference-work-list > li').evaluateAll(rows=>rows.map(r=>r.dataset.referenceDate||r.dataset.timelineDate||''));
       expect(dates).toEqual([...dates].sort().reverse());
-      await expect(year(2026).locator('.wiki-timeline-row')).toHaveCount(6);
-      await expect(year(2026).locator('.wiki-reference-capture')).toHaveCount(5);
+      await expect(year(2026).locator('.wiki-timeline-row')).toHaveCount(7);
+      await expect(year(2026).locator('.wiki-reference-capture')).toHaveCount(6);
       const azahriah=year(2026).locator('#wikipedia-azahriah');
       await expect(azahriah).toHaveAttribute('data-reference-card','wiki');
       await expect(catalog.locator('#project-euforia #wikipedia-azahriah')).toHaveCount(0);
@@ -115,7 +115,7 @@ for (const [route, service] of pages) {
       const portraits=page.locator('#wikipedia-uses');
       await expect(portraits).toBeVisible();
       await expect(catalog).toBeHidden();
-      await expect(portraits.locator('.wrap > ul > li')).toHaveCount(6);
+      await expect(portraits.locator('.wrap > ul > li')).toHaveCount(7);
       await expect(portraits.locator('img[src*="wiki-magyar"]')).toHaveCount(1);
       await expect(portraits.locator('img[src*="frontpage-2026_April_13.webp"]')).toBeVisible();
       await expect(portraits.locator('img[src*="wiki-azahriah"]')).toHaveCount(1);
@@ -269,7 +269,7 @@ for (const [route, service] of pages) {
     await expect(anita.locator('time[datetime="2026-05-21"]')).toBeVisible();
     await expect(anita.locator('a[rel="license"]')).toHaveAttribute('href','https://creativecommons.org/licenses/by-sa/4.0/');
     await page.goto(route+'#wikipedia-uses');
-    await expect(page.locator('#wikipedia-uses .wrap > ul > li')).toHaveCount(6);
+    await expect(page.locator('#wikipedia-uses .wrap > ul > li')).toHaveCount(7);
     await expect(catalog).toBeHidden();
   });
   test(`source index and original portrait evidence stay distinct: ${route}`,async({page})=>{
@@ -494,7 +494,7 @@ for (const [route, service] of pages) {
     const wiki=page.locator('#wikipedia-uses');
     await expect(wiki).toBeFocused();
     const wikiCards=await audit(wiki);
-    expect(wikiCards).toHaveLength(6);
+    expect(wikiCards).toHaveLength(7);
     wikiCards.forEach(assertCard);
     await assertSurfaces(wiki.locator(':scope > .wrap > ul > li'));
     await expect(wiki.locator('a[href="#public-reference-catalog"]')).toHaveCount(0);
