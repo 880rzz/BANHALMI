@@ -61,7 +61,11 @@ for (const [file, currency] of [
   const catalog = scripts.find((item) => item?.['@type'] === 'OfferCatalog');
   expect(Boolean(catalog), `${file} OfferCatalog missing`);
   if (catalog) {
-    expect(catalog.itemListElement.length === 24, `${file} OfferCatalog must expose 24 public price components; internal Visual Library duration components stay out of public schema`);
+    expect(catalog.itemListElement.length === 26, `${file} OfferCatalog must expose the 26 selected public price components including Business Event and group retouch; internal Visual Library duration components stay out of public schema`);
+    const factor = currency === 'HUF' ? rate : 1;
+    expect(catalog.itemListElement.some(item => /Business Event Coverage|Üzleti rendezvényfotózás|Business-Eventfotografie/u.test(item.name) && Number(item.price) === pricing.priceComponentsGrossEUR.businessEventEntry * factor), `${file} Business Event component missing or incorrect`);
+    expect(catalog.itemListElement.some(item => /group portrait image|csoportos portrékép|Gruppenporträtbild/u.test(item.name) && Number(item.price) === pricing.priceComponentsGrossEUR.retouchedImageGroup * factor), `${file} group retouch component missing or incorrect`);
+    expect(catalog.itemListElement.every(item => !item.availability), `${file} non-binding estimate must not claim inventory or appointment availability`);
     expect(catalog.itemListElement.every((item) => item.priceCurrency === currency), `${file} OfferCatalog currency mismatch`);
     const expectedHeadshot = currency === 'HUF' ? 48000 : 120;
     expect(catalog.itemListElement.some((item) => /Headshot|CV-portré/.test(item.name) && Number(item.price) === expectedHeadshot), `${file} Headshot CV offer missing`);

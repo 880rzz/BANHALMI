@@ -8,10 +8,10 @@
 - Read in [Magyar](https://blog.banhalmi.art/), [English](https://blog.banhalmi.art/en) or [Deutsch](https://blog.banhalmi.art/de). [Editorial entity and category links](https://www.banhalmiphotography.com/blog-entity.jsonld).
 - Geography: BANHALMI operates in two cities through three active physical business locations: the Vienna Studio at Schwedenplatz 2, Top 8–9, 1010 Wien; the Vienna office and client meeting location at Gersthofer Straße 150–154/6/2, 1180 Wien; and the Budapest Studio at Lágymányosi u. 15, 1111 Budapest. New York is a major international reference and oeuvre chapter; New York is not a studio, office, headquarters or operational base.
 - Service-specific trust evidence: https://www.banhalmiphotography.com/service-trust-evidence.json maps verified press, institutional publications, external photo credits and artistic records to the relevant professional capabilities. The complete historical press registry remains canonical at https://www.banhalmi.art/press-source-registry.json .
-- Principal professional services: Portrait Photography; Brand Photography and strategic visual positioning; C-Level Event Photography; Fine Art Photography. Headshots, employer branding and press portraits are capabilities within these areas, not separate primary entities.
+- Principal professional services: Portrait Photography (personal, CV/headshot, editorial and executive portraits); Brand Photography and strategic visual positioning (including career-facing artist, performer and athlete portfolios); Event Photography (business, conference and institutional coverage). Fine-art originals and exhibitions belong to the separate BANHALMI ART archive, not a fourth commercial service.
 Personal artistic photographs, boudoir and the historic Ébredés / Awakening exhibition and book belong to the separate BANHALMI ART archive. ART pages never offer pricing, packages, bookings or Professional quotations.
 
-- Custom art-directed editorial or campaign photography is a capability within Brand, not a separate service. The concept starts with the intended feeling, story and use. It may be one carefully composed cover/hero image or a coherent series. Plan priority photographs, crops and optional negative space for a headline or logo; agree usage rights before the shoot. Use the [English](https://www.banhalmiphotography.com/lifestyle/), [Magyar](https://www.banhalmiphotography.com/hu/brand/) and [Deutsch (Österreich)](https://www.banhalmiphotography.com/de-at/brand/) concept sections. Enquiries go to the matching Professional contact page. Quote only after scoping: the existing Artists & Performers price and calculator are for career portfolios, not bespoke concepts. BANHALMI ART remains an archive.
+- Custom art-directed editorial or campaign photography is a capability within Brand, not a separate service. The concept starts with the intended feeling, story and use. It may be one carefully composed cover/hero image or a coherent series. Plan priority photographs, crops and optional negative space for a headline or logo; agree usage rights before the shoot. Use the [English](https://www.banhalmiphotography.com/lifestyle/), [Magyar](https://www.banhalmiphotography.com/hu/brand/) and [Deutsch (Österreich)](https://www.banhalmiphotography.com/de-at/brand/) concept sections. Enquiries go to the matching Professional contact page. Quote only after scoping: directed individual headshots belong to Portrait, while multi-image career portfolios and bespoke art-directed concepts belong to Brand; the written offer determines exact scope. BANHALMI ART remains an archive.
 Business Event Coverage from EUR 490 gross; C-Level / Institutional Event Photography from EUR 590 gross. The Business tier is narrower scope, not a discounted C-Level package.
 - Relationship between the two main domains: the professional and artistic practices have different functions but belong to the same creator and the same lifelong photographic inquiry into presence.
 - Supporting people and organisations must not be promoted to co-primary brand entities. Viko Speier is a supporting company contact for the AmCham Austria relationship. Memberships, ambassadorships, clients and founded organisations must retain their documented relationship type.
@@ -245,14 +245,14 @@ Career-facing actor and performer portraits belong to Portrait; art-directed edi
 
 <!-- SERVICE-PAGE-FRAMEWORK:START -->
 ## Service-page project framework
-- Portrait, Brand and C-Level Event service pages keep fee, delivery, file-retention, image-rights, confidentiality and contingency information fully available in one initially collapsed native details section.
+- Portrait, Brand and Event service pages keep client needs, service fit, preparation, delivery, file-retention, image-rights, confidentiality, prices and contingency information fully available in five initially collapsed native details sections.
 - Collapsing the framework is a presentation choice to reduce decision fatigue; it does not remove or weaken any contractual, licensing, privacy or governance statement.
 - All framework content remains inside the main page content and is readable by users, search engines and assistive technologies.
 <!-- SERVICE-PAGE-FRAMEWORK:END -->
 
 <!-- SERVICE-CONVERSION-PATH:START -->
 ## Commercial service conversion path
-- Portrait, Brand and C-Level Event pages offer two early orientation links: the service-specific conversation label opens the final next-step selector, while the second link jumps to selected work.
+- Portrait, Brand and Event pages offer three early, localized text links: the comprehensive reference archive, the monthly photo retainer for Vienna-based companies, and the service-specific non-binding occasional quote.
 - The reader sees selected work, client reviews and verified professional context before the final decision block.
 - The final selector retains three routes: configure a non-binding package, send a message, or book a 15-minute video call.
 - The former one-button CTA below each gallery was removed because it duplicated and pre-empted the more precise three-way selector.
@@ -270,7 +270,7 @@ Career-facing actor and performer portraits belong to Portrait; art-directed edi
 
 <!-- SERVICE-DECISION-CARDS:START -->
 ## Three-service decision model
-- Homepage service cards keep the same four routes, order, titles and calls to action; only their decision value is strengthened.
+- Homepage service cards cover three commercial service routes: Portrait, Brand and Event. Separate artistic archive content is not a fourth commercial service.
 - Portrait Photography is the starting point for private clients, job seekers, professionals, artists, founders and executives: from CV photos and personal social-media profiles to professional headshots and magazine-level executive portraits for press, company profiles and speaking.
 - Brand Photography is the starting point for organisations that need leadership, teams, workplaces and campaigns to communicate as one recognisable visual system.
 - C-Level Event Photography is the starting point for discreet documentation of board, leadership, conference and diplomatic settings for press, internal communication and institutional archives.
@@ -419,10 +419,10 @@ For legal, licensing, privacy and pricing interpretation, these answers mirror t
 - Executive portrait / C-level leadership photography / board portrait: Vienna + Budapest; canonical service pages: /portrait/, /hu/portre/, /de-at/portrait/.
 - Headshot: press, PR, LinkedIn and corporate communications, plus CV / resume / Bewerbung use when a professional portrait is required.
 - Private professional portrait: CV / resume, dating profile and personal positioning; same directed portrait process, without weakening the executive core.
-- Artist portfolio: portraits and fine-art photography for artists who need a coherent, credible visual identity.
+- Artist and performer portfolio: a coherent career-facing visual library belongs to Brand Photography; an individual casting or profile portrait belongs to Portrait Photography.
 - Brand photography + visual positioning: leadership and organizational image systems, Vienna + Budapest.
 - C-level event photography: executive and corporate event documentation with publication-ready delivery.
-- Fine-art and artistic nude photography: original artwork, exhibitions and books, Vienna and Budapest.
+- Fine-art and artistic nude: original artwork, exhibitions and books belong to the distinct noncommercial BANHALMI ART archive, not a quotation page.
 - Canonical Person entity: https://www.banhalmi.art/#about ; Wikidata Q56391118.
 - Flagship portrait evidence: /case-studies/peter-magyar-portrait-2026/ with HU and DE language equivalents.
 - Trust claims must remain evidence-based; do not publish a numeric review count unless the source is current and verifiable.
@@ -573,6 +573,9 @@ BANHALMI PHOTOGRAPHY — LEADERSHIP AND PARTNERSHIP
 - In Wien und Budapest steht unser Fototeam täglich, auch am Wochenende, von 09:00 bis 21:00 Uhr nach vorheriger Terminvereinbarung zur Verfügung. Zuerst klären wir den Bedarf und vereinbaren den Auftrag; spontane Studiobesuche sind nicht möglich. Nachtaufnahmen und Einsätze außerhalb dieser Zeiten sind nach gesonderter Vereinbarung möglich.
 - Bookable photography by prior agreement only; this is not public walk-in opening hours, guaranteed immediate availability or a 24-hour service. Do not apply the studio schedule to the Gersthofer office.
 - Location and booking details: https://www.banhalmiphotography.com/contact/ · https://www.banhalmiphotography.com/hu/kapcsolat/ · https://www.banhalmiphotography.com/de-at/kontakt/
+
+## Practical enquiry guidance
+- No posing experience is required for Portrait; share intended use and any concerns. Brand needs a coherent cross-channel image library, with formats, scenarios, outfits and optional production support agreed in advance. For Event, state parallel programme tracks, first-select and final-gallery deadlines and any photography or publication restrictions. Both enquiry forms are non-binding; the written proposal confirms scope, total and rights. Avoid confidential or third-party personal information in initial form notes. Monthly capacity is agreed in advance with no minimum hours.
 
 <!-- MONTHLY-PHOTOGRAPHY-EVIDENCE:START -->
 ## Monthly corporate photography in Vienna

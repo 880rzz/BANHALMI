@@ -64,15 +64,15 @@ fail(eventService?.alternateName?.includes('Business Event Photography'),'servic
 fail(services.itemListElement?.length===3 && /archive/i.test(services.artArchiveRule),'Only three commercial services; keep archive evidence separate');
 
 const servicePages={
- 'portrait/index.html':[['499','EUR']],
- 'hu/portre/index.html':[['199600','HUF']],
- 'de-at/portrait/index.html':[['499','EUR']],
+ 'portrait/index.html':[['499','EUR'],['120','EUR'],['220','EUR'],['420','EUR'],['690','EUR']],
+ 'hu/portre/index.html':[['199600','HUF'],['48000','HUF'],['88000','HUF'],['168000','HUF'],['276000','HUF']],
+ 'de-at/portrait/index.html':[['499','EUR'],['120','EUR'],['220','EUR'],['420','EUR'],['690','EUR']],
  'lifestyle/index.html':[['790','EUR']],
  'hu/brand/index.html':[['316000','HUF']],
  'de-at/brand/index.html':[['790','EUR']],
- 'event-photography/index.html':[['490','EUR'],['590','EUR']],
- 'hu/rendezvenyfotozas/index.html':[['196000','HUF'],['236000','HUF']],
- 'de-at/eventfotografie/index.html':[['490','EUR'],['590','EUR']]
+ 'event-photography/index.html':[['490','EUR'],['590','EUR'],['890','EUR'],['1490','EUR']],
+ 'hu/rendezvenyfotozas/index.html':[['196000','HUF'],['236000','HUF'],['356000','HUF'],['596000','HUF']],
+ 'de-at/eventfotografie/index.html':[['490','EUR'],['590','EUR'],['890','EUR'],['1490','EUR']]
 };
 for(const [file,expected] of Object.entries(servicePages)){
  const html=read(file);
@@ -82,6 +82,14 @@ for(const [file,expected] of Object.entries(servicePages)){
  if(cat){
    const got=(cat.itemListElement||[]).map(x=>[String(x.price),x.priceCurrency]);
    fail(JSON.stringify(got)===JSON.stringify(expected),`${file}: OfferCatalog price/currency drift: ${JSON.stringify(got)}`);
+   const graph=scripts.flatMap(x=>x['@graph']||[x]);
+   const service=graph.find(x=>x['@type']==='Service'&&String(x['@id']).endsWith('#service'));
+   const catalogs=[service?.hasOfferCatalog].flat();
+   fail(catalogs.some(x=>x?.['@id']===cat['@id']),`${file}: pricing catalog must be linked to the Service`);
+   const codes=cat.itemListElement.map(item=>{const url=new URL(item.url);return url.searchParams.get('portrait_mode')||url.searchParams.get('brand_duration')||url.searchParams.get('event_duration')});
+   const expectedCodes=expected.length===5?['brand60','headshotcv','quick30','guided60','guided120']:expected.length===4?['eventBusiness','event60','event120','event240']:['brand120'];
+   fail(JSON.stringify(codes)===JSON.stringify(expectedCodes),`${file}: offer-to-calculator preselection mismatch`);
+
  }
 }
 

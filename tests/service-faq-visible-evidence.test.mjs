@@ -41,7 +41,7 @@ for (const [file, route] of [
     .map((m) => JSON.parse(m[1])).flatMap((s) => s['@graph'] || [s]);
   const faqNodes = nodes.filter((n) => n['@type'] === 'FAQPage');
   assert.equal(faqNodes.length, 1, file + ': standalone visible FAQ source missing');
-  assert.equal(faqNodes[0].mainEntity.length, 40,
+  assert.equal(faqNodes[0].mainEntity.length, 41,
     file + ': retain prior answers including client AI-editing and appointment availability answers');
   const editingQuestion = {
     '/faq/': 'May I edit the delivered photographs using AI?',
@@ -54,3 +54,19 @@ for (const [file, route] of [
     file + ': client AI-editing answer is not visible');
 }
 console.log('AEO structured-data visibility contract PASS: 6 service pages use Service, 3 FAQ pages publish visible answers.');
+
+for(const [file,oneOff,monthly,question] of [
+  ['faq/index.html','/requestaquote/','/monthly-photography/','Is this a one-off shoot or can we work together over time?'],
+  ['hu/gyik/index.html','/hu/ajanlatkeres/','/hu/havi-ceges-fotokeret/','Egyszeri fotózásról van szó, vagy hosszabb együttműködésről?'],
+  ['de-at/faq/index.html','/de-at/anfrage/','/de-at/fotografie-monatskontingent/','Geht es um einen einzelnen Termin oder um eine längere Zusammenarbeit?']
+]){
+  const source=readFileSync(file,'utf8');
+  const opening='<summary>'+question+'</summary><p>';
+  const answer=source.slice(source.indexOf(opening)+opening.length,source.indexOf('</p>',source.indexOf(opening)));
+  assert.ok(answer.includes('href="'+oneOff+'"')&&answer.includes('href="'+monthly+'"'),file+': localized choice links missing');
+  assert.match(answer,/150/);
+  assert.match(answer,/200/);
+  assert.match(answer,/20%/);
+  assert.match(answer,/3, 6/);
+  assert.match(answer,/no minimum|without a minimum|minimum óraszám nélkül|ohne Mindeststunden/);
+}
