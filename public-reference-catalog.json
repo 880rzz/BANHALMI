@@ -8746,6 +8746,9 @@
           "name": "Rólunk.at"
         },
         "datePublished": "2025-10-27",
+        "citation": [
+          "https://www.magyariskola.at/zongora-projekt"
+        ],
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/rolunk-bmi-kozossegi-finanszirozas-2025-source-excerpt.webp",
@@ -8937,6 +8940,9 @@
           "name": "ORF Volksgruppen"
         },
         "datePublished": "2025-03-06",
+        "citation": [
+          "https://www.magyariskola.at/tamogatoink"
+        ],
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-2025-bmi-charity-portraits-headline.webp",

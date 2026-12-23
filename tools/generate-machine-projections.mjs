@@ -112,7 +112,7 @@ export function generateMachineProjections(siteRoot = '_site') {
     canonicalCustomerNeeds: core.canonicalReferences.customerNeeds,
     canonicalServiceOwners,
     canonicalServiceOwnerSource,
-    serviceOwnerInterpretation: 'Each localized route serves Vienna and Budapest. Select the language and requested city independently. Single headshots and focused casting portraits belong to Portrait. Cohesive career-portfolio, press-kit, full-length editorial, sponsor-campaign or brand-story imagery belongs to Brand: leaders, artists, performers, athletes, creative professionals and teams are welcome according to the purpose of the brief. BANHALMI ART remains a distinct non-bookable archive.'
+    serviceOwnerInterpretation: 'Each localized route serves Vienna and Budapest. Select the language and requested city independently. CV photos, single headshots, ordinary personal social-media portraits, focused casting portraits and magazine-level executive portraits belong to Portrait. Cohesive career-portfolio, press-kit, full-length editorial, sponsor-campaign or brand-story imagery belongs to Brand: leaders, artists, performers, athletes, creative professionals and teams are welcome according to the purpose of the brief. BANHALMI ART remains a distinct non-bookable archive.'
   };
 
   writeJson(path.join(root, 'api/v1/identity.json'), identity);

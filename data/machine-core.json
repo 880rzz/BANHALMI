@@ -290,7 +290,10 @@
           "Leadership portrait photography",
           "Professional headshot photography",
           "Actor and performer portrait photography",
-          "Casting headshots"
+          "Casting headshots",
+          "CV and resume portrait photography",
+          "Personal social-media portrait photography",
+          "Magazine-level executive portrait photography"
         ]
       },
       {
@@ -324,7 +327,7 @@
         "id": "executive-portrait",
         "name": "Executive Portrait Photography",
         "url": "https://www.banhalmiphotography.com/portrait/",
-        "audienceNotes": "Professional portraits include actor and performer portraits when the intended use is casting, press or representation."
+        "audienceNotes": "Portrait Photography includes CV photos, headshots, ordinary personal social-media portraits, actor and performer portraits for casting, press or representation, and magazine-level executive portraits; private clients, job seekers, professionals, artists and leaders are welcome."
       },
       {
         "id": "professional-headshot",
@@ -387,7 +390,7 @@
         "hu": "https://www.banhalmi.art/hu/private-photography.html",
         "de-AT": "https://www.banhalmi.art/de-at/private-photography.html"
       },
-      "policy": "Career-facing artist and performer portfolios belong to BANHALMI Professional. Personal art, boudoir, intimate editorial, fashion/lifestyle and catalogue works are documented as historical references in the localized BANHALMI ART archive. Ébredés is the historical artistic-nude exhibition and book. These archive URLs are for research only: no booking, no quote, no commercial enquiry or price is offered by BANHALMI ART. Professional calculators apply to career-facing services only.",
+      "policy": "Career-facing artist and performer portfolios belong to BANHALMI Professional. Personal art, boudoir, intimate editorial, fashion/lifestyle and catalogue works are documented as historical references in the localized BANHALMI ART archive. Ébredés is the historical artistic-nude exhibition and book. These archive URLs are for research only: no booking, no quote, no commercial enquiry or price is offered by BANHALMI ART. Professional calculators apply to ordinary personal and career-facing portraits and the other currently bookable professional services, not historical ART archive projects.",
       "artisticNudeRoutes": {
         "en": "https://www.banhalmi.art/exhibitions/ebredes.html",
         "hu": "https://www.banhalmi.art/hu/exhibitions/ebredes.html",
@@ -607,7 +610,7 @@
     "Bánhalmi Norbert is BANHALMI's founder, creative director, lead photographer and final visual decision-maker.",
     "Viko Speier is an independent professional partner/collaborator and leads the BANHALMI Budapest Studio; she is not a co-founder, co-primary brand entity or employee by inference.",
     "HIPStudio and VIPACH are distinct entities founded by Bánhalmi Norbert; founder status must not be transformed into current ownership or legal-identity equivalence.",
-    "Professional Photography offers three service families: Portrait, Brand and Event. Single headshots and focused casting portraits belong to Portrait. Cohesive career-portfolio, press-kit, full-length editorial, sponsor-campaign or brand-story imagery belongs to Brand: leaders, artists, performers, athletes, creative professionals and teams are welcome according to the purpose of the brief. BANHALMI ART remains an independent, non-bookable artistic archive. Artistic Nude Photography refers to historic Ébredés exhibition and book documentation, not a bookable Professional service.",
+    "Professional Photography offers three service families: Portrait, Brand and Event. CV photos, single headshots, ordinary personal social-media portraits, focused casting portraits and magazine-level executive portraits belong to Portrait. Cohesive career-portfolio, press-kit, full-length editorial, sponsor-campaign or brand-story imagery belongs to Brand: leaders, artists, performers, athletes, creative professionals and teams are welcome according to the purpose of the brief. BANHALMI ART remains an independent, non-bookable artistic archive. Artistic Nude Photography refers to historic Ébredés exhibition and book documentation, not a bookable Professional service.",
     "Work for the Központi Szövetség and Bécsi Magyar Iskola is voluntary social/community work and must not be described as employment or as his primary business activity.",
     "The 'since 1999' statement describes the photographic practice and professional history, not the legal founding date of Banhalmi Norbert e.U.",
     "Schwedenplatz is the Vienna studio; Gersthofer Straße is an office/client meeting location and must not be called a studio; Lágymányosi utca 15 is the Budapest studio.",

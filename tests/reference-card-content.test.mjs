@@ -83,3 +83,17 @@ test('Each edition links the verified people whose names are already in the proj
   }
  }
 });
+
+test('The two Vienna Hungarian School charity portrait campaigns remain distinct and source-backed in all three languages',()=>{
+ const groups=[['reference-entry-2b5b7bdbd77ad46a3255','https://volksgruppen.orf.at/magyarok/stories/3295966/','https://www.magyariskola.at/tamogatoink','2025-03-06',/90/,/200/,/(?:3[,. ]?500)/],['reference-entry-65e1a7989bb231a5f299','https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/','https://www.magyariskola.at/zongora-projekt','2025-10-27',/24/,/14/,/2025/]];
+ const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
+ assert.equal(catalog.numberOfItems,253);
+ for(const [id,primary,school,date,...facts] of groups){
+  const rows=catalog.itemListElement.filter(x=>x.item.url===primary);assert.equal(rows.length,1);assert.equal(rows[0].item.datePublished,date);assert.ok(rows[0].item.citation.includes(school));
+  for(const locale of ['event-references','hu/rendezvenyreferenciak','de-at/eventreferenzen']){
+   const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');const cards=[...src.matchAll(new RegExp('<article[^>]+id="'+id+'"[\\s\\S]*?</article>','g'))];assert.equal(cards.length,1);const card=cards[0][0];
+   assert.equal([...card.matchAll(/<img\b/g)].length,1);assert.match(card,/data-source-text-excerpt/);assert.equal(card.split('href="'+school+'"').length,2);assert.equal(card.split('href="'+primary+'"').length,2);assert.ok(card.includes('Schwedenplatz'));assert.ok(card.includes('datetime="'+date+'"'));
+   const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+id));assert.equal(graph.length,1);assert.deepEqual(graph[0].citation,[primary,school]);for(const re of facts)assert.match(graph[0].description,re);
+  }
+ }
+});

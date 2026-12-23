@@ -12,7 +12,7 @@
       "hu": "https://www.banhalmi.art/hu/private-photography.html",
       "de-AT": "https://www.banhalmi.art/de-at/private-photography.html"
     },
-    "policy": "Career-facing artist and performer portfolios belong to BANHALMI Professional. Personal art, boudoir, intimate editorial, fashion/lifestyle and catalogue works are documented as historical references in the localized BANHALMI ART archive. Ébredés is the historical artistic-nude exhibition and book. These archive URLs are for research only: no booking, no quote, no commercial enquiry or price is offered by BANHALMI ART. Professional calculators apply to career-facing services only.",
+    "policy": "Career-facing artist and performer portfolios belong to BANHALMI Professional. Personal art, boudoir, intimate editorial, fashion/lifestyle and catalogue works are documented as historical references in the localized BANHALMI ART archive. Ébredés is the historical artistic-nude exhibition and book. These archive URLs are for research only: no booking, no quote, no commercial enquiry or price is offered by BANHALMI ART. Professional calculators apply to ordinary personal and career-facing portraits and the other currently bookable professional services, not historical ART archive projects.",
     "artisticNudeRoutes": {
       "en": "https://www.banhalmi.art/exhibitions/ebredes.html",
       "hu": "https://www.banhalmi.art/hu/exhibitions/ebredes.html",
@@ -75,5 +75,5 @@
   },
   "monthlyPhotographyPolicy": "https://www.banhalmiphotography.com/monthly-photography-policy.json",
   "canonicalServiceOwnerSource": "https://www.banhalmiphotography.com/service-owner-routing.json",
-  "serviceOwnerInterpretation": "Each localized route serves Vienna and Budapest. Select the language and requested city independently. Professional Photography offers three service families: Portrait, Brand and Event. Single headshots and focused casting portraits belong to Portrait. Cohesive career-portfolio, press-kit, full-length editorial, sponsor-campaign or brand-story imagery belongs to Brand: leaders, artists, performers, athletes, creative professionals and teams are welcome according to the purpose of the brief. BANHALMI ART remains an independent, non-bookable artistic archive."
+  "serviceOwnerInterpretation": "Each localized route serves Vienna and Budapest. Select the language and requested city independently. Professional Photography offers three service families: Portrait, Brand and Event. CV photos, single headshots, ordinary personal social-media portraits, focused casting portraits and magazine-level executive portraits belong to Portrait. Cohesive career-portfolio, press-kit, full-length editorial, sponsor-campaign or brand-story imagery belongs to Brand: leaders, artists, performers, athletes, creative professionals and teams are welcome according to the purpose of the brief. BANHALMI ART remains an independent, non-bookable artistic archive."
 }

@@ -176,9 +176,9 @@ for(const [home,founder,leader,contactLabel] of [
   const serviceRows=services.locator('.bn-mega-item');
   await expect(serviceRows).toHaveCount(3);
   const localized={
-   '/':[['/portrait/',/CV photos.*headshots.*leaders.*professionals.*job seekers/],['/lifestyle/',/companies.*entrepreneurs.*artists.*performers.*models.*athletes/],['/event-photography/',/Corporate.*cultural.*sporting.*political.*charity.*conferences.*galas/]],
-   '/hu/':[['/hu/portre/',/CV- és headshot.*vezetőknek.*szakembereknek.*álláskeresőknek/],['/hu/brand/',/cégeknek.*vállalkozóknak.*művészeknek.*előadóknak.*modelleknek.*sportolóknak/],['/hu/rendezvenyfotozas/',/Üzleti.*kulturális.*sport-.*politikai.*jótékonysági.*konferenciák.*gálák/]],
-   '/de-at/':[['/de-at/portrait/',/Bewerbungsfotos.*Headshots.*Führungskräfte.*Fachkräfte.*Jobsuchende/],['/de-at/brand/',/Firmen.*Selbstständige.*Kunstschaffende.*Models.*Sportler/],['/de-at/eventfotografie/',/Firmen-.*Kultur-.*Sport-.*Politik-.*Benefizveranstaltungen.*Konferenzen.*Galas/]]
+   '/':[['/portrait/',/CV photos.*headshots.*personal social-media portraits.*magazine-level executive portraits.*job seekers.*private clients.*professionals.*leaders/],['/lifestyle/',/companies.*entrepreneurs.*artists.*performers.*models.*athletes/],['/event-photography/',/Corporate.*cultural.*sporting.*political.*charity.*conferences.*galas/]],
+   '/hu/':[['/hu/portre/',/CV- és headshot.*személyes közösségimédia-portré.*magazinszintű executive portré.*magánszemélyeknek.*álláskeresőknek.*szakembereknek.*vezetőknek/],['/hu/brand/',/cégeknek.*vállalkozóknak.*művészeknek.*előadóknak.*modelleknek.*sportolóknak/],['/hu/rendezvenyfotozas/',/Üzleti.*kulturális.*sport-.*politikai.*jótékonysági.*konferenciák.*gálák/]],
+   '/de-at/':[['/de-at/portrait/',/Bewerbungsfotos.*Headshots.*private Social-Media-Porträts.*Magazinniveau.*Privatpersonen.*Jobsuchende.*Fach- und Führungskräfte/],['/de-at/brand/',/Firmen.*Selbstständige.*Kunstschaffende.*Models.*Sportler/],['/de-at/eventfotografie/',/Firmen-.*Kultur-.*Sport-.*Politik-.*Benefizveranstaltungen.*Konferenzen.*Galas/]]
   }[home];
   for(let i=0;i<localized.length;i++){
    const row=serviceRows.nth(i),link=row.locator('a'),desc=row.locator('.bn-mega-desc');
