@@ -84,6 +84,15 @@ export function historicalFilmGroups(excludedIds){
  if(!alternateGymnastics?.eventDate)throw Error('Missing rhythmic gymnastics photo-film source');
 
  for(const collection of archiveFilms){
+  if(collection.id==='snow'){
+   const available=collection.videos.filter(v=>!seen.has(v.id));
+   if(available.length!==9||!collection.projectEvidence)throw Error('Missing complete Snowattack playlist evidence');
+   const video=available.find(v=>v.id==='gfE5Nrh5dGg');
+   for(const v of available)seen.add(v.id);
+   if(!years.has('2011'))years.set('2011',[]);
+   years.get('2011').push({collection,video,date:collection.projectEvidence.startDate,carriesPlaylist:true,groupedVideos:available});
+   continue;
+  }
   for(const video of collection.videos){
    if(seen.has(video.id)||video.id===alternateGymnastics.id)continue;
    seen.add(video.id);
@@ -100,7 +109,30 @@ export function historicalFilmGroups(excludedIds){
  return years;
 }
 const names=[['Archival films','Archivfilme','Archív filmek'],['Project period','Projektzeitraum','A projekt időszaka']];
-export function renderHistoricalFilm({collection,video:v,date:timelineDate,carriesPlaylist,alternate},i,e,subordinate=false,onNarrative){
+export function renderHistoricalFilm({collection,video:v,date:timelineDate,carriesPlaylist,alternate,groupedVideos},i,e,subordinate=false,onNarrative){
+ if(collection.id==='snow'&&groupedVideos){
+  const ev=collection.projectEvidence;
+  const link=(u,t)=>'<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(t)+'</a>';
+  const afro=referencePersonAnchor('Afrojack',ev.performers[0].profile);
+  const krafty=referencePersonAnchor('Krafty Kuts',ev.performers[2].profile);
+  const title='Fundango Snowattack 2011';
+  const date=['29 January – 5 February 2011','29. Jänner – 5. Februar 2011','2011. január 29. – február 5.'][i];
+  const story=[
+   'At the week-long ski, snowboard and music festival in the French Alps, Norbert Bánhalmi and his Budapest HIPStudio team worked as the official event photographers in collaboration with <strong>Red Bull</strong> and <strong>MEEX</strong>. International performers included '+afro+', the Dutch DJ and producer, <strong>Pendulum (DJ set)</strong>, the Australian drum and bass act, and '+krafty+', the British breakbeat DJ and producer.',
+   'Beim einwöchigen Ski-, Snowboard- und Musikfestival in den französischen Alpen dokumentierten Norbert Bánhalmi und sein Budapester HIPStudio-Team die Veranstaltung als offizielle Fotografen in Zusammenarbeit mit <strong>Red Bull</strong> und <strong>MEEX</strong>. Zu den internationalen Acts zählten '+afro+', niederländischer DJ und Produzent, <strong>Pendulum (DJ-Set)</strong>, der australische Drum-and-Bass-Act, und '+krafty+', britischer Breakbeat-DJ und Produzent.',
+   'A francia Alpokban rendezett egyhetes sí-, snowboard- és zenei fesztiválon Bánhalmi Norbert és budapesti HIPStudio-csapata hivatalos rendezvényfotósként dolgozott a <strong>Red Bull</strong> és a <strong>MEEX</strong> együttműködésével. A nemzetközi fellépők között volt '+afro+' holland DJ és producer, az ausztrál drum and bass formáció, a <strong>Pendulum (DJ-set)</strong>, valamint '+krafty+' brit breakbeat DJ és producer.'
+  ][i];
+  const sourceLabel=['Original YouTube thumbnail','Originales YouTube-Titelbild','Eredeti YouTube-előkép'][i];
+  const media='<figure><img src="'+e(v.thumb.path)+'" width="'+v.thumb.width+'" height="'+v.thumb.height+'" alt="'+e(sourceLabel+': '+v.title)+'" loading="lazy" decoding="async"><figcaption>'+link(v.thumb.source,sourceLabel)+'</figcaption></figure>';
+  const meta='<p class="event-reference-meta"><time datetime="'+ev.startDate+'">'+e(date)+'</time> · Puy Saint Vincent · '+['France','Frankreich','Franciaország'][i]+'</p><p><strong>'+['Photography','Fotografie','Fotó'][i]+':</strong> '+['Norbert Bánhalmi and the HIPStudio team','Norbert Bánhalmi und das HIPStudio-Team','Bánhalmi Norbert és a HIPStudio csapata'][i]+'</p>';
+  const ids=groupedVideos.filter(x=>x.id!==v.id);
+  const aliases=ids.map(x=>'<span data-reference-legacy id="reference-film-'+e(x.id)+'" data-archive-film="'+e(x.id)+'" tabindex="-1"></span>').join('');
+  const card=renderReferenceCard({variant:'film',attributes:'id="reference-film-'+e(v.id)+'"',media,title:e(title),meta,summary:'<p class="event-reference-story">'+story+'</p>',
+   publication:referencePublicationLine('Brand Art X HIPStudio / CityTakeover / DjSunnyJunkie',collection.url,i),label:referenceSourceLabel[i],
+   primary:[link(collection.url,['YouTube · complete Snowattack playlist','YouTube · vollständige Snowattack-Playlist','YouTube · teljes Snowattack-lejátszási lista'][i]),link(ev.programme,['Pulzar · 2011 festival programme','Pulzar · Festivalprogramm 2011','Pulzar · 2011-es fesztiválprogram'][i]),link(ev.lineup,['Partyflock · festival archive','Partyflock · Festivalarchiv','Partyflock · fesztiválarchívum'][i]),link('https://www.pulzar.hu/partyfotok/2011/02/02/snowattack-2011-4-nap',['Pulzar · MEEX organizer and event coverage','Pulzar · MEEX-Veranstalter und Veranstaltungsbericht','Pulzar · MEEX szervező és rendezvénytudósítás'][i]),link('https://www.pzmedia.hu/references/video/creative-commercials/snowattack-2011-gerilla-ad.html',['PZMedia · separate Red Bull campaign credit','PZMedia · separater Red-Bull-Kampagnencredit','PZMedia · külön Red Bull-kampány kredit'][i]),link(ev.performers[1].profile,['Pendulum · official DJ biography','Pendulum · offizielle DJ-Biografie','Pendulum · hivatalos DJ-bemutatkozás'][i]),...groupedVideos.map(x=>link(sourceFilmURL(x.id),'YouTube · '+x.uploader+' · '+x.title))],
+   aliases});
+  return '<li class="historical-film-card" data-archive-film="'+e(v.id)+'" data-timeline-date="'+ev.startDate+'">'+card+'</li>';
+ }
  const l=labels[i],prefix=['','/de-at','/hu'][i];
  const link=(u,t)=>'<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(t)+'</a>';
    const brand=v.brands.length?v.brands.join(' · '):l.unknown;
