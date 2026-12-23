@@ -77,7 +77,7 @@
       "item": {
         "@type": "Article",
         "@id": "https://libratus.online/de/droht-nach-der-ungarn-wahl-gewalt",
-        "url": "https://libratus.online/de/droht-nach-der-ungarn-wahl-gewalt",
+        "url": "https://web.archive.org/web/20260324203609/https://libratus.online/de/droht-nach-der-ungarn-wahl-gewalt",
         "headline": "Droht nach der Ungarn-Wahl Gewalt?",
         "author": {"@type": "Person", "name": "Boris Kálnoky"},
         "publisher": {"@type": "Organization", "name": "Libratus"},
