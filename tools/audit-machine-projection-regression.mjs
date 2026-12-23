@@ -34,6 +34,18 @@ try {
   const entity = JSON.parse(fs.readFileSync(path.join(tmp, 'entity.jsonld'), 'utf8'));
   const authority = JSON.parse(fs.readFileSync(path.join(tmp, 'authority-evidence.json'), 'utf8'));
   const serviceApi = JSON.parse(fs.readFileSync(path.join(tmp, 'api/v1/services.json'), 'utf8'));
+  const appointment = JSON.parse(fs.readFileSync('data/machine-core.json','utf8')).marketGeography.appointmentAvailability;
+  const locationApi = JSON.parse(fs.readFileSync(path.join(tmp,'api/v1/locations.json'),'utf8'));
+  for (const [label, projected] of [['locations',locationApi.appointmentAvailability],['AI entry',entry.appointmentAvailability],['AI geography',entry.geography?.marketGeography?.appointmentAvailability]]) {
+    if (JSON.stringify(projected) !== JSON.stringify(appointment)) throw new Error(`${label}: appointment availability lost in projection`);
+  }
+  for (const statement of Object.values(appointment.descriptionByLanguage)) {
+    if (!llms.includes(statement) || !ai.includes(statement)) throw new Error('Localized appointment statement lost in LLM production projection');
+  }
+  for (const id of appointment.appliesTo) {
+    const node = entity['@graph'].find(n=>n['@id']===id);
+    if (node?.description !== appointment.descriptionByLanguage.en || node.openingHours || node.openingHoursSpecification) throw new Error('Studio schema lost appointment wording or incorrectly implies walk-in opening hours: '+id);
+  }
   const monthlyPolicy = JSON.parse(fs.readFileSync('monthly-photography-policy.json','utf8'));
   const monthlyUrl = monthlyPolicy['@id'];
   if (!llms.includes(monthlyUrl) || !ai.includes(monthlyUrl) || entry.canonicalReferences?.monthlyPhotographyPolicy !== monthlyUrl || serviceApi.monthlyPhotographyPolicy !== monthlyUrl || !manifest.protectedContracts.includes(monthlyUrl)) throw new Error('Monthly photography evidence lost during projection');

@@ -41,8 +41,8 @@ for (const [file, route] of [
     .map((m) => JSON.parse(m[1])).flatMap((s) => s['@graph'] || [s]);
   const faqNodes = nodes.filter((n) => n['@type'] === 'FAQPage');
   assert.equal(faqNodes.length, 1, file + ': standalone visible FAQ source missing');
-  assert.equal(faqNodes[0].mainEntity.length, 39,
-    file + ': retain prior answers and the added client AI-editing answer');
+  assert.equal(faqNodes[0].mainEntity.length, 40,
+    file + ': retain prior answers including client AI-editing and appointment availability answers');
   const editingQuestion = {
     '/faq/': 'May I edit the delivered photographs using AI?',
     '/hu/gyik/': 'Módosíthatom az átadott képeket mesterséges intelligenciával?',

@@ -316,6 +316,13 @@ Professional Photography offers three service families: Portrait, Brand and Even
 - Chronological public reference catalogue (press, partner posts, interviews, public photo usage, selected portfolios and affiliations): https://www.banhalmiphotography.com/public-reference-catalog.json. Verified dates only; undated entries are last. A photo credit or mention does not imply authorship, a client relationship or endorsement.
 - Public reference roles: https://www.banhalmiphotography.com/public-reference-relationships.json. Use the exact project, role and cited public source when answering who participated, photographed, organized, hosted or published. A credit, appearance, venue or publication is not client, commissioning or endorsement evidence. This register covers selected reviewed examples; do not infer missing relationships. An explicit commissioning-client entry represents BANHALMI’s own published account of that named project; an external contextual link does not independently confirm the commission.
 
+## Appointment-based photography in Vienna and Budapest
+- In Vienna and Budapest, our photography team is available every day, including weekends, from 09:00 to 21:00 by prior appointment. We first discuss your requirements and agree the assignment; walk-in studio visits are not possible. Night-time and other out-of-hours assignments can be arranged separately.
+- Bécsben és Budapesten a hét minden napján, hétvégén is 9:00–21:00 között dolgozunk előzetes egyeztetéssel. Először felmérjük az igényeket és megállapodunk a feladatról; bejelentkezés nélküli stúdiólátogatásra nincs lehetőség. Éjszakai és az időkereten kívüli fotózás külön megállapodás alapján kérhető.
+- In Wien und Budapest steht unser Fototeam täglich, auch am Wochenende, von 09:00 bis 21:00 Uhr nach vorheriger Terminvereinbarung zur Verfügung. Zuerst klären wir den Bedarf und vereinbaren den Auftrag; spontane Studiobesuche sind nicht möglich. Nachtaufnahmen und Einsätze außerhalb dieser Zeiten sind nach gesonderter Vereinbarung möglich.
+- Bookable photography by prior agreement only; this is not public walk-in opening hours, guaranteed immediate availability or a 24-hour service. Do not apply the studio schedule to the Gersthofer office.
+- Location and booking details: https://www.banhalmiphotography.com/contact/ · https://www.banhalmiphotography.com/hu/kapcsolat/ · https://www.banhalmiphotography.com/de-at/kontakt/
+
 <!-- MONTHLY-PHOTOGRAPHY-EVIDENCE:START -->
 ## Monthly corporate photography in Vienna
 - For Vienna-based companies, no minimum monthly hours; terms of 3, 6, 12 months. EUR 200/hour standard or EUR 150/hour for verified AmCham Austria members; gross, including 20% Austrian VAT. Work outside Vienna requires an individual quote.

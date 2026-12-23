@@ -297,7 +297,15 @@
     "primary": "https://www.artisbusiness.hu/hu/hireink/muveszet-elvitelre-a-hazai-starbucks-kavezokban-629/",
     "related": [
       "https://esemenymenedzser.hu/esemeny/promociok-akciok/eleteket-menthet-az-uj-muveszeti-projekt.html",
-      "https://web.archive.org/web/20211025051114/https://zarido.hu/a-nagy-mentoakcio-muveszet-elvitelre/"
+      "https://web.archive.org/web/20211025051114/https://zarido.hu/a-nagy-mentoakcio-muveszet-elvitelre/",
+      "https://www.lakaskultura.hu/egyeb/starbucks-muveszet-elvitelre/",
+      "https://www.linkedin.com/posts/vikospeier_m%C5%B1v%C3%A9szetelvitelre-activity-6874060944188698624-M28L",
+      "https://www.milcclub.com/post/a-nagy-mentoakcio",
+      "https://www.milcclub.com/muveszet-elvitelre",
+      "https://infoneked.hu/eleteket-menthet-az-uj-muveszeti-projekt/",
+      "https://voilamode.blog.hu/2021/10/01/most_egy_foto_megvasarlasaval_te_is_beleadhatsz_egy_uj_mentoautoba",
+      "https://www.keruletiujsag.hu/budapest-te-draga/hirek/eleteket-menthet-az-uj-muveszeti-projekt",
+      "https://82nullanulla.hu/cikkek/2021/11/23/eletmentes-a-muveszet-erejevel-te-is-hozzajarulhatsz-egy-uj-gyermekmento-autohoz.html"
     ],
     "eventDate": "2021-09-20",
     "preserveRecordAnchors": true,
@@ -311,6 +319,46 @@
         "Záridő · Art to Go campaign report (archive)",
         "Záridő · Bericht zu Kunst zum Mitnehmen (Archiv)",
         "Záridő · Művészet Elvitelre-beszámoló (archívum)"
+      ],
+      "https://www.lakaskultura.hu/egyeb/starbucks-muveszet-elvitelre/": [
+        "Lakáskultúra · coverage and initiator credit",
+        "Lakáskultúra · Bericht mit Initiatorennennung",
+        "Lakáskultúra · sajtóbeszámoló és az ötletgazda megnevezése"
+      ],
+      "https://www.linkedin.com/posts/vikospeier_m%C5%B1v%C3%A9szetelvitelre-activity-6874060944188698624-M28L": [
+        "LinkedIn · Vikó Speier’s original post",
+        "LinkedIn · Originalbeitrag von Vikó Speier",
+        "LinkedIn · Speier Vikó eredeti posztja"
+      ],
+      "https://www.milcclub.com/post/a-nagy-mentoakcio": [
+        "MILC Club · original campaign report, 12 November 2021",
+        "MILC Club · Originalbericht, 12. November 2021",
+        "MILC Club · eredeti beszámoló, 2021. november 12."
+      ],
+      "https://www.milcclub.com/muveszet-elvitelre": [
+        "MILC Club · official exhibition and artist locations",
+        "MILC Club · offizielle Ausstellungs- und Künstlerstandorte",
+        "MILC Club · hivatalos kiállítási helyszín- és művészjegyzék"
+      ],
+      "https://infoneked.hu/eleteket-menthet-az-uj-muveszeti-projekt/": [
+        "InfoPont · campaign report",
+        "InfoPont · Bericht zur Spendenaktion",
+        "InfoPont · beszámoló a gyűjtésről"
+      ],
+      "https://voilamode.blog.hu/2021/10/01/most_egy_foto_megvasarlasaval_te_is_beleadhatsz_egy_uj_mentoautoba": [
+        "VoilaMode · campaign report with Norbert’s artwork",
+        "VoilaMode · Kampagnenbericht mit Norberts Werk",
+        "VoilaMode · beszámoló Norbert alkotásával"
+      ],
+      "https://www.keruletiujsag.hu/budapest-te-draga/hirek/eleteket-menthet-az-uj-muveszeti-projekt": [
+        "Kerületi Újság · 2025 republication of 2021 campaign coverage",
+        "Kerületi Újság · Wiederveröffentlichung 2025 zum Projekt von 2021",
+        "Kerületi Újság · 2021-es projektbeszámoló 2025-ös újraközlése"
+      ],
+      "https://82nullanulla.hu/cikkek/2021/11/23/eletmentes-a-muveszet-erejevel-te-is-hozzajarulhatsz-egy-uj-gyermekmento-autohoz.html": [
+        "82nullanulla · Vikó Speier and Dániel Oravetz interview",
+        "82nullanulla · Gespräch mit Vikó Speier und Dániel Oravetz",
+        "82nullanulla · Speier Vikó és Oravetz Dániel bemutatása"
       ]
     }
   },
