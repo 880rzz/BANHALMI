@@ -124,7 +124,10 @@ for(const route of ['/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/']){
     await page.setViewportSize({width:390,height:844});
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.goto(route,{waitUntil:'domcontentloaded'});
-    const hero=page.locator('.quote-hero');
+    const hero=page.locator('.quote-hero[data-bn-hero-edition]');
+    await expect(page.locator('#quote-calculator form[data-smart-quote]')).toHaveCount(1);
+    const genericClips=page.locator('.bn-diagonal-motion-clip');
+    await expect(genericClips).toHaveCount(0);
     const capture=()=>hero.evaluate(el=>{
       const ink=getComputedStyle(el,'::after');
       const heading=el.querySelector('h1'), bounds=heading.getBoundingClientRect();
@@ -142,6 +145,7 @@ for(const route of ['/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/']){
     await positionAt(hero,180);
     const second=await capture();
     expect(second.position).not.toBe(first.position);
+    await expect(genericClips).toHaveCount(0);
     expect(second.heading).toEqual(first.heading);
     await page.emulateMedia({reducedMotion:'reduce'});
     expect((await capture()).animation).toBe('none');

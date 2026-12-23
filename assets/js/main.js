@@ -1689,6 +1689,9 @@
 /* Enhance only the painted decorative layer. Native view timelines do all
  * scrolling work; unsupported or reduced-motion browsers keep the CSS art. */
 (function setupEditorialInkMotion(){
+  // The calculator uses its own CSS-driven ink, not the generic SVG layer.
+  if(document.querySelector('.quote-hero[data-bn-hero-edition]') &&
+     document.querySelector('#quote-calculator form[data-smart-quote]'))return;
   if(!window.CSS||!CSS.supports('animation-timeline','view()')||
      !CSS.supports('view-timeline-name','--bn-ink-view')||!window.matchMedia)return;
   var motion=window.matchMedia('screen and (prefers-reduced-motion: no-preference)');
