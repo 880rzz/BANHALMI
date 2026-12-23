@@ -13,6 +13,11 @@
       "@id": "https://www.banhalmiphotography.com/event-references/#webpage",
       "url": "https://www.banhalmiphotography.com/event-references/#public-reference-catalog",
       "inLanguage": "en",
+      "relatedLink": [
+        "https://www.banhalmiphotography.com/portrait/",
+        "https://www.banhalmiphotography.com/lifestyle/",
+        "https://www.banhalmiphotography.com/event-photography/"
+      ],
       "mainEntity": {
         "@type": "ItemList",
         "@id": "https://www.banhalmiphotography.com/event-references/#public-reference-catalog",
@@ -2225,6 +2230,11 @@
       "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#webpage",
       "url": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#public-reference-catalog",
       "inLanguage": "de-AT",
+      "relatedLink": [
+        "https://www.banhalmiphotography.com/de-at/portrait/",
+        "https://www.banhalmiphotography.com/de-at/brand/",
+        "https://www.banhalmiphotography.com/de-at/eventfotografie/"
+      ],
       "mainEntity": {
         "@type": "ItemList",
         "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#public-reference-catalog",
@@ -4437,6 +4447,11 @@
       "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#webpage",
       "url": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#public-reference-catalog",
       "inLanguage": "hu-HU",
+      "relatedLink": [
+        "https://www.banhalmiphotography.com/hu/portre/",
+        "https://www.banhalmiphotography.com/hu/brand/",
+        "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/"
+      ],
       "mainEntity": {
         "@type": "ItemList",
         "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#public-reference-catalog",

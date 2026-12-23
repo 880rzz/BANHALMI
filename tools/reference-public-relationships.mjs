@@ -32,6 +32,7 @@ const approvedContextURLs=new Set([
  'https://www.linkedin.com/posts/signature-40_meet-the-next-successful-awardee-of-the-signature40-activity-7258779461238571009-urZj',
  'https://www.banhalmi.art/_files/ugd/b0aee1_37499514a6b44509b853c2e02763f46c.pdf#page=4'
 ]);
+const approvedPublicSourceScopes=new Map([["https://fablstyle.com/fab-indigo-denim-vienna-launch-circular-fashion/","organizer-publication"],["https://forbes.n1info.rs/novac/izbori-su-promenili-srbiju-hoce-li-promeniti-i-njenu-ekonomsku-buducnost/","independent-publication"]]);
 const expectedHosts=new Set(['www.linkedin.com','www.report.at','www.becsiszelet.at','commons.wikimedia.org','hu.wikipedia.org']);
 const idPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const keys=(value,expected)=>value&&typeof value==='object'&&!Array.isArray(value)&&
@@ -90,7 +91,7 @@ export function buildPublicRelationships(data,base,paths,languages,ownerApproval
        context.length!==grant.contextUrls.length||owner.length+context.length!==evidence.length||
        context.some(e=>!grant.contextUrls.includes(e.url)))throw Error('Invalid, duplicate or unproven public commissioning relationship');
     usedGrants.add(row.cardId);
-   }else if(evidence.some(e=>e.scope===ownerScope||e.scope===contextScope||!hostCheck(e.url)))
+   }else if(evidence.some(e=>e.scope===ownerScope||e.scope===contextScope||(!hostCheck(e.url)&&approvedPublicSourceScopes.get(e.url)!==e.scope)))
     throw Error('Invalid, duplicate or unproven public relationship');
    seen.add(id);used.add(entityId);
    relations.push({id,role,roleLabel:localized(spec.label,languages),entity,

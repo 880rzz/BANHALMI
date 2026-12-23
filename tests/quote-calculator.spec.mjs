@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { mockTurnstile, mockFormPost } from './helpers/turnstile.mjs';
 
 async function openDetailedCalculator(page) {
   const summary = page.locator('#quote-calculator > summary');
@@ -310,14 +311,12 @@ test.describe('complete quote calculation strategy', () => {
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
 
+    // Use the same fail-closed mock as delivery tests; no real form or email.
     let submittedPayload;
-    await page.route('**/*', async (route) => {
-      if (route.request().method() === 'POST') {
-        submittedPayload = JSON.parse(route.request().postData() || '{}');
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok:true, submissionId:'TEST-QUOTE' }) });
-      } else {
-        await route.continue();
-      }
+    await mockTurnstile(page);
+    await mockFormPost(page, async route => {
+      submittedPayload = route.request().postDataJSON();
+      await route.fulfill({ json:{ ok:true, submissionId:'TEST-QUOTE', adminEmailSent:true, customerEmailSent:true, customerCopyStatus:'sent' } });
     });
     const visibleGross = amount(await page.locator('[data-estimate-gross] [data-currency="EUR"]').textContent());
     await form.locator('[type="submit"]').click();
@@ -465,7 +464,7 @@ for (const [index, route] of routes.entries()) {
       await expect(surface).toBeHidden();
       await summary.press('Enter');
       await expect(surface).toBeVisible();
-      await expect(surface).toHaveCSS('background-color', 'rgb(245, 245, 247)');
+      await expect(surface).toHaveCSS('background-color', 'rgb(243, 243, 245)');
       await expect(summary).toHaveCSS('outline-style', 'solid');
       const price = surface.locator('.pricing-logic-card');
       await price.locator(':scope > summary').click();

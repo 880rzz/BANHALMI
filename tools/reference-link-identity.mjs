@@ -77,6 +77,8 @@ export function uniqueReferenceLinks(html, page, canonicalize){
   });
   // If a list item had no evidence beyond the duplicate link, remove the redundant row too.
   out=out.replace(/<li>\s*<del data-repeat-reference>(?:(?!<\/del>)[\s\S])*<\/del>\s*<\/li>/gi,'')
+    // If all sources in a labelled group were duplicates, remove its orphan heading too.
+    .replace(/<h4\b[^>]*>(?:(?!<\/h4>)[\s\S])*<\/h4>\s*<ul>\s*<\/ul>/gi,'')
     .replace(/<ul>\s*<\/ul>/gi,'')
     .replace(marker,'$1')
     .replace(/<div data-reference-slot="sources"[^>]*>\s*<\/div>/gi,'');

@@ -128,7 +128,7 @@ for (const [plan,quote] of routes) for (const width of [820,1024]) {
         if(layers.overlay) expect(layers.mask).toMatch(/linear-gradient\(.*98%/);
       }else{
         expect(layers.overlay).toBe('');
-        expect(layers.base).toMatch(/^linear-gradient\(135deg, rgb\(246, 247, 248\) 16%/);
+        expect(layers.base).toMatch(/^linear-gradient\(rgba\(0, 0, 0, 0\) 10%, rgb\(245, 245, 245\) 89%\), linear-gradient\(135deg,/);
         expect(layers.base).not.toContain('url(');
       }
       expect(layers.base).toMatch(/linear-gradient/);
@@ -284,9 +284,9 @@ for (const [plan, quote] of routes) for (const width of [320, 390, 820, 1440]) {
       const style=getComputedStyle(el);
       return {image:style.backgroundImage,size:style.backgroundSize,repeat:style.backgroundRepeat};
     });
-    expect(footerPaint.image).toMatch(/^linear-gradient\((?:180deg, )?rgb\(19, 34, 57\), rgb\(29, 50, 75\) 100%\)$/);
-    expect(footerPaint.size).toBe('100% 100%');
-    expect(footerPaint.repeat).toBe('no-repeat');
+    expect(footerPaint.image).toMatch(/^radial-gradient\(.*rgba\(0, 0, 0, 0\) 100%\), linear-gradient\((?:180deg, )?rgb\(19, 34, 57\), rgb\(29, 50, 75\) 100%\)$/);
+    expect(footerPaint.size).toMatch(/92%, 100% 100%$/);
+    expect(footerPaint.repeat).toBe('no-repeat, no-repeat');
     // These are now light outlined controls, not the older decorative navy
     // headings. Keep testing the actual surface and the full interaction.
     const planChapters=page.locator('details.plan-details');
