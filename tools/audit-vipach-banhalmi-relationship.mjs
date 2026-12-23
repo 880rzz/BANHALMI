@@ -69,7 +69,7 @@ for (const [path, archive] of eventPages) {
       main.includes(`href="${archive}#`))
     failures.push(`${path}: retain exactly one neutral localized full reference archive link`);
   const hero=main.match(/<section\b[^>]*data-event-hero[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
-  const albumAction=hero.match(/<p[^>]*data-service-pain[^>]*>[\s\S]*?<\/p>\s*<div[^>]*data-event-album-action[^>]*>\s*<a[^>]*class="btn btn-primary"[^>]*>/)?.[0] || '';
+  const albumAction=hero.match(/<p[^>]*data-service-pain[^>]*>[\s\S]*?<\/p><nav[^>]*data-service-hero-links[^>]*>[\s\S]*?<\/nav><\/div>\s*<div[^>]*data-event-album-action[^>]*>\s*<a[^>]*class="btn btn-primary"[^>]*>/)?.[0] || '';
   const exactAlbums=`href="${FLICKR}"`;
   if (!albumAction.includes(exactAlbums) || main.split(exactAlbums).length!==2 ||
       /data-service-project-link|href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums\/\d+/.test(main))

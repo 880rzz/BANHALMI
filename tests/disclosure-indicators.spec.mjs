@@ -161,7 +161,7 @@ for (const path of ['/event-photography/','/hu/rendezvenyfotozas/','/de-at/event
     const hero=page.locator('[data-event-hero]');
     const film=hero.locator('#event-film');
     const video=film.locator('video[data-event-native-player]');
-    const album=hero.locator('[data-service-pain] + [data-event-album-action] a.btn-primary');
+    const album=hero.locator('.service-hero-copy:has(> [data-service-pain] + [data-service-hero-links]) + [data-event-album-action] a.btn-primary');
     const mp4='/assets/video/banhalmi-event-showreel.mp4';
     const posterPath='/assets/img/video/banhalmi-event-showreel-poster.webp';
     await expect(film).toHaveCount(1);

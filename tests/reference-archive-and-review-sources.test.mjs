@@ -18,7 +18,11 @@ for(const [i,group] of services.entries()){
  for(const [j,route] of group.entries()){
   const html=read(route.slice(1)+"index.html"), main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)[0];
   assert.equal(main.split('href="'+archives[i]+'"').length,2,route);
-  assert.ok(main.includes('<a class="btn btn-ghost" href="'+archives[i]+'">'+cta[i]+'</a>'),route);
+  const hero=main.match(/<section[^>]*data-service-first-fold[\s\S]*?<\/section>/)?.[0]||"";
+  const nav=hero.match(/<nav class="service-hero-links"[^>]*>[\s\S]*?<\/nav>/)?.[0]||"";
+  assert.ok(nav.includes('<a href="'+archives[i]+'">'+cta[i]+'</a>'),route);
+  assert.ok(!main.includes('class="wrap service-closing"'),route);
+  assert.ok(nav.includes('data-service-hero-monthly')&&nav.includes('data-service-hero-occasional')&&!nav.includes('class="btn'),route);
   assert.ok(!main.includes('href="'+archives[i]+'#')&&!main.includes("data-public-relationship-edge"));
   const graph=nodes(html), web=graph.find(x=>x["@id"]===site+route+"#webpage"), service=graph.find(x=>x["@id"]===site+route+"#service");
   assert.equal(web.relatedLink,archive); assert.equal(web.mainEntity["@id"],service["@id"]);

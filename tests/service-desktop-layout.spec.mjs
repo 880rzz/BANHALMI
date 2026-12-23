@@ -2,14 +2,14 @@ import {test, expect} from '@playwright/test';
 import {createHash} from 'node:crypto';
 
 const locales=[
-  {routes:['/portrait/','/lifestyle/','/event-photography/'],title:'Pricing & packages'},
-  {routes:['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/'],title:'Árak és csomagajánlatok'},
-  {routes:['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/'],title:'Preise & Pakete'}
+  {routes:['/portrait/','/lifestyle/','/event-photography/'],title:'Pricing & packages',labels:['References','Monthly quote','One-off quote'],ref:'/event-references/',monthly:'/monthly-photography/',quote:'/requestaquote/'},
+  {routes:['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/'],title:'Árak és csomagajánlatok',labels:['Referenciák','Havi ajánlat','Alkalmi ajánlat'],ref:'/hu/rendezvenyreferenciak/',monthly:'/hu/havi-ceges-fotokeret/',quote:'/hu/ajanlatkeres/'},
+  {routes:['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/'],title:'Preise & Pakete',labels:['Referenzen','Monatsangebot','Einmaliges Angebot'],ref:'/de-at/eventreferenzen/',monthly:'/de-at/fotografie-monatskontingent/',quote:'/de-at/anfrage/'}
 ];
 const portraitOrder='5d5a3928fa70055c9df456e58d2e3a519c1a6882013b85c6297a739c29f93727';
 const spread=values=>Math.max(...values)-Math.min(...values);
 
-for(const {routes,title} of locales)for(const route of routes)for(const width of [390,1440,1920]){
+for(const {routes,title,labels,ref,monthly,quote} of locales)for(const route of routes)for(const width of [390,1440,1920]){
   const desktop=width>=1440;
   test(`${route} ${width}: readable next steps and ordered portrait gallery`,async({page})=>{
     await page.setViewportSize({width,height:900});
@@ -18,6 +18,34 @@ for(const {routes,title} of locales)for(const route of routes)for(const width of
     const decline=page.locator('.cookie.show [data-decline]');
     if(await decline.isVisible())await decline.click();
     await page.evaluate(()=>document.fonts.ready);
+    const hero=page.locator('main > [data-service-first-fold]');
+    const navigation=hero.locator('[data-service-pain] + [data-service-hero-links]');
+    const links=navigation.locator('a');
+    await expect(navigation).toHaveCount(1);
+    await expect(links).toHaveCount(3);
+    await expect(links).toHaveText(labels);
+    await expect(links.nth(0)).toHaveAttribute('href',ref);
+    await expect(links.nth(1)).toHaveAttribute('href',monthly);
+    const kind=routes.indexOf(route);
+    const query=['?service=brand&brand_duration=brand60','?service=brand&brand_duration=brand120','?service=event'][kind];
+    await expect(links.nth(2)).toHaveAttribute('href',quote+query+'#quote-calculator');
+    await expect(page.locator('main .service-archive-link a')).toHaveCount(1);
+    await expect(page.locator('main .service-closing .service-archive-link')).toHaveCount(0);
+    const geometry=await navigation.evaluate(el=>{
+      const r=el.getBoundingClientRect(),lead=el.previousElementSibling.getBoundingClientRect();
+      return {x:r.x,gap:r.top-lead.bottom,leadX:lead.x,right:r.right,links:[...el.querySelectorAll('a')].map(a=>{const b=a.getBoundingClientRect(),s=getComputedStyle(a);return {x:b.x,right:b.right,h:b.height,style:s.backgroundImage,bg:s.backgroundColor,border:s.borderTopWidth,underline:s.textDecorationLine,btn:a.classList.contains('btn'),color:s.color};})};
+    });
+    expect(Math.abs(geometry.x-geometry.leadX)).toBeLessThan(1);
+    expect(geometry.gap).toBeGreaterThanOrEqual(17);
+    expect(Math.abs(geometry.links[0].x-geometry.leadX)).toBeLessThan(1);
+    for(const a of geometry.links) {
+      expect(a.h).toBeGreaterThanOrEqual(43.5);
+      expect(a.x).toBeGreaterThanOrEqual(geometry.x-.5);
+      expect(a.right).toBeLessThanOrEqual(geometry.right+.5);
+      expect(a.style).toBe('none');expect(a.bg).toBe('rgba(0, 0, 0, 0)');
+      expect(a.border).toBe('0px');expect(a.underline).toContain('underline');expect(a.btn).toBe(false);
+      expect(a.color).toBe('rgb(243, 217, 161)');
+    }
     const section=page.locator('main > #next-step.next-step-selector');
     const cards=section.locator(':scope > .wrap > .cards > .card');
     await expect(cards).toHaveCount(3);

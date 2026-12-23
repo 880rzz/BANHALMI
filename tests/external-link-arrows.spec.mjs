@@ -302,3 +302,47 @@ test('Hungarian quote preserves the plain styling for internal absolute and JSON
   }
  }
 });
+
+for(const [route,viko,norbert] of [
+ ['/contact/','/speier-viko/','/about/'],
+ ['/hu/kapcsolat/','/hu/speier-viko/','/hu/eletmu/'],
+ ['/de-at/kontakt/','/de-at/speier-viko/','/de-at/werk/']
+])for(const width of [320,390,820,960,1440,1920]){
+ test(`${route} ${width}: team profiles and full-width contact locations`,async({page})=>{
+  await page.setViewportSize({width,height:900});
+  await page.goto(route,{waitUntil:'domcontentloaded'});
+  const layout=page.locator('.contact-layout');
+  const form=layout.locator(':scope > .contact-form-panel');
+  const aside=layout.locator(':scope > .contact-sidebar');
+  const team=aside.locator('.contact-team-profiles');
+  const locations=layout.locator(':scope > .contact-locations');
+  await expect(form.locator('form[data-contact-form]')).toHaveCount(1);
+  await expect(aside.locator('[data-urgent-phones] li')).toHaveCount(2);
+  await expect(team.locator('article')).toHaveCount(2);
+  await expect(team.locator('h3 a').nth(0)).toHaveAttribute('href',viko);
+  await expect(team.locator('h3 a').nth(1)).toHaveAttribute('href',norbert);
+  await expect(team.locator('img').nth(0)).toHaveAttribute('src','/assets/img/team/speier-viko-profile-480.webp');
+  await expect(team.locator('img').nth(1)).toHaveAttribute('src','/assets/img/curated/official-wikimedia-portrait-420.webp');
+  await expect(team.locator('#contact-viko-photo-credit')).toContainText('BANHALMI Photography');
+  await expect(team.locator('#contact-norbert-photo-credit a[rel="license"]')).toHaveAttribute('href','https://creativecommons.org/licenses/by-sa/4.0/');
+  await expect(team.locator('#contact-norbert-photo-credit a').first()).toHaveAttribute('href','https://commons.wikimedia.org/wiki/File:Norbert-Banhalmi-self-portrait.jpg');
+  for(const image of await team.locator('img').all()){
+    await image.scrollIntoViewIfNeeded();
+    const result=await image.evaluate(async el=>{await el.decode();const r=el.getBoundingClientRect();return {w:r.width,h:r.height,nw:el.naturalWidth,nh:el.naturalHeight,fit:getComputedStyle(el).objectFit};});
+    expect(result.nw).toBeGreaterThan(0);expect(result.nh).toBeGreaterThan(0);
+    expect(result.fit).toBe('contain');expect(Math.abs(result.h-result.w*result.nh/result.nw)).toBeLessThanOrEqual(2);
+  }
+  await expect(locations).toHaveJSProperty('open',true);
+  await expect(locations.locator('.map-card-link')).toHaveCount(3);
+  await page.evaluate(()=>document.fonts.ready);
+  const geom=await layout.evaluate(grid=>{const rect=e=>{const {x,y,width,height,bottom,right}=e.getBoundingClientRect();return {x,y,width,height,bottom,right};};return {form:rect(grid.querySelector('.contact-form-panel')),aside:rect(grid.querySelector('.contact-sidebar')),section:rect(grid.querySelector('.contact-locations')),cards:[...grid.querySelectorAll('.location-card-linkable')].map(rect),overflow:document.documentElement.scrollWidth>innerWidth};});
+  expect(geom.overflow).toBe(false);
+  expect(geom.section.y).toBeGreaterThanOrEqual(Math.max(geom.form.bottom,geom.aside.bottom));
+  expect(Math.abs(geom.section.x-geom.form.x)).toBeLessThan(1);
+  expect(Math.abs(geom.section.right-Math.max(geom.form.right,geom.aside.right))).toBeLessThan(1);
+  const spread=a=>Math.max(...a)-Math.min(...a);
+  if(width>=960){for(const k of ['y','width','height'])expect(spread(geom.cards.map(r=>r[k]))).toBeLessThan(1);}
+  else{expect(spread(geom.cards.map(r=>r.x))).toBeLessThan(1);expect(geom.cards[1].y).toBeGreaterThanOrEqual(geom.cards[0].bottom);expect(geom.cards[2].y).toBeGreaterThanOrEqual(geom.cards[1].bottom);}
+  for(const link of await locations.locator('.map-card-link').all())expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+ });
+}

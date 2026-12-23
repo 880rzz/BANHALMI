@@ -133,7 +133,7 @@ for (const [plan,quote] of routes) for (const width of [820,1024]) {
       }
       expect(layers.base).toMatch(/linear-gradient/);
     }
-    const asset = await page.request.get('/assets/img/brand/diagonal/blue-index.svg?v=quiet-v4-gilt');
+    const asset = await page.request.get('/assets/img/brand/diagonal/blue-index.svg?v=quiet-v5-abstract');
     expect(asset.ok()).toBe(true);
     await page.emulateMedia({forcedColors:'active'});
     await expect(page.locator('.ro-card.ro-notes')).toHaveCSS('background-image','none');
@@ -282,11 +282,21 @@ for (const [plan, quote] of routes) for (const width of [320, 390, 820, 1440]) {
     }
     const footerPaint=await footer.evaluate(el=>{
       const style=getComputedStyle(el);
-      return {image:style.backgroundImage,size:style.backgroundSize,repeat:style.backgroundRepeat};
+      const clip=el.querySelector(':scope > .bn-diagonal-motion-clip');
+      const ink=clip?.querySelector('.bn-diagonal-motion-ink');
+      return {image:style.backgroundImage,size:style.backgroundSize,repeat:style.backgroundRepeat,
+        art:ink?getComputedStyle(ink).backgroundImage:style.backgroundImage,
+        mask:clip?getComputedStyle(clip).maskImage:null,pointer:clip?getComputedStyle(clip).pointerEvents:null};
     });
-    expect(footerPaint.image).toMatch(/^radial-gradient\(.*rgba\(0, 0, 0, 0\) 100%\), linear-gradient\((?:180deg, )?rgb\(19, 34, 57\), rgb\(29, 50, 75\) 100%\)$/);
+    expect(footerPaint.art).toContain('/assets/img/brand/diagonal/blue-register.svg?v=quiet-v5-abstract');
+    if(footerPaint.mask){
+      expect(footerPaint.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
+      expect(footerPaint.pointer).toBe('none');
+      expect(footerPaint.image).toMatch(/^none, radial-gradient/);
+    }else expect(footerPaint.image).toMatch(/^url\(/);
+    expect(footerPaint.image).toMatch(/radial-gradient\(.*rgba\(0, 0, 0, 0\) 100%\), linear-gradient\((?:180deg, )?rgb\(19, 34, 57\), rgb\(29, 50, 75\) 100%\)$/);
     expect(footerPaint.size).toMatch(/92%, 100% 100%$/);
-    expect(footerPaint.repeat).toBe('no-repeat, no-repeat');
+    expect(footerPaint.repeat).toBe('no-repeat, no-repeat, no-repeat');
     // These are now light outlined controls, not the older decorative navy
     // headings. Keep testing the actual surface and the full interaction.
     const planChapters=page.locator('details.plan-details');

@@ -7137,25 +7137,25 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   --bn-chapter-reference-navy:linear-gradient(180deg,transparent 25%,#192e47 90%),linear-gradient(135deg,#192e47 21%,#333e4b 38%,#29425a 56%,#192e47 82%);
   --bn-panel-gap:clamp(20px,2.7vw,38px);
   --bn-panel-inset:clamp(20px,2.85vw,40px);
-  --bn-diagonal-blue-fold:url("/assets/img/brand/diagonal/blue-fold.svg?v=quiet-v4-gilt");
-  --bn-diagonal-blue-register:url("/assets/img/brand/diagonal/blue-register.svg?v=quiet-v4-gilt");
-  --bn-diagonal-blue-index:url("/assets/img/brand/diagonal/blue-index.svg?v=quiet-v4-gilt");
-  --bn-diagonal-paper-fold:url("/assets/img/brand/diagonal/paper-fold.svg?v=quiet-v4-gilt");
-  --bn-diagonal-paper-counter:url("/assets/img/brand/diagonal/paper-counter.svg?v=quiet-v4-gilt");
-  --bn-diagonal-paper-mount:url("/assets/img/brand/diagonal/paper-mount.svg?v=quiet-v4-gilt");
+  --bn-diagonal-blue-fold:url("/assets/img/brand/diagonal/blue-fold.svg?v=quiet-v5-abstract");
+  --bn-diagonal-blue-register:url("/assets/img/brand/diagonal/blue-register.svg?v=quiet-v5-abstract");
+  --bn-diagonal-blue-index:url("/assets/img/brand/diagonal/blue-index.svg?v=quiet-v5-abstract");
+  --bn-diagonal-paper-fold:url("/assets/img/brand/diagonal/paper-fold.svg?v=quiet-v5-abstract");
+  --bn-diagonal-paper-counter:url("/assets/img/brand/diagonal/paper-counter.svg?v=quiet-v5-abstract");
+  --bn-diagonal-paper-mount:url("/assets/img/brand/diagonal/paper-mount.svg?v=quiet-v5-abstract");
   --bn-diagonal-paper:linear-gradient(180deg,#f6f7f9,#fcfcfc 96%);
   --bn-diagonal-field-size:min(68%,560px) auto;
   --bn-reading-edge:clamp(12px,1.8vw,22px);
   --bn-reading-card-edge:8px;
   --bn-diagonal-placement:right top;
-  --bn-ink-cadence:url("/assets/img/brand/navy-ink/cadence.svg?v=quiet-v4-gilt");
-  --bn-ink-parallax:url("/assets/img/brand/navy-ink/parallax.svg?v=quiet-v4-gilt");
-  --bn-ink-frame:url("/assets/img/brand/navy-ink/frame.svg?v=quiet-v4-gilt");
-  --bn-ink-arc:url("/assets/img/brand/navy-ink/arc.svg?v=quiet-v4-gilt");
-  --bn-ink-fold:url("/assets/img/brand/navy-ink/fold.svg?v=quiet-v4-gilt");
-  --bn-ink-ledger:url("/assets/img/brand/navy-ink/ledger.svg?v=quiet-v4-gilt");
-  --bn-ink-confluence:url("/assets/img/brand/navy-ink/confluence.svg?v=quiet-v4-gilt");
-  --bn-ink-calibration:url("/assets/img/brand/navy-ink/calibration.svg?v=quiet-v4-gilt");
+  --bn-ink-cadence:url("/assets/img/brand/navy-ink/cadence.svg?v=quiet-v5-abstract");
+  --bn-ink-parallax:url("/assets/img/brand/navy-ink/parallax.svg?v=quiet-v5-abstract");
+  --bn-ink-frame:url("/assets/img/brand/navy-ink/frame.svg?v=quiet-v5-abstract");
+  --bn-ink-arc:url("/assets/img/brand/navy-ink/arc.svg?v=quiet-v5-abstract");
+  --bn-ink-fold:url("/assets/img/brand/navy-ink/fold.svg?v=quiet-v5-abstract");
+  --bn-ink-ledger:url("/assets/img/brand/navy-ink/ledger.svg?v=quiet-v5-abstract");
+  --bn-ink-confluence:url("/assets/img/brand/navy-ink/confluence.svg?v=quiet-v5-abstract");
+  --bn-ink-calibration:url("/assets/img/brand/navy-ink/calibration.svg?v=quiet-v5-abstract");
   --bn-card-etch:url("/assets/img/brand/editorial-card-contour.svg?v=quiet-paper-v1");
   --bn-card-border:#d8dfe8;
   --bn-card-border-cool:#d2dbe8;
@@ -10185,3 +10185,132 @@ html body main > section#next-step.next-step-selector > .wrap > .cards > .card >
   html body main #selected-work .portrait-gallery-column>figure{width:100%;margin:0;min-width:0;}
 }
 @media (forced-colors:active),print{html body main > section#next-step.next-step-selector{background:Canvas;color:CanvasText;}}
+
+/* SERVICE-HERO-TEXT-NAV: three quiet, accessible paths immediately after
+   the service introduction. No button surface, frame or detached footer row. */
+html body main [data-service-first-fold] .service-hero-copy{
+  min-inline-size:0;
+  inline-size:100%;
+  max-inline-size:100%;
+}
+html body main [data-service-first-fold] .service-hero-copy > .lead{
+  margin-block-end:0;
+}
+html body main [data-service-first-fold] .service-hero-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:.15rem clamp(.8rem,1.8vw,1.5rem);
+  margin-block-start:clamp(18px,2.1vw,30px);
+  margin-block-end:0;
+  min-inline-size:0;
+  max-inline-size:100%;
+  padding:0;
+  text-align:start;
+}
+html body main [data-service-first-fold] .service-hero-links > .service-archive-link{
+  margin:0;
+  padding:0;
+  max-inline-size:100%;
+}
+html body :is(main,#main) [data-service-first-fold] .service-hero-links a[href]{
+  display:inline-flex;
+  align-items:center;
+  min-block-size:44px;
+  max-inline-size:100%;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+  color:#f3d9a1;
+  -webkit-text-fill-color:currentColor;
+  font-size:clamp(.95rem,1.1vw,1.04rem);
+  font-weight:600;
+  font-style:normal;
+  line-height:1.45;
+  letter-spacing:.01em;
+  text-decoration:underline;
+  text-decoration-color:rgba(243,217,161,.55);
+  text-underline-offset:.35em;
+  text-decoration-thickness:1px;
+  white-space:normal;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+html body :is(main,#main) [data-service-first-fold] .service-hero-links a[href]:is(:hover,:focus-visible){
+  color:#fff;
+  text-decoration-color:currentColor;
+}
+html body :is(main,#main) [data-service-first-fold] .service-hero-links a[href]:focus-visible{
+  outline:2px solid #f3d9a1;
+  outline-offset:3px;
+}
+@media (forced-colors:active){
+  html body :is(main,#main) [data-service-first-fold] .service-hero-links a[href]{
+    color:LinkText;
+    text-decoration-color:LinkText;
+  }
+  html body :is(main,#main) [data-service-first-fold] .service-hero-links a[href]:focus-visible{
+    outline-color:Highlight;
+  }
+}
+
+/* CONTACT-TEAM-RAIL-20261223: profiles beside form; locations span the full contact rail. */
+html body main .contact-layout > .contact-locations{grid-column:1/-1;min-inline-size:0;margin-block:0;}
+html body main .contact-layout > .contact-locations > summary{min-block-size:44px;}
+html body main .contact-layout > .contact-locations .location-card-linkable{display:flex;flex-direction:column;min-inline-size:0;}
+html body main .contact-layout > .contact-locations .map-card-link{display:inline-flex;align-items:center;min-block-size:44px;align-self:start;margin-block-start:auto;padding-block-start:.4rem;}
+html body main .contact-layout .contact-team-profiles{margin-block:clamp(20px,3vw,34px) 0;padding:0;min-inline-size:0;}
+html body main .contact-layout .contact-team-profiles > h2{margin-block:0 12px;font-size:clamp(1.2rem,2vw,1.65rem);}
+html body main .contact-layout .contact-team-person{min-inline-size:0;border-block-start:1px solid #d5d7db;padding-block:16px;}
+html body main .contact-layout .contact-team-person-layout{display:grid;grid-template-columns:clamp(84px,11vw,160px) minmax(0,1fr);align-items:start;gap:clamp(12px,1.8vw,22px);}
+html body main .contact-layout .contact-team-person img{display:block;width:100%;height:auto;object-fit:contain;min-inline-size:0;}
+html body main .contact-layout .contact-team-person h3{margin-block:0 .4rem;font-size:1rem;}
+html body main .contact-layout .contact-team-person h3 a{display:inline-flex;align-items:center;min-block-size:44px;}
+html body main .contact-layout .contact-team-person p{margin-block:0;}
+html body main .contact-layout .contact-team-person .contact-team-credit{margin-block-start:.55rem;font-size:.75rem;line-height:1.55;overflow-wrap:anywhere;}
+html body main .contact-layout > .contact-locations .contact-location-list{grid-template-columns:minmax(0,1fr);align-items:stretch;}
+@media (min-width:960px){html body main .contact-layout > .contact-locations .contact-location-list{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+/* ARTISTIC SURFACE RHYTHM: actual geometric relief above quiet tonal bases.
+   Alternate existing motifs on selected reading surfaces, not nested controls.
+   The vector fades within its own short field; the panel itself keeps the
+   original full-height gradient and contrast. */
+@media screen and (forced-colors:none){
+  html body main .service-approach[data-surface="soft"]{
+    background-image:var(--bn-diagonal-paper-mount),var(--bn-chapter-soft);
+    background-position:right top,center;
+    background-repeat:no-repeat;
+    background-size:min(64%,32rem) auto,100% 100%;
+  }
+  html body main .service-decisions[data-surface="white"]{
+    background-image:var(--bn-diagonal-paper-counter),var(--bn-paper-counterlight),var(--bn-chapter-white);
+    background-position:right top,center,center;
+    background-repeat:no-repeat;
+    background-size:min(60%,31rem) auto,100% 100%,100% 100%;
+  }
+  html body main .contact-location-list .location-card-linkable:nth-child(even){
+    background:var(--bn-diagonal-paper-mount) right top / min(72%,18rem) auto no-repeat,var(--bn-chapter-white);
+    background-color:#fff;
+  }
+  html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(4n + 1 of :not([hidden])){
+    --bn-reference-ornament:var(--bn-diagonal-paper-mount) right top / min(64%,27rem) auto no-repeat,var(--bn-paper-counterlight),var(--bn-chapter-white);
+  }
+  html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(4n + 2 of :not([hidden])){
+    --bn-reference-ornament:var(--bn-diagonal-blue-fold) right top / min(64%,27rem) auto no-repeat,var(--bn-panel-small-lens),var(--bn-chapter-reference-navy);
+  }
+  html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(4n + 3 of :not([hidden])){
+    --bn-reference-ornament:var(--bn-diagonal-paper-counter) right top / min(64%,27rem) auto no-repeat,var(--bn-paper-arc),var(--bn-chapter-white);
+  }
+  html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(4n of :not([hidden])){
+    --bn-reference-ornament:var(--bn-diagonal-blue-register) right top / min(64%,27rem) auto no-repeat,var(--bn-navy-lens-warm),var(--bn-chapter-reference-navy);
+  }
+  html body .site-footer{
+    background:var(--bn-diagonal-blue-register) right top / min(60%,37rem) auto no-repeat,
+               var(--bn-panel-small-lens) right top / min(83%,56rem) 92% no-repeat,
+               linear-gradient(180deg,#132239,#1d324b 100%) center / 100% 100% no-repeat #162740;
+  }
+}

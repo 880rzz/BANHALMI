@@ -312,7 +312,7 @@ if(eventHero){
   const creditUrls=['https://www.flickr.com/photos/vipach/55548217073/','https://www.flickr.com/photos/vipach/55547083552/'];
 
   if(!description || !visible(description) || !album || !visible(album) ||
-      album.parentElement.previousElementSibling!==description || album.getBoundingClientRect().height<43.5 ||
+      album.parentElement.previousElementSibling!==description.parentElement || !description.nextElementSibling?.matches("[data-service-hero-links]") || album.getBoundingClientRect().height<43.5 ||
       document.querySelectorAll('main a[href="https://www.flickr.com/photos/vipach/albums"]').length!==1)
     badOverlap.push('event service: one prominent Flickr album action must follow the visible hero description');
   if(!film || !visible(film) || !player || !visible(player) ||

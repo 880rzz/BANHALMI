@@ -5,9 +5,9 @@
     <mask id="tail-mask" mask-type="alpha"><rect width="420" height="192" fill="url(#tail)"/></mask>
     <mask id="fade"><rect width="420" height="192" fill="url(#veil)"/></mask>
   </defs>
-  <g mask="url(#tail-mask)"><g mask="url(#fade)" opacity=".55" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25">
-    <path d="M145 149V40l228 13 20 99-248-3Zm37 6V55l174 13 12 70-186 17Z" stroke="#f6f5f2" opacity=".19"/>
-    <path d="M119 168h31m-15-15v30m214-120v38h37" stroke="#dfbe82" opacity=".20"/>
+  <g mask="url(#tail-mask)"><g mask="url(#fade)" opacity=".74" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">
+    <path d="M183 157 L170 31 387 13 409 148 Z M223 137 L216 53 357 42 376 124 Z" stroke="#f6f5f2" opacity=".27" fill="#f6f5f2" fill-opacity=".09"/>
+    <path d="M144 171 L156 7 278 0" stroke="#dfbe82" opacity=".37"/>
   </g>
 </g>
 </svg>
