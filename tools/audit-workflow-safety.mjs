@@ -82,7 +82,7 @@ for (const token of [
   'market-geography.json',
   'people-roles.json',
   'llm-commercial-contract.json',
-  'approximately 50 professional photographer partners/collaborators',
+  'more than 50 professional photographer partners/collaborators',
   'independent professional partner/collaborator',
   '1190 Döbling',
   'XII. kerület / District 12 / Hegyvidék',
@@ -92,7 +92,7 @@ for (const token of [
 }
 
 const emergency=workflows.get('emergency-pages-deploy.yml')||'';
-for(const token of ['audit-machine-core.mjs','audit-authority-integrity.mjs','audit-llm-commercial-contract.mjs','assert-production-integrity.mjs','llm-canonical-overlay.json','approximately 50','independent professional partner','1190 Döbling','XII. kerület']){
+for(const token of ['audit-machine-core.mjs','audit-authority-integrity.mjs','audit-llm-commercial-contract.mjs','assert-production-integrity.mjs','llm-canonical-overlay.json','more than 50','independent professional partner','1190 Döbling','XII. kerület']){
   if(!emergency.includes(token)) errors.push(`emergency-pages-deploy.yml must not bypass current LLM/authority contract: missing ${token}`);
 }
 if(/without quality gates/i.test(emergency)) errors.push('emergency-pages-deploy.yml must not advertise or implement a quality-gate bypass');

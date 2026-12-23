@@ -6619,7 +6619,17 @@ html body main[data-homepage-redesign] #services .card > picture[data-home-servi
   }
 }
 
-html body main[data-homepage-redesign] #services .cards{align-items:stretch}
+/* One home-service rail: single mobile, two tablet, three wide desktop. */
+html body main[data-homepage-redesign] #services .cards{
+  grid-template-columns:minmax(0,1fr);
+  align-items:stretch;
+}
+@media (min-width:769px){
+  html body main[data-homepage-redesign] #services .cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (min-width:1180px){
+  html body main[data-homepage-redesign] #services .cards{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
 html body main[data-homepage-redesign] #services .card{
   display:flex;flex-direction:column;align-items:flex-start;gap:0;
   min-height:clamp(250px,28vw,320px);
@@ -7467,6 +7477,12 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   --bn-paper-cool:#f3f3f3;
   --bn-paper-white:#f7f8fa;
   --bn-paper-edge:#dfe4eb;
+  /* The first layer controls the lower fade; the second is a low contrast
+     45-degree tonal fold. Background only: no foreground layer or request. */
+  --bn-chapter-white:linear-gradient(180deg,transparent 12%,#fff 84%),linear-gradient(135deg,#fff 29%,#f7f9fb 55%,#fff 78%);
+  --bn-chapter-soft:linear-gradient(180deg,transparent 32%,#fafbfc 90%),linear-gradient(135deg,#f1f3f5 18%,#e9edf1 49%,#f3f5f7 78%);
+  --bn-chapter-navy:linear-gradient(180deg,transparent 25%,#102037 90%),linear-gradient(135deg,#192f48 18%,#203952 53%,#14283e 82%);
+  --bn-chapter-reference-navy:linear-gradient(180deg,transparent 25%,#192e47 90%),linear-gradient(135deg,#192e47 21%,#223b55 56%,#192e47 82%);
   --bn-panel-gap:clamp(20px,2.7vw,38px);
   --bn-panel-inset:clamp(20px,2.85vw,40px);
   --bn-diagonal-blue-fold:url("/assets/img/brand/diagonal/blue-fold.svg?v=quiet-v3-sparse");
@@ -7499,14 +7515,26 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
 }
 
 /* An explicit section type matters more than a blind odd/even paint rule. */
-html body main > section.section-band[data-surface="soft"]:not(.hero),
+html body main > section[data-surface="soft"]:not(.hero,.contact-form-section),
 html body main :is(.service-reading-fold__body,.event-reading-fold__body) > section[data-surface="soft"]:not(.hero){
-  background-color:#fff;
-  background-image:none;
+  background-color:#f1f3f5;
+  background-image:var(--bn-chapter-soft);
+}
+html body main > section[data-surface="white"]:not(.hero,.contact-form-section),
+html body main > section.section-band:not([data-surface]):not(.hero,.cta-band,.trust-proof){
+  background-image:var(--bn-chapter-white);
 }
 html body main > section.section-band[data-surface="white"]:not(.hero),
 html body main > section.section-band:not([data-surface]):not(.hero,.cta-band,.trust-proof){
   border-block-start:1px solid var(--bn-paper-edge);
+}
+@media (forced-colors:active),print{
+  :root{
+    --bn-chapter-white:none;
+    --bn-chapter-soft:none;
+    --bn-chapter-navy:none;
+    --bn-chapter-reference-navy:none;
+  }
 }
 html body main > section:is([data-homepage-archive-bridge],#editorial-publication):not([data-surface="dark"]),
 html body main > section.quote-pricing-overview[data-surface="soft"]{
@@ -8794,9 +8822,9 @@ html body main .smart-quote-layout .quote-step:nth-child(4n of .quote-step){--bn
 html body main .smart-quote-layout .quote-step:nth-child(6n of .quote-step){--bn-chapter-ink:var(--bn-ink-arc);}
 html body main .contact-location-list .location-card-linkable:nth-child(3n){--bn-location-ink:var(--bn-ink-parallax);}
 html body main :is(.cta-band,.artist-cta,.dark-band,.section-dark,.trust-proof):not([data-bn-hero-edition]){
-  background-image:var(--bn-band-ink,var(--bn-ink-ledger)),var(--bn-hero-navy);
+  background-image:var(--bn-band-ink,var(--bn-ink-ledger)),var(--bn-chapter-navy);
   background-repeat:no-repeat;
-  background-position:right top,center;
+  background-position:right top,center,center;
   background-size:min(63%,490px) auto,100% 100%,100% 100%;
 }
 html body main .artist-cta{--bn-band-ink:var(--bn-ink-fold);}
@@ -8886,7 +8914,7 @@ html body.monthly-photography > main.ro-shell > .monthly-quote-workbench{
 
 /* Pale surfaces stay clean by default. Deliberately marked chapters
    above use a single top-right SVG with its original aspect and internal fade. */
-/* The bevel belongs only to the five homepage service cards. */
+/* The bevel belongs only to the three homepage service cards. */
 html body :is(main,#main)[data-homepage-redesign] > #services .cards > .card{
   --bn-service-card-cut:clamp(12px,1.8vw,25px);
   border-radius:0;
@@ -9520,7 +9548,7 @@ html body main.partner-reference-page #public-reference-catalog .reference-work-
   border: 1px solid var(--reference-surface-rule);
   border-radius: 7px;
   color: var(--reference-surface-ink);
-  background: linear-gradient(140deg, #fff 22%, #f0f3f6) #f7f8fa;
+  background:var(--bn-chapter-white) #f7f8fa;
   overflow-wrap: anywhere;
 }
 html body main.partner-reference-page #public-reference-catalog .reference-work-list :is(.reference-media-row,.historical-film-card) {
@@ -9856,7 +9884,7 @@ html body main.partner-reference-page #wikipedia-uses > .wrap > ul > li {
   border:1px solid var(--reference-surface-rule);
   border-radius:7px;
   color:var(--reference-surface-ink);
-  background:linear-gradient(140deg,#fff 22%,#f0f3f6) #f7f8fa;
+  background:var(--bn-chapter-white) #f7f8fa;
   overflow-wrap:anywhere;
 }
 html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(even of :not([hidden])) {
@@ -9866,7 +9894,7 @@ html body main.partner-reference-page :is(#public-reference-catalog .reference-w
   --reference-surface-rule:#7c94a9;
   color:var(--reference-surface-ink);
   border-color:var(--reference-surface-rule);
-  background:linear-gradient(145deg,#13263b 16%,#203a55 100%) #192e47;
+  background:var(--bn-chapter-reference-navy) #192e47;
 }
 html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li :is(.reference-card-title,.reference-card-summary,summary) {
   color:var(--reference-surface-ink);
@@ -9919,7 +9947,8 @@ html body main .service-photo-sources a[data-banhalmi-link-arrow]{
 html body main .service-photo-sources a[data-banhalmi-link-arrow] svg{flex:0 0 auto;}
 /* Photography services: problem, approach, five peer decisions, gallery. */
 html body main .service-approach[data-surface="soft"] {
-  background:#f1f3f5;
+  background-color:#f1f3f5;
+  background-image:var(--bn-chapter-soft);
   color:#15283e;
   padding-block:clamp(27px,4.2vw,58px);
 }
@@ -9939,7 +9968,8 @@ html body main .service-approach[data-surface="soft"] p {
   html body main .service-approach[data-surface="soft"]{background:Canvas;color:CanvasText;}
 }
 html body main .service-decisions[data-surface="white"] {
-  background:#fff;
+  background-color:#fff;
+  background-image:var(--bn-chapter-white);
   padding-block:clamp(17px,2.4vw,36px);
 }
 main .service-decision {

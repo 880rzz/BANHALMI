@@ -107,7 +107,7 @@ test('sparse upper strokes fade on the photographed home and portrait surfaces',
   }
   const approach=page.locator('[data-service-approach][data-surface="soft"]');
   await expect(approach).toHaveCSS('background-color','rgb(241, 243, 245)');
-  await expect(approach).toHaveCSS('background-image','none');
+  await expect(approach).toHaveCSS('background-image',/^linear-gradient\(.*90%\), linear-gradient\(135deg,/);
   await expect(page.locator('[data-service-decisions]')).toHaveCSS('background-color','rgb(255, 255, 255)');
   for(const name of ['blue-index','blue-fold','paper-fold','navy-rail-fade','paper-rail-fade']){
     const asset=await page.evaluate(async(name)=>{

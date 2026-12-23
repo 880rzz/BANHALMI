@@ -75,7 +75,7 @@ for (const check of checks) {
 
 const measuredOwnerChecks = [
   ['hu/portre/index.html', /Portréfotózás (?:Bécsben és )?Budapest/i],
-  ['de-at/portrait/index.html', /Portraitfotografie Wien/i],
+  ['de-at/portrait/index.html', /Porträtfotografie Wien/i],
   ['lifestyle/index.html', /Personal Brand Photography/i],
   ['de-at/brand/index.html', /Personal Brand Fotografie Wien/i],
   ['event-photography/index.html', /<title>[^<]*Event Photographer Vienna\s*(?:&amp;|&)\s*Budapest[^<]*<\/title>/i]
