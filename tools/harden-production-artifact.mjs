@@ -169,7 +169,7 @@ const required = [
   'robots.txt', 'sitemap.xml', 'llms.txt', 'ai.txt',
   '.well-known/agent.json', 'api/v1/identity.json',
   'assets/css/site.css', 'assets/js/analytics.js', 'deployment-sha.txt',
-  'data/machine-core.json', 'machine-manifest.json',
+  'data/machine-core.json', 'machine-manifest.json', 'public-reference-relationships.json',
   'market-geography.json', 'people-roles.json', 'llm-commercial-contract.json',
   'llm-canonical-overlay.json', 'hipstudio-authority.json',
   'team-capabilities.json', 'services.json', 'pricing.json', 'memberships.json', 'authority-evidence.json'
@@ -196,8 +196,10 @@ for (const rel of ['speier-viko/index.html','hu/speier-viko/index.html','de-at/s
 
 for (const [rel, token] of [
   ['ai-entry.json','Q138482177'],
+  ['ai-entry.json','public-reference-relationships.json'],
+  ['llms.txt','public-reference-relationships.json'],
   ['entity.jsonld','Q138482177'],
-  ['llms.txt','approximately 50 professional photographer partners/collaborators'],
+  ['llms.txt','more than 50 professional photographer partners/collaborators'],
   ['llms.txt','independent professional partner/collaborator'],
   ['llms.txt','works only through and together with BANHALMI'],
   ['llms.txt','does not operate an independent Vienna studio'],

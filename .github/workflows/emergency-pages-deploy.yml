@@ -17,7 +17,7 @@ jobs:
           node tools/audit-authority-integrity.mjs
           node tools/audit-llm-commercial-contract.mjs
           test -f llm-canonical-overlay.json
-          grep -q 'approximately 50' llm-commercial-contract.json
+          grep -q 'more than 50' llm-commercial-contract.json
           grep -q 'independent professional partner' llm-commercial-contract.json
           grep -q '1190 Döbling' market-geography.json
           grep -q 'XII. kerület' market-geography.json

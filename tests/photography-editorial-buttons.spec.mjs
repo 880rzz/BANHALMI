@@ -62,12 +62,16 @@ for(const [home,event] of locales)for(const viewport of [{width:390,height:844},
     const flickr=hero.locator('[data-event-album-action] a.btn-primary');
     await expect(flickr).toHaveAttribute('href','https://www.flickr.com/photos/vipach/albums');
     await checkAction(page,flickr,theming.dark);
-    const play=hero.locator('[data-event-showreel-play]');
-    await expect(play).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
-    await expect(play).toHaveCSS('border-top-width','0px');
-    await expect(page.locator('#event-showreel-dialog')).toBeHidden();
-    const inline=hero.locator('a[href^="https://www.youtube.com/"]');
-    await expect(inline).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+    // The authorized native showreel replaced the old YouTube modal.
+    const video=hero.locator('#event-film video[data-event-native-player]');
+    await expect(video).toHaveCount(1);
+    await expect(video).toBeVisible();
+    await expect(video).toHaveJSProperty('controls',true);
+    await expect(video).toHaveAttribute('playsinline','');
+    await expect(video).toHaveAttribute('preload','none');
+    await expect(video).toHaveAttribute('poster','/assets/img/video/banhalmi-event-showreel-poster.webp');
+    await expect(video.locator('source')).toHaveAttribute('src','/assets/video/banhalmi-event-showreel.mp4');
+    await expect(page.locator('#event-showreel-dialog, iframe[src*="youtube"], [data-event-showreel-play]')).toHaveCount(0);
 
     await page.goto(home,{waitUntil:'domcontentloaded'});
     const engagement=page.locator('.hero-copy-only .home-photography-paths');
@@ -126,7 +130,23 @@ for(const [kind,...routes] of serviceMediaRoutes)for(const route of routes)for(c
     await page.setViewportSize({width,height});
     await page.goto(route,{waitUntil:'domcontentloaded'});
     const hero=page.locator(`[data-service-first-fold="${kind}"]`);
-    const photo=hero.locator(kind==='event'?'.youtube-poster > img':'.service-hero-image img');
+    const photo=hero.locator(kind==='event'?'#event-film video[data-event-native-player]':'.service-hero-image img');
+    if(kind==='event'){
+      const geometry=await photo.evaluate(async video=>{
+        const poster=new Image();poster.src=video.poster;await poster.decode();
+        const media=video.getBoundingClientRect(), container=video.closest('#event-film').getBoundingClientRect();
+        return {natural:[poster.naturalWidth,poster.naturalHeight],shown:[media.width,media.height],
+         rail:[media.left-container.left,container.right-media.right],radius:parseFloat(getComputedStyle(video).borderRadius),
+         controls:video.controls,poster:video.getAttribute('poster'),view:innerWidth,scroll:document.documentElement.scrollWidth};
+      });
+      expect(geometry.natural).toEqual([1280,720]);
+      expect(geometry.shown.every(n=>n>0)).toBe(true);
+      expect(Math.abs(geometry.shown[0]/geometry.shown[1]-16/9)).toBeLessThan(.015);
+      expect(geometry.rail.every(n=>Math.abs(n)<1)).toBe(true);
+      expect(geometry).toMatchObject({controls:true,poster:'/assets/img/video/banhalmi-event-showreel-poster.webp',view:width,scroll:width});
+      expect(geometry.radius).toBeGreaterThanOrEqual(10);
+      expect(geometry.radius).toBeLessThanOrEqual(18);
+    }else{
     const geometry=await photo.evaluate(async img=>{
       await img.decode();
       const f=img.closest('figure'), box=f.getBoundingClientRect(), media=img.getBoundingClientRect();
@@ -144,13 +164,8 @@ for(const [kind,...routes] of serviceMediaRoutes)for(const route of routes)for(c
     expect(geometry.radius).toBeGreaterThanOrEqual(12);
     expect(geometry.radius).toBeLessThanOrEqual(18);
     expect(geometry.frame).toContain('rgba(201, 176, 112, 0.54)');
-    if(kind==='event'){
-      expect(geometry.natural).toEqual([1280,720]);
-      expect(Math.abs(geometry.shown[0]/geometry.shown[1]-16/9)).toBeLessThan(.015);
-      expect(geometry).toMatchObject({crop:'cover',filler:'rgb(18, 36, 60)'});
-    }else{
-      expect(Math.abs(geometry.shown[0]/geometry.shown[1]-geometry.natural[0]/geometry.natural[1])).toBeLessThan(.015);
-      expect(geometry).toMatchObject({crop:'contain',filler:'rgba(0, 0, 0, 0)'});
+    expect(Math.abs(geometry.shown[0]/geometry.shown[1]-geometry.natural[0]/geometry.natural[1])).toBeLessThan(.015);
+    expect(geometry).toMatchObject({crop:'contain',filler:'rgba(0, 0, 0, 0)'});
     }
     const layer=await hero.evaluate(el=>{
       const under=getComputedStyle(el), ink=getComputedStyle(el,'::before');
@@ -163,9 +178,9 @@ for(const [kind,...routes] of serviceMediaRoutes)for(const route of routes)for(c
     expect(layer.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
     const approach=page.locator('[data-service-approach][data-surface="soft"]');
     await expect(approach).toHaveCSS('background-color','rgb(241, 243, 245)');
-    await expect(approach).toHaveCSS('background-image','none');
+    await expect(approach).toHaveCSS('background-image',/^linear-gradient\(.*90%\), linear-gradient\(135deg,/);
     await expect(approach.locator('h2')).toHaveCSS('color','rgb(21, 40, 62)');
-    if(kind==='event')await expect(page.locator('#event-showreel-dialog')).toBeHidden();
+    if(kind==='event')await expect(page.locator('#event-showreel-dialog, iframe[src*="youtube"]')).toHaveCount(0);
   });
 }
 

@@ -62,8 +62,14 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
       // Light sections keep the text rail clear; the navy hero's optional art is
       // non-interactive and fades out before the next section instead of hard clipping.
       expect(surfaces.main.images).toBe('none');
-      expect(surfaces.approach).toMatchObject({images:'none',ink:'none',base:'rgb(241, 243, 245)'});
-      expect(surfaces.decisions).toMatchObject({images:'none',ink:'none',base:'rgb(255, 255, 255)'});
+      expect(surfaces.approach).toMatchObject({ink:'none',base:'rgb(241, 243, 245)'});
+      expect(surfaces.decisions).toMatchObject({ink:'none',base:'rgb(255, 255, 255)'});
+      for(const paper of [surfaces.approach,surfaces.decisions]){
+        expect(paper.images).toMatch(/^linear-gradient\(.*(?:84|90)%\), linear-gradient\(135deg,/);
+        expect(paper.images).toContain('linear-gradient(135deg,');
+        expect(paper.images).not.toMatch(/url\(|repeating-linear-gradient/);
+      }
+      expect(surfaces.approach.images).not.toBe(surfaces.decisions.images);
       expect(surfaces.edge).toBeGreaterThan(0);
       expect(surfaces.hero).toMatchObject({base:'rgb(16, 32, 55)',inset:'0px',pointer:'none'});
       expect(surfaces.hero.images).toMatch(/^linear-gradient/);
@@ -370,3 +376,27 @@ test('shared paper and navy diagonal assets leave the final rows transparent',as
     await el.evaluate(e=>e.remove());await fixture.dispose();
   }
 });
+
+/* Homes share one responsive rail. Its card count and order do not change. */
+for(const [home,,services] of editions)for(const width of [320,375,390,768,1024,1180,1280,1440,1920]){
+  test(`home services use one responsive card rail: ${home} @ ${width}`,async({page})=>{
+    await page.setViewportSize({width,height:900});
+    await page.goto(home,{waitUntil:'domcontentloaded'});
+    const region=page.locator('main[data-homepage-redesign] > #services');
+    const cards=region.locator('.cards > a.card');
+    await expect(cards).toHaveCount(3);
+    const result=await region.evaluate(el=>{
+      const list=el.querySelector('.cards');
+      const boxes=[...list.children].map(card=>{
+        const {x,y,width}=card.getBoundingClientRect();
+        return {x,y,width,href:card.getAttribute('href')};
+      });
+      const heading=el.querySelector('h2').getBoundingClientRect();
+      return {boxes,headingX:heading.x,overflow:document.documentElement.scrollWidth-innerWidth};
+    });
+    expect(result.boxes.map(card=>card.href)).toEqual(services);
+    expect(new Set(result.boxes.map(card=>Math.round(card.x))).size).toBe(width>=1180?3:width>=769?2:1);
+    expect(Math.abs(result.headingX-result.boxes[0].x)).toBeLessThanOrEqual(1);
+    expect(result.overflow).toBeLessThanOrEqual(1);
+  });
+}

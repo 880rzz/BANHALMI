@@ -147,8 +147,8 @@
       "dateCreated": "2026-04-17",
       "item": {
         "@type": "Article",
-        "@id": "https://quotulatiousness.ca/blog/2026/04/17/hungary-in-the-news/",
-        "url": "https://quotulatiousness.ca/blog/2026/04/17/hungary-in-the-news/",
+        "@id": "https://quotulatiousness.ca/blog/hungary-in-the-news/",
+        "url": "https://quotulatiousness.ca/blog/hungary-in-the-news/",
         "headline": "Hungary in the news",
         "publisher": {"@type": "Organization", "name": "Quotulatiousness"},
         "inLanguage": "en",

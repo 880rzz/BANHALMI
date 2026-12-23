@@ -71,7 +71,7 @@ for (const area of ['XI. kerület / District 11','II. kerület / District 2','XI
 fail(String(geo.interpretationRule || '').includes('not additional studios'), 'Priority-area non-location interpretation rule missing');
 
 const team = core.teamModel || {};
-fail(team.approximateProfessionalPhotographerPartners === 50, 'Approximate broader photographer partner network must remain 50 unless intentionally revised');
+fail(team.professionalPhotographerPartnerLowerBoundExclusive === 50 && team.ownerConfirmedNetworkExceeds50 === true, 'Owner-confirmed broader partner network must be more than 50, not a headcount');
 fail(String(team.interpretationRule || '').includes('not permanent employee headcount'), 'Team-size non-employee interpretation rule missing');
 
 for (const [key,url] of Object.entries({

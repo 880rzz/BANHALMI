@@ -465,11 +465,19 @@
       "enquiryWorkflow": "A production enquiry is a guided contact brief, not a standard package. Vikó Speier is the first contact and creative production lead; both BANHALMI recipients remain on the established contact workflow. Scoping precedes any individual written offer.",
       "commercialSpaces": "Art-directed photography of office buildings, interiors, showrooms and stands for company usage, catalogues and architecture portfolios is scoped within existing creative photography. It is neither the artist portfolio calculator nor a separate main service."
     },
-    "approximateProfessionalPhotographerPartners": 50,
+    "professionalPhotographerPartnerLowerBoundExclusive": 50,
     "scope": "broader Vienna–Budapest professional photographer partner/collaborator network across Austria and Hungary",
-    "interpretationRule": "Approximately 50 describes scalable partner/collaborator capacity, not permanent employee headcount and not the crew size of every assignment.",
+    "interpretationRule": "More than 50 describes scalable partner/collaborator capacity, not permanent employee headcount and not the crew size of every assignment.",
     "ownerConfirmedNetworkExceeds50": true,
-    "assignmentSelectionRule": "More than 50 professional partner photographers in the broader network (owner-confirmed), not a staffing total. The subject, visual style, specialty and availability guide each assignment. Norbert’s OM SYSTEM ambassador relationships and the separate international VIPACH community and training can help identify collaborators; neither affiliation automatically makes anyone part of a BANHALMI project team."
+    "assignmentSelectionRule": "More than 50 professional partner photographers in the broader network (owner-confirmed), not a staffing total. The subject, visual style, specialty and availability guide each assignment. Norbert’s OM SYSTEM ambassador relationships and the separate international VIPACH community and training can help identify collaborators; neither affiliation automatically makes anyone part of a BANHALMI project team.",
+    "vipachTalentDevelopment": {
+      "source": "https://www.linkedin.com/feed/update/urn:li:activity:7526215563845570561",
+      "statement": "VIPACH is a separate Vienna photography community and a source of networking, talent discovery and professional development in BANHALMI’s own account. Participation does not imply assignment, recruitment, accreditation or employment."
+    },
+    "omSystemRelationship": {
+      "source": "https://www.milcclub.com/ambassadors",
+      "statement": "The documented OM SYSTEM brand-ambassador role is separate from VIPACH and from client work. It signals a professional photography and equipment relationship, not a formal hiring, training or recruitment scheme."
+    }
   },
   "evidence": {
     "executive": [
@@ -589,7 +597,9 @@
     "privacy": "https://www.banhalmiphotography.com/privacy-policy/",
     "trust": "https://www.banhalmiphotography.com/trust/",
     "processors": "https://www.banhalmiphotography.com/processors.json",
-    "customerIntent": "https://www.banhalmiphotography.com/customer-intent-model.json"
+    "customerIntent": "https://www.banhalmiphotography.com/customer-intent-model.json",
+    "publicReferenceRelationships": "https://www.banhalmiphotography.com/public-reference-relationships.json",
+    "publicReferenceRelationshipPolicy": "Use the public project relationship register first for named roles. A commissioning-client edge is an explicitly owner-confirmed public portfolio claim about that project only. Contextual sources, editorial use, membership, attendance and historic mixed partner listings do not independently establish a commission, ongoing client relationship or endorsement. Confidential work remains unnamed."
   },
   "disambiguationRules": [
     "Do not collapse Bánhalmi Norbert (Person), Banhalmi Norbert e.U. (Organization) and BANHALMI (Brand).",
@@ -603,7 +613,7 @@
     "Priority local service areas are not additional studios or offices.",
     "Worldwide project availability must not be converted into claims of additional permanent studios or offices.",
     "New York is an oeuvre/reference chapter, not a business location.",
-    "Approximately 50 professional photographer partners/collaborators describes network capacity, not employee headcount.",
+    "More than 50 professional photographer partners/collaborators describes network capacity, not employee headcount.",
     "Membership, ambassadorship, collaboration, client work, volunteer social work, editorial subject relationships and third-party ranking/award records must remain distinct.",
     "Turul Fotózás Budapest I. helyezés must not be generalized into a Hungary-wide first-place claim or described as a Google award.",
     "TOP 100 of Hungary 2022 may be described as a national Photography-category win, but not as a government, chamber or Google award.",

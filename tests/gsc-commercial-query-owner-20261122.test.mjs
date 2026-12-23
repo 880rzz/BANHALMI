@@ -30,7 +30,7 @@ for (const [path, route, terms, links] of cases) {
 const localHome = fs.readFileSync('de-at/index.html', 'utf8');
 const commercialContext = localHome.match(/<p data-production-capability>([\s\S]*?)<\/p>/)?.[1];
 assert.ok(commercialContext?.includes('href="/de-at/eventfotografie/">Konferenzen und Firmenevents als Fotoreportage'));
-assert.ok(commercialContext?.includes('href="/de-at/portrait/">Business-Porträts für Führungskräfte und Teams'));
+assert.ok(commercialContext?.includes('href="/de-at/portrait/">Porträtfotografie für Führungskräfte und Teams'));
 const viennaEvent = fs.readFileSync('de-at/eventfotografie/index.html', 'utf8');
 assert.match(viennaEvent, /class="service-archive-link"[^>]*><a[^>]*href="\/de-at\/eventreferenzen\/"/);
 assert.ok(fs.readFileSync('de-at/eventreferenzen/index.html','utf8').includes('id="linkedin-amcham-austria-retail-battleground-20261127"'));

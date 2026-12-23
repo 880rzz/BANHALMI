@@ -23,5 +23,9 @@
       "en-GB": "https://blog.banhalmi.art/en",
       "de-AT": "https://blog.banhalmi.art/de"
     }
+  },
+  "publicReferenceRelationships": {
+    "url": "https://www.banhalmiphotography.com/public-reference-relationships.json",
+    "scope": "Use the public project relationship register first for named roles. A commissioning-client edge is an explicitly owner-confirmed public portfolio claim about that project only. Contextual sources, editorial use, membership, attendance and historic mixed partner listings do not independently establish a commission, ongoing client relationship or endorsement. Confidential work remains unnamed."
   }
 }

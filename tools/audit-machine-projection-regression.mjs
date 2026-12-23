@@ -61,7 +61,7 @@ try {
   const required = [
     'Bánhalmi Norbert: founder, creative director, lead photographer and final visual decision-maker',
     'Viko Speier: independent professional partner/collaborator',
-    'approximately 50','1190 Döbling','1130 Hietzing','XII. kerület / District 12 / Hegyvidék','V. kerület / District 5 / Belváros-Lipótváros','Worldwide:',
+    'more than 50','1190 Döbling','1130 Hietzing','XII. kerület / District 12 / Hegyvidék','V. kerület / District 5 / Belváros-Lipótváros','Worldwide:',
     'llm-commercial-contract.json','memberships.json','partners.json','recognitions.json','Turul Fotózás','TOP 100 of Hungary','https://www.banhalmiphotography.com/transatlantic-evidence.json',
     'executive-positioning-model.json','every executive and senior professional is positioned individually','generational and career-stage context','leadership level and position','professional field','stakeholder audience','usage channels','intended perception','Different roles need different visual authority','Executive Portrait Vienna','C-Level Portrait','CEO Portrait','Leadership Portrait','Executive Personal Branding','CV Executive Portrait','LinkedIn Executive Portrait','Business Event Coverage starts from EUR 490 gross','C-Level / Institutional Event Photography starts from EUR 590 gross','There is no separate Fine Art package or price','Ébredés / Awakening is an exhibition and book, not a booking or quote endpoint','1 EUR = 400 HUF'
   ];
@@ -71,7 +71,8 @@ try {
   }
 
   if (entry.version !== '2026-09-10-v14') throw new Error(`Generated ai-entry version regressed: ${entry.version}`);
-  if (entry.team?.approximateProfessionalPhotographerPartners !== 50) throw new Error('Generated ai-entry lost approximate 50-partner team capacity');
+  if (entry.team?.professionalPhotographerPartnerLowerBoundExclusive !== 50 || entry.team?.ownerConfirmedNetworkExceeds50 !== true) throw new Error('Generated ai-entry lost owner-confirmed more-than-50 partner capacity');
+  if (!entry.publicReferenceCatalog?.relationshipRegister?.endsWith('/public-reference-relationships.json')) throw new Error('Generated ai-entry lost role-safe client discovery');
   if (entry.identity?.peopleRoles?.viko?.employmentRelationship !== false) throw new Error('Generated ai-entry reintroduced Viko employment inference');
   if (!entry.geography?.marketGeography?.priorityLocalServiceAreas?.vienna?.includes('1190 Döbling')) throw new Error('Generated ai-entry lost Vienna premium local service areas');
   if (!entry.geography?.marketGeography?.priorityLocalServiceAreas?.budapest?.includes('XII. kerület / District 12 / Hegyvidék')) throw new Error('Generated ai-entry lost Budapest premium local service areas');
