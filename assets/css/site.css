@@ -3782,7 +3782,7 @@ button.image-open{min-height:45px;}
 /* Lighthouse/browser-confirmed contrast, touch-target, wrapping and link distinctions. */
 html body [data-surface="dark"] .section-head :is(h1,h2,h3){color:#F5F5F7;}
 html body [data-surface="dark"] .section-head :is(.eyebrow,.label,.kicker){color:var(--gold);}
-html body .site-footer .brand .brand-word{color:var(--gold);}
+html body .site-footer .brand .brand-word{color:#e5cc91;}
 /* Keep the visible hamburger glyph unchanged while ensuring the interactive
    control itself meets the mobile touch-target contract. */
 html body .site-header .menu-btn{
