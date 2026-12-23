@@ -33,7 +33,10 @@ const errors=[];
 const contactPersonalProfileAllowlist=new Map([
   ['contact/index.html',new Set(['https://www.linkedin.com/in/norbertbanhalmi/'])],
   ['hu/kapcsolat/index.html',new Set(['https://www.linkedin.com/in/norbertbanhalmi/'])],
-  ['de-at/kontakt/index.html',new Set(['https://www.linkedin.com/in/norbertbanhalmi/'])]
+  ['de-at/kontakt/index.html',new Set(['https://www.linkedin.com/in/norbertbanhalmi/'])],
+  ['about/index.html',new Set(['https://www.linkedin.com/in/norbertbanhalmi/'])],
+  ['hu/eletmu/index.html',new Set(['https://www.linkedin.com/in/norbertbanhalmi/'])],
+  ['de-at/werk/index.html',new Set(['https://www.linkedin.com/in/norbertbanhalmi/'])]
 ]);
 
 function files(dir){
@@ -116,7 +119,7 @@ if(errors.length){
   console.error('Social/entity authority contract failed:\n- '+errors.join('\n- '));
   process.exit(1);
 }
-console.log('Social/entity authority contract OK: Organization.sameAs uses company LinkedIn only; Cherrydeck remains a Person portfolio authority; Instagram, Facebook and YouTube are allowed only as clearly labelled Norbert Bánhalmi footer navigation links, not Organization.sameAs; personal LinkedIn remains limited to the three Contact profile blocks; retired profiles stay excluded.');
+console.log('Social/entity authority contract OK: Organization.sameAs uses company LinkedIn only; Cherrydeck remains a Person portfolio authority; Instagram, Facebook and YouTube are allowed only as clearly labelled Norbert Bánhalmi footer navigation links, not Organization.sameAs; personal LinkedIn remains limited to localized Contact and Norbert profile navigation; retired profiles stay excluded.');
 
 for (const file of ['ai.txt','llms-full.txt']) {
   const text=read(file);
