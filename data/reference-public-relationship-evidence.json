@@ -84,6 +84,22 @@
         "Bence Borszéki",
         "Borszéki Bence"
       ]
+    },
+    "fab-lstyle": {
+      "type": "organization",
+      "name": "FAB L’Style Magazine"
+    },
+    "e15-gallery": {
+      "type": "place",
+      "name": "E15 Gallery"
+    },
+    "forbes-srbija": {
+      "type": "publication",
+      "name": "Forbes Srbija"
+    },
+    "nemanja-lazendic": {
+      "type": "person",
+      "name": "Nemanja Lazendić"
     }
   },
   "cards": [
@@ -325,6 +341,156 @@
             {
               "url": "https://www.linkedin.com/posts/signature-40_meet-the-next-successful-awardee-of-the-signature40-activity-7258779461238571009-urZj",
               "scope": "secondary-reuse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "flickr-public-72177720337623409",
+      "relations": [
+        {
+          "entityId": "amcham-austria",
+          "role": "event-organizer",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/as-the-year-draws-to-a-close-we-are-delighted-ugcPost-7540727543457378304-d3aP/",
+              "scope": "organizer-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "amcham-austria",
+          "role": "publisher",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/as-the-year-draws-to-a-close-we-are-delighted-ugcPost-7540727543457378304-d3aP/",
+              "scope": "organizer-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "norbert-banhalmi",
+          "role": "credited-photographer",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/as-the-year-draws-to-a-close-we-are-delighted-ugcPost-7540727543457378304-d3aP/",
+              "scope": "organizer-publication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "reference-entry-5c23999b3e712bea6901",
+      "relations": [
+        {
+          "entityId": "amcham-austria",
+          "role": "event-organizer",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/retail-battlegroundblack-friday-discount-ugcPost-7533255901676486656-7tHA/",
+              "scope": "organizer-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "amcham-austria",
+          "role": "publisher",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/retail-battlegroundblack-friday-discount-ugcPost-7533255901676486656-7tHA/",
+              "scope": "organizer-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "norbert-banhalmi",
+          "role": "credited-photographer",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/retail-battlegroundblack-friday-discount-ugcPost-7533255901676486656-7tHA/",
+              "scope": "organizer-publication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "reference-entry-b4352411ba8c91223040",
+      "relations": [
+        {
+          "entityId": "fab-lstyle",
+          "role": "event-organizer",
+          "evidence": [
+            {
+              "url": "https://fablstyle.com/fab-indigo-denim-vienna-launch-circular-fashion/",
+              "scope": "organizer-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "fab-lstyle",
+          "role": "publisher",
+          "evidence": [
+            {
+              "url": "https://fablstyle.com/fab-indigo-denim-vienna-launch-circular-fashion/",
+              "scope": "organizer-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "e15-gallery",
+          "role": "venue",
+          "evidence": [
+            {
+              "url": "https://fablstyle.com/fab-indigo-denim-vienna-launch-circular-fashion/",
+              "scope": "organizer-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "norbert-banhalmi",
+          "role": "credited-photographer",
+          "evidence": [
+            {
+              "url": "https://fablstyle.com/fab-indigo-denim-vienna-launch-circular-fashion/",
+              "scope": "organizer-publication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "nemanja-lazendic-references",
+      "relations": [
+        {
+          "entityId": "forbes-srbija",
+          "role": "publisher",
+          "evidence": [
+            {
+              "url": "https://forbes.n1info.rs/novac/izbori-su-promenili-srbiju-hoce-li-promeniti-i-njenu-ekonomsku-buducnost/",
+              "scope": "independent-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "nemanja-lazendic",
+          "role": "photographed-subject",
+          "evidence": [
+            {
+              "url": "https://forbes.n1info.rs/novac/izbori-su-promenili-srbiju-hoce-li-promeniti-i-njenu-ekonomsku-buducnost/",
+              "scope": "independent-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "banhalmi-photography",
+          "role": "credited-photographer",
+          "evidence": [
+            {
+              "url": "https://forbes.n1info.rs/novac/izbori-su-promenili-srbiju-hoce-li-promeniti-i-njenu-ekonomsku-buducnost/",
+              "scope": "independent-publication"
             }
           ]
         }

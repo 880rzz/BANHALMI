@@ -29,3 +29,12 @@ test('Source links appear once and image provenance, dated evidence and old targ
  assert.doesNotMatch(r,/Read more|Repeated citation|data-repeat-reference/);
  assert.equal([...r.matchAll(/rel="license"/g)].length,2);
 });
+
+test('removes only the heading of a fully deduplicated source group',()=>{
+ const a='https://en.wikipedia.org/wiki/P%C3%A9ter_Magyar';
+ const b='https://example.com/publication';
+ const r=uniqueReferenceLinks(`<article><div class="event-reference-sources"><a data-reference-primary href="${a}">Wikipedia</a></div><h4>Already listed</h4><ul><li><a href="${a}">Repeated</a></li></ul><h4>Additional source</h4><ul><li><a href="${b}">Publisher</a></li></ul></article>`);
+ assert.doesNotMatch(r,/Already listed|Repeated/);
+ assert.match(r,/Additional source/);
+ assert.equal((r.match(/<a\b/g)||[]).length,2);
+});

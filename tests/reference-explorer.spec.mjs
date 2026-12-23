@@ -56,7 +56,9 @@ for (const [route, service] of pages) {
       await expect(azahriah).toHaveAttribute('data-reference-card','wiki');
       await expect(catalog.locator('#project-euforia #wikipedia-azahriah')).toHaveCount(0);
       await expect(azahriah.locator('img[src*="wiki-original-azahriah"]')).toHaveCount(1);
-      await expect(year(2026).locator('#wikipedia-gauder time')).toHaveAttribute('datetime','2026-12-08');
+      // The photograph date and later documented publication date are separate facts.
+      await expect(year(2026).locator('#wikipedia-gauder time[datetime="2026-05-11"]')).toBeVisible();
+      await expect(year(2026).locator('#wikipedia-gauder time[datetime="2026-12-08"]')).toBeVisible();
       const portrait=year(2026).locator('#wikipedia-magyar');
       await year(2026).locator('#project-euforia .project-appearances > summary').click();
       await expect(portrait.locator('[data-reference-slot="sources"] a[href*="facebook.com/peter.magyar.102/posts/"]')).toBeVisible();
@@ -64,7 +66,7 @@ for (const [route, service] of pages) {
       const related=portrait.locator('.portrait-source-guide');
       await expect(related).toBeVisible();
       await expect(related.locator('details')).toHaveCount(0);
-      expect(await related.locator('a[href*="wikipedia.org"]').count()).toBeGreaterThanOrEqual(5);
+      expect(await portrait.locator('a[href*="wikipedia.org"]').count()).toBeGreaterThanOrEqual(5);
       const aligned = await related.evaluate(el => [...el.querySelectorAll('h4')].every(h => {
         let list=h.nextElementSibling;
         if(!list?.matches('ul'))return false;
@@ -365,7 +367,8 @@ for (const [route, service] of pages) {
       links:[...row.querySelectorAll('a[href]:not([rel~="license"]):not([data-reference-play-preview])')].map(a=>a.href)
     })));
     const chronology=await catalog.evaluate(el=>[...el.querySelectorAll('details[name="reference-year"]')].reduce((n,year)=>n+Number(year.querySelector('summary .public-reference-count').textContent),0));
-    expect(chronology).toBeGreaterThanOrEqual(281);
+    // Current owner-reviewed chronology excludes the retired unrelated profile.
+    expect(chronology).toBeGreaterThanOrEqual(280);
     expect(projects.length).toBe(chronology);
     const duplicates=projects.flatMap(p=>{
       const seen=new Set(), dup=[];
@@ -440,7 +443,9 @@ for (const [route, service] of pages) {
     for(const card of cards)assertCard(card);
     expect(cards.filter(c=>c.order.includes('media')).length).toBeGreaterThan(200);
     const linkOnly=cards.filter(c=>!c.appearance&&!c.order.includes('media'));
-    expect(linkOnly.map(c=>c.id).sort()).toEqual(['reference-entry-e414ce7f314896a3c5b7','reference-entry-f93e4b8800f85c1580c4']);
+    expect(linkOnly.map(c=>c.id).sort()).toEqual(['reference-entry-e414ce7f314896a3c5b7']);
+    // The second former link-only project now has a verified publication-spread image.
+    await expect(catalog.locator('#reference-entry-f93e4b8800f85c1580c4 [data-reference-source-capture="publication-spread"] img')).toHaveCount(1);
     expect(linkOnly.every(c=>c.images===0&&c.order.includes('sources'))).toBe(true);
     await expect(catalog.locator('.reference-work-list > li > article > [data-reference-slot="media"] img[src*="owner-selected-"]')).toHaveCount(12);
     const lackner=catalog.locator('#reference-entry-dbc31cd8ce85b38c8421');
@@ -457,11 +462,13 @@ for (const [route, service] of pages) {
       const bg=l(light?[240,243,246]:[32,58,85]);
       const ink=[title,...(link?[getComputedStyle(link).color]:[])].map(c=>l(channels(c))).map(x=>(Math.max(x,bg)+.05)/(Math.min(x,bg)+.05));
       const divider=getComputedStyle(el.querySelector('[data-reference-slot="sources"]')).borderTopWidth;
-      return {light,ratio:Math.min(...ink),divider};
+      return {light,ratio:Math.min(...ink),divider,paint:css.backgroundImage};
     }));
     const assertSurfaces=async rows=>{
       const result=await colors(rows);
       expect(result.length).toBeGreaterThan(2);
+      expect(new Set(result.slice(0,4).map(row=>row.paint)).size).toBe(Math.min(4,result.length));
+      expect(result.every(row=>row.paint.includes('radial-gradient')&&row.paint.includes('linear-gradient(135deg'))).toBe(true);
       result.forEach(({light,ratio,divider},i)=>{
         expect(light).toBe(i%2===0);
         expect(ratio).toBeGreaterThanOrEqual(4.5);

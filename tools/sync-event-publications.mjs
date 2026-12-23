@@ -57,7 +57,7 @@ for(let i=0;i<sitePages.length;i++){
  // the five service topics. Do not regenerate the pre-hero project navigation.
  const markerStart='<!-- EVENT-PAGE-INDEX:START -->', markerEnd='<!-- EVENT-PAGE-INDEX:END -->';
  if(html.includes(markerStart))html=html.slice(0,html.indexOf(markerStart))+html.slice(html.indexOf(markerEnd)+markerEnd.length);
- const archiveLink = '<p class="service-archive-link" id="event-references"><a class="editorial-inline-link" href="'+referencePages[i]+'">';
+ const archiveLink = '<p class="service-archive-link" id="event-references"><a class="btn btn-ghost" href="'+referencePages[i]+'">';
  if(!html.includes(archiveLink) || html.includes('href="'+referencePages[i]+'#event-references"'))throw Error('Missing single full event reference archive link: '+path);
  if(html.includes('<!-- EVENT-PUBLICATION-TIMELINE:START -->') || html.includes('data-event-disclosure="references"'))throw Error('Service page contains the migrated reference list: '+path);
  reference=between(reference,'EVENT-PUBLICATION-TIMELINE',section);

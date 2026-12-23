@@ -3212,7 +3212,7 @@ html body #bn-mega-menu{
     z-index:-1;
     pointer-events:none;
     background:
-      linear-gradient(135deg,transparent 57.8%,rgba(223,206,171,.032) 58.2%,transparent 58.55%),
+      linear-gradient(135deg,transparent 57.8%,rgba(223,206,171,.033) 58.2%,transparent 58.55%),
       linear-gradient(135deg,transparent 70.5%,rgba(179,202,225,.036) 70.95%,rgba(179,202,225,.024) 71.8%,transparent 72.25%);
     --bn-menu-accent-fade:linear-gradient(to bottom,#000 0%,#000 26%,rgba(0,0,0,.8) 44%,rgba(0,0,0,.35) 62%,rgba(0,0,0,.07) 78%,transparent 88%,transparent 100%);
     -webkit-mask-image:var(--bn-menu-accent-fade);
@@ -4473,6 +4473,7 @@ html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-signatu
   html body main[data-homepage-redesign="stage76"]>.hero-visual-only{grid-column:1;grid-row:1;min-height:var(--homepage-hero-media-height);}
   html body main[data-homepage-redesign="stage76"]>.hero-copy-only{grid-column:2;grid-row:1;min-height:var(--desktop-hero-min);}
   html body main[data-homepage-redesign="stage76"]>section:not(.hero-visual-only):not(.hero-copy-only) .wrap:not(:has(> .service-process-grid,> .partner-grid,> .partner-grid-memberships,> .archive-cards,> .two-reading-grid,> .smart-quote-layout)){width:min(100%,1280px);max-width:1280px;margin-inline:auto;}
+  html body main[data-homepage-redesign="stage76"] > :is(#services,[data-homepage-archive-bridge]) > .wrap,
   html body main[data-homepage-redesign="stage76"]>section:not(.hero-visual-only):not(.hero-copy-only) .wrap:has(> .service-process-grid,> .partner-grid,> .partner-grid-memberships,> .archive-cards,> .two-reading-grid,> .smart-quote-layout){width:min(100%,var(--bn-home-grid-max,1600px));max-width:var(--bn-home-grid-max,1600px);margin-inline:auto;}
 }
 @media (min-width:2560px){
@@ -6201,21 +6202,23 @@ html body main .smart-quote-layout [data-event-details][hidden]{display:none;}
 html body main[data-homepage-redesign] .hero-copy-only h1,html body main[data-homepage-redesign] .section-head h2,html body main[data-homepage-redesign] .client-decision-bridge h2,html body main[data-homepage-redesign] .presence-thesis h2,html body main[data-homepage-redesign] .cta-band h2{max-width:24ch;text-wrap:balance;}
 html body main[data-homepage-redesign] .hero-copy-only h1{font-size:clamp(2rem,2.7vw,2.75rem);line-height:1.02;letter-spacing:-.04em;}
 html body main[data-homepage-redesign] .section-head h2,html body main[data-homepage-redesign] .client-decision-bridge h2,html body main[data-homepage-redesign] .presence-thesis h2{font-size:clamp(1.9rem,2.7vw,3rem);line-height:1.08;letter-spacing:-.035em;}
-html body main[data-homepage-redesign] .fp-decision-system .fp-decision-inner,html body main[data-homepage-redesign] #services>.wrap{width:min(1200px,100%);}
+html body main[data-homepage-redesign] .fp-decision-system .fp-decision-inner{width:min(1200px,100%);}
+@media (max-width:1179px){
+  html body main[data-homepage-redesign] #services>.wrap{width:min(1200px,100%);}
+}
 html body main[data-homepage-redesign] #services .card{min-height:250px;padding:clamp(24px,2.2vw,36px);}
-@media (min-width:1920px){html body main[data-homepage-redesign]>.fp-decision-system,html body main[data-homepage-redesign]>#services{padding-inline:clamp(40px,6vw,120px)}}
-/* One start rail for the successive homepage reading chapters. Wider
-   archive tiles keep their own grid; only the heading shares the text rail. */
+@media (min-width:1920px){html body main[data-homepage-redesign]>.fp-decision-system{padding-inline:clamp(40px,6vw,120px)}}
+/* Text stays on the prose rail; the paired service and archive rows use the same wide field. */
 @media (min-width:1180px){
   html body main[data-homepage-redesign="stage76"]>.hero-copy-only{padding-inline:0;}
   html body main[data-homepage-redesign="stage76"]>.hero-copy-only>.wrap,
-  html body main[data-homepage-redesign="stage76"]>:is(#services,#editorial-publication,#professional-continuity)>.wrap{
+  html body main[data-homepage-redesign="stage76"]>:is(#editorial-publication,#professional-continuity)>.wrap{
     inline-size:min(100%,var(--bn-content-max));
     max-inline-size:var(--bn-content-max);
     margin-inline:auto;
     padding-inline:var(--content-gutter);
   }
-  html body main[data-homepage-redesign="stage76"]>[data-homepage-archive-bridge]>.wrap>.section-head{
+  html body main[data-homepage-redesign="stage76"] > :is(#services,[data-homepage-archive-bridge]) > .wrap > .section-head{
     inline-size:min(100%,calc(var(--bn-content-max) - 2 * var(--content-gutter)));
     max-inline-size:min(100%,calc(var(--bn-content-max) - 2 * var(--content-gutter)));
     margin-inline:auto;
@@ -6223,7 +6226,7 @@ html body main[data-homepage-redesign] #services .card{min-height:250px;padding:
 }
 @media (max-width:1179px){html body main[data-homepage-redesign] .hero-copy-only h1{max-width:18ch}html body main[data-homepage-redesign] .section-head h2,html body main[data-homepage-redesign] .client-decision-bridge h2,html body main[data-homepage-redesign] .presence-thesis h2{max-width:20ch}}
 @media (min-width:2560px){
-  html body main[data-homepage-redesign="stage76"]>[data-homepage-archive-bridge]>.wrap{
+  html body main[data-homepage-redesign="stage76"] > :is(#services,[data-homepage-archive-bridge]) > .wrap{
     --bn-home-grid-max:var(--bn-content-max);
   }
 }
@@ -6303,7 +6306,7 @@ html body main[data-homepage-redesign] #services .cards{
   html body main[data-homepage-redesign] #services .cards{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media (min-width:1180px){
-  html body main[data-homepage-redesign] #services .cards{grid-template-columns:repeat(3,minmax(0,1fr));}
+  html body main[data-homepage-redesign="stage76"] > #services .cards{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--bn-panel-gap);}
 }
 html body main[data-homepage-redesign] #services .card{
   display:flex;flex-direction:column;align-items:flex-start;gap:0;
@@ -6323,6 +6326,22 @@ html body main[data-homepage-redesign] #services .card .more{
 @media (max-width:720px){
   html body main[data-homepage-redesign] #services .card{min-height:0}
   html body main[data-homepage-redesign] #services .card h3{min-height:0}
+}
+/* The three equal desktop cards share title, description, photo, and price rows,
+   including when longer localized prices wrap. The mobile flex layout stays intact. */
+@supports (grid-template-rows:subgrid){
+  @media (min-width:1180px){
+    html body main[data-homepage-redesign="stage76"] > #services .cards > .card{
+      display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0;
+      align-items:start;
+    }
+    html body main[data-homepage-redesign="stage76"] > #services .cards > .card > h3{grid-row:1;}
+    html body main[data-homepage-redesign="stage76"] > #services .cards > .card > p{grid-row:2;}
+    html body main[data-homepage-redesign="stage76"] > #services .cards > .card > picture{grid-row:3;}
+    html body main[data-homepage-redesign="stage76"] > #services .cards > .card > .home-service-price{grid-row:4;}
+    html body main[data-homepage-redesign="stage76"] > #services .cards > .card > .home-service-price + .home-service-price{grid-row:5;}
+    html body main[data-homepage-redesign="stage76"] > #services .cards > .card > .more{grid-row:6;margin-top:0;padding-block-end:0;}
+  }
 }
 
 html body main[data-homepage-redesign] > section.section-band{
@@ -6419,6 +6438,13 @@ html body main .service-pricing-section{
 .trustindex-evidence__label{margin:0;color:#1d1d1f;font-size:clamp(1rem,1.2vw,1.18rem);font-weight:600}
 .trustindex-evidence a{color:#424245;text-decoration:none;overflow-wrap:anywhere}
 .trustindex-evidence a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.review-source-snapshot{display:grid;gap:.45rem;min-inline-size:0}
+.review-source-snapshot :is(p,ul){margin:0}
+.review-source-snapshot ul{padding-inline-start:1.15em}
+.review-source-snapshot a,.reference-service-navigation a{text-decoration:underline;text-underline-offset:.16em}
+.reference-service-navigation{margin-block:1rem}
+.reference-service-navigation ul{display:flex;flex-wrap:wrap;column-gap:1.4rem;list-style:none;padding:0;margin:0}
+.reference-service-navigation a{display:inline-flex;align-items:center;min-block-size:44px}
 
 .brand-word{font-size:clamp(.68rem,.78vw,.82rem);letter-spacing:.075em;font-weight:600;white-space:nowrap;}
 .brand-word strong{font-weight:700;}
@@ -7109,9 +7135,18 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   --bn-paper-edge:#dfe4eb;
   /* The first layer controls the lower fade; the second is a low contrast
      45-degree tonal fold. Background only: no foreground layer or request. */
-  --bn-chapter-white:linear-gradient(180deg,transparent 12%,#fff 84%),linear-gradient(135deg,#fff 29%,#f7f9fb 55%,#fff 78%);
-  --bn-chapter-soft:linear-gradient(180deg,transparent 32%,#fafbfc 90%),linear-gradient(135deg,#f1f3f5 18%,#e9edf1 49%,#f3f5f7 78%);
-  --bn-chapter-navy:linear-gradient(180deg,transparent 25%,#102037 90%),linear-gradient(135deg,#192f48 18%,#203952 53%,#14283e 82%);
+  --bn-chapter-white:linear-gradient(180deg,transparent 12%,#fff 84%),linear-gradient(135deg,#fff 24%,#e8eff5 53%,#fff 80%);
+  --bn-chapter-soft:linear-gradient(180deg,transparent 32%,#fafbfc 90%),linear-gradient(135deg,#f1f3f5 17%,#dce4ec 49%,#f3f5f7 79%);
+  --bn-chapter-navy:linear-gradient(180deg,transparent 25%,#102037 90%),linear-gradient(135deg,#192f48 16%,#28435e 53%,#14283e 82%);
+  /* Two off-axis lenses for cool paper and silver, with no ornament at
+     the lower seam. Detune the folds rather than repeating a stripe. */
+  --bn-paper-lens:radial-gradient(ellipse 72% 66% at 94% 0%,rgb(69 104 136 / .13),transparent 100%);
+  --bn-paper-counterlight:radial-gradient(ellipse 59% 65% at 76% 0%,rgb(191 174 145 / .14),transparent 100%);
+  --bn-paper-arc:radial-gradient(ellipse 58% 69% at 100% 1%,rgb(92 122 149 / .15),transparent 100%);
+  --bn-paper-quiet:radial-gradient(ellipse 56% 65% at 92% 0%,rgb(97 127 153 / .085),transparent 100%);
+  --bn-panel-small-lens:radial-gradient(ellipse 68% 66% at 100% 0%,rgb(122 164 203 / .13),transparent 100%);
+  --bn-navy-lens:radial-gradient(ellipse 74% 68% at 94% 0%,rgb(128 176 219 / .20),transparent 100%);
+  --bn-navy-lens-warm:radial-gradient(ellipse 66% 64% at 83% 0%,rgb(193 165 111 / .16),transparent 100%);
   --bn-chapter-reference-navy:linear-gradient(180deg,transparent 25%,#192e47 90%),linear-gradient(135deg,#192e47 21%,#223b55 56%,#192e47 82%);
   --bn-panel-gap:clamp(20px,2.7vw,38px);
   --bn-panel-inset:clamp(20px,2.85vw,40px);
@@ -7137,9 +7172,9 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   --bn-card-etch:url("/assets/img/brand/editorial-card-contour.svg?v=quiet-paper-v1");
   --bn-card-border:#d8dfe8;
   --bn-card-border-cool:#d2dbe8;
-  --bn-card-glow:linear-gradient(132deg,#f8f9fa 12%,#f2f2f3 62%,#ececed 100%);
-  --bn-card-glow-warm:linear-gradient(135deg,#f6f7f8 16%,#f0f0f1 64%,#eaeaec 100%);
-  --bn-card-glow-cool:linear-gradient(134deg,#f7f8fa 12%,#efeff0 64%,#e9e9eb 100%);
+  --bn-card-glow:linear-gradient(180deg,transparent 11%,#f7f8fa 89%),linear-gradient(135deg,#fcfcfc 10%,#e7edf3 52%,#f8f9fa 80%);
+  --bn-card-glow-warm:linear-gradient(180deg,transparent 10%,#f5f5f5 89%),linear-gradient(135deg,#faf9f7 18%,#eae6df 52%,#f5f5f5 84%);
+  --bn-card-glow-cool:linear-gradient(180deg,transparent 13%,#f3f3f3 89%),linear-gradient(135deg,#f5f7f8 14%,#dfe7ee 52%,#f3f3f3 84%);
   --bn-card-rule:linear-gradient(180deg,rgba(169,137,64,.36),rgba(169,137,64,0) 88%);
   --bn-card-rule-cool:linear-gradient(180deg,rgba(100,125,147,.34),rgba(100,125,147,0) 88%);
 }
@@ -7163,12 +7198,67 @@ html body main > section.section-band:not([data-surface]):not(.hero,.cta-band,.t
     --bn-chapter-soft:none;
     --bn-chapter-navy:none;
     --bn-chapter-reference-navy:none;
+    --bn-paper-counterlight:none;
+    --bn-paper-arc:none;
+    --bn-paper-quiet:none;
+    --bn-panel-small-lens:none;
   }
 }
-html body main > section:is([data-homepage-archive-bridge],#editorial-publication):not([data-surface="dark"]),
+/* Keep the pricing route on its exact previously audited light paint. */
+html body main:has(> .quote-hero:not(.ro-intro)){
+  --bn-chapter-white:linear-gradient(180deg,transparent 12%,#fff 84%),linear-gradient(135deg,#fff 29%,#f7f9fb 55%,#fff 78%);
+  --bn-chapter-soft:linear-gradient(180deg,transparent 32%,#fafbfc 90%),linear-gradient(135deg,#f1f3f5 18%,#e9edf1 49%,#f3f5f7 78%);
+  --bn-chapter-navy:linear-gradient(180deg,transparent 25%,#102037 90%),linear-gradient(135deg,#192f48 18%,#203952 53%,#14283e 82%);
+  --bn-card-glow:linear-gradient(132deg,#f8f9fa 12%,#f2f2f3 62%,#ececed 100%);
+  --bn-card-glow-warm:linear-gradient(135deg,#f6f7f8 16%,#f0f0f1 64%,#eaeaec 100%);
+  --bn-card-glow-cool:linear-gradient(134deg,#f7f8fa 12%,#efeff0 64%,#e9e9eb 100%);
+}
+@media (forced-colors:active),print{
+  html body main:has(> .quote-hero:not(.ro-intro)){--bn-chapter-white:none;--bn-chapter-soft:none;--bn-chapter-navy:none;}
+}
+html body main > section#editorial-publication:not([data-surface="dark"]){
+  background-color:#fff;
+}
+/* Quotes keep their original first-view hero, paint and field surfaces.
+   Only the below-fold price chapter gets a single small native accent. */
 html body main > section.quote-pricing-overview[data-surface="soft"]{
   background-color:#fff;
   background-image:none;
+}
+@media screen and (forced-colors:none){
+  html body main > .quote-deep-details[open] > section{
+    background-image:var(--bn-paper-quiet);
+    background-repeat:no-repeat;
+    background-position:right top;
+    background-size:min(100%,42rem) 76%;
+  }
+}
+/* Applies only to unassigned reading chapters, never photo/video players,
+   form panels, input controls, or structural wrappers. */
+@media screen and (forced-colors:none){
+  html body main:not(:has(> .quote-hero:not(.ro-intro))) > :where(
+    section.customer-intent-faq,section.artistic-parent-faq,section.trustindex-evidence,
+    section.legal-navigation,section.art-archive-bridge,section.team-role-bridge){
+    background-image:var(--bn-paper-counterlight),var(--bn-chapter-white);
+  }
+  html body main:not(:has(> .quote-hero:not(.ro-intro))) > section[data-surface="white"]:where(
+    :nth-of-type(3n),.service-decisions):not(.hero,.contact-form-section,[data-quote-next-steps],
+    #editorial-publication,.service-approach,.cta-band,.trust-proof,[data-homepage-archive-bridge]){
+    background-image:var(--bn-paper-arc),var(--bn-chapter-white);
+  }
+  html body main:not(:has(> .quote-hero:not(.ro-intro))) > section[data-surface="soft"]:where(
+    :nth-of-type(3n + 1),.reference-overview):not(.hero,.contact-form-section,
+    #services,.service-approach,[data-homepage-archive-bridge]){
+    background-image:var(--bn-paper-counterlight),var(--bn-chapter-soft);
+  }
+}
+html body main[data-homepage-redesign] > section[data-surface][data-homepage-archive-bridge]{
+  background-color:#fff;
+}
+@media screen and (forced-colors:none){
+  html body main[data-homepage-redesign] > section[data-surface][data-homepage-archive-bridge]{
+    background-image:var(--bn-paper-lens),var(--bn-chapter-white);
+  }
 }
 
 html body main :is(.cards > .card,.card-grid > .card,.archive-cards > .archive-card,
@@ -7321,7 +7411,8 @@ html body main :where(.prose,.structural-prose,.about-longform,.section-head,.ca
   p > strong[data-editorial-emphasis]{font-weight:680;}
 
 html body .site-footer{
-  background:#162740 linear-gradient(180deg,#132239,#1d324b 100%) center / 100% 100% no-repeat;
+  background:var(--bn-panel-small-lens) right top / min(83%,56rem) 92% no-repeat,
+             linear-gradient(180deg,#132239,#1d324b 100%) center / 100% 100% no-repeat #162740;
   border-block-start:1px solid #6f6147;
 }
 html body .site-footer .footer-bottom,
@@ -7339,13 +7430,13 @@ html body .site-footer .banhalmi-ecosystem{
 
 html body.retainer-order-page .ro-footer{
   background-color:#f6f4ee;
-  background-image:var(--bn-card-etch),linear-gradient(124deg,#f7f8fa,#ececee);
+  background-image:var(--bn-card-etch),var(--bn-card-glow-warm);
   background-repeat:no-repeat;
-  background-position:right top,center;
-  background-size:min(36%,190px) auto,100% 100%;
+  background-position:right top,center,center;
+  background-size:min(36%,190px) auto,100% 100%,100% 100%;
   border-color:var(--bn-card-border);
 }
-@media (forced-colors:active){
+@media (forced-colors:active),print{
   html body.retainer-order-page .ro-footer{background-image:none;}
 }
 
@@ -7492,13 +7583,22 @@ html body main :is(.quote-decision-guide,.category-card):not([data-surface="dark
 html body main :is(.ro-card.ro-notes,.contact-urgent-block){
   --bn-panel-ink:var(--bn-diagonal-blue-index);
 }
+@media screen and (forced-colors:none){
+  html body main[data-homepage-redesign] > :is(#services,[data-homepage-archive-bridge]) :is(.cards > .card,.archive-cards > .archive-card){
+    --bn-panel-ink:var(--bn-navy-lens);
+    --bn-panel-ink-size:100% 100%;
+  }
+  html body main[data-homepage-redesign] > :is(#services,[data-homepage-archive-bridge]) :is(.cards > .card,.archive-cards > .archive-card):nth-child(2){
+    --bn-panel-ink:var(--bn-navy-lens-warm);
+  }
+}
 html body :is(main,#main) :is(.archive-cards > .archive-card,.quote-price-card,
   .plan-paths > div,.ro-card.ro-notes,.contact-urgent-block,.trust-card,
   [data-homepage-redesign] .fp-choice, [data-homepage-redesign] #services .cards > .card){
   background-color:var(--bn-panel-navy);
   background-image:var(--bn-panel-ink,none),var(--bn-panel-navy-sheen);
   background-position:right top,center;
-  background-size:min(52%,260px) auto,100% 100%;
+  background-size:var(--bn-panel-ink-size,min(52%,260px) auto),100% 100%;
   background-repeat:no-repeat;
   border-color:#536b84;
   color:var(--bn-panel-navy-text);
@@ -8482,15 +8582,19 @@ html body main .quote-hero:not(.ro-intro)[data-bn-hero-edition]{
     @keyframes bn-quote-ink-drift{from{background-position-y:4%,13%,35%;}to{background-position-y:10%,19%,41%;}}
   }
 }
-html body main[data-homepage-redesign] > #services{--bn-section-diagonal:var(--bn-diagonal-paper-fold);}
+html body main[data-homepage-redesign] > #services{
+  --bn-section-diagonal:var(--bn-diagonal-paper-fold);
+  --bn-section-paper:var(--bn-paper-lens),var(--bn-chapter-soft);
+  --bn-section-paper-size:100% 100%,100% 100%,100% 100%;
+}
 html body main[data-homepage-redesign] > #editorial-publication{--bn-section-diagonal:var(--bn-diagonal-paper-counter);}
 html body main .next-step-selector{--bn-section-diagonal:var(--bn-diagonal-paper-counter);}
 html body main[data-homepage-redesign] > section:is(#services,#editorial-publication),
 html body main > .next-step-selector{
-  background-image:var(--bn-section-diagonal),var(--bn-diagonal-paper);
+  background-image:var(--bn-section-diagonal),var(--bn-section-paper,var(--bn-diagonal-paper));
   background-repeat:no-repeat;
   background-position:var(--bn-diagonal-placement),center;
-  background-size:var(--bn-diagonal-field-size),100% 100%;
+  background-size:var(--bn-diagonal-field-size),var(--bn-section-paper-size,100% 100%);
 }
 html body.monthly-photography > main.ro-shell > .monthly-quote-workbench{
   background-image:var(--bn-section-diagonal);
@@ -8786,7 +8890,10 @@ html body main.partner-reference-page .event-reference-site-hero .btn:focus-visi
 }
 
 html body main.partner-reference-page .event-publication-section {
-  background-image:none;
+  background-image:var(--bn-paper-arc),var(--bn-chapter-soft);
+}
+html body main.partner-reference-page .wiki-portrait-index {
+  background-image:var(--bn-paper-counterlight),var(--bn-chapter-white);
 }
 html body main.partner-reference-page .event-publication-timeline {
   display:grid;
@@ -9131,7 +9238,7 @@ html body main.partner-reference-page #public-reference-catalog .reference-work-
   border: 1px solid var(--reference-surface-rule);
   border-radius: 7px;
   color: var(--reference-surface-ink);
-  background:var(--bn-chapter-white) #f7f8fa;
+  background:var(--bn-reference-ornament,var(--bn-chapter-white)) #f7f8fa;
   overflow-wrap: anywhere;
 }
 html body main.partner-reference-page #public-reference-catalog .reference-work-list :is(.reference-media-row,.historical-film-card) {
@@ -9463,7 +9570,7 @@ html body main.partner-reference-page #wikipedia-uses > .wrap > ul > li {
   border:1px solid var(--reference-surface-rule);
   border-radius:7px;
   color:var(--reference-surface-ink);
-  background:var(--bn-chapter-white) #f7f8fa;
+  background:var(--bn-reference-ornament,var(--bn-chapter-white)) #f7f8fa;
   overflow-wrap:anywhere;
 }
 html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(even of :not([hidden])) {
@@ -9473,7 +9580,22 @@ html body main.partner-reference-page :is(#public-reference-catalog .reference-w
   --reference-surface-rule:#7c94a9;
   color:var(--reference-surface-ink);
   border-color:var(--reference-surface-rule);
-  background:var(--bn-chapter-reference-navy) #192e47;
+  background:var(--bn-reference-ornament,var(--bn-chapter-reference-navy)) #192e47;
+}
+/* Filtered year groups keep the parity rhythm: unhidden siblings only. */
+@media screen and (forced-colors:none){
+  html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(4n + 1 of :not([hidden])) {
+    --bn-reference-ornament:var(--bn-paper-counterlight),var(--bn-chapter-white);
+  }
+  html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(4n + 2 of :not([hidden])) {
+    --bn-reference-ornament:var(--bn-panel-small-lens),var(--bn-chapter-reference-navy);
+  }
+  html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(4n + 3 of :not([hidden])) {
+    --bn-reference-ornament:var(--bn-paper-arc),var(--bn-chapter-white);
+  }
+  html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(4n of :not([hidden])) {
+    --bn-reference-ornament:var(--bn-navy-lens-warm),var(--bn-chapter-reference-navy);
+  }
 }
 html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li :is(.reference-card-title,.reference-card-summary,summary) {
   color:var(--reference-surface-ink);
@@ -9548,7 +9670,7 @@ html body main .service-approach[data-surface="soft"] p {
 }
 html body main .service-decisions[data-surface="white"] {
   background-color:#fff;
-  background-image:var(--bn-chapter-white);
+  background-image:var(--bn-paper-counterlight),var(--bn-chapter-white);
   padding-block:clamp(17px,2.4vw,36px);
 }
 main .service-decision {
@@ -9601,6 +9723,13 @@ html body main .service-decision > summary:focus-visible {
 html body main .service-decision__body {
   min-inline-size:0;
   padding:0 0 clamp(16px,2vw,30px);
+  background-image:var(--bn-paper-quiet);
+  background-repeat:no-repeat;
+  background-position:right top;
+  background-size:min(86%,32rem) min(74%,27rem);
+}
+html body main .service-decision:nth-child(even of .service-decision) > .service-decision__body {
+  background-image:var(--bn-paper-counterlight);
 }
 html body main .service-decision__body > :is(section,.wrap) {
   padding:clamp(12px,1.9vw,25px) 0;

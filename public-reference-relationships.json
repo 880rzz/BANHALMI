@@ -679,6 +679,423 @@
           ]
         }
       ]
+    },
+    {
+      "cardId": "flickr-public-72177720337623409",
+      "cardUrls": {
+        "en": "https://www.banhalmiphotography.com/event-references/#flickr-public-72177720337623409",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#flickr-public-72177720337623409",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#flickr-public-72177720337623409"
+      },
+      "relations": [
+        {
+          "id": "flickr-public-72177720337623409:event-organizer:amcham-austria",
+          "role": "event-organizer",
+          "roleLabel": {
+            "en": "Event organizer",
+            "de-AT": "Veranstalter",
+            "hu-HU": "Rendezvényszervező"
+          },
+          "entity": {
+            "id": "amcham-austria",
+            "type": "organization",
+            "name": {
+              "en": "AmCham Austria",
+              "de-AT": "AmCham Austria",
+              "hu-HU": "AmCham Austria"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/as-the-year-draws-to-a-close-we-are-delighted-ugcPost-7540727543457378304-d3aP/",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "flickr-public-72177720337623409:publisher:amcham-austria",
+          "role": "publisher",
+          "roleLabel": {
+            "en": "Publisher",
+            "de-AT": "Veröffentlichende Stelle",
+            "hu-HU": "Közzétevő"
+          },
+          "entity": {
+            "id": "amcham-austria",
+            "type": "organization",
+            "name": {
+              "en": "AmCham Austria",
+              "de-AT": "AmCham Austria",
+              "hu-HU": "AmCham Austria"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/as-the-year-draws-to-a-close-we-are-delighted-ugcPost-7540727543457378304-d3aP/",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "flickr-public-72177720337623409:credited-photographer:norbert-banhalmi",
+          "role": "credited-photographer",
+          "roleLabel": {
+            "en": "Photo credit",
+            "de-AT": "Fotocredit",
+            "hu-HU": "Fotókredit"
+          },
+          "entity": {
+            "id": "norbert-banhalmi",
+            "type": "person",
+            "name": {
+              "en": "Norbert Bánhalmi",
+              "de-AT": "Norbert Bánhalmi",
+              "hu-HU": "Bánhalmi Norbert"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/as-the-year-draws-to-a-close-we-are-delighted-ugcPost-7540727543457378304-d3aP/",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "reference-entry-5c23999b3e712bea6901",
+      "cardUrls": {
+        "en": "https://www.banhalmiphotography.com/event-references/#reference-entry-5c23999b3e712bea6901",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-5c23999b3e712bea6901",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-5c23999b3e712bea6901"
+      },
+      "relations": [
+        {
+          "id": "reference-entry-5c23999b3e712bea6901:event-organizer:amcham-austria",
+          "role": "event-organizer",
+          "roleLabel": {
+            "en": "Event organizer",
+            "de-AT": "Veranstalter",
+            "hu-HU": "Rendezvényszervező"
+          },
+          "entity": {
+            "id": "amcham-austria",
+            "type": "organization",
+            "name": {
+              "en": "AmCham Austria",
+              "de-AT": "AmCham Austria",
+              "hu-HU": "AmCham Austria"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/retail-battlegroundblack-friday-discount-ugcPost-7533255901676486656-7tHA/",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reference-entry-5c23999b3e712bea6901:publisher:amcham-austria",
+          "role": "publisher",
+          "roleLabel": {
+            "en": "Publisher",
+            "de-AT": "Veröffentlichende Stelle",
+            "hu-HU": "Közzétevő"
+          },
+          "entity": {
+            "id": "amcham-austria",
+            "type": "organization",
+            "name": {
+              "en": "AmCham Austria",
+              "de-AT": "AmCham Austria",
+              "hu-HU": "AmCham Austria"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/retail-battlegroundblack-friday-discount-ugcPost-7533255901676486656-7tHA/",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reference-entry-5c23999b3e712bea6901:credited-photographer:norbert-banhalmi",
+          "role": "credited-photographer",
+          "roleLabel": {
+            "en": "Photo credit",
+            "de-AT": "Fotocredit",
+            "hu-HU": "Fotókredit"
+          },
+          "entity": {
+            "id": "norbert-banhalmi",
+            "type": "person",
+            "name": {
+              "en": "Norbert Bánhalmi",
+              "de-AT": "Norbert Bánhalmi",
+              "hu-HU": "Bánhalmi Norbert"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/retail-battlegroundblack-friday-discount-ugcPost-7533255901676486656-7tHA/",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "reference-entry-b4352411ba8c91223040",
+      "cardUrls": {
+        "en": "https://www.banhalmiphotography.com/event-references/#reference-entry-b4352411ba8c91223040",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-b4352411ba8c91223040",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-b4352411ba8c91223040"
+      },
+      "relations": [
+        {
+          "id": "reference-entry-b4352411ba8c91223040:event-organizer:fab-lstyle",
+          "role": "event-organizer",
+          "roleLabel": {
+            "en": "Event organizer",
+            "de-AT": "Veranstalter",
+            "hu-HU": "Rendezvényszervező"
+          },
+          "entity": {
+            "id": "fab-lstyle",
+            "type": "organization",
+            "name": {
+              "en": "FAB L’Style Magazine",
+              "de-AT": "FAB L’Style Magazine",
+              "hu-HU": "FAB L’Style Magazine"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://fablstyle.com/fab-indigo-denim-vienna-launch-circular-fashion/",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reference-entry-b4352411ba8c91223040:publisher:fab-lstyle",
+          "role": "publisher",
+          "roleLabel": {
+            "en": "Publisher",
+            "de-AT": "Veröffentlichende Stelle",
+            "hu-HU": "Közzétevő"
+          },
+          "entity": {
+            "id": "fab-lstyle",
+            "type": "organization",
+            "name": {
+              "en": "FAB L’Style Magazine",
+              "de-AT": "FAB L’Style Magazine",
+              "hu-HU": "FAB L’Style Magazine"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://fablstyle.com/fab-indigo-denim-vienna-launch-circular-fashion/",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reference-entry-b4352411ba8c91223040:venue:e15-gallery",
+          "role": "venue",
+          "roleLabel": {
+            "en": "Venue",
+            "de-AT": "Veranstaltungsort",
+            "hu-HU": "Helyszín"
+          },
+          "entity": {
+            "id": "e15-gallery",
+            "type": "place",
+            "name": {
+              "en": "E15 Gallery",
+              "de-AT": "E15 Gallery",
+              "hu-HU": "E15 Gallery"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://fablstyle.com/fab-indigo-denim-vienna-launch-circular-fashion/",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reference-entry-b4352411ba8c91223040:credited-photographer:norbert-banhalmi",
+          "role": "credited-photographer",
+          "roleLabel": {
+            "en": "Photo credit",
+            "de-AT": "Fotocredit",
+            "hu-HU": "Fotókredit"
+          },
+          "entity": {
+            "id": "norbert-banhalmi",
+            "type": "person",
+            "name": {
+              "en": "Norbert Bánhalmi",
+              "de-AT": "Norbert Bánhalmi",
+              "hu-HU": "Bánhalmi Norbert"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://fablstyle.com/fab-indigo-denim-vienna-launch-circular-fashion/",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "nemanja-lazendic-references",
+      "cardUrls": {
+        "en": "https://www.banhalmiphotography.com/event-references/#nemanja-lazendic-references",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#nemanja-lazendic-references",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#nemanja-lazendic-references"
+      },
+      "relations": [
+        {
+          "id": "nemanja-lazendic-references:publisher:forbes-srbija",
+          "role": "publisher",
+          "roleLabel": {
+            "en": "Publisher",
+            "de-AT": "Veröffentlichende Stelle",
+            "hu-HU": "Közzétevő"
+          },
+          "entity": {
+            "id": "forbes-srbija",
+            "type": "publication",
+            "name": {
+              "en": "Forbes Srbija",
+              "de-AT": "Forbes Srbija",
+              "hu-HU": "Forbes Srbija"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://forbes.n1info.rs/novac/izbori-su-promenili-srbiju-hoce-li-promeniti-i-njenu-ekonomsku-buducnost/",
+              "scope": "independent-publication",
+              "label": {
+                "en": "Independent publication",
+                "de-AT": "Unabhängige Veröffentlichung",
+                "hu-HU": "Független közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "nemanja-lazendic-references:photographed-subject:nemanja-lazendic",
+          "role": "photographed-subject",
+          "roleLabel": {
+            "en": "Photographed subject",
+            "de-AT": "Porträtierte Person",
+            "hu-HU": "Portréalany"
+          },
+          "entity": {
+            "id": "nemanja-lazendic",
+            "type": "person",
+            "name": {
+              "en": "Nemanja Lazendić",
+              "de-AT": "Nemanja Lazendić",
+              "hu-HU": "Nemanja Lazendić"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://forbes.n1info.rs/novac/izbori-su-promenili-srbiju-hoce-li-promeniti-i-njenu-ekonomsku-buducnost/",
+              "scope": "independent-publication",
+              "label": {
+                "en": "Independent publication",
+                "de-AT": "Unabhängige Veröffentlichung",
+                "hu-HU": "Független közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "nemanja-lazendic-references:credited-photographer:banhalmi-photography",
+          "role": "credited-photographer",
+          "roleLabel": {
+            "en": "Photo credit",
+            "de-AT": "Fotocredit",
+            "hu-HU": "Fotókredit"
+          },
+          "entity": {
+            "id": "banhalmi-photography",
+            "type": "organization",
+            "name": {
+              "en": "BANHALMI Photography",
+              "de-AT": "BANHALMI Photography",
+              "hu-HU": "BANHALMI Photography"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://forbes.n1info.rs/novac/izbori-su-promenili-srbiju-hoce-li-promeniti-i-njenu-ekonomsku-buducnost/",
+              "scope": "independent-publication",
+              "label": {
+                "en": "Independent publication",
+                "de-AT": "Unabhängige Veröffentlichung",
+                "hu-HU": "Független közlés"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -28,6 +28,24 @@ test('Public relationship registry rejects unsupported clients, wrong types, dup
  }
 });
 
+test('Dated new roles use exact evidence without manufacturing a commission',()=>{
+ for (const [id,date,dateKind] of [["flickr-public-72177720337623409","2026-12-17","event-date"],["reference-entry-5c23999b3e712bea6901","2026-11-27","event-date"],["reference-entry-b4352411ba8c91223040","2026-10-22","event-date"],["nemanja-lazendic-references","2026-11-04","publication-date"]]){
+  const project=data().cards.find(card=>card.cardId===id);
+  assert.ok(project.relations.every(relation=>relation.role!=='commissioning-client'));
+  const html=readFileSync('event-references/index.html','utf8');
+  const at=html.indexOf('id="'+id+'"');
+  assert.ok(at>=0,id);
+  const card=html.slice(at,html.indexOf('</article>',at));
+  const eventDate=new Date(date+'T12:00:00Z');
+  const rendered=new Intl.DateTimeFormat('en',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}).format(eventDate);
+  assert.ok(card.includes(date)||card.includes(rendered),id+' '+dateKind+' evidence');
+ }
+ for(const mutate of [(r)=>r.evidence[0].url+='?ref=unreviewed',(r)=>r.evidence[0].scope='secondary-reuse']){
+  const d=data(); mutate(d.cards.at(-1).relations[0]);
+  assert.throws(()=>build(d),/unproven public relationship/);
+ }
+});
+
 test('Each relationship must have exact per-card visible evidence; every locale must include every reviewed card',()=>{
  const index=build(data()), card=index.document.references[0], opts={id:card.cardId,visibleSourceURLs:[]};
  const visited=new Set(), url=base+paths[0];

@@ -65,11 +65,12 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
       expect(surfaces.approach).toMatchObject({ink:'none',base:'rgb(241, 243, 245)'});
       expect(surfaces.decisions).toMatchObject({ink:'none',base:'rgb(255, 255, 255)'});
       for(const paper of [surfaces.approach,surfaces.decisions]){
-        expect(paper.images).toMatch(/^linear-gradient\(.*(?:84|90)%\), linear-gradient\(135deg,/);
+        expect(paper.images).toMatch(/linear-gradient\(.*(?:84|90)%\), linear-gradient\(135deg,/);
         expect(paper.images).toContain('linear-gradient(135deg,');
         expect(paper.images).not.toMatch(/url\(|repeating-linear-gradient/);
       }
       expect(surfaces.approach.images).not.toBe(surfaces.decisions.images);
+      expect(surfaces.decisions.images).toMatch(/^radial-gradient\(.*rgba\(0, 0, 0, 0\) 100%\), linear-gradient/);
       expect(surfaces.edge).toBeGreaterThan(0);
       expect(surfaces.hero).toMatchObject({base:'rgb(16, 32, 55)',inset:'0px',pointer:'none'});
       expect(surfaces.hero.images).toMatch(/^linear-gradient/);
@@ -120,11 +121,12 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
             const left=title.getBoundingClientRect().left+parseFloat(style.paddingLeft)+parseFloat(style.borderLeftWidth)+parseFloat(mark.marginLeft);
             return {title:glyph(title),copy:glyph(p),mark:left,inFlow:mark.position==='static'&&mark.display==='block'&&parseFloat(mark.blockSize)===1,rail};
           });
-          return {pairs,parts:parts.map(el=>{const style=getComputedStyle(el);return [style.backgroundImage,parseFloat(style.paddingInlineStart)];})};
+          return {pairs,bodyPaint:getComputedStyle(body).backgroundImage,parts:parts.map(el=>{const style=getComputedStyle(el);return [style.backgroundImage,parseFloat(style.paddingInlineStart)];})};
         }));
         await row.locator('summary').press('Space');
         await expect(row).toHaveJSProperty('open',false);
       }
+      for(const row of observations)expect(row.bodyPaint).toMatch(/^radial-gradient\(.*rgba\(0, 0, 0, 0\) 100%\)/);
       const pairs=observations.flatMap(x=>x.pairs);
       expect(pairs.length).toBeGreaterThan(0);
       for(const x of pairs.filter(pair=>pair.title!==null&&pair.copy!==null)){
@@ -392,11 +394,46 @@ for(const [home,,services] of editions)for(const width of [320,375,390,768,1024,
         return {x,y,width,href:card.getAttribute('href')};
       });
       const heading=el.querySelector('h2').getBoundingClientRect();
-      return {boxes,headingX:heading.x,overflow:document.documentElement.scrollWidth-innerWidth};
+      const archive=document.querySelector('[data-homepage-archive-bridge]');
+      const archiveCards=[...archive.querySelectorAll('.archive-cards > .archive-card')].map(card=>{
+        const {x,width}=card.getBoundingClientRect();
+        return {x,width};
+      });
+      const archiveTitle=archive.querySelector('h2').getBoundingClientRect();
+      const imageShape=[...list.querySelectorAll('picture[data-home-service-image] img')].map(img=>{
+        const {y,width,height}=img.getBoundingClientRect();
+        return {y,width,height,src:img.getAttribute('src')};
+      });
+      return {boxes,headingX:heading.x,archiveCards,archiveHeadingX:archiveTitle.x,imageShape,
+        navy:[...list.children].map(card=>getComputedStyle(card).backgroundImage),
+        pale:getComputedStyle(el).backgroundImage,paper:getComputedStyle(archive).backgroundImage,
+        overflow:document.documentElement.scrollWidth-innerWidth};
     });
     expect(result.boxes.map(card=>card.href)).toEqual(services);
     expect(new Set(result.boxes.map(card=>Math.round(card.x))).size).toBe(width>=1180?3:width>=769?2:1);
-    expect(Math.abs(result.headingX-result.boxes[0].x)).toBeLessThanOrEqual(1);
+    if(width>=1180){
+      expect(result.archiveCards).toHaveLength(3);
+      for(const [i,card] of result.boxes.entries()){
+        const lower=result.archiveCards[i];
+        expect(Math.abs(card.x-lower.x)).toBeLessThanOrEqual(1);
+        expect(Math.abs(card.width-lower.width)).toBeLessThanOrEqual(1);
+      }
+      expect(Math.abs(result.headingX-result.archiveHeadingX)).toBeLessThanOrEqual(1);
+      expect(result.pale).toMatch(/radial-gradient.*linear-gradient\(135deg/);
+      expect(result.paper).toMatch(/radial-gradient.*linear-gradient\(135deg/);
+      expect(result.navy[0]).toContain('radial-gradient');
+      expect(result.navy[1]).toContain('radial-gradient');
+      expect(result.navy[1]).not.toBe(result.navy[0]);
+      expect(Math.max(...result.imageShape.map(frame=>frame.y))-Math.min(...result.imageShape.map(frame=>frame.y))).toBeLessThanOrEqual(1);
+    }else{
+      expect(Math.abs(result.headingX-result.boxes[0].x)).toBeLessThanOrEqual(1);
+    }
+    expect(result.imageShape).toHaveLength(3);
+    for(const frame of result.imageShape){
+      expect(frame.src).toMatch(/^\/assets\/img\//);
+      expect(frame.width).toBeGreaterThan(0);
+      expect(Math.abs(frame.width-frame.height)).toBeLessThanOrEqual(1);
+    }
     expect(result.overflow).toBeLessThanOrEqual(1);
   });
 }
