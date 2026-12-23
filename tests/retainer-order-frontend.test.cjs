@@ -199,11 +199,24 @@ test('single-column menu fits a short viewport and expanded routes scroll in eve
         '/hu/': '/hu/rendezvenyreferenciak/',
         '/de-at/': '/de-at/eventreferenzen/'
       };
-      for(const [group,count] of [['services',3],['prices',2],['work',4],['journal',4],['about',3],['contact',4]]){
+      for(const [group,count] of [['services',3],['prices',2],['work',4],['journal',4],['about',4],['contact',4]]){
         const chapter=menu.locator('[data-menu-group="'+group+'"]');
         await chapter.locator('summary').press('Enter');
         assert.equal(await menu.locator('details[open]').count(),1,home+' single open group');
         assert.equal(await chapter.locator('.bn-mega-desc:visible').count(),count,home+' localized route descriptions');
+        if(group==='about'){
+          const expected={
+            '/':[['/about/','Norbert Bánhalmi – founder'],['/speier-viko/','Vikó Speier – studio lead'],['/faq/','FAQ'],['https://www.linkedin.com/company/banhalmi','News']],
+            '/hu/':[['/hu/eletmu/','Bánhalmi Norbert – alapító'],['/hu/speier-viko/','Speier Vikó – stúdióvezető'],['/hu/gyik/','GYIK'],['https://www.linkedin.com/company/banhalmi','Hírek']],
+            '/de-at/':[['/de-at/werk/','Norbert Bánhalmi – Gründer'],['/de-at/speier-viko/','Vikó Speier – Studioleitung'],['/de-at/faq/','FAQ'],['https://www.linkedin.com/company/banhalmi','Aktuelles']]
+          }[home];
+          const actual=await chapter.locator('a:visible').evaluateAll(nodes=>nodes.map(a=>[a.getAttribute('href'),Array.from(a.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()]));
+          assert.deepEqual(actual,expected,home+' exact localized leadership, FAQ and News order');
+          for(const a of await chapter.locator('a:visible').all()){
+            const id=await a.getAttribute('aria-describedby');assert.ok(id,home+' link has description');assert.ok(await chapter.locator('[id="'+id+'"]').isVisible(),home+' link description visible');
+          }
+        }
+
         if(group==='journal')assert.equal(await chapter.locator('a[href*="fine-art-nude-photography"],a[href*="aktfotozas-muveszi-szemmel"],a[href*="kuenstlerische-aktfotografie"]').count(),0,home+' Journal menu excludes only the requested article');
         if(group==='work'){
           const partners={'/':'/partners/','/hu/':'/hu/partnerek/','/de-at/':'/de-at/partner/'};
@@ -225,6 +238,7 @@ test('single-column menu fits a short viewport and expanded routes scroll in eve
       }
       const contactPaths={'/':'/contact/#contact-form','/hu/':'/hu/kapcsolat/#kapcsolatfelveteli-urlap','/de-at/':'/de-at/kontakt/#kontaktformular'};
       const contact=menu.locator('[data-menu-group="contact"]');
+      assert.equal((await contact.locator('summary').textContent()).trim(),{'/':'Contact & leadership','/hu/':'Kapcsolat és vezetőség','/de-at/':'Kontakt & Leitung'}[home]);
       const menuContact=await contact.locator('[data-menu-contact-role]').evaluateAll(nodes=>Object.fromEntries(nodes.map(el=>[el.dataset.menuContactRole,el.getAttribute('href')])));
       assert.equal(menuContact.form,contactPaths[home]);
       assert.match(menuContact.phone,/^tel:\+43/);
