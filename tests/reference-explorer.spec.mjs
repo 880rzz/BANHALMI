@@ -170,10 +170,11 @@ for (const [route, service] of pages) {
       const palette=await row.evaluate(el=>{
         const color=s=>getComputedStyle(el.querySelector(s)).color.match(/\d+/g).map(Number);
         const luminance=rgb=>rgb.map(x=>x/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
-        const navy=getComputedStyle(el).backgroundImage.includes('32, 58, 85');
-        const bg=luminance(navy?[32,58,85]:[240,243,246]);
+        const painted=getComputedStyle(el);
+        const stops=[...painted.backgroundImage.matchAll(/rgb\((\d+), (\d+), (\d+)\)/g)].map(m=>m.slice(1).map(Number));
+        const bgStops=stops.length?stops:[painted.backgroundColor.match(/\d+/g).slice(0,3).map(Number)];
         const title=el.querySelector('.reference-card-title'), meta=el.querySelector('.event-reference-meta');
-        return {ratios:['.event-reference-story','.event-reference-meta','.reference-image-credit','.reference-card-title'].map(sel=>{const fg=luminance(color(sel));return (Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05)}),
+        return {ratios:['.event-reference-story','.event-reference-meta','.reference-image-credit','.reference-card-title'].map(sel=>{const fg=luminance(color(sel));return Math.min(...bgStops.map(rgb=>{const bg=luminance(rgb);return (Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05)}))}),
           rail:title.getBoundingClientRect().left+parseFloat(getComputedStyle(title).paddingLeft)+parseFloat(getComputedStyle(title).borderLeftWidth)+parseFloat(getComputedStyle(title,'::before').marginLeft),
           text:meta.getBoundingClientRect().left};
       });
@@ -459,8 +460,9 @@ for (const [route, service] of pages) {
       const channels=x=>x.match(/\d+/g).slice(0,3).map(Number);
       const light=channels(css.backgroundColor)[0]>120;
       const l=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
-      const bg=l(light?[240,243,246]:[32,58,85]);
-      const ink=[title,...(link?[getComputedStyle(link).color]:[])].map(c=>l(channels(c))).map(x=>(Math.max(x,bg)+.05)/(Math.min(x,bg)+.05));
+      const stops=[...css.backgroundImage.matchAll(/rgb\((\d+), (\d+), (\d+)\)/g)].map(m=>m.slice(1).map(Number));
+      const backgrounds=stops.length?stops:[channels(css.backgroundColor)];
+      const ink=[title,...(link?[getComputedStyle(link).color]:[])].map(c=>l(channels(c))).map(x=>Math.min(...backgrounds.map(rgb=>{const bg=l(rgb);return (Math.max(x,bg)+.05)/(Math.min(x,bg)+.05)})));
       const divider=getComputedStyle(el.querySelector('[data-reference-slot="sources"]')).borderTopWidth;
       return {light,ratio:Math.min(...ink),divider,paint:css.backgroundImage};
     }));

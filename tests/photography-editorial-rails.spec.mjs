@@ -72,7 +72,7 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
       expect(surfaces.approach.images).not.toBe(surfaces.decisions.images);
       expect(surfaces.decisions.images).toMatch(/^radial-gradient\(.*rgba\(0, 0, 0, 0\) 100%\), linear-gradient/);
       expect(surfaces.edge).toBeGreaterThan(0);
-      expect(surfaces.hero).toMatchObject({base:'rgb(16, 32, 55)',inset:'0px',pointer:'none'});
+      expect(surfaces.hero).toMatchObject({base:'rgb(24, 57, 53)',inset:'0px',pointer:'none'});
       expect(surfaces.hero.images).toMatch(/^linear-gradient/);
       expect(surfaces.hero.ink).toMatch(/diagonal\/blue-/);
       expect(surfaces.hero.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
@@ -149,7 +149,7 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
       return {base:s.backgroundColor,paint:s.backgroundImage,pad:parseFloat(s.paddingInlineEnd),
         pictureWidth:el.querySelector('img')?.getBoundingClientRect().width || 0};
     });
-    expect(homePaint.base).toBe('rgb(18, 36, 60)');
+    expect(homePaint.base).toBe('rgb(26, 61, 57)');
     expect(homePaint.paint).toContain('linear-gradient(');
     expect(homePaint.pad).toBeGreaterThan(8);
     expect(homePaint.pictureWidth).toBeGreaterThan(100);
@@ -347,7 +347,7 @@ test('shared paper and navy diagonal assets leave the final rows transparent',as
       await fetch(asset).then(r=>{if(!r.ok)throw Error(asset+' failed to load');});
       const el=document.createElement('div');
       el.style.cssText='position:fixed;top:80px;left:45px;width:280px;height:340px;z-index:2147483640;';
-      el.style.backgroundColor=name.startsWith('paper')?'#fff':'#102037';
+      el.style.backgroundColor=name.startsWith('paper')?'#fff':'#183935';
       el.style.backgroundImage='url("'+asset+'")';
       el.style.backgroundPosition='right top';
       el.style.backgroundRepeat='no-repeat';

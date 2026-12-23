@@ -220,7 +220,7 @@
       "mobileGoldRuleShape": "curved-sweep",
       "mobileGoldRuleBottomPx": -40,
       "mobileGoldRuleBorderTopPx": 4,
-      "mobileGoldRuleBackground": "#102037"
+      "mobileGoldRuleBackground": "#183935"
     },
     "homepageHeroMaxViewportFraction": 0.92,
     "sameRowCardHeightTolerancePx": 2,
@@ -282,7 +282,7 @@
     "activeBoxShadow": "none",
     "activeRadiusPx": 0,
     "megaMenu": {
-      "background": "#182b44",
+      "background": "#204540",
       "panelMaxPx": 1280,
       "mobilePanelMaxPx": 576,
       "desktopMinPx": 960,

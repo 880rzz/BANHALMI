@@ -64,7 +64,7 @@ for(const width of widths){
     if(r.overflow>1)failures.push(`${rel} @${width}x${height}: document horizontal overflow ${r.overflow}px`);
     if(r.headerHeight&&(r.headerHeight<48||r.headerHeight>110))failures.push(`${rel} @${width}x${height}: header height ${r.headerHeight.toFixed(1)}px`);
     if(flow.layoutMode&&r.bodyDisplay!==flow.layoutMode)failures.push(`${rel} @${width}x${height}: body document flow is ${r.bodyDisplay}, expected ${flow.layoutMode}`);
-    if(flow.rootOverscrollBackground){const expectedRoot=flow.rootOverscrollBackground.toLowerCase()==='#ffffff'?'rgb(255, 255, 255)':flow.rootOverscrollBackground.toLowerCase()==='#1d232d'?'rgb(29, 35, 45)':flow.rootOverscrollBackground;if(r.htmlBackground!==expectedRoot)failures.push(`${rel} @${width}x${height}: html root overscroll floor rendered ${r.htmlBackground}, expected ${flow.rootOverscrollBackground}`);}
+    if(flow.rootOverscrollBackground){const expectedRoot=flow.rootOverscrollBackground.toLowerCase()==='#ffffff'?'rgb(255, 255, 255)':flow.rootOverscrollBackground.toLowerCase()==='#23302f'?'rgb(35, 48, 47)':flow.rootOverscrollBackground;if(r.htmlBackground!==expectedRoot)failures.push(`${rel} @${width}x${height}: html root overscroll floor rendered ${r.htmlBackground}, expected ${flow.rootOverscrollBackground}`);}
     if(r.mainRight>width+2)failures.push(`${rel} @${width}x${height}: main escapes viewport (${r.mainRight.toFixed(1)}px)`);
     if(r.footerRight>width+2||r.footerLeft<-2)failures.push(`${rel} @${width}x${height}: footer escapes viewport [${r.footerLeft.toFixed(1)},${r.footerRight.toFixed(1)}]`);
     if(r.footerTop!=null&&r.mainBottom!=null&&r.footerTop<r.mainBottom-Number(flow.mainToFooterOverlapTolerancePx||2))failures.push(`${rel} @${width}x${height}: footer overlaps main content by ${(r.mainBottom-r.footerTop).toFixed(1)}px`);
@@ -92,7 +92,7 @@ for(const width of widths){
         }
       }
     }
-    for(const s of r.surfaces){if(s.surfaceName==='white'&&s.bg!=='rgb(255, 255, 255)')failures.push(`${rel} @${width}x${height}: white surface rendered ${s.bg}`);if(s.surfaceName==='soft'&&s.bg!=='rgb(245, 245, 247)')failures.push(`${rel} @${width}x${height}: soft surface rendered ${s.bg}`);if(s.surfaceName==='dark'&&!['rgb(13, 27, 46)','rgb(32, 37, 48)','rgb(28, 31, 38)'].includes(s.bg))failures.push(`${rel} @${width}x${height}: dark surface rendered ${s.bg}`);}
+    for(const s of r.surfaces){if(s.surfaceName==='white'&&s.bg!=='rgb(255, 255, 255)')failures.push(`${rel} @${width}x${height}: white surface rendered ${s.bg}`);if(s.surfaceName==='soft'&&s.bg!=='rgb(245, 245, 247)')failures.push(`${rel} @${width}x${height}: soft surface rendered ${s.bg}`);if(s.surfaceName==='dark'&&!['rgb(20, 48, 45)','rgb(32, 37, 48)','rgb(33, 42, 41)'].includes(s.bg))failures.push(`${rel} @${width}x${height}: dark surface rendered ${s.bg}`);}
     for(const i of r.info){if(i.position!=='static')failures.push(`${rel} @${width}x${height}: quote info-tip position=${i.position}`);if(i.card&&(i.b.left<i.card.left-1||i.b.right>i.card.right+1||i.b.top<i.card.top-1||i.b.bottom>i.card.bottom+1))failures.push(`${rel} @${width}x${height}: quote info-tip escapes its option card`);}
     for(const x of r.media)failures.push(`${rel} @${width}x${height}: media ${x}`);for(const x of r.touch)failures.push(`${rel} @${width}x${height}: touch target ${x}`);for(const x of r.activeNav)failures.push(`${rel} @${width}x${height}: ${x}`);
     checks++;

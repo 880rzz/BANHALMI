@@ -51,7 +51,7 @@ for(const locale of editions)for(const viewport of sizes){
       return {base:getComputedStyle(element).backgroundImage,pointer:paint.pointerEvents,pin:paint.position,
         shape:paint.backgroundImage,scrollWidth:element.scrollWidth,clientWidth:element.clientWidth};
     });
-    expect(style.base).toBe('linear-gradient(165deg, rgb(32, 55, 82) 0%, rgb(24, 43, 68) 58%, rgb(18, 36, 60) 100%)');
+    expect(style.base).toBe('linear-gradient(165deg, rgb(41, 82, 77) 0%, rgb(32, 69, 64) 58%, rgb(26, 61, 57) 100%)');
     expect(style.pointer).toBe('none');
     expect(style.pin).toBe('fixed');
     expect((style.shape.match(/linear-gradient\(135deg/g)||[])).toHaveLength(2);
