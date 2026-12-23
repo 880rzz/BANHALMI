@@ -90,8 +90,8 @@ test('sparse upper strokes fade on the photographed home and portrait surfaces',
   await page.setViewportSize({width:1180,height:820});
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/',{waitUntil:'domcontentloaded'});
-  await expect(page.locator('.hero-copy-only')).toHaveCSS('background-image',/blue-fold\.svg\?v=quiet-v5-abstract/);
-  await expect(page.locator('#services')).toHaveCSS('background-image',/paper-fold\.svg\?v=quiet-v5-abstract/);
+  await expect(page.locator('.hero-copy-only')).toHaveCSS('background-image',/blue-fold\.svg\?v=quiet-v6-circular/);
+  await expect(page.locator('#services')).toHaveCSS('background-image',/paper-fold\.svg\?v=quiet-v6-circular/);
   await page.goto('/portrait/',{waitUntil:'domcontentloaded'});
   for(const scope of ['[data-service-first-fold]']){
     const el=page.locator(scope);
@@ -100,7 +100,7 @@ test('sparse upper strokes fade on the photographed home and portrait surfaces',
       const s=getComputedStyle(e,'::before');
       return {image:s.backgroundImage,mask:s.maskImage,repeat:s.backgroundRepeat};
     });
-    expect(ink.image).toMatch(/blue-index\.svg\?v=quiet-v5-abstract/);
+    expect(ink.image).toMatch(/blue-index\.svg\?v=quiet-v6-circular/);
     expect(ink.image).not.toContain('repeating-linear-gradient');
     expect(ink.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
     expect(ink.repeat).toBe('no-repeat');
