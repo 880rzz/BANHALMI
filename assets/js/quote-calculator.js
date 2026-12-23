@@ -87,7 +87,9 @@
   function val(f,n,d){var checkedField=f.querySelector('[name="'+n+'"]:checked');if(checkedField)return checkedField.value;var field=f.querySelector('[name="'+n+'"]');if(!field)return d;if(field.type==='radio'||field.type==='checkbox')return d;return field.value;}
   function num(f,n,d){var e=f.querySelector('[name="'+n+'"]'),x=e?parseFloat(e.value):d;return isFinite(x)?x:d;}
   function checked(f,n){return Array.prototype.map.call(f.querySelectorAll('[name="'+n+'"]:checked'),function(e){return e.value;});}
-  function money(v,currency,language){var n=Number(v);if(!isFinite(n))n=0;var code=currency||'EUR',locale=code==='HUF'?'hu-HU':language==='de'?'de-AT':language==='hu'?'hu-HU':'en-GB';return new Intl.NumberFormat(locale,{style:'currency',currency:code,minimumFractionDigits:code==='HUF'?0:2,maximumFractionDigits:code==='HUF'?0:2}).format(n);}
+  // Reuse currency formatters across lines and paint passes; canonical HUF/EUR rounding is unchanged.
+  var moneyFormatters=new Map();
+  function money(v,currency,language){var n=Number(v);if(!isFinite(n))n=0;var code=currency||'EUR',locale=code==='HUF'?'hu-HU':language==='de'?'de-AT':language==='hu'?'hu-HU':'en-GB';var key=locale+'|'+code,formatter=moneyFormatters.get(key);if(!formatter){formatter=new Intl.NumberFormat(locale,{style:'currency',currency:code,minimumFractionDigits:code==='HUF'?0:2,maximumFractionDigits:code==='HUF'?0:2});moneyFormatters.set(key,formatter);}return formatter.format(n);}
   function lang(f){var l=(f.getAttribute('data-lang')||'en').toLowerCase();return l.indexOf('hu')===0?'hu':l.indexOf('de')===0?'de':'en';}
   function isPrivateEvent(f){return !!f.querySelector('[name="category"][data-private-event="true"]:checked');}
   function privateEventPackage(f){
