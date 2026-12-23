@@ -35,11 +35,11 @@ export function schemaFor(policy, locale) {
   });
   return {'@context':'https://schema.org','@graph':[
     {
-      '@type':'WebPage','@id':local.page+'#webpage',url:local.page,name:local.name+' | BANHALMI Photography',
+      '@type':'WebPage','@id':local.page+'#webpage',url:local.page,name:local.name+' | BANHALMI Photography',description:local.pageDescription,
       inLanguage:locale,isPartOf:{'@id':site+'#website'},mainEntity:{'@id':policy.serviceId}
     },{
       '@type':'Service','@id':policy.serviceId,url:policy.locales.en.page,
-      name:local.name,serviceType:local.serviceType,
+      name:local.name,description:local.serviceDescription,serviceType:local.serviceType,
       areaServed:place,audience:{'@type':'BusinessAudience',audienceType:local.audience},
       provider:{'@id':policy.providerId},
       offers:[offer(local.standard,gross.standard),offer(local.member,gross.verifiedAmChamAustriaMember)]
@@ -58,11 +58,12 @@ function publish(root, check) {
     if(check) assert.equal(current,proposed,file+': stale monthly evidence; regenerate with node tools/monthly-photography-evidence.mjs --write');
     else if(current!==proposed) fs.writeFileSync(resolve(file),proposed);
   };
-  for (const [locale,{page,name}] of Object.entries(policy.locales)) {
+  for (const [locale,{page,name,pageDescription}] of Object.entries(policy.locales)) {
     const file = new URL(page).pathname.slice(1)+'index.html';
     replacement(file, html => {
       assert(html.includes('<h1>'+name+'</h1>'),file+': visible heading has drifted');
       assert(html.includes('rel="canonical" href="'+page+'"'),file+': canonical route has drifted');
+      assert(html.includes('<meta name="description" content="'+pageDescription+'">'),file+': metadata has drifted from monthly policy');
       const block = `<script type="application/ld+json" data-monthly-photography-evidence>\n${JSON.stringify(schemaFor(policy,locale))}\n</script>\n`;
       const without = html.replace(/<script type="application\/ld\+json" data-monthly-photography-evidence>[\s\S]*?<\/script>\n/,'');
       assert(without.includes('</head>'),file+': no head');

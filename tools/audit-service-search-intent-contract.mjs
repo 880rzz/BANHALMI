@@ -243,9 +243,9 @@ if (!serviceLinkCss.includes(String.raw`content:"\2060\202f\203a" / ""`) ||
 }
 
 const protectedHomepageTitles = new Map([
-  ['index.html', 'BANHALMI | Portrait & brand photography | Vienna–Budapest'],
-  ['hu/index.html', 'BANHALMI | Portréfotózás és brandfotózás | Bécs–Budapest'],
-  ['de-at/index.html', 'BANHALMI | Porträt- & Brandfotografie | Wien–Budapest']
+  ['index.html', 'BANHALMI | Visual positioning & photography | Vienna–Budapest'],
+  ['hu/index.html', 'BANHALMI | Vizuális pozicionálás és fotózás | Bécs–Budapest'],
+  ['de-at/index.html', 'BANHALMI | Visuelle Positionierung & Fotografie | Wien–Budapest']
 ]);
 for (const [path, expected] of protectedHomepageTitles) {
   const actual = extractTitle(fs.readFileSync(path, 'utf8'));

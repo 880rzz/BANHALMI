@@ -34,7 +34,7 @@ for (const [query, owner] of [
 const homes = [
   {
     path: 'index.html',
-    title: 'BANHALMI | Portrait & brand photography | Vienna–Budapest',
+    title: 'BANHALMI | Visual positioning & photography | Vienna–Budapest',
     routes: ["/portrait/","/lifestyle/","/event-photography/"],
     anchors: [
       'Portrait photography in Vienna &amp; Budapest ›',
@@ -44,7 +44,7 @@ const homes = [
   },
   {
     path: 'hu/index.html',
-    title: 'BANHALMI | Portréfotózás és brandfotózás | Bécs–Budapest',
+    title: 'BANHALMI | Vizuális pozicionálás és fotózás | Bécs–Budapest',
     routes: ["/hu/portre/","/hu/brand/","/hu/rendezvenyfotozas/"],
     anchors: [
       'Portréfotózás Bécsben és Budapesten ›',
@@ -54,7 +54,7 @@ const homes = [
   },
   {
     path: 'de-at/index.html',
-    title: 'BANHALMI | Porträt- & Brandfotografie | Wien–Budapest',
+    title: 'BANHALMI | Visuelle Positionierung & Fotografie | Wien–Budapest',
     routes: ["/de-at/portrait/","/de-at/brand/","/de-at/eventfotografie/"],
     anchors: [
       'Porträtfotografie in Wien &amp; Budapest ›',
