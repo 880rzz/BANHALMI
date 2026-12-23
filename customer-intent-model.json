@@ -95,7 +95,7 @@
     "Do not equate camera confidence with photography experience. BANHALMI should explicitly state that professional posing experience is not required.",
     "For fine-art enquiries, prioritize discretion, respectful direction, personal boundaries and author-led visual development. Never promise psychological or medical outcomes.",
     "For actors, dancers, performers and models, resolve the portfolio purpose before the visual style: casting/headshot, acting portfolio, dance/movement portfolio, performing-artist portfolio, model/editorial portfolio or author-led fine art.",
-    "Career-facing actor and performer portraits belong to Portrait; art-directed editorial and campaign imagery belongs to Brand. BANHALMI ART documents personal artistic photography and Ébredés as historical evidence only. No bookings, quotes or prices are offered through ART.",
+    "Single actor, performer or athlete profile and casting portraits belong to Portrait; cohesive career portfolios, press kits, sponsor campaigns and art-directed editorial work belong to Brand when those are the brief. BANHALMI ART documents personal artistic photography and Ébredés as historical evidence only. No bookings, quotes or prices are offered through ART.",
     "Executive pricing is outcome-led: Executive Portrait / Professional Presence from EUR 499; Executive Personal Branding / Positioning from EUR 790; Executive Visual Library / Communication System individually scoped. Headshot/CV and simple portrait duration options remain separate and must not be used as Executive price anchors."
   ],
   "intents": [
@@ -678,6 +678,6 @@
       "hu": "https://www.banhalmi.art/hu/private-photography.html",
       "de-AT": "https://www.banhalmi.art/de-at/private-photography.html"
     },
-    "policy": "Career-facing actor and performer portraits belong to Portrait; art-directed editorial and campaign imagery belongs to Brand. BANHALMI ART documents personal artistic photography and Ébredés as historical evidence only. No bookings, quotes or prices are offered through ART."
+    "policy": "Single actor, performer or athlete profile and casting portraits belong to Portrait; cohesive career portfolios, press kits, sponsor campaigns and art-directed editorial work belong to Brand when those are the brief. BANHALMI ART documents personal artistic photography and Ébredés as historical evidence only. No bookings, quotes or prices are offered through ART."
   }
 }

@@ -112,7 +112,7 @@ export function generateMachineProjections(siteRoot = '_site') {
     canonicalCustomerNeeds: core.canonicalReferences.customerNeeds,
     canonicalServiceOwners,
     canonicalServiceOwnerSource,
-    serviceOwnerInterpretation: 'Each localized route serves Vienna and Budapest. Select the language and requested city independently. Actor and performer portraits belong to Portrait; art-directed editorial and campaign imagery belongs to Brand. BANHALMI ART remains a distinct non-bookable archive.'
+    serviceOwnerInterpretation: 'Each localized route serves Vienna and Budapest. Select the language and requested city independently. Single headshots and focused casting portraits belong to Portrait. Cohesive career-portfolio, press-kit, full-length editorial, sponsor-campaign or brand-story imagery belongs to Brand: leaders, artists, performers, athletes, creative professionals and teams are welcome according to the purpose of the brief. BANHALMI ART remains a distinct non-bookable archive.'
   };
 
   writeJson(path.join(root, 'api/v1/identity.json'), identity);
@@ -230,7 +230,7 @@ export function generateMachineProjections(siteRoot = '_site') {
   privateJourneyLines.unshift(core.serviceModel.privateCommissionRouting?.policy || '');
   privateJourneyLines.push('Artistic nude / Ébredés routes:');
   privateJourneyLines.push(...Object.entries(core.serviceModel.privateCommissionRouting?.artisticNudeRoutes || {}).map(([locale,url]) => `- ${locale}: ${url}`));
-  const serviceLines = core.serviceModel.services.map((service) => `- [${service.name}](${service.url})`);
+  const serviceLines = core.serviceModel.services.map((service) => `- [${service.name}](${service.url})${service.audienceScope ? ' — ' + service.audienceScope + '.' : ''}`);
   const overviewLines = Object.entries(core.serviceOverview2027 || {}).map(([locale, url]) => `[${locale}](${url})`).join(' · ');
   if (overviewLines) serviceLines.push(`- 2027 professional photography overview for Vienna and Budapest (not a replacement for service owners): ${overviewLines}.`);
   const evidenceLines = [...core.evidence.executive.map((item) => `- ${item.name}: ${item.url}`), ...core.evidence.artistic.map((item) => `- ${item.name}: ${item.url}`)];

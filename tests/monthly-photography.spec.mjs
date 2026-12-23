@@ -133,7 +133,7 @@ for (const [plan,quote] of routes) for (const width of [820,1024]) {
       }
       expect(layers.base).toMatch(/linear-gradient/);
     }
-    const asset = await page.request.get('/assets/img/brand/diagonal/blue-index.svg?v=quiet-v3-sparse');
+    const asset = await page.request.get('/assets/img/brand/diagonal/blue-index.svg?v=quiet-v4-gilt');
     expect(asset.ok()).toBe(true);
     await page.emulateMedia({forcedColors:'active'});
     await expect(page.locator('.ro-card.ro-notes')).toHaveCSS('background-image','none');

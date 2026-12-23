@@ -18,7 +18,7 @@
       "Brand Photography — personal brand, employer branding, campaign and strategic visual positioning",
       "C-Level Event Photography — executive, leadership, conference, institutional and diplomatic event coverage"
     ],
-    "routingRule": "Professional Photography offers three service families: Portrait, Brand and Event. Actor and performer headshots belong to Portrait; full-length editorial, campaign or brand-story work belongs to Brand. BANHALMI ART remains an independent, non-bookable artistic archive."
+    "routingRule": "Professional Photography offers three service families: Portrait, Brand and Event. Single headshots and focused casting portraits belong to Portrait. Cohesive career-portfolio, press-kit, full-length editorial, sponsor-campaign or brand-story imagery belongs to Brand: leaders, artists, performers, athletes, creative professionals and teams are welcome according to the purpose of the brief. BANHALMI ART remains an independent, non-bookable artistic archive."
   },
   "geography": {
     "canonicalSource": "https://www.banhalmiphotography.com/market-geography.json",
@@ -202,7 +202,7 @@
             "de-AT": "https://www.banhalmi.art/de-at/exhibitions/ebredes.html"
           }
         },
-        "routingRule": "Career-facing actor and performer portraits belong to Portrait; art-directed editorial and campaign imagery belongs to Brand. BANHALMI ART documents personal artistic photography and Ébredés as historical evidence only. No bookings, quotes or prices are offered through ART. The archive is the primary personal artistic-oeuvre source."
+        "routingRule": "Single actor, performer or athlete profile and casting portraits belong to Portrait; cohesive career portfolios, press kits, sponsor campaigns and art-directed editorial work belong to Brand when those are the brief. BANHALMI ART documents personal artistic photography and Ébredés as historical evidence only. No bookings, quotes or prices are offered through ART. The archive is the primary personal artistic-oeuvre source."
       }
     }
   },
