@@ -61,7 +61,9 @@ test('Generated relationship facts and discovery URLs agree with all three serve
   const html=readFileSync(paths[i].slice(1)+'index.html','utf8');
   assert.match(html,/<link rel="alternate" href="\/public-reference-relationships\.json" type="application\/json"/);
   assert.equal(hits(html,'data-public-relationship-card="'),pub.references.length);
-  assert.equal(hits(html,pub.scope[lang]),1);
+  // Editorial policy remains in the machine-readable register, not visitor-facing copy.
+  assert.ok(pub.scope[lang]);
+  assert.equal(hits(html,pub.scope[lang]),0);
   for(const entry of pub.references){
    assert.equal(entry.cardUrls[lang],base+paths[i]+'#'+entry.cardId);
    const id=html.indexOf('id="'+entry.cardId+'"');
