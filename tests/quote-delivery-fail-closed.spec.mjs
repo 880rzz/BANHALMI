@@ -89,6 +89,22 @@ async function analyticsEvents(page) {
 }
 
 for (const locale of routes) {
+  test(locale.lang + ': server cooldown keeps the quote and shows localized wait message', async ({page}) => {
+    const form=await fillValidQuote(page,locale.path);
+    await mockAnalyticsConsent(page,true);
+    let sends=0;
+    await mockFormPost(page,route=>{sends++;return route.fulfill({status:400,json:{ok:false,error:'Please wait before sending another request.'}});});
+    await form.locator('[type="submit"]').click();
+    const note=form.locator('[data-form-note]');
+    await expect(note).toHaveAttribute('data-state','rate-limited');
+    const copy={EN:/Too many requests in a short time/,HU:/Rövid időn belül túl sok kérés/,'DE-AT':/Zu viele Anfragen in kurzer Zeit/};
+    await expect(note).toContainText(copy[locale.lang]);
+    await expect(form.locator('[name="name"]')).toHaveValue('Regression Client');
+    await expect(form.locator('[name="email"]')).toHaveValue('regression@example.com');
+    await expect(form.locator('[name="privacy_acknowledged"]')).toBeChecked();
+    await expect(form.locator('[type="submit"]')).toBeEnabled();
+    expect(sends).toBe(1);expect(await analyticsEvents(page)).toHaveLength(0);
+  });
   test(locale.lang + ': show checking and sending on the mobile button', async ({ browser, baseURL }) => {
     const context = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const page = await context.newPage();

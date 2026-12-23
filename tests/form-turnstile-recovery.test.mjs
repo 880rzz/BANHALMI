@@ -176,6 +176,10 @@ test('delivery cooldown is recognized without turning unknown outcomes into a su
   assert.equal(api.isRateLimited(429, null), true);
   assert.equal(api.isRateLimited(400, {ok:false, code:'rate_limited'}), true);
   assert.equal(api.isRateLimited(400, {ok:false, error:'Please wait before trying again.'}), true);
+  // Exact response text from the active shared Apps Script cooldown branch.
+  assert.equal(api.isRateLimited(400, {ok:false, error:'Please wait before sending another request.'}), true);
+  assert.equal(api.isRateLimited(200, {ok:true, error:'Please wait before sending another request.'}), false);
+  assert.equal(api.isRateLimited(400, {ok:false, error:'Please wait while we check the request.'}), false);
   assert.equal(api.isRateLimited(502, {ok:false, error:'The form service is temporarily unavailable.'}), false);
   assert.equal(api.isRateLimited(200, {ok:true, error:'Please wait before trying again.'}), false);
   assert.match(api.rateLimitMessage(form), /beírt adatok megmaradtak/);
