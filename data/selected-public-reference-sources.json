@@ -416,7 +416,8 @@
       "Szösszenetek · 2017-es könyv"
     ],
     "sources": [
-      "https://www.banhalmi.art/hu/books/book-szosszenetek.html"
+      "https://www.banhalmi.art/hu/books/book-szosszenetek.html",
+      "https://www.lensculture.com/books/20591-szosszenetek"
     ],
     "date": "2017",
     "credit": "Bánhalmi Norbert"
@@ -582,7 +583,9 @@
       "A Nő világa · fotókönyv"
     ],
     "date": "2018",
-    "sources": [],
+    "sources": [
+      "https://www.antikvarium.hu/konyv/banhalmi-norbert-a-no-vilaga-20013245-1"
+    ],
     "credit": "Bánhalmi Norbert"
   },
   {
@@ -640,5 +643,41 @@
     "kind": "press",
     "credit": "Bánhalmi Norbert",
     "sources": []
+  },
+  {
+    "url": "https://bookberry.hu/termek/meses-konyv/",
+    "title": "Mesés könyv · anthology",
+    "publisher": "Bookberry",
+    "kind": "portfolio",
+    "titles": [
+      "Mesés könyv · anthology",
+      "Mesés könyv · Anthologie",
+      "Mesés könyv · antológia"
+    ],
+    "sources": [
+      "https://www.antikvarium.hu/konyv/carol-souya-meses-konyv-tobbszorosen-dedikalt-peldany-1250240-0",
+      "https://www.banhalmi.art/hu/books/book-meses-konyv.html"
+    ],
+    "date": "2019-11-23",
+    "dateKind": "publication",
+    "credit": "Bánhalmi Norbert"
+  },
+  {
+    "url": "https://www.stilusestechnika.hu/termek/papaya-therapy-a-menopauza-szexi/",
+    "title": "A menopauza szexi · photobook",
+    "publisher": "Stílus és Technika",
+    "kind": "portfolio",
+    "titles": [
+      "A menopauza szexi · photobook",
+      "A menopauza szexi · Fotobuch",
+      "A menopauza szexi · fotókönyv"
+    ],
+    "sources": [
+      "https://fuga.org.hu/fevent/a-menopauza-szexi-konyvbemutato-es-kiallitas/",
+      "https://www.banhalmi.art/hu/books/book-menopauza-szexi.html"
+    ],
+    "date": "2026-11-13",
+    "dateKind": "publication",
+    "credit": "Bánhalmi Norbert / Nagy Réka Hanna"
   }
 ]

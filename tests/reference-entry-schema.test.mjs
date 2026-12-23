@@ -19,6 +19,7 @@ const reviewedCoverURLs=new Set([
  '/assets/img/events/gallery/vienna-hungarian-delegation-greeting.webp'
 ].map(path=>base+path));
 const wikiRights=new Map(JSON.parse(fs.readFileSync('data/wiki-portrait-uses.json','utf8')).map(r=>[base+r.original.preview.path,r]));
+const bookFacts=new Map(JSON.parse(fs.readFileSync('data/reference-book-bibliography.json','utf8')).map(b=>[b.anchor,b]));
 const verifiedFacts=new Map(JSON.parse(fs.readFileSync('data/reference-verified-public-facts.json','utf8')).map(f=>[f.id,f]));
 const commissionedPortraits=JSON.parse(fs.readFileSync('data/reference-commissioned-portraits.json','utf8'));
 const commissionIds=new Set(commissionedPortraits.map(x=>x.id));
@@ -85,7 +86,7 @@ function inspect(path,i){
      if(wikiRights.has(image.contentUrl)){const r=wikiRights.get(image.contentUrl);assert.equal(id,'wikipedia-'+r.id);assert.equal(image.license,r.photoLicense);assert.equal(image.creator.name,r.credits);assert.equal(image.copyrightHolder.name,r.credits);assert.equal(image.isBasedOn.url,r.source);assert.equal(image.acquireLicensePage,r.source);}
     }
     assert.doesNotMatch(JSON.stringify(unqualified),/"(?:author|creator|publisher|datePublished|startDate|endDate|copyrightHolder|location)"/);
-    if(!verifiedFacts.has(id)&&!commissionIds.has(id))assert.ok(!about&&!subjectOf,'fallback must not invent an event or publisher: '+id);
+    if(!verifiedFacts.has(id)&&!commissionIds.has(id)&&!bookFacts.has(id))assert.ok(!about&&!subjectOf,'fallback must not invent an event or publisher: '+id);
     if(detail.image){
      assert.ok(detail.image.contentUrl.startsWith(base+'/assets/'));
      assert.ok(detail.image.height>0&&detail.image.width>0&&detail.image.name);
@@ -194,7 +195,7 @@ test('Primary reference cards project only the same visibly linked people, not r
    assert.deepEqual(node?.mentions||[],fromMarkup,id);
    checked+=fromMarkup.length;
   }
-  assert.equal(checked,194+commissionedPortraits.length,path+' expected verified profile mentions');
+  assert.equal(checked,203+commissionedPortraits.length,path+' expected verified profile mentions');
  }
 });
 
@@ -339,5 +340,25 @@ test('Signature 40 publication and headshot commission retain separate dates, en
    assert.ok(!image.creator&&!image.license&&!image.copyrightHolder&&!image.creditText&&!image.acquireLicensePage);
   }
   assert.ok(!node.publisher&&!node.subjectOf&&!node.about.publisher&&!node.about.startDate&&!node.about.datePublished);
+ }
+});
+
+test('Five books have one stable ISBN-bearing card, localized archive and evidence-specific contributor roles',()=>{
+ for(const [i,path] of paths.entries()){
+  const canonical=base+path,html=fs.readFileSync(path.slice(1)+'index.html','utf8');
+  const graph=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([,raw])=>{const n=JSON.parse(raw);return n['@graph']||[n];});
+  for(const [id,b] of bookFacts){
+   const node=graph.find(x=>x['@id']===canonical+'#'+id);
+   assert.equal(node.about['@type'],'Book');
+   assert.equal(node.about.isbn,b.isbn);
+   assert.equal(node.about.datePublished,b.published);
+   assert.equal(node.about.url,'https://www.banhalmi.art'+['','/de-at','/hu'][i]+b.art);
+   assert.deepEqual((node.about.author||[]).map(x=>x.name),b.authors);
+   assert.deepEqual(node.about.contributor.map(x=>x.name),[...b.photographers,...b.contributors]);
+   assert.equal(graph.filter(x=>x.about?.isbn===b.isbn).length,1);
+   const p=html.indexOf('id="'+id+'"');const card=html.slice(html.lastIndexOf('<article ',p),html.indexOf('</article>',p));
+   assert.ok(card.includes(b.isbn)&&card.includes(node.about.url),id);
+   assert.equal(node.about.license,undefined);
+  }
  }
 });

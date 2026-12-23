@@ -1,0 +1,214 @@
+[
+  {
+    "id": "ebredes",
+    "anchor": "project-ebredes",
+    "primary": null,
+    "art": "/books/book-ebredes.html",
+    "isbn": "978-963-12-8663-2",
+    "title": [
+      "Ébredés — The New Beginning!",
+      "Ébredés — Der Neubeginn!",
+      "Ébredés – az Új kezdet!"
+    ],
+    "published": "2017",
+    "story": [
+      "The 2017 photobook pairs Norbert Bánhalmi’s photographs with the participants’ own accounts, with text by Erika Elek and contributions from Dr Magdolna Dank and Dr Imre Csernus. VEOL reported on a separate book presentation and exhibition in Veszprém in 2018.",
+      "Der Fotoband von 2017 verbindet Norbert Bánhalmis Aufnahmen mit persönlichen Berichten der Porträtierten. Die Texte gestaltete Erika Elek, mit Beiträgen von Dr. Magdolna Dank und Dr. Imre Csernus. VEOL berichtete 2018 über eine eigene Buchpräsentation mit Ausstellung in Veszprém.",
+      "A 2017-es fotókönyv Bánhalmi Norbert képeit a résztvevők saját történeteivel kapcsolja össze. A szövegeket Elek Erika formálta meg, dr. Dank Magdolna és dr. Csernus Imre közreműködött. A VEOL egy külön, 2018-as veszprémi könyvbemutatóról és kiállításról számolt be."
+    ],
+    "authors": [],
+    "photographers": [
+      "Bánhalmi Norbert"
+    ],
+    "contributors": [
+      "Elek Erika",
+      "Dank Magdolna",
+      "Csernus Imre"
+    ],
+    "profiles": [
+      {
+        "names": [
+          "Magdolna Dank",
+          "Magdolna Dank",
+          "Dank Magdolna"
+        ],
+        "url": "https://semmelweis.hu/hirek/2024/12/14/szenior-akademia-fokuszban-a-daganatos-megbetegedesek/"
+      },
+      {
+        "names": [
+          "Imre Csernus",
+          "Imre Csernus",
+          "Csernus Imre"
+        ],
+        "url": "https://www.videoklinika.hu/orvos/dr_csernus_imre"
+      },
+      {
+        "names": [
+          "Erika Elek",
+          "Erika Elek",
+          "Elek Erika"
+        ],
+        "url": "https://vehir.hu/cikk/40103-kepesek-vagyunk-legyozni-a-rakot"
+      }
+    ]
+  },
+  {
+    "id": "szosszenetek",
+    "anchor": "reference-entry-d7b4f5ebf7bb05ed2b5f",
+    "primary": "https://epa.oszk.hu/01900/01927/00394/#3948",
+    "art": "/books/book-szosszenetek.html",
+    "isbn": "978-615-00-0053-4",
+    "title": [
+      "Szösszenetek · photobook",
+      "Szösszenetek · Fotobuch",
+      "Szösszenetek · fotókönyv"
+    ],
+    "published": "2017",
+    "story": [
+      "Szösszenetek brings poetry, photography and moving image together. The 2017 edition credits Bánhalmi Norbert for the photographs; the ART record names Vincent & Vincent, Olga Kovács and Péter Telekes among the collaborators.",
+      "Szösszenetek verbindet Lyrik, Fotografie und Bewegtbild. Die Ausgabe von 2017 nennt Norbert Bánhalmi für die Fotografien; BANHALMI ART führt Vincent & Vincent, Olga Kovács und Péter Telekes als Mitwirkende an.",
+      "A Szösszenetek a költészetet, a fotográfiát és a mozgóképet kapcsolja össze. A 2017-es kiadás fotóit Bánhalmi Norbert készítette; az ART-adatlap Vincent & Vincentet, Kovács Olgát és Telekes Pétert is megnevezi a közreműködők között."
+    ],
+    "authors": [],
+    "photographers": [
+      "Bánhalmi Norbert"
+    ],
+    "contributors": [
+      "Kovács Olga",
+      "Telekes Péter"
+    ]
+  },
+  {
+    "id": "anovilaga",
+    "anchor": "reference-entry-794f3eb36b8633d2020e",
+    "primary": "https://www.banhalmi.art/hu/books/book-anovilaga.html",
+    "art": "/books/book-anovilaga.html",
+    "isbn": "978-615-00-1829-4",
+    "title": [
+      "A Nő világa · The World of Woman",
+      "A Nő világa · Fotobuch",
+      "A Nő világa · fotókönyv"
+    ],
+    "published": "2018",
+    "story": [
+      "Norbert Bánhalmi’s 2018 photobook combines portraits and writing about changing stages of women’s lives. Miklós Vámos wrote the foreword; Éva Lénárt edited the book. Mindennapi Könyv reviewed the book.",
+      "Der Fotoband von Norbert Bánhalmi aus dem Jahr 2018 verbindet Porträts und Texte zu unterschiedlichen Lebensphasen von Frauen. Das Vorwort stammt von Miklós Vámos; Éva Lénárt redigierte den Band. Mindennapi Könyv besprach den Band.",
+      "Bánhalmi Norbert 2018-as fotókönyve portrékon és szövegeken mutatja be a női élet fordulópontjait. Az előszót Vámos Miklós írta, Lénárt Éva szerkesztette a kötetet. A kötetről a Mindennapi Könyv közölt ajánlót."
+    ],
+    "authors": [],
+    "photographers": [
+      "Bánhalmi Norbert"
+    ],
+    "contributors": [
+      "Vámos Miklós",
+      "Lénárt Éva"
+    ],
+    "profiles": [
+      {
+        "names": [
+          "Miklós Vámos",
+          "Miklós Vámos",
+          "Vámos Miklós"
+        ],
+        "url": "https://szepiroktarsasaga.hu/R%C3%A9gi_weboldal/Tagjaink/V%C3%A1mos_Mikl%C3%B3s"
+      },
+      {
+        "names": [
+          "Éva Lénárt",
+          "Éva Lénárt",
+          "Lénárt Éva"
+        ],
+        "url": "https://www.axioart.com/tetel/a-no-vilaga-banhalmi-norbert-1979-szerk-lenart-eva-m"
+      }
+    ]
+  },
+  {
+    "id": "meses-konyv",
+    "anchor": "reference-entry-d684959cb51bc2ea06ef",
+    "primary": "https://bookberry.hu/termek/meses-konyv/",
+    "art": "/books/book-meses-konyv.html",
+    "isbn": "978-615-6030-04-7",
+    "title": [
+      "Mesés könyv · anthology",
+      "Mesés könyv · Anthologie",
+      "Mesés könyv · antológia"
+    ],
+    "published": "2019-11-23",
+    "story": [
+      "Hayden Moore, Carol Souya and Becca Prior wrote the stories in this 2019 LGBT-themed anthology. Norbert Bánhalmi contributed the photographs. The ISBN-matched bookseller record lists 23 November 2019 as the release date.",
+      "Hayden Moore, Carol Souya und Becca Prior schrieben die Texte dieser Anthologie zu LGBT-Themen von 2019. Die Fotografien stammen von Norbert Bánhalmi. Der Bucheintrag mit derselben ISBN nennt den 23. November 2019 als Erscheinungsdatum.",
+      "A 2019-es LMBT-témájú antológia írásai Hayden Moore, Carol Souya és Becca Prior munkái, a fotókat Bánhalmi Norbert készítette. Az ISBN alapján egyező könyvkereskedői adatlap 2019. november 23-át adja meg megjelenésként."
+    ],
+    "authors": [
+      "Hayden Moore",
+      "Carol Souya",
+      "Becca Prior"
+    ],
+    "photographers": [
+      "Bánhalmi Norbert"
+    ],
+    "contributors": [],
+    "profiles": [
+      {
+        "names": [
+          "Hayden Moore",
+          "Hayden Moore",
+          "Hayden Moore"
+        ],
+        "url": "https://publicer.hu/mindig-lenyugoz-az-ha-valaki-nem-tokeletes-ha-kovet-el-hibakat-ha-a-jelleme-is-hagy-nemi-kivannivalot-maga-utan-interju-hayden-moore-ral-2/"
+      },
+      {
+        "names": [
+          "Carol Souya",
+          "Carol Souya",
+          "Carol Souya"
+        ],
+        "url": "https://bookberry.hu/termekcimke/carol-souya/"
+      },
+      {
+        "names": [
+          "Becca Prior",
+          "Becca Prior",
+          "Becca Prior"
+        ],
+        "url": "https://pinkdex.hu/index.php/2018/09/08/az-olvasotabor-olyan-szines-mint-a-konyveim-interju-becca-priorral"
+      }
+    ]
+  },
+  {
+    "id": "menopauza-szexi",
+    "anchor": "reference-entry-4264220961c60d845cdb",
+    "primary": "https://www.stilusestechnika.hu/termek/papaya-therapy-a-menopauza-szexi/",
+    "art": "/books/book-menopauza-szexi.html",
+    "isbn": "978-615-6748-47-8",
+    "title": [
+      "A menopauza szexi · photobook",
+      "A menopauza szexi · Fotobuch",
+      "A menopauza szexi · fotókönyv"
+    ],
+    "published": "2026-11-13",
+    "story": [
+      "Papaya Therapy wrote this 2026 book about menopause. Norbert Bánhalmi initiated the concept and contributed photography alongside Réka Hanna Nagy. The publisher records 13 November 2026 as the publication date; FUGA held a launch and exhibition in Budapest that evening.",
+      "Papaya Therapy schrieb dieses Buch über die Menopause. Norbert Bánhalmi initiierte das Projekt und fotografierte gemeinsam mit Réka Hanna Nagy. Der Verlag nennt den 13. November 2026 als Erscheinungsdatum; am selben Abend fanden bei FUGA in Budapest die Buchpräsentation und eine Ausstellung statt.",
+      "A menopauzáról szóló kötet szerzője a Papaya Therapy. Bánhalmi Norbert ötletgazdaként és Nagy Réka Hanna mellett fotósként működött közre. A kiadó 2026. november 13-át jelöli meg megjelenésként; aznap este a budapesti FUGA adott helyet a könyvbemutatónak és a kiállításnak."
+    ],
+    "authors": [
+      "Papaya Therapy"
+    ],
+    "photographers": [
+      "Bánhalmi Norbert",
+      "Nagy Réka Hanna"
+    ],
+    "contributors": [],
+    "profiles": [
+      {
+        "names": [
+          "Papaya Therapy",
+          "Papaya Therapy",
+          "Papaya Therapy"
+        ],
+        "url": "https://www.lira.hu/hu/szerzo/papaya-therapy-1"
+      }
+    ]
+  }
+]

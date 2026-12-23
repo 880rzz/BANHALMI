@@ -351,6 +351,31 @@ const items=[...rows.values()].filter(x=>x.slug||!claimed.has(identity(x.url))).
   (b.date||'').localeCompare(a.date||'')||a.title.localeCompare(b.title,'en')||a.url.localeCompare(b.url));
 for(const key of firstPartyAlbumLinks.keys())if(items.filter(r=>identity(r.url)===key).length!==1)throw Error('Unresolved Flickr album project: '+key);
 const selectedByUrl=new Map(selectedReferences.map(r=>[r.url,r]));
+const bookByAnchor=new Map(),bookByUrl=new Map();
+for(const b of read('data/reference-book-bibliography.json')){
+ if(!/^(?:project-[a-z-]+|reference-entry-[a-f0-9]{20})$/.test(b.anchor)||bookByAnchor.has(b.anchor)||
+ !/^978-[0-9-]+$/.test(b.isbn)||!date(b.published)||!/^\/books\/book-[a-z-]+\.html$/.test(b.art)||
+ ![b.title,b.story].every(x=>Array.isArray(x)&&x.length===3&&x.every(y=>typeof y==='string'&&y.trim()))||
+ (b.primary&&(!selectedByUrl.has(b.primary)||referenceRecordAnchor(identity(b.primary))!==b.anchor))||
+ ![b.authors,b.photographers,b.contributors].every(x=>Array.isArray(x)&&x.every(y=>typeof y==='string'&&y.trim()))||
+ (b.profiles||[]).some(x=>!Array.isArray(x.names)||x.names.length!==3||!normalize(x.url)))throw Error('Invalid book evidence: '+b.id);
+ bookByAnchor.set(b.anchor,b);if(b.primary)bookByUrl.set(b.primary,b);
+}
+if(bookByAnchor.size!==5)throw Error('Missing reviewed book reference');
+const bookUrl=(b,i)=>'https://www.banhalmi.art'+['','/de-at','/hu'][i]+b.art;
+const bookSource=(b,i)=>externalMedia(bookUrl(b,i),['BANHALMI ART · book record','BANHALMI ART · Buchdatensatz','BANHALMI ART · könyvadatlap'][i]);
+function bookNarrative(b,i){
+ let t=escape(b.story[i]);
+ for(const x of b.profiles||[]){const name=x.names[i];if(t.includes(escape(name)))t=t.replace(escape(name),referencePersonAnchor(name,x.url));}
+ return '<p class="event-reference-story">'+t+'</p>';
+}
+function bookTopic(b,i){
+ const people=(names)=>names.map(name=>({'@type':'Person',name,...(name==='Bánhalmi Norbert'?{'@id':'https://www.banhalmi.art/#about'}:{})}));
+ return {'@type':'Book',name:b.title[i],isbn:b.isbn,datePublished:b.published,inLanguage:'hu',url:bookUrl(b,i),
+ ...(b.authors.length?{author:b.authors.map(name=>name==='Papaya Therapy'?{name}:{'@type':'Person',name})}:{}),
+ contributor:people([...b.photographers,...b.contributors])};
+}
+
 // Exactly matched single photos in named publications and a first-party album; not commissions.
 const pressPhotoHosts=new Map([
  ['kisalfold.hu','cdn.kisalfold.hu'],['kiskegyed.hu','image.kiskegyed.hu'],
@@ -1217,6 +1242,12 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
  const exactCardId=item.attributes?.match(/(?:^|\s)id="([^"]+)"/)?.[1];
  const knownIntro=verifiedPublicFacts.get(exactCardId)?.visibleIntro?.[i];
  if(!subordinate&&knownIntro&&!item.summary&&!item.details)item.summary='<p class="event-reference-story">'+escape(knownIntro)+'</p>';
+ const book=bookByUrl.get(r.url);
+ if(book&&!subordinate){
+  item.summary=bookNarrative(book,i);
+  item.meta=[...(Array.isArray(item.meta)?item.meta:[item.meta]),'<p class="event-reference-meta"><strong>ISBN:</strong> '+escape(book.isbn)+'</p>'];
+  item.primary=[...(item.primary||[]).map(markup=>typeof markup==='string'?markup.replaceAll('https://www.banhalmi.art/hu'+book.art,bookUrl(book,i)):markup),bookSource(book,i)];
+ }
  if(!subordinate)appendAmchamPeople(item,i);
  return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'>'+renderReferenceCard({...item,subordinate,onNarrative})+'</li>';
 }
@@ -1410,12 +1441,13 @@ function renderProject(p,i,illustrated){
  };
  const cover=p.cover?'<figure class="project-cover"'+(p.id==='euforia'?' id="peter-magyar-portrait-sources" tabindex="-1"':'')+'><img src="'+escape(p.cover.path)+'" width="'+p.cover.width+'" height="'+p.cover.height+'" loading="lazy" decoding="async" alt="'+escape(p.cover.caption[i])+'"><figcaption>'+escape(p.cover.caption[i])+' · '+escape(p.cover.credit)+' · '+externalMedia(p.cover.source,['Image source','Bildquelle','Képforrás'][i])+(p.cover.license?' · <a href="'+escape(p.cover.license)+'" rel="license">CC BY-SA 4.0</a> · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'')+'</figcaption></figure>':'';
  const linkedEntries=p.sub.map(render).join('');
- const projectStory='<div class="project-story"><p>'+focusStory(p.story[i],p.id,i,true)+'</p>'+narratives.join('')+'</div>';
+ const projectBook=bookByAnchor.get('project-'+p.id);
+ const projectStory='<div class="project-story"><p>'+focusStory(p.story[i],p.id,i,true)+'</p>'+(projectBook?bookNarrative(projectBook,i):'')+narratives.join('')+'</div>';
  const dateLabel=p.primaryRecord?.date?'<p class="event-reference-meta">'+escape(['ART reference published','ART-Referenz veröffentlicht','Az ART-referencia megjelent'][i])+': <time datetime="'+p.primaryRecord.date+'">'+escape(localeDate(p.primaryRecord.date,languages[i]))+'</time></p>':'';
  const card=renderReferenceCard({variant:'project',classes:'reference-media-project grouped-reference-project',attributes:'id="project-'+p.id+'" tabindex="-1" aria-labelledby="project-title-'+p.id+'"',
-  media:cover,title:escape(p.title[i]),titleId:'project-title-'+p.id,meta:dateLabel,personScope:[p.id],count:p.sub.length,
+  media:cover,title:escape(p.title[i]),titleId:'project-title-'+p.id,meta:dateLabel+(projectBook?'<p class="event-reference-meta"><strong>ISBN:</strong> '+escape(projectBook.isbn)+'</p>':''),personScope:[p.id],count:p.sub.length,
   summary:'<p class="event-reference-story">'+focusStory(p.description[i],p.id,i)+'</p>',details:projectStory,publication:referencePublicationLine('BANHALMI ART',art,i),
-  primary:[externalMedia(art,l[0]),...p.sources.map(x=>externalMedia(x.url,x.labels[i])),...(firstPartyWorkAlbums.get(p.id)||[]).map(row=>externalMedia(row.url,flickrAlbumLabel[i]))],
+  primary:[externalMedia(art,l[0]),...(projectBook?[bookSource(projectBook,i)]:[]),...p.sources.filter(x=>!projectBook||x.url!=='https://www.banhalmi.art/hu'+projectBook.art).map(x=>externalMedia(x.url,x.labels[i])),...(firstPartyWorkAlbums.get(p.id)||[]).map(row=>externalMedia(row.url,flickrAlbumLabel[i]))],
   sources:'<ol class="project-appearance-list">'+linkedEntries+'</ol>',
   label:referenceSourceLabel[i]});
  return '<li class="reference-project-row" data-reference-project="'+p.id+'" data-timeline-date="'+p.sortDate+'">'+card+'</li>';
@@ -1578,6 +1610,8 @@ for(const [i,path] of paths.entries()){
        node.image=image;
        node.about=commissionTopic(commissioned,i);
      }
+     const book=bookByAnchor.get(card.id);
+     if(book){if(node.about)throw Error('Book cannot replace an existing topic: '+card.id);node.about=bookTopic(book,i);}
      attachPublicFacts(node,card,i,canonical);
      if(card.schema)entryNodes.push(card.schema);
      const url=canonical+'#'+card.id;
