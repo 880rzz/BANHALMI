@@ -1,7 +1,4 @@
 
-/* === SOURCE: style.css === */
-/* BANHALMIPHOTOGRAPHY.COM — quiet Apple-like editorial
-   Palette: snow white, deep navy, champagne gold */
 
 :root{
   --bg:#fff;             /* snow white */
@@ -22,8 +19,7 @@
   --textw:680px;
   --wide-textw:820px;
   --radius:22px;
-  /* Canonical design tokens: every block must use this rhythm before adding a
-     page-specific exception. */
+
   --space-1:8px;
   --space-2:12px;
   --space-3:16px;
@@ -35,7 +31,7 @@
   --content-gutter-mobile:24px;
   --control-min:44px;
   --header-h:56px;
-  /* SF stack — Display for headings, Text for body, as apple.com splits them */
+
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -43,7 +39,7 @@
 *{box-sizing:border-box;}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
 @media (prefers-reduced-motion: reduce){
-  
+
   *{animation:none;transition:none;}
 }
 
@@ -85,8 +81,6 @@ section > h2{
   section > h2{padding-left:var(--content-gutter-mobile);padding-right:var(--content-gutter-mobile);}
 }
 
-/* Apple type system: tighter tracking the larger the size, looser the smaller.
-   Display face, weight 600, line-height near 1.05–1.1 on large headings. */
 h1,h2,h3{
   font-family:var(--font-display);
   color:var(--navy);
@@ -108,7 +102,6 @@ p{margin:0 0 1.05em;}
   font-weight:400;
 }
 
-/* ---------- Header ---------- */
 .site-header{
   position:sticky;top:0;z-index:50;
   background:rgba(255,255,255,0.88);
@@ -152,7 +145,6 @@ p{margin:0 0 1.05em;}
   .nav-cta{display:inline-block;margin-top:10px;}
 }
 
-/* ---------- Hero ---------- */
 .hero{padding:96px 0 72px;}
 .hero .eyebrow{color:var(--muted);font-size:0.8rem;font-weight:500;letter-spacing:0.04em;margin-bottom:22px;}
 .hero h1{max-width:17ch;}
@@ -167,7 +159,6 @@ p{margin:0 0 1.05em;}
 }
 .hero-figure .ph{color:var(--muted);font-size:0.8rem;letter-spacing:0.16em;text-transform:uppercase;}
 
-/* ---------- Buttons ---------- */
 .btn{
   display:inline-block;border-radius:var(--bn-action-radius);font-weight:550;
   padding:11px 24px;letter-spacing:-0.006em;transition:background-color .2s ease,border-color .2s ease,color .2s ease;cursor:pointer;border:1px solid transparent;
@@ -180,7 +171,6 @@ p{margin:0 0 1.05em;}
 .btn-link{display:inline-flex;align-items:center;gap:4px;color:var(--navy);letter-spacing:-0.006em;}
 .btn-link::after{content:none;}
 
-/* ---------- Sections ---------- */
 main>section{padding:72px 0;}
 .section-band{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
 .section-head{max-width:58ch;margin-bottom:44px;}
@@ -189,7 +179,6 @@ main>section{padding:72px 0;}
 .prose{max-width:60ch;}
 .prose p{color:var(--ink);}
 
-/* ---------- Cards ---------- */
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 @media (max-width:720px){.cards{grid-template-columns:1fr;}}
 .card{
@@ -201,13 +190,11 @@ main>section{padding:72px 0;}
 .card p{color:var(--muted);font-size:0.96rem;margin:0;line-height:1.5;}
 .card .more{display:inline-flex;align-items:center;gap:3px;margin-top:18px;color:var(--navy);font-size:0.9rem;letter-spacing:-0.006em;}
 
-/* ---------- Lists ---------- */
 .ticks{list-style:none;padding:0;margin:0;columns:2;column-gap:44px;}
 @media (max-width:560px){.ticks{columns:1;}}
 .ticks li{padding:8px 0 8px 20px;position:relative;color:var(--graphite);break-inside:avoid;}
 .ticks li::before{content:"";position:absolute;left:0;top:17px;width:5px;height:5px;background:var(--gold);border-radius:50%;}
 
-/* ---------- Steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;counter-reset:s;}
 @media (max-width:720px){.steps{grid-template-columns:1fr;}}
 .step{padding-top:20px;border-top:1px solid var(--line);}
@@ -215,7 +202,6 @@ main>section{padding:72px 0;}
 .step h3{margin-top:6px;}
 .step p{color:var(--muted);font-size:0.96rem;margin:8px 0 0;line-height:1.5;}
 
-/* ---------- Image slot ---------- */
 .img-slot{
   background:linear-gradient(135deg,#ece9df,#f6f4ee);
   border:1px solid var(--line);border-radius:14px;
@@ -229,8 +215,6 @@ main>section{padding:72px 0;}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
 @media (max-width:820px){.split{grid-template-columns:1fr;gap:30px;}}
 
-/* ---------- FAQ ---------- */
-
 .faq details{border-bottom:1px solid var(--line);padding:6px 0;}
 .faq summary{
   cursor:pointer;list-style:none;position:relative;padding:18px 44px 18px 0;font-weight:500;color:var(--navy);
@@ -242,13 +226,11 @@ main>section{padding:72px 0;}
 .faq details[open] summary::after{content:"–";}
 .faq details p{color:var(--muted);margin:0 0 18px;font-size:1rem;line-height:1.55;max-width:62ch;}
 
-/* ---------- CTA band ---------- */
 .cta-band{background:var(--navy);color:#C7CCD8;text-align:center;}
 .cta-band h2{color:#fff;max-width:22ch;margin:0 auto 28px;}
 .cta-band .btn-primary{background:#fff;color:var(--navy);}
 .cta-band .btn-primary:hover{background:#eef0f4;color:var(--navy);}
 
-/* ---------- Form ---------- */
 .form{max-width:660px;}
 .field{margin-bottom:20px;}
 .field label{display:block;font-size:0.85rem;color:var(--graphite);margin-bottom:8px;font-weight:500;letter-spacing:-0.006em;}
@@ -261,8 +243,7 @@ main>section{padding:72px 0;}
 .field textarea{min-height:130px;resize:vertical;}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
 @media (max-width:560px){.grid-2{grid-template-columns:1fr;}}
-/* Date inputs have an intrinsic picker width; size this pair from the form's
-   own track, not the viewport. A full label and native control fit in 12rem. */
+
 html body main .availability-block .availability-row{
   grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));
 }
@@ -275,13 +256,10 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:0.92rem;color:var(--muted);}
 .consent input{width:auto;margin-top:4px;}
 
-/* ---------- Legal ---------- */
-
 .legal h2{font-size:1.3rem;margin:34px 0 12px;}
 .legal p,.legal li{color:var(--graphite);font-size:1rem;}
 .note-panel{background:var(--bg-alt);border-left:3px solid var(--gold);padding:14px 18px;font-size:0.92rem;color:var(--muted);border-radius:0 4px 4px 0;margin:18px 0;}
 
-/* ---------- Footer ---------- */
 .site-footer{background:#162740;color:#AEB4C2;padding:58px 0 30px;font-size:0.92rem;}
 .footer-grid{display:grid;grid-template-columns:minmax(240px,2fr) repeat(5,minmax(135px,1fr));gap:30px;align-items:start;}
 @media (max-width:820px){.footer-grid{grid-template-columns:1fr 1fr;gap:28px;}}
@@ -297,12 +275,10 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
 .footer-bottom a:hover{color:#9AA1B2;}
 .footer-entity{color:#6E7689;font-size:0.84rem;max-width:46ch;line-height:1.55;}
 
-/* ---------- Breadcrumb ---------- */
 .crumb{font-size:0.82rem;color:var(--muted);padding-top:30px;letter-spacing:-0.006em;}
 .crumb a{color:var(--muted);}
 .crumb a:hover{color:var(--navy);}
 
-/* ---------- Cookie ---------- */
 .cookie{
   position:fixed;bottom:18px;left:18px;right:18px;max-width:460px;margin:0 auto;
   background:var(--white);border:1px solid var(--line);border-radius:14px;
@@ -321,14 +297,10 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
   .cookie p{margin:0;}
 }
 
-/* ---------- Reveal ---------- */
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
 .reveal.in{opacity:1;transform:none;}
 @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;}}
 
-/* RTL not required; HU/DE/EN all LTR */
-
-/* ---------- Portfolio / Gallery ---------- */
 .pf-intro{padding:84px 0 28px;}
 .pf-filters{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 4px;}
 .pf-filter{
@@ -363,7 +335,6 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
 .pf-ig a{display:inline-flex;align-items:center;gap:8px;color:var(--navy);font-size:0.95rem;}
 .pf-ig svg{width:18px;height:18px;}
 
-/* ---------- Lightbox ---------- */
 .lb{
   position:fixed;inset:0;z-index:200;display:none;
   background:rgba(14,28,47,.94);
@@ -383,8 +354,6 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
 .lb-close{top:18px;right:18px;transform:none;width:44px;height:44px;font-size:1.2rem;}
 @media (max-width:560px){.lb-prev{left:6px;}.lb-next{right:6px;}.lb-btn{width:42px;height:42px;}}
 
-
-/* ---------- Accessibility / production helpers ---------- */
 .hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
 .location-cards .card p{color:var(--graphite);}
 @media (max-width:1040px){
@@ -396,7 +365,6 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
   main>section{padding:56px 0;}
 }
 
-/* Pricing & Brief Builder */
 .price-card { position: relative; }
 .price-card .price,
 .price-line {
@@ -430,8 +398,6 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
 }
 .pricing-cards .card { min-height: 100%; }
 
-
-/* Production 3.0 Phase 2 — image integration and quote builder polish */
 .editorial-hero,
 .editorial-image{
   margin:0;
@@ -471,7 +437,6 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
 .budget-result strong{color:var(--navy);}
 @media (max-width:720px){.check-grid{grid-template-columns:1fr}.editorial-hero{margin-top:32px}.hero{padding:72px 0 48px}h1{font-size:clamp(2.1rem,10vw,3rem)}}
 
-/* Production 3.0 Phase 5 — BANHALMI brand mark + since 1999 refinement */
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;}
 .brand-logo{width:26px;height:26px;display:inline-block;object-fit:contain;}
 .brand-word{letter-spacing:.12em;}
@@ -487,16 +452,11 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
 .footer-contact-list li{line-height:1.55;}
 @media (max-width:1080px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr;}}
 
-
-/* Phase 8 — guided quote builder */
 .smart-quote-layout{align-items:flex-start;gap:clamp(32px,5vw,72px)}
 .quote-intro{position:sticky;top:104px;align-self:flex-start}.quote-summary-card{margin-top:32px;border:1px solid var(--line);border-radius:22px;padding:26px;background:linear-gradient(180deg,#fff,#faf9f6);box-shadow:0 12px 40px rgba(22,32,58,.05)}
 .quote-total{font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.7rem);line-height:1;color:var(--navy);letter-spacing:-.04em;margin:8px 0 14px}.quote-summary-card dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.quote-summary-card dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.quote-summary-card dd{margin:2px 0 0;color:var(--graphite);font-weight:600}.quote-summary-card p{font-size:.92rem;color:var(--muted);margin:0}.quote-summary-card.reverse{border-color:#8A681F;background:#fffdf7}.quote-step{border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px);background:#fff;margin-bottom:22px}.quote-step h3{font-size:1.08rem;margin-bottom:18px}.category-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.category-card,.option-row{display:block;border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .2s ease}.category-card:hover,.option-row:hover{transform:translateY(-1px);border-color:rgba(183,156,68,.72)}.category-card input,.option-row input{margin-right:9px}.category-card strong{display:block;color:var(--navy);font-size:.98rem}.category-card em{display:block;font-style:normal;color:var(--muted);font-size:.9rem;margin-top:4px}.category-card:has(input:checked),.option-row:has(input:checked){background:#faf7ef;border-color:#8a681f}.option-stack{display:grid;gap:10px;margin-bottom:16px}.conditional-panel[hidden]{display:none}.microcopy,.custom-brief p{font-size:.92rem;color:var(--muted)}.production-grid{margin-top:6px}.custom-brief{border-left:2px solid var(--gold);padding-left:16px;margin:16px 0 22px}.custom-brief h4{margin-bottom:6px;color:var(--navy)}
 @media (max-width:900px){.quote-intro{position:static}.category-grid{grid-template-columns:1fr}.quote-summary-card{margin-top:22px}.quote-step{border-radius:18px}}
 
-
-/* Phase 10 — systematic BANHALMI gold language
-   Gold is used as a quiet editorial accent, never as decoration. */
 :root{
   --gold:#B79C44;
   --gold-deep:#8A681F; /* WCAG AA text gold on white */
@@ -579,8 +539,6 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
   color:var(--ink);
 }
 
-
-/* Phase 11 — footer link clarity / Apple-style interaction */
 .site-footer a,
 .site-footer a:visited,
 .footer-bottom a,
@@ -619,8 +577,6 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
   color:#FFFFFF;
 }
 
-
-/* Production 3.0 Phase 12 — centered black SVG mark on the two-face hero */
 .editorial-hero{position:relative;}
 .editorial-hero .hero-center-logo{
   position:absolute;
@@ -639,8 +595,6 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
   .editorial-hero .hero-center-logo{width:clamp(48px,15vw,86px);opacity:.22;}
 }
 
-
-/* Production 3.0 Phase 14 — footer spacing and brand-logo breathing room */
 .site-footer .wrap{
   max-width:1440px;
 }
@@ -701,8 +655,6 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
   .footer-grid{grid-template-columns:1fr;row-gap:34px;}
 }
 
-/* Production 3.0 Phase 15 — responsive footer grid + editorial bullets
-   Goal: the footer must breathe on desktop and collapse cleanly on tablet/mobile. */
 .site-footer .wrap{
   max-width:min(1480px, calc(100vw - 56px));
 }
@@ -717,9 +669,6 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
   align-items:start;
 }
 
-
-
-/* Production v3 — editorial SEO/GEO and Platon-inspired language sections */
 .editorial-about-expanded{background:#fff;}
 .platon-editorial-copy{color:var(--graphite);}
 .service-context-platon{padding-top:54px;padding-bottom:34px;background:#fff;}
@@ -727,12 +676,10 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
 .service-context-lead{max-width:860px;color:var(--graphite);}
 @media (max-width:720px){.service-context-platon{padding-top:42px}.service-context-lead{font-size:1.08rem;line-height:1.55}.about-longform{font-size:1rem;line-height:1.7}}
 
-/* BANHALMI Production v3 Editorial Edition */
 .banhalmi-platon-service-intro{padding-top:clamp(56px,7vw,112px);padding-bottom:clamp(36px,5vw,80px)}
 .banhalmi-platon-service-intro .about-longform{max-width:920px}
 .banhalmi-platon-service-intro p{font-size:clamp(1.05rem,1.1vw,1.28rem);line-height:1.72;color:var(--ink, #111)}
 
-/* Heritage / legal final polish */
 .legal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
 .legal-grid .card a,.location-cards .card h3 a{color:var(--ink);text-decoration:none;}
 .legal-grid .card a:hover,.location-cards .card h3 a:hover{color:var(--gold-deep);}
@@ -744,14 +691,10 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
 .timeline-item h3 a:hover{color:var(--gold-deep);}
 @media (max-width:860px){.legal-grid{grid-template-columns:1fr}.archive-bridges .more + .more,.heritage-cards .more + .more{margin-left:0;display:flex;}}
 
-
-/* Professional creative network */
 .professional-network .prose{max-width:78ch;}
 .professional-network .prose p{color:var(--graphite);line-height:1.68;}
 .professional-network .cards{margin-top:32px;}
 
-
-/* Final client-journey refinements */
 .project-team-select, .amcham-benefit-box, .project-goals, .project-summary { margin-top: 22px; }
 .amcham-benefit-box, .project-summary { border: 1px solid rgba(32,37,48,.14); border-radius: 22px; padding: 22px; background: rgba(255,255,255,.72); }
 .amcham-copy { margin: 12px 0 16px; color: var(--muted); line-height: 1.65; }
@@ -760,7 +703,6 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
 .contact-custom-quote .cards { align-items: stretch; }
 @media (max-width: 760px){ .amcham-benefit-box, .project-summary { border-radius: 18px; padding: 18px; } }
 
-/* Production 2.0 structural polish */
 .nav-links{min-width:min(430px,calc(100vw - 40px));}
 .service-info-cards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;}
 .service-info-cards .card{min-height:0;}
@@ -773,10 +715,6 @@ html body main .availability-row :is(input[type="date"],select){min-block-size:4
 .project-summary{position:relative;z-index:2;}
 @media (max-width:820px){.service-info-cards{grid-template-columns:1fr}.nav-links{min-width:0}.field input,.field select,.field textarea{font-size:16px}}
 
-/* Production 2.3 — Apple-style universal navigation
-   Goal: logo + language selector + hamburger in every viewport.
-   The menu opens as a calm, full-width drop-down panel so long German labels
-   never compete with the hero or break the header rhythm. */
 .site-header{
   background:rgba(255,255,255,.86);
 border-bottom:1px solid rgba(180,144,72,.18);
@@ -1036,8 +974,6 @@ border-bottom:1px solid rgba(180,144,72,.18);
   color:#fff;
 }
 
-/* Footer link accordions — collapsible columns so the many footer links
-   stay tidy instead of competing for attention all at once. */
 .footer-accordion{
   border-top:1px solid rgba(255,255,255,.08);
 }
@@ -1056,7 +992,6 @@ border-bottom:1px solid rgba(180,144,72,.18);
 }
 .footer-accordion summary::-webkit-details-marker{display:none;}
 .footer-accordion summary::marker{content:"";}
-
 
 .footer-accordion summary:hover,
 .footer-accordion summary:focus-visible{
@@ -1091,9 +1026,6 @@ border-bottom:1px solid rgba(180,144,72,.18);
   .footer-bottom{gap:14px;}
 }
 
-/* Phase 16 — Apple-like hero image placement
-   The signature hero image appears first, immediately below the header,
-   with the copy following underneath. This keeps the page visual, quiet and premium. */
 .hero.hero-image-first{padding-top:32px;}
 .hero.hero-image-first .hero-figure{
   margin:0 auto 56px;
@@ -1106,8 +1038,6 @@ border-bottom:1px solid rgba(180,144,72,.18);
   .hero.hero-image-first .hero-figure{margin-bottom:34px;border-radius:14px;}
 }
 
-/* Phase 17 — homepage-only full-bleed hero image under the header.
-   Subpages keep the editorial text hero without the signature image. */
 .hero.hero-image-first{padding-top:0;}
 .hero.hero-image-first .hero-figure{
   width:100vw;
@@ -1147,9 +1077,7 @@ border-bottom:1px solid rgba(180,144,72,.18);
   width:clamp(72px,10vw,150px);
   opacity:.24;
 }
-/* Interaction-loaded hero video. The still image remains visible and is the
-   LCP element; main.js attaches video sources only on hover or tap. This layer
-   owns the desktop-hover and touch-tap crossfade without affecting layout. */
+
 .hero.hero-image-first .hero-figure .hero-video{
   position:absolute;
   left:0;
@@ -1175,7 +1103,6 @@ border-bottom:1px solid rgba(180,144,72,.18);
   .hero.hero-image-first .hero-center-logo{width:clamp(52px,18vw,92px);opacity:.22;}
 }
 
-/* Phase 18 — curated portrait references */
 .portrait-curation-overview .section-head,
 .portrait-curation-gallery .section-head{max-width:820px;}
 .portrait-service-gallery{margin-top:28px;}
@@ -1186,14 +1113,11 @@ border-bottom:1px solid rgba(180,144,72,.18);
 @media (min-width:960px){.portrait-reference-gallery .editorial-image figcaption{font-size:.76rem}}
 @media (max-width:720px){.portrait-curated-item figcaption{min-height:auto}}
 
-/* Phase 21 service exhibitions */
 .service-hero-image{margin-top:42px;max-width:1080px}.service-hero-image img{width:100%;height:auto;border-radius:24px;display:block}.hero-actions .btn{margin-right:12px;margin-top:10px}@media (max-width:760px){.service-hero-image{margin-top:28px}.hero-actions .btn{display:block;margin-right:0}}
 
-/* Accessible skip link — no inline handlers */
 .skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#14243b;padding:8px 14px;z-index:10000;text-decoration:none;border-radius:0 0 8px 0;box-shadow:0 8px 24px rgba(0,0,0,.16)}
 .skip-link:focus{left:8px;top:8px;outline:2px solid var(--gold-deep,#8A681F);outline-offset:2px}
 
-/* Production v2 editorial collage update */
 .hero.hero-image-first .hero-figure img:not(.hero-center-logo){object-position:center 25%;}
 .service-hero-image img{width:100%;height:auto;display:block;border-radius:28px;object-fit:cover;max-height:72vh;}
 .collage-gallery{width:100%;margin-top:34px;}
@@ -1205,8 +1129,6 @@ border-bottom:1px solid rgba(180,144,72,.18);
 
 @media (max-width:680px){.service-hero-image img{border-radius:18px;max-height:none}.hero.hero-image-first .hero-figure img:not(.hero-center-logo){object-position:center 25%}}
 
-/* Production v2.1 — Apple-like micro motion and clean hero mark
-   The motion layer is intentionally quiet: small lift, gentle fade, no gimmicks. */
 .hero-center-logo{
   background:transparent;
   border:0;
@@ -1298,8 +1220,6 @@ border-bottom:1px solid rgba(180,144,72,.18);
   }
 }
 
-
-
 @media (min-width:1180px){
   .menu-btn{display:inline-flex;}
   .nav-links{position:fixed;display:grid;align-items:initial;gap:0;min-width:0;background:rgba(255,255,255,.94);border-top:1px solid rgba(180,144,72,.16);border-bottom:1px solid rgba(180,144,72,.16);border-radius:0;box-shadow:0 28px 80px rgba(32,37,48,.10);padding:clamp(22px,4vw,42px) 0;opacity:0;visibility:hidden;transform:translateY(-12px);}
@@ -1324,9 +1244,6 @@ border-bottom:1px solid rgba(180,144,72,.18);
   .menu-btn,.menu-btn span,.nav-links,.nav-links a{transition:none;transform:none;}
 }
 
-
-
-/* Production 3.1 — Jony Ive typography, keyword emphasis and gentle scroll motion */
 .key-term{
   font-weight:680;
   color:#202530;
@@ -1345,7 +1262,7 @@ border-bottom:1px solid rgba(180,144,72,.18);
 @media (prefers-reduced-motion: reduce){
   .text-reveal{opacity:1;transform:none;transition:none;will-change:auto;}
 }
-/* Non-clickable content blocks should not jump on hover. They enter gently on scroll only. */
+
 .card:not(a):not(button):not([role="button"]):hover,
 .editorial-card:not(a):not(button):not([role="button"]):hover,
 .service-card:not(a):not(button):not([role="button"]):hover,
@@ -1360,7 +1277,7 @@ border-bottom:1px solid rgba(180,144,72,.18);
 .option-row:hover{
   transform:none;
 }
-/* Keep interactive elements subtle and intentional. */
+
 a.card:hover,
 button.card:hover,
 .btn:hover,
@@ -1369,11 +1286,9 @@ button.card:hover,
   will-change:transform;
 }
 
-/* Production 3.2 — structural prose created by audit pass */
 .structural-prose{max-width:78ch;margin-top:clamp(18px,2.5vw,30px);}
 .structural-prose p{color:var(--graphite);line-height:1.68;}
 
-/* BANHALMI final production polish: accessible language switcher tap targets */
 .lang-switch{align-items:center;}
 .lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border-radius:999px;line-height:1;text-decoration:none;}
 .lang-switch a:focus-visible{outline:2px solid rgba(32,37,48,.72);outline-offset:3px;}
@@ -1383,8 +1298,6 @@ button.card:hover,
   .lang-switch a{min-width:44px;min-height:44px;padding:0 8px;font-size:.72rem;}
 }
 
-
-/* Final privacy/quote hardening */
 .footer-cookie-settings{
   border:0;
   background:transparent;
@@ -1406,16 +1319,12 @@ button.card:hover,
   color:var(--muted);
 }
 
-
-/* BANHALMI quote PDF download */
 .quote-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
 .quote-pdf-button{appearance:none;border:1px solid rgba(0,0,0,.14);background:#fff;color:#14243b;border-radius:999px;padding:11px 18px;font:600 var(--action-label-size)/1.2 var(--font-sans,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.05);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .quote-pdf-button:hover{transform:translateY(-1px);border-color:rgba(0,0,0,.28);box-shadow:0 12px 28px rgba(0,0,0,.08)}
 .quote-pdf-button:focus-visible{outline:3px solid rgba(180,141,74,.35);outline-offset:3px}
 @media (max-width:640px){.quote-actions{width:100%}.quote-pdf-button{width:100%;min-height:44px}}
 
-/* Jony Ive design refinement — homepage as the design standard
-   Goal: fewer loud cues, more white space, quieter hierarchy, consistent image/button rhythm. */
 :root{
   --jony-air:clamp(68px,8vw,128px);
   --jony-air-tight:clamp(44px,5.4vw,86px);
@@ -1465,15 +1374,11 @@ h2{max-width:20ch;}
 @media (max-width:920px){.nav-links a{font-size:clamp(1.06rem,4vw,1.42rem)}}
 @media (max-width:620px){main>section{padding:56px 0}.hero:not(.hero-image-first){padding:48px 0 44px}.service-hero-image{margin-top:30px}.hero-actions,.service-actions{width:100%;}.hero-actions .btn,.service-actions .btn{width:100%;text-align:center;}.btn-link{min-height:44px;align-items:center;}}
 
-/* Jony Ive portrait archive expansion — quiet large-image rhythm */
 .portrait-archive-item{background:#f6f2eb;}
 .collage-gallery .portrait-archive-item img{transform:translateZ(0);}
 
 @media (max-width:480px){.collage-gallery .portrait-archive-item{border-radius:18px;}}
 
-
-/* Premium refinement 2026-07-01 — Jony Ive pass after portrait archive expansion
-   Principle: curated silence, not volume. Homepage rhythm is the standard. */
 h1,h2{max-width:none;}
 .hero h1{max-width:19ch;}
 .section-head h2{max-width:23ch;}
@@ -1491,11 +1396,8 @@ h1,h2{max-width:none;}
 .premium-curated-item img{filter:saturate(.96) contrast(1.01);}
 .portrait-archive-item{background:#f8f6f1;}
 
-
 @media (max-width:640px){.hero h1,.section-head h2{max-width:100%;}.jony-gallery-grid{margin-top:30px;}.jony-gallery-grid figcaption{font-size:.82rem;}}
 
-
-/* Premium layout correction 2026-07-01 — desktop form, about portrait, visible portrait studies */
 @media (min-width:1081px){
   .smart-quote-layout{
     grid-template-columns:minmax(360px,.95fr) minmax(560px,1.25fr);
@@ -1559,9 +1461,6 @@ h1,h2{max-width:none;}
 .gallery-archive-redirect{padding:96px 0;}
 .gallery-archive-redirect .prose{max-width:64ch;}
 
-
-
-/* BANHALMI drastic portrait gallery cleanup */
 .banhalmi-gallery-page .gallery-hero{min-height:auto;padding-top:clamp(7rem,11vw,12rem);padding-bottom:clamp(3.5rem,7vw,7rem)}
 .banhalmi-gallery-page .hero-copy{max-width:860px}
 .banhalmi-gallery-page .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:clamp(1.4rem,2.5vw,2.4rem)}
@@ -1574,7 +1473,6 @@ h1,h2{max-width:none;}
 @media (max-width:900px){.banhalmi-gallery-page .gallery-hero{padding-top:7rem}}
 @media (max-width:560px){.banhalmi-gallery-item{border-radius:22px}.banhalmi-gallery-page .hero-actions{flex-direction:column}.banhalmi-gallery-page .hero-actions .btn{width:100%;justify-content:center}}
 
-/* BANHALMI fine art gallery cleanup */
 .fine-art-gallery-text-cta .section-head{max-width:820px;margin-inline:auto;text-align:center}
 .fine-art-gallery-text-cta .service-actions{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:clamp(1.2rem,2vw,2rem)}
 .banhalmi-fine-art-gallery-section .section-head{max-width:860px}
@@ -1584,7 +1482,6 @@ h1,h2{max-width:none;}
 .banhalmi-fine-art-gallery-item:nth-child(7n+4) img{aspect-ratio:16/10}
 @media (max-width:640px){.fine-art-gallery-text-cta .service-actions{flex-direction:column}.fine-art-gallery-text-cta .btn{width:100%;justify-content:center}}
 
-/* Service lower galleries — curated on-page archives */
 .service-lower-gallery-section{padding-top:clamp(56px,7vw,110px);padding-bottom:clamp(64px,8vw,122px);}
 .service-lower-gallery-section .section-head{max-width:760px;margin-bottom:clamp(28px,4vw,52px);}
 
@@ -1596,8 +1493,6 @@ h1,h2{max-width:none;}
 
 @media (max-width:760px){.service-lower-gallery-item figcaption{font-size:.76rem;padding:12px 13px 14px;}}
 
-
-/* BANHALMI final engineering pass — componentized gallery performance and clean button rhythm */
 .smart-quote-layout .field.consent{
   display:grid;
   grid-template-columns:24px minmax(0,1fr);
@@ -1695,8 +1590,6 @@ h1,h2{max-width:none;}
   .smart-quote-layout .location-card-linkable{aspect-ratio:auto;min-height:220px;}
 }
 
-
-/* 2026-07-07 semantic emphasis + transparent hero monogram */
 .editorial-hero .hero-center-logo,
 .hero.hero-image-first .hero-center-logo{
   background:transparent ;
@@ -1717,7 +1610,6 @@ main a.editorial-inline-link:hover{
   text-decoration-color:currentColor;
 }
 
-/* BANHALMI one-domain trilingual oeuvre edition — 2026-07-07 */
 .service-editorial-hero .lead,.oeuvre-hero .lead{max-width:780px;font-size:clamp(1.18rem,1.7vw,1.5rem);line-height:1.52;color:var(--text);}
 .service-editorial-hero .service-hero-image,.oeuvre-hero .service-hero-image{max-width:none;width:100%;}
 .service-editorial-hero .service-hero-image img,.oeuvre-hero .service-hero-image img{width:100%;height:auto;max-height:none;object-fit:contain;background:#f4f4f4;}
@@ -1754,7 +1646,6 @@ main a.editorial-inline-link:hover{
 @media (max-width:760px){.service-uses,.oeuvre-teaser,.about-portrait-split{grid-template-columns:1fr}.timeline-grid{grid-template-columns:1fr}.exhibition-entry{grid-template-columns:1fr;gap:12px}.exhibition-entry .btn-link{grid-column:auto}.archive-cards,.archive-grid,.two-reading-grid{grid-template-columns:1fr}.oeuvre-jump{top:62px}.universal-lightbox-prev{left:8px}.universal-lightbox-next{right:8px}.universal-lightbox-close{top:10px;right:10px}}
 @media (max-width:560px){.service-process-grid{grid-template-columns:1fr}.timeline-entry{grid-template-columns:82px 1fr;gap:14px}.service-editorial-hero .lead,.oeuvre-hero .lead{font-size:1.1rem}.universal-lightbox{padding:64px 12px 20px}.universal-lightbox-prev,.universal-lightbox-next{top:auto;bottom:12px;transform:none}.universal-lightbox-prev{left:calc(50% - 62px)}.universal-lightbox-next{right:calc(50% - 62px)}}
 
-/* 2026-07-07 SEO/GDPR/schema hardening */
 .cookie-actions .btn{flex:1;justify-content:center;background:#fff;color:#14243b;border:1px solid #14243b;}
 .cookie-actions .btn:hover,.cookie-actions .btn:focus-visible{background:#12243c;color:#fff;}
 .entity-facts{display:grid;grid-template-columns:minmax(180px,.34fr) 1fr;gap:0;border-top:1px solid var(--line,#ddd);margin:32px 0 0;}
@@ -1768,14 +1659,10 @@ main a.editorial-inline-link:hover{
 .privacy-table th{font-weight:650;}
 @media (max-width:720px){.entity-facts{grid-template-columns:1fr}.entity-facts dt{padding-bottom:4px;border-bottom:0}.entity-facts dd{padding-top:0}}
 
-/* Social profile footer — text links only; no third-party embeds or tracking. */
 [data-social-footer] a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px;}
 
-/* Official positioning line and location context */
 .hero.hero-image-first .eyebrow{max-width:1100px;line-height:1.35}.hero-location-line{margin:.55rem 0 1.4rem;color:var(--muted);font-size:clamp(.82rem,1.15vw,.98rem);letter-spacing:.08em;text-transform:uppercase}.pricing-logic-card{margin-top:2rem;padding:clamp(1.25rem,3vw,2rem);border:1px solid var(--line);border-radius:24px;background:var(--surface)}.pricing-logic-card ul{margin:.75rem 0 0;padding-left:1.2rem}.pricing-logic-card li{margin:.45rem 0}.machine-data-links{font-size:.92rem;color:var(--muted)}
 
-
-/* BANHALMI age-restricted fine-art gallery — 2026-07-08 */
 .age-gallery-notice{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;margin:0 0 30px;padding:20px 22px;border:1px solid var(--line,#ddd);border-radius:18px;background:#f7f7f5;color:var(--text,#202530)}
 .age-gallery-notice strong{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#15263c;color:#fff;font-size:.92rem;letter-spacing:.04em}
 .age-gallery-notice p{margin:2px 0 0;line-height:1.6;color:var(--muted,#62666f)}
@@ -1794,7 +1681,6 @@ main a.editorial-inline-link:hover{
 .age-verification-actions button{flex:1;min-width:190px}
 @media (max-width:560px){.age-gallery-notice{grid-template-columns:1fr}.age-gallery-notice strong{width:46px;height:46px}.age-verification-actions{flex-direction:column}.age-verification-actions button{width:100%}}
 
-/* Official WKO Vienna company profile in the global footer */
 .footer-wko-profile{
   display:inline-flex;
   align-items:center;
@@ -1825,17 +1711,13 @@ main a.editorial-inline-link:hover{
   .footer-wko-profile img{width:184px;}
 }
 
-
-
 /* ==========================================================================
    JONY IVE / APPLE-INSPIRED DESIGN AUDIT — 2026-07-08
    A quieter, more disciplined typographic scale, optical spacing, responsive
    hierarchy and performance-conscious rendering. Uses the platform system font;
    no Apple font files are embedded or distributed.
    ========================================================================== */
-/* Tokens consolidated into the single :root block at the top of this file
-   (previously redefined here with different values; that duplicate silently
-   overrode the original design tokens through cascade order). */
+
 html{
   font-size:100%;
   scroll-padding-top:calc(var(--header-h) + 20px);
@@ -1893,7 +1775,6 @@ h3{
 }
 .key-term,.semantic-emphasis{font-weight:600;letter-spacing:inherit;}
 
-/* Header: close to Apple's compact navigation rhythm without copying assets. */
 .site-header{background:rgba(255,255,255,.82);border-bottom:1px solid rgba(0,0,0,.08);}
 .site-header .wrap{max-width:1200px;}
 .nav{min-height:var(--header-h);height:var(--header-h);gap:14px;}
@@ -1938,7 +1819,6 @@ h3{
 }
 html.nav-open,html.nav-open body{overflow:hidden;}
 
-/* Hero and editorial hierarchy. */
 .hero{padding:clamp(58px,7vw,96px) 0 clamp(54px,6.5vw,88px);}
 .hero h1{max-width:22ch;}
 .hero .lead{margin-top:clamp(18px,2.4vw,26px);}
@@ -1965,7 +1845,6 @@ html.nav-open,html.nav-open body{overflow:hidden;}
 .hero.hero-image-first .hero-figure img:not(.hero-center-logo){max-height:min(68vh,680px);object-fit:cover;object-position:center 25%;}
 .hero.hero-image-first .hero-center-logo{width:clamp(58px,8vw,118px);}
 
-/* Service pages: strong image, but not oversized. */
 .service-hero-image,
 .service-editorial-hero .service-hero-image{
   width:100%;
@@ -1974,7 +1853,7 @@ html.nav-open,html.nav-open body{overflow:hidden;}
   border-radius:var(--radius);
 }
 .service-hero-image img{border-radius:var(--radius);max-height:none;object-fit:cover;}
-/* The biography portrait was visually dominating desktop. */
+
 .oeuvre-hero .service-hero-image{
   width:100%;
   max-width:420px;
@@ -2007,7 +1886,6 @@ html.nav-open,html.nav-open body{overflow:hidden;}
   }
 }
 
-/* Whitespace and readable measure. */
 main>section{padding:clamp(64px,7.5vw,104px) 0;}
 .section-head{max-width:var(--wide-textw);margin-bottom:clamp(30px,4vw,46px);}
 .prose{max-width:var(--textw);}
@@ -2016,7 +1894,6 @@ main>section{padding:clamp(64px,7.5vw,104px) 0;}
 .structural-prose{max-width:760px;}
 .section-band{background:var(--bg-alt);border-color:rgba(0,0,0,.07);}
 
-/* Cards: less decoration, stronger rhythm. */
 .cards{gap:clamp(18px,2.4vw,26px);}
 .card,.quote-step,.quote-summary-card,.amcham-benefit-box,.project-summary{
   border:1px solid var(--line);
@@ -2029,13 +1906,11 @@ main>section{padding:clamp(64px,7.5vw,104px) 0;}
 .steps{gap:clamp(22px,3vw,34px);}
 .step{padding-top:18px;}
 
-/* Galleries: keep images primary, remove oversized visual chrome. */
 .editorial-hero,.editorial-image,.pf-item,.collage-gallery .editorial-image{border-radius:var(--radius);}
 .collage-gallery{margin-top:28px;}
 .collage-gallery .editorial-image{border-radius:20px;}
 .pf-item{border-radius:16px;}
 
-/* Forms and quote builder. */
 .field{margin-bottom:18px;}
 .field label{font-size:.82rem;margin-bottom:7px;}
 .field input,.field select,.field textarea{
@@ -2050,13 +1925,11 @@ main>section{padding:clamp(64px,7.5vw,104px) 0;}
 .quote-total{font-size:clamp(2rem,3.6vw,3rem);}
 .category-card,.option-row{border-radius:14px;padding:14px;}
 
-/* FAQ and legal pages. */
 .faq{max-width:760px;}
 .faq summary{font-size:1.03rem;line-height:1.42;padding:17px 40px 17px 0;}
 .legal{max-width:760px;}
 .legal h2{font-size:clamp(1.35rem,2vw,1.65rem);line-height:1.2;letter-spacing:-.025em;}
 
-/* Footer: Apple-like information density; expanded on desktop, accordion on mobile. */
 .site-footer{
   background:#18283e;
   color:#a1a1a6;
@@ -2106,7 +1979,6 @@ main>section{padding:clamp(64px,7.5vw,104px) 0;}
   .hero.hero-image-first .hero-figure:hover img:not(.hero-center-logo){transform:none;}
 }
 
-/* Responsive audit: 1440 / 1280 / 1024 / 834 / 768 / 430 / 390 / 360. */
 @media (max-width:1100px){
   .footer-grid{grid-template-columns:minmax(240px,1.5fr) repeat(2,minmax(160px,1fr));}
   .footer-brand-col{grid-column:1 / -1;max-width:600px;}
@@ -2177,7 +2049,7 @@ main>section{padding:clamp(64px,7.5vw,104px) 0;}
     line-height:1.35;
     color:#8A681F ;
   }
-  
+
   .footer-accordion ul{padding-bottom:12px;}
   .site-footer > .wrap > .footer-grid > div:not(.footer-brand-col){margin-top:28px;}
   .footer-bottom{flex-direction:column;gap:10px;}
@@ -2196,7 +2068,6 @@ main>section{padding:clamp(64px,7.5vw,104px) 0;}
   .site-header,.site-footer,.cookie{display:none;}
 }
 
-/* 2026-07-08b — WKO asset reliability + persistent quote estimate */
 .footer-wko-profile{
   width:min(206px,100%);
   min-height:66px;
@@ -2213,7 +2084,6 @@ main>section{padding:clamp(64px,7.5vw,104px) 0;}
   object-fit:contain;
 }
 
-/* Keep the estimate visible while the user configures the request. */
 .smart-quote-layout .quote-intro{position:static;}
 .smart-quote-layout .quote-summary-card{
   position:sticky;
@@ -2274,8 +2144,6 @@ box-shadow:0 18px 48px rgba(0,0,0,.10);
   .smart-quote-layout .quote-summary-card .quote-total{font-size:27px;}
 }
 
-
-/* 2026-07-08c — iOS scroll stability, fixed navigation and contact clarity */
 :root{scroll-padding-top:calc(var(--header-h) + 16px);}
 html{scroll-behavior:auto;}
 body{padding-top:var(--header-h);}
@@ -2290,8 +2158,6 @@ body{padding-top:var(--header-h);}
   -webkit-transform:translateZ(0);
 }
 
-/* Safari can temporarily drop composited reveal/content-visibility layers while
-   reversing scroll. Keep editorial text permanently painted and readable. */
 .reveal,
 .reveal.in,
 .text-reveal,
@@ -2322,14 +2188,12 @@ main > section:not(.hero){
   body{padding-top:var(--header-h);}
   .site-header{
 
-
-    background:#fff;
+background:#fff;
   }
 }
 
-/* 2026-07-08d — full-bleed homepage hero/header + persistent desktop estimate */
 @media (min-width:901px){
-  /* The global header background and navigation content span the viewport. */
+
   .site-header > .wrap{
     width:100%;
     max-width:none;
@@ -2337,8 +2201,7 @@ main > section:not(.hero){
     padding-right:clamp(24px,3vw,52px);
   }
 
-  /* Homepage hero image breaks out of the content column without cropping. */
-  body.home .hero.hero-image-first .hero-figure,
+body.home .hero.hero-image-first .hero-figure,
   .home-page .hero.hero-image-first .hero-figure,
   .hero.hero-image-first:first-child .hero-figure{
     width:100vw;
@@ -2367,8 +2230,7 @@ main > section:not(.hero){
     border-radius:0;
   }
 
-  /* Keep the complete estimate visible beside the quote form on desktop. */
-  body:has([data-smart-quote]) .smart-quote-layout .quote-intro{
+body:has([data-smart-quote]) .smart-quote-layout .quote-intro{
     position:sticky;
     top:calc(var(--header-h) + 20px);
     align-self:start;
@@ -2384,8 +2246,6 @@ main > section:not(.hero){
   }
 }
 
-
-/* Contact pathways: direct enquiry vs guided estimate */
 .contact-pathways-intro{max-width:820px;margin-bottom:32px}
 .contact-pathway-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
 .contact-pathway-card{display:flex;flex-direction:column;min-height:300px;padding:36px}
@@ -2404,8 +2264,6 @@ main > section:not(.hero){
   .contact-form-section{scroll-margin-top:72px}
 }
 
-
-/* Hero signature statement — 2026-07-08 */
 .hero.hero-image-first .hero-figure{position:relative}
 .hero-signature-line{
   position:absolute;
@@ -2442,7 +2300,6 @@ main > section:not(.hero){
 .quote-submit-actions .quote-pdf-button-final{padding:13px 20px}
 @media (max-width:640px){.quote-submit-actions{display:grid;grid-template-columns:1fr;gap:10px}.quote-submit-actions .btn{width:100%}}
 
-/* Hero monogram + tagline alignment fix — 2026-07-08 */
 .hero.hero-image-first .hero-figure .hero-center-logo{
   left:50% ;
   top:50% ;
@@ -2463,7 +2320,6 @@ main > section:not(.hero){
   }
 }
 
-/* Mobile hero tagline refinement — 2026-07-08 */
 @media (max-width:680px){
   .hero.hero-image-first .hero-figure .hero-signature-line{
     top:64% ;
@@ -2476,8 +2332,6 @@ main > section:not(.hero){
   }
 }
 
-
-/* Hero tagline spacing + compact WKO mark — 2026-07-08 */
 @media (max-width:680px){
   .hero.hero-image-first .hero-figure .hero-signature-line{
     top:67% ;
@@ -2500,17 +2354,14 @@ main > section:not(.hero){
   }
 }
 
-/* FAQ topics and transparent WKO profile badge */
 .faq-topic{margin:0 0 clamp(28px,4vw,48px)}
 .faq-topic:last-child{margin-bottom:0}
 .faq-topic>h2{margin:0 0 16px;font-size:clamp(22px,2.2vw,30px);line-height:1.16;letter-spacing:-.025em}
 .faq-topic .faq{display:grid;gap:10px}
 .footer-wko-profile,.footer-wko-profile img{background:transparent}
 
-/* Featured historical portrait lightbox references */
 .universal-lightbox-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:8px auto 0;max-width:min(92vw,900px);font-size:13px;line-height:1.4}.universal-lightbox-links[hidden]{display:none}.universal-lightbox-links a{color:#8A681F;text-decoration:none;border-bottom:1px solid rgba(183,156,68,.55)}.universal-lightbox-links a:hover,.universal-lightbox-links a:focus-visible{border-bottom-color:currentColor}.featured-historic-portrait{position:relative}.featured-historic-portrait:after{content:'Featured work';position:absolute;left:12px;bottom:12px;padding:5px 8px;border-radius:999px;background:rgba(13,27,46,.78);color:#fff;font-size:10px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}@media (max-width:680px){.universal-lightbox-links{font-size:12px;gap:7px 12px}.featured-historic-portrait:after{font-size:9px}}
 
-/* Hero image lower signature sweep — responsive soft-grey band with gold edge */
 .editorial-hero,
 .hero.hero-image-first .hero-figure,
 .service-hero-image{
@@ -2554,8 +2405,6 @@ main > section:not(.hero){
   .service-hero-image::after{transform:none}
 }
 
-
-/* Human-reviewed gallery descriptions and external proof cards — 2026-07-12 */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .external-proof-cards{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .external-proof-card{display:flex;min-height:150px;flex-direction:column;justify-content:space-between}
@@ -2567,7 +2416,6 @@ main > section:not(.hero){
 .case-study-facts dt{font-weight:650}.case-study-facts dd{margin:0}
 @media (max-width:680px){.case-study-facts{grid-template-columns:1fr}.case-study-facts dd{margin-bottom:10px}}
 
-/* BANHALMI lightbox reference panel readability fix — 2026-07-12 */
 .universal-lightbox{
   overflow-y:auto;
   overscroll-behavior:contain;
@@ -2690,7 +2538,7 @@ scrollbar-width:thin;
   .universal-lightbox figure:has(.universal-lightbox-links:not([hidden])) img{max-height:44vh;max-height:44dvh}
   .universal-lightbox-links{max-height:30dvh}
 }
-/* Form submission wait notice */
+
 .form-submit-wait-note{
   margin:18px 0 10px;
   padding:12px 14px;
@@ -2705,15 +2553,12 @@ scrollbar-width:thin;
   .form-submit-wait-note{margin-top:16px;font-size:.88rem;}
 }
 
-/* BANHALMI Apple-inspired motion system — 2026-07-12
-   Subtle scroll reveals and image hover depth, using only opacity and transforms. */
 :root{
   --motion-ease:cubic-bezier(.16,1,.3,1);
   --motion-duration:760ms;
   --image-motion-duration:900ms;
 }
 
-/* Text and media are visible at rest, including without JavaScript. */
 @media (prefers-reduced-motion:no-preference){
   .editorial-entered:not(:focus-within){
     animation:bnEditorialEntrance 540ms var(--motion-ease);
@@ -2724,17 +2569,12 @@ scrollbar-width:thin;
   }
 }
 
-
-/* Touch devices keep the scroll entrance, but do not simulate hover zoom. */
 @media (hover:none), (pointer:coarse){
   .apple-media img:not(.hero-center-logo){
     transform:none;
   }
 }
 
-
-
-/* BANHALMI single case-study link treatment — 2026-07-12 */
 .universal-lightbox figure:has(.universal-lightbox-links > a:only-child) img{max-height:72vh;max-height:72dvh}
 .universal-lightbox-links:has(> a:only-child){display:flex;width:auto;max-width:max-content;max-height:none;overflow:visible;margin:2px auto 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;}
 .universal-lightbox-links:has(> a:only-child) a:only-child{min-height:auto;padding:8px 18px;border:1px solid rgba(226,199,118,.58);border-radius:999px;background:rgba(138,104,31,.11);color:#efd98f;font-size:12px;font-weight:620;letter-spacing:.035em;text-transform:uppercase}
@@ -2742,7 +2582,6 @@ scrollbar-width:thin;
 html[lang="hu-HU"] .featured-historic-portrait:after{content:'Kiemelt mű'}
 html[lang="de-AT"] .featured-historic-portrait:after{content:'Ausgewähltes Werk'}
 
-/* BANHALMI refined video, mobile typography and spacing */
 .biography-source-note{margin-top:clamp(42px,6vw,82px);max-width:860px;line-height:1.55}
 .youtube-poster{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;border-radius:28px;background:#12243c center/cover no-repeat;border:1px solid rgba(32,37,48,.08)}
 /* Film placeholders are rendered locally. The player loads only after activation. */
@@ -2769,7 +2608,6 @@ html[lang="de-AT"] .featured-historic-portrait:after{content:'Ausgewähltes Werk
 }
 @media (prefers-reduced-motion:reduce){.youtube-play{transition:none}}
 
-/* Speier Viko executive profile and AmCham card — consolidated 2026-07-14 */
 .amcham-profile-cards{grid-template-columns:minmax(0,1fr)}
 .amcham-profile-card{display:grid;grid-template-columns:minmax(390px,.92fr) minmax(0,1.08fr);gap:clamp(34px,4.5vw,58px);align-items:stretch;padding:clamp(28px,3.5vw,44px)}
 .amcham-profile-media{overflow:hidden;border-radius:20px;background:#ece9e2;min-height:440px}
@@ -2796,7 +2634,6 @@ html[lang="de-AT"] .featured-historic-portrait:after{content:'Ausgewähltes Werk
 @media (max-width:620px){.person-profile-hero{padding-top:38px}.person-profile-hero-media{border-radius:22px}.person-profile-actions,.amcham-profile-actions{align-items:stretch;flex-direction:column}.person-profile-actions .btn,.amcham-profile-actions .btn{width:100%;justify-content:center}.executive-profile-block{padding:32px 0}.amcham-profile-card{padding:22px}.amcham-profile-media{aspect-ratio:4/5}.amcham-profile-media img{object-position:50% 36%}}
 @media (prefers-reduced-motion:reduce){.amcham-contact-item{transition:none}}
 
-/* Speier Viko profile facts — balanced card grid 2026-07-14 */
 .person-profile-facts .entity-facts{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -2834,15 +2671,11 @@ html[lang="de-AT"] .featured-historic-portrait:after{content:'Ausgewähltes Werk
   .person-profile-facts .entity-facts>div{padding:18px 18px 20px;border-radius:14px}
 }
 
-
-/* Reviews consent and lazy-loader feedback */
 .reviews-consent-note{margin:22px 0 8px;padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
 .reviews-consent-note p{margin:0 0 12px;color:var(--muted);max-width:66ch}
 .review-drawer.reviews-loading [class*="elfsight-app-"]{min-height:120px;position:relative}
 .review-drawer.reviews-loading [class*="elfsight-app-"]::before{content:attr(data-loading-label);display:block;padding:24px 0;color:var(--muted);font-size:.95rem}
 
-
-/* 2026-07-15 — global H1 refinement: slightly smaller, calmer hierarchy */
 h1{font-size:clamp(2.35rem,3.45vw,2.95rem);}
 .hero.hero-image-first h1{font-size:clamp(2.55rem,3.8vw,3.25rem);}
 .oeuvre-hero h1{font-size:clamp(2.35rem,3.35vw,2.85rem);}
@@ -2857,7 +2690,6 @@ h1{font-size:clamp(2.35rem,3.45vw,2.95rem);}
   h1,.hero.hero-image-first h1{font-size:2rem;}
 }
 
-/* 2026-07 production audit: stable controls and readable cards. */
 .strategy-process-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));}
 .strategy-process-card,.card,.service-card,.option-row,.category-card{word-break:normal;overflow-wrap:normal;hyphens:manual;}
 .option-row,.category-card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:flex-start;gap:.75rem;min-height:0;padding:12px 14px;}
@@ -2869,7 +2701,7 @@ h1{font-size:clamp(2.35rem,3.45vw,2.95rem);}
 .info-tip{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:1px solid rgba(22,24,29,.22);border-radius:50%;background:#fff;color:var(--ink);font-family:Georgia,serif;font-size:1rem;font-style:italic;line-height:1;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease;}
 .info-tip:hover{border-color:var(--gold-deep);background:#f7f3e9;transform:translateY(-1px);}
 .info-tip:focus-visible{outline:3px solid rgba(177,135,45,.35);outline-offset:2px;}
-/* Quote help marks are small; the actual control stays 44px. */
+
 html body main .smart-quote-layout [data-smart-quote] button.info-tip{
   box-sizing:border-box;inline-size:44px;block-size:44px;border:0;
   background:radial-gradient(circle,transparent 8px,rgba(22,24,29,.34) 8.5px 9.5px,transparent 10px) center / 20px 20px no-repeat;
@@ -2878,7 +2710,7 @@ html body main .smart-quote-layout [data-smart-quote] button.info-tip{
 html body main .smart-quote-layout [data-smart-quote] button.info-tip:hover{
   color:var(--gold-deep);transform:none;
 }
-/* Keep the longer membership label and its help button on the same row. */
+
 html body main .smart-quote-layout [data-smart-quote] .option-row[for="amcham_member-yes"] > span{
   display:grid;grid-template-columns:minmax(0,1fr) 44px;column-gap:6px;align-items:center;
 }
@@ -2907,7 +2739,6 @@ body.info-modal-open{overflow:hidden;}
 .field.consent{display:flex;align-items:flex-start;gap:.75rem;}
 .field.consent input{position:static;margin:.2rem 0 0;}
 
-/* 2026-07 Apple-inspired responsive UX baseline. */
 body{font-size:17px;line-height:1.55;}
 h1,.hero.hero-image-first h1{letter-spacing:-.02em;}
 input,select,textarea,button{font-size:max(16px,1rem);}
@@ -2917,7 +2748,7 @@ input,select,textarea,button{font-size:max(16px,1rem);}
   .footer-accordion summary{min-height:44px;display:flex;align-items:center;}
   .category-grid{grid-template-columns:1fr;}
 }
-/* Partners: locally hosted historical client marks and verified memberships. */
+
 .partner-hero .lead{max-width:760px}
 .partner-intro{max-width:780px;margin-bottom:2rem}
 .partner-intro p{color:var(--muted);line-height:1.7}
@@ -2933,7 +2764,7 @@ input,select,textarea,button{font-size:max(16px,1rem);}
 .partner-logo img[src$="/hell-energy.png"],
 .partner-logo img[src$="/the-voice.png"]{filter:none;opacity:1}
 .partner-name{font-size:.78rem;font-weight:650;line-height:1.35;letter-spacing:.04em;text-transform:uppercase}
-/* Text-bearing reference cards share the logo grid, with readable longform and source links. */
+
 html body main article.partner-card{align-items:flex-start;text-align:left;justify-content:flex-start;}
 html body main article.partner-card :is(h3,p,small){color:#172a42;}
 html body main article.partner-card a{color:#245176;text-decoration:none;}
@@ -2949,12 +2780,8 @@ html body main article.partner-card .partner-logo{align-self:center;}
 @media (max-width:380px){.partner-grid,.partner-grid-memberships{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.partner-card{transition:none}.partner-card:hover,.partner-card:focus-visible{transform:none}}
 
-/* BANHALMI_OFFICIAL_ECOSYSTEM */
 .banhalmi-ecosystem{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem 1.25rem;margin:1.6rem auto 0;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.16);font-size:.78rem;line-height:1.5}.banhalmi-ecosystem a{color:inherit;text-decoration:none;opacity:.76}.banhalmi-ecosystem a:hover,.banhalmi-ecosystem a:focus-visible{opacity:1;text-decoration:none;}.banhalmi-ecosystem a[aria-current="page"]{opacity:1;font-weight:600}@media(max-width:640px){.banhalmi-ecosystem{align-items:center;flex-direction:column;gap:.55rem}}
 
-/* Trust Center and legacy layout normalization — 2026-08-03.
-   Some audited pages use the newer container/card-grid names. Keep both
-   naming conventions on the same responsive design-system primitives. */
 .container{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:28px}
 .card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,26px);align-items:stretch}
 .card-grid>.card{min-width:0;height:100%}
@@ -2971,9 +2798,7 @@ html body main article.partner-card .partner-logo{align-self:center;}
 @media(max-width:760px){.card-grid,.trust-grid{grid-template-columns:1fr}.pricing-licensing-clarity .button-row{align-items:stretch;flex-direction:column}.pricing-licensing-clarity .button-row .button,.pricing-licensing-clarity .button-row .btn{width:100%;justify-content:center;text-align:center}}
 @media(max-width:480px){.container{padding-inline:20px}}
 
-/* HUF quote total guard */
 html[lang^="hu"] .quote-total{font-variant-numeric:tabular-nums;font-size:clamp(2rem,7vw,3.5rem);overflow-wrap:anywhere}
-
 
 /* PROJECT-FRAMEWORK-DRAWER:START */
 .project-framework-drawer{
@@ -3064,7 +2889,7 @@ html[lang^="hu"] .quote-total{font-variant-numeric:tabular-nums;font-size:clamp(
 @media (max-width:640px){.fine-art-private-actions{align-items:flex-start;margin-top:24px;margin-bottom:28px;}}
 /* FINE-ART-PRIVATE-JOURNEY:END */
 /* PAGESPEED-STAGE32:START */
-/* Footer-only accessible gold: #CBB45F on #202530 is ~7.5:1 (WCAG AAA). */
+
 .site-footer{--footer-gold:#CBB45F;}
 .site-footer h3,
 .site-footer .footer-accordion summary{
@@ -3082,23 +2907,15 @@ html[lang^="hu"] .quote-total{font-variant-numeric:tabular-nums;font-size:clamp(
 .site-footer .footer-bottom button:focus-visible{color:#fff;}
 /* PAGESPEED-STAGE32:END */
 
-
 /* STAGE43-INLINE-PRESENTATION:START */
-/* Reusable form/contact presentation belongs to the design system, never HTML attributes. */
+
 .smart-quote-layout .location-cards{margin-top:28px;}
 .smart-quote-layout .field.consent label{font-weight:400;}
 .form [data-form-note]{margin-top:16px;color:var(--gold-deep);}
 /* STAGE43-INLINE-PRESENTATION:END */
 
-
 /* STAGE46-FOOTER-VIEWPORT-AND-NAV-CLARITY */
 /* Short pages must end on the footer, not expose the white document canvas. */
-
-
-
-/* Footer brand uses the high-contrast dark-surface gold; the global brand span uses the light-surface text gold. */
-
-
 
 /* STAGE47-UI-DESIGN-CONTRACT:START */
 /* Final visual contract shared conceptually with BANHALMI ART: one spacing
@@ -3122,35 +2939,28 @@ html[lang^="hu"] .quote-total{font-variant-numeric:tabular-nums;font-size:clamp(
 
 /* Footer viewport contract. */
 
-
 body>main{flex:1 0 auto;width:100%;min-width:0}
 body>.site-footer{margin-top:auto;width:100%}
 .site-footer .brand,.site-footer .brand span,.site-footer .brand-word{color:#CBB45F}
 
-/* Photographic surfaces: subtle 4px corner, never large app-card rounding. */
 .editorial-hero,.editorial-image,.pf-item,.lb img{border-radius:var(--ui-image-radius)}
 .editorial-hero img,.editorial-image img,.pf-item img{border-radius:inherit}
 
-
-/* Information cards stay restrained and consistent. */
 .location-cards,.contact-grid{gap:var(--ui-space-4)}
 .location-cards .card,.contact-grid .card{border-radius:var(--ui-panel-radius)}
 
-/* Editorial width: long-form copy should not become a wall of text. */
 .prose,.legal,.structural-prose{max-width:var(--ui-reading-max)}
 /* STAGE47-UI-DESIGN-CONTRACT:END */
 
-
 /* STAGE48-LAYOUT-CACHE-CONTRACT:START */
-/* Safari-safe document floor + verified trust-card rhythm. */
+
 html{min-height:100%;background:#162740}
 
 body>main,#main{flex:1 0 auto;width:100%;min-width:0}
 body>.site-footer,.site-footer{flex:0 0 auto;width:100%}
 .trust-proof .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;row-gap:24px}
 .trust-proof .grid-3>.card{margin:0;border-radius:12px}
-/* Keep the 16–24px card gap, with columns based on the reading rail.
-   Reference cards collapse before padding leaves prose in a narrow strip. */
+
 html body main .trust-proof .grid-3{
   grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));
   gap:24px;
@@ -3164,7 +2974,7 @@ html body main .trust-proof .grid-3{
     row-gap:16px;
   }
 }
-/* Delicate event references under trust proof — avoid legacy .trust-note box style. */
+
 html body main .trust-proof .event-refs{
   margin-top:clamp(28px,3.2vw,40px);
   max-width:760px;
@@ -3219,7 +3029,7 @@ html body main .trust-proof .event-ref-item .event-report-langs{
 html body main .trust-proof .event-ref-item .event-report-langs a{color:rgba(245,245,247,.86)}
 html body main .trust-proof .event-ref-item a:hover,
 html body main .trust-proof .event-ref-item a:focus-visible{color:#f5e7a8}
-/* Soft published-evidence prose list on event pages. */
+
 html body main .service-evidence-ssr .event-ref-prose-list{
   list-style:none;
   margin:clamp(28px,3vw,40px) 0 0;
@@ -3248,7 +3058,6 @@ html body main .service-evidence-ssr .event-ref-prose a{
 html body main .service-evidence-ssr .event-ref-prose a:hover,
 html body main .service-evidence-ssr .event-ref-prose a:focus-visible{color:var(--gold-deep)}
 /* STAGE48-LAYOUT-CACHE-CONTRACT:END */
-
 
 /* STAGE52-TYPE-ACCENT:START — sparse Apple-like semantic emphasis */
 .title-accent{color:var(--title-accent)}
@@ -3280,10 +3089,8 @@ html body main .service-evidence-ssr .event-ref-prose a:focus-visible{color:var(
 }
 /* STAGE68-EDITORIAL-MICROCOPY:END */
 
-
 /* STAGE-FOOTER-ECOSYSTEM-POLISH-20260813 */
-/* Keep the three official BANHALMI destinations compact, balanced and visible
-   as one intentional footer navigation row at every viewport. */
+
 .site-footer .banhalmi-ecosystem{
   width:min(100%,760px);
   display:grid;
@@ -3333,10 +3140,8 @@ html body main .service-evidence-ssr .event-ref-prose a:focus-visible{color:var(
   }
 }
 
-
 /* STAGE68-FIRST-PRINCIPLES-APPLE:START */
-/* Apple-inspired discipline, BANHALMI identity: one idea per block, restrained surfaces,
-   readable measures, balanced display type and an obvious next action. */
+
 main h1,main h2,main h3{text-wrap:balance;}
 main p,main li{overflow-wrap:anywhere;}
 main p{max-width:68ch;}
@@ -3366,7 +3171,6 @@ main .card,.next-step-selector .card,main details{box-shadow:none;}
 @media(max-width:620px){.fp-decision-system{padding:4rem 1.15rem;}.fp-decision-system h2{font-size:clamp(2.35rem,12vw,3.7rem);}.fp-decision-grid{grid-template-columns:1fr;gap:.72rem;margin-top:2rem;}.fp-choice{min-height:0;padding:1.35rem 1.25rem;border-radius:22px;}.fp-choice strong{max-width:none;font-size:1.2rem;}.fp-choice span{margin-top:.55rem;}.fp-choice em{margin-top:.9rem;}.fp-decision-actions{align-items:stretch;flex-direction:column;}.fp-decision-actions .btn,.fp-decision-actions .fp-text-action{width:100%;justify-content:center;text-align:center;min-height:48px;display:inline-flex;align-items:center;}}
 @media(prefers-reduced-motion:reduce){.fp-choice{transition:none;}.fp-choice:hover{transform:none;}}
 /* STAGE68-FIRST-PRINCIPLES-APPLE:END */
-
 
 /* STAGE69-FINE-ART-PATH:START */
 .fp-art-path{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .75rem;margin-top:1.35rem;color:#656b75;font-size:.95rem;line-height:1.45;}
@@ -3399,8 +3203,7 @@ html body #bn-mega-menu{
   background:linear-gradient(165deg,#203752 0%,#182b44 58%,#12243c 100%);
   color:var(--bn-nav-ink);
 }
-/* Two quiet accents, on their own viewport-fixed paint layer. Fade only the
-   ornament so the original navy, header and menu content stay opaque. */
+
 @supports (mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent)){
   html body #bn-mega-menu::before{
     content:"";
@@ -3462,7 +3265,7 @@ html body #bn-mega-menu .bn-mega-row{
   overflow-wrap:break-word;
 }
 html body #bn-mega-menu summary::-webkit-details-marker{display:none}
-/* Decorative vectors use existing row semantics; labels stay plain text. */
+
 html body #bn-mega-menu .bn-mega-row::before{
   content:"";
   position:absolute;
@@ -3599,10 +3402,9 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
   html body #bn-mega-menu .bn-mega-seal{min-block-size:42px;margin-block-start:4px;}
   html body #bn-mega-menu .bn-mega-seal::before{inline-size:48px;}
 }
-/* Wide screens keep the same six, initially closed chapters in reading order.
-   The overlay can still scroll when links are revealed on short viewports. */
+
 @media (min-width:960px){
-  /* The inert consent prompt resumes when the modal closes; it must not cover Contact. */
+
   html body.bn-mega-open .cookie{visibility:hidden;}
   html body #bn-mega-menu .bn-mega-seal{
     align-content:center;
@@ -3695,7 +3497,6 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
 }
 /* NAVIGATION-RESPONSIVE-V34:END */
 
-/* BANHALMI executive navigation — calm panel below the real header. */
 :root{
   --bn-menu-bg:#1a1e27;
   --bn-menu-ink:#f4f1ea;
@@ -3730,7 +3531,6 @@ html[lang^="de"] a.nav-cta::after{content:"Preise & Pakete";font-size:initial}
 html body .next-step-selector .card:first-child h3::after{font-size:1.2rem;font-weight:600;line-height:1.2;letter-spacing:-.014em}
 html body a.nav-cta::after{font-size:var(--action-label-size);font-weight:500;line-height:1.3;letter-spacing:-.006em}
 
-
 /* Footer gradient authority retained; menu geometry is owned only by the canonical mega-menu block above. */
 .site-footer{
   background:
@@ -3739,18 +3539,6 @@ html body a.nav-cta::after{font-size:var(--action-label-size);font-weight:500;li
 }
 
 /* PAGESPEED-STAGE32-TARGETS:START */
-/* Interactive targets must remain usable at every viewport. Lighthouse also
-   evaluates desktop/coarse-emulation combinations, so the footer and language
-   targets cannot be limited to the mobile media query. */
-
-
-
-
-
-/* Footer small text previously used #6E7689 on #202530 (about 3.37:1).
-   Keep the same cool-grey hierarchy while clearing WCAG AA for normal text. */
-
-
 
 /* PAGESPEED-STAGE32-TARGETS:END */
 
@@ -3759,8 +3547,6 @@ html body a.nav-cta::after{font-size:var(--action-label-size);font-weight:500;li
    Its image is already preloaded/high-priority; painting it immediately removes
    the JS dependency from above-the-fold visual completeness. */
 
-/* Skip layout/paint work for genuinely below-fold sections until they approach
-   the viewport while reserving stable intrinsic space for scrolling/anchors. */
 /* PAGESPEED-STAGE56-PAINT:END */
 
 /* STAGE42-STATIC-VALIDATION:START */
@@ -3778,11 +3564,8 @@ html body a.nav-cta::after{font-size:var(--action-label-size);font-weight:500;li
 @media(max-width:680px){.quote-validation-summary{padding:18px 16px;margin-bottom:22px}.quote-validation-summary button{width:100%}}
 /* PAGESPEED-STAGE57-MOBILE-HERO-VIDEO:END */
 
-/* === INLINE SOURCE index.html / 1a784e6c529c === */
 /* Stage 14 — accessibility and usability hardening */:focus-visible{outline:3px solid #8A681F;outline-offset:3px;}a:focus-visible,.btn:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{border-radius:6px;}button,.btn,[role="button"],summary,input[type="checkbox"],input[type="radio"]{min-height:44px;}input[type="checkbox"],input[type="radio"]{min-width:24px;min-height:24px;}.field input[aria-invalid="true"],.field select[aria-invalid="true"],.field textarea[aria-invalid="true"],:user-invalid{border-color:#9B1C1C;box-shadow:0 0 0 3px rgba(155,28,28,.14);}.field-error,[role="alert"],.form-error{color:#7A1010;font-weight:600;line-height:1.45;}[aria-disabled="true"],button:disabled,input:disabled,select:disabled,textarea:disabled{cursor:not-allowed;opacity:.62;}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}@media (max-width:680px){body{font-size:17px;line-height:1.6}.btn,button,input,select,textarea{font-size:16px}.nav-links a,.footer-accordion summary{min-height:44px;display:flex;align-items:center}}@media (max-width:680px) and (hover:none) and (pointer:coarse){.nav-links a[aria-current="page"],.nav-links a.active,.nav-links .active>a{color:#8A681F;background:transparent;border:0;box-shadow:none;outline:0;outline-offset:0;border-radius:0;}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms;animation-iteration-count:1;transition-duration:.01ms;scroll-behavior:auto}}@media (forced-colors:active){:focus-visible{outline:3px solid Highlight}.btn,.card,input,select,textarea{forced-color-adjust:auto}}/* PAGESPEED-STAGE32-TARGETS:START */ /* Interactive targets must remain usable at every viewport. Lighthouse also evaluates desktop/coarse-emulation combinations,so the footer and language targets cannot be limited to the mobile media query. */ .lang-switch a,.site-footer .footer-accordion summary,.site-footer .footer-accordion li>a,.banhalmi-ecosystem a{min-height:44px;display:inline-flex;align-items:center;}.lang-switch a{min-width:44px;justify-content:center;padding-inline:8px;color:#5B616C;}.site-footer .footer-accordion li>a{padding-block:7px;}.site-footer .footer-accordion summary{cursor:pointer;}.banhalmi-ecosystem a{padding-block:8px;}/* Footer small text previously used #6E7689 on #202530 (about 3.37:1). Keep the same cool-grey hierarchy while clearing WCAG AA for normal text. */ .site-footer,.site-footer a,.footer-bottom,.footer-bottom a,.footer-entity{color:#AEB4C2;}.site-footer a:hover,.footer-bottom a:hover{color:#fff;}@media (max-width:680px),(pointer:coarse){.site-footer a,.site-footer button{min-height:44px;display:inline-flex;align-items:center;}}/* PAGESPEED-STAGE32-TARGETS:END */ /* PAGESPEED-STAGE56-PAINT:START */ /* The LCP hero must never wait for the deferred IntersectionObserver reveal. Its image is already preloaded/high-priority;painting it immediately removes the JS dependency from above-the-fold visual completeness. */ .hero .reveal,.hero-figure.reveal,.editorial-hero.reveal{opacity:1;transform:none;}/* Skip layout/paint work for genuinely below-fold sections until they approach the viewport while reserving stable intrinsic space for scrolling/anchors. */ @supports (content-visibility:auto){main>section:nth-of-type(n+3){content-visibility:auto;contain-intrinsic-size:auto 760px;}}/* PAGESPEED-STAGE56-PAINT:END */ /* STAGE52-PAGESPEED-RUNTIME:START */ /* Avoid layout animations in the mobile navigation;transform/opacity remain available elsewhere. */ @media (max-width:1040px){.nav-links{transition:none;}}/* Text use of the brand gold must meet AA on the light navigation surface. */ @media (max-width:680px),(pointer:coarse){.lang-switch a.active,.nav-links a[aria-current="page"],.nav-links a.active,.nav-links .active>a{color:#8A681F;}}/* STAGE52-PAGESPEED-RUNTIME:END */ /* PAGESPEED-STAGE57-MOBILE-HERO-VIDEO:START */ /* Mobile/touch visitors get the optimized still hero only. The video remains lazy for desktop hover,but cannot be painted or activated on touch devices,so its data-src sources are never promoted to network requests on mobile. */ @media (hover:none),(pointer:coarse),(max-width:680px){.hero.hero-image-first .hero-video{display:none;}.hero.hero-image-first .hero-figure{pointer-events:none;}}/* PAGESPEED-STAGE57-MOBILE-HERO-VIDEO:END */
 
-/* === INLINE SOURCE requestaquote/index.html / bd71492e6e27 === */
-/* Quote flow simplification — keep pricing logic intact, reduce visible decision noise. */
 @media (min-width: 1081px){
   .smart-quote-layout{grid-template-columns:minmax(260px,.72fr) minmax(0,1.48fr);gap:clamp(30px,5vw,72px);align-items:start}
   .quote-intro{position:sticky;top:96px;align-self:start}
@@ -3796,8 +3579,7 @@ html body a.nav-cta::after{font-size:var(--action-label-size);font-weight:500;li
 .pricing-logic-card>summary::-webkit-details-marker,.quote-deep-details>summary::-webkit-details-marker{display:none}
 .pricing-logic-card>summary::after,.quote-deep-details>summary::after{content:'+';font-size:1.25rem;font-weight:400;line-height:1}
 .pricing-logic-card[open]>summary::after,.quote-deep-details[open]>summary::after{content:'–'}
-/* The expanded copy uses the same inset as the label. Leave room inside
-   that inset for list markers and allow long words to wrap in all locales. */
+
 .pricing-logic-details{min-inline-size:0;padding:4px 18px 18px;overflow-wrap:anywhere}
 .pricing-logic-details>.machine-data-links{margin-block:12px 0}
 .machine-data-links{font-size:.86rem;opacity:.78}
@@ -3828,14 +3610,12 @@ html body a.nav-cta::after{font-size:var(--action-label-size);font-weight:500;li
   .quote-summary-card .quote-total{font-size:1rem}
 }
 
-/* === INLINE ATTRIBUTE UTILITIES === */
 .u-inline-29e36099c0{margin-top:28px;}
 .u-inline-8bde36d0d6{font-weight:400;}
 
 /* === CLEAN FINAL AUTHORITY === */
 .smart-quote-layout .quote-summary-card{box-shadow:none;text-shadow:none;filter:none}
 .fine-art-archive-continuation,.fine-art-archive-continuation .fine-art-archive-content{margin:0;padding:0;border:0;background:transparent;box-shadow:none}
-
 
 /* APPLE-RESPONSIVE-CONTRACT-V1:START */
 /* Final visual authority: Apple-like optical rhythm, explicit alignment semantics,
@@ -3877,7 +3657,6 @@ h3{font-size:clamp(1.12rem,1.55vw,1.35rem);line-height:1.2;letter-spacing:-.018e
 p,li{line-height:1.58;}
 .lead{font-size:clamp(1.18rem,1.8vw,1.52rem);line-height:1.42;}
 
-/* Reading blocks are left aligned unless the component is semantically declarative. */
 :is(.section-head,.prose,.legal,.form,.quote-intro,.quote-builder,.quote-step,.card,.step,
 .timeline,.timeline-item,.project-summary,.amcham-benefit-box,.service-context-lead,
 .about-longform,.professional-network,.contact-custom-quote,.budget-result,.custom-brief){
@@ -3892,21 +3671,18 @@ p,li{line-height:1.58;}
 .service-context-lead,.professional-network .prose{width:min(100%,var(--apple-wide-reading-max));max-width:var(--apple-wide-reading-max);}
 :is(.card,.step,.quote-step,.project-summary,.amcham-benefit-box) :is(h2,h3,h4,p,li,dt,dd){text-align:left;}
 
-/* Hero: editorial text uses the left reading axis, never accidental centering. */
 .hero .wrap,.pf-intro .wrap{text-align:left;}
 .hero :is(h1,.lead,.eyebrow){margin-left:0;margin-right:auto;text-align:left;}
 .hero h1{max-width:16ch;}
 .hero .lead{max-width:50ch;}
 .hero-actions,.service-actions{justify-content:flex-start;}
 
-/* Intentional centred components only. */
 :is(.cta-band,.statement,.editorial-statement,.text-center){text-align:center;}
 :is(.cta-band,.statement,.editorial-statement,.text-center) :is(h1,h2,h3,p,.lead,.section-head,.prose){
   margin-left:auto;margin-right:auto;text-align:center;
 }
 .cta-band .wrap{display:flex;flex-direction:column;align-items:center;}
 
-/* Layout families. */
 :is(.cards,.steps,.gallery,.split,.service-info-cards,.smart-quote-layout,.quote-layout,.grid-2,
 .category-grid,.legal-grid){gap:var(--apple-card-gap);}
 :is(.cards,.steps,.service-info-cards,.legal-grid){align-items:stretch;}
@@ -3928,15 +3704,13 @@ p,li{line-height:1.58;}
 :is(.card,.quote-builder,.quote-step,.quote-summary-card,.amcham-benefit-box,.project-summary){background:var(--apple-surface);}
 .card p,.step p,.microcopy,.custom-brief p,.amcham-copy{color:var(--apple-muted);}
 
-/* Form and interactive geometry. */
 :is(.btn,.nav-cta,.pf-filter,.menu-btn,button,input,select,textarea,summary){min-height:44px;}
-/* Allow for the gallery's reveal scale without shrinking the tap target below 44px. */
+
 button.image-open{min-height:45px;}
 .field input,.field select,.field textarea{font-size:16px;}
 .form,.quote-builder{min-width:0;}
 .check-grid,.category-grid,.option-stack{min-width:0;}
 
-/* Executive footer: information is left aligned; brand block may breathe but does not float. */
 .site-footer{background:#162740;color:#AEB4C2;}
 .site-footer .wrap{width:min(100%,var(--apple-page-max));max-width:var(--apple-page-max);}
 .footer-grid{
@@ -4011,8 +3785,6 @@ button.image-open{min-height:45px;}
 }
 /* QUOTE-DENSITY-REMEDIATION-20260814:END */
 
-
-
 /* DESKTOP-A11Y-REMEDIATION-20260814:START */
 /* Lighthouse/browser-confirmed contrast, touch-target, wrapping and link distinctions. */
 html body [data-surface="dark"] .section-head :is(h1,h2,h3){color:#F5F5F7;}
@@ -4071,8 +3843,6 @@ html body main .trust-hero p.lead{
   --apple-card-gap:clamp(22px,2.4vw,32px);
 }
 
-/* One typographic scale: display type is restrained; body, descriptions and
-   disclosure copy share a readable rhythm in every language. */
 html body main h1{font-size:clamp(2.5rem,3.2vw,2.75rem);line-height:1.08;letter-spacing:-.024em;text-wrap:balance;}
 html body main h2{font-size:var(--bn-context-h2-size,clamp(1.625rem,2.1vw,2.1rem));line-height:1.18;letter-spacing:-.022em;}
 html body main h3{font-size:clamp(18px,1.45vw,1.3rem);line-height:1.24;letter-spacing:-.012em;}
@@ -4080,8 +3850,7 @@ html body main :is(p,li,dd){font-size:16px;line-height:1.68;}
 html body main .lead{font-size:clamp(19px,1.6vw,1.4rem);line-height:1.42;}
 html body main :is(.description,.desc,.microcopy,.field-help){line-height:1.5;}
 html body main summary{line-height:1.5;}
-/* Every section owns its real height. Deferred paint placeholders created
-   artificial 760 px gaps on Safari when a section approached the viewport. */
+
 html body main>section{content-visibility:visible;contain-intrinsic-size:auto;}
 html body main>section.hero.hero-image-first.hero-visual-only,
 html body main>section.hero.hero-image-first.hero-visual-only>.wrap{padding-top:0;padding-bottom:0;margin-top:0;}
@@ -4090,15 +3859,12 @@ html body .site-header{background:#fff;}
 html body .fp-decision-system.surface-soft .fp-art-path>span{color:#3f4147;}
 html body .presence-thesis[data-surface="dark"] :is(h1,h2,h3) :is(.title-accent,.semantic-emphasis){background:none;-webkit-text-fill-color:var(--gold);color:var(--gold);}
 
-/* One editorial axis. Only explicit statement/CTA components are centred. */
 html body main :is(.section-head,.prose,.legal,.form,.quote-intro,.about-longform,.service-context-lead){margin-left:0;margin-right:auto;text-align:left;}
 html body main :is(.section-head,.prose,.legal,.form,.quote-intro,.about-longform){width:min(100%,var(--apple-reading-max));max-width:var(--apple-reading-max);}
 html body main :is(.cta-band,.statement,.editorial-statement,.text-center){text-align:center;}
 html body main :is(.cta-band,.statement,.editorial-statement,.text-center) :is(h1,h2,h3,p,.lead){margin-inline:auto;text-align:center;}
 html body main>section.section-band[data-surface]{width:100%;max-width:none;margin-inline:0;}
 
-/* Grids and disclosures use one gap and intrinsic rows; decorative divider
-   chains are replaced by spacing except where a real boundary is meaningful. */
 html body main :is(.cards,.steps,.card-grid,.grid-2,.grid-3,.service-info-cards,.category-grid,.legal-grid){gap:var(--apple-card-gap);align-items:stretch;}
 html body main .quote-deliverables-help [data-retouch-included]{display:block;font-weight:700;}
 html body main .quote-deliverables-help [data-retouch-extra]:not([hidden]){display:block;margin-top:4px;font-weight:600;}
@@ -4142,7 +3908,7 @@ html body main article.partner-card .partner-mark-archive {
   overflow-wrap:anywhere;
   text-transform:uppercase;
 }
-/* FAQ headings and their disclosures also share one reading column. */
+
 html body main .faq-topic{width:min(100%,var(--apple-reading-max));max-width:var(--apple-reading-max);margin-left:0;margin-right:auto;text-align:left;}
 html body main .faq-topic>h2,
 html body main .faq-topic>.faq{width:100%;max-width:none;margin-left:0;margin-right:0;text-align:left;}
@@ -4170,8 +3936,6 @@ html body main .project-framework-content>section{padding-block:clamp(28px,3vw,4
   }
 }
 
-/* Quote calculator: radio, label and optional information control form one
-   stable row without inherited label margins. */
 html body .smart-quote-layout :is(.category-grid,.option-stack){align-content:start;align-items:start;grid-auto-rows:max-content;gap:10px;}
 html body .smart-quote-layout :is(.category-card,.option-row){padding:13px 14px;border-radius:13px;margin:0;}
 html body .smart-quote-layout .quote-step{margin-bottom:14px;padding:18px 20px;}
@@ -4192,16 +3956,12 @@ html body .quote-deep-details>section.quote-legal-bridge{margin-top:0;padding-to
 @media(min-width:769px){
   html body .smart-quote-layout .quote-summary-card{padding-inline:20px;}
 }
-/* Preserve the tablet's single reading rail. The two desktop rails require
-   room for the intro as well as readable native controls in the quote form. */
+
 @media(min-width:1081px){
   html body main .smart-quote-layout{grid-template-columns:minmax(380px,.78fr) minmax(0,1.22fr);}
   html body main .smart-quote-layout>.quote-intro{max-width:380px;}
 }
 
-/* Executive footer: one operational hierarchy, not a loose collection of
-   links. Contact details lead; navigation remains compact on desktop while
-   preserving 44px touch targets on touch-first breakpoints. */
 html body .site-footer{padding-block:clamp(48px,5vw,64px) 28px;}
 html body .site-footer .footer-grid{grid-template-columns:minmax(280px,1.15fr) minmax(225px,1fr) minmax(140px,.68fr) minmax(135px,.68fr) minmax(150px,.72fr) minmax(270px,1.2fr);gap:clamp(20px,2.6vw,34px);text-align:left;}
 html body .site-footer .footer-brand-col{grid-column:auto;max-width:330px;}
@@ -4261,7 +4021,7 @@ html body .site-footer,html body .site-footer .wrap{min-height:0;}
   html body .quote-deep-details .pricing-licensing-clarity .section-head{margin-bottom:28px;}
   html body .quote-deep-details .pricing-licensing-clarity .card-grid{margin-bottom:30px;row-gap:14px;column-gap:14px;}
 }
-/* Footer disclosure marker is a trailing gold plus, aligned with its label. */
+
 html body .site-footer .footer-accordion>summary{display:flex;align-items:center;justify-content:flex-start;gap:.65em;}
 
 /* CANONICAL-DESIGN-SYSTEM-20260827:END */
@@ -4287,14 +4047,12 @@ html body .site-footer .footer-accordion>summary{display:flex;align-items:center
 .banhalmi-contact-fallback a{color:#14243b;text-decoration:none}
 .banhalmi-contact-action:focus-visible,.banhalmi-contact-studio:focus-visible,.banhalmi-contact-trigger:focus-visible,.banhalmi-contact-close:focus-visible{outline:2px solid #9b7a34;outline-offset:3px}
 @media(max-width:640px){.banhalmi-contact-dock{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}.banhalmi-contact-trigger{margin-left:auto;display:block}.banhalmi-contact-panel{position:fixed;left:12px;right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 56px);width:auto;max-height:none;overflow:visible;border-radius:20px;padding:14px 12px;box-shadow:0 18px 54px rgba(0,0,0,.16)}}
-/* The runtime adds .is-compact only if the open panel would exceed the viewport.
-   Keep the primary actions available even on short portrait screens. */
+
 .banhalmi-contact-panel.is-compact .banhalmi-contact-secondary,
 .banhalmi-contact-panel.is-compact .banhalmi-contact-studios{display:none}
 .banhalmi-contact-panel.is-compact .banhalmi-contact-fallback{display:block}
 @media(prefers-reduced-motion:no-preference){.banhalmi-contact-panel{animation:banhalmiDockIn .16s ease-out}@keyframes banhalmiDockIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
-/* Never let Contact compete with quote sticky price, menu, lightbox or tip dialogs.
-   Specificity beats the base .banhalmi-contact-dock rule without priority-debt overrides. */
+
 html.nav-open .banhalmi-contact-dock,
 body.info-modal-open .banhalmi-contact-dock,
 body:has(.universal-lightbox.open) .banhalmi-contact-dock,
@@ -4321,7 +4079,6 @@ body.whatsapp-cookie-visible .whatsapp-contact{
     bottom:max(14px,env(safe-area-inset-bottom));
   }
 }
-
 
 /* SERVICE-PRICING-CONTRACT-20261016: one editorial disclosure immediately below each service hero.
    Use the page's existing .wrap geometry; do not create a competing content gutter. */
@@ -4374,7 +4131,6 @@ body.whatsapp-cookie-visible .whatsapp-contact{
 .quote-euro-equivalent{display:block;font-size:.95rem;line-height:1.5;font-weight:400;margin-top:8px;}
 /* APPLE-RESPONSIVE-CONTRACT-V1:END */
 
-
 /* BANHALMI-CANONICAL-FLUID-COMPONENTS-20261016 */
 /* FLUID-4K-RHYTHM-20260914:START
    Canonical mobile-to-4K rhythm. LIVE-PIXEL-GEOMETRY-V19 verified 2026-09-16.
@@ -4401,11 +4157,7 @@ body.whatsapp-cookie-visible .whatsapp-contact{
   html body main .reviews-drawer-section{padding-top:clamp(52px,4vw,68px);padding-bottom:clamp(52px,4vw,68px)}
 }
 
-
-
 /* FINAL-LAYOUT-CONTRACT-20260919: service hero rhythm and gallery breathing */
-
-
 
 /* UNIFIED-GALLERY-GEOMETRY-V48-20261003
    Canonical mixed-aspect gallery authority: exact 20px visual spacing in both
@@ -4460,13 +4212,11 @@ html body main :is(.gallery,.pf-grid,.collage-gallery,.jony-gallery-grid,.banhal
   html body main .partner-grid-memberships> :last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;}
 }
 
-
 /* FINAL-LAYOUT-CONTRACT-20260919C: mobile quote info control clears option copy */
 @media (max-width:620px){
   html body main .smart-quote-layout .option-row>span>strong,
   html body main .smart-quote-layout .option-row>span>em{max-inline-size:none;}
 }
-
 
 /* FINAL-LAYOUT-CONTRACT-20260919D: mobile category info control clears copy */
 @media (max-width:620px){
@@ -4475,7 +4225,6 @@ html body main :is(.gallery,.pf-grid,.collage-gallery,.jony-gallery-grid,.banhal
 }
 
 /* FLUID-4K-RHYTHM-20260914:END */
-
 
 /* HOMEPAGE-HERO-V23-20260917
    The portrait and its motion layer form one uninterrupted, full-width hero.
@@ -4579,8 +4328,6 @@ html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-signatu
   --bn-media-block:max(320px,min(62svh,720px));
 }
 
-/* Equal visual cards are a grid responsibility, not a consequence of copy
-   length. Compact screens intentionally return to intrinsic-height cards. */
 @media (min-width:761px){
   html body main :is(.cards,.steps,.card-grid,.grid-2,.grid-3,.service-info-cards,.category-grid,.legal-grid,.archive-grid)>
   :is(.card,.step,.quote-step,.quote-summary-card,.category-card,.option-row){
@@ -4603,8 +4350,6 @@ html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-signatu
   }
 }
 
-/* The taxonomy line sits above the editorial pair. This keeps location names
-   together at tablet widths without shrinking either the copy or the image. */
 @media (min-width:761px){
   html body main .hero.service-hero.service-editorial-hero{padding-block:0;}
   html body main .hero.service-hero.service-editorial-hero>.wrap{
@@ -4650,9 +4395,7 @@ html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-signatu
   }
   html body main .hero.service-hero.service-editorial-hero :is(h1,.lead,.hero-actions,.service-hero-actions){max-inline-size:100%;}
 
-  /* Biography / oeuvre: film and portrait occupy the same visual field as the
-     narrative rather than floating as a small auxiliary thumbnail. */
-  html body main .hero.oeuvre-hero>.wrap{
+html body main .hero.oeuvre-hero>.wrap{
     display:grid;
     grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
     gap:var(--bn-editorial-gap);
@@ -4688,7 +4431,6 @@ html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-signatu
 @media (min-width:1920px){:root{--bn-media-block:max(460px,min(68svh,860px));}}
 @media (min-width:2560px){:root{--bn-media-block:max(520px,min(70svh,940px));}}
 
-
 html body main[data-homepage-redesign="stage76"]>.hero-copy-only{
   background:#fff;
 }
@@ -4719,7 +4461,6 @@ html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-signatu
     object-fit:cover;
   }
 }
-
 
 /* ROOT-VISUAL-CONTRACT-CLOSURE-20260920: final authority for homepage split geometry and tablet rhythm. */
 @media (min-width:621px) and (max-width:1179px){
@@ -4813,11 +4554,7 @@ html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-signatu
   }
 }
 
-
 /* Canonicalized from former standalone menu authority. */
-
-
-
 
 /* Canonicalized from former standalone typography authority. */
 /* TYPOGRAPHY-INTEGRITY-V33-20260917
@@ -4831,7 +4568,6 @@ html body .bn-term-lock{
   hyphens:none;
 }
 
-
 /* FINAL-CASCADE-CLOSURE-20260919: last-authority responsive rhythm */
 @media (min-width:761px){
   html body main .hero.service-hero.service-editorial-hero>.wrap{row-gap:0;}
@@ -4841,27 +4577,21 @@ html body .bn-term-lock{
 }
 html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
 @media (max-width:620px){
-  
+
   html body main .smart-quote-layout .category-card>span>.info-tip{display:inline-grid;position:static;vertical-align:middle;margin-left:12px;}
 }
-
 
 /* FINAL-RESPONSIVE-CLOSURE-20260919F: white process section and compact quote cards */
 @media (min-width:621px){
   html body main>section[data-surface="white"]:not(.hero){padding-bottom:clamp(56px,6vw,96px);}
 }
 @media (max-width:620px){
-  /* Keep the expanded quote flow readable on 375–390px screens. The former
-     nested 18px/13px/12px insets consumed the reading column before the
-     long option copy was measured. Preserve the card hierarchy while giving
-     the copy a full mobile reading measure. */
+
   html body main .smart-quote-layout .quote-step{padding:14px;}
   html body main .smart-quote-layout .quote-decision-guide{padding:10px;}
   html body main .smart-quote-layout :is(.category-card,.option-row){padding-inline:10px;}
 
-  /* Quote choices keep long descriptions at full width. Radio controls occupy
-     their own row and help buttons follow the copy in a separate grid row. */
-  html body main .smart-quote-layout .category-grid{
+html body main .smart-quote-layout .category-grid{
     grid-template-columns:minmax(0,1fr);
   }
   html body main .smart-quote-layout :is(.category-card,.option-row){
@@ -4873,10 +4603,8 @@ html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
     padding:13px;
     align-items:center;
   }
-  /* Keep the shared 16px step and 13px choice-card insets while removing
-     the extra icon/control columns that narrowed long copy on small phones. */
-  /* Only the outer calculator steps may bleed across the page gutters. */
-  html body main .smart-quote-layout [data-smart-quote] > .quote-step{padding-inline:16px;width:calc(100% + 48px);margin-inline:-24px;}
+
+html body main .smart-quote-layout [data-smart-quote] > .quote-step{padding-inline:16px;width:calc(100% + 48px);margin-inline:-24px;}
   html body main .smart-quote-layout :is(.category-card,.option-row)>input[type="radio"],
   html body main .smart-quote-layout :is(.category-card,.option-row)>input[type="checkbox"]{
     position:static;
@@ -4898,14 +4626,12 @@ html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
   }
 }
 
-
 /* FINAL-SECTION-RHYTHM-CLOSURE-20260919G */
 @media (min-width:621px){
   html body main .service-gallery-section,
   html body main>section[data-surface="white"]:not(.hero){padding-bottom:clamp(56px,6vw,96px);}
   html body main .executive-positioning-section{padding-bottom:96px;}
 }
-
 
 /* ROOT-LAYOUT-CLOSURE-20260920: compact sections must not leave audit-visible trailing void. */
 @media (min-width:621px){
@@ -4925,9 +4651,6 @@ html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
     line-height:1.25;
   }
 }
-/* Premium menu: geometry owned by HARMONY-V31 — do not re-crush typography here. */
-
-
 
 /* ROOT-CAUSE-VISUAL-CONTRACT-CLOSURE-20260920
    The approved visual contract measures top-level colored hero panels as viewport
@@ -4963,7 +4686,6 @@ html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
   }
 }
 
-
 /* LIVE-PIXEL-GEOMETRY-CLOSURE-20260920 */
 /* Match the design authority: the desktop hero media is 15% shorter than
    the unchanged copy panel, while the copy remains the grid row anchor. */
@@ -4979,8 +4701,6 @@ html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
     max-height:clamp(629px,35.7vw,748px);
   }
 }
-/* Desktop mega-menu vertical bounds owned by HARMONY-V31 premium cascade. */
-
 
 /* LIVE-PIXEL-GEOMETRY-FINAL-CLOSURE-20260920 */
 @media (min-width:1180px){
@@ -4998,7 +4718,7 @@ html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
     max-height:clamp(629px,35.7vw,748px);
   }
 }
-/* superseded: desktop mega-menu padding owned by HARMONY-V31 */
+
 @media (min-width:1180px){
   html body main .collage-gallery>figure.editorial-image img{
     max-inline-size:100%;
@@ -5010,10 +4730,8 @@ html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
   html body main[data-homepage-redesign="stage76"]>.hero-visual-only{background:#fff;}
   html body .site-footer details.footer-accordion:not([open])>ul{display:none;block-size:0;max-block-size:0;min-block-size:0;margin:0;padding-block:0;overflow:hidden;visibility:hidden;}
   html body .site-footer details.footer-accordion[open]>ul{display:block;block-size:auto;max-block-size:none;min-block-size:0;margin:4px 0 0;padding:0 0 12px;overflow:visible;visibility:visible;}
-  /* Mobile mega-menu: allow scroll; typography owned by HARMONY-V31. */
 
 }
-
 
 @media (min-width:1180px){
   html body main[data-homepage-redesign="stage76"]{
@@ -5105,7 +4823,6 @@ html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
     margin:0;
   }
 }
-
 
 /* PIXEL-GATE-CORRECTION-20260921 */
 /* Root-cause authority: homepage desktop hero is stacked, not split.
@@ -5206,7 +4923,6 @@ html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
   }
 }
 
-
 /* TABLET-HERO-SIGNATURE-CONTRAST-20260921 */
 @media (min-width:621px) and (max-width:1179px){
   html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-signature-line{
@@ -5214,11 +4930,8 @@ html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
   }
 }
 
-
 /* UHD-HOMEPAGE-WRAP-BOUNDARY-20260921 */
-/* Root-cause closure for the final exhaustive design audit:
-   homepage content wraps may never exceed the canonical 1760px structured max
-   at UHD/4K widths. */
+
 @media (min-width:2560px){
   html body main[data-homepage-redesign="stage76"]>section:not(.hero-visual-only):not(.hero-copy-only)>.wrap,
   html body main[data-homepage-redesign="stage76"]>section:not(.hero-visual-only):not(.hero-copy-only) .wrap{
@@ -5227,7 +4940,6 @@ html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
     margin-inline:auto;
   }
 }
-
 
 /* UHD-SPLIT-HERO-WRAP-CLOSURE-20260921 */
 @media (min-width:2560px){
@@ -5242,7 +4954,6 @@ html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
     max-width:1760px;
   }
 }
-
 
 /* MOBILE-ROOT-CAUSE-CLOSURE-20260921 */
 /* The source hero artwork contains a soft-grey tail below the gold sweep.
@@ -5294,11 +5005,7 @@ html body main .service-gallery-section{padding-bottom:clamp(56px,6vw,96px);}
   }
 }
 
-
 /* FINAL-LAYOUT-RUNTIME-CLOSURE-20260921 */
-/* Evidence-backed closure for live regressions reported on 2026-09-21.
-   Canonical effects only: no new runtime geometry injection. */
-
 
 html{background:#17283e;}
 html body{
@@ -5309,8 +5016,6 @@ html body{
   background:#fff;
 }
 
-
-/* 2) Card/block rhythm: never let adjacent rounded content cells visually fuse. */
 html body main .service-grid,
 html body main .cards-grid{
   gap:clamp(20px,1.8vw,28px);
@@ -5323,8 +5028,6 @@ html body main .legal-navigation .service-grid{
   row-gap:clamp(20px,1.8vw,28px);
 }
 
-/* 3) Shared disclosure indicator: every interactive summary uses + / minus.
-   Footer disclosures retain their canonical trailing gold marker. */
 html body details:not(.footer-accordion)>summary{
   position:relative;
   padding-right:34px;
@@ -5361,8 +5064,6 @@ html body .quote-decision-guide .quote-price-note{
   line-height:1.5;
 }
 
-/* 4) Homepage hero: crop the artwork before the source-image grey tail so the
-   gold sweep transitions directly onto the white copy surface. */
 @media (min-width:1180px){
   html body main[data-homepage-redesign="stage76"]>.hero-visual-only{
     height:clamp(600px,42.8vw,720px);
@@ -5404,7 +5105,6 @@ html body .quote-decision-guide .quote-price-note{
   }
 }
 
-
 /* TABLET-HERO-SIGNATURE-CONTRAST-20260922 */
 @media (min-width:621px) and (max-width:1179px){
   html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-signature-line{
@@ -5412,7 +5112,6 @@ html body .quote-decision-guide .quote-price-note{
     text-shadow:none;
   }
 }
-
 
 /* HOMEPAGE-NAVY-HANDOFF-20261218: use the copy surface color beneath the original gold sweep. */
 html body main[data-homepage-redesign="stage76"]{--bn-home-hero-seam:#102037;}
@@ -5453,13 +5152,13 @@ html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-figure:
    the homepage positioning copy. */
 @media (max-width:720px){
   html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-figure .hero-center-logo{
-    
+
     width:clamp(46.4px,6.4vw,94.4px);
     max-width:80%;
     height:auto;
   }
   html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-signature-line{
-    
+
     width:min(68%,480px);
     color:#6f4f0f;
     text-shadow:none;
@@ -5499,8 +5198,6 @@ html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-figure:
   }
 }
 
-/* V41 document-flow closure: one canonical flex flow from source through production.
-   Main owns remaining viewport space; the footer stays intrinsic and cannot leave an unreserved tail. */
 html body{
   min-height:100vh;
   min-height:100dvh;
@@ -5541,7 +5238,7 @@ html body .site-footer{
   color:#9fa7b3;
 }
 html body .site-footer>.wrap{
-  /* Match the canonical content canvas; desktop and mobile share one text axis. */
+
   inline-size:min(100%,var(--apple-page-max));
   max-inline-size:var(--apple-page-max);
   margin-inline:auto;
@@ -5568,9 +5265,7 @@ html body .site-footer .footer-grid>details{
   max-inline-size:100%;
   margin:0;
 }
-/* Explicit placement is tablet/desktop-only. Keeping these rules out of
-   <=720px prevents high-specificity nth-of-type selectors from creating
-   implicit desktop tracks inside the one-column mobile grid. */
+
 @media (min-width:721px){
   html body .site-footer .footer-brand-col{grid-column:1 / span 3;grid-row:1;}
   html body .site-footer .footer-grid>details.footer-accordion:nth-of-type(1){grid-column:4 / span 2;grid-row:1;}
@@ -5729,7 +5424,6 @@ html body .site-footer .footer-contact-actions a{
   line-height:1.35;
 }
 
-
 html body .site-footer .footer-legal-list{
   display:grid;
   row-gap:9px;
@@ -5842,7 +5536,6 @@ html body .site-footer .banhalmi-ecosystem a+a::before{
   width:1px;
   background:rgba(255,255,255,.10);
 }
-
 
 @media (min-width:1180px){
   html body .site-footer .footer-grid>details.footer-accordion:nth-of-type(1){grid-column:4 / span 3;}
@@ -6087,8 +5780,7 @@ html body .site-footer .banhalmi-ecosystem a+a::before{
     word-break:normal;
     hyphens:none;
   }
-  /* Mobile footer disclosures use a single 48px headline row, mirroring
-     the service decisions without changing the open desktop columns. */
+
   html body .site-footer .footer-grid > details:is(.footer-accordion,.footer-accordion[data-memberships-footer]){
     margin:0;
     padding:0;
@@ -6142,7 +5834,6 @@ html body .site-footer .banhalmi-ecosystem a+a::before{
 
 /* MOBILE-QUOTE-FOOTER-FLOW-V44-20260926 */
 @media (max-width:900px){html body:has([data-smart-quote]){padding-bottom:0}html body main:has([data-smart-quote]){padding-bottom:112px}html body:has([data-smart-quote]) .site-footer{position:relative;z-index:91}}
-
 
 /* FOOTER-SAFARI-CLOSURE-V46-20260927
    Desktop second-row groups share one physical top edge and heading box.
@@ -6247,7 +5938,6 @@ html body .sr-only{
 @media (max-width:1100px){.collage-gallery{column-gap:var(--banhalmi-gallery-gap)}.collage-gallery .editorial-image{margin-bottom:var(--banhalmi-gallery-gap)}}
 @media (max-width:680px){.collage-gallery{column-gap:var(--banhalmi-gallery-gap)}}
 
-
 /* GLOBAL-TEXT-LINK-ARROW-V2-20261101
    A small SVG replaces the decorative font glyph. Keep it with the last word
    and within the trailing text label of flex-column cards. */
@@ -6259,7 +5949,7 @@ html body a[data-banhalmi-link-arrow]{
 html body a[href][data-banhalmi-link-arrow]:not(.banhalmi-contact-action),
 html body :is(main,#main,.site-header,.site-footer,#bn-mega-menu) a[href][data-banhalmi-link-arrow]:not(.banhalmi-contact-action){
   font-style:italic;
-  /* Scoped to runtime-classified external text. */
+
   text-decoration-line:none;
 }
 html body a[href][data-banhalmi-link-arrow]:not(.banhalmi-contact-action):focus-visible{
@@ -6285,8 +5975,7 @@ html body a[data-banhalmi-link-arrow]:focus-visible .banhalmi-link-arrow{opacity
   html body a[data-banhalmi-link-arrow] .banhalmi-link-arrow{opacity:1;}
   html body a[href][data-banhalmi-link-arrow]:not(.banhalmi-contact-action):focus-visible{outline-color:Highlight;}
 }
-/* The relocated pricing disclosure is the final content block; do not reserve
-   the generic below-fold intrinsic height after its collapsed state. */
+
 html body main>.service-pricing-section--end{
   content-visibility:visible;
   contain-intrinsic-size:none;
@@ -6296,7 +5985,6 @@ html body main>.service-pricing-section--end{
    content instead of stretching the main element to fill the viewport. */
 html body:has(main>.service-pricing-section--end)>main{flex:0 0 auto;}
 
-/* All Professional service pages share the same editorial rhythm. */
 html body main .service-gallery-section{
   padding-block:clamp(48px,6vw,88px);
 }
@@ -6359,7 +6047,7 @@ html body main .service-gallery-section .service-lower-gallery-grid{margin-top:0
     max-width:none;
     min-width:0;
   }
-  /* Pricing panels already inset direct children; do not stretch .prose to 100% + margins. */
+
   html body main .service-pricing-section .quote-decision-guide > .prose{
     width:calc(100% - 60px);
     max-width:calc(100% - 60px);
@@ -6415,8 +6103,7 @@ html body main .service-gallery-section .service-lower-gallery-grid{margin-top:0
     word-break:normal;
   }
 }
-/* Pricing disclosures stay narrow-safe on phones and below the tablet reading breakpoint.
-   Base .prose width:min(100%) + margin-inline otherwise sticks past the card edge. */
+
 @media (max-width:760px){
   html body main .service-pricing-section .quote-decision-guide > :not(summary),
   html body main .service-pricing-section .quote-decision-guide > .prose{
@@ -6436,9 +6123,6 @@ html body main .service-gallery-section .service-lower-gallery-grid{margin-top:0
   }
 }
 
-
-/* Let expanded process cards take as many columns as their own reading
-   rail can support; a fixed range misses both narrow and desktop disclosures. */
 html body main details.service-deep-dive :is(.service-process-grid,.strategy-process-grid){
   grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));
 }
@@ -6460,7 +6144,7 @@ a.quote-price-card:focus-visible{outline:2px solid var(--bn-accent,#8a6b28);outl
 .quote-calculator-note{max-width:70ch;color:var(--bn-text-muted,#585858)}
 @media(max-width:900px){.quote-price-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.quote-price-cards{grid-template-columns:minmax(0,1fr)}.quote-calculator-disclosure{padding-inline:16px}}
-/* Quote descriptions share the regular body scale in every language. */
+
 html body main .quote-hero .structural-prose > p,
 html body main .quote-pricing-overview :is(.section-head > p:not(.eyebrow), .quote-price-card > p, .quote-price-footnote),
 html body main .quote-calculator-disclosure :is(
@@ -6472,10 +6156,9 @@ html body main .quote-calculator-disclosure :is(
   font-size:1rem;
   line-height:1.5;
 }
-/* The author grid rule otherwise overrides the native hidden attribute. */
+
 html body main .smart-quote-layout [data-event-details][hidden]{display:none;}
 
-/* Quote builder mobile reading rules: one component scope and one cascade. */
 @media (max-width:620px){
   html body main .quote-step{
     padding-inline:12px;
@@ -6515,9 +6198,6 @@ html body main .smart-quote-layout [data-event-details][hidden]{display:none;}
   }
 }
 
-
-
-/* BANHALMI-C SIMPLE SYSTEM 2026-10-23: presentation-only hierarchy layer. */
 html body main[data-homepage-redesign] .hero-copy-only h1,html body main[data-homepage-redesign] .section-head h2,html body main[data-homepage-redesign] .client-decision-bridge h2,html body main[data-homepage-redesign] .presence-thesis h2,html body main[data-homepage-redesign] .cta-band h2{max-width:24ch;text-wrap:balance;}
 html body main[data-homepage-redesign] .hero-copy-only h1{font-size:clamp(2rem,2.7vw,2.75rem);line-height:1.02;letter-spacing:-.04em;}
 html body main[data-homepage-redesign] .section-head h2,html body main[data-homepage-redesign] .client-decision-bridge h2,html body main[data-homepage-redesign] .presence-thesis h2{font-size:clamp(1.9rem,2.7vw,3rem);line-height:1.08;letter-spacing:-.035em;}
@@ -6547,7 +6227,7 @@ html body main[data-homepage-redesign] #services .card{min-height:250px;padding:
     --bn-home-grid-max:var(--bn-content-max);
   }
 }
-/* Clean cascade repairs: these selectors intentionally win by scope and order. */
+
 html body .smart-quote-layout{align-items:flex-start}
 html body .smart-quote-layout .category-card{height:auto;align-self:start}
 /* SMART-QUOTE-INTRINSIC-CARD-HEIGHT-20260918 — clean-cascade authority */
@@ -6559,12 +6239,10 @@ html body .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
 html,html body{background:#fff}
 @media (min-width:1180px){html body .site-footer .footer-contact-list{grid-template-columns:repeat(3,minmax(0,1fr))}html body .site-footer .footer-grid>div:has(.footer-contact-list){grid-column:1 / span 6}html body .site-footer .footer-grid>div:has(.footer-memberships){grid-column:7 / span 3}html body .site-footer .footer-grid>div:has(.footer-legal-list){grid-column:10 / span 3}html body .site-footer .footer-legal-list li>strong{white-space:nowrap}}
 
-/* Shared rhythm: adjacent content panels and FAQ disclosure cards. */
 html body .faq-list>details+details,html body .faq-grid>details+details,html body .faq-accordion+ .faq-accordion,html body .accordion-list>details+details{margin-block-start:clamp(12px,1.5vw,22px)}
 html body .service-pricing-section--end{margin-block-end:0;padding-block-end:clamp(24px,3vw,48px)}
 html body .service-pricing-section--end+.site-footer{margin-block-start:0}
 
-/* Legal navigation cards: explicit two-axis spacing at every breakpoint. */
 html body main .legal-navigation .service-grid{display:grid;column-gap:clamp(16px,2vw,28px);row-gap:clamp(16px,2vw,28px)}
 html body main .legal-navigation .service-grid>.card{min-width:0;margin:0}
 
@@ -6587,8 +6265,6 @@ html body .site-footer details.footer-accordion>summary::before{content:none;dis
   html body .site-footer details.footer-accordion[open]>summary::after{content:"−";}
 }
 
-/* HOMEPAGE_SERVICES_QUOTE_CTA_V1 */
-/* Shared image-to-information rhythm: home service crops, partner logos and the gallery viewer. */
 :root{--bn-media-info-gap:clamp(.875rem,1.3vw,1.125rem);}
 html body main[data-homepage-redesign] #services .card > .home-service-price{
   font-size:.75rem;
@@ -6601,19 +6277,18 @@ html body main[data-homepage-redesign] #services .card > .home-service-price + .
   margin-block-start:.1875rem;
 }
 
-/* Use the card's content width, not the picture source's intrinsic width. */
 html body main[data-homepage-redesign] #services .card > picture[data-home-service-image]{
   box-sizing:border-box;align-self:stretch;inline-size:100%;min-inline-size:0;
 }
 html body main[data-homepage-redesign] #services .card > picture[data-home-service-image] > img{
   display:block;inline-size:100%;block-size:auto;object-fit:contain;
 }
-/* Match the Portrait frame only on the homepage. Preserve the wide Brand asset elsewhere. */
+
 html body main[data-homepage-redesign] #services .card > picture[data-home-service-image="brand-square"] > img{
   aspect-ratio:1 / 1;object-fit:cover;object-position:48% 50%;
 }
 @media (min-width:900px){
-  /* The Portrait card has two price rows; reserve that rhythm after the Brand image. */
+
   html body main[data-homepage-redesign] #services .card > picture[data-home-service-image="brand-square"] ~ .more{
     padding-block-end:calc(.75rem * 1.45 + .1875rem);
   }
@@ -6649,8 +6324,7 @@ html body main[data-homepage-redesign] #services .card .more{
   html body main[data-homepage-redesign] #services .card{min-height:0}
   html body main[data-homepage-redesign] #services .card h3{min-height:0}
 }
-/* /HOMEPAGE_SERVICES_QUOTE_CTA_V1 — removed: redundant quote strip under services */
-/* HOMEPAGE_LEAN_SEPARATORS_V1: one surface change = one edge, not stacked hairlines */
+
 html body main[data-homepage-redesign] > section.section-band{
   border-top:0;
   border-bottom:0;
@@ -6663,17 +6337,12 @@ html body main[data-homepage-redesign] > section[data-surface="white"] + section
 html body main[data-homepage-redesign] > section[data-surface="dark"] + section[data-surface="dark"]{
   border-top:0;
 }
-/* /HOMEPAGE_LEAN_SEPARATORS_V1 */
-/* HOMEPAGE_ART_PRIVATE_BRIDGE_V1 */
+
 html body main .homepage-art-private-bridge{margin:clamp(12px,1.4vw,18px) 0 0;max-width:46ch;color:#6e6e73;font-size:clamp(.92rem,.8vw,1.02rem);line-height:1.55}
 html body main .homepage-art-private-bridge a{color:inherit;white-space:nowrap;text-decoration:none;}
-/* /HOMEPAGE_ART_PRIVATE_BRIDGE_V1 */
-
 
 /* === HUMAN-LAYOUT-20261025 === */
-/* Keep lines from wrapping early when the viewport has room; restore missing vertical rhythm.
-   text-wrap:pretty deliberately wraps early to avoid short last lines — that fights
-   “use the full line when it still fits”. Headings and short descriptions use wrap. */
+
 html body main h1,
 html body main h2,
 html body main .section-head h1,
@@ -6700,8 +6369,7 @@ html body main .cards .card p,
 html body main .location-cards .card p{
   max-width:none;
 }
-/* Contact routing grid: one component owns display+gap at every width.
-   Column count alone switches at 860px. Do not zero second-card padding. */
+
 html body main .contact-routing .service-grid{
   display:grid;
   grid-template-columns:1fr;
@@ -6733,14 +6401,6 @@ html body main .hero .lead{
 html body main .service-pricing-section{
   margin-top:clamp(8px,1.2vw,16px);
 }
-/* Shared disclosure ::after is the only +/− marker — no HTML twin. */
-
-
-
-
-
-
-
 
 /* SERVICE-EDITORIAL-SSR-20261026:START */
 .service-editorial-ssr .service-editorial-actions{
@@ -6754,27 +6414,23 @@ html body main .service-pricing-section{
 }
 /* SERVICE-EDITORIAL-SSR-20261026:END */
 
-/* Static Trustindex source link; no third-party script or rating snapshot. */
 .trustindex-evidence{padding:clamp(32px,4vw,56px) 0;background:#f5f5f7;border-block:1px solid rgba(29,29,31,.1)}
 .trustindex-evidence .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px}
 .trustindex-evidence__label{margin:0;color:#1d1d1f;font-size:clamp(1rem,1.2vw,1.18rem);font-weight:600}
 .trustindex-evidence a{color:#424245;text-decoration:none;overflow-wrap:anywhere}
 .trustindex-evidence a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 
-/* Canonical BANHALMI Photography wordmark: compact, with a lighter descriptor. */
 .brand-word{font-size:clamp(.68rem,.78vw,.82rem);letter-spacing:.075em;font-weight:600;white-space:nowrap;}
 .brand-word strong{font-weight:700;}
 .brand-word > span{font-weight:300;letter-spacing:.045em;}
 .site-footer .brand-word{font-size:clamp(.72rem,.82vw,.88rem);letter-spacing:.075em;}
 .site-footer .brand-word > span{font-weight:300;}
 
-/* The two words form one lockup: accessible gold on white, white over navy. */
 html body .site-header .brand-word{color:var(--gold-deep);display:inline-block;}
 html body .site-header .brand-word>span{display:inline;color:inherit;}
 
 /* Brand casing: keep BANHALMI uppercase, render the descriptor in title case. */
 .brand-word > span{ text-transform:none; }
-
 
 /* CONTACT_PROFILE_HERO_STACK_20261030 */
 html body main .contact-profile-stack{padding-block:clamp(48px,7vw,104px);}
@@ -6784,7 +6440,6 @@ html body main .contact-profile-feature-actions{display:flex;flex-wrap:wrap;gap:
 html body main .contact-profile-feature-actions .btn{text-decoration:none;}
 @media (max-width:720px){html body main .contact-profile-stack{padding-block:40px;}html body main .contact-profile-stack-list{gap:56px;}}
 /* /CONTACT_PROFILE_HERO_STACK_20261030 */
-
 
 /* CONTACT_PROFILE_CONTACT_DETAILS_20261030 */
 html body main .contact-profile-feature.oeuvre-hero .lead{
@@ -6799,7 +6454,6 @@ html body main .contact-profile-feature.oeuvre-hero .lead{
 }
 /* /CONTACT_PROFILE_CONTACT_DETAILS_20261030 */
 
-/* Contact profile blocks preserve the site's normal hierarchy and typography. */
 html body main .contact-profile-feature.oeuvre-hero .contact-profile-heading{
   max-width:24ch;
   font-size:clamp(2rem,3vw,2.55rem);
@@ -6878,8 +6532,6 @@ html body main .contact-profile-contact strong{
 }
 /* /CONTACT_PROFILE_CONTACT_ROW_20261030 */
 
-
-
 /* MOBILE_HOME_HERO_MONOGRAM_POSITION_20261030: known-good mobile position restored. */
 @media (max-width:720px){
   html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-figure .hero-center-logo{
@@ -6930,7 +6582,6 @@ html body main :is(.linklist,.ticks,ul.socials,.footer-social-links,.nav-links,u
 }
 /* CONTENT_EDGE_INSET_20261101:END */
 
-/* Quote pages only: keep the calculated amount in the form, not just in a floating card. */
 [data-smart-quote] .quote-option-price {
   display:block;
   margin-top:.3em;
@@ -6963,8 +6614,7 @@ html body main :is(.linklist,.ticks,ul.socials,.footer-social-links,.nav-links,u
     overflow-wrap:anywhere;
     white-space:normal;
   }
-  /* A consent choice must remain easy to reach. Fall back to the same
-     estimate in normal flow instead of stacking floating controls. */
+
   html body:has(.cookie.show) [data-quote-root] .quote-summary-card,
   html body:has([data-smart-quote] :is(input:not([type=radio],[type=checkbox],[type=hidden]),select,textarea):focus) [data-quote-root] .quote-summary-card {
     position:static;
@@ -6975,7 +6625,6 @@ html body main :is(.linklist,.ticks,ul.socials,.footer-social-links,.nav-links,u
   }
 }
 
-/* Service disclosures: keep the portfolio and enquiry visible. */
 main :is(.event-reading-fold,.service-reading-fold){margin:0;border:0;border-block-start:1px solid rgba(13,27,46,.16);background:#fff;color:#1d1d1f;min-inline-size:0}
 main :is(.event-reading-fold,.service-reading-fold)>summary{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:1rem;width:min(1180px,calc(100% - 40px));min-height:64px;margin-inline:auto;padding:14px 0;list-style:none;cursor:pointer;font-weight:600;line-height:1.35}
 main :is(.event-reading-fold,.service-reading-fold)>summary::-webkit-details-marker{display:none}
@@ -7049,8 +6698,7 @@ html body :is(main,#main) details.project-framework-drawer .project-framework-co
   margin-inline:auto;
   padding-inline:var(--apple-gutter);
 }
-/* Keep the editorial hierarchy in weight and whitespace rather than scale.
-   Lead paragraphs retain their original reading size. */
+
 html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6):not(.next-step-selector .card:first-child h3),
 html body main[data-homepage-redesign] #services :is(.section-head h2,.card h3){
   line-height:1.46;
@@ -7068,15 +6716,14 @@ html body :is(main,#main) :is(h1,h2,h3,h4,h5,h6) :is(.title-accent,.semantic-emp
   color:inherit;
   letter-spacing:inherit;
 }
-/* Introductory copy and pull quotes are prose, not headings. Keep the
-   editorial rule and scale, with emphasis only on inline keywords. */
+
 html body :is(main,#main) :is(blockquote,.lead,.lede,.compact-lead,.fp-decision-lead,.service-context-lead):not(.next-step-selector .card:first-child h3):where(:not(h1,h2,h3,h4,h5,h6)){
   font-size:var(--bn-editorial-text-size);
   font-weight:400;
 }
 html body :is(main,#main) blockquote > p{font:inherit}
 html body :is(main,#main) :is(p,blockquote,.lead,.lede,.compact-lead,.fp-decision-lead,.service-context-lead) :is(strong,b){font-weight:700}
-/* Proof cards retain light surfaces on dark editorial sections. */
+
 html body :is(main,#main) .trust-proof[data-surface="dark"] .grid-3 > .card h3{color:#1d1d1f;}
 html body .next-step-selector .card:first-child h3::after{
   font-size:var(--bn-editorial-heading-size);
@@ -7085,7 +6732,6 @@ html body .next-step-selector .card:first-child h3::after{
   letter-spacing:normal;
 }
 
-/* Keep the Event album action directly after the service description. */
 html body main [data-event-hero] .event-hero-summary > .service-hero-actions{
   display:flex;
   align-items:flex-start;
@@ -7110,7 +6756,6 @@ html body main [data-event-hero] .event-hero-summary > .service-hero-actions > .
   }
 }
 
-/* Scoped to the three 2027 service overview editions. */
 html body main[data-services-overview-2027] #team [data-team-model] {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -7160,8 +6805,6 @@ html body main[data-services-overview-2027] #brief > .wrap > .btn {
   }
 }
 
-
-/* Direct contact: native disclosure in the footer; inline controls in copy. */
 html body button[data-contact-reveal]{
   background:transparent;
   border:0;
@@ -7227,9 +6870,6 @@ html body .site-footer .footer-contact-disclosure>summary:focus-visible{
 .form-robot-check strong,.form-robot-check span{display:block;}
 .form-robot-check [data-form-verification]{margin-block-start:8px;}
 
-
-/* Shared prose and visible text actions; preserve headings, badges, prices,
-   captions, legal microcopy, and icon-only controls as distinct roles. */
 :root{--action-label-size:1rem;}
 
 html body main :is(p, li, dd, blockquote, .option-row > span, .category-card > span > em)
@@ -7243,7 +6883,6 @@ html body main :is(p, li, dd, blockquote, .option-row > span, .category-card > s
   font-size:inherit;
 }
 
-/* CTA labels use a single rem-based size at every breakpoint. */
 html body :is(.btn, .btn-link, .button, .button-secondary, .partner-cta,
   .fp-primary-action, .quote-pdf-button, main button[type="submit"],
   main input[type="submit"], main [role="button"][href]){
@@ -7258,7 +6897,6 @@ html body :is(.btn, .btn-link, .button, .button-secondary, .partner-cta,
   font-size:inherit;
 }
 
-/* Quote validation: required labels and persistent, accessible field errors. */
 form[data-smart-quote] .quote-required-mark,form[data-contact-required-feedback] .contact-required-mark{color:#a32020;font-weight:750}
 form[data-smart-quote] .quote-required-mark[hidden]{display:none}
 html body main form[data-smart-quote] :is(input,textarea,select).is-invalid-field,
@@ -7274,7 +6912,6 @@ form[data-smart-quote] [data-category-grid].is-invalid-group{
 }
 html body main :is(form[data-smart-quote],form[data-contact-required-feedback]) [data-form-note][data-state="invalid"]{color:#7b1111}
 
-/* Direct contact: compact two-person directory instead of wrapping bullets. */
 html body main .contact-urgent-block{
   margin-block:18px 24px;
   padding:clamp(14px,2.4vw,22px);
@@ -7307,7 +6944,6 @@ html body main .urgent-phone-action button[data-contact-compact]::after{
   transform:rotate(-45deg);margin-inline-end:3px;
 }
 
-/* Contact: the form, one phone directory, and secondary details on demand. */
 html body main .contact-intro{padding-block:clamp(20px,4vw,48px)}
 html body main .contact-intro h1{margin-block:0 10px}
 html body main .contact-intro .contact-response{margin:0;color:var(--ink)}
@@ -7331,7 +6967,6 @@ html body main .contact-sidebar .contact-urgent-block{margin-block:0 16px}
 @media (max-width:760px){html body main .contact-layout{grid-template-columns:minmax(0,1fr)}}
 .contact-sidebar a.contact-wa{display:inline-flex;align-items:center;min-block-size:44px;font-size:1rem;text-decoration:none;}
 
-/* Editorial disclosures: reserve a soft surface for substantial opened content. */
 main .quote-calculator-disclosure[open] > section[data-surface="soft"]{
   background:var(--bg-alt,#f5f5f7);
   padding-block:clamp(16px,2.4vw,36px);
@@ -7347,7 +6982,6 @@ main .smart-quote-layout .pricing-logic-card > summary{
   background:var(--white,#fff);
 }
 
-/* Native details stay keyboard operable. Menus and footer reveals are not content disclosures. */
 main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.quote-deep-details,
   details[data-production-brief],details.contact-optional,
   details.contact-locations,details.service-reading-fold,details.event-reading-fold,
@@ -7396,7 +7030,6 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   outline-offset:2px;
 }
 
-/* Subscriber order portal: scoped to its private entry and form. */
 .retainer-order-page .ro-shell{max-width:76rem;padding-block:clamp(2rem,7vw,5.75rem);color:#182320}
 .ro-shell :is(#retainer-auth,#retainer-order-host,#retainer-help,#retainer-unavailable)[hidden]{display:none}
 .ro-skip{position:fixed;top:.5rem;left:.5rem;transform:translateY(-200%);z-index:10000;padding:.75rem 1rem;background:#fff;color:#182320}
@@ -7432,7 +7065,7 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
 .retainer-order-page .ro-footer{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.2rem;border-top:1px solid #dfe3dd;padding-block:1.4rem;margin-top:1rem;font-size:.85rem;color:#414d49}
 @media(max-width:54rem){.ro-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:38rem){.ro-pair{grid-template-columns:minmax(0,1fr)}}
-/* Compact navigation keeps all three locale controls and the 44px hamburger in view. */
+
 @media(max-width:430px){
   html body .site-header .nav{gap:4px;}
   html body .site-header .lang-switch{gap:0;margin-right:0;flex:none;}
@@ -7446,7 +7079,6 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   html body .site-header .brand-logo{display:none;}
 }
 
-/* Monthly business photography catalogue and quote-path picker. */
 .plan-picker{margin-block:1.75rem .4rem}
 .plan-picker h2{font-size:clamp(1.24rem,2.4vw,1.66rem);margin-block:0 .9rem}
 .plan-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,2vw,1rem)}
@@ -7470,8 +7102,6 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
 .monthly-photography :is(a,button,summary,input,select,textarea):focus-visible{outline:2px solid #765720;outline-offset:3px}
 @media(max-width:40rem){.plan-paths{grid-template-columns:1fr}}
 
-/* Editorial surfaces: tonal grouping without restyling images or legal content.
-   Section skins stay with authored light bands; card textures occupy one corner. */
 :root{
   --bn-paper-warm:#f5f5f5;
   --bn-paper-cool:#f3f3f3;
@@ -7514,13 +7144,12 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   --bn-card-rule-cool:linear-gradient(180deg,rgba(100,125,147,.34),rgba(100,125,147,0) 88%);
 }
 
-/* An explicit section type matters more than a blind odd/even paint rule. */
 html body main > section[data-surface="soft"]:not(.hero,.contact-form-section),
 html body main :is(.service-reading-fold__body,.event-reading-fold__body) > section[data-surface="soft"]:not(.hero){
   background-color:#f1f3f5;
   background-image:var(--bn-chapter-soft);
 }
-html body main > section[data-surface="white"]:not(.hero,.contact-form-section),
+html body main > section[data-surface="white"]:not(.hero,.contact-form-section,[data-quote-next-steps]),
 html body main > section.section-band:not([data-surface]):not(.hero,.cta-band,.trust-proof){
   background-image:var(--bn-chapter-white);
 }
@@ -7542,9 +7171,6 @@ html body main > section.quote-pricing-overview[data-surface="soft"]{
   background-image:none;
 }
 
-/* A quiet etched-paper family, limited to actual light content cards.
-   The vector, tonal wash and inner rail are separate painted layers: no
-   overlay, animation or new stacking context over controls or photography. */
 html body main :is(.cards > .card,.card-grid > .card,.archive-cards > .archive-card,
   .quote-price-card,.plan-paths > div,.ro-card,.contact-form-panel,.contact-urgent-block,
   .service-process-grid > .step,.strategy-process-grid > .step,.strategy-process-card,
@@ -7602,8 +7228,6 @@ html body main .contact-form-panel{
   padding:var(--bn-panel-inset);
 }
 
-/* The mounted quote cards already own the gutter. An editorial band rule
-   must not indent direct card copy again or make it a narrower nested rail. */
 html body.monthly-photography main .ro-card > :is(h2,h3,p){
   inline-size:auto;
   max-inline-size:100%;
@@ -7666,9 +7290,6 @@ html body.monthly-photography main .plan-results > div{padding-block:.65rem;}
   }
 }
 
-
-/* Shared editorial rhythm. Headings, paragraphs and actions are separate
-   beats, rather than a blanket change to line height or the layout grid. */
 :root{
   --bn-title-gap:clamp(.8rem,1.3vw,1.15rem);
   --bn-paragraph-gap:clamp(1rem,1.5vw,1.35rem);
@@ -7699,8 +7320,6 @@ html body main #professional-continuity .continuity-action{margin-block:var(--bn
 html body main :where(.prose,.structural-prose,.about-longform,.section-head,.card,.ro-card)
   p > strong[data-editorial-emphasis]{font-weight:680;}
 
-/* One full-width footer field. Do not apply a decorative rail's narrow
-   background-size to the colour layer; that creates visible panel seams. */
 html body .site-footer{
   background:#162740 linear-gradient(180deg,#132239,#1d324b 100%) center / 100% 100% no-repeat;
   border-block-start:1px solid #6f6147;
@@ -7717,7 +7336,7 @@ html body .site-footer .banhalmi-ecosystem{
   html body .site-footer,
   html body .site-footer .banhalmi-ecosystem{background-image:none;}
 }
-/* The client portal uses its own compact footer and preserves its light theme. */
+
 html body.retainer-order-page .ro-footer{
   background-color:#f6f4ee;
   background-image:var(--bn-card-etch),linear-gradient(124deg,#f7f8fa,#ececee);
@@ -7800,8 +7419,6 @@ html body.retainer-order-page .ro-footer{
 [data-bn-hero-edition="paper-6dff9aad9"]{--bn-local-hero-edition:url("/assets/img/hero-editions/paper-6dff9aad9.svg");}
 [data-bn-hero-edition="paper-28a823734"]{--bn-local-hero-edition:url("/assets/img/hero-editions/paper-28a823734.svg");}
 
-/* Compact cards: one quiet scale for titles and descriptive copy. Prices,
-   controls, inputs, and long editorial prose retain their dedicated scale. */
 html body :is(main,#main) :is(.cards > .card,.card-grid > .card,.archive-cards > .archive-card,
   .partner-card,.trust-card,.timeline-item,.person-profile-network-card,
   .service-process-grid > .step,.strategy-process-card,.plan-paths > div,
@@ -7828,7 +7445,6 @@ html body main[data-homepage-redesign] > #services .cards > .card > p{
   line-height:1.55;
 }
 
-/* Text palette: navy for legibility; gold stays in decorative details. */
 :root{
   --bn-editorial-navy:#12243c;
   --bn-heading-navy-sheen:linear-gradient(95deg,#12243c 0%,#203a57 64%,#365575 100%);
@@ -7842,7 +7458,7 @@ html body :is(main,#main) :is([data-surface="dark"],.cta-band,.trust-proof,.dark
   color:#e7edf5;
   -webkit-text-fill-color:currentColor;
 }
-/* The signature sits on the existing white sweep, not on the photograph. */
+
 html body main[data-homepage-redesign="stage76"] > .hero-visual-only .hero-signature-line{
   color:var(--bn-editorial-navy);
   -webkit-text-fill-color:currentColor;
@@ -7872,7 +7488,7 @@ html body main :is(.quote-decision-guide,.category-card):not([data-surface="dark
   --bn-panel-navy-text:#f2f5fa;
   --bn-panel-navy-secondary:#e0e8f2;
 }
-/* Keep card grids quiet. Two stand-alone panels get a corner accent. */
+
 html body main :is(.ro-card.ro-notes,.contact-urgent-block){
   --bn-panel-ink:var(--bn-diagonal-blue-index);
 }
@@ -7907,7 +7523,7 @@ html body :is(main,#main) :is(.archive-cards > .archive-card,.quote-price-card,
   outline:2px solid #536b84;
   outline-offset:3px;
 }
-/* The offset ring sits on navy rather than on the white field. */
+
 @media (forced-colors:none){
   html body.monthly-photography main .ro-card.ro-notes :is(input,select,textarea):focus-visible{
     outline-color:#e0e8f2;
@@ -7963,8 +7579,7 @@ html body main :is(.hero-actions,.service-hero-actions,.service-actions,.fp-deci
 html body main :is(.btn-link,.fp-text-action){
   min-block-size:44px;
 }
-/* Equal widths for button groups that can wrap or stack. Text links keep
-   their natural width and their own left alignment; longer labels wrap. */
+
 html body main :is(.service-hero-actions,.service-editorial-actions):has(> .btn ~ .btn) > .btn,
 html body main [data-event-hero] > .wrap > .service-hero-actions:has(> .btn ~ .btn) > .btn{
   flex:0 0 auto;
@@ -7999,10 +7614,6 @@ html body.monthly-photography main .plan-details > :is(.ro-button,.plan-download
   white-space:normal;
 }
 
-/* BANHALMI action hierarchy: compact solid actions, quiet outlines, distinct
-   textual destinations. Navigation active/focus states are not button styles. */
-/* Fine editorial traces for prominent destinations only. Form inputs,
-   submit buttons, inline links and navigation icons stay untouched. */
 html body :is(main a:is(.btn-primary,.fp-primary-action,.ro-button,.btn-ghost,.btn-secondary,.ro-quiet),
   button.banhalmi-contact-trigger):not([aria-disabled="true"]){
   --bn-action-dark-trace:linear-gradient(132deg,transparent 71%,#a7c3df10 71% 86%,transparent 86%),
@@ -8086,8 +7697,6 @@ html body :is(.btn,.quote-pdf-button,.ro-button,.ro-quiet):is(:disabled,[aria-di
   cursor:not-allowed;
 }
 
-/* Static path classification keeps inline destinations recognizable before JS.
-   Off-site text uses the separately managed, aria-hidden north-east SVG. */
 html body :is(main,.site-footer,.banhalmi-contact-dock)
   :where(p,li,dt,dd,figcaption,small,address,label,.contact-path-links,.contact-profiles,
     .quote-validation-summary,.banhalmi-contact-fallback,.ro-footer,.fp-art-path,.structural-prose,
@@ -8120,8 +7729,7 @@ html body :is(main,.site-footer,.banhalmi-contact-dock)
 html body main :is(a.btn-link,a.fp-text-action)[href]:not([data-banhalmi-link-arrow]):is(
     [href]:not([href=""],[href*=":"],[href^="//"]),
     [href^="https://www.banhalmiphotography.com/" i],[href^="https://banhalmiphotography.com/" i])::after{
-  /* A narrow no-break space keeps this small cue with the final word.
-     The empty spoken alternative leaves the accessible label unchanged. */
+
   content:"\2060\202f\203a";
   content:"\2060\202f\203a" / "";
   display:inline;
@@ -8136,7 +7744,7 @@ html body main{
 html body main :is([data-surface="dark"],.trust-proof,.hero-visual-only,.cta-band,.artist-cta,.event-hero--dark){
   --bn-prose-action-ink:#e1edf9;
 }
-/* The fine-art evidence tiles are light insets within a dark section. */
+
 html body main .trust-proof[data-surface="dark"] .grid-3 > .card{
   --bn-prose-action-ink:#245176;
 }
@@ -8174,9 +7782,6 @@ html body :is(main,#main,.site-header,.site-footer,#bn-mega-menu,.banhalmi-conta
 @media (prefers-reduced-motion:reduce){
   html body :is(.btn,.quote-pdf-button,.ro-button,.ro-quiet,.banhalmi-contact-trigger){transition:none;}
 }
-
-/* Quiet navigation markers; decorative only, with the caption on the same rail. */
-
 
 /* Editorial hero contract: the same dark copy surface introduces every
    content route; the local artwork is a background, not a foreground layer. */
@@ -8226,7 +7831,7 @@ html body :is(main,#main) [data-bn-hero-edition] h1:not(.next-step-selector .car
   background:var(--bn-editorial-rule);
 }
 html body main .hero[data-bn-hero-edition] .lead{max-inline-size:62ch;}
-/* Centered statements have no single leading text edge. Keep them unmarked. */
+
 html body :is(main,#main) :is(.cta-band,.statement,.editorial-statement,.text-center) :is(h1,h2,h3,h4,h5,h6)::before{
   content:none;
 }
@@ -8320,7 +7925,7 @@ html body main [data-quote-next-steps] :is(.btn-ghost,.btn-secondary){
   color:#183352;
   -webkit-text-fill-color:currentColor;
 }
-/* Quotes: one uninterrupted soft canvas, navy chapter labels, no white tail strips. */
+
 html body main .quote-calculator-disclosure{
   margin-block:clamp(12px,2.1vw,25px);
   max-inline-size:none;
@@ -8355,8 +7960,7 @@ html body.monthly-photography :is(main,#main).ro-shell :is(.ro-card-main,.ro-not
 html body.monthly-photography{
   background-color:#f3f3f5;
 }
-/* One tonal surface across the full width; the centered workbench carries
-   only its quiet line artwork, so its gutters no longer make a white seam. */
+
 html body.monthly-photography > main.ro-shell{
   background:var(--bn-diagonal-paper);
 }
@@ -8418,8 +8022,7 @@ html body :is(main,#main) :is([data-quote-next-steps],.contact-location-list .lo
 }
 html body main .contact-location-list .location-card-linkable h3{line-height:1.35;}
 html body main .contact-location-list .location-card-linkable p{overflow-wrap:anywhere;}
-/* Membership destinations reuse the existing gold marks without recolouring.
-   Use open space and arrows, without framing the marks as buttons. */
+
 html body .site-footer .footer-membership-links{
   display:flex;
   flex-wrap:wrap;
@@ -8526,8 +8129,6 @@ html body .site-footer .footer-contact-list .footer-location-link{
   }
 }
 
-/* Keep the 2027 overview an entry point, while the actual plan, prices and
-   terms live in the localized monthly photography pages. */
 html body main[data-services-overview-2027] .overview-monthly-option{
   display:flex;
   flex-wrap:wrap;
@@ -8639,7 +8240,6 @@ html body main :is(details.quote-calculator-disclosure,details.pricing-logic-car
   }
 }
 
-/* A quote option title may wrap; each localized amount and its unit may not. */
 html body main .smart-quote-layout [data-smart-quote] .option-row > .quote-price-choice{
   display:grid;
   grid-template-columns:minmax(0,1fr) 44px;
@@ -8773,7 +8373,6 @@ html body > .banhalmi-contact-dock #banhalmi-contact-panel :is(.banhalmi-contact
   html body > .banhalmi-contact-dock #banhalmi-contact-panel :is(.banhalmi-contact-close,.banhalmi-contact-action,.banhalmi-contact-studio):focus-visible{outline-color:Highlight;}
 }
 
-/* Rolling gross preview stays visible only within the monthly calculator. */
 html body.monthly-photography .plan-running-total{
   position:sticky;
   inset-block-start:calc(var(--header-h,64px) + 8px);
@@ -8813,7 +8412,6 @@ html body.monthly-photography [data-monthly-plan] :is(input,select,textarea,butt
   }
 }
 
-/* Each chapter gets its own drawing, rather than a single repeating texture. */
 html body.monthly-photography .ro-card.ro-notes{--bn-chapter-ink:var(--bn-ink-arc);}
 html body.monthly-photography .ro-card[aria-labelledby="plan-enquiry"]{--bn-chapter-ink:var(--bn-ink-frame);}
 html body.monthly-photography .ro-card.plan-details:nth-of-type(2){--bn-chapter-ink:var(--bn-ink-fold);}
@@ -8843,8 +8441,6 @@ html body main .section-dark{--bn-band-ink:var(--bn-ink-frame);}
   }
 }
 
-/* DIAGONÁL. These are editorial background compositions, not clipped
-   components. Do not apply to images, controls, navigation, or legal copy. */
 html body main[data-homepage-redesign] .hero-copy-only[data-bn-hero-edition]{
   --bn-hero-navy:linear-gradient(180deg,var(--bn-home-hero-seam,#102037) 0%,#1b314a 100%);
   --bn-hero-backdrop:var(--bn-diagonal-blue-fold);
@@ -8852,8 +8448,7 @@ html body main[data-homepage-redesign] .hero-copy-only[data-bn-hero-edition]{
 }
 html body main :is(.service-editorial-hero,.service-hero)[data-bn-hero-edition]{--bn-hero-backdrop:var(--bn-diagonal-blue-index);}
 html body main .quote-hero.ro-intro[data-bn-hero-edition]{--bn-hero-backdrop:var(--bn-diagonal-blue-register);}
-/* Keep the quote title and introduction as the first meaningful paint.
-   Draw the sparse editorial strokes without a separate image request. */
+
 html body main .quote-hero:not(.ro-intro)[data-bn-hero-edition]{
   --bn-hero-backdrop:none;
   position:relative;
@@ -8911,9 +8506,6 @@ html body.monthly-photography > main.ro-shell > .monthly-quote-workbench{
   html body .site-footer{background-image:none;}
 }
 
-
-/* Pale surfaces stay clean by default. Deliberately marked chapters
-   above use a single top-right SVG with its original aspect and internal fade. */
 /* The bevel belongs only to the three homepage service cards. */
 html body :is(main,#main)[data-homepage-redesign] > #services .cards > .card{
   --bn-service-card-cut:clamp(12px,1.8vw,25px);
@@ -8938,7 +8530,6 @@ html body :is(main,#main)[data-homepage-redesign] > #services .cards > .card:foc
   }
 }
 
-/* Event service page: a quiet section menu and a dated, linked reference ledger. */
 html body main .event-page-index {
   background:#172a42;
   color:#f5f2ea;
@@ -9098,7 +8689,6 @@ html body main [data-event-hero] .event-showreel-play:is(:hover,:focus-visible) 
   }
 }
 
-/* Only the Event service uses this full-viewport player, not the shared inline posters. */
 html body.event-showreel-open{overflow:hidden;}
 html body .event-showreel-dialog:not([open]){display:none;}
 html body .event-showreel-dialog[open]{
@@ -9132,7 +8722,6 @@ html body .event-showreel-player iframe{
   max-block-size:100%;aspect-ratio:16/9;border:0;
 }
 
-/* Partner-publication page: homepage navy, gold rules and pale editorial paper. */
 html body main.partner-reference-page .event-reference-site-hero {
   color:#f5f2ea;
   background:var(--bn-diagonal-blue-index) right top / var(--bn-diagonal-field-size) no-repeat,
@@ -9195,7 +8784,7 @@ html body main.partner-reference-page .event-reference-site-hero .btn:focus-visi
   outline:2px solid #edd89c;
   outline-offset:3px;
 }
-/* The 300-card archive is a reading surface; only the hero carries ink. */
+
 html body main.partner-reference-page .event-publication-section {
   background-image:none;
 }
@@ -9253,7 +8842,7 @@ html body main.partner-reference-page .event-reference-card-copy {
   padding:clamp(16px,3vw,28px);
   min-inline-size:0;
 }
-/* Visually separate the curated album topics and chronological groups without changing heading levels. */
+
 html body main.partner-reference-page :is(.reference-theme,.public-reference-group) {
   --reference-surface-ink:#182c45;
   --reference-surface-link:#244965;
@@ -9302,8 +8891,7 @@ html body main.partner-reference-page .reference-theme .event-ref-prose {
   border-color:var(--reference-surface-rule);
 }
 @media (min-width:761px) {
-  /* Put an illustrated archive row on two non-intrinsic tracks. A landscape
-     cover must never consume the full row and leave the caption at 0px. */
+
   html body main.partner-reference-page #curated-event-albums .reference-theme .event-ref-prose:has(> [data-flickr-cover-fallback]) {
     display:grid;
     grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);
@@ -9337,7 +8925,7 @@ html body main.partner-reference-page .public-reference-group :is(.event-referen
     background:Canvas;
   }
 }
-/* Source stories use original proportions; credit remains visible on small screens. */
+
 html body main.partner-reference-page .event-reference-story-figure {
   max-inline-size:min(100%,36rem);
   margin:16px 0 12px;
@@ -9372,7 +8960,6 @@ html body main.partner-reference-page .event-reference-sources a:focus-visible {
   html body main.partner-reference-page .event-reference-site-hero :is(h1,.lead,.eyebrow) {color:CanvasText;}
 }
 
-/* Native event process disclosure: one marker, always legible in both states. */
 html body main > details[data-event-work-fold] > summary {
   min-block-size:56px;
   padding-inline:clamp(18px,4vw,36px) clamp(44px,7vw,66px);
@@ -9418,8 +9005,6 @@ html body main.partner-reference-page .reference-media-project h3 { color:var(--
  .reference-media-row figure { max-inline-size: min(100%, 20rem); }
 }
 
-/* Historical film references: use the existing typography and readable,
-   shrinkable tracks. No third-party player or thumbnail request on load. */
 html body main.partner-reference-page .historical-film-card {
   display: grid;
   grid-template-columns: minmax(0,12rem) minmax(0,1fr);
@@ -9447,7 +9032,6 @@ html body main.partner-reference-page .historical-film-card a:focus-visible { ou
   html body main.partner-reference-page .historical-film-card figure { max-inline-size:min(100%,20rem); }
 }
 
-/* Year drawers use the same picture-first rhythm as the current references. */
 html body main.partner-reference-page .reference-legacy-card .event-reference-story-figure {
   margin: 0;
   min-inline-size: 0;
@@ -9465,7 +9049,6 @@ html body main.partner-reference-page .reference-legacy-card figcaption {
   margin-block-start: .45rem;
 }
 
-/* The portrait shortcut is a focused view, not an archive category filter. */
 html body main.partner-reference-page .wiki-portrait-index:not(:target),
 html body main.partner-reference-page:has(.wiki-portrait-index:target) > :is(#public-reference-catalog,.reference-supplement) {
   display: none;
@@ -9495,14 +9078,14 @@ html body main.partner-reference-page .wiki-portrait-index a { overflow-wrap: an
 @media (max-width: 720px) {
   html body main.partner-reference-page .wiki-portrait-index li { grid-template-columns: minmax(0,1fr); }
 }
-/* References: one discovery rhythm for every year, using the existing navy and paper surfaces. */
+
 html body main.partner-reference-page #public-reference-catalog {
   padding-block: clamp(24px, 4vw, 56px);
 }
 .partner-reference-page :is(.public-reference-group,.reference-supplement,.wiki-timeline-entry,[data-legacy-anchor],#wikipedia-uses) {
   scroll-margin-block-start: 7rem;
 }
-/* The year is a disclosure, not a second card around its full-width records. */
+
 html body main.partner-reference-page #public-reference-catalog .public-reference-group {
   --reference-surface-ink: #1d2c3d;
   --reference-surface-link: #245373;
@@ -9534,7 +9117,7 @@ html body main.partner-reference-page #public-reference-catalog .reference-work-
   padding-inline-start: 0;
   margin-block: .65rem 1rem;
 }
-/* Each individual record retains its own alternating surface and ink. */
+
 html body main.partner-reference-page #public-reference-catalog .reference-work-list > li {
   --reference-surface-ink: #1d2c3d;
   --reference-surface-link: #245373;
@@ -9758,8 +9341,6 @@ html body main.partner-reference-page #public-reference-catalog .reference-work-
   text-wrap: pretty;
 }
 
-
-/* One archive navigation, with only the selected legacy source collection revealed. */
 html body main.partner-reference-page .reference-supplement > section:not(:target):not(:has(:target)) { display: none; }
 html body main.partner-reference-page .reference-supplement > section:target {
   scroll-margin-block-start: max(7rem, calc(var(--header-h,64px) + 1rem));
@@ -9791,7 +9372,7 @@ html body main.partner-reference-page #public-reference-catalog .reference-work-
   inline-size: min(100%,50rem);
 }
 @media (max-width: 720px) {
-  /* Widen only the outer year shell; the card's text inset stays unchanged. */
+
   html body main.partner-reference-page #public-reference-catalog .public-reference-group { margin-inline: -.625rem; }
 }
 html body main.partner-reference-page .reference-origin-copy {
@@ -9810,7 +9391,6 @@ html body main.partner-reference-page #reference-magyar-jelen-20260829,
 html body main.partner-reference-page [data-project-story] {
   scroll-margin-block-start: max(7rem, calc(var(--header-h,64px) + 1rem));
 }
-
 
 /* Shared reference content rhythm. A divider is rendered only with a real source region. */
 html body main.partner-reference-page :is(.reference-work-list,.wiki-portrait-index) .reference-card-content {
@@ -9854,7 +9434,7 @@ html body main.partner-reference-page :is(#public-reference-catalog,#wikipedia-u
   padding-block:.55rem;
 }
 @media (max-width:360px) {
-  /* Release nested side insets rather than splitting long publisher names. */
+
   html body main.partner-reference-page :is(#public-reference-catalog,#wikipedia-uses) .reference-source-disclosure {
     padding-inline:0;
     border-inline:0;
@@ -9873,7 +9453,6 @@ html body main.partner-reference-page #peter-magyar-portrait-sources { scroll-ma
   html body main.partner-reference-page .wiki-portrait-index .reference-card { grid-template-columns:minmax(0,1fr); }
 }
 
-/* Alternate only peer references. Nested appearances retain their parent card surface. */
 html body main.partner-reference-page #wikipedia-uses > .wrap > ul > li {
   --reference-surface-ink:#1d2c3d;
   --reference-surface-link:#245373;
@@ -9945,7 +9524,7 @@ html body main .service-photo-sources a[data-banhalmi-link-arrow]{
   font-style:italic;
 }
 html body main .service-photo-sources a[data-banhalmi-link-arrow] svg{flex:0 0 auto;}
-/* Photography services: problem, approach, five peer decisions, gallery. */
+
 html body main .service-approach[data-surface="soft"] {
   background-color:#f1f3f5;
   background-image:var(--bn-chapter-soft);
@@ -10037,8 +9616,7 @@ html body main .service-decision__body > section > :is(.wrap,.container) {
 }
 html body main .service-decision__body > p { max-inline-size:68ch; }
 html body main .service-decision__body :is(.section-head,.prose) { text-align:start; }
-/* These short terms moved out of the old centered project panels. Share the
-   decision's reading edge with its pricing copy, without insetting it again. */
+
 html body main .service-decision__body > section.section-band > :is(h2,h3,p),
 html body main .service-decision__body > section.section-band > :is(.wrap,.container) > p {
   inline-size:100%;
@@ -10110,7 +9688,6 @@ html body main .service-hash-alias {
   }
 }
 
-/* The archive hero highlights a project without duplicating its canonical reference card. */
 html body main.partner-reference-page .event-reference-site-hero > .wrap{
   display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,3.75rem);
 }
@@ -10155,9 +9732,6 @@ html body main.partner-reference-page .reference-hero-preview time{
   display:block;margin-block:0 .7rem;font-size:.875rem;color:inherit;
 }
 
-/* Outlined editorial destinations follow the surface, not the primary/ghost
-   class. Keep their existing dimensions and leave application controls,
-   navigation chrome, media buttons and plain text links to their own rules. */
 html body :is(main,#main){
   --bn-editorial-action-light-base:#fff;
   --bn-editorial-action-light-hover:#eef3f8;
@@ -10176,8 +9750,7 @@ html body :is(main,#main) :where([data-surface="white"],[data-surface="soft"],.s
   --bn-editorial-action-edge:var(--bn-editorial-action-light-ink);
   --bn-editorial-action-focus:var(--bn-editorial-action-light-focus);
 }
-/* A Photography hero edition actually paints navy even if its structural
-   data-surface was originally declared white (including the Event Flickr CTA). */
+
 html body :is(main,#main) :where([data-bn-hero-edition],[data-surface="dark"],.dark-band,.section-dark,
   .event-reference-site-hero,.home-hero-service-band,.cta-band,.artist-cta,.trust-proof,
   .archive-cards > .archive-card,[data-homepage-redesign] .fp-choice,[data-homepage-redesign] #services .cards > .card){
@@ -10187,7 +9760,7 @@ html body :is(main,#main) :where([data-bn-hero-edition],[data-surface="dark"],.d
   --bn-editorial-action-edge:#e5cc91;
   --bn-editorial-action-focus:#f3d9a1;
 }
-/* These trust tiles are intentionally light inside the dark evidence band. */
+
 html body :is(main,#main) :where(.trust-proof[data-surface="dark"] .grid-3 > .card){
   --bn-editorial-action-base:var(--bn-editorial-action-light-base);
   --bn-editorial-action-hover:var(--bn-editorial-action-light-hover);
@@ -10235,8 +9808,6 @@ html body :is(main,#main) :is(a.btn:is(.btn-primary,.btn-ghost,.btn-secondary),a
   }
 }
 
-/* Service still photographs keep their native frame instead of cropping to
-   the copy height. The Event reel uses the original 16:9 YouTube poster. */
 html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] > .wrap > .service-hero-image{
   aspect-ratio:auto;
   block-size:auto;
@@ -10261,7 +9832,6 @@ html body main .hero.service-hero.service-editorial-hero[data-service-first-fold
   object-fit:contain;
 }
 
-/* The original rounded outline frames the full photo, never an inset crop. */
 html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] > .wrap > figure.service-hero-image,
 html body main .hero.service-hero.service-editorial-hero[data-service-first-fold] .event-hero-film .youtube-poster{
   border-radius:clamp(12px,1.38vw,18px);
@@ -10378,7 +9948,6 @@ html body.monthly-photography :is(main,#main) .plan-details > :is(h2,h3,h4,p,ol,
   text-align:start;
 }
 
-/* One engagement decision in the home hero, with two native destinations. */
 html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr));
@@ -10411,8 +9980,6 @@ html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths >
   font-weight:700;
 }
 
-/* A sparse, static accent only on the front-page choices and matching
-   white editorial closing actions. The copy side remains flat. */
 @media (not (forced-colors:active)){
   html body :is(main,#main) .home-photography-paths > a.btn:is(.btn-primary,.btn-ghost)[data-photography-path][href],
   html body :is(main,#main) .service-closing .hero-actions > a.btn:is(.btn-primary,.btn-ghost,.btn-secondary)[href]{
@@ -10424,8 +9991,7 @@ html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths >
     background-repeat:no-repeat;
   }
 }
-/* The fixed clipping/mask aperture belongs to the block. The compositor
-   translates only its decorative child, never a face, title or control. */
+
 .bn-diagonal-motion-clip{display:none;}
 @supports (animation-timeline:view()) and (view-timeline-name:--bn-ink-view){
   @media screen and (prefers-reduced-motion:no-preference) and (not (forced-colors:active)){
@@ -10450,7 +10016,7 @@ html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths >
       -webkit-mask-image:linear-gradient(to bottom,#000 36%,transparent 98%);
       mask-image:linear-gradient(to bottom,#000 36%,transparent 98%);
     }
-    /* Do not promote a page-sized transparent texture for a narrow rail. */
+
     .bn-diagonal-motion-clip[data-bn-ink-rail]{
       inset-inline-start:auto;
       inline-size:var(--bn-reading-edge);

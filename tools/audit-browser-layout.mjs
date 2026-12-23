@@ -257,6 +257,18 @@ for(const heading of document.querySelectorAll('main h1,main .section-head h2,ma
   if(heroTitle && hero.matches('.quote-hero') && css.webkitTextFillColor!=='rgb(244, 246, 251)')
     badOverlap.push('quote hero title must remain readable on navy');
 }
+// The closing quote action paints text on a navy gradient, not merely a navy base color.
+const quoteNextSteps=document.querySelector('[data-quote-next-steps]');
+if(quoteNextSteps && !matchMedia('(forced-colors: active)').matches){
+  const nextHeading=quoteNextSteps.querySelector('h2');
+  const paint=getComputedStyle(quoteNextSteps);
+  const base=rgba(paint.backgroundColor);
+  const ink=nextHeading&&rgba(getComputedStyle(nextHeading).color);
+  const stops=[...(paint.backgroundImage.match(/rgba?\([^)]*\)/g)||[])].map(rgba).filter(Boolean);
+  if(!base||!ink||!paint.backgroundImage.includes('navy-ink/confluence.svg')||!paint.backgroundImage.includes('linear-gradient')||!stops.length||
+    [base,...stops.map(stop=>blend(stop,base))].some(surface=>ratio(blend(ink,surface),surface)<4.5))
+    badContrast.push('quote closing action: painted gradient or navy contrast failed');
+}
 // Keep homepage amounts readable but quieter than service titles; keep real air after each photo.
 const homeServices=document.querySelector('main[data-homepage-redesign] > #services');
 if(homeServices){
@@ -266,6 +278,10 @@ if(homeServices){
     badOverlap.push('homepage service photos or price lines missing');
   const rootSize=parseFloat(getComputedStyle(document.documentElement).fontSize);
   for(const image of media){
+    const bitmap=image.querySelector('img');
+    const bitmapFrame=bitmap?.getBoundingClientRect();
+    if(!bitmapFrame || bitmapFrame.width<=0 || Math.abs(bitmapFrame.width-bitmapFrame.height)>1)
+      badOverlap.push('homepage service photo must have a square frame');
     const first=image.nextElementSibling;
     if(!first?.matches('.home-service-price') || first.getBoundingClientRect().top-image.getBoundingClientRect().bottom < .875*rootSize-.5)
       badOverlap.push('homepage photo: insufficient space before price');

@@ -7,7 +7,7 @@
   "creator": {
     "@id": "https://www.banhalmi.art/#about"
   },
-  "dateModified": "2026-12-21",
+  "dateModified": "2026-12-23",
   "dataFeedElement": [
     {
       "@type": "DataFeedItem",
@@ -7842,6 +7842,79 @@
         },
         "width": 1536,
         "height": 1024
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-23",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/homepage/event-homepage-square-960.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/homepage/event-homepage-square-960.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/homepage/event-homepage-square-960.webp",
+        "description": "Conference audience facing speakers beside Austrian and United States flags.",
+        "caption": "Conference audience facing speakers beside Austrian and United States flags.",
+        "width": 960,
+        "height": 960,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "keywords": [
+          "conference",
+          "corporate event",
+          "event photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        }
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateModified": "2026-12-23",
+      "item": {
+        "@type": "ImageObject",
+        "@id": "https://www.banhalmiphotography.com/assets/img/events/homepage/event-homepage-square-480.webp#image",
+        "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/homepage/event-homepage-square-480.webp",
+        "url": "https://www.banhalmiphotography.com/assets/img/events/homepage/event-homepage-square-480.webp",
+        "description": "Conference audience facing speakers beside Austrian and United States flags.",
+        "caption": "Conference audience facing speakers beside Austrian and United States flags.",
+        "width": 480,
+        "height": 480,
+        "encodingFormat": "image/webp",
+        "genre": "event photography",
+        "keywords": [
+          "conference",
+          "corporate event",
+          "event photography"
+        ],
+        "creator": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "creditText": "Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography",
+        "acquireLicensePage": "https://www.banhalmiphotography.com/requestaquote/",
+        "license": "https://www.banhalmiphotography.com/terms-conditions/",
+        "copyrightNotice": "© Bánhalmi Norbert / Norbert Banhalmi / BANHALMI Photography. All rights reserved.",
+        "copyrightHolder": {
+          "@id": "https://www.banhalmi.art/#about",
+          "@type": "Person",
+          "name": "Bánhalmi Norbert"
+        },
+        "isBasedOn": {
+          "@id": "https://www.banhalmiphotography.com/assets/img/events/homepage/event-homepage-square-960.webp#image"
+        }
       }
     }
   ]
