@@ -22,7 +22,7 @@
         "hu": "/hu/portre/",
         "de": "/de-at/portrait/"
       },
-      "intentRule": "Actor or performer casting, press and representation portraits belong to Portrait, not a separate service."
+      "intentRule": "CV photos, dedicated personal social-media portraits, headshots, actor or performer casting, press and representation portraits and magazine-level executive portraits belong to Portrait, not a separate service."
     },
     {
       "service": "brand",

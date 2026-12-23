@@ -819,5 +819,75 @@
       "OM SYSTEM PEN-bemutató · Speier Vikó"
     ],
     "sources": []
+  },
+  {
+    "url": "https://volksgruppen.orf.at/magyarok/stories/3295966/",
+    "title": "Portrait fundraiser for the Vienna Hungarian School’s cooling system",
+    "publisher": "ORF Volksgruppen",
+    "kind": "event",
+    "date": "2025-03-06",
+    "dateKind": "publication",
+    "titles": [
+      "Portrait fundraiser for the Vienna Hungarian School’s cooling system",
+      "Porträt-Spendenprojekt für die Klimaanlage der Wiener Ungarischen Schule",
+      "Portréadomány-akció a Bécsi Magyar Iskola klímaberendezéséért"
+    ],
+    "sources": [
+      "https://www.magyariskola.at/tamogatoink"
+    ],
+    "sourceLabels": [
+      [
+        "Original ORF report",
+        "School cooling project"
+      ],
+      [
+        "Originalbericht ORF",
+        "Klimaprojekt der Schule"
+      ],
+      [
+        "Az ORF eredeti cikke",
+        "Az iskola klímaprojektje"
+      ]
+    ],
+    "places": [
+      "Hungarian School of Vienna · Schwedenplatz",
+      "Wiener Ungarische Schule · Schwedenplatz",
+      "Bécsi Magyar Iskola · Schwedenplatz"
+    ]
+  },
+  {
+    "url": "https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/",
+    "title": "Portrait fundraiser for the Vienna Hungarian School’s piano",
+    "publisher": "Rólunk.at",
+    "kind": "event",
+    "date": "2025-10-27",
+    "dateKind": "publication",
+    "titles": [
+      "Portrait fundraiser for the Vienna Hungarian School’s piano",
+      "Porträt-Spendenprojekt für das Klavier der Wiener Ungarischen Schule",
+      "Portréadomány-akció a Bécsi Magyar Iskola új zongorájáért"
+    ],
+    "sources": [
+      "https://www.magyariskola.at/zongora-projekt"
+    ],
+    "sourceLabels": [
+      [
+        "Original Rólunk.at report",
+        "School piano project"
+      ],
+      [
+        "Originalbericht Rólunk.at",
+        "Klavierprojekt der Schule"
+      ],
+      [
+        "A Rólunk.at eredeti cikke",
+        "Az iskola zongoraprojektje"
+      ]
+    ],
+    "places": [
+      "Hungarian School of Vienna · Schwedenplatz",
+      "Wiener Ungarische Schule · Schwedenplatz",
+      "Bécsi Magyar Iskola · Schwedenplatz"
+    ]
   }
 ]

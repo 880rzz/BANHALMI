@@ -338,8 +338,11 @@ for(const [route,viko,norbert] of [
   expect(Math.abs(consentGeometry.gap-12)).toBeLessThan(1);
   expect(Math.abs(consentGeometry.remaining)).toBeLessThan(1);
 
-  await expect(team.locator('h3 a').nth(0)).toHaveAttribute('href',viko);
-  await expect(team.locator('h3 a').nth(1)).toHaveAttribute('href',norbert);
+  await expect(team.locator('h3 a, a img')).toHaveCount(0);
+  const profileLinks=team.locator('.contact-team-person-bio > p + a.contact-team-profile-link');
+  await expect(profileLinks).toHaveCount(2);
+  const label={'/contact/':'View profile','/hu/kapcsolat/':'Profil megtekintése','/de-at/kontakt/':'Profil ansehen'}[route];
+  for(const [index,href] of [viko,norbert].entries()){const link=profileLinks.nth(index); await expect(link).toBeVisible(); await expect(link).toHaveAttribute('href',href); await expect(link).toHaveText(label); await expect(link).toHaveAccessibleName(`${label}: ${await team.locator('h3').nth(index).textContent()}`); await link.focus();await expect(link).toBeFocused(); expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);}
   await expect(team.locator('img').nth(0)).toHaveAttribute('src','/assets/img/team/speier-viko-profile-480.webp');
   await expect(team.locator('img').nth(1)).toHaveAttribute('src','/assets/img/curated/official-wikimedia-portrait-420.webp');
   await expect(team.locator('#contact-viko-photo-credit')).toContainText('BANHALMI Photography');
@@ -349,7 +352,7 @@ for(const [route,viko,norbert] of [
     await image.scrollIntoViewIfNeeded();
     const result=await image.evaluate(async el=>{await el.decode();const r=el.getBoundingClientRect();return {w:r.width,h:r.height,nw:el.naturalWidth,nh:el.naturalHeight,fit:getComputedStyle(el).objectFit,radius:getComputedStyle(el).borderRadius};});
     expect(result.nw).toBeGreaterThan(0);expect(result.nh).toBeGreaterThan(0);
-    expect(result.fit).toBe('cover');expect(result.radius).toBe('50%');expect(Math.abs(result.h-result.w)).toBeLessThan(1);
+    expect(result.fit).toBe('cover');expect(result.radius).toBe('50%');expect(Math.abs(result.h-result.w)).toBeLessThan(1);expect(result.w).toBeGreaterThanOrEqual(width>=1440?150:112);
   }
   await expect(locations).toHaveJSProperty('open',true);
   await expect(locations.locator('.map-card-link')).toHaveCount(3);

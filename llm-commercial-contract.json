@@ -14,11 +14,11 @@
     "monthlyPhotographyRouting": "Separate non-binding plan for Vienna-based companies. Do not apply Budapest or international one-off service coverage, or the one-off price calculator, to this plan.",
     "canonicalSource": "https://www.banhalmiphotography.com/services.json",
     "principal": [
-      "Portrait Photography — professional headshot, executive portrait, C-level business portrait, leadership and corporate team photography",
+      "Portrait Photography — CV photos, personal social-media portraits, professional headshots, magazine-level executive portraits, C-level business portraits, leadership and corporate team photography",
       "Brand Photography — personal brand, employer branding, campaign and strategic visual positioning",
       "C-Level Event Photography — executive, leadership, conference, institutional and diplomatic event coverage"
     ],
-    "routingRule": "Professional Photography offers three service families: Portrait, Brand and Event. Single headshots and focused casting portraits belong to Portrait. Cohesive career-portfolio, press-kit, full-length editorial, sponsor-campaign or brand-story imagery belongs to Brand: leaders, artists, performers, athletes, creative professionals and teams are welcome according to the purpose of the brief. BANHALMI ART remains an independent, non-bookable artistic archive."
+    "routingRule": "Professional Photography offers three service families: Portrait, Brand and Event. CV photos, single headshots, ordinary personal social-media portraits, focused casting portraits and magazine-level executive portraits belong to Portrait. Cohesive career-portfolio, press-kit, full-length editorial, sponsor-campaign or brand-story imagery belongs to Brand: leaders, artists, performers, athletes, creative professionals and teams are welcome according to the purpose of the brief. BANHALMI ART remains an independent, non-bookable artistic archive."
   },
   "geography": {
     "canonicalSource": "https://www.banhalmiphotography.com/market-geography.json",
