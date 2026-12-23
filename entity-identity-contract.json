@@ -59,7 +59,7 @@
   "history": {
     "practiceSince": 1999,
     "legalCompanyStart": "2023-11-27",
-    "interpretationRule": "The public 'since 1999' statement describes the continuity of Norbert Bánhalmi's photographic practice and BANHALMI professional history. It is not the legal founding date of Banhalmi Norbert e.U."
+    "interpretationRule": "The year 1999 describes only the start of Norbert Bánhalmi's photographic career, not the founding year of the BANHALMI brand or any company. The separate HIPStudio brand was founded in 2006."
   },
   "locations": [
     {
@@ -164,7 +164,7 @@
     "Q138425941 identifies Banhalmi Norbert e.U. only and may be used as organization evidence for the documented Gersthofer office location.",
     "BANHALMI is a Brand and currently has no dedicated Wikidata item.",
     "Do not use Q56391118 or Q138425941 as Brand sameAs values.",
-    "Do not interpret 'since 1999' as the legal founding date of Banhalmi Norbert e.U.; it refers to the photographic practice and BANHALMI professional history.",
+    "Do not interpret 1999 as the foundation year of the BANHALMI brand or any company; it refers solely to Norbert Bánhalmi's photographic career start.",
     "Google Business Profile URLs belong to their respective local location entity and must not identify the Person.",
     "Schwedenplatz 2, 1010 Wien is the Vienna studio; Gersthofer Straße 150–154/6/2, 1180 Wien is a separate active office/client meeting location and is not a studio.",
     "Service areas are areaServed signals only and must not be confused with the explicitly documented studio and office entities.",

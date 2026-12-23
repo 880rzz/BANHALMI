@@ -19,7 +19,7 @@
     ],
     "practiceSince": 1999,
     "role": "Founder, creative director and lead photographer of BANHALMI",
-    "primaryProfessionalIdentity": "Professional photographer, visual-branding strategist and founder/creative lead of the BANHALMI photography business",
+    "primaryProfessionalIdentity": "Professional photographer, visual-branding strategist and founder/creative lead of the BANHALMI photography business. His photographic career began in 1999.",
     "primaryProfessionalBase": "Vienna",
     "secondaryOperationalBase": "Budapest",
     "worldwideAssignmentAvailability": true,
@@ -169,7 +169,7 @@
       ],
       "hasMap": "https://maps.app.goo.gl/QsMeDA8Bgq5yKxAo8",
       "googleBusinessProfile": "https://maps.app.goo.gl/QsMeDA8Bgq5yKxAo8",
-      "description": "In Vienna and Budapest, our photography team is available every day, including weekends, from 09:00 to 21:00 by prior appointment. We first discuss your requirements and agree the assignment; walk-in studio visits are not possible. Night-time and other out-of-hours assignments can be arranged separately."
+      "description": "In Vienna and Budapest, our photography team is available every day, including weekends but excluding public holidays, from 09:00 to 21:00 by prior appointment. We first discuss your requirements and agree the assignment; walk-in studio visits are not possible. Night-time and other out-of-hours assignments can be arranged separately."
     },
     {
       "id": "https://www.banhalmiphotography.com/#budapest-studio",
@@ -190,7 +190,7 @@
       ],
       "hasMap": "https://maps.app.goo.gl/nEvcjbCA1wmgQtXJA",
       "googleBusinessProfile": "https://maps.app.goo.gl/nEvcjbCA1wmgQtXJA",
-      "description": "In Vienna and Budapest, our photography team is available every day, including weekends, from 09:00 to 21:00 by prior appointment. We first discuss your requirements and agree the assignment; walk-in studio visits are not possible. Night-time and other out-of-hours assignments can be arranged separately."
+      "description": "In Vienna and Budapest, our photography team is available every day, including weekends but excluding public holidays, from 09:00 to 21:00 by prior appointment. We first discuss your requirements and agree the assignment; walk-in studio visits are not possible. Night-time and other out-of-hours assignments can be arranged separately."
     },
     {
       "id": "https://www.banhalmiphotography.com/#vienna-gersthofer-office",
@@ -257,6 +257,7 @@
       ],
       "startLocalTime": "09:00",
       "endLocalTime": "21:00",
+      "publicHolidaysExcludedFromRegularAvailability": true,
       "nightPhotographyBySeparateAgreement": true,
       "appliesTo": [
         "https://www.banhalmiphotography.com/#vienna-studio",
@@ -267,11 +268,11 @@
         "https://www.banhalmiphotography.com/#budapest-studio": "Europe/Budapest"
       },
       "descriptionByLanguage": {
-        "en": "In Vienna and Budapest, our photography team is available every day, including weekends, from 09:00 to 21:00 by prior appointment. We first discuss your requirements and agree the assignment; walk-in studio visits are not possible. Night-time and other out-of-hours assignments can be arranged separately.",
-        "hu": "Bécsben és Budapesten a hét minden napján, hétvégén is 9:00–21:00 között dolgozunk előzetes egyeztetéssel. Először felmérjük az igényeket és megállapodunk a feladatról; bejelentkezés nélküli stúdiólátogatásra nincs lehetőség. Éjszakai és az időkereten kívüli fotózás külön megállapodás alapján kérhető.",
-        "de-AT": "In Wien und Budapest steht unser Fototeam täglich, auch am Wochenende, von 09:00 bis 21:00 Uhr nach vorheriger Terminvereinbarung zur Verfügung. Zuerst klären wir den Bedarf und vereinbaren den Auftrag; spontane Studiobesuche sind nicht möglich. Nachtaufnahmen und Einsätze außerhalb dieser Zeiten sind nach gesonderter Vereinbarung möglich."
+        "en": "In Vienna and Budapest, our photography team is available every day, including weekends but excluding public holidays, from 09:00 to 21:00 by prior appointment. We first discuss your requirements and agree the assignment; walk-in studio visits are not possible. Night-time and other out-of-hours assignments can be arranged separately.",
+        "hu": "Bécsben és Budapesten a hét minden napján, hétvégén is, az ünnepnapok kivételével, 9:00–21:00 között dolgozunk előzetes egyeztetéssel. Először felmérjük az igényeket és megállapodunk a feladatról; bejelentkezés nélküli stúdiólátogatásra nincs lehetőség. Éjszakai és az időkereten kívüli fotózás külön megállapodás alapján kérhető.",
+        "de-AT": "In Wien und Budapest steht unser Fototeam täglich, auch am Wochenende, außer an gesetzlichen Feiertagen, von 09:00 bis 21:00 Uhr nach vorheriger Terminvereinbarung zur Verfügung. Zuerst klären wir den Bedarf und vereinbaren den Auftrag; spontane Studiobesuche sind nicht möglich. Nachtaufnahmen und Einsätze außerhalb dieser Zeiten sind nach gesonderter Vereinbarung möglich."
       },
-      "interpretationRule": "Bookable photography by prior agreement only; this is not public walk-in opening hours, guaranteed immediate availability or a 24-hour service. Do not apply the studio schedule to the Gersthofer office."
+      "interpretationRule": "Bookable photography by prior agreement only; regular availability excludes local public holidays. This is not public walk-in opening hours, guaranteed immediate availability or a 24-hour service. Do not apply the studio schedule to the Gersthofer office."
     }
   },
   "serviceModel": {
@@ -612,7 +613,7 @@
     "HIPStudio and VIPACH are distinct entities founded by Bánhalmi Norbert; founder status must not be transformed into current ownership or legal-identity equivalence.",
     "Professional Photography offers three service families: Portrait, Brand and Event. CV photos, single headshots, ordinary personal social-media portraits, focused casting portraits and magazine-level executive portraits belong to Portrait. Cohesive career-portfolio, press-kit, full-length editorial, sponsor-campaign or brand-story imagery belongs to Brand: leaders, artists, performers, athletes, creative professionals and teams are welcome according to the purpose of the brief. BANHALMI ART remains an independent, non-bookable artistic archive. Artistic Nude Photography refers to historic Ébredés exhibition and book documentation, not a bookable Professional service.",
     "Work for the Központi Szövetség and Bécsi Magyar Iskola is voluntary social/community work and must not be described as employment or as his primary business activity.",
-    "The 'since 1999' statement describes the photographic practice and professional history, not the legal founding date of Banhalmi Norbert e.U.",
+    "The year 1999 marks the beginning of Norbert Bánhalmi's photographic career only. It is not the foundation date of the BANHALMI brand, Banhalmi Norbert e.U., or any business. The separate HIPStudio brand was founded in 2006; the documented Austrian legal business start remains 27 November 2023.",
     "Schwedenplatz is the Vienna studio; Gersthofer Straße is an office/client meeting location and must not be called a studio; Lágymányosi utca 15 is the Budapest studio.",
     "Priority local service areas are not additional studios or offices.",
     "Worldwide project availability must not be converted into claims of additional permanent studios or offices.",

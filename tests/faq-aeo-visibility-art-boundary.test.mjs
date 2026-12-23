@@ -92,6 +92,7 @@ assert.equal(availability.walkInAvailable,false);
 assert.equal(availability.startLocalTime,'09:00');
 assert.equal(availability.endLocalTime,'21:00');
 assert.equal(availability.nightPhotographyBySeparateAgreement,true);
+assert.equal(availability.publicHolidaysExcludedFromRegularAvailability,true);
 assert.equal(availability.appliesTo.length,2);
 assert.ok(!availability.appliesTo.some(id=>id.includes('gersthofer')));
 const localeContacts={"en":["contact/index.html","faq/index.html","Can I book photography at the weekend or at night in Vienna and Budapest?"],"hu":["hu/kapcsolat/index.html","hu/gyik/index.html","Hétvégén és éjszaka is kérhető fotózás Bécsben és Budapesten?"],"de-AT":["de-at/kontakt/index.html","de-at/faq/index.html","Sind Fotoshootings am Wochenende oder nachts in Wien und Budapest möglich?"]};
@@ -101,4 +102,12 @@ for(const [locale,[contact,faq,question]] of Object.entries(localeContacts)){
  assert.ok(normalize(contactHtml).includes(answer));
  assert.equal(parseFaqSchema(readFileSync(faq,'utf8'),faq).mainEntity.find(e=>e.name===question)?.acceptedAnswer.text,answer);
  for(const source of ['llms.txt','llms-full.txt','ai.txt'])assert.ok(readFileSync(source,'utf8').includes(answer),source);
+}
+
+const localizedTeam={en:['faq/index.html','Can you provide more than one photographer?','more than 50 partner photographers','excluding public holidays'],hu:['hu/gyik/index.html','Biztosítható több fotós?','több mint 50 partnerfotós','ünnepnapok kivételével'],'de-AT':['de-at/faq/index.html','Kann ein Team aus mehreren Fotograf:innen eingesetzt werden?','mehr als 50 Partnerfotograf:innen','außer an gesetzlichen Feiertagen']};
+for(const [locale,[file,question,network,holiday]] of Object.entries(localizedTeam)){
+ const faq=parseFaqSchema(readFileSync(file,'utf8'),file);
+ const answer=faq.mainEntity.find(e=>e.name===question)?.acceptedAnswer.text;
+ assert.ok(answer?.includes(network)&&answer.includes('VIPACH')&&answer.includes('OM SYSTEM'),file+': missing partner network or talent sources');
+ assert.ok(availability.descriptionByLanguage[locale].includes(holiday),file+': holiday exception absent');
 }

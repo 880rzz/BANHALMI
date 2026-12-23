@@ -46,9 +46,9 @@
       "Te is lehetsz… – fotókiállítás"
     ],
     "description": [
-      "A look at the photography exhibition Te is lehetsz….",
-      "Ein Blick auf die Fotoausstellung Te is lehetsz….",
-      "Betekintés a Te is lehetsz… fotókiállításba."
+      "In 2021, Norbert Bánhalmi’s exhibition Te is lehetsz… showed photographs of students of the Hungarian National Ballet Institute in Tihany.",
+      "2021 zeigte Norbert Bánhalmi in der Ausstellung Te is lehetsz… in Tihany Fotografien von Schülerinnen und Schülern des Ungarischen Nationalen Ballettinstituts.",
+      "Bánhalmi Norbert 2021-ben Tihanyban mutatta be Te is lehetsz… című fotókiállítását a Magyar Nemzeti Balettintézet növendékeiről."
     ],
     "image": {
       "path": "/assets/img/references/media/youtube-cCylPUNJbzU.webp",
@@ -61,7 +61,23 @@
         "Videotitelbild: Te is lehetsz… – fotókiállítás",
         "A videó előképe: Te is lehetsz… – fotókiállítás"
       ]
-    }
+    },
+    "related": [
+      "https://mfvsz.com/hu/tagsag/uj-tagok/825",
+      "https://www.youtube.com/watch?v=zybiONOI6v0"
+    ],
+    "relatedLabels": [
+      [
+        "MFVSZ · artist profile",
+        "MFVSZ · Künstlerprofil",
+        "MFVSZ · művészadatlap"
+      ],
+      [
+        "Gamos Videography · YouTube exhibition film",
+        "Gamos Videography · YouTube-Ausstellungsfilm",
+        "Gamos Videography · YouTube-kiállítási film"
+      ]
+    ]
   },
   {
     "url": "https://www.youtube.com/watch?v=AfK29ELPWBY",

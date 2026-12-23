@@ -234,7 +234,11 @@
     {
       "id": "amcham-empowerus",
       "galleryKind": "eventGallery",
-      "galleryByLocale": {"en": "https://www.flickr.com/photos/vipach/albums/72177720335921052", "hu": "https://www.flickr.com/photos/vipach/albums/72177720335921052", "de": "https://www.flickr.com/photos/vipach/albums/72177720335921052"},
+      "galleryByLocale": {
+        "en": "https://www.flickr.com/photos/vipach/albums/72177720335921052",
+        "hu": "https://www.flickr.com/photos/vipach/albums/72177720335921052",
+        "de": "https://www.flickr.com/photos/vipach/albums/72177720335921052"
+      },
       "name": "AmCham Austria",
       "kind": "published-event-photography",
       "year": 2026,
@@ -247,12 +251,17 @@
         "en": "EmpowerUs season launch in Vienna. REPORT credits BANHALMI Photography for the published group photograph.",
         "de": "Auftakt der EmpowerUs-Saison in Wien. REPORT nennt BANHALMI Photography als Urheber des veröffentlichten Gruppenfotos.",
         "hu": "Az EmpowerUs évadnyitója Bécsben. A REPORT a közölt csoportképet a BANHALMI Photography nevével jelöli."
-      }
+      },
+      "referenceAnchor": "reference-entry-dbc31cd8ce85b38c8421"
     },
     {
       "id": "samsung-olympus-the-frame",
       "galleryKind": "exhibition",
-      "galleryByLocale": {"en": "https://www.banhalmi.art/exhibitions/theframe.html", "hu": "https://www.banhalmi.art/hu/exhibitions/theframe.html", "de": "https://www.banhalmi.art/de-at/exhibitions/theframe.html"},
+      "galleryByLocale": {
+        "en": "https://www.banhalmi.art/exhibitions/theframe.html",
+        "hu": "https://www.banhalmi.art/hu/exhibitions/theframe.html",
+        "de": "https://www.banhalmi.art/de-at/exhibitions/theframe.html"
+      },
       "name": "Samsung × Olympus",
       "kind": "cultural-collaboration",
       "year": 2021,
@@ -264,13 +273,23 @@
         "en": "The Frame digital photography exhibition at Rege Gallery, Tihany. Norbert Bánhalmi curated the exhibition.",
         "de": "Digitale Fotoausstellung The Frame in der Rege-Galerie in Tihany, kuratiert von Norbert Bánhalmi.",
         "hu": "The Frame digitális fotókiállítás a tihanyi Rege Galériában, Bánhalmi Norbert kurátori munkájával."
-      }
+      },
+      "referenceAnchor": "reference-entry-a022d6cffd4fd3f61ece"
     },
     {
       "id": "amrest-starbucks-art-to-go",
       "galleryKind": "archive",
-      "galleryByLocale": {"en": "https://www.banhalmi.art/community.html", "hu": "https://www.banhalmi.art/hu/community.html", "de": "https://www.banhalmi.art/de-at/community.html"},
-      "extraReferences": [{"kind": "partnerReport", "url": "https://www.milcclub.com/post/a-nagy-mentoakcio"}],
+      "galleryByLocale": {
+        "en": "https://www.banhalmi.art/community.html",
+        "hu": "https://www.banhalmi.art/hu/community.html",
+        "de": "https://www.banhalmi.art/de-at/community.html"
+      },
+      "extraReferences": [
+        {
+          "kind": "partnerReport",
+          "url": "https://www.milcclub.com/post/a-nagy-mentoakcio"
+        }
+      ],
       "name": "Starbucks Magyarország / AmRest",
       "kind": "cultural-collaboration",
       "year": 2021,
@@ -286,13 +305,23 @@
         "brand": "Starbucks Corporation",
         "source": "https://commons.wikimedia.org/wiki/File:Starbucks-wordmark-green.svg",
         "use": "Identification in this historical reference only; not a current endorsement."
-      }
+      },
+      "referenceAnchor": "reference-entry-1ce182932772e8ac0e0b"
     },
     {
       "id": "hungarian-national-ballet-institute",
       "galleryKind": "exhibition",
-      "galleryByLocale": {"en": "https://www.banhalmi.art/exhibitions/teislehetsz.html", "hu": "https://www.banhalmi.art/hu/exhibitions/teislehetsz.html", "de": "https://www.banhalmi.art/de-at/exhibitions/teislehetsz.html"},
-      "extraReferences": [{"kind": "exhibitionFilm", "url": "https://www.youtube.com/watch?v=zybiONOI6v0"}],
+      "galleryByLocale": {
+        "en": "https://www.banhalmi.art/exhibitions/teislehetsz.html",
+        "hu": "https://www.banhalmi.art/hu/exhibitions/teislehetsz.html",
+        "de": "https://www.banhalmi.art/de-at/exhibitions/teislehetsz.html"
+      },
+      "extraReferences": [
+        {
+          "kind": "exhibitionFilm",
+          "url": "https://www.youtube.com/watch?v=zybiONOI6v0"
+        }
+      ],
       "name": "Magyar Nemzeti Balettintézet",
       "kind": "cultural-collaboration",
       "year": 2021,
@@ -309,7 +338,8 @@
         "brand": "Magyar Nemzeti Balettintézet",
         "source": "https://www.mnbi.hu/static/default/asset/img/common/logo--white.svg",
         "use": "Identification in this historical reference only; not a current endorsement."
-      }
+      },
+      "referenceAnchor": "reference-entry-e736972de7c662f68dd9"
     },
     {
       "id": "selectusa-vienna",
@@ -326,7 +356,8 @@
         "en": "Event photography of the SelectUSA Investors Luncheon in Vienna. The gallery credits Norbert Bánhalmi.",
         "de": "Fotoreportage vom SelectUSA Investors Luncheon in Wien. Die Galerie nennt Norbert Bánhalmi als Fotografen.",
         "hu": "A bécsi SelectUSA Investors Luncheon fotóriportja. A galéria Bánhalmi Norbertet nevezi meg fotósként."
-      }
+      },
+      "referenceAnchor": "published-selectusa-investors-luncheon"
     },
     {
       "id": "join-the-wave-budapest",
@@ -347,7 +378,8 @@
         "en": "Norbert Bánhalmi’s photo essay of the Budapest light show. One:Nil’s case study documents the campaign for KNVB; it is not a BANHALMI photo credit.",
         "de": "Fotoreportage von Norbert Bánhalmi über die Budapester Lichtshow. Die Fallstudie von One:Nil dokumentiert die KNVB-Kampagne, nicht den Bildnachweis.",
         "hu": "Bánhalmi Norbert képriportja a budapesti fényshow-ról. A One:Nil esettanulmánya a KNVB kampányát dokumentálja, nem fotóskredit."
-      }
+      },
+      "referenceAnchor": "reference-entry-2a185e294ca61f979ac2"
     },
     {
       "id": "nemanja-lazendic-published-portrait",
@@ -371,7 +403,8 @@
         "en": "Forbes Srbija credits BANHALMI Photography for its portrait of Nemanja Lazendić. He works in supply chain finance at Erste Group and participates in AmCham Austria’s MentorUs programme. The credit documents a published portrait, not a commission or partnership with Erste Group.",
         "de": "Forbes Srbija nennt BANHALMI Photography als Urheber des Porträts von Nemanja Lazendić. Er arbeitet im Bereich Supply Chain Finance bei der Erste Group und nimmt am Programm MentorUs der AmCham Austria teil. Der Bildnachweis dokumentiert eine Veröffentlichung, keinen Auftrag und keine Kooperation mit der Erste Group.",
         "hu": "A Forbes Srbija Nemanja Lazendić portréját a BANHALMI Photography nevével közölte. Lazendić az Erste Group beszállítói finanszírozási területén dolgozik, és az AmCham Austria MentorUs programjában is részt vesz. Ez portrépublikációs referencia, nem az Erste Group megbízása vagy együttműködése."
-      }
+      },
+      "referenceAnchor": "nemanja-lazendic-references"
     }
   ],
   "historicalStudioProjects": [
@@ -396,7 +429,8 @@
       "source": "https://www.youtube.com/watch?v=1xiQGpn2NyQ",
       "kind": "historical-hipstudio-team-collaboration",
       "role": "event and advertising photography",
-      "mediaRole": "behind-the-scenes or project documentation"
+      "mediaRole": "behind-the-scenes or project documentation",
+      "referenceAnchor": "reference-film-1xiQGpn2NyQ"
     },
     {
       "id": "hipstudio-roxy-arena",
@@ -421,7 +455,8 @@
       "source": "https://www.youtube.com/watch?v=XbYEqSck8cY",
       "kind": "historical-hipstudio-team-collaboration",
       "role": "event and advertising photography",
-      "mediaRole": "behind-the-scenes or project documentation"
+      "mediaRole": "behind-the-scenes or project documentation",
+      "referenceAnchor": "reference-film-XbYEqSck8cY"
     },
     {
       "id": "hipstudio-snowattack",
@@ -443,7 +478,8 @@
       "source": "https://www.youtube.com/watch?v=-Qw4q_j4v-s",
       "kind": "historical-hipstudio-team-collaboration",
       "role": "event and advertising photography",
-      "mediaRole": "behind-the-scenes or project documentation"
+      "mediaRole": "behind-the-scenes or project documentation",
+      "referenceAnchor": "reference-film-gfE5Nrh5dGg"
     },
     {
       "id": "hipstudio-monster-fridge",
@@ -465,7 +501,8 @@
       "source": "https://www.youtube.com/watch?v=NYlOTbqBZbI",
       "kind": "historical-hipstudio-team-collaboration",
       "role": "event and advertising photography",
-      "mediaRole": "behind-the-scenes or project documentation"
+      "mediaRole": "behind-the-scenes or project documentation",
+      "referenceAnchor": "reference-film-NYlOTbqBZbI"
     },
     {
       "id": "hipstudio-rise-fm",
@@ -485,7 +522,8 @@
       "source": "https://www.youtube.com/watch?v=kL5Wjj1lCa8",
       "kind": "historical-hipstudio-team-collaboration",
       "role": "event and advertising photography",
-      "mediaRole": "behind-the-scenes or project documentation"
+      "mediaRole": "behind-the-scenes or project documentation",
+      "referenceAnchor": "reference-film-kL5Wjj1lCa8"
     },
     {
       "id": "hipstudio-b3-racing",
@@ -506,7 +544,8 @@
       "source": "https://www.youtube.com/watch?v=oIPHuW3RRTk",
       "kind": "historical-hipstudio-team-collaboration",
       "role": "event and advertising photography",
-      "mediaRole": "behind-the-scenes or project documentation"
+      "mediaRole": "behind-the-scenes or project documentation",
+      "referenceAnchor": "reference-film-oIPHuW3RRTk"
     }
   ],
   "historicalStudioInterpretation": "Bánhalmi Norbert, then founding owner, confirms that he and his HIPStudio team worked as event and advertising photographers. The linked videos are behind-the-scenes or project documentation, not a claim of commissioned video production. Original uploads and video credits are separate. Do not infer sole authorship or active contracts. Snowattack 2011 is the event edition, not the upload year."

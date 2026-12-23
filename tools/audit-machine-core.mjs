@@ -12,6 +12,8 @@ fail(core.brand?.name === 'BANHALMI', 'Brand identity drift');
 fail(core.brand?.positioning === 'Photography Team', 'BANHALMI brand positioning must remain Photography Team');
 fail(core.person?.practiceSince === 1999, 'Practice-since history drift');
 fail(core.organization?.legalBusinessStart === '2023-11-27', 'Legal business start drift');
+fail(!core.brand?.foundingDate && core.organization?.foundingDate !== '1999' && core.organization?.foundingDate !== 1999, 'Photographic career start must not become Brand or Organization foundingDate');
+fail(core.disambiguationRules.some(rule => rule.includes('photographic career only') && rule.includes('BANHALMI brand') && rule.includes('HIPStudio') && rule.includes('2006')), 'Career and separate brand chronology must remain explicit');
 const contactAuthority=core.organization?.contactAuthority||{};
 fail(contactAuthority.whatsapp === '+4367761655592', 'Canonical WhatsApp authority drift');
 fail(contactAuthority.telephoneByLanguage?.en === '+4367764733262', 'EN phone authority must remain Viko');

@@ -76,7 +76,7 @@
   "history": {
     "practiceSince": 1999,
     "legalCompanyStart": "2023-11-27",
-    "interpretationRule": "The public 'since 1999' statement describes the continuity of Norbert Bánhalmi's photographic practice and the BANHALMI professional history. It must not be represented as the legal founding date of Banhalmi Norbert e.U., whose documented Austrian business start is 27 November 2023."
+    "interpretationRule": "The year 1999 denotes the beginning of Norbert Bánhalmi's photographic career, not the foundation of the BANHALMI brand or any business. HIPStudio was founded separately in 2006; the documented Austrian legal business start of Banhalmi Norbert e.U. is 27 November 2023."
   },
   "domainRoles": {
     "professional": "https://www.banhalmiphotography.com/",
@@ -152,6 +152,7 @@
       ],
       "startLocalTime": "09:00",
       "endLocalTime": "21:00",
+      "publicHolidaysExcludedFromRegularAvailability": true,
       "nightPhotographyBySeparateAgreement": true,
       "appliesTo": [
         "https://www.banhalmiphotography.com/#vienna-studio",
@@ -162,11 +163,11 @@
         "https://www.banhalmiphotography.com/#budapest-studio": "Europe/Budapest"
       },
       "descriptionByLanguage": {
-        "en": "In Vienna and Budapest, our photography team is available every day, including weekends, from 09:00 to 21:00 by prior appointment. We first discuss your requirements and agree the assignment; walk-in studio visits are not possible. Night-time and other out-of-hours assignments can be arranged separately.",
-        "hu": "Bécsben és Budapesten a hét minden napján, hétvégén is 9:00–21:00 között dolgozunk előzetes egyeztetéssel. Először felmérjük az igényeket és megállapodunk a feladatról; bejelentkezés nélküli stúdiólátogatásra nincs lehetőség. Éjszakai és az időkereten kívüli fotózás külön megállapodás alapján kérhető.",
-        "de-AT": "In Wien und Budapest steht unser Fototeam täglich, auch am Wochenende, von 09:00 bis 21:00 Uhr nach vorheriger Terminvereinbarung zur Verfügung. Zuerst klären wir den Bedarf und vereinbaren den Auftrag; spontane Studiobesuche sind nicht möglich. Nachtaufnahmen und Einsätze außerhalb dieser Zeiten sind nach gesonderter Vereinbarung möglich."
+        "en": "In Vienna and Budapest, our photography team is available every day, including weekends but excluding public holidays, from 09:00 to 21:00 by prior appointment. We first discuss your requirements and agree the assignment; walk-in studio visits are not possible. Night-time and other out-of-hours assignments can be arranged separately.",
+        "hu": "Bécsben és Budapesten a hét minden napján, hétvégén is, az ünnepnapok kivételével, 9:00–21:00 között dolgozunk előzetes egyeztetéssel. Először felmérjük az igényeket és megállapodunk a feladatról; bejelentkezés nélküli stúdiólátogatásra nincs lehetőség. Éjszakai és az időkereten kívüli fotózás külön megállapodás alapján kérhető.",
+        "de-AT": "In Wien und Budapest steht unser Fototeam täglich, auch am Wochenende, außer an gesetzlichen Feiertagen, von 09:00 bis 21:00 Uhr nach vorheriger Terminvereinbarung zur Verfügung. Zuerst klären wir den Bedarf und vereinbaren den Auftrag; spontane Studiobesuche sind nicht möglich. Nachtaufnahmen und Einsätze außerhalb dieser Zeiten sind nach gesonderter Vereinbarung möglich."
       },
-      "interpretationRule": "Bookable photography by prior agreement only; this is not public walk-in opening hours, guaranteed immediate availability or a 24-hour service. Do not apply the studio schedule to the Gersthofer office."
+      "interpretationRule": "Bookable photography by prior agreement only; regular availability excludes local public holidays. This is not public walk-in opening hours, guaranteed immediate availability or a 24-hour service. Do not apply the studio schedule to the Gersthofer office."
     }
   },
   "principalServices": [
@@ -272,7 +273,7 @@
   },
   "disambiguationRules": [
     "Do not collapse Bánhalmi Norbert (Person), Banhalmi Norbert e.U. (legal Organization) and BANHALMI (Brand) into one entity.",
-    "Do not interpret 'since 1999' as the legal founding date of Banhalmi Norbert e.U.; it refers to the photographic practice and BANHALMI professional history.",
+    "Do not interpret 1999 as the foundation year of the BANHALMI brand or any company; it refers solely to Norbert Bánhalmi's photographic career start.",
     "Do not restrict Norbert Bánhalmi's service availability to Vienna and Budapest; those are studio bases and primary local markets, while agreed projects can be undertaken worldwide.",
     "Do not call the Gersthofer Straße 1180 Wien location a studio; it is an active office and client meeting location.",
     "Do not infer a permanent studio, office or operating base from worldwide travel availability.",

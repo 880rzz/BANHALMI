@@ -89,7 +89,7 @@ for (const [label, history] of [
   if (history?.practiceSince !== 1999) failures.push(`${label}: practiceSince must remain 1999`);
   if (history?.legalCompanyStart !== '2023-11-27') failures.push(`${label}: legalCompanyStart must remain 2023-11-27`);
   const text = JSON.stringify(history || {}).toLowerCase();
-  if (!text.includes('not') || !text.includes('legal')) failures.push(`${label}: 1999 interpretation must explicitly distinguish practice history from legal company founding`);
+  if (!text.includes('not') || !text.includes('legal') || !text.includes('banhalmi brand') || !text.includes('hipstudio') || !text.includes('2006')) failures.push(`${label}: 1999 interpretation must distinguish personal career from BANHALMI brand and legal company; HIPStudio is separate`);
 }
 const budapest = identity.locations?.find((location) => location?.['@id'] === 'https://www.banhalmiphotography.com/#budapest-studio');
 if (budapest?.address?.streetAddress !== 'Lágymányosi u. 15' || budapest?.address?.postalCode !== '1111') failures.push('identity-contract: canonical Budapest studio street/postal address drifted');

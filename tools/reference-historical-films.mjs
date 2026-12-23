@@ -21,6 +21,7 @@ for(const collection of archiveFilms){
      v.art&&!/^[a-z0-9-]+$/.test(v.art)||
      v.artistPublication&&(!/^https:\/\/www\.youtube\.com\/watch\?v=[0-9A-Za-z_-]{11}$/.test(v.artistPublication.url)||
        v.artistPublication.url.endsWith('='+v.id)||!validDate(v.artistPublication.date)||!v.eventDate||v.artistPublication.date<=v.eventDate)||
+     v.scopeNote&&(!Array.isArray(v.scopeNote)||v.scopeNote.length!==3||!v.scopeNote.every(x=>typeof x==='string'&&x.trim()))||
      v.historicalContext&&(!v.eventDate||v.historicalContext.venue!==undefined&&(typeof v.historicalContext.venue!=='string'||!v.historicalContext.venue.trim())||!['city','labels','story',...(v.historicalContext.projectTitles?['projectTitles']:[])].every(key=>Array.isArray(v.historicalContext[key])&&v.historicalContext[key].length===3&&v.historicalContext[key].every(x=>typeof x==='string'&&x.trim()))||!Array.isArray(v.historicalContext.people)||v.historicalContext.people.some(person=>!person.name||!/^https:\/\//.test(person.url)||v.historicalContext.story.some(story=>story.split('{'+person.name+'}').length!==2)))||
      v.eventDateEnd&&(!v.eventDate||!validDate(v.eventDateEnd)||v.eventDateEnd<v.eventDate)||
      v.eventDateLabels&&(!Array.isArray(v.eventDateLabels)||v.eventDateLabels.length!==3||!v.eventDateLabels.every(x=>typeof x==='string'&&x.trim()))||
@@ -37,9 +38,9 @@ const labels=[
 ];
 const descriptions={
  'hipstudio':[
-  'Selected project films made during the Budapest HIPStudio era by Norbert Bánhalmi and his team. The project or brand is named per title; that is not by itself a contracting record.',
-  'Ausgewählte Projektfilme aus der Budapester HIPStudio-Zeit, entstanden mit Norbert Bánhalmi und seinem Team. Genannte Projekte und Marken belegen allein kein Auftragsverhältnis.',
-  'Válogatott referenciafilmek a budapesti HIPStudio-időszakból, Bánhalmi Norbert és csapata munkái. A forrásban szereplő márkát vagy projektet filmenként jelöljük; ez önmagában nem megbízási igazolás.'
+  'Selected archive films documenting Budapest HIPStudio-era projects, including photography by Norbert Bánhalmi and his team. The project or brand named in a title is not proof of a contract or individual video-production credit.',
+  'Ausgewählte Archivfilme dokumentieren Projekte der Budapester HIPStudio-Zeit, darunter die Fotografie von Norbert Bánhalmi und seinem Team. Genannte Projekte und Marken belegen allein weder ein Auftragsverhältnis noch einen individuellen Filmproduktionscredit.',
+  'Válogatott archív filmek a budapesti HIPStudio-időszak projektjeiről, köztük Bánhalmi Norbert és csapata fotós munkáiról. A filmekben megnevezett márka vagy projekt önmagában nem bizonyít megbízást vagy egyéni filmgyártási kreditet.'
  ],
  'werk':[
   'The BANHALMI Photography archive collects exhibition films and behind-the-scenes photography. Later artist projects and retrospective uploads are not labelled as HIPStudio productions without a specific credit.',
@@ -163,7 +164,7 @@ export function renderHistoricalFilm({collection,video:v,date:timelineDate,carri
    ][i]:'';
    let contextualStory=historical?e(historical.story[i]):'';
    for(const person of historical?.people||[])contextualStory=contextualStory.replace(e('{'+person.name+'}'),referencePersonAnchor(person.name,person.url));
-   const summary='<p class="event-reference-story">'+e(productionLabels[v.production][i])+'</p>'+
+   const summary='<p class="event-reference-story">'+e(v.scopeNote?.[i]||productionLabels[v.production][i])+'</p>'+
     (eventStory?'<p class="event-reference-story">'+eventStory+'</p>':'')+(contextualStory?'<p class="event-reference-story">'+contextualStory+'</p>':'');
    const playlistContext=carriesPlaylist?'<p>'+e(descriptions[collection.id][i])+'</p>':'';
    const details=v.otherCredit?'<details class="reference-publication-links project-story"><summary>'+e(['Project details','Projektdetails','A projekt részletei'][i])+'</summary><p>'+e(l.other+': '+v.otherCredit)+'</p></details>':'';
