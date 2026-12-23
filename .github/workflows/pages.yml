@@ -87,9 +87,21 @@ jobs:
       - name: Verify three-language mock quote delivery fail-closed behavior
         run: npx playwright test tests/quote-delivery-fail-closed.spec.mjs --workers=2
       - name: Run mobile Lighthouse strict 100 gate
+        id: lighthouse_mobile
         run: npx --yes @lhci/cli@0.15.1 autorun --config=./lighthouserc.mobile.cjs
       - name: Run desktop Lighthouse strict 100 gate
+        id: lighthouse_desktop
         run: npx --yes @lhci/cli@0.15.1 autorun --config=./lighthouserc.desktop.cjs
+      - name: Preserve failed local Lighthouse reports
+        if: ${{ failure() && (steps.lighthouse_mobile.outcome == 'failure' || steps.lighthouse_desktop.outcome == 'failure') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-failure-${{ github.run_attempt }}-${{ github.sha }}
+          path: |
+            artifacts/lighthouse-mobile/*.report.json
+            artifacts/lighthouse-desktop/*.report.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Configure Pages
         uses: actions/configure-pages@v5
       # upload-pages-artifact@v4 drops dotfiles (including .nojekyll / .well-known)
