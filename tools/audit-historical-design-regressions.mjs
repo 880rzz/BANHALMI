@@ -30,7 +30,7 @@ must(Number(authority.layout?.footer?.desktopContentRows)===2,'BANHALMI desktop 
 must(Number(authority.layout?.footer?.desktopContactColumns)===3,'BANHALMI desktop footer must keep Vienna studio, Vienna office and Budapest studio in three explicit contact columns');
 must(Number(authority.layout?.footer?.physicalBusinessLocationCount)===3,'BANHALMI footer must expose exactly three active physical business locations');
 must(authority.layout?.footer?.desktopNoMidWordBreaks===true,'BANHALMI desktop footer must prohibit mid-word breaks');
-must(authority.visualGeometry?.homepageHeroMedia?.mobileGoldRuleBackground==='#102037'&&fluid.includes('HOMEPAGE-NAVY-HANDOFF-20261218')&&fluid.includes('--bn-home-hero-seam:#102037;')&&fluid.includes('html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-figure::after{\n  background:var(--bn-home-hero-seam);'),'BANHALMI homepage hero gold sweep floor must match the navy copy on EN/HU/DE homepages');
+must(authority.visualGeometry?.homepageHeroMedia?.mobileGoldRuleBackground==='#183935'&&fluid.includes('HOMEPAGE-NAVY-HANDOFF-20261218')&&fluid.includes('--bn-home-hero-seam:#183935;')&&fluid.includes('html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-figure::after{\n  background:var(--bn-home-hero-seam);'),'BANHALMI homepage hero gold sweep floor must match the navy copy on EN/HU/DE homepages');
 must(Number(authority.layout?.footer?.compactDesktopColumns)===12,'BANHALMI compact desktop footer must remain 12-track geometry');
 must(Number(authority.layout?.footer?.compactDesktopMinPx)===721,'BANHALMI compact desktop footer must begin at 721px');
 must(Number(authority.layout?.footer?.tabletColumns)===12,'BANHALMI tablet footer must remain 12-track compact geometry');

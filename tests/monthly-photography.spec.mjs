@@ -133,7 +133,7 @@ for (const [plan,quote] of routes) for (const width of [820,1024]) {
       }
       expect(layers.base).toMatch(/linear-gradient/);
     }
-    const asset = await page.request.get('/assets/img/brand/diagonal/blue-index.svg?v=quiet-v6-circular');
+    const asset = await page.request.get('/assets/img/brand/diagonal/blue-index.svg?v=quiet-v7-petrol-circular');
     expect(asset.ok()).toBe(true);
     await page.emulateMedia({forcedColors:'active'});
     await expect(page.locator('.ro-card.ro-notes')).toHaveCSS('background-image','none');
@@ -295,13 +295,13 @@ for (const [plan, quote] of routes) for (const width of [320, 390, 820, 1440]) {
         art:ink?getComputedStyle(ink).backgroundImage:style.backgroundImage,
         mask:clip?getComputedStyle(clip).maskImage:null,pointer:clip?getComputedStyle(clip).pointerEvents:null};
     });
-    expect(footerPaint.art).toContain('/assets/img/brand/diagonal/blue-register.svg?v=quiet-v6-circular');
+    expect(footerPaint.art).toContain('/assets/img/brand/diagonal/blue-register.svg?v=quiet-v7-petrol-circular');
     if(footerPaint.mask){
       expect(footerPaint.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
       expect(footerPaint.pointer).toBe('none');
       expect(footerPaint.image).toMatch(/^none, radial-gradient/);
     }else expect(footerPaint.image).toMatch(/^url\(/);
-    expect(footerPaint.image).toMatch(/radial-gradient\(.*rgba\(0, 0, 0, 0\) 100%\), linear-gradient\((?:180deg, )?rgb\(19, 34, 57\), rgb\(29, 50, 75\) 100%\)$/);
+    expect(footerPaint.image).toMatch(/radial-gradient\(.*rgba\(0, 0, 0, 0\) 100%\), linear-gradient\((?:180deg, )?rgb\(27, 59, 55\), rgb\(38, 75, 71\) 100%\)$/);
     expect(footerPaint.size).toMatch(/92%, 100% 100%$/);
     expect(footerPaint.repeat).toBe('no-repeat, no-repeat, no-repeat');
     // These are now light outlined controls, not the older decorative navy
@@ -313,8 +313,8 @@ for (const [plan, quote] of routes) for (const width of [320, 390, 820, 1440]) {
       await expect(chapter).toHaveJSProperty('open',false);
       await expect(summary).toHaveCSS('background-image','none');
       await expect(summary).toHaveCSS('background-color','rgb(255, 255, 255)');
-      await expect(summary).toHaveCSS('color','rgb(25, 46, 72)');
-      await expect(summary).toHaveCSS('border-top-color','rgb(25, 46, 72)');
+      await expect(summary).toHaveCSS('color','rgb(34, 72, 68)');
+      await expect(summary).toHaveCSS('border-top-color','rgb(34, 72, 68)');
       await expect(summary).toHaveCSS('border-top-width','1px');
       expect((await summary.boundingBox()).height).toBeGreaterThanOrEqual(44);
       await summary.hover();
@@ -324,7 +324,7 @@ for (const [plan, quote] of routes) for (const width of [320, 390, 820, 1440]) {
       await expect(chapter).toHaveJSProperty('open',true);
       await expect(summary).toBeFocused();
       await expect(summary).toHaveCSS('outline-width','2px');
-      await expect(summary).toHaveCSS('outline-color','rgb(49, 87, 121)');
+      await expect(summary).toHaveCSS('outline-color','rgb(61, 118, 111)');
       await summary.press('Space');
       await expect(chapter).toHaveJSProperty('open',false);
     }

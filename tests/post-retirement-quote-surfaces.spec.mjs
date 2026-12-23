@@ -10,7 +10,7 @@ for(const [locale,quote] of [['EN','/requestaquote/'],['HU','/hu/ajanlatkeres/']
       const control=disclosure.locator(':scope > summary');
       await expect(disclosure).not.toHaveAttribute('open','');
       await expect(control).toHaveCSS('background-color','rgb(255, 255, 255)');
-      await expect(control).toHaveCSS('color','rgb(24, 47, 73)');
+      await expect(control).toHaveCSS('color','rgb(33, 73, 68)');
       const anchor=disclosure.locator(':scope > section.quote-legal-bridge');
       await expect(anchor).toBeHidden();
       const consent=page.locator('.cookie.show [data-decline]');

@@ -33,6 +33,13 @@ calculator or enquiry route.
 | CTA band | One sentence and one primary action. No parallel sales pitch. |
 | Footer | Compact primary grid, legal/footer row, ecosystem row. Semantic fields may wrap; atomic identifiers may not. |
 
+## Approved Photography palette (2026-12-23)
+
+- Deep petrol `#1F433F` replaces the former navy surface family; secondary petrol `#2F5853`, darkest hero seam `#183935`, and display accent `#1A3D39`.
+- Gold `#B79C44` and dark gold `#8A681F`, white `#FFFFFF`, soft grey and graphite remain unchanged. Preserve gold/ivory text contrast on dark surfaces, and dark text on light surfaces.
+- Abstract arcs and half circles remain quiet, with motifs fading to transparency. Preserve existing layout, spacing, original photographs, video, word wrapping and interactive dimensions.
+- The legacy CSS token name `--navy` is retained solely for component compatibility; it resolves to petrol. This palette applies only to BANHALMI Photography, not BANHALMI ART or the editorial Blog.
+
 ## Tokens and responsive rules
 
 - Spacing uses `8 / 12 / 16 / 24 / 40 / 64 / 96px`; exceptions require a reason in the component.

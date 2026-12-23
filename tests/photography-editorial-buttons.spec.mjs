@@ -6,8 +6,8 @@ const locales=[
   ['/de-at/','/de-at/eventfotografie/']
 ];
 const theming={
-  dark:{color:'rgb(229, 204, 145)',background:'rgb(20, 40, 63)',hover:'rgb(32, 60, 87)',outline:'rgb(243, 217, 161)'},
-  light:{color:'rgb(25, 46, 72)',background:'rgb(255, 255, 255)',hover:'rgb(238, 243, 248)',outline:'rgb(49, 87, 121)'}
+  dark:{color:'rgb(229, 204, 145)',background:'rgb(28, 64, 60)',hover:'rgb(42, 86, 81)',outline:'rgb(243, 217, 161)'},
+  light:{color:'rgb(34, 72, 68)',background:'rgb(255, 255, 255)',hover:'rgb(238, 243, 248)',outline:'rgb(61, 118, 111)'}
 };
 const read=loc=>loc.evaluate(el=>{
   const style=getComputedStyle(el), r=el.getBoundingClientRect();
@@ -172,14 +172,14 @@ for(const [kind,...routes] of serviceMediaRoutes)for(const route of routes)for(c
       return {base:under.backgroundColor,priorOverlay:under.backgroundImage,size:under.backgroundSize,ink:ink.backgroundImage,
         mask:ink.maskImage,inset:ink.inset,position:ink.position,pointerEvents:ink.pointerEvents};
     });
-    expect(layer).toMatchObject({base:'rgb(16, 32, 55)',size:'100% 100%',inset:'0px',position:'absolute',pointerEvents:'none'});
+    expect(layer).toMatchObject({base:'rgb(24, 57, 53)',size:'100% 100%',inset:'0px',position:'absolute',pointerEvents:'none'});
     expect(layer.priorOverlay).toMatch(/linear-gradient\(rgb/);
-    expect(layer.ink).toContain('blue-index.svg?v=quiet-v6-circular');
+    expect(layer.ink).toContain('blue-index.svg?v=quiet-v7-petrol-circular');
     expect(layer.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
     const approach=page.locator('[data-service-approach][data-surface="soft"]');
     await expect(approach).toHaveCSS('background-color','rgb(241, 243, 245)');
     await expect(approach).toHaveCSS('background-image',/^linear-gradient\(.*90%\), linear-gradient\(135deg,/);
-    await expect(approach.locator('h2')).toHaveCSS('color','rgb(21, 40, 62)');
+    await expect(approach.locator('h2')).toHaveCSS('color','rgb(29, 63, 59)');
     if(kind==='event')await expect(page.locator('#event-showreel-dialog, iframe[src*="youtube"]')).toHaveCount(0);
   });
 }
