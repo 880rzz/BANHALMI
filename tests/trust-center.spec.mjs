@@ -171,6 +171,24 @@ for(const [home,founder,leader,contactLabel] of [
   const about=menu.locator('[data-menu-group="about"]'),contact=menu.locator('[data-menu-group="contact"]');
   await expect(contact.locator('summary')).toHaveText(contactLabel);
   await expect(menu.locator('.bn-mega-group')).toHaveCount(6);
+  const services=menu.locator('[data-menu-group="services"]');
+  await services.locator('summary').press('Enter');
+  const serviceRows=services.locator('.bn-mega-item');
+  await expect(serviceRows).toHaveCount(3);
+  const localized={
+   '/':[['/portrait/',/CV photos.*headshots.*leaders.*professionals.*job seekers/],['/lifestyle/',/companies.*entrepreneurs.*artists.*performers.*models.*athletes/],['/event-photography/',/Corporate.*cultural.*sporting.*political.*charity.*conferences.*galas/]],
+   '/hu/':[['/hu/portre/',/CV- és headshot.*vezetőknek.*szakembereknek.*álláskeresőknek/],['/hu/brand/',/cégeknek.*vállalkozóknak.*művészeknek.*előadóknak.*modelleknek.*sportolóknak/],['/hu/rendezvenyfotozas/',/Üzleti.*kulturális.*sport-.*politikai.*jótékonysági.*konferenciák.*gálák/]],
+   '/de-at/':[['/de-at/portrait/',/Bewerbungsfotos.*Headshots.*Führungskräfte.*Fachkräfte.*Jobsuchende/],['/de-at/brand/',/Firmen.*Selbstständige.*Kunstschaffende.*Models.*Sportler/],['/de-at/eventfotografie/',/Firmen-.*Kultur-.*Sport-.*Politik-.*Benefizveranstaltungen.*Konferenzen.*Galas/]]
+  }[home];
+  for(let i=0;i<localized.length;i++){
+   const row=serviceRows.nth(i),link=row.locator('a'),desc=row.locator('.bn-mega-desc');
+   await expect(link).toHaveAttribute('href',localized[i][0]);
+   await expect(desc).toHaveText(localized[i][1]);
+   await expect(link).toHaveAttribute('aria-describedby',await desc.getAttribute('id'));
+  }
+  const serviceSize=await menu.evaluate(el=>({horizontal:el.scrollWidth-el.clientWidth,vertical:el.scrollHeight-el.clientHeight}));
+  expect(serviceSize.horizontal).toBeLessThanOrEqual(1);if(viewport.width>=960)expect(serviceSize.vertical).toBeLessThanOrEqual(1);
+  await services.locator('summary').press('Enter');
   await about.locator('summary').press('Enter');
   const links=about.locator('a.bn-mega-link');await expect(links).toHaveCount(4);
   await expect(links.nth(0)).toHaveAttribute('href',founder);await expect(links.nth(1)).toHaveAttribute('href',leader);

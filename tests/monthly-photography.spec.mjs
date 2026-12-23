@@ -221,11 +221,18 @@ for (const [plan] of routes) for (const width of [320,390,1440]) {
     await expectPlan(2600);
     await expect(total('commit')).toHaveText(eur(31200));
     await expect(total('compare')).toHaveText(eur(590));
-    await expect(form.locator('.plan-running-total')).toHaveCSS('position','sticky');
+    const decline=page.locator('.cookie.show [data-decline]');
+    if(await decline.isVisible())await decline.click();
     await form.locator('#events').scrollIntoViewIfNeeded();
-    const box=await form.locator('.plan-running-total').boundingBox();
-    expect(box.y).toBeGreaterThanOrEqual(0);
-    expect(box.y+box.height).toBeLessThan(260);
+    await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,800)});
+    const bar=form.locator('.plan-running-total');
+    await expect(bar).toHaveCSS('position',width<=900?'fixed':'sticky');
+    await expect(bar).toHaveCSS('bottom','10px');
+    const box=await bar.boundingBox(),vp=page.viewportSize();
+    expect(box.y).toBeGreaterThan(vp.height*.55);
+    expect(box.y+box.height).toBeLessThanOrEqual(vp.height-9.5);
+    await hours.focus();
+    await expect(bar).toHaveCSS('position','static');
     await hours.clear();
     await expectPlan(0);
     await expect(total('commit')).toHaveText(formZero);
@@ -395,4 +402,33 @@ for (const [plan] of routes) {
       lead_type:'monthly_enquiry',form_language:language,event_category:'monthly_enquiry',event_label:language+'_monthly'
     }]] : []);
   });
+}
+
+for(const [plan] of routes)for(const width of [320,390,768,1024,1440,1920]){
+ test(plan+' '+width+': intact AmCham link, equal heading rail and bottom total',async({page})=>{
+  await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto(plan,{waitUntil:'domcontentloaded'});
+  const form=page.locator('form[data-monthly-plan]'),bar=form.locator('.plan-running-total');
+  const decline=page.locator('.cookie.show [data-decline]');
+  if(await decline.isVisible()){await expect(bar).toHaveCSS('position','static');await decline.click();}
+  const rates=form.locator('.plan-rate-grid');await expect(rates.locator('strong')).toHaveText([/150/,/200/]);
+  const link=rates.locator('a');await expect(link).toHaveAttribute('href','https://amcham.at/members-list/');
+  await expect(link.locator('.banhalmi-link-arrow')).toHaveCount(1);
+  const heights=await link.evaluate(a=>{const svg=a.querySelector('svg'),card=a.closest('li'),ar=a.getBoundingClientRect(),sr=svg.getBoundingClientRect(),cr=card.getBoundingClientRect(),range=document.createRange();range.selectNode(a.firstChild);return {text:[...range.getClientRects()].map(r=>[r.left,r.right,r.top,r.bottom]),arrow:[sr.left,sr.right,sr.top,sr.bottom],cardRight:cr.right,linkHeight:ar.height,font:parseFloat(getComputedStyle(a).fontSize)};});
+  expect(heights.text).toHaveLength(1);expect(heights.arrow[0]).toBeGreaterThanOrEqual(heights.text[0][1]-.5);expect(heights.arrow[2]).toBeLessThan(heights.text[0][3]);expect(heights.arrow[3]).toBeGreaterThan(heights.text[0][2]);expect(heights.arrow[1]).toBeLessThanOrEqual(heights.cardRight+.5);expect(heights.font).toBeGreaterThanOrEqual(16);expect(heights.linkHeight).toBeGreaterThanOrEqual(44);
+  const rail=await form.evaluate(el=>{let h=el.querySelector('#plan-enquiry').getBoundingClientRect(),f=el.querySelector('#company').getBoundingClientRect(),p=el.querySelector('.ro-card-main h2').getBoundingClientRect();return {field:Math.abs(h.left-f.left),plan:Math.abs(h.left-p.left),mobileWidth:Math.abs(h.width-f.width)};});
+  expect(rail.field).toBeLessThan(1);expect(rail.plan).toBeLessThan(1);if(width<=390)expect(rail.mobileWidth).toBeLessThan(1);
+  const hours=form.locator('#hours'),membership=form.locator('#membership'),term=form.locator('#term');
+  const locale=plan.startsWith('/monthly')?'en':plan.startsWith('/hu/')?'hu':'de-AT';const eur=n=>new Intl.NumberFormat(locale,{style:'currency',currency:'EUR'}).format(n);
+  await hours.fill('2');await membership.selectOption('standard');await term.selectOption('6');
+  await expect(bar.locator('strong')).toHaveText(eur(400));await expect(form.locator('[data-total="commit"]')).toHaveText(eur(2400));
+  await membership.selectOption('member');await expect(bar.locator('strong')).toHaveText(eur(300));await expect(form.locator('[data-total="commit"]')).toHaveText(eur(1800));
+  await expect(bar).toHaveCSS('position','static');
+  await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,800)});
+  await expect(bar).toHaveCSS('position',width<=900?'fixed':'sticky');await expect(bar).toHaveCSS('bottom','10px');
+  const box=await bar.boundingBox();expect(box.y).toBeGreaterThan(500);expect(box.y+box.height).toBeLessThanOrEqual(890.5);
+  await expect(page.locator('.banhalmi-contact-dock')).toBeHidden();
+  await hours.focus();await expect(bar).toHaveCSS('position','static');await hours.fill('0');await expect(bar.locator('strong')).toHaveText(eur(0));
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ });
 }

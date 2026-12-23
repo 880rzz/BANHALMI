@@ -10340,3 +10340,20 @@ html body main .contact-layout .contact-team-actions .contact-wa{margin:0;min-he
 html body main .contact-layout .contact-team-photo-rights{margin:0;font-size:.79rem;}
 html body main .contact-layout .contact-team-photo-rights>summary{cursor:pointer;min-height:44px;color:#e0e8f2;text-decoration:underline;text-underline-offset:.16em;}
 html body main .contact-layout .contact-team-person .contact-team-credit{margin:0 0 .3rem;font-size:.79rem;line-height:1.5;}
+
+/* MONTHLY-ESTIMATE-LAYOUT-20261223: align the enquiry heading, keep AmCham link intact and anchor the total below. */
+html body.monthly-photography main .plan-rate-grid a{display:inline-flex;align-self:start;align-items:center;gap:.22em;white-space:nowrap;max-width:100%;min-block-size:44px;}
+html body.monthly-photography main .plan-rate-grid a .banhalmi-link-arrow{flex:none;margin-inline-start:0;}
+html body.monthly-photography main .plan-rate-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,10.75rem),1fr));}
+html body.monthly-photography main .ro-card[aria-labelledby="plan-enquiry"] > #plan-enquiry{margin-inline:0;inline-size:auto;max-inline-size:100%;}
+html body.monthly-photography .plan-running-total{position:sticky;inset-block-start:auto;inset-block-end:calc(10px + env(safe-area-inset-bottom));margin-block:clamp(14px,2.2vw,24px) 0;z-index:38;}
+html body.monthly-photography .banhalmi-contact-dock{display:none;}
+html body.monthly-photography [data-monthly-plan] :is(input,select,textarea,button,summary){scroll-margin-block-start:calc(var(--header-h,64px) + 12px);scroll-margin-block-end:7rem;}
+@media(max-width:900px){
+  html body.monthly-photography .plan-running-total{position:fixed;inset-block-start:auto;inset-block-end:calc(10px + env(safe-area-inset-bottom));inset-inline:12px;margin:0;z-index:90;min-block-size:58px;}
+  html body.monthly-photography .site-footer{padding-block-end:calc(82px + env(safe-area-inset-bottom));}
+}
+html body.monthly-photography:has(.cookie.show) .plan-running-total,
+html body.monthly-photography:has([data-monthly-plan] :is(input:not([type=radio],[type=checkbox],[type=hidden]),select,textarea):focus) .plan-running-total{position:static;margin-block:clamp(14px,2.2vw,24px) 0;}
+@media(max-width:440px){html body.monthly-photography .plan-running-total{inset-inline:8px;}}
+@media(max-height:430px),print{html body.monthly-photography .plan-running-total{position:static;}}
