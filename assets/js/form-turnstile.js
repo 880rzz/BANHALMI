@@ -235,7 +235,7 @@
       var code = String(data.code || '').toLowerCase();
       var error = String(data.error || '').trim();
       return /^(rate_limit|rate_limited|too_many_requests)$/.test(code) ||
-        /^(?:error:\s*)?please wait before trying again[.!]?$/i.test(error);
+        /^(?:error:\s*)?please wait before (?:trying again|sending another request)[.!]?$/i.test(error);
     },
     rateLimitMessage: function (form) {
       return {

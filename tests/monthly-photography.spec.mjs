@@ -345,6 +345,7 @@ for (const [plan] of routes) {
     {name:'unconfirmed team delivery', consent:true, receipt:{...accepted,adminEmailSent:false}, copy:'fail'},
     {name:'explicitly unverified receipt', consent:true, receipt:{...accepted,unverified:true}, copy:'fail'},
     {name:'HTTP failure even with success fields', consent:true, status:500, receipt:accepted, copy:'fail'},
+    {name:'server cooldown', consent:true, status:400, receipt:{ok:false,error:'Please wait before sending another request.'}, copy:'rate-limit'},
     {name:'optional tracker throws without affecting verified receipt', consent:true, trackerThrows:true, receipt:accepted, copy:'received'}
   ];
   for (const sample of cases) test('monthly lead / '+language+' / '+sample.name, async ({page}) => {
@@ -381,7 +382,14 @@ for (const [plan] of routes) {
       if (sample.concurrent) await form.evaluate(node => node.requestSubmit());
       if (sample.revoke) await page.evaluate(() => {window.__monthConsent=false;});
     } finally { release(); }
-    await expect(form.locator('[data-plan-note]')).toHaveText(await form.getAttribute('data-copy-'+sample.copy));
+    if (sample.copy==='rate-limit'){
+      const copy={en:/Too many requests in a short time/,hu:/Rövid időn belül túl sok kérés/,de:/Zu viele Anfragen in kurzer Zeit/};
+      await expect(form.locator('[data-plan-note]')).toContainText(copy[language]);
+      await expect(form.locator('#name')).toHaveValue('Test Name');
+      await expect(form.locator('#email')).toHaveValue('synthetic@example.invalid');
+      await expect(form.locator('#privacy')).toBeChecked();
+      await expect(form.locator('button[type="submit"]')).toBeEnabled();
+    }else await expect(form.locator('[data-plan-note]')).toHaveText(await form.getAttribute('data-copy-'+sample.copy));
     expect(calls).toBe(1);
     expect(await page.evaluate(() => window.__monthLeadEvents)).toEqual(sample.lead ? [['event','generate_lead',{
       lead_type:'monthly_enquiry',form_language:language,event_category:'monthly_enquiry',event_label:language+'_monthly'

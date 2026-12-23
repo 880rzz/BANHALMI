@@ -29,6 +29,22 @@ async function mockConsent(page, allowed) {
 }
 const events = page => page.evaluate(() => window.__CONTACT_GA4_MOCK_EVENTS__ || []);
 for (const locale of routes) {
+  test(locale.lang + ': server cooldown keeps contact details and shows localized wait message', async ({page}) => {
+    const form=await fillContact(page,locale.path);
+    await mockConsent(page,true);
+    let sends=0;
+    await mockFormPost(page,route=>{sends++;return route.fulfill({status:400,json:{ok:false,error:'Please wait before sending another request.'}});});
+    await form.locator('[type="submit"]').click();
+    const note=form.locator('[data-form-note]');
+    await expect(note).toHaveAttribute('data-state','rate-limited');
+    const copy={en:/Too many requests in a short time/,hu:/Rövid időn belül túl sok kérés/,de:/Zu viele Anfragen in kurzer Zeit/};
+    await expect(note).toContainText(copy[locale.lang]);
+    await expect(form.locator('[name="name"]')).toHaveValue('Mock Contact');
+    await expect(form.locator('[name="email"]')).toHaveValue('mock-only@example.com');
+    await expect(form.locator('[name="privacy_acknowledged"]')).toBeChecked();
+    await expect(form.locator('[type="submit"]')).toBeEnabled();
+    expect(sends).toBe(1);expect(await events(page)).toHaveLength(0);
+  });
   test(locale.lang + ': contact shows required marks and focuses the first invalid field without sending', async ({page}) => {
     await page.setViewportSize({width:390,height:844});
     await page.goto(locale.path);
