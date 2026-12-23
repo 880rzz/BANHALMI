@@ -25,7 +25,7 @@
         "name": "All references",
         "itemListOrder": "https://schema.org/ItemListOrderDescending",
         "numberOfItems": 18,
-        "description": "Photographic work, media coverage and documented Wikipedia uses in one timeline. Open a year to explore.",
+        "description": "Press coverage, partner posts crediting our work, public uses of our photographs and our own Flickr galleries, in chronological order. Choose a year to explore.",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -2242,7 +2242,7 @@
         "name": "Alle Referenzen",
         "itemListOrder": "https://schema.org/ItemListOrderDescending",
         "numberOfItems": 18,
-        "description": "Fotografische Arbeiten, Medienberichte und belegte Wikipedia-Nutzungen in einer Chronik. Öffnen Sie das gewünschte Jahr.",
+        "description": "Medienberichte, Beiträge von Partnern mit Fotocredit, öffentliche Nutzungen unserer Bilder und unsere eigenen Flickr-Galerien in einer Chronik. Wählen Sie das gewünschte Jahr.",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -4459,7 +4459,7 @@
         "name": "Összes referencia",
         "itemListOrder": "https://schema.org/ItemListOrderDescending",
         "numberOfItems": 18,
-        "description": "Fotós munkák, sajtómegjelenések és Wikipédia-felhasználások egyetlen időrendben. Nyisd meg a keresett évet.",
+        "description": "Sajtómegjelenések, partnereink bennünket megjelölő bejegyzései, képeink nyilvános felhasználásai és saját Flickr-galériáink egyetlen időrendben. Válaszd ki a keresett évet.",
         "itemListElement": [
           {
             "@type": "ListItem",

@@ -6,9 +6,12 @@ const nodes=html=>[...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s
 for(const [i,group] of services.entries()){
  const archive=site+archives[i];
  const page=read(archives[i].slice(1)+"index.html");
- const nav=page.match(/<nav class="reference-service-navigation"[^>]*>[\s\S]*?<\/nav>/g);
- assert.equal(nav?.length,1,archives[i]);
- assert.deepEqual([...nav[0].matchAll(/href="([^"]+)"/g)].map(m=>m[1]),group);
+ const controls=page.match(/<h2 id="public-reference-title">[\s\S]*?<label class="reference-year-picker"/)?.[0];
+ assert.ok(controls,archives[i]);
+ assert.doesNotMatch(controls,/reference-service-navigation|reference-preview-note|public-reference-relationships\.json|\(JSON\)/);
+ assert.ok(controls.includes('class="public-reference-intro"'),archives[i]);
+ assert.match(page,/<link rel="alternate" href="\/public-reference-relationships\.json" type="application\/json"/);
+
  const pageSchema=nodes(page).find(x=>x["@id"]===archive+"#webpage");
  assert.equal(pageSchema["@type"],"CollectionPage");
  assert.equal(pageSchema.mainEntity["@id"],archive+"#public-reference-catalog");
@@ -36,4 +39,4 @@ for(const [i,group] of services.entries()){
  assert.doesNotMatch(review,/ratingValue|ratingCount|reviewCount|aggregateRating|itemprop/i);
  assert.ok(nodes(home).every(x=>!["Review","AggregateRating"].includes(x["@type"])&&!x.aggregateRating));
 }
-console.log("Nine localized service archive links, archive discovery and three dated review profiles verified.");
+console.log("Nine localized service archive links, publication-first archive and machine discovery, and three dated review profiles verified.");

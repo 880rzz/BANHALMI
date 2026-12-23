@@ -102,7 +102,7 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
     const references={'/':'/event-references/','/hu/':'/hu/rendezvenyreferenciak/','/de-at/':'/de-at/eventreferenzen/'};
     const partners={'/':'/partners/','/hu/':'/hu/partnerek/','/de-at/':'/de-at/partner/'};
     const referenceLabels={'/':'References','/hu/':'Referenciák','/de-at/':'Referenzen'};
-    for(const [group,count] of [['services',3],['prices',2],['work',4],['journal',4],['about',3],['contact',4]]){
+    for(const [group,count] of [['services',3],['prices',2],['work',4],['journal',4],['about',4],['contact',4]]){
       const chapter=overlay.locator('[data-menu-group="'+group+'"]');
       await chapter.locator('summary').press('Enter');
       const described=await chapter.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{

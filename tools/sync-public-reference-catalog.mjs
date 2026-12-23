@@ -15,8 +15,6 @@ const base='https://www.banhalmiphotography.com';
 const paths=['/event-references/','/de-at/eventreferenzen/','/hu/rendezvenyreferenciak/'];
 const languages=['en','de-AT','hu-HU'];
 const referenceServicePaths=[["/portrait/","/lifestyle/","/event-photography/"],["/de-at/portrait/","/de-at/brand/","/de-at/eventfotografie/"],["/hu/portre/","/hu/brand/","/hu/rendezvenyfotozas/"]];
-const referenceServiceLabels=[["Portrait photography","Brand photography","Event photography"],["Porträtfotografie","Brandfotografie","Eventfotografie"],["Portréfotózás","Brandfotózás","Rendezvényfotózás"]];
-const referenceServiceHeading=["Photography services","Fotografieleistungen","Fotózási szolgáltatások"];
 const uri=base+'/public-reference-catalog.json';
 const publicRelationships=buildPublicRelationships(read('data/reference-public-relationship-evidence.json'),base,paths,languages,read('data/reference-public-commissioning-approvals.json'));
 const types={
@@ -874,9 +872,9 @@ const citationKeys=html=>new Set([...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].
 const externalMedia=(u,t)=>'<a href="'+escape(u)+'" target="_blank" rel="noopener noreferrer">'+escape(t)+'</a>';
 const mediaRefs=['Media appearances','Medienauftritte','Médiamegjelenések'];
 const archiveCopy=[
- {title:'All references',extra:'Archive links and photo collections',intro:'Photographic work, media coverage and documented Wikipedia uses in one timeline. Open a year to explore.'},
- {title:'Alle Referenzen',extra:'Archivlinks und Fotosammlungen',intro:'Fotografische Arbeiten, Medienberichte und belegte Wikipedia-Nutzungen in einer Chronik. Öffnen Sie das gewünschte Jahr.'},
- {title:'Összes referencia',extra:'Archív linkek és fotógyűjtemények',intro:'Fotós munkák, sajtómegjelenések és Wikipédia-felhasználások egyetlen időrendben. Nyisd meg a keresett évet.'}
+ {title:'All references',extra:'Archive links and photo collections',intro:'Press coverage, partner posts crediting our work, public uses of our photographs and our own Flickr galleries, in chronological order. Choose a year to explore.'},
+ {title:'Alle Referenzen',extra:'Archivlinks und Fotosammlungen',intro:'Medienberichte, Beiträge von Partnern mit Fotocredit, öffentliche Nutzungen unserer Bilder und unsere eigenen Flickr-Galerien in einer Chronik. Wählen Sie das gewünschte Jahr.'},
+ {title:'Összes referencia',extra:'Archív linkek és fotógyűjtemények',intro:'Sajtómegjelenések, partnereink bennünket megjelölő bejegyzései, képeink nyilvános felhasználásai és saját Flickr-galériáink egyetlen időrendben. Válaszd ki a keresett évet.'}
 ];
 const publicEventRows=featured.map(x=>({...x,source:ext.records.find(r=>r.id===x.evidence)}));
 function mediaModel(r,i,m){
@@ -1648,15 +1646,12 @@ for(const [i,path] of paths.entries()){
      '<ul class="reference-work-list">'+withRelationships.join('\n')+'</ul>'+projectYearLinks(heading,i)+'</details>';
  };
  const yearLabel=['Jump to year','Zum Jahr wechseln','Ugrás egy évhez'][i];
- const missingImages=['Where the matching image has not been verified, the original source is linked without a preview.','Wo das passende Bild nicht bestätigt ist, führt ein Link ohne Vorschaubild zur Originalquelle.','Ha a megjelenéshez tartozó kép nem igazolható, előnézet helyett az eredeti forrást linkeljük.'][i];
  const yearOptions=years.map(y=>'<option value="'+y+'"'+(y==='2026'?' selected':'')+'>'+y+'</option>').join('')+(undated.length||filmYears.has('undated')?'<option value="undated">'+escape(l.path)+'</option>':'');
  const yearPicker='<label class="reference-year-picker" hidden>'+escape(yearLabel)+' <select data-reference-year-select><option value="" disabled>'+escape(yearLabel)+'</option>'+yearOptions+'</select></label>';
- const serviceNav='<nav class="reference-service-navigation" aria-label="'+escape(referenceServiceHeading[i])+'"><ul>'+
-  referenceServicePaths[i].map((route,j)=>'<li><a href="'+route+'">'+escape(referenceServiceLabels[i][j])+'</a></li>').join('')+'</ul></nav>';
  const html=marker+'\n'+renderWikiPortraitIndex(i,escape)+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title" data-service-evidence="event-registry">\n'+
    '<div class="container wrap"><span id="reference-source-archive" data-reference-legacy tabindex="-1"></span><h2 id="public-reference-title">'+escape(f.title)+'</h2><p class="public-reference-intro">'+escape(f.intro)+'</p>'+
-   serviceNav+'<p class="reference-preview-note">'+escape(missingImages)+'</p><p><a href="'+relationshipRoute+'">'+escape(publicRelationships.document.name[languages[i]])+' (JSON)</a> · '+escape(publicRelationships.document.scope[languages[i]])+'</p>'+yearPicker+'\n'+years.map(year=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,filmYears.get(year)||[],year==='2026')).join('\n')+'\n'+(undated.length||filmYears.has('undated')?block(l.path,undated,'public-reference-undated',filmYears.get('undated')||[]):'')+
-   '\n<p class="event-reference-credit">'+escape(eventMeta[i].boundary)+'</p></div></section>\n'+schemaTag({...reference.graph,'@graph':[...reference.graph['@graph'],...yearNodes,...entryNodes]})+'\n'+wikiSchema+'\n<script src="/assets/js/reference-explorer.js?v=one-source-fold-20261221" defer></script>\n'+end;
+   yearPicker+'\n'+years.map(year=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,filmYears.get(year)||[],year==='2026')).join('\n')+'\n'+(undated.length||filmYears.has('undated')?block(l.path,undated,'public-reference-undated',filmYears.get('undated')||[]):'')+
+   '\n</div></section>\n'+schemaTag({...reference.graph,'@graph':[...reference.graph['@graph'],...yearNodes,...entryNodes]})+'\n'+wikiSchema+'\n<script src="/assets/js/reference-explorer.js?v=one-source-fold-20261221" defer></script>\n'+end;
  const topics=[
   ['Some moments catch our eye at a business event or during a portrait session; other work finds its audience on a gallery wall. Alongside the images we make for brands, this archive follows where our photographs went next: into the press, onto Wikipedia and into professional archives.',
    ['business event','portrait session','gallery wall']],

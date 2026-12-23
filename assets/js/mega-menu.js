@@ -84,6 +84,13 @@ function build(initialOpen){
     de:{title:'Preise',links:[['/de-at/anfrage/','Einmaliges Angebot'],['/de-at/fotografie-monatskontingent/','Monatliches Fotokontingent']]}
   }[l];
   var about={en:'About & resources',hu:'Rólunk és tudnivalók',de:'Über uns & Wissenswertes'};
+  var leadership={
+    en:[['/about/','Norbert Bánhalmi – founder','Photographer since 1999; visual strategy and professional photography.'],['/speier-viko/','Vikó Speier – studio lead','Budapest studio and creative production.']],
+    hu:[['/hu/eletmu/','Bánhalmi Norbert – alapító','Fotográfus 1999 óta; vizuális stratégia és professzionális fotográfia.'],['/hu/speier-viko/','Speier Vikó – stúdióvezető','Budapesti stúdió és kreatív produkciók.']],
+    de:[['/de-at/werk/','Norbert Bánhalmi – Gründer','Fotograf seit 1999; visuelle Strategie und professionelle Fotografie.'],['/de-at/speier-viko/','Vikó Speier – Studioleitung','Studio Budapest und kreative Produktionen.']]
+  }[l];
+  var contactTitle={en:'Contact & leadership',hu:'Kapcsolat és vezetőség',de:'Kontakt & Leitung'}[l];
+  var contactHint={en:'Contact form and direct leadership contacts.',hu:'Kapcsolatfelvételi űrlap és közvetlen vezetői elérhetőségek.',de:'Kontaktformular und direkter Kontakt zur Leitung.'}[l];
   // Keep the category available to editorial surfaces, not in commercial navigation.
   var journalEntries=t.journal.map(function(entry,i){return [entry,compact.journal[i]];})
     .filter(function(pair){return !/\/(?:fine-art-nude-photography|aktfotozas-muveszi-szemmel|kuenstlerische-aktfotografie)\/?$/.test(pair[0][0]);});
@@ -93,16 +100,16 @@ function build(initialOpen){
     menuGroup(t.workTitle,'work',[t.primary[3],t.primary[2],t.primary[0],t.primary[1]],
       [compact.work[3],compact.work[2],compact.work[0],compact.work[1]]),
     menuGroup(t.journalTitle,'journal',journalEntries.map(function(pair){return pair[0];}),journalEntries.map(function(pair){return pair[1];})),
-    menuGroup(about[l],'about',[t.support[0],t.support[1],t.support[3]],
-      [compact.support[0],compact.support[1],compact.support[3]])
+    menuGroup(about[l],'about',[leadership[0],leadership[1],t.support[1],t.support[3]],
+      [leadership[0][2],leadership[1][2],compact.support[1],compact.support[3]])
   ];
-  var contact=menuGroup(t.support[2][1],'contact',[t.support[2]],[t.support[2][2]]);
+  var contact=menuGroup(contactTitle,'contact',[t.support[2]],[contactHint]);
   groups.push(contact);
   var contactList=contact.querySelector('.bn-mega-submenu');
   function syncContact(){
     if(!window.BANHALMI_CONTACT_ACTIONS)return;
     contactList.replaceChildren(...window.BANHALMI_CONTACT_ACTIONS.map(function(entry){
-      var item=submenuItem(entry,entry[2]);
+      var item=submenuItem(entry,entry[3]==='form'?contactHint:entry[2]);
       var action=item.querySelector('a');
       action.dataset.menuContactRole=entry[3];
       if(entry[3]==='booking'||entry[3]==='whatsapp'){

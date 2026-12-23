@@ -246,7 +246,7 @@ for(const [home] of editions) for(const [viewport,roomy] of [
       expect(Math.abs(read.secondRow[0]-read.secondRow[1]),JSON.stringify(read)).toBeLessThanOrEqual(26);
       expect(read.navigationWidth).toBeGreaterThan(viewport.width>=1920?1400:viewport.width*.94);
     }
-    for(const [name,count] of [['services',3],['prices',2],['work',4],['journal',4],['about',3],['contact',4]]){
+    for(const [name,count] of [['services',3],['prices',2],['work',4],['journal',4],['about',4],['contact',4]]){
       const group=menu.locator('[data-menu-group="'+name+'"]');
       const summary=group.locator('summary');
       await summary.click();

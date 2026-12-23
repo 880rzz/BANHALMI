@@ -158,3 +158,31 @@ for (const route of navigationRoutes) {
     await expect(button).toBeFocused();
   });
 }
+
+for(const [home,founder,leader,contactLabel] of [
+ ['/','/about/','/speier-viko/','Contact & leadership'],
+ ['/hu/','/hu/eletmu/','/hu/speier-viko/','Kapcsolat és vezetőség'],
+ ['/de-at/','/de-at/werk/','/de-at/speier-viko/','Kontakt & Leitung']
+])for(const viewport of [{width:320,height:780},{width:390,height:844},{width:844,height:390},{width:1024,height:650},{width:1440,height:900},{width:1920,height:1080}]){
+ test(home+' '+viewport.width+': leadership navigation',async({page})=>{
+  await page.setViewportSize(viewport);await page.emulateMedia({reducedMotion:'reduce'});await page.goto(home,{waitUntil:'domcontentloaded'});
+  const trigger=page.locator('.site-header .menu-btn'),menu=page.locator('#bn-mega-menu');
+  await expect(trigger).toHaveAttribute('aria-controls','bn-mega-menu');await trigger.press('Enter');
+  const about=menu.locator('[data-menu-group="about"]'),contact=menu.locator('[data-menu-group="contact"]');
+  await expect(contact.locator('summary')).toHaveText(contactLabel);
+  await expect(menu.locator('.bn-mega-group')).toHaveCount(6);
+  await about.locator('summary').press('Enter');
+  const links=about.locator('a.bn-mega-link');await expect(links).toHaveCount(4);
+  await expect(links.nth(0)).toHaveAttribute('href',founder);await expect(links.nth(1)).toHaveAttribute('href',leader);
+  await page.keyboard.press('Tab');await expect(links.nth(0)).toBeFocused();
+  await page.keyboard.press('Tab');await expect(links.nth(1)).toBeFocused();
+  const dimensions=await menu.evaluate(el=>({horizontal:el.scrollWidth-el.clientWidth,vertical:el.scrollHeight-el.clientHeight}));
+  expect(dimensions.horizontal).toBeLessThanOrEqual(1);if(viewport.width>=960)expect(dimensions.vertical).toBeLessThanOrEqual(1);
+  await page.keyboard.press('Escape');await expect(trigger).toBeFocused();await expect(menu).toBeHidden();
+  for(const path of [founder,leader]){
+   const response=await page.goto(path,{waitUntil:'domcontentloaded'});expect(response?.status()).toBe(200);
+   await trigger.press('Enter');await about.locator('summary').press('Enter');
+   await expect(about.locator('a[aria-current="page"]')).toHaveAttribute('href',path);await page.keyboard.press('Escape');
+  }
+ });
+}
