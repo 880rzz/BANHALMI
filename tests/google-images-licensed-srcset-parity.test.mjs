@@ -22,8 +22,8 @@ for(const rel of routes){
 }
 console.log(`Professional ${routes.length}/${routes.length} active service pages: licensed canonical image fallback / responsive srcset source parity PASS`);
 
-// The selected panel still supplies the home card and social preview, not
-// a duplicated Event hero. The event reel uses its actual local thumbnail.
+// The owner-supplied square homepage image stays separate from the existing
+// Event social preview and native local reel thumbnail.
 for (const [home,page] of [
  ['index.html','event-photography/index.html'],
  ['hu/index.html','hu/rendezvenyfotozas/index.html'],
@@ -35,7 +35,9 @@ for (const [home,page] of [
  const race='/assets/img/events/hero/events-hero';
  const hero=pageHtml.match(/<section\b[^>]*data-event-hero[^>]*>[\s\S]*?<\/section>/)?.[0]||'';
  const gallery=pageHtml.match(/<button[^>]+data-lightbox-src="\/assets\/img\/events\/hero\/events-hero\.webp"[^>]*>[\s\S]*?<\/button>/g)||[];
- assert.ok(homeHtml.includes(panel+'-480w.webp'),home+': selected image used for the card');
+ const newCard='/assets/img/events/homepage/event-homepage-square-960.webp';
+ const homeCard=homeHtml.match(/<img[^>]*event-homepage-square-960\.webp[^>]*>/)?.[0]||'';
+ assert.ok(homeCard.includes('src="'+newCard+'"')&&homeCard.includes('width="960" height="960"')&&homeCard.includes('event-homepage-square-480.webp 480w'),home+': approved square homepage photo and responsive fallback');
  const poster='/assets/img/video/banhalmi-event-showreel-poster.webp';
  const mp4='/assets/video/banhalmi-event-showreel.mp4';
  const video=hero.match(/<video\b[^>]*data-event-native-player[^>]*>/)?.[0]||'';
