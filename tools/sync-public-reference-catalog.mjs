@@ -747,7 +747,13 @@ function renderPortraitSources(i){
   if(!raw||raw.includes('banhalmi.art/')||raw.includes('wikimedia.org/'))continue;
   if(raw.includes('x.com/magyarpeterMP/'))put(own,raw,strings.ownX);
   else if(raw.includes('x.com/'))put(other,raw,item.headline||['Public X post','Öffentlicher X-Beitrag','Nyilvános X-poszt'][i]);
-  else put(press,raw,item.headline||item.name,raw.includes('kontrast.at/')?strings.montage:'',item.datePublished||'');
+  else {
+   const archivedArticle=item['@type']==='Article'&&typeof item['@id']==='string'&&
+    raw.match(/^https:\/\/web\.archive\.org\/web\/\d{14}\/(https:\/\/.+)$/)?.[1]===item['@id'];
+   const title=item.headline||item.name;
+   put(press,raw,archivedArticle&&title?title+[' (archived copy)',' (archivierte Fassung)',' (archivált változat)'][i]:title,
+    raw.includes('kontrast.at/')?strings.montage:'',item.datePublished||'');
+  }
  }
  for(const [url,name] of [
   ['https://smartmigrate.eu/sources','SmartMigrate · Picture 38'],
