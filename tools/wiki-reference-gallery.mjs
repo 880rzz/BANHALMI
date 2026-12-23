@@ -40,13 +40,20 @@ const labels=[
 ];
 const sa='https://creativecommons.org/licenses/by-sa/4.0/';
 const by='https://creativecommons.org/licenses/by/4.0/';
+const isDate=value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'')&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
+const captureOn=['Cropped screenshot, captured','Ausschnitt eines Screenshots vom','Képernyőkivágás ·'];
+const originalLabel=['Original portrait file','Originaldatei des Porträts','Eredeti portréfájl'];
 const wiki=/^https:\/\/[a-z-]+\.wikipedia\.org\/(?:wiki\/|w\/index\.php\?)/;
 const commons=/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/;
 const ids=new Set();
 for(const entry of records){
  if(ids.has(entry.id)||!commons.test(entry.source)||!/^\d{4}-\d{2}-\d{2}$/.test(entry.uploadDate)||![by,sa].includes(entry.photoLicense)||!entry.captures.length)throw Error('Invalid Wikimedia provenance: '+entry.id);
+ if(entry.photoDate&&(!isDate(entry.photoDate)||entry.photoDate>entry.uploadDate))throw Error('Invalid original photograph date: '+entry.id);
+ const original=entry.original;
+ if(original&&(!/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[a-f0-9]\/[a-f0-9]{2}\/[^/?#]+$/.test(original.url)||!Number.isInteger(original.width)||original.width<1||!Number.isInteger(original.height)||original.height<1||!(/^[a-f0-9]{40}$/).test(original.sha1)))throw Error('Invalid original photograph file: '+entry.id);
+ if(original?.location&&(!Array.isArray(original.location.name)||original.location.name.length!==3||!original.location.name.every(name=>typeof name==='string'&&name.trim())||!(/^[A-Z]{2}$/).test(original.location.country)))throw Error('Invalid original photograph location: '+entry.id);
  ids.add(entry.id);
- for(const x of entry.captures) if(!wiki.test(x.url)||!/^\/assets\/img\/references\/media\/wiki-[a-zA-Z0-9_-]+\.webp$/.test(x.path)||(x.revision&&(!wiki.test(x.revision)||new URL(x.revision).hostname!==new URL(x.url).hostname||!/^\d+$/.test(new URL(x.revision).searchParams.get('oldid')||'')))||!fs.existsSync(x.path.slice(1))||!Number.isInteger(x.width)||!Number.isInteger(x.height)||x.label.length!==3)throw Error('Invalid Wikimedia image: '+entry.id);
+ for(const x of entry.captures) if(!wiki.test(x.url)||!/^\/assets\/img\/references\/media\/wiki-[a-zA-Z0-9_-]+\.webp$/.test(x.path)||(x.capturedOn&&(!isDate(x.capturedOn)||x.capturedOn<entry.uploadDate))||(x.revision&&(!wiki.test(x.revision)||new URL(x.revision).hostname!==new URL(x.url).hostname||!/^\d+$/.test(new URL(x.revision).searchParams.get('oldid')||'')))||!fs.existsSync(x.path.slice(1))||!Number.isInteger(x.width)||!Number.isInteger(x.height)||x.label.length!==3)throw Error('Invalid Wikimedia image: '+entry.id);
  for(const group of entry.sourceIndex) if(!commons.test(group.url)||group.links.some(([name,url])=>!name||!wiki.test(url)))throw Error('Invalid Commons index: '+entry.id);
 }
 export const wikiPortraitTitle=['Wikipedia portraits','Wikipedia-Porträts','Portrék a Wikipédián'];
@@ -75,8 +82,8 @@ export function renderWikiEntry(r,i,escape,dateText,{extra=null,captureDate='',s
  const photoLicense=r.photoLicense===by?'CC BY 4.0':'CC BY-SA 4.0';
  const shown=r.id==='magyar'?[portraitPreview(r)]:r.captures;
  const photoCredits='<small>'+escape(L.photo)+': '+escape(r.credits)+' · '+external(r.photoLicense,photoLicense,' license')+'</small>';
- const screenshotCredit=escape(L.image)+' · '+escape(L.article)+' ('+external(sa,'CC BY-SA 4.0',' license')+').';
- const captures=shown.map(c=>'<figure class="event-reference-story-figure wiki-reference-capture"><img src="'+escape(c.path)+'" width="'+c.width+'" height="'+c.height+'" alt="'+escape(r.name[i]+' · '+c.label[i])+'" loading="lazy" decoding="async"><figcaption>'+photoCredits+'<br>'+screenshotCredit+'</figcaption></figure>');
+ const screenshotCredit=c=>escape(c.capturedOn?captureOn[i]+' '+new Intl.DateTimeFormat(['en-GB','de-AT','hu-HU'][i],{dateStyle:'long',timeZone:'UTC'}).format(new Date(c.capturedOn+'T12:00:00Z')):L.image)+' · '+escape(L.article)+' ('+external(sa,'CC BY-SA 4.0',' license')+').';
+ const captures=shown.map(c=>'<figure class="event-reference-story-figure wiki-reference-capture"><img src="'+escape(c.path)+'" width="'+c.width+'" height="'+c.height+'" alt="'+escape(r.name[i]+' · '+c.label[i])+'" loading="lazy" decoding="async"><figcaption>'+photoCredits+'<br>'+screenshotCredit(c)+'</figcaption></figure>');
  const publicationLinks=shown.flatMap(c=>[external(c.url,c.label[i]),...(c.revision?[external(c.revision,['Permanent version','Dauerhafte Version','Rögzített lapváltozat'][i])]:[])]);
  const sourcesIndex=r.sourceIndex.some(x=>x.links.length>1)?'<details class="reference-publication-links"><summary>'+escape(L.index)+'</summary><small>'+escape(L.listed)+'</small>'+r.sourceIndex.map(g=>'<p>'+escape(g.title)+'</p><p class="event-reference-sources">'+external(g.url,'Wikimedia Commons')+'</p><p class="event-reference-sources">'+g.links.map(([n,u])=>external(u,n+' · '+new URL(u).hostname.split('.')[0])).join(' <span aria-hidden="true">·</span> ')+'</p>').join('')+'</details>':'';
  const upload=['Photo uploaded to Wikimedia Commons','Foto auf Wikimedia Commons hochgeladen','Fotó feltöltése a Wikimedia Commonsra'][i];
@@ -85,7 +92,7 @@ export function renderWikiEntry(r,i,escape,dateText,{extra=null,captureDate='',s
  return renderReferenceCard({variant:'wiki',classes:'reference-media-project wiki-timeline-entry',attributes:'id="wikipedia-'+r.id+'"',
   media:[extra?.media||'',captures],subordinate,onNarrative,publication:referencePublicationLine('Wikipedia',shown[0]?.url,i),title:extra?.title||escape(r.name[i]+' · '+wikiTitle[i]),titleId:extra?.titleId,
   meta:[captureDate,time],summary:[extra?.summary||'<p class="event-reference-story">'+escape(shown[0].label[i])+'</p>',biographyPanel(r,i,escape)],label:referenceSourceLabel[i],
-  personScope:r.id==='magyar'?['March portrait and exact reuse']:[],primary:[...publicationLinks,...albumLinks,external(r.source,'Wikimedia Commons'),external(r.source+'#filehistory',source)],
+  personScope:r.id==='magyar'?['March portrait and exact reuse']:[],primary:[...publicationLinks,...albumLinks,external(r.source,'Wikimedia Commons'),...(r.original?[external(r.original.url,originalLabel[i])]:[]),external(r.source+'#filehistory',source)],
   sources:[extra?.sources||'',sourcesIndex,biographySources(r,i,escape)]});
 }
 export function wikiPublicationLinks(record,i){
@@ -103,8 +110,8 @@ export function wikiGallerySchema(base,path,i){
   const credit=[r.credits,labels[i].article].join(' · ');
   return {...about,url:page+'#wikipedia-'+r.id,subjectOf:article,
    image:{'@type':'ImageObject',name:r.name[i]+' · '+c.label[i],contentUrl:base+c.path,width:c.width,height:c.height,
-    creditText:credit,license:sa,copyrightHolder:[photographer,textContributors],isBasedOn:[c.url,...(c.revision?[c.revision]:[]),r.source],
-    about:{'@type':'ImageObject',url:r.source,license:r.photoLicense,creator:photographer,copyrightHolder:photographer,...(r.id==='azahriah'?{dateCreated:'2026-04-10'}:{})}}};
+    creditText:credit,license:sa,...(c.capturedOn?{dateCreated:c.capturedOn}:{}),copyrightHolder:[photographer,textContributors],isBasedOn:[c.url,...(c.revision?[c.revision]:[]),r.source],
+    about:{'@type':'ImageObject',url:r.source,license:r.photoLicense,creator:photographer,copyrightHolder:photographer,...(r.original?{contentUrl:r.original.url,width:r.original.width,height:r.original.height,...(r.original.location?{locationCreated:{'@type':'Place',name:r.original.location.name[i],address:{'@type':'PostalAddress',addressCountry:r.original.location.country}}}:{})}:{}),...(r.photoDate||r.id==='azahriah'?{dateCreated:r.photoDate||'2026-04-10'}:{})}}};
  });
  return {'@context':'https://schema.org','@type':'ItemList','@id':referenceId,url:referenceId,name:wikiPortraitTitle[i],
   description:labels[i].intro,numberOfItems:visible.length,

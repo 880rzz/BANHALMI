@@ -1440,7 +1440,7 @@ for(const [i,path] of paths.entries()){
    const timeline=[
     ...rs.filter(r=>!projectSources.has(identity(r.url))).map(r=>({date:r.date||'',html:archiveRow(r,i,illustrated)})),
     ...films.filter(r=>!projectFilms.has(r.video.id)).map(r=>({date:r.date||'',html:renderHistoricalFilm(r,i,escape)})),
-    ...wikis.filter(r=>!projectWiki.has(r.id)).map(r=>({date:r.primaryDate||r.uploadDate,html:timelineWiki(r,i,r.id==='azahriah'?'2026-04-10':undefined)})),
+    ...wikis.filter(r=>!projectWiki.has(r.id)).map(r=>({date:r.primaryDate||r.uploadDate,html:timelineWiki(r,i,r.photoDate||(r.id==='azahriah'?'2026-04-10':undefined))})),
     ...curatedProjectGroups.filter(p=>p.sortDate.slice(0,4)===heading).map(p=>({date:p.sortDate,html:renderProject(p,i,illustrated)}))
    ].sort((a,b)=>b.date.localeCompare(a.date));
    const display=timeline.map(r=>uniqueReferenceLinks(r.html,canonical,normalize));

@@ -7,13 +7,13 @@ const records=JSON.parse(readFileSync('data/wiki-portrait-uses.json','utf8'));
 const individual=JSON.parse(readFileSync('data/reference-individual-portrait-profiles.json','utf8'));
 const pages=['event-references/index.html','de-at/eventreferenzen/index.html','hu/rendezvenyreferenciak/index.html'];
 const escaped=url=>url.replaceAll('&','&amp;');
-for(const [i,page] of pages.entries())test(page+' shows six verified portrait profiles without relabelling credit',()=>{
+for(const [i,page] of pages.entries())test(page+' shows seven verified portrait profiles without relabelling credit',()=>{
  const html=readFileSync(page,'utf8');
  const start=html.indexOf('id="wikipedia-uses"'),end=html.indexOf('</section>',start);
  assert.ok(start>=0&&end>start);
  const index=html.slice(start,end);
  const titles=[...index.matchAll(/<h3\b[^>]*>(.*?)<\/h3>/g)];
- assert.equal(titles.length,6);
+ assert.equal(titles.length,7);
  assert.equal((index.match(/href="#reference-menu"/g)||[]).length,2);
  for(const person of data){
   assert.match(person.id,/^[a-z-]+$/);

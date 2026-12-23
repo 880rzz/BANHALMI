@@ -257,5 +257,54 @@
         ]
       }
     ]
+  },
+  {
+    "id": "seidler",
+    "bio": [
+      "Andrea Seidler taught and researched Hungarian literature and Finno-Ugric studies at the University of Vienna. Her research includes multilingualism and the history of the press in Hungary. In December 2026 she was elected chair of Austria’s Hungarian Ethnic Group Advisory Council. Bánhalmi’s portrait was taken in Vienna after the election.",
+      "Andrea Seidler lehrte und forschte an der Universität Wien zu ungarischer Literatur und Finnougristik. Zu ihren Forschungsthemen zählen Mehrsprachigkeit und die Pressegeschichte Ungarns. Im Dezember 2026 wurde sie zur Vorsitzenden des ungarischen Volksgruppenbeirats in Österreich gewählt. Das Porträt entstand nach der Wahl in Wien.",
+      "Seidler Andrea a Bécsi Egyetemen magyar irodalommal és finnugrisztikával foglalkozott. Kutatásai közé tartozik a többnyelvűség és a magyarországi sajtó története. 2026 decemberében az ausztriai Magyar Népcsoporttanács elnökévé választották. A portré megválasztása után Bécsben készült."
+    ],
+    "interviews": [
+      {
+        "url": "https://rolunk.at/nepcsoportunk/a-magyarsag-mint-tudomany-interju-seidler-andreaval/",
+        "labels": [
+          "Rólunk.at · interview in Hungarian on Hungarian studies",
+          "Rólunk.at · Interview auf Ungarisch über Hungarologie",
+          "Rólunk.at · A magyarság mint tudomány – interjú"
+        ]
+      }
+    ],
+    "localeInterview": [
+      0,
+      0,
+      0
+    ],
+    "sources": [
+      {
+        "url": "https://geschichte.univie.ac.at/en/persons/andrea-seidler",
+        "labels": [
+          "University of Vienna · institutional biography",
+          "Universität Wien · institutionelle Biografie",
+          "Bécsi Egyetem · intézményi életrajz"
+        ]
+      },
+      {
+        "url": "https://volksgruppen.orf.at/magyarok/stories/3369377/",
+        "labels": [
+          "ORF Magyarok · Hungarian studies award and research",
+          "ORF Magyarok · Hungarologie-Preis und Forschung",
+          "ORF Magyarok · magyarságtudományi díj és kutatás"
+        ]
+      },
+      {
+        "url": "https://volksgruppen.orf.at/magyarok/stories/3384326/",
+        "labels": [
+          "ORF Magyarok · election as chair of the Hungarian Ethnic Group Advisory Council",
+          "ORF Magyarok · Wahl zur Vorsitzenden des ungarischen Volksgruppenbeirats",
+          "ORF Magyarok · a Magyar Népcsoporttanács elnökének megválasztása"
+        ]
+      }
+    ]
   }
 ]
