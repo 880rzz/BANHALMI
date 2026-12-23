@@ -30,9 +30,9 @@ try{
   const generated=run(['--write'],fresh);
   assert.equal(generated.status,0,generated.stderr);
   const expected={
-    'partners/index.html':{h1:'Clients, collaborations and professional memberships',locale:'en_US'},
-    'de-at/partner/index.html':{h1:'Kunden, Kooperationen und professionelle Mitgliedschaften',locale:'de_AT'},
-    'hu/partnerek/index.html':{h1:'Partnerek, megbízók és szakmai tagságok',locale:'hu_HU'}
+    'partners/index.html':{h1:'Partners from more than 20 years of work',locale:'en_US'},
+    'de-at/partner/index.html':{h1:'Partner aus mehr als 20 Jahren Arbeit',locale:'de_AT'},
+    'hu/partnerek/index.html':{h1:'Több mint 20 év partnerei',locale:'hu_HU'}
   };
   for(const rel of targets){
     const html=fs.readFileSync(path.join(fresh,rel),'utf8');

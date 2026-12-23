@@ -2756,13 +2756,17 @@ input,select,textarea,button{font-size:max(16px,1rem);}
 .partner-card{display:flex;min-width:0;min-height:190px;margin:0;padding:1.2rem;flex-direction:column;align-items:center;justify-content:center;gap:max(1rem,var(--bn-media-info-gap));border:1px solid #d5dfeb;background:#f4f6fb;color:#1f433f;text-align:center;text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .partner-card:hover,.partner-card:focus-visible{transform:translateY(-3px);border-color:#8a681f;color:#1f433f;box-shadow:0 14px 34px rgba(0,0,0,.08)}
 .partner-logo{display:flex;width:100%;height:112px;align-items:center;justify-content:center}
-.partner-logo img{display:block;max-width:82%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:grayscale(1) brightness(1.35);opacity:.88}
-.partner-logo img[src$="/red-bull.png"],
-.partner-logo img[src$="/ferrari.png"],
-.partner-logo img[src$="/gumball-3000.png"],
-.partner-logo img[src$="/oreo.png"],
-.partner-logo img[src$="/hell-energy.png"],
-.partner-logo img[src$="/the-voice.png"]{filter:none;opacity:1}
+.partner-logo img{display:block;max-width:82%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:grayscale(1) brightness(1.7);mix-blend-mode:screen;opacity:1}
+/* Keep the internal lettering and outlines of multi-tone archive marks legible. */
+.partner-logo img:is([src$="/red-bull.png"],[src$="/ferrari.png"],
+  [src$="/gumball-3000.png"],[src$="/oreo.png"],
+  [src$="/hell-energy.png"],[src$="/the-voice.png"]){filter:grayscale(1) brightness(1.12)}
+/* Two opaque archival source assets need a white-mark alpha projection; the
+   actual source artwork stays unchanged. */
+.partner-logo img[src$="/bomba-energy.png"]{filter:url("/assets/img/brand/partner-white-marks.svg#light-wordmark");mix-blend-mode:normal}
+.partner-logo img[src$="/starbucks-official-wordmark.png"]{filter:url("/assets/img/brand/partner-white-marks.svg#dark-wordmark");mix-blend-mode:normal;clip-path:inset(0 3% 0 0)}
+.partner-logo img[src$="/hososz.png"]{max-width:70%;filter:grayscale(1) brightness(1.05);}
+.partner-logo img[src$="/meex.png"]{width:82%;height:auto;aspect-ratio:456/81;object-fit:cover;object-position:top;filter:url("/assets/img/brand/partner-white-marks.svg#inverse-alpha");mix-blend-mode:normal;}
 .partner-name{font-size:.78rem;font-weight:650;line-height:1.35;letter-spacing:.04em;text-transform:uppercase}
 
 html body main article.partner-card{align-items:flex-start;text-align:left;justify-content:flex-start;}
@@ -2771,7 +2775,8 @@ html body main article.partner-card a{color:#31726a;text-decoration:none;}
 html body main article.partner-card a:is(:hover,:focus-visible){color:#1f433f;}
 html body main article.partner-card .partner-reference-links{display:grid;justify-items:start;gap:.32rem;margin:0;padding:0;text-align:start;}
 html body main article.partner-card .partner-reference-links a{margin:0;padding:0;text-align:start;}
-html body main article.partner-card .partner-logo{align-self:center;}
+html body main article.partner-card .partner-logo{align-self:center;background:#1f433f;isolation:isolate;}
+html body main article.partner-card .partner-logo.partner-mark-archive{background:transparent;}
 .partner-memberships{padding:clamp(4rem,8vw,7rem) 0;background:#f4f3ef}
 .partner-grid-memberships{grid-template-columns:repeat(5,minmax(0,1fr))}
 .partner-cta{margin-block:2.5rem 0;text-align:start}
@@ -7270,6 +7275,22 @@ html body.monthly-photography main :is(.ro-card-main,.plan-details),
 html body main :is(.partner-card,.person-profile-network-card):not([data-surface="dark"]){
   --bn-local-paper:var(--bn-paper-warm);
   --bn-local-glow:var(--bn-card-glow-warm);
+}
+/* Logo-only partner cards use the approved petrol field; text-heavy evidence
+   cards retain the light reading surface and their own petrol logo inset. */
+html body main .partner-grid > :is(figure,a).partner-card{
+  --bn-local-paper:#1f433f;--bn-local-glow:none;--bn-local-border:#305951;
+  color:#fff;isolation:isolate;
+}
+html body main .partner-grid > :is(figure,a).partner-card .partner-name{color:#fff;}
+html body main .partner-grid > a.partner-card.partner-text-only{justify-content:center;text-align:center;}
+html body main .partner-grid .partner-text-only .partner-name{font-size:clamp(.85rem,1.3vw,1.1rem);text-transform:none;letter-spacing:0;}
+.partner-reference-index{margin-block:clamp(1.2rem,2vw,2rem);}
+.partner-reference-index details{margin-block:.65rem;}
+.partner-reference-index .partner-source-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.5rem 1rem;margin-block:1rem;}
+.partner-reference-index .partner-source-links a{min-height:44px;display:inline-flex;align-items:center;}
+html body main .partner-grid > a.partner-card:is(:hover,:focus-visible){
+  border-color:#e5cc91;color:#fff;
 }
 html body.monthly-photography main .ro-notes,
 html body main :is(.archive-cards > .archive-card,.contact-urgent-block,.trust-card):not([data-surface="dark"]){

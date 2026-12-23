@@ -54,24 +54,60 @@ function card(r,t,locale){
   }[r.id]||'':'';
   return `<article id="${esc(r.id)}" class="partner-card"><h3 class="partner-name">${esc(r.name)}</h3>${logo}${date?`<small>${esc(date)}</small>`:""}<p>${esc(r.description[locale])}${viennaEventContext}</p><small class="partner-reference-links">${refs.join('')}</small></article>`;
 }
-export function connectRedBull(html){
- const pattern=/<figure class="partner-card">(<span class="partner-logo"><img[^>]*src="\/assets\/img\/partners\/red-bull[.]png"[^>]*\/>[\s\S]*?<\/span>)<figcaption class="partner-name">Red Bull<\/figcaption><\/figure>/g;
- return html.replace(pattern,(_,logo)=>`<a class="partner-card" href="#hipstudio-snowattack">${logo}<span class="partner-name">Red Bull</span></a>`);
+const referenceRoutes={en:'/event-references/',de:'/de-at/eventreferenzen/',hu:'/hu/rendezvenyreferenciak/'};
+const wallCopy={
+ en:{h1:'Partners from more than 20 years of work',lead:'A selection of past commissions and collaborations. The detailed projects are documented in the references.',heading:'Selected partners',copy:'The logos and names document past professional relationships, not current endorsements.',alt:'logo — documented historical collaboration',cta:'View references',index:'Project reference links',history:'Norbert Bánhalmi founded HIPStudio in 2006. Earlier HIPStudio projects belong to that period.'},
+ de:{h1:'Partner aus mehr als 20 Jahren Arbeit',lead:'Eine Auswahl früherer Aufträge und Kooperationen. Die Projekte sind in den Referenzen dokumentiert.',heading:'Ausgewählte Partner',copy:'Die Logos und Namen dokumentieren frühere berufliche Beziehungen, keine aktuellen Empfehlungen.',alt:'Logo — dokumentierte frühere Kooperation',cta:'Referenzen ansehen',index:'Links zu den Projektreferenzen',history:'Norbert Bánhalmi gründete HIPStudio 2006. Frühere HIPStudio-Projekte gehören in diese Zeit.'},
+ hu:{h1:'Több mint 20 év partnerei',lead:'Válogatás korábbi megbízásokból és együttműködésekből. A részletes projektek a referenciákban találhatók.',heading:'Válogatott partnerek',copy:'A logók és nevek korábbi szakmai kapcsolatokat dokumentálnak, nem jelenlegi ajánlásokat.',alt:'logó — dokumentált korábbi együttműködés',cta:'Referenciák megtekintése',index:'Projektek referencialinkjei',history:'A HIPStudiót Bánhalmi Norbert 2006-ban alapította. A korabeli munkák ehhez az időszakhoz kötődnek.'}
+};
+export function renderClientLogos(locale){
+ const t=wallCopy[locale];assert(t);
+ return partners.filter(x=>x.category==='selected client or collaboration').map(item=>{
+  const id=item.subjectOf?.url?.split('#')[1];
+  if(id)assert.match(id,/^[a-zA-Z0-9-]+$/);
+  let img='';
+  if(item.logo){
+   const f=new URL(item.logo).pathname.split('/').at(-1);assert.match(f,/^[a-z0-9-]+[.]png$/);
+   const {w,h}=dimensions(f);
+   img='<span class="partner-logo"><img alt="'+esc(item.name+' '+t.alt)+'" decoding="async" height="'+h+'" loading="lazy" src="/assets/img/partners/'+esc(f)+'" width="'+w+'"/></span>';
+  }
+  const caption=esc(item.name);
+  if(id)return '<a class="partner-card'+(img?'':' partner-text-only')+'" href="'+referenceRoutes[locale]+'#'+esc(id)+'">'+img+'<span class="partner-name">'+caption+'</span></a>';
+  assert(img,item.name+' text-only partner needs an exact reference');
+  return '<figure class="partner-card">'+img+'<figcaption class="partner-name">'+caption+'</figcaption></figure>';
+ }).join('');
 }
 export function renderPublicReferences(locale){
-  const t=config[locale];assert(t);
-  const listFor=rows=>rows.map((r,i)=>{
-    const media=[
-      ...(r.galleryByLocale?[{'@type':'CreativeWork',url:r.galleryByLocale[locale]}]:[]),
-      ...(r.playlist?[{'@type':'CreativeWork',url:r.playlist}]:[]),
-      ...(r.extraReferences||[]).filter(x=>x.kind==='exhibitionFilm').map(x=>({'@type':'CreativeWork',url:x.url})),
-    ];
-    return {'@type':'ListItem',position:i+1,item:{'@type':'CreativeWork','@id':root+t.partner+'#'+r.id,name:r.name,description:r.description[locale],citation:r.source,...(r.role?{keywords:r.role}:{}),inLanguage:{en:'en',de:'de-AT',hu:'hu-HU'}[locale],...(r.city?{spatialCoverage:{'@type':'Place',name:t.city[r.city],address:{'@type':'PostalAddress',addressCountry:r.country}}}:{}),...(r.service?{about:{'@id':root+'/event-photography/#service'}}:{}),...(media.length?{subjectOf:media}:{})}};
-  });
-  const graph={'@context':'https://schema.org','@type':'ItemList','@id':root+t.partner+'#public-project-references',name:t.title,description:t.intro,itemListElement:listFor(records),numberOfItems:records.length};
-  const old=historyCopy[locale];
-  const historyList={...graph,'@id':root+t.partner+'#historical-studio-projects',name:old.title,description:old.intro,itemListElement:listFor(history),numberOfItems:history.length};
-  return `${start}\n<section class="section-band" aria-labelledby="public-project-references"><div class="wrap"><div class="section-head partner-intro"><h2 id="public-project-references">${esc(t.title)}</h2><p>${esc(t.intro)}</p></div><div class="partner-grid">${records.map(r=>card(r,t,locale)).join('')}</div><p class="partner-cta">${link(t.event,t.related,false)}</p></div><script type="application/ld+json">${JSON.stringify(graph).replaceAll('<','\\u003c')}</script></section>\n<section class="section-band" aria-labelledby="historical-studio-projects"><div class="wrap"><div class="section-head partner-intro"><h2 id="historical-studio-projects">${esc(old.title)}</h2><p>${esc(old.intro)}</p></div><div class="partner-grid">${history.map(r=>card(r,t,locale)).join('')}</div></div><script type="application/ld+json">${JSON.stringify(historyList).replaceAll('<','\\u003c')}</script></section>\n${end}`;
+ const t=wallCopy[locale];assert(t);
+ const all=[...records,...history];
+ return start+'\n<div class="wrap partner-reference-index" id="public-project-references"><p class="partner-cta"><a class="btn btn-primary" href="'+referenceRoutes[locale]+'">'+esc(t.cta)+'</a></p><details id="historical-studio-projects"><summary>'+esc(t.index)+'</summary><p>'+esc(t.history)+'</p><div class="partner-source-links">'+all.map(r=>{
+  assert.match(r.referenceAnchor,/^[a-zA-Z0-9-]+$/);
+  return '<a id="'+esc(r.id)+'" href="'+referenceRoutes[locale]+'#'+esc(r.referenceAnchor)+'">'+esc(r.name)+'</a>';
+ }).join('')+'</div></details></div>\n'+end;
+}
+function synchronizeWall(html,locale){
+ const t=wallCopy[locale];
+ // The first grid is the selected-relationship wall. Membership links retain their source scope.
+ const grid=/(<div class="partner-grid">)[\s\S]*?(<\/div><\/div><\/section>)/;
+ assert(grid.test(html),'Missing main partner grid');
+ html=html.replace(grid,(_,a,b)=>a+renderClientLogos(locale)+b);
+ const hero=/(<section class="hero partner-hero"[^>]*>[\s\S]*?<h1>)[\s\S]*?(<\/h1><p class="lead">)[\s\S]*?(<\/p>)/;
+ assert(hero.test(html),'Missing partner hero');
+ html=html.replace(hero,(_,a,b,c)=>a+esc(t.h1)+b+esc(t.lead)+c);
+ const intro=/(<section class="section-band"[^>]*><div class="wrap"><div class="section-head partner-intro"><h2>)[\s\S]*?(<\/h2><p>)[\s\S]*?(<\/p><\/div><div class="partner-grid">)/;
+ assert(intro.test(html),'Missing partner wall intro');
+ html=html.replace(intro,(_,a,b,c)=>a+esc(t.heading)+b+esc(t.copy)+c);
+ const sourceData=JSON.parse(fs.readFileSync('partners.json','utf8'));delete sourceData['@context'];
+ let matches=0;
+ html=html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,(m,a,raw,z)=>{
+  const d=JSON.parse(raw);
+  if(!Array.isArray(d['@graph']))return m;
+  const idx=d['@graph'].findIndex(x=>x['@id']===root+'/partners/#organizations');
+  if(idx<0)return m;
+  d['@graph'][idx]=sourceData;matches++;return a+JSON.stringify(d)+z;
+ });
+ assert.equal(matches,1,'Missing exact partner entity graph');
+ return html;
 }
 function main(){
  const write=process.argv.includes('--write');
@@ -112,14 +148,14 @@ function main(){
   assert(matches.length<=1);
   const target=renderPublicReferences(locale);
   if(matches.length){
-   const next=connectRedBull(html.replace(marker,()=>target));
+   const next=synchronizeWall(html.replace(marker,()=>target),locale);
    if(write)fs.writeFileSync(file,next);
-   else {assert.equal(html,next,file+' is not in sync');assert(html.includes('href="#hipstudio-snowattack"'),file+' must link Red Bull to Snowattack');}
+   else {assert.equal(html,next,file+' is not in sync');assert(html.includes('href="'+referenceRoutes[locale]+'#reference-film-gfE5Nrh5dGg"'),file+' must link Red Bull to the exact Snowattack reference');}
   } else {
    assert(write,file+' has no public projects section');
    const boundary=/<\/section>\s*(<section class="partner-memberships"[^>]*>)/g;
    assert.equal([...html.matchAll(boundary)].length,1);
-   fs.writeFileSync(file,connectRedBull(html.replace(boundary,(_,section)=>'</section>\n'+target+'\n'+section)));
+   fs.writeFileSync(file,synchronizeWall(html.replace(boundary,(_,section)=>'</section>\n'+target+'\n'+section),locale));
   }
  }
  console.log('Public partner evidence and three localized HTML/JSON-LD sections are in sync.');

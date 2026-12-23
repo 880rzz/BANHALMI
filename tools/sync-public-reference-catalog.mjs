@@ -874,7 +874,7 @@ const mediaRefs=['Media appearances','Medienauftritte','Médiamegjelenések'];
 const archiveCopy=[
  {title:'All references',extra:'Archive links and photo collections',intro:'Press coverage, partner posts crediting our work, public uses of our photographs and our own Flickr galleries, in chronological order. Choose a year to explore.'},
  {title:'Alle Referenzen',extra:'Archivlinks und Fotosammlungen',intro:'Medienberichte, Beiträge von Partnern mit Fotocredit, öffentliche Nutzungen unserer Bilder und unsere eigenen Flickr-Galerien in einer Chronik. Wählen Sie das gewünschte Jahr.'},
- {title:'Összes referencia',extra:'Archív linkek és fotógyűjtemények',intro:'Sajtómegjelenések, partnereink bennünket megjelölő bejegyzései, képeink nyilvános felhasználásai és saját Flickr-galériáink egyetlen időrendben. Válaszd ki a keresett évet.'}
+ {title:'Összes referencia',extra:'Archív linkek és fotógyűjtemények',intro:'Sajtómegjelenések, partnereink bennünket megjelölő bejegyzései, képeink nyilvános felhasználásai és saját Flickr-galériáink egyetlen időrendben. Válassza ki a keresett évet.'}
 ];
 const publicEventRows=featured.map(x=>({...x,source:ext.records.find(r=>r.id===x.evidence)}));
 function mediaModel(r,i,m){
@@ -924,6 +924,7 @@ for(const group of timelineGroupRows){
     ![primary,...related].some(x=>x.url===u)||!normalize(v)||
     !/^https:\/\/web\.archive\.org\/web\/\d{14}\//.test(v)||v.replace(/^https:\/\/web\.archive\.org\/web\/\d{14}\//,'')!==u))
   throw Error('Invalid matching Wayback capture '+primary.url);
+ if(group.archiveContext&&(!['urls','labels'].every(k=>Array.isArray(group.archiveContext[k])&&group.archiveContext[k].length===3&&group.archiveContext[k].every(x=>k==='urls'?typeof x==='string'&&/^https:\/\//.test(x):text(x)))||group.archiveContext.urls.some(u=>!/^https:\/\/www\.banhalmi\.art\//.test(u))))throw Error('Invalid localized archive context '+primary.url);
  timelineGroups.set(primary.url,{...group,related});
 }
 for(const key of timelineGroups.keys())if(groupedSources.has(key))throw Error('Nested timeline groups: '+key);
@@ -1090,6 +1091,7 @@ function applyRelatedAppearances(model,r,i){
  const originalLinks=citationKeys(renderReferenceCard(model));
  const lookup=u=>new URL(u).hostname.replace(/^www\./,'');
  const detail=[], aliases=[];
+ if(group.archiveContext&&!originalLinks.has(citationKey(group.archiveContext.urls[i])))detail.push('<li>'+externalMedia(group.archiveContext.urls[i],group.archiveContext.labels[i])+'</li>');
  for(const [index,src] of group.related.entries()){
   if(src.slug)aliases.push('<span id="'+escape(src.slug)+'" data-legacy-anchor></span>');
   if(group.preserveRecordAnchors)aliases.push('<span id="'+referenceRecordAnchor(identity(src.url))+'" data-legacy-anchor tabindex="-1"></span>');
@@ -1381,6 +1383,7 @@ function referenceGraph(path,i,years,undated){
      const v=s.film.video, source='https://www.youtube.com/watch?v='+v.id;
      return {...part(v.uploadDate?'VideoObject':'CreativeWork',s.id,v.title),isBasedOn:source,thumbnailUrl:base+v.thumb.path,
       ...(v.uploadDate?{uploadDate:v.uploadDate}:{}),
+      ...(v.scopeNote?{description:v.scopeNote[i]}:{}),
       ...(v.eventDate?{about:event(v.title,v.eventDate,v.eventDateSource,v.id==='c-C5g2l_gLE'?'Wien':v.id==='cGXUqKWcRFY'?'München':undefined)}:{})};
     }
     case 'reference':{
@@ -1745,6 +1748,12 @@ for(const [i,path] of paths.entries()){
     itemListElement:yearNodes[k].itemListElement.map(({position,item})=>({'@type':'ListItem',position,item}))
    }}))}};
  save(file,src);
+}
+// The consolidated partner page no longer repeats projects; preserve the
+// localized ART source in the canonical reference data as well as visible links.
+for(const row of json.itemListElement){
+ const context=timelineGroups.get(row.item.url)?.archiveContext;
+ if(context)row.item.citation=[...new Set([...(Array.isArray(row.item.citation)?row.item.citation:row.item.citation?[row.item.citation]:[]),...context.urls])];
 }
 save('public-reference-catalog.json',JSON.stringify(json,null,2)+'\n');
 save(relationshipRoute.slice(1),JSON.stringify(publicRelationships.document,null,2)+'\n');

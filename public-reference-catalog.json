@@ -4459,7 +4459,7 @@
         "name": "Összes referencia",
         "itemListOrder": "https://schema.org/ItemListOrderDescending",
         "numberOfItems": 18,
-        "description": "Sajtómegjelenések, partnereink bennünket megjelölő bejegyzései, képeink nyilvános felhasználásai és saját Flickr-galériáink egyetlen időrendben. Válaszd ki a keresett évet.",
+        "description": "Sajtómegjelenések, partnereink bennünket megjelölő bejegyzései, képeink nyilvános felhasználásai és saját Flickr-galériáink egyetlen időrendben. Válassza ki a keresett évet.",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -9013,6 +9013,10 @@
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-cCylPUNJbzU.webp",
           "isBasedOn": "https://i.ytimg.com/vi/cCylPUNJbzU/hqdefault.jpg"
         },
+        "citation": [
+          "https://mfvsz.com/hu/tagsag/uj-tagok/825",
+          "https://www.youtube.com/watch?v=zybiONOI6v0"
+        ],
         "publisher": {
           "@type": "Organization",
           "name": "BANHALMI Photography"
@@ -10263,7 +10267,11 @@
           "name": "Art is Business"
         },
         "datePublished": "2021-10-12",
-        "citation": [],
+        "citation": [
+          "https://www.banhalmi.art/community.html",
+          "https://www.banhalmi.art/de-at/community.html",
+          "https://www.banhalmi.art/hu/community.html"
+        ],
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/art-is-business-2021-starbucks-exhibition-headline.webp",
@@ -10380,7 +10388,12 @@
           "height": 36,
           "name": "Headline excerpt from Kultúra.hu’s 30 July 2021 preview of The Frame photography exhibition in Tihany.",
           "isBasedOn": "https://kultura.hu/percenkent-valtozo-kiallitas-nyilik-a-balatonnal/"
-        }
+        },
+        "citation": [
+          "https://www.banhalmi.art/exhibitions/theframe.html",
+          "https://www.banhalmi.art/de-at/exhibitions/theframe.html",
+          "https://www.banhalmi.art/hu/exhibitions/theframe.html"
+        ]
       }
     },
     {
@@ -10492,13 +10505,14 @@
         },
         "temporalCoverage": "2021-06",
         "creditText": "Bánhalmi Norbert / BANHALMI Photography",
-        "description": "In June 2021, ahead of the Netherlands–Czech Republic match, Norbert Bánhalmi photographed the Budapest light show and covered the fan zone at the City Park Ice Rink. His retrospective distinguishes his still photography and short clips from the campaign video made by another crew. OnsOranje’s June 27 report credits KNVB Media for its own lead image; the photograph shown here is from Bánhalmi’s project archive. Bridges Magazine and Híradó separately describe his official Budapest photography role for the Dutch national team; these are reports about his role, not attribution of the federation’s lead image.",
+        "description": "In June 2021, ahead of the Netherlands–Czech Republic match, Norbert Bánhalmi photographed the Budapest light show and covered the fan zone at the City Park Ice Rink. His retrospective distinguishes his still photography and short clips from the campaign video made by another crew. OnsOranje’s June 27 report credits KNVB Media for its own lead image; the photograph shown here is from Bánhalmi’s project archive. Bridges Magazine and Híradó separately describe his official Budapest photography role for the Dutch national team; these are reports about his role, not attribution of the federation’s lead image. One:Nil’s case study documents the campaign for KNVB; it is not a BANHALMI photo credit.",
         "citation": [
           "https://www.onsoranje.nl/node/79207",
           "https://blog.banhalmi.art/de/post/rauch-und-laser-die-holl%C3%A4nder-greifen-an",
           "https://blog.banhalmi.art/post/fust-es-lezer-tamadnak-a-hollandok",
           "https://sms-bridges.com/reveal-your-artistic-side/",
-          "https://hirado.hu/kultura-eletmod/muveszet-design/cikk/2021/07/30/percenkent-valtozo-kiallitas-nyilik-a-balatonnal"
+          "https://hirado.hu/kultura-eletmod/muveszet-design/cikk/2021/07/30/percenkent-valtozo-kiallitas-nyilik-a-balatonnal",
+          "https://onenil.com/work/euro-2020-join-the-wave"
         ],
         "image": {
           "@type": "ImageObject",

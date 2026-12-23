@@ -50,6 +50,7 @@
       ],
       "startLocalTime": "09:00",
       "endLocalTime": "21:00",
+      "publicHolidaysExcludedFromRegularAvailability": true,
       "nightPhotographyBySeparateAgreement": true,
       "appliesTo": [
         "https://www.banhalmiphotography.com/#vienna-studio",
@@ -60,11 +61,11 @@
         "https://www.banhalmiphotography.com/#budapest-studio": "Europe/Budapest"
       },
       "descriptionByLanguage": {
-        "en": "In Vienna and Budapest, our photography team is available every day, including weekends, from 09:00 to 21:00 by prior appointment. We first discuss your requirements and agree the assignment; walk-in studio visits are not possible. Night-time and other out-of-hours assignments can be arranged separately.",
-        "hu": "Bécsben és Budapesten a hét minden napján, hétvégén is 9:00–21:00 között dolgozunk előzetes egyeztetéssel. Először felmérjük az igényeket és megállapodunk a feladatról; bejelentkezés nélküli stúdiólátogatásra nincs lehetőség. Éjszakai és az időkereten kívüli fotózás külön megállapodás alapján kérhető.",
-        "de-AT": "In Wien und Budapest steht unser Fototeam täglich, auch am Wochenende, von 09:00 bis 21:00 Uhr nach vorheriger Terminvereinbarung zur Verfügung. Zuerst klären wir den Bedarf und vereinbaren den Auftrag; spontane Studiobesuche sind nicht möglich. Nachtaufnahmen und Einsätze außerhalb dieser Zeiten sind nach gesonderter Vereinbarung möglich."
+        "en": "In Vienna and Budapest, our photography team is available every day, including weekends but excluding public holidays, from 09:00 to 21:00 by prior appointment. We first discuss your requirements and agree the assignment; walk-in studio visits are not possible. Night-time and other out-of-hours assignments can be arranged separately.",
+        "hu": "Bécsben és Budapesten a hét minden napján, hétvégén is, az ünnepnapok kivételével, 9:00–21:00 között dolgozunk előzetes egyeztetéssel. Először felmérjük az igényeket és megállapodunk a feladatról; bejelentkezés nélküli stúdiólátogatásra nincs lehetőség. Éjszakai és az időkereten kívüli fotózás külön megállapodás alapján kérhető.",
+        "de-AT": "In Wien und Budapest steht unser Fototeam täglich, auch am Wochenende, außer an gesetzlichen Feiertagen, von 09:00 bis 21:00 Uhr nach vorheriger Terminvereinbarung zur Verfügung. Zuerst klären wir den Bedarf und vereinbaren den Auftrag; spontane Studiobesuche sind nicht möglich. Nachtaufnahmen und Einsätze außerhalb dieser Zeiten sind nach gesonderter Vereinbarung möglich."
       },
-      "interpretationRule": "Bookable photography by prior agreement only; this is not public walk-in opening hours, guaranteed immediate availability or a 24-hour service. Do not apply the studio schedule to the Gersthofer office."
+      "interpretationRule": "Bookable photography by prior agreement only; regular availability excludes local public holidays. This is not public walk-in opening hours, guaranteed immediate availability or a 24-hour service. Do not apply the studio schedule to the Gersthofer office."
     }
   },
   "references": {

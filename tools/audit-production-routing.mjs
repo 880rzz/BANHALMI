@@ -59,15 +59,15 @@ async function checkAliasLanding(url, expectedTarget) {
 }
 
 await checkPage('https://www.banhalmiphotography.com/', {
-  all: ['Executive Portraiture', 'Since 1999'],
+  all: ['Executive Portraiture', 'Photographic career since 1999'],
   finalUrl: 'https://www.banhalmiphotography.com/'
 });
 await checkPage('https://www.banhalmiphotography.com/hu/', {
-  all: ['Executive portré', '1999 óta'],
+  all: ['Executive portré', 'Fotográfusi pályakezdés: 1999'],
   finalUrl: 'https://www.banhalmiphotography.com/hu/'
 });
 await checkPage('https://www.banhalmiphotography.com/de-at/', {
-  all: ['Executive-Porträts', 'Seit 1999'],
+  all: ['Executive-Porträts', 'Fotografische Laufbahn seit 1999'],
   finalUrl: 'https://www.banhalmiphotography.com/de-at/'
 });
 

@@ -185,7 +185,19 @@
       "https://www.youtube.com/watch?v=cv4ylqkvNo4",
       "https://www.youtube.com/watch?v=xmZXqdL82-U"
     ],
-    "preserveRecordAnchors": true
+    "preserveRecordAnchors": true,
+    "archiveContext": {
+      "urls": [
+        "https://www.banhalmi.art/exhibitions/theframe.html",
+        "https://www.banhalmi.art/de-at/exhibitions/theframe.html",
+        "https://www.banhalmi.art/hu/exhibitions/theframe.html"
+      ],
+      "labels": [
+        "BANHALMI ART · The Frame exhibition",
+        "BANHALMI ART · Ausstellung The Frame",
+        "BANHALMI ART · The Frame kiállítás"
+      ]
+    }
   },
   {
     "primary": "https://mandiner.hu/belfold/2024/10/azt-akartam-hogy-ez-vilagga-menjen-harom-hos-new-york-kornyekerol",
@@ -359,6 +371,18 @@
         "82nullanulla · Vikó Speier and Dániel Oravetz interview",
         "82nullanulla · Gespräch mit Vikó Speier und Dániel Oravetz",
         "82nullanulla · Speier Vikó és Oravetz Dániel bemutatása"
+      ]
+    },
+    "archiveContext": {
+      "urls": [
+        "https://www.banhalmi.art/community.html",
+        "https://www.banhalmi.art/de-at/community.html",
+        "https://www.banhalmi.art/hu/community.html"
+      ],
+      "labels": [
+        "BANHALMI ART · Community archive",
+        "BANHALMI ART · Gemeinschaftsarchiv",
+        "BANHALMI ART · Közösségi archívum"
       ]
     }
   },
