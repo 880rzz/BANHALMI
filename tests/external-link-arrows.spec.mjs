@@ -307,7 +307,7 @@ for(const [route,viko,norbert] of [
  ['/contact/','/speier-viko/','/about/'],
  ['/hu/kapcsolat/','/hu/speier-viko/','/hu/eletmu/'],
  ['/de-at/kontakt/','/de-at/speier-viko/','/de-at/werk/']
-])for(const width of [320,390,820,960,1440,1920]){
+])for(const width of [320,390,820,960,1440,1920,2048]){
  test(`${route} ${width}: team profiles and full-width contact locations`,async({page})=>{
   await page.setViewportSize({width,height:900});
   await page.goto(route,{waitUntil:'domcontentloaded'});
@@ -319,6 +319,25 @@ for(const [route,viko,norbert] of [
   await expect(form.locator('form[data-contact-form]')).toHaveCount(1);
   await expect(aside.locator('[data-urgent-phones] li')).toHaveCount(2);
   await expect(team.locator('article')).toHaveCount(2);
+  for(const article of await team.locator('article').all()){
+    await expect(article.locator('button[data-contact-reveal="phone"]')).toHaveCount(2);
+    await expect(article.locator('.contact-wa')).toHaveCount(1);
+    await expect(article.locator('.contact-team-photo-rights')).toHaveJSProperty('open',false);
+    await expect(article.locator('.contact-team-credit')).toBeHidden();
+  }
+  const licenseDisclosure=team.locator('.contact-team-photo-rights').nth(1);
+  await licenseDisclosure.locator('summary').press('Enter');
+  await expect(licenseDisclosure.locator('a[rel="license"]')).toBeVisible();
+  await licenseDisclosure.locator('summary').press('Enter');
+  await expect(licenseDisclosure.locator('a[rel="license"]')).toBeHidden();
+  const consent=form.locator('.field.consent');
+  const consentGeometry=await consent.evaluate(el=>{const box=el.querySelector('input'),label=el.querySelector('label');const b=box.getBoundingClientRect(),l=label.getBoundingClientRect(),p=el.getBoundingClientRect();return {w:b.width,h:b.height,gap:l.left-b.right,remaining:p.right-l.right,associated:label.control===box};});
+  expect(consentGeometry.associated).toBe(true);
+  expect(Math.abs(consentGeometry.w-24)).toBeLessThan(1);
+  expect(Math.abs(consentGeometry.h-24)).toBeLessThan(1);
+  expect(Math.abs(consentGeometry.gap-12)).toBeLessThan(1);
+  expect(Math.abs(consentGeometry.remaining)).toBeLessThan(1);
+
   await expect(team.locator('h3 a').nth(0)).toHaveAttribute('href',viko);
   await expect(team.locator('h3 a').nth(1)).toHaveAttribute('href',norbert);
   await expect(team.locator('img').nth(0)).toHaveAttribute('src','/assets/img/team/speier-viko-profile-480.webp');
@@ -328,9 +347,9 @@ for(const [route,viko,norbert] of [
   await expect(team.locator('#contact-norbert-photo-credit a').first()).toHaveAttribute('href','https://commons.wikimedia.org/wiki/File:Norbert-Banhalmi-self-portrait.jpg');
   for(const image of await team.locator('img').all()){
     await image.scrollIntoViewIfNeeded();
-    const result=await image.evaluate(async el=>{await el.decode();const r=el.getBoundingClientRect();return {w:r.width,h:r.height,nw:el.naturalWidth,nh:el.naturalHeight,fit:getComputedStyle(el).objectFit};});
+    const result=await image.evaluate(async el=>{await el.decode();const r=el.getBoundingClientRect();return {w:r.width,h:r.height,nw:el.naturalWidth,nh:el.naturalHeight,fit:getComputedStyle(el).objectFit,radius:getComputedStyle(el).borderRadius};});
     expect(result.nw).toBeGreaterThan(0);expect(result.nh).toBeGreaterThan(0);
-    expect(result.fit).toBe('contain');expect(Math.abs(result.h-result.w*result.nh/result.nw)).toBeLessThanOrEqual(2);
+    expect(result.fit).toBe('cover');expect(result.radius).toBe('50%');expect(Math.abs(result.h-result.w)).toBeLessThan(1);
   }
   await expect(locations).toHaveJSProperty('open',true);
   await expect(locations.locator('.map-card-link')).toHaveCount(3);

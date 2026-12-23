@@ -9,8 +9,8 @@
     </mask>
   </defs>
   <g mask="url(#fade)" fill="none" stroke-width="1.25" stroke-linecap="round">
-    <path d="M495 14 H808 L674 153 Q621 198 530 240 L489 180 Q584 120 699 14 Z" fill="#19324b" fill-opacity=".048" stroke="#19324b" stroke-opacity=".135" vector-effect="non-scaling-stroke"/>
-    <path d="M585 0 L668 90 Q737 151 820 202" stroke="#19324b" stroke-opacity=".12" vector-effect="non-scaling-stroke"/>
-    <path d="M478 32 Q546 61 617 123 Q692 190 786 223" stroke="#b89353" stroke-opacity=".21" vector-effect="non-scaling-stroke"/>
+    <path d="M574 16 A152 152 0 0 0 825 143 A118 118 0 0 1 574 16 Z" fill="#19324b" fill-opacity=".048" stroke="#19324b" stroke-opacity=".135" vector-effect="non-scaling-stroke"/>
+    <path d="M633 0 A102 102 0 0 0 837 0" stroke="#19324b" stroke-opacity=".12" vector-effect="non-scaling-stroke"/>
+    <path d="M529 57 A165 165 0 0 0 805 232" stroke="#b89353" stroke-opacity=".21" vector-effect="non-scaling-stroke"/>
   </g>
 </svg>
