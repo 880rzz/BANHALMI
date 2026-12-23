@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
 <loc>https://www.banhalmiphotography.com/</loc>
+    <image:image><image:loc>https://www.banhalmiphotography.com/assets/img/events/homepage/event-homepage-square-960.webp</image:loc></image:image>
   </url>
   <url>
 <loc>https://www.banhalmiphotography.com/about/</loc>
@@ -549,6 +550,7 @@
   </url>
   <url>
 <loc>https://www.banhalmiphotography.com/hu/</loc>
+    <image:image><image:loc>https://www.banhalmiphotography.com/assets/img/events/homepage/event-homepage-square-960.webp</image:loc></image:image>
   </url>
   <url>
 <loc>https://www.banhalmiphotography.com/hu/eletmu/</loc>
@@ -1096,6 +1098,7 @@
   </url>
   <url>
 <loc>https://www.banhalmiphotography.com/de-at/</loc>
+    <image:image><image:loc>https://www.banhalmiphotography.com/assets/img/events/homepage/event-homepage-square-960.webp</image:loc></image:image>
   </url>
   <url>
 <loc>https://www.banhalmiphotography.com/de-at/werk/</loc>

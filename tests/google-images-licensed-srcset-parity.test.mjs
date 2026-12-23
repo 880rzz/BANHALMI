@@ -37,6 +37,22 @@ for (const [home,page] of [
  const gallery=pageHtml.match(/<button[^>]+data-lightbox-src="\/assets\/img\/events\/hero\/events-hero\.webp"[^>]*>[\s\S]*?<\/button>/g)||[];
  const newCard='/assets/img/events/homepage/event-homepage-square-960.webp';
  const homeCard=homeHtml.match(/<img[^>]*event-homepage-square-960\.webp[^>]*>/)?.[0]||'';
+ const rawRights=homeHtml.match(/<script[^>]+data-banhalmi-home-event-rights="true"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+ assert.ok(rawRights,home+': home event rights graph exists');
+ const rights=JSON.parse(rawRights)['@graph'];
+ assert.equal(rights.length,2,home+': both actual responsive photo files are licensed');
+ for(const size of [480,960]){
+  const imgPath='/assets/img/events/homepage/event-homepage-square-'+size+'.webp';
+  const record=rights.find(x=>x.contentUrl==='https://www.banhalmiphotography.com'+imgPath);
+  assert.ok(record&&record.width===size&&record.height===size,home+': exact responsive dimensions');
+  assert.equal(record.license,'https://www.banhalmiphotography.com/terms-conditions/');
+  assert.equal(record.acquireLicensePage,'https://www.banhalmiphotography.com/requestaquote/');
+  assert.equal(record.creator['@id'],'https://www.banhalmi.art/#about');
+  assert.equal(record.copyrightHolder['@id'],'https://www.banhalmi.art/#about');
+  const bytes=fs.readFileSync(imgPath.slice(1)).toString('utf8');
+  assert.ok(bytes.includes('<xmpRights:WebStatement>'+record.license+'</xmpRights:WebStatement>')&&bytes.includes('<plus:LicensorURL>'+record.acquireLicensePage+'</plus:LicensorURL>'),home+': exact embedded XMP license metadata');
+ }
+
  assert.ok(homeCard.includes('src="'+newCard+'"')&&homeCard.includes('width="960" height="960"')&&homeCard.includes('event-homepage-square-480.webp 480w'),home+': approved square homepage photo and responsive fallback');
  const poster='/assets/img/video/banhalmi-event-showreel-poster.webp';
  const mp4='/assets/video/banhalmi-event-showreel.mp4';
