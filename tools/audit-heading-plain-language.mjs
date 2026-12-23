@@ -11,9 +11,9 @@ const headings=file=>{
   };
 };
 const expected={
-  'index.html':{h1:'Business portraits, brand and event photography.'},
-  'hu/index.html':{h1:'Üzleti portré, brand- és rendezvényfotózás.'},
-  'de-at/index.html':{h1:'Business-Porträts, Brand- und Eventfotografie.'},
+  'index.html':{h1:'Visual positioning and photography for decision-makers.'},
+  'hu/index.html':{h1:'Vizuális pozicionálás és fotózás döntéshozóknak.'},
+  'de-at/index.html':{h1:'Visuelle Positionierung und Fotografie für Entscheider:innen.'},
   'portrait/index.html':{h1:'Business headshots and executive portraits',h2:['Portraits for LinkedIn, websites, press and public profiles.','Choosing the main portrait for your profile']},
   'hu/portre/index.html':{h1:'Üzleti portré és headshot',h2:['Portrék LinkedInhez, weboldalhoz, sajtóhoz és szakmai bemutatkozáshoz.','A fő portré kiválasztása']},
   'de-at/portrait/index.html':{h1:'Businessporträts und Headshots',h2:['Porträts für LinkedIn, Website, Presse und berufliche Profile.','Das Hauptporträt auswählen']},

@@ -22,9 +22,9 @@ const sites = [
   ]}
 ];
 const protectedTitles = {
-  'index.html':'BANHALMI | Portrait & brand photography | Vienna–Budapest',
-  'hu/index.html':'BANHALMI | Portréfotózás és brandfotózás | Bécs–Budapest',
-  'de-at/index.html':'BANHALMI | Porträt- & Brandfotografie | Wien–Budapest'
+  'index.html':'BANHALMI | Visual positioning & photography | Vienna–Budapest',
+  'hu/index.html':'BANHALMI | Vizuális pozicionálás és fotózás | Bécs–Budapest',
+  'de-at/index.html':'BANHALMI | Visuelle Positionierung & Fotografie | Wien–Budapest'
 };
 for(const site of sites) {
   const html=readFileSync(site.path,'utf8');

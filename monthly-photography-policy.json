@@ -45,6 +45,8 @@
   "locales": {
     "en": {
       "page": "https://www.banhalmiphotography.com/monthly-photography/",
+      "pageDescription": "Monthly photography for Vienna-based companies, with no minimum hours. €200 per hour, or €150 for verified AmCham Austria members, including VAT.",
+    "serviceDescription": "For companies based in Vienna: 3-, 6- or 12-month photography arrangements with no minimum monthly hours. €200/hour, or €150/hour for verified AmCham Austria members, including 20% VAT. Request dates at least 14 days in advance; each appointment is confirmed separately.",
       "name": "Monthly corporate photography in Vienna",
       "city": "Vienna",
       "serviceType": "Corporate portrait, event and campaign photography",
@@ -54,6 +56,8 @@
     },
     "hu-HU": {
       "page": "https://www.banhalmiphotography.com/hu/havi-ceges-fotokeret/",
+      "pageDescription": "Havi fotókeret bécsi cégeknek kötelező óraszám nélkül. Bruttó 200 €/óra, igazolt AmCham Austria-tagoknak 150 €/óra.",
+    "serviceDescription": "Bécsi székhelyű cégek havi fotókerete 3, 6 vagy 12 hónapra, kötelező havi óraszám nélkül. Bruttó 200 €/óra, igazolt AmCham Austria-tagoknak 150 €/óra, 20% áfával. Az időpontot legalább 14 nappal előre kell kérni; minden alkalmat külön igazolunk vissza.",
       "name": "Havi céges fotókeret Bécsben",
       "city": "Bécs",
       "serviceType": "Céges portré-, rendezvény- és kampányfotózás",
@@ -63,6 +67,8 @@
     },
     "de-AT": {
       "page": "https://www.banhalmiphotography.com/de-at/fotografie-monatskontingent/",
+      "pageDescription": "Fotokontingent für Wiener Unternehmen ohne Mindeststunden. 200 €/Std., für bestätigte AmCham-Austria-Mitglieder 150 €/Std., inkl. USt.",
+    "serviceDescription": "Fotokontingent für Unternehmen mit Sitz in Wien, für 3, 6 oder 12 Monate ohne monatliche Mindestabnahme. 200 €/Std., für bestätigte AmCham-Austria-Mitglieder 150 €/Std., jeweils inkl. 20 % USt. Termine mindestens 14 Tage im Voraus anfragen; jeder Termin wird separat bestätigt.",
       "name": "Monatliches Fotokontingent für Wiener Unternehmen",
       "city": "Wien",
       "serviceType": "Porträt-, Event- und Kampagnenfotografie für Unternehmen",

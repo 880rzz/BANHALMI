@@ -32,8 +32,8 @@ for(const rel of priority){
   for(const[type,label]of uiText(html)){const normalized=label.toLocaleLowerCase(lang).replace(/[.!?:;–—→+]+$/u,'').trim();if(genericUi[lang].has(normalized))failures.push(`${rel}: generic ${type} UI copy "${label}" — /human also covers H1/H2 and controls`)}
 }
 const required=[
-  ['index.html','Business portraits, brand and event photography.'],
-  ['de-at/index.html','Business-Porträts, Brand- und Eventfotografie.'],
+  ['index.html','Visual positioning and photography for decision-makers.'],
+  ['de-at/index.html','Visuelle Positionierung und Fotografie für Entscheider:innen.'],
   ['lifestyle/index.html','If your website, press kit and LinkedIn all show a different side of your business'],
   ['speier-viko/index.html','Viko Speier — strategy and photography together'],
   ['de-at/speier-viko/index.html','Viko Speier — Strategie und Fotografie zusammen']
