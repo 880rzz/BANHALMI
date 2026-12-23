@@ -174,7 +174,7 @@ for(const [kind,...routes] of serviceMediaRoutes)for(const route of routes)for(c
     });
     expect(layer).toMatchObject({base:'rgb(16, 32, 55)',size:'100% 100%',inset:'0px',position:'absolute',pointerEvents:'none'});
     expect(layer.priorOverlay).toMatch(/linear-gradient\(rgb/);
-    expect(layer.ink).toContain('blue-index.svg?v=quiet-v4-gilt');
+    expect(layer.ink).toContain('blue-index.svg?v=quiet-v5-abstract');
     expect(layer.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
     const approach=page.locator('[data-service-approach][data-surface="soft"]');
     await expect(approach).toHaveCSS('background-color','rgb(241, 243, 245)');

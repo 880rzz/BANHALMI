@@ -190,9 +190,9 @@ for (const file of ['event-photography/index.html', 'de-at/eventfotografie/index
     throw Error(file+': use the uploaded poster and MP4, native fullscreen controls and a local fallback');
   if(/WtcqlkGnmmY|event-showreel-dialog|event-showreel\.js/.test(page))
     throw Error(file+': the superseded event YouTube popup must not be mounted');
-  if (!/<p[^>]*data-service-pain[^>]*>[\s\S]*?<\/p><div[^>]*data-event-album-action[^>]*><a[^>]*class="btn btn-primary"[^>]*href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/.test(hero) ||
+  if (!/<p[^>]*data-service-pain[^>]*>[\s\S]*?<\/p><nav[^>]*data-service-hero-links[^>]*>[\s\S]*?<\/nav><\/div><div[^>]*data-event-album-action[^>]*><a[^>]*class="btn btn-primary"[^>]*href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/.test(hero) ||
       [...hero.matchAll(/href="https:\/\/www\.flickr\.com\/photos\/vipach\/albums"/g)].length!==1)
-    throw Error(file+': the one Flickr album action must immediately follow the service description');
+    throw Error(file+': the one Flickr album action must follow the service description and its three text links');
   const ids = [...page.matchAll(/\bid="event-film"/g)];
   const video = [...page.matchAll(/<script[^>]*data-banhalmi-event-film[^>]*>([\s\S]*?)<\/script>/g)];
   if (ids.length!==1 || video.length!==1 || [...page.matchAll(/\bdata-event-native-player\b/g)].length!==1)

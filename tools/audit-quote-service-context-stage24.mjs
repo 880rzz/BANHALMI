@@ -75,7 +75,8 @@ function metadataWithoutJsonLd(html){
 for(const [relative,config] of Object.entries(pages)){
   const html=fs.readFileSync(path.join(root,relative),'utf8');
   const expected=config.quote+'?service='+config.service+(config.packageSelection?'&amp;brand_duration='+config.packageSelection:'')+'#quote-calculator';
-  const expectedCount=3;
+  const expectedCount=4;
+  if(!html.includes('data-service-hero-occasional href="'+expected+'"')) errors.push(relative+': hero one-off quote must retain the service context');
   if((html.split('href="'+expected+'"').length-1)!==expectedCount) errors.push(relative+': expected '+expectedCount+' service-context quote links');
   if(config.kind==='commercial'&&!html.includes('data-service-custom-quote="true" href="'+expected+'"')) errors.push(relative+': service custom-quote handoff missing');
   if(config.packageSelection==='brand60'){
@@ -102,7 +103,7 @@ for(const [relative,config] of Object.entries(pages)){
   }
   for(const match of html.matchAll(/href="([^"]+\?service=([^"&#]+))/g)) contextualOccurrences.push({file:relative,href:match[1],service:match[2]});
 }
-const expectedScopes=36+2*Object.values(pages).filter(p=>p.packageSelection==='brand60').length;
+const expectedScopes=45+2*Object.values(pages).filter(p=>p.packageSelection==='brand60').length;
 if(contextualOccurrences.length!==expectedScopes) errors.push('expected exactly '+expectedScopes+' scoped service-context links, found '+contextualOccurrences.length);
 for(const item of contextualOccurrences) if(!Object.prototype.hasOwnProperty.call(allowed,item.service)) errors.push(item.file+': unsupported public service context '+item.service);
 const engine=fs.readFileSync(path.join(root,'assets/js/quote-calculator.js'),'utf8');
@@ -120,4 +121,4 @@ for(const relative of quotePages){
   if((html.match(/name="category"[^>]*value="individual"|value="individual"[^>]*name="category"/g)||[]).length<1) errors.push(relative+': individual fallback category missing');
 }
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
-console.log('Stage-twenty-four quote service-context audit passed: 42 scoped links map three public services safely across three localized quote builders.');
+console.log('Stage-twenty-four quote service-context audit passed: 51 scoped links map three public services safely across three localized quote builders.');

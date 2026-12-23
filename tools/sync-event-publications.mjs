@@ -53,11 +53,11 @@ for(let i=0;i<sitePages.length;i++){
  const referencePath=referencePages[i].slice(1)+'index.html';
  let reference=fs.readFileSync(referencePath,'utf8');
  const section='<div id="event-references" class="reference-deep-link"></div>';
- // The gallery and the one full local archive link now sit together after
- // the five service topics. Do not regenerate the pre-hero project navigation.
+ // Keep one neutral full archive text link in the hero, below the introduction.
+ // Do not regenerate project navigation or duplicate the archive at the bottom.
  const markerStart='<!-- EVENT-PAGE-INDEX:START -->', markerEnd='<!-- EVENT-PAGE-INDEX:END -->';
  if(html.includes(markerStart))html=html.slice(0,html.indexOf(markerStart))+html.slice(html.indexOf(markerEnd)+markerEnd.length);
- const archiveLink = '<p class="service-archive-link" id="event-references"><a class="btn btn-ghost" href="'+referencePages[i]+'">';
+ const archiveLink = '<p class="service-archive-link" id="event-references"><a href="'+referencePages[i]+'">';
  if(!html.includes(archiveLink) || html.includes('href="'+referencePages[i]+'#event-references"'))throw Error('Missing single full event reference archive link: '+path);
  if(html.includes('<!-- EVENT-PUBLICATION-TIMELINE:START -->') || html.includes('data-event-disclosure="references"'))throw Error('Service page contains the migrated reference list: '+path);
  reference=between(reference,'EVENT-PUBLICATION-TIMELINE',section);
