@@ -47,6 +47,13 @@ for(const [locale,file] of Object.entries(files))test(`All old archive evidence 
  assert.match(dutch,/datetime="2021-06"/);
  assert.match(dutch,/datetime="2021-06-27"/);
  assert.ok(dutch.includes(transfer.newCase.asset.source));
+ for(const source of ['https://sms-bridges.com/reveal-your-artistic-side/','https://hirado.hu/kultura-eletmod/muveszet-design/cikk/2021/07/30/percenkent-valtozo-kiallitas-nyilik-a-balatonnal']) {
+  assert.equal(links(dutch).filter(u=>u===source).length,1,'role coverage belongs to Dutch card once');
+  const row=JSON.parse(fs.readFileSync('public-reference-catalog.json','utf8')).itemListElement.find(x=>x.item.url===transfer.newCase.url).item;
+  assert.ok(row.citation.includes(source));
+ }
+ assert.equal((dutch.match(/<img\b/g)||[]).length,1,'one existing actual project image');
+
  assert.ok(!around(catalog,'published-vienna-1956-wreath-laying').includes('1581539664012951'));
 
  const museumAt=catalog.indexOf('vertesszolos-museum-source-title.webp');
@@ -151,4 +158,74 @@ for(const [locale,file] of Object.entries(files))test('Snowattack 2011 has one p
  assert.deepEqual(node.about.performer.map(x=>[x.name,x['@type']]),[['Afrojack','Person'],['Pendulum','MusicGroup'],['Krafty Kuts','Person']]);
  assert.equal(node.about.attendee,undefined);
  assert.equal(node.image.license,undefined);
+});
+
+for (const [locale,file] of Object.entries(files)) test('Six historical music and event projects retain distinct original films, one cover, and sourced context: '+locale,()=>{
+ const html=fs.readFileSync(file,'utf8');
+ const archive=read('data/reference-historical-films.json').flatMap(c=>c.videos).filter(v=>v.historicalContext);
+ assert.equal(archive.length,6);
+ const graph=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);
+ for(const v of archive){
+  const id='reference-film-'+v.id, card=around(html,id);
+  assert.equal(attributes(html).filter(x=>x===id).length,1,id+' existing card');
+  assert.equal((card.match(/<img\b/g)||[]).length,1);
+  assert.equal(links(card).filter(url=>url==='https://www.youtube.com/watch?v='+v.id).length,1,id+' original');
+  assert.equal(links(card).filter(url=>url===v.eventDateSource).length,1,id+' independent context, one link');
+  const schema=graph.find(x=>x['@id']?.endsWith('#'+id));
+  assert.equal(schema.about.startDate,v.eventDate);
+  assert.equal(schema.about.location.name,v.historicalContext.venue||v.historicalContext.city[0]);
+  assert.equal(schema.image.license,undefined);
+  assert.deepEqual((schema.mentions||[]).map(m=>[m.name,m.subjectOf.url]),v.historicalContext.people.map(p=>[p.name,p.url]));
+  if(v.id==='ZQrHprdDgyo'){
+   assert.match(card,/datetime="2011-08-20"/);
+   assert.match(card,/datetime="2011-08-21"/);
+  }
+ }
+});
+
+for (const [locale,file] of Object.entries(files)) test('Starbucks and Olympus 2021 charity exhibition keeps one project with distinct publishers and artist credits: '+locale,()=>{
+ const html=fs.readFileSync(file,'utf8'),id='reference-entry-1ce182932772e8ac0e0b',card=around(html,id);
+ assert.equal(attributes(html).filter(x=>x===id).length,1);
+ assert.equal((card.match(/<img\b/g)||[]).length,1);
+ for(const source of ['https://www.lakaskultura.hu/egyeb/starbucks-muveszet-elvitelre/','https://www.linkedin.com/posts/vikospeier_m%C5%B1v%C3%A9szetelvitelre-activity-6874060944188698624-M28L','https://www.milcclub.com/post/a-nagy-mentoakcio','https://www.milcclub.com/muveszet-elvitelre','https://infoneked.hu/eleteket-menthet-az-uj-muveszeti-projekt/','https://voilamode.blog.hu/2021/10/01/most_egy_foto_megvasarlasaval_te_is_beleadhatsz_egy_uj_mentoautoba','https://www.keruletiujsag.hu/budapest-te-draga/hirek/eleteket-menthet-az-uj-muveszeti-projekt','https://82nullanulla.hu/cikkek/2021/11/23/eletmentes-a-muveszet-erejevel-te-is-hozzajarulhatsz-egy-uj-gyermekmento-autohoz.html'])assert.equal(links(card).filter(url=>url===source).length,1);
+ const graph=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);
+ const node=graph.find(x=>x['@id']?.endsWith('#'+id));
+ assert.equal(node.about.startDate,'2021-09-20');assert.equal(node.about.endDate,'2021-12-21');assert.deepEqual(node.about.organizer.map(x=>x.name),['Olympus','Starbucks Magyarország','HPIX Kft.']);
+ assert.equal(node.about.location.address.addressLocality,'Budapest');assert.equal(node.mentions.length,6);assert.equal(node.image.license,undefined);
+});
+
+for(const [locale,file] of Object.entries(files))test('Official HIPStudio event-photography archive keeps Burn Yard and Fridge in the correct years: '+locale,()=>{
+ const html=fs.readFileSync(file,'utf8');
+ const cases=[
+  ['nuH93Lys9vo','2013-07-26','https://www.webwire.com/ViewPressRel.asp?aId=175826'],
+  ['NYlOTbqBZbI','2011-11-10','https://www.mozgasvilag.hu/si-snowboard/hirek/kinyitottak-a-hutot---megnyitott-a-fridge']
+ ];
+ const graph=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(([,s])=>JSON.parse(s)['@graph']||[]);
+ for(const [id,date,source] of cases){
+  const anchor='reference-film-'+id,card=around(html,anchor);
+  assert.equal(attributes(html).filter(x=>x===anchor).length,1);
+  assert.ok(html.includes('data-archive-film="'+id+'" data-timeline-date="'+date+'"'));
+  const section=html.split('id="public-reference-'+date.slice(0,4)+'"')[1].split('id="public-reference-')[0];
+  assert.ok(section.includes('id="'+anchor+'"'));
+  assert.ok(card.includes('src="/assets/img/references/film-archive/yt-'+id+'.webp"'));
+  assert.equal((card.match(/<img\b/g)||[]).length,1);
+  assert.equal(links(card).filter(u=>key(u)===key('https://www.youtube.com/watch?v='+id)).length,1);
+  assert.equal(links(card).filter(u=>key(u)===key(source)).length,1);
+  assert.match(card,{'en':/official (event photography team|photographers)/,'de-AT':/offizielles Fototeam/,'hu':/hivatalos (rendezvényfotósa|fotósa)/}[locale]);
+  const node=graph.find(x=>x['@id']?.endsWith('#'+anchor));
+  assert.ok(node.citation.includes(source),anchor);
+  assert.doesNotMatch(JSON.stringify(node),/"(?:license|copyrightHolder)"/);
+  if(id==='nuH93Lys9vo'){
+   assert.match(card,/datetime="2019-01-20"/);
+   assert.match(card,/<strong><a data-reference-person [^>]+>Kimi Räikkönen[^<]*<svg[^>]+class="reference-person-arrow"/);
+   assert.match(card,/<strong><a data-reference-person [^>]+>Avicii[^<]*<svg[^>]+class="reference-person-arrow"/);
+   assert.deepEqual(node.mentions.map(m=>m.name),['Kimi Räikkönen','Avicii']);
+  }else{
+   assert.match(card,/datetime="2011-11-13"/);
+   assert.match(card,/Városligeti Műjégpálya|Városligeti Műjégpálya/);
+   assert.match(card,/FridgeTVofficial/);
+   assert.deepEqual(node.mentions.map(m=>m.name),['Steve Aoki','Parov Stelar','H.P. Baxxter','Dub FX']);
+   assert.doesNotMatch(around(html,'reference-film-m-6ZLfC6I7U'),/official photographers|offizielles Fototeam|hivatalos fotósa/);
+  }
+ }
 });

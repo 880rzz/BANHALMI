@@ -31,7 +31,7 @@ function normalize(value) {
 for (const locale of locales) {
   const html = readFileSync(locale.file, 'utf8');
   const faq = parseFaqSchema(html, locale.file);
-  assert.equal(faq.mainEntity.length, 39, locale.file + ': preserve FAQ answers');
+  assert.equal(faq.mainEntity.length, 40, locale.file + ': preserve FAQ answers');
   const seen = new Set();
   for (const question of faq.mainEntity) {
     assert.equal(question['@type'], 'Question');
@@ -82,4 +82,23 @@ console.log('Three-language Professional FAQ AEO boundary + visible/JSON-LD pari
 const providerAiException = /AI-assisted retouching only|If we agree to use AI-assisted retouching|KI-gestützte Retusche setzen wir nur|Erfordert Ihr Auftrag KI-gestützte Retusche|AI-val támogatott retust csak|Ha a feladat AI-val támogatott retust igényel|embedded AI markers|no embedded markers of AI generation/;
 for (const file of ["trust-center.json","trust/index.html","llms.txt","llms-full.txt","de-at/faq/index.html","de-at/agb/index.html","hu/index.html","index.html","faq/index.html","hu/gyik/index.html","terms-conditions/index.html","hu/aszf/index.html","de-at/index.html","portrait/index.html","event-photography/index.html","lifestyle/index.html","hu/rendezvenyfotozas/index.html","hu/brand/index.html","fine-art/index.html","hu/portre/index.html","hu/muveszi-fotografia/index.html","de-at/eventfotografie/index.html","de-at/brand/index.html","de-at/portrait/index.html","de-at/fine-art/index.html","hu/bizalom/index.html","de-at/vertrauen/index.html","project-policy.json","de-at/datenschutz/index.html","privacy-policy/index.html","hu/adatvedelem/index.html","project-policy.jsonld","ai.txt","de-at/anfrage/index.html","requestaquote/index.html","hu/ajanlatkeres/index.html"]) {
   assert.ok(!providerAiException.test(readFileSync(file, 'utf8')), file + ': obsolete photo policy');
+}
+
+// The two studios offer scheduled photography, not walk-in opening hours.
+const availability = JSON.parse(readFileSync('data/machine-core.json','utf8')).marketGeography.appointmentAvailability;
+assert.deepEqual(availability.days, ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']);
+assert.equal(availability.appointmentRequired,true);
+assert.equal(availability.walkInAvailable,false);
+assert.equal(availability.startLocalTime,'09:00');
+assert.equal(availability.endLocalTime,'21:00');
+assert.equal(availability.nightPhotographyBySeparateAgreement,true);
+assert.equal(availability.appliesTo.length,2);
+assert.ok(!availability.appliesTo.some(id=>id.includes('gersthofer')));
+const localeContacts={"en":["contact/index.html","faq/index.html","Can I book photography at the weekend or at night in Vienna and Budapest?"],"hu":["hu/kapcsolat/index.html","hu/gyik/index.html","Hétvégén és éjszaka is kérhető fotózás Bécsben és Budapesten?"],"de-AT":["de-at/kontakt/index.html","de-at/faq/index.html","Sind Fotoshootings am Wochenende oder nachts in Wien und Budapest möglich?"]};
+for(const [locale,[contact,faq,question]] of Object.entries(localeContacts)){
+ const answer=availability.descriptionByLanguage[locale];
+ const contactHtml=readFileSync(contact,'utf8');
+ assert.ok(normalize(contactHtml).includes(answer));
+ assert.equal(parseFaqSchema(readFileSync(faq,'utf8'),faq).mainEntity.find(e=>e.name===question)?.acceptedAnswer.text,answer);
+ for(const source of ['llms.txt','llms-full.txt','ai.txt'])assert.ok(readFileSync(source,'utf8').includes(answer),source);
 }

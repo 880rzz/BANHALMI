@@ -50,7 +50,7 @@ const suppressed=/magyarnemzet\.hu\/[^?#]*samu-nap-vertesszoloson|issuu\.com\/tr
 function normalize(raw){
  if(typeof raw!=='string')return null;
  let u;try{u=new URL(raw.trim());}catch{return null;}
- if(u.protocol!=='https:'||u.username||u.password||ownCloud.test(u.hostname)||suppressed.test(u.href)||/\/(?:wp-admin|admin|api\/v\d|feed)\b/i.test(u.pathname)||/\.(?:jsonld?|xml|csv|zip|gs|js)$/i.test(u.pathname)||(noRecord.test(u.pathname)&&!['https://ungarball.at/','https://fenyrajz.hu/#2022-01/14/'].includes(u.href)))return null;
+ if(u.protocol!=='https:'||u.username||u.password||ownCloud.test(u.hostname)||suppressed.test(u.href)||/\/(?:wp-admin|admin|api\/v\d|feed)\b/i.test(u.pathname)||/\.(?:jsonld?|xml|csv|zip|gs|js)$/i.test(u.pathname)||(noRecord.test(u.pathname)&&!['https://ungarball.at/','https://fenyrajz.hu/#2022-01/14/','https://www.a-menopauza-szexi.hu/'].includes(u.href)))return null;
  // Do not publish a capability/credential URL or an identifier understood only by an internal system.
  if([...u.searchParams.keys()].some(k=>/^(?:api[_-]?key|token|key|auth|secret|signature|x-amz-|x-goog-)/i.test(k)))return null;
  for(const k of [...u.searchParams.keys()])if(/^utm_|^(?:gclid|fbclid|mibextid|mc_cid|mc_eid|igsh|trk|trackingId|refId|rcm)$/i.test(k))u.searchParams.delete(k);
@@ -358,12 +358,17 @@ for(const b of read('data/reference-book-bibliography.json')){
  ![b.title,b.story].every(x=>Array.isArray(x)&&x.length===3&&x.every(y=>typeof y==='string'&&y.trim()))||
  (b.primary&&(!selectedByUrl.has(b.primary)||referenceRecordAnchor(identity(b.primary))!==b.anchor))||
  ![b.authors,b.photographers,b.contributors].every(x=>Array.isArray(x)&&x.every(y=>typeof y==='string'&&y.trim()))||
- (b.profiles||[]).some(x=>!Array.isArray(x.names)||x.names.length!==3||!normalize(x.url)))throw Error('Invalid book evidence: '+b.id);
+ (b.cover&&(!normalize(b.cover.source)||!text(b.cover.credit)))||
+ (b.launch&&(!date(b.launch.date)||!normalize(b.launch.url)||![b.launch.venue,b.launch.streetAddress,b.launch.postalCode,b.launch.city,b.launch.country,...b.launch.titles].every(x=>typeof x==='string'&&x.trim())))||
+ (b.profiles||[]).some(x=>!Array.isArray(x.names)||x.names.length!==3||!normalize(x.url))||
+ (b.externalSources||[]).some(x=>!/^https:\/\//.test(x.url)||!normalize(x.url)||!Array.isArray(x.labels)||x.labels.length!==3||x.labels.some(y=>typeof y!=='string'||!y.trim()))||
+ new Set((b.externalSources||[]).map(x=>identity(x.url))).size!==(b.externalSources||[]).length)throw Error('Invalid book evidence: '+b.id);
  bookByAnchor.set(b.anchor,b);if(b.primary)bookByUrl.set(b.primary,b);
 }
 if(bookByAnchor.size!==5)throw Error('Missing reviewed book reference');
 const bookUrl=(b,i)=>'https://www.banhalmi.art'+['','/de-at','/hu'][i]+b.art;
 const bookSource=(b,i)=>externalMedia(bookUrl(b,i),['BANHALMI ART · book record','BANHALMI ART · Buchdatensatz','BANHALMI ART · könyvadatlap'][i]);
+const bookExternalSources=(b,i)=>(b.externalSources||[]).map(x=>externalMedia(x.url,x.labels[i]));
 function bookNarrative(b,i){
  let t=escape(b.story[i]);
  for(const x of b.profiles||[]){const name=x.names[i];if(t.includes(escape(name)))t=t.replace(escape(name),referencePersonAnchor(name,x.url));}
@@ -373,7 +378,9 @@ function bookTopic(b,i){
  const people=(names)=>names.map(name=>({'@type':'Person',name,...(name==='Bánhalmi Norbert'?{'@id':'https://www.banhalmi.art/#about'}:{})}));
  return {'@type':'Book',name:b.title[i],isbn:b.isbn,datePublished:b.published,inLanguage:'hu',url:bookUrl(b,i),
  ...(b.authors.length?{author:b.authors.map(name=>name==='Papaya Therapy'?{name}:{'@type':'Person',name})}:{}),
- contributor:people([...b.photographers,...b.contributors])};
+ contributor:people([...b.photographers,...b.contributors]),
+ ...(b.launch?{subjectOf:{'@type':'Event',name:b.launch.titles[i],startDate:b.launch.date,url:b.launch.url,location:{'@type':'Place',name:b.launch.venue,address:{'@type':'PostalAddress',streetAddress:b.launch.streetAddress,postalCode:b.launch.postalCode,addressLocality:b.launch.city,addressCountry:b.launch.country}}}}:{}),
+ ...(b.externalSources?.length?{citation:b.externalSources.map(x=>({'@type':'CreativeWork',name:x.labels[i],url:x.url}))}:{})};
 }
 
 // Exactly matched single photos in named publications and a first-party album; not commissions.
@@ -465,6 +472,8 @@ for(const image of read('data/reference-priority-covers.json')){
  const verifiedLead=exactSupplementalPressLeads.get(url);
  const approvedPhotoSource=url&&source&&(new URL(source).origin===new URL(url).origin||
    (source===verifiedLead?.[0]&&image.path===verifiedLead[1]));
+ const bookCover=bookByUrl.get(url)?.cover;
+ const verifiedBookCover=image.bookCover===true&&bookCover&&bookCover.source===source&&bookCover.credit===image.credit;
  const excerptPage=image.sourcePage&&normalize(image.sourcePage);
  const isSamePdfPage=excerptPage&&primary&&/\.pdf#page=[1-9]\d*$/.test(excerptPage)&&excerptPage.split('#')[0]===primary.url;
  const relatedSourcePage=excerptPage&&primary&&timelineGroupRows.some(g=>identity(g.primary)===identity(primary.url)&&
@@ -475,7 +484,8 @@ for(const image of read('data/reference-priority-covers.json')){
    !/^\/assets\/img\/events\/reference-covers\/[a-z0-9-]+\.webp$/.test(image.path)||!fs.existsSync(image.path.slice(1))||
    !Number.isInteger(image.width)||image.width<(image.photoSource?250:110)||!Number.isInteger(image.height)||image.height<(image.photoSource?170:15)||
    !Array.isArray(image.alt)||image.alt.length!==3||!image.alt.every(x=>text(x))||
-   (image.photoSource?(!approvedPhotoSource||image.credit!==primary.credit):!!image.credit))
+   (image.bookCover&&!verifiedBookCover)||
+   (image.photoSource?(!approvedPhotoSource||(!verifiedBookCover&&image.credit!==primary.credit)):!!image.credit))
   throw Error('Invalid matched supplemental cover: '+image.url);
  supplementalCoverByUrl.set(primary.url,image);
  supplementalCoverByPath.set(image.path,image);
@@ -566,7 +576,7 @@ const json={
   ...(x.publisher?{publisher:{'@type':'Organization',name:mediaEntry(x)?.project==='artineris'?'BANHALMI ART':x.publisher}}:{}),
   ...(x.date?{[mediaEntry(x)?.dateKind==='upload'?'uploadDate':x.dateKind==='event'||mediaEntry(x)?.dateKind==='edition'?'temporalCoverage':'datePublished']:x.date}:{}),
   ...(x.credit?{creditText:x.credit}:{}),
-  ...(selectedByUrl.has(x.url)?{citation:selectedByUrl.get(x.url).sources}:{}),
+  ...(selectedByUrl.has(x.url)?{citation:[...new Set([...selectedByUrl.get(x.url).sources,...(bookByUrl.get(x.url)?.externalSources||[]).map(s=>s.url)])]}:{}),
   ...(reviewByUrl.has(x.url)&&!mediaEntry(x)?{image:{'@type':'ImageObject',contentUrl:base+reviewByUrl.get(x.url).photo.path,
     creator:{'@type':'Person',name:'Bánhalmi Norbert'},creditText:reviewByUrl.get(x.url).photo.publishedCredit||reviewByUrl.get(x.url).photo.creditText,
     isBasedOn:reviewByUrl.get(x.url).photo.source,
@@ -577,7 +587,8 @@ const json={
   ...(x.url===nemanjaForbes.url?{image:{'@type':'ImageObject',contentUrl:base+nemanjaForbes.image,isBasedOn:nemanjaForbes.source,width:764,height:501,creditText:'BANHALMI Photography'}}:{}),
   ...(selectedImages.has(x.url)&&!mediaEntry(x)?{image:{'@type':'ImageObject',contentUrl:base+selectedImages.get(x.url).path,
     creator:{'@type':'Person',name:'Bánhalmi Norbert'},license:selectedImages.get(x.url).license,creditText:selectedImages.get(x.url).creditText}}:{}),
-  ...(ownerCoverByUrl.has(x.url)?{image:ownerCoverImage(ownerCoverByUrl.get(x.url),0)}:{})
+  ...(ownerCoverByUrl.has(x.url)?{image:ownerCoverImage(ownerCoverByUrl.get(x.url),0)}:{}),
+  ...(x.url===newArchiveCase.url?{description:newArchiveCase.story.detail[0],citation:[...new Set(newArchiveCase.links.map(l=>l.url).filter(u=>u!==x.url))],image:{'@type':'ImageObject',contentUrl:base+newArchiveCase.asset.path,isBasedOn:newArchiveCase.asset.source,width:newArchiveCase.asset.width,height:newArchiveCase.asset.height,creditText:newArchiveCase.credit}}:{})
   })
  }}))
 };
@@ -657,7 +668,7 @@ for(const [n,c] of sourceTransfer.cases.entries()){
   if(c.sourceExcerpt||c.ownedMedia||!u||
    !['publication-spread','video-preview','publisher-headline'].includes(m.kind)||
    !/^\/assets\/img\/references\/media\/[a-z0-9-]+\.webp$/.test(m.path)||!fs.existsSync(m.path.slice(1))||
-   ![m.width,m.height].every(x=>Number.isInteger(x)&&x>0)||!albumText(m.title)||
+   ![m.width,m.height].every(x=>Number.isInteger(x)&&x>0)||!albumText(m.title)||m.caption&&!albumText(m.caption)||
    ![c.url,...(c.links||[]).map(x=>x.url)].some(x=>identity(normalize(x))===identity(u))||
    m.linkPreview&&(m.kind!=='video-preview'||!/^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/$/.test(u)))
     throw Error('Invalid supplied capture '+c.url);
@@ -1002,6 +1013,7 @@ for(const fact of read('data/reference-verified-public-facts.json')){
  if(!fact.id||verifiedPublicFacts.has(fact.id)||!trilingual(fact.eventName)||!trilingual(fact.city)||!fact.venue||
     !/^[A-Z]{2}$/.test(fact.country)||!date(fact.eventDate)||!normalize(fact.source)||
     (fact.endDate&&(!date(fact.endDate)||fact.endDate<fact.eventDate))||
+    (fact.organizers&&(fact.organizer||!Array.isArray(fact.organizers)||fact.organizers.length<2||new Set(fact.organizers).size!==fact.organizers.length||fact.organizers.some(x=>typeof x!=='string'||!x.trim())))||
     (fact.performers&&(!Array.isArray(fact.performers)||fact.performers.some(p=>!["Person","MusicGroup"].includes(p.type)||!p.name||!normalize(p.url))))||
     (fact.visibleIntro&&!trilingual(fact.visibleIntro))||
     (fact.press&&(!fact.press.publisher||!fact.press.inLanguage||!date(fact.press.datePublished)))) throw Error('Invalid public reference fact: '+fact.id);
@@ -1015,7 +1027,7 @@ function attachPublicFacts(node,card,i,canonical){
   ...(fact.endDate?{endDate:fact.endDate}:{}),
   ...(fact.performers?{performer:fact.performers.map(p=>({'@type':p.type,name:p.name,url:p.url}))}:{}),
   location:{'@type':'Place',name:fact.venue,address:{'@type':'PostalAddress',addressLocality:fact.city[i],addressCountry:fact.country}},
-  ...(fact.organizer?{organizer:{'@type':'Organization',name:fact.organizer}}:{}),citation:fact.source};
+  ...(fact.organizers?{organizer:fact.organizers.map(name=>({'@type':'Organization',name}))}:fact.organizer?{organizer:{'@type':'Organization',name:fact.organizer}}:{}),citation:fact.source};
  if(node.about)throw Error('Verified events must not overwrite an existing topic: '+card.id);
  node.about=event;
  if(fact.press){
@@ -1125,7 +1137,7 @@ function applyTransferredSources(model,r,i) {
   const m=t.sourceCapture;
   const img='<img src="'+escape(m.path)+'" width="'+m.width+'" height="'+m.height+'" loading="lazy" decoding="async" alt="'+escape(m.title[i])+'">';
   const media=m.linkPreview?'<a data-reference-play-preview href="'+escape(m.source)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escape(m.title[i])+'">'+img+'</a>':img;
-  model.media='<figure class="event-reference-story-figure" data-reference-source-capture="'+escape(m.kind)+'">'+media+'</figure>';
+  model.media='<figure class="event-reference-story-figure" data-reference-source-capture="'+escape(m.kind)+'">'+media+(m.caption?'<figcaption>'+escape(m.caption[i])+'</figcaption>':'')+'</figure>';
   model.variant='illustrated';
  }
  if(t.story){
@@ -1246,7 +1258,7 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
  if(book&&!subordinate){
   item.summary=bookNarrative(book,i);
   item.meta=[...(Array.isArray(item.meta)?item.meta:[item.meta]),'<p class="event-reference-meta"><strong>ISBN:</strong> '+escape(book.isbn)+'</p>'];
-  item.primary=[...(item.primary||[]).map(markup=>typeof markup==='string'?markup.replaceAll('https://www.banhalmi.art/hu'+book.art,bookUrl(book,i)):markup),bookSource(book,i)];
+  item.primary=[...(item.primary||[]).map(markup=>typeof markup==='string'?markup.replaceAll('https://www.banhalmi.art/hu'+book.art,bookUrl(book,i)):markup),bookSource(book,i),...bookExternalSources(book,i)];
  }
  if(!subordinate)appendAmchamPeople(item,i);
  return '<li class="public-reference-row"'+(r.date?' data-reference-date="'+r.date+'"':'')+'>'+renderReferenceCard({...item,subordinate,onNarrative})+'</li>';
@@ -1447,7 +1459,7 @@ function renderProject(p,i,illustrated){
  const card=renderReferenceCard({variant:'project',classes:'reference-media-project grouped-reference-project',attributes:'id="project-'+p.id+'" tabindex="-1" aria-labelledby="project-title-'+p.id+'"',
   media:cover,title:escape(p.title[i]),titleId:'project-title-'+p.id,meta:dateLabel+(projectBook?'<p class="event-reference-meta"><strong>ISBN:</strong> '+escape(projectBook.isbn)+'</p>':''),personScope:[p.id],count:p.sub.length,
   summary:'<p class="event-reference-story">'+focusStory(p.description[i],p.id,i)+'</p>',details:projectStory,publication:referencePublicationLine('BANHALMI ART',art,i),
-  primary:[externalMedia(art,l[0]),...(projectBook?[bookSource(projectBook,i)]:[]),...p.sources.filter(x=>!projectBook||x.url!=='https://www.banhalmi.art/hu'+projectBook.art).map(x=>externalMedia(x.url,x.labels[i])),...(firstPartyWorkAlbums.get(p.id)||[]).map(row=>externalMedia(row.url,flickrAlbumLabel[i]))],
+  primary:[externalMedia(art,l[0]),...(projectBook?[bookSource(projectBook,i),...bookExternalSources(projectBook,i)]:[]),...p.sources.filter(x=>!projectBook||x.url!=='https://www.banhalmi.art/hu'+projectBook.art).map(x=>externalMedia(x.url,x.labels[i])),...(firstPartyWorkAlbums.get(p.id)||[]).map(row=>externalMedia(row.url,flickrAlbumLabel[i]))],
   sources:'<ol class="project-appearance-list">'+linkedEntries+'</ol>',
   label:referenceSourceLabel[i]});
  return '<li class="reference-project-row" data-reference-project="'+p.id+'" data-timeline-date="'+p.sortDate+'">'+card+'</li>';
@@ -1611,7 +1623,9 @@ for(const [i,path] of paths.entries()){
        node.about=commissionTopic(commissioned,i);
      }
      const book=bookByAnchor.get(card.id);
-     if(book){if(node.about)throw Error('Book cannot replace an existing topic: '+card.id);node.about=bookTopic(book,i);}
+     if(book){if(node.about)throw Error('Book cannot replace an existing topic: '+card.id);
+       for(const source of book.externalSources||[])if(!card.visibleSourceURLs.some(url=>referenceLinkKey(url,canonical)===referenceLinkKey(source.url,canonical)))throw Error('Book citation is not visible on its reference card: '+source.url);
+       node.about=bookTopic(book,i);}
      attachPublicFacts(node,card,i,canonical);
      if(card.schema)entryNodes.push(card.schema);
      const url=canonical+'#'+card.id;

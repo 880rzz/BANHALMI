@@ -135,5 +135,26 @@ for(const [path,locale] of files)test('Consolidated archival references preserve
  const zarido=sameCard(['id="reference-entry-e414ce7f314896a3c5b7"','/web/20210723222905/https://zarido.hu/','/web/20210723223130/https://zarido.hu/','/web/20210723223124/https://zarido.hu/']);
  assert.equal((zarido.match(/href="https:\/\/web\.archive\.org\/web\//g)||[]).length,3);
  assert.doesNotMatch(zarido,/href="https:\/\/zarido\.hu\//);
- assert.doesNotMatch(sameCard(['https://hivatasunk.hu/uploads/2022/06/HIV_2021_3-4_reklam_mentes-1.pdf#page=29']),/<img\b/);
+ const author=sameCard(['https://hivatasunk.hu/uploads/2022/06/HIV_2021_3-4_reklam_mentes-1.pdf#page=29','https://meszk.hu/wp-content/uploads/sites/7/2023/01/hivatasunk_2021_3-4.pdf#page=30','hivatasunk-2021-nagy-monika-source-capture.webp']);
+ assert.equal((author.match(/<img\b/g)||[]).length,1);
+ sameCard(['https://kultura.hu/percenkent-valtozo-kiallitas-nyilik-a-balatonnal/','https://hirado.hu/kultura-eletmod/muveszet-design/cikk/2021/07/30/percenkent-valtozo-kiallitas-nyilik-a-balatonnal','https://www.milcclub.com/post/theframe']);
+ sameCard(['Q9vXitVpo7Y','https://mandiner.hu/hirek/2016/10/otvenhatosok-portreibol-nyilt-kiallitas-new-yorkban']);
+ const folk=sameCard(['id="reference-entry-46da1a19d6d78e3d6740"','https://volksgruppen.orf.at/magyarok/stories/3273364/','https://www.napraforgok.at/vezetoseg','Hollabrunn']);
+ assert.equal((folk.match(/<img\b/g)||[]).length,1);
+ assert.match(folk,/data-reference-person/);
+ sameCard(['id="reference-entry-638f653471c324fbca10"','https://www.regegaleria.hu/generativart']);
+ sameCard(['om-system-day-2025-live-portrait-workshop','om-system-day-2025-programme-screenshot.webp','datetime="2025-11-07"','https://teddprobara.hu/event']);
+ sameCard(['fotoplus-om-system-pen-viko-2026','fotoplus-om-system-pen-2026-programme-screenshot.webp','datetime="2026-10-01"','https://www.fotoplus.hu/om_system_pen_speier_viko','Budapest']);
+ const world=sameCard(['id="reference-film-KeLVKz1jmgg"','yt-KeLVKz1jmgg.webp','datetime="2019-08-22"','datetime="2019-08-27"','datetime="2020-05-27"','https://mkik.hu/hirek/hamarosan-kezdodik-a-szakmak-olimpiaja-a-worldskills-kazan-2019']);
+ assert.match(html,/<li class="historical-film-card" data-archive-film="KeLVKz1jmgg" data-timeline-date="2019-08-22"/);
+ for(const asset of ['hivatasunk-2021-nagy-monika-source-capture.webp','om-system-day-2025-programme-screenshot.webp','fotoplus-om-system-pen-2026-programme-screenshot.webp']){
+  const nodes=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([,raw])=>{
+   const node=JSON.parse(raw);
+   return node['@graph']||[node];
+  }).filter(x=>x.image?.contentUrl?.endsWith('/'+asset));
+  assert.ok(nodes.length);
+  for(const {image} of nodes){
+   assert.ok(!image.creator&&!image.license&&!image.copyrightHolder&&!image.acquireLicensePage);
+  }
+ }
 });

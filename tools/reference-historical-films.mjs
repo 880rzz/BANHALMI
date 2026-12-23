@@ -21,6 +21,9 @@ for(const collection of archiveFilms){
      v.art&&!/^[a-z0-9-]+$/.test(v.art)||
      v.artistPublication&&(!/^https:\/\/www\.youtube\.com\/watch\?v=[0-9A-Za-z_-]{11}$/.test(v.artistPublication.url)||
        v.artistPublication.url.endsWith('='+v.id)||!validDate(v.artistPublication.date)||!v.eventDate||v.artistPublication.date<=v.eventDate)||
+     v.historicalContext&&(!v.eventDate||v.historicalContext.venue!==undefined&&(typeof v.historicalContext.venue!=='string'||!v.historicalContext.venue.trim())||!['city','labels','story',...(v.historicalContext.projectTitles?['projectTitles']:[])].every(key=>Array.isArray(v.historicalContext[key])&&v.historicalContext[key].length===3&&v.historicalContext[key].every(x=>typeof x==='string'&&x.trim()))||!Array.isArray(v.historicalContext.people)||v.historicalContext.people.some(person=>!person.name||!/^https:\/\//.test(person.url)||v.historicalContext.story.some(story=>story.split('{'+person.name+'}').length!==2)))||
+     v.eventDateEnd&&(!v.eventDate||!validDate(v.eventDateEnd)||v.eventDateEnd<v.eventDate)||
+     v.eventDateLabels&&(!Array.isArray(v.eventDateLabels)||v.eventDateLabels.length!==3||!v.eventDateLabels.every(x=>typeof x==='string'&&x.trim()))||
      v.eventDate&&(!validDate(v.eventDate)||!/^https:\/\//.test(v.eventDateSource)||v.uploadDate&&v.eventDate>v.uploadDate))
    throw Error('A historical film is missing a source, role or verified image: '+v.id);
   videos.add(v.id);
@@ -136,13 +139,15 @@ export function renderHistoricalFilm({collection,video:v,date:timelineDate,carri
  const l=labels[i],prefix=['','/de-at','/hu'][i];
  const link=(u,t)=>'<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(t)+'</a>';
    const brand=v.brands.length?v.brands.join(' · '):l.unknown;
-   const heading=alternate?['Rhythmic Gymnastics European Championships · Budapest','Europameisterschaften der Rhythmischen Sportgymnastik · Budapest','Ritmikus gimnasztika Európa-bajnokság · Budapest'][i]:v.title;
+   const heading=v.historicalContext?.projectTitles?.[i]||(alternate?['Rhythmic Gymnastics European Championships · Budapest','Europameisterschaften der Rhythmischen Sportgymnastik · Budapest','Ritmikus gimnasztika Európa-bajnokság · Budapest'][i]:v.title);
    const sourceWithDate=(source,label)=>link(sourceFilmURL(source.id),label)+' <span class="reference-source-date"><time datetime="'+e(source.uploadDate)+'">'+e(source.uploadDate)+'</time></span>';
 
    const isRhythmicChampionship=['KsIfME9_Euw','V8ukNSqlFQU'].includes(v.id);
-   const eventLabel=(isRhythmicChampionship?['Championship opening day','Erster Wettkampftag','Az Európa-bajnokság első napja']:v.artistPublication?['Event date · PRAE.HU','Veranstaltungsdatum · PRAE.HU','Az esemény dátuma · PRAE.HU']:['Exhibition opening','Ausstellungseröffnung','Kiállításmegnyitó'])[i];
-   const eventDate=v.eventDate?link(v.eventDateSource,eventLabel)+' <time datetime="'+e(v.eventDate)+'">'+e(new Intl.DateTimeFormat(['en','de-AT','hu-HU'][i],{dateStyle:'long',timeZone:'UTC'}).format(new Date(v.eventDate+'T00:00:00Z')))+'</time>':'';
-   const dateLabel=v.artistPublication?'':v.listedDate?l.dated:v.uploadDate?l.uploaded:collection.period?names[1][i]:'';
+   const eventLabel=(v.eventDateLabels||(isRhythmicChampionship?['Championship opening day','Erster Wettkampftag','Az Európa-bajnokság első napja']:v.artistPublication?['Event date · PRAE.HU','Veranstaltungsdatum · PRAE.HU','Az esemény dátuma · PRAE.HU']:['Exhibition opening','Ausstellungseröffnung','Kiállításmegnyitó']))[i];
+   const historical=v.historicalContext;
+   const formatEventDate=day=>e(new Intl.DateTimeFormat(['en','de-AT','hu-HU'][i],{dateStyle:'long',timeZone:'UTC'}).format(new Date(day+'T00:00:00Z')));
+   const eventDate=v.eventDate?(historical?'':link(v.eventDateSource,eventLabel)+' ')+'<time datetime="'+e(v.eventDate)+'">'+formatEventDate(v.eventDate)+'</time>'+(v.eventDateEnd?' – <time datetime="'+e(v.eventDateEnd)+'">'+formatEventDate(v.eventDateEnd)+'</time>':'')+(historical?' · '+[historical.venue,historical.city[i]].filter(Boolean).map(e).join(' · '):''):'';
+   const dateLabel=v.artistPublication?'':v.listedDate?l.dated:v.uploadDate?l.uploaded:historical?'':collection.period?names[1][i]:'';
    const dateValue=v.listedDate||v.uploadDate||collection.period;
    const date=dateLabel?e(dateLabel)+': '+(validDate(dateValue)?'<time datetime="'+e(dateValue)+'">'+e(dateValue)+'</time>':e(dateValue)):'';
    const p=v.art?link('https://www.banhalmi.art'+prefix+'/exhibitions/'+v.art+'.html',l.art)+(v.art==='ebredes'?' · '+link('https://www.banhalmi.art'+prefix+'/books/book-ebredes.html',l.book):''):'';
@@ -156,15 +161,17 @@ export function renderHistoricalFilm({collection,video:v,date:timelineDate,carri
     artistLink+', deutscher Trance-DJ und Grammy-nominierter Produzent, trat im Coke Club in Siófok auf. Die Fassung auf seinem offiziellen Kanal zeigt das HIPStudio-Logo.',
     'A siófoki Coke Clubban '+artistLink+' német trance DJ és Grammy-jelölt producer lépett fel. A hivatalos csatornáján közzétett változatban látható a HIPStudio logója.'
    ][i]:'';
+   let contextualStory=historical?e(historical.story[i]):'';
+   for(const person of historical?.people||[])contextualStory=contextualStory.replace(e('{'+person.name+'}'),referencePersonAnchor(person.name,person.url));
    const summary='<p class="event-reference-story">'+e(productionLabels[v.production][i])+'</p>'+
-    (eventStory?'<p class="event-reference-story">'+eventStory+'</p>':'');
+    (eventStory?'<p class="event-reference-story">'+eventStory+'</p>':'')+(contextualStory?'<p class="event-reference-story">'+contextualStory+'</p>':'');
    const playlistContext=carriesPlaylist?'<p>'+e(descriptions[collection.id][i])+'</p>':'';
    const details=v.otherCredit?'<details class="reference-publication-links project-story"><summary>'+e(['Project details','Projektdetails','A projekt részletei'][i])+'</summary><p>'+e(l.other+': '+v.otherCredit)+'</p></details>':'';
    const card=renderReferenceCard({variant:'film',attributes:subordinate?'':'id="reference-film-'+e(v.id)+'"',media,title:e(heading),meta,summary,details,publication:referencePublicationLine(v.uploader,sourceFilmURL(v.id),i),subordinate,onNarrative,label:referenceSourceLabel[i],
     primary:[alternate?sourceWithDate(v,['YouTube · HIPStudio event film','YouTube · HIPStudio-Veranstaltungsfilm','YouTube · HIPStudio rendezvényfilm'][i]):link(sourceFilmURL(v.id),['Original video','Originalvideo','Eredeti videó'][i]),alternate?sourceWithDate(alternate,['YouTube · BANHALMI Photography photo archive','YouTube · BANHALMI Photography Fotoarchiv','YouTube · BANHALMI Photography fotóarchívum'][i]):'',
 v.artistPublication?link(v.artistPublication.url,['YouTube · Paul van Dyk’s official channel','YouTube · Offizieller Kanal von Paul van Dyk','YouTube · Paul van Dyk hivatalos csatornája'][i])+
       ' <span class="reference-source-date"><time datetime="'+e(v.artistPublication.date)+'">'+e(v.artistPublication.date)+'</time></span>':'',
- carriesPlaylist?link(collection.url,collection.title):'',p],
+ carriesPlaylist?link(collection.url,collection.title):'',historical?link(v.eventDateSource,historical.labels[i]):'',p],
     sources:playlistContext,
     aliases:(alternate?'<span data-reference-legacy id="reference-film-'+e(alternate.id)+'" data-archive-film="'+e(alternate.id)+'" tabindex="-1"></span>':'')+(carriesPlaylist&&collection.id==='hipstudio'?'<span data-reference-legacy id="historical-film-archive" tabindex="-1"></span><span data-reference-legacy id="historical-film-heading" tabindex="-1"></span>':'')});
    return '<li class="historical-film-card" data-archive-film="'+e(v.id)+'"'+(validDate(timelineDate)?' data-timeline-date="'+e(timelineDate)+'"':'')+'>'+card+'</li>';

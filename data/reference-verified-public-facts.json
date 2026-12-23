@@ -98,5 +98,149 @@
         "url": "https://www.insomniac.com/magazine/the-kids-are-all-right-krafty-kuts/"
       }
     ]
+  },
+  {
+    "id": "reference-film-mzJBT5SLM6U",
+    "eventName": [
+      "NiteRise Beachball Party — Chicane LIVE",
+      "NiteRise Beachball Party — Chicane LIVE",
+      "NiteRise Beachball Party — Chicane LIVE"
+    ],
+    "eventDate": "2009-06-27",
+    "venue": "Annagora Aquapark · Sundance Park",
+    "city": [
+      "Balatonfüred",
+      "Balatonfüred",
+      "Balatonfüred"
+    ],
+    "country": "HU",
+    "organizer": "Rise FM",
+    "source": "https://vaskarika.hu/hirek/reszletek/1034/fergeteges_chicane_buli_balatonfureden/",
+    "performers": [
+      {
+        "type": "Person",
+        "name": "Chicane (Nick Bracegirdle)",
+        "url": "https://www.armadamusic.com/artists/chicane"
+      }
+    ]
+  },
+  {
+    "id": "reference-film-XbYEqSck8cY",
+    "eventName": [
+      "96.4 Roxy Radio studio opening",
+      "96.4 Roxy Radio: Studioeröffnung",
+      "A 96.4 Roxy Rádió látványstúdiójának indulása"
+    ],
+    "eventDate": "2010-09-06",
+    "venue": "Aréna Plaza",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "organizer": "96.4 Roxy Rádió",
+    "source": "https://www.mediainfo.hu/hirek/article.php?id=17661"
+  },
+  {
+    "id": "reference-film-xybbrNusPCI",
+    "eventName": [
+      "Rise FM NiteRise — Thomas Gold at Coke Club",
+      "Rise FM NiteRise — Thomas Gold im Coke Club",
+      "Rise FM NiteRise — Thomas Gold a Coke Clubban"
+    ],
+    "eventDate": "2010-08-20",
+    "venue": "Coke Club",
+    "city": [
+      "Siófok",
+      "Siófok",
+      "Siófok"
+    ],
+    "country": "HU",
+    "organizer": "Rise FM",
+    "source": "https://www.pulzar.hu/partyajanlok/2010/08/20/nite-rise-party",
+    "performers": [
+      {
+        "type": "Person",
+        "name": "Thomas Gold",
+        "url": "https://www.armadamusicpublishing.com/roster/thomas-gold"
+      }
+    ]
+  },
+  {
+    "id": "reference-film-ZQrHprdDgyo",
+    "eventName": [
+      "Rise FM NiteRise Summer Shutdown 2011",
+      "Rise FM NiteRise Summer Shutdown 2011",
+      "Rise FM NiteRise Summer Shutdown 2011"
+    ],
+    "eventDate": "2011-08-20",
+    "venue": "Coke Club",
+    "city": [
+      "Siófok",
+      "Siófok",
+      "Siófok"
+    ],
+    "country": "HU",
+    "organizer": "Rise FM",
+    "source": "https://www.pulzar.hu/partyajanlok/2011/08/20/niterise-summer-shutdown.coke-club-siofok"
+  },
+  {
+    "id": "reference-entry-1ce182932772e8ac0e0b",
+    "eventName": [
+      "Art to Go · Olympus and Starbucks charity exhibition",
+      "Kunst zum Mitnehmen · Benefizausstellung von Olympus und Starbucks",
+      "Művészet Elvitelre · az Olympus és a Starbucks jótékonysági kiállítása"
+    ],
+    "eventDate": "2021-09-20",
+    "endDate": "2021-12-21",
+    "venue": "Starbucks · 11 Budapest cafés",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "organizers": [
+      "Olympus",
+      "Starbucks Magyarország",
+      "HPIX Kft."
+    ],
+    "source": "https://www.milcclub.com/post/a-nagy-mentoakcio"
+  },
+  {
+    "id": "reference-film-nuH93Lys9vo",
+    "eventName": [
+      "burn Yard Live · Budapest",
+      "burn Yard Live · Budapest",
+      "burn Yard Live · Budapest"
+    ],
+    "eventDate": "2013-07-26",
+    "venue": "Budapest",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "source": "https://www.webwire.com/ViewPressRel.asp?aId=175826"
+  },
+  {
+    "id": "reference-film-NYlOTbqBZbI",
+    "eventName": [
+      "Monster Energy Budapest Fridge Festival · 2011",
+      "Monster Energy Budapest Fridge Festival · 2011",
+      "Monster Energy Budapest Fridge Fesztivál · 2011"
+    ],
+    "eventDate": "2011-11-10",
+    "endDate": "2011-11-13",
+    "venue": "Városligeti Műjégpálya",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "source": "https://www.mozgasvilag.hu/si-snowboard/hirek/kinyitottak-a-hutot---megnyitott-a-fridge"
   }
 ]

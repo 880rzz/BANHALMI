@@ -189,7 +189,15 @@
           "source": "https://i.ytimg.com/vi/KeLVKz1jmgg/hqdefault.jpg",
           "width": 480,
           "height": 360
-        }
+        },
+        "eventDate": "2019-08-22",
+        "eventDateEnd": "2019-08-27",
+        "eventDateSource": "https://mkik.hu/hirek/hamarosan-kezdodik-a-szakmak-olimpiaja-a-worldskills-kazan-2019",
+        "eventDateLabels": [
+          "MKIK · WorldSkills Kazan competition dates",
+          "MKIK · Termine von WorldSkills Kazan",
+          "MKIK · a WorldSkills Kazan verseny időpontja"
+        ]
       },
       {
         "id": "tcbCjjPgV2E",
@@ -243,6 +251,35 @@
           "source": "https://i.ytimg.com/vi/nuH93Lys9vo/hqdefault.jpg",
           "width": 480,
           "height": 360
+        },
+        "eventDate": "2013-07-26",
+        "eventDateSource": "https://www.webwire.com/ViewPressRel.asp?aId=175826",
+        "historicalContext": {
+          "city": [
+            "Budapest",
+            "Budapest",
+            "Budapest"
+          ],
+          "labels": [
+            "burn · organizer’s press release and event details",
+            "burn · Veranstaltermitteilung und Veranstaltungsdaten",
+            "burn · szervezői közlemény és eseményadatok"
+          ],
+          "story": [
+            "The burn Energy Drink initiative brought music, motorsport, street art and action sports together in a former industrial space in Budapest. The Budapest HIPStudio team was the contracted official event photography team for burn Yard Live. We photographed {Kimi Räikkönen}, the 2007 Formula 1 world champion and then Lotus F1 driver, and {Avicii}, the Swedish DJ and producer, during the event.",
+            "Die Initiative von burn Energy Drink vereinte Musik, Motorsport, Street-Art und Actionsport in einem ehemaligen Industriegebäude in Budapest. Das Budapester HIPStudio-Team war als offizielles Fototeam für burn Yard Live beauftragt. Bei der Veranstaltung fotografierten wir {Kimi Räikkönen}, Formel-1-Weltmeister 2007 und damaliger Lotus-F1-Fahrer, sowie {Avicii}, den schwedischen DJ und Produzenten.",
+            "A burn Energy Drink kezdeményezése egy egykori budapesti ipari épületben kapcsolta össze a zenét, az autósportot, az utcai művészetet és az extrém sportokat. A budapesti HIPStudio csapataként a burn Yard Live szerződött, hivatalos rendezvényfotósai voltunk. Az eseményen {Kimi Räikkönen} 2007-es Forma–1-világbajnokot, a Lotus akkori pilótáját, és {Avicii} svéd DJ-t és zenei producert fotóztuk."
+          ],
+          "people": [
+            {
+              "name": "Kimi Räikkönen",
+              "url": "https://www.formula1.com/en/information/drivers-hall-of-fame-kimi-raikkonen.4Ykdt9U76gWO40cNbjaMXf"
+            },
+            {
+              "name": "Avicii",
+              "url": "https://avicii.com/"
+            }
+          ]
         }
       },
       {
@@ -659,12 +696,37 @@
         ],
         "brandRole": "named-context",
         "production": "studio-upload",
-        "listedDate": "2009-06-27",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-mzJBT5SLM6U.webp",
           "source": "https://i.ytimg.com/vi/mzJBT5SLM6U/hqdefault.jpg",
           "width": 480,
           "height": 360
+        },
+        "eventDate": "2009-06-27",
+        "eventDateSource": "https://vaskarika.hu/hirek/reszletek/1034/fergeteges_chicane_buli_balatonfureden/",
+        "historicalContext": {
+          "venue": "Annagora Aquapark · Sundance Park",
+          "city": [
+            "Balatonfüred",
+            "Balatonfüred",
+            "Balatonfüred"
+          ],
+          "labels": [
+            "Vaskarika · contemporary event report (photos: Házi Zsolt)",
+            "Vaskarika · damaliger Veranstaltungsbericht (Fotos: Házi Zsolt)",
+            "Vaskarika · korabeli rendezvénypublikáció (fotó: Házi Zsolt)"
+          ],
+          "story": [
+            "RISE FM invited {Chicane (Nick Bracegirdle)}, the British electronic-music producer behind tracks including Offshore and Saltwater, to perform at Annagora Aquapark. Contemporary reporting records the 27 June concert as his first performance in Hungary. The HIPStudio archive video is separate from the report’s photographs, credited to Házi Zsolt.",
+            "RISE FM lud {Chicane (Nick Bracegirdle)}, den britischen Elektronikmusikproduzenten hinter Titeln wie Offshore und Saltwater, in den Annagora Aquapark ein. Der damalige Bericht bezeichnet den Auftritt am 27. Juni als seinen ersten in Ungarn. Das HIPStudio-Archivvideo ist von den dort Házi Zsolt zugeschriebenen Fotos getrennt.",
+            "A RISE FM meghívására az Annagora Aquaparkban lépett fel {Chicane (Nick Bracegirdle)}, az Offshore és a Saltwater című dalok brit elektronikus zenei producere. A korabeli beszámoló szerint a június 27-i koncert volt az első magyarországi fellépése. A HIPStudio archív filmje külön forrás; a cikkben szereplő fotók szerzője Házi Zsolt."
+          ],
+          "people": [
+            {
+              "name": "Chicane (Nick Bracegirdle)",
+              "url": "https://www.armadamusic.com/artists/chicane"
+            }
+          ]
         }
       },
       {
@@ -944,6 +1006,32 @@
           "source": "https://i.ytimg.com/vi/XbYEqSck8cY/hqdefault.jpg",
           "width": 480,
           "height": 360
+        },
+        "eventDate": "2010-09-06",
+        "eventDateSource": "https://www.mediainfo.hu/hirek/article.php?id=17661",
+        "historicalContext": {
+          "venue": "Aréna Plaza",
+          "city": [
+            "Budapest",
+            "Budapest",
+            "Budapest"
+          ],
+          "labels": [
+            "Médiainfó · opening announcement (2 September 2010)",
+            "Médiainfó · Ankündigung der Eröffnung (2. September 2010)",
+            "Médiainfó · a megnyitó bejelentése (2010. szeptember 2.)"
+          ],
+          "story": [
+            "The historical HIPStudio video documents the opening of the radio station’s publicly visible studio in Budapest’s Aréna Plaza. In a contemporary report, {Alexander Skvortsov}, managing director of Roxy Radio at the time, explained the new concept: listeners would be able to visit the station while it broadcast. The press announcement is event context, not a separate photo credit.",
+            "Das historische HIPStudio-Video dokumentiert die Eröffnung des öffentlich einsehbaren Radiostudios in der Budapester Aréna Plaza. Im damaligen Pressebericht erläuterte {Alexander Skvortsov}, seinerzeit Geschäftsführer von Roxy Radio, das neue Konzept: Hörer konnten während der Live-Sendung das Studio besuchen. Der Pressebericht ist Veranstaltungskontext, kein eigenständiger Fotocredit.",
+            "A HIPStudio korabeli filmje a Roxy Rádió budapesti, Aréna Plaza-i látványstúdiójának indulását dokumentálja. A megnyitóról szóló sajtóbeszámolóban {Alexander Skvortsov}, a Roxy Rádió akkori ügyvezető igazgatója ismertette az új koncepciót: a hallgatók élő adás közben is ellátogathattak a stúdióhoz. A sajtócikk az esemény háttere, nem külön fotómegjelenés."
+          ],
+          "people": [
+            {
+              "name": "Alexander Skvortsov",
+              "url": "https://24.hu/fn/uzleti-tippek/2009/11/13/terjeszkedne_roxy_radio/"
+            }
+          ]
         }
       },
       {
@@ -1247,6 +1335,50 @@
           "source": "https://i.ytimg.com/vi/NYlOTbqBZbI/hqdefault.jpg",
           "width": 480,
           "height": 360
+        },
+        "eventDate": "2011-11-10",
+        "eventDateEnd": "2011-11-13",
+        "eventDateSource": "https://www.mozgasvilag.hu/si-snowboard/hirek/kinyitottak-a-hutot---megnyitott-a-fridge",
+        "historicalContext": {
+          "venue": "Városligeti Műjégpálya",
+          "city": [
+            "Budapest",
+            "Budapest",
+            "Budapest"
+          ],
+          "projectTitles": [
+            "Monster Energy Budapest Fridge Festival · 2011",
+            "Monster Energy Budapest Fridge Festival · 2011",
+            "Monster Energy Budapest Fridge Fesztivál · 2011"
+          ],
+          "labels": [
+            "Mozgásvilág · festival dates and venue",
+            "Mozgásvilág · Festivalzeitraum und Veranstaltungsort",
+            "Mozgásvilág · a fesztivál dátuma és helyszíne"
+          ],
+          "story": [
+            "At the 2011 festival, MEEX combined international snowboard and freeski competitions with electronic music concerts at the City Park Ice Rink. Our Budapest HIPStudio team was the contracted official photographers. The programme included {Steve Aoki}, American DJ and producer; {Parov Stelar}, Austrian musician and electro-swing pioneer; Scooter with frontman {H.P. Baxxter}; and {Dub FX}, Australian beatboxer and live-looping musician. FridgeTVofficial published this video, which separately credits HIPStudio; that credit does not extend to other films in the playlist.",
+            "Beim Festival 2011 verband MEEX internationale Snowboard- und Freeski-Wettbewerbe mit elektronischer Musik auf der Eisbahn im Stadtwäldchen. Unser Budapester HIPStudio-Team war als offizielles Fototeam beauftragt. Zum Programm zählten {Steve Aoki}, US-amerikanischer DJ und Produzent, {Parov Stelar}, österreichischer Musiker und Electro-Swing-Pionier, Scooter mit Frontmann {H.P. Baxxter} sowie {Dub FX}, australischer Beatboxer und Live-Looping-Musiker. FridgeTVofficial veröffentlichte dieses Video, das HIPStudio gesondert nennt; der Credit gilt nicht für andere Filme in der Playlist.",
+            "A MEEX 2011-es fesztiválja nemzetközi snowboard- és freeski-versenyeket kapcsolt össze elektronikus zenei koncertekkel a Városligeti Műjégpályán. A budapesti HIPStudio csapataként szerződött, hivatalos fotósai voltunk a rendezvénynek. A program fellépői között volt {Steve Aoki} amerikai DJ és producer, {Parov Stelar} osztrák zenész, az electro swing úttörője, a Scooter élén {H.P. Baxxter}, valamint {Dub FX} ausztrál beatbox- és live-looping előadó. A videót a FridgeTVofficial tette közzé, és a filmben a HIPStudio külön kreditet kapott. Ez a kredit nem vonatkozik a lejátszási lista többi filmjére."
+          ],
+          "people": [
+            {
+              "name": "Steve Aoki",
+              "url": "https://paramountartists.com/artist/steve-aoki"
+            },
+            {
+              "name": "Parov Stelar",
+              "url": "https://www.musicexport.at/artist/parov-stelar/"
+            },
+            {
+              "name": "H.P. Baxxter",
+              "url": "https://www1.wdr.de/fernsehen/rockpalast/bands/scooter_banduebersicht100.html"
+            },
+            {
+              "name": "Dub FX",
+              "url": "https://www.exitfest.org/en/australian-musical-visionary-dub-fx-coming-to-belgrade-on-september-23"
+            }
+          ]
         }
       },
       {
@@ -2047,6 +2179,32 @@
           "source": "https://i.ytimg.com/vi/xybbrNusPCI/hqdefault.jpg",
           "width": 480,
           "height": 360
+        },
+        "eventDate": "2010-08-20",
+        "eventDateSource": "https://www.pulzar.hu/partyajanlok/2010/08/20/nite-rise-party",
+        "historicalContext": {
+          "venue": "Coke Club",
+          "city": [
+            "Siófok",
+            "Siófok",
+            "Siófok"
+          ],
+          "labels": [
+            "Pulzar · 2010 NiteRise programme",
+            "Pulzar · NiteRise-Programm 2010",
+            "Pulzar · 2010-es NiteRise-program"
+          ],
+          "story": [
+            "The 2010 NiteRise summer finale was held at the Siófok Coke Club. The historic HIPStudio film names {Thomas Gold}, the German house DJ and producer. RISE FM’s programme announced a full day of live broadcasting from the venue and an evening with the NiteForce team.",
+            "Der NiteRise-Sommerabschluss 2010 fand im Coke Club Siófok statt. Das historische HIPStudio-Video nennt {Thomas Gold}, deutschen House-DJ und Produzenten. Das Programm von RISE FM kündigte einen ganzen Tag Live-Radio vom Veranstaltungsort und einen Abend mit dem NiteForce-Team an.",
+            "A 2010-es NiteRise nyári szezonzáróját a siófoki Coke Clubban rendezték. A HIPStudio korabeli filmjének nevesített fellépője {Thomas Gold} német house DJ és producer. A RISE FM programja egész napos helyszíni élő adást és esti NiteForce DJ-programot hirdetett."
+          ],
+          "people": [
+            {
+              "name": "Thomas Gold",
+              "url": "https://www.armadamusicpublishing.com/roster/thomas-gold"
+            }
+          ]
         }
       },
       {
@@ -2392,14 +2550,52 @@
           "Rise FM"
         ],
         "brandRole": "named-context",
-        "production": "studio-upload",
-        "listedDate": "2011-08-20",
+        "production": "credited-video",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-ZQrHprdDgyo.webp",
           "source": "https://i.ytimg.com/vi/ZQrHprdDgyo/hqdefault.jpg",
           "width": 480,
           "height": 360
-        }
+        },
+        "eventDate": "2011-08-20",
+        "eventDateSource": "https://www.pulzar.hu/partyajanlok/2011/08/20/niterise-summer-shutdown.coke-club-siofok",
+        "historicalContext": {
+          "venue": "Coke Club",
+          "city": [
+            "Siófok",
+            "Siófok",
+            "Siófok"
+          ],
+          "labels": [
+            "Pulzar · 2011 Summer Shutdown programme",
+            "Pulzar · Summer-Shutdown-Programm 2011",
+            "Pulzar · 2011-es Summer Shutdown program"
+          ],
+          "story": [
+            "RISE FM returned to Siófok for the 2011 NiteRise summer finale, broadcasting from Coke Club. The event programme listed the NiteForce DJs {Roberto}, {Nikola}, {Davis} and {Andro}. The original archive video credits HIPStudio and Norbert Bánhalmi explicitly; the contemporary programme provides independent context for the event.",
+            "RISE FM kehrte 2011 zum NiteRise-Sommerabschluss nach Siófok zurück und sendete aus dem Coke Club. Das Programm nannte die NiteForce-DJs {Roberto}, {Nikola}, {Davis} und {Andro}. Das Originalvideo nennt HIPStudio und Norbert Bánhalmi ausdrücklich als Produzenten; das damalige Programm belegt den Veranstaltungskontext.",
+            "A RISE FM 2011-es NiteRise nyári szezonzárójára ismét a siófoki Coke Clubba költözött az élő adás. A programban a NiteForce DJ alakulat tagjai, {Roberto}, {Nikola}, {Davis} és {Andro} szerepeltek. Az archív videó eredeti leírása konkrétan a HIPStudiót és Bánhalmi Norbertet nevezi meg készítőként; a korabeli program az esemény hátterét igazolja."
+          ],
+          "people": [
+            {
+              "name": "Roberto",
+              "url": "https://www.pulzar.hu/muveszek/roberto"
+            },
+            {
+              "name": "Nikola",
+              "url": "https://www.pulzar.hu/muveszek/nikola"
+            },
+            {
+              "name": "Davis",
+              "url": "https://www.pulzar.hu/muveszek/davis"
+            },
+            {
+              "name": "Andro",
+              "url": "https://www.pulzar.hu/muveszek/andro"
+            }
+          ]
+        },
+        "uploadDate": "2011-08-21"
       },
       {
         "id": "EPHtG8nVZaw",

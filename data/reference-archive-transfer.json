@@ -699,9 +699,9 @@
           "A budapesti narancsszínű fényshow kulisszái és a holland szurkolói zóna fotós dokumentációja."
         ],
         "detail": [
-          "In June 2021, ahead of the Netherlands–Czech Republic match, Norbert Bánhalmi photographed the Budapest light show and covered the fan zone at the City Park Ice Rink. His retrospective distinguishes his still photography and short clips from the campaign video made by another crew. OnsOranje’s June 27 report credits KNVB Media for its own lead image; the photograph shown here is from Bánhalmi’s project archive.",
-          "Im Juni 2021 fotografierte Norbert Bánhalmi vor dem Spiel Niederlande–Tschechien die Budapester Lichtshow und dokumentierte die Fanzone bei der Eislaufbahn im Stadtwäldchen. In seinem Rückblick trennt er seine Fotografie und kurzen Clips vom Kampagnenvideo des anderen Teams. Das Aufmacherbild im OnsOranje-Bericht vom 27. Juni trägt den Credit KNVB Media; das hier gezeigte Foto stammt aus Bánhalmis Projektarchiv.",
-          "Bánhalmi Norbert 2021 júniusában, a Hollandia–Csehország mérkőzés előtt fotózta a budapesti lézershow-t, majd a Városligeti Műjégpálya szurkolói zónáját. A visszatekintés külön kezeli az általa készített fotókat és rövid klipeket, valamint a másik stáb kampányfilmjét. Az OnsOranje június 27-i cikkének nyitóképét a KNVB Media jegyzi; az itt látható kép Bánhalmi saját projektarchívumából származik."
+          "In June 2021, ahead of the Netherlands–Czech Republic match, Norbert Bánhalmi photographed the Budapest light show and covered the fan zone at the City Park Ice Rink. His retrospective distinguishes his still photography and short clips from the campaign video made by another crew. OnsOranje’s June 27 report credits KNVB Media for its own lead image; the photograph shown here is from Bánhalmi’s project archive. Bridges Magazine and Híradó separately describe his official Budapest photography role for the Dutch national team; these are reports about his role, not attribution of the federation’s lead image.",
+          "Im Juni 2021 fotografierte Norbert Bánhalmi vor dem Spiel Niederlande–Tschechien die Budapester Lichtshow und dokumentierte die Fanzone bei der Eislaufbahn im Stadtwäldchen. In seinem Rückblick trennt er seine Fotografie und kurzen Clips vom Kampagnenvideo des anderen Teams. Das Aufmacherbild im OnsOranje-Bericht vom 27. Juni trägt den Credit KNVB Media; das hier gezeigte Foto stammt aus Bánhalmis Projektarchiv. Bridges Magazine und Híradó berichten über seine offizielle fotografische Rolle für die niederländische Nationalmannschaft in Budapest; damit ist das Aufmacherbild des Verbands nicht ihm zugeschrieben.",
+          "Bánhalmi Norbert 2021 júniusában, a Hollandia–Csehország mérkőzés előtt fotózta a budapesti lézershow-t, majd a Városligeti Műjégpálya szurkolói zónáját. A visszatekintés külön kezeli az általa készített fotókat és rövid klipeket, valamint a másik stáb kampányfilmjét. Az OnsOranje június 27-i cikkének nyitóképét a KNVB Media jegyzi; az itt látható kép Bánhalmi saját projektarchívumából származik. A Bridges Magazine és a Híradó külön is beszámol arról, hogy a holland válogatott hivatalos budapesti fotósa volt; ezek a szerepről szóló sajtóbeszámolók, nem a szövetségi cikk nyitóképének fotóskreditjei."
         ]
       },
       "ownedMedia": {
@@ -747,6 +747,24 @@
             "Projektbericht des Fotografen (HU)",
             "Fotós beszámoló (HU)"
           ]
+        },
+        {
+          "url": "https://sms-bridges.com/reveal-your-artistic-side/",
+          "labels": [
+            "Bridges Magazine: photographer role (press)",
+            "Bridges Magazine: fotografische Rolle (Presse)",
+            "Bridges Magazine: a fotósi szerep (sajtó)"
+          ],
+          "datePublished": "2021-11-24"
+        },
+        {
+          "url": "https://hirado.hu/kultura-eletmod/muveszet-design/cikk/2021/07/30/percenkent-valtozo-kiallitas-nyilik-a-balatonnal",
+          "labels": [
+            "Híradó: Budapest assignment (press)",
+            "Híradó: Budapester Auftrag (Presse)",
+            "Híradó: budapesti megbízás (sajtó)"
+          ],
+          "datePublished": "2021-07-30"
         }
       ]
     },
@@ -1281,6 +1299,219 @@
           "Kivágás az ORF régi telefonok újrahasznosításáról szóló cikkéből"
         ]
       }
+    },
+    {
+      "url": "https://hivatasunk.hu/uploads/2022/06/HIV_2021_3-4_reklam_mentes-1.pdf",
+      "sourceCapture": {
+        "path": "/assets/img/references/media/hivatasunk-2021-nagy-monika-source-capture.webp",
+        "width": 296,
+        "height": 409,
+        "source": "https://meszk.hu/wp-content/uploads/sites/7/2023/01/hivatasunk_2021_3-4.pdf#page=30",
+        "kind": "publication-spread",
+        "title": [
+          "Hivatásunk screenshot · Mónika Nagy’s author portrait and printed photo credit",
+          "Hivatásunk-Bildschirmausschnitt · Autorenporträt von Mónika Nagy mit gedrucktem Fotocredit",
+          "Hivatásunk-képernyőrészlet · Nagy Mónika szerzőportréja a nyomtatott fotókredittel"
+        ],
+        "caption": [
+          "Hivatásunk screenshot · Mónika Nagy’s author portrait and printed photo credit",
+          "Hivatásunk-Bildschirmausschnitt · Autorenporträt von Mónika Nagy mit gedrucktem Fotocredit",
+          "Hivatásunk-képernyőrészlet · Nagy Mónika szerzőportréja a nyomtatott fotókredittel"
+        ]
+      },
+      "links": [
+        {
+          "url": "https://meszk.hu/wp-content/uploads/sites/7/2023/01/hivatasunk_2021_3-4.pdf#page=30",
+          "labels": [
+            "MESZK mirror · Hivatásunk print page 26 (PDF page 30)",
+            "MESZK-Spiegel · Hivatásunk, gedruckte S. 26 (PDF-S. 30)",
+            "MESZK-tükör · Hivatásunk, nyomtatott 26. oldal (PDF 30. oldal)"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://kultura.hu/percenkent-valtozo-kiallitas-nyilik-a-balatonnal/",
+      "links": [
+        {
+          "url": "https://hirado.hu/kultura-eletmod/muveszet-design/cikk/2021/07/30/percenkent-valtozo-kiallitas-nyilik-a-balatonnal",
+          "labels": [
+            "Híradó.hu · exhibition report with individual photo credits",
+            "Híradó.hu · Ausstellungsbericht mit Einzelcredits",
+            "Híradó.hu · kiállítási cikk, képenkénti fotókredittel"
+          ],
+          "datePublished": "2021-07-30"
+        },
+        {
+          "url": "https://www.milcclub.com/post/theframe",
+          "labels": [
+            "MILC Club · exhibition report with an individually credited photograph",
+            "MILC Club · Ausstellungsbericht mit einzeln ausgewiesenem Fotocredit",
+            "MILC Club · kiállítási cikk, külön jelölt fotókredittel"
+          ],
+          "datePublished": "2021-11-12"
+        }
+      ]
+    },
+    {
+      "url": "https://mandiner.hu/belfold/2024/10/azt-akartam-hogy-ez-vilagga-menjen-harom-hos-new-york-kornyekerol",
+      "links": [
+        {
+          "url": "https://mandiner.hu/hirek/2016/10/otvenhatosok-portreibol-nyilt-kiallitas-new-yorkban",
+          "labels": [
+            "Mandiner · contemporary report on the New York opening",
+            "Mandiner · zeitgenössischer Bericht zur New Yorker Eröffnung",
+            "Mandiner · korabeli tudósítás a New York-i megnyitóról"
+          ],
+          "datePublished": "2016-10-23"
+        }
+      ]
+    },
+    {
+      "url": "https://volksgruppen.orf.at/magyarok/stories/3269827/",
+      "links": [
+        {
+          "url": "https://volksgruppen.orf.at/magyarok/stories/3273364/",
+          "labels": [
+            "ORF Magyarok · sunflower field photo feature with credits",
+            "ORF Magyarok · Fotoreportage im Sonnenblumenfeld mit Fotocredits",
+            "ORF Magyarok · napraforgómezős képriport fotókredittel"
+          ],
+          "datePublished": "2024-09-16"
+        },
+        {
+          "url": "https://www.napraforgok.at/vezetoseg",
+          "labels": [
+            "Napraforgók · official leadership portraits and photo credit",
+            "Napraforgók · offizielle Porträts der Leitung und Fotocredit",
+            "Napraforgók · hivatalos vezetőségi portrék és fotókredit"
+          ]
+        }
+      ],
+      "story": {
+        "summary": [
+          "Norbert Bánhalmi photographed the Vienna-based Napraforgók folk dance ensemble in a sunflower field near Hollabrunn, Lower Austria, for its traditional costume digitisation project.",
+          "Norbert Bánhalmi fotografierte das Wiener Volkstanzensemble Napraforgók für dessen Trachten-Digitalisierungsprojekt in einem Sonnenblumenfeld bei Hollabrunn, Niederösterreich.",
+          "Bánhalmi Norbert az alsó-ausztriai Hollabrunn közelében, egy napraforgótáblában fotózta a bécsi Napraforgók együttesét a népviseleteket bemutató digitalizációs projekt részeként."
+        ],
+        "detail": [
+          "Artistic director Zsuzsanna Németh spoke about the project. ORF and the ensemble identify the photographs separately from their editorial text.",
+          "Die künstlerische Leiterin Zsuzsanna Németh erläuterte das Projekt. ORF und Ensemble weisen die Fotos getrennt von ihren redaktionellen Texten aus.",
+          "Németh Zsuzsanna művészeti vezető ismertette a projektet. Az ORF és az egyesület a szövegektől külön tünteti fel a fotók kreditjét."
+        ]
+      }
+    },
+    {
+      "url": "https://veszpremkukac.hu/kiallitas-az-internet-hazugsagai/",
+      "links": [
+        {
+          "url": "https://www.regegaleria.hu/generativart",
+          "labels": [
+            "Rege Galéria · official Digitális Illúziók exhibition page",
+            "Rege Galéria · offizielle Ausstellungsseite „Digitális Illúziók“",
+            "Rege Galéria · a Digitális Illúziók hivatalos kiállítási oldala"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://teddprobara.hu/event",
+      "aliases": [
+        "om-system-day-2025-live-portrait-workshop"
+      ],
+      "title": [
+        "OM SYSTEM Day 2025 · Live portrait workshop",
+        "OM SYSTEM Day 2025 · Live-Porträtworkshop",
+        "OM SYSTEM Day 2025 · Élő portréworkshop"
+      ],
+      "eventDate": "2025-11-07",
+      "eventDateSource": "https://teddprobara.hu/event",
+      "primaryLabels": [
+        "Tedd Próbára! · official programme",
+        "Tedd Próbára! · offizielles Programm",
+        "Tedd Próbára! · hivatalos program"
+      ],
+      "sourceCapture": {
+        "path": "/assets/img/references/media/om-system-day-2025-programme-screenshot.webp",
+        "width": 1140,
+        "height": 480,
+        "source": "https://teddprobara.hu/event",
+        "kind": "publisher-headline",
+        "title": [
+          "Screenshot from the official OM SYSTEM Day 2025 programme",
+          "Bildschirmausschnitt aus dem offiziellen Programm des OM SYSTEM Day 2025",
+          "Az OM SYSTEM Day 2025 hivatalos programjának képernyőrészlete"
+        ],
+        "caption": [
+          "Screenshot from the official OM SYSTEM Day 2025 programme",
+          "Bildschirmausschnitt aus dem offiziellen Programm des OM SYSTEM Day 2025",
+          "Az OM SYSTEM Day 2025 hivatalos programjának képernyőrészlete"
+        ]
+      },
+      "story": {
+        "summary": [
+          "The official 2025 OM SYSTEM Day programme listed Norbert Bánhalmi, OM SYSTEM ambassador, as the leader of the live portrait workshop.",
+          "Das offizielle Programm des OM SYSTEM Day 2025 nannte OM SYSTEM Ambassador Norbert Bánhalmi als Leiter des Live-Porträtworkshops.",
+          "Az OM SYSTEM Day 2025 hivatalos programjában Bánhalmi Norbert, az OM SYSTEM nagykövete szerepelt az élő portréworkshop vezetőjeként."
+        ],
+        "detail": [
+          "The programme focused on setting the light and directing a model. The image is a screenshot of the programme, not an event photograph.",
+          "Das Programm behandelte Lichtsetzung und Anleitung des Models. Das Bild zeigt einen Programmausschnitt, kein Veranstaltungsfoto.",
+          "A program a fényformálásra és a modell irányítására épült. A kép a program képernyőrészlete, nem rendezvényfotó."
+        ]
+      }
+    },
+    {
+      "url": "https://www.fotoplus.hu/om_system_pen_speier_viko",
+      "aliases": [
+        "fotoplus-om-system-pen-viko-2026"
+      ],
+      "title": [
+        "OM SYSTEM PEN presentation · Vikó Speier",
+        "Präsentation der OM SYSTEM PEN · Vikó Speier",
+        "OM SYSTEM PEN-bemutató · Speier Vikó"
+      ],
+      "eventDate": "2026-10-01",
+      "eventDateSource": "https://www.fotoplus.hu/om_system_pen_speier_viko",
+      "venue": [
+        "FOTOPLUS PRO, Budapest",
+        "FOTOPLUS PRO, Budapest",
+        "FOTOPLUS PRO, Budapest"
+      ],
+      "primaryLabels": [
+        "FOTOPLUS · official programme and Vikó’s sample photographs",
+        "FOTOPLUS · offizielles Programm und Beispielbilder von Vikó",
+        "FOTOPLUS · hivatalos program és Vikó mintafotói"
+      ],
+      "sourceCapture": {
+        "path": "/assets/img/references/media/fotoplus-om-system-pen-2026-programme-screenshot.webp",
+        "width": 965,
+        "height": 188,
+        "source": "https://www.fotoplus.hu/om_system_pen_speier_viko",
+        "kind": "publisher-headline",
+        "title": [
+          "Screenshot from FOTOPLUS: programme details and photo credit",
+          "Bildschirmausschnitt von FOTOPLUS: Programmdaten und Fotocredit",
+          "FOTOPLUS-képernyőrészlet: programadatok és fotókredit"
+        ],
+        "caption": [
+          "Screenshot from FOTOPLUS: programme details and photo credit",
+          "Bildschirmausschnitt von FOTOPLUS: Programmdaten und Fotocredit",
+          "FOTOPLUS-képernyőrészlet: programadatok és fotókredit"
+        ]
+      },
+      "story": {
+        "summary": [
+          "FOTOPLUS announced Vikó Speier, OM SYSTEM ambassador, as the speaker for the PEN presentation at its PRO store in Budapest.",
+          "FOTOPLUS kündigte OM SYSTEM Ambassador Vikó Speier als Referentin zur PEN-Präsentation im Budapester PRO-Fachgeschäft an.",
+          "A budapesti FOTOPLUS PRO szaküzlet PEN-bemutatójának meghirdetett előadója Speier Vikó, az OM SYSTEM nagykövete volt."
+        ],
+        "detail": [
+          "The same page presents sample photographs made by Vikó Speier with the OM SYSTEM PEN camera. The image shown here is a screenshot from the programme.",
+          "Dieselbe Seite zeigt Beispielaufnahmen, die Vikó Speier mit der OM SYSTEM PEN gemacht hat. Das hier gezeigte Bild ist ein Programmausschnitt.",
+          "Ugyanez az oldal mutatja be Speier Vikó OM SYSTEM PEN géppel készült mintafotóit is. Az itt megjelenő kép a program képernyőrészlete."
+        ]
+      }
     }
   ],
   "newCase": {
@@ -1307,9 +1538,9 @@
         "A budapesti narancsszínű fényshow kulisszái és a holland szurkolói zóna fotós dokumentációja."
       ],
       "detail": [
-        "In June 2021, ahead of the Netherlands–Czech Republic match, Norbert Bánhalmi photographed the Budapest light show and covered the fan zone at the City Park Ice Rink. His retrospective distinguishes his still photography and short clips from the campaign video made by another crew. OnsOranje’s June 27 report credits KNVB Media for its own lead image; the photograph shown here is from Bánhalmi’s project archive.",
-        "Im Juni 2021 fotografierte Norbert Bánhalmi vor dem Spiel Niederlande–Tschechien die Budapester Lichtshow und dokumentierte die Fanzone bei der Eislaufbahn im Stadtwäldchen. In seinem Rückblick trennt er seine Fotografie und kurzen Clips vom Kampagnenvideo des anderen Teams. Das Aufmacherbild im OnsOranje-Bericht vom 27. Juni trägt den Credit KNVB Media; das hier gezeigte Foto stammt aus Bánhalmis Projektarchiv.",
-        "Bánhalmi Norbert 2021 júniusában, a Hollandia–Csehország mérkőzés előtt fotózta a budapesti lézershow-t, majd a Városligeti Műjégpálya szurkolói zónáját. A visszatekintés külön kezeli az általa készített fotókat és rövid klipeket, valamint a másik stáb kampányfilmjét. Az OnsOranje június 27-i cikkének nyitóképét a KNVB Media jegyzi; az itt látható kép Bánhalmi saját projektarchívumából származik."
+        "In June 2021, ahead of the Netherlands–Czech Republic match, Norbert Bánhalmi photographed the Budapest light show and covered the fan zone at the City Park Ice Rink. His retrospective distinguishes his still photography and short clips from the campaign video made by another crew. OnsOranje’s June 27 report credits KNVB Media for its own lead image; the photograph shown here is from Bánhalmi’s project archive. Bridges Magazine and Híradó separately describe his official Budapest photography role for the Dutch national team; these are reports about his role, not attribution of the federation’s lead image.",
+        "Im Juni 2021 fotografierte Norbert Bánhalmi vor dem Spiel Niederlande–Tschechien die Budapester Lichtshow und dokumentierte die Fanzone bei der Eislaufbahn im Stadtwäldchen. In seinem Rückblick trennt er seine Fotografie und kurzen Clips vom Kampagnenvideo des anderen Teams. Das Aufmacherbild im OnsOranje-Bericht vom 27. Juni trägt den Credit KNVB Media; das hier gezeigte Foto stammt aus Bánhalmis Projektarchiv. Bridges Magazine und Híradó berichten über seine offizielle fotografische Rolle für die niederländische Nationalmannschaft in Budapest; damit ist das Aufmacherbild des Verbands nicht ihm zugeschrieben.",
+        "Bánhalmi Norbert 2021 júniusában, a Hollandia–Csehország mérkőzés előtt fotózta a budapesti lézershow-t, majd a Városligeti Műjégpálya szurkolói zónáját. A visszatekintés külön kezeli az általa készített fotókat és rövid klipeket, valamint a másik stáb kampányfilmjét. Az OnsOranje június 27-i cikkének nyitóképét a KNVB Media jegyzi; az itt látható kép Bánhalmi saját projektarchívumából származik. A Bridges Magazine és a Híradó külön is beszámol arról, hogy a holland válogatott hivatalos budapesti fotósa volt; ezek a szerepről szóló sajtóbeszámolók, nem a szövetségi cikk nyitóképének fotóskreditjei."
       ]
     },
     "links": [
@@ -1346,6 +1577,24 @@
           "Projektbericht des Fotografen (HU)",
           "Fotós beszámoló (HU)"
         ]
+      },
+      {
+        "url": "https://sms-bridges.com/reveal-your-artistic-side/",
+        "labels": [
+          "Bridges Magazine: photographer role (press)",
+          "Bridges Magazine: fotografische Rolle (Presse)",
+          "Bridges Magazine: a fotósi szerep (sajtó)"
+        ],
+        "datePublished": "2021-11-24"
+      },
+      {
+        "url": "https://hirado.hu/kultura-eletmod/muveszet-design/cikk/2021/07/30/percenkent-valtozo-kiallitas-nyilik-a-balatonnal",
+        "labels": [
+          "Híradó: Budapest assignment (press)",
+          "Híradó: Budapester Auftrag (Presse)",
+          "Híradó: budapesti megbízás (sajtó)"
+        ],
+        "datePublished": "2021-07-30"
       }
     ]
   },

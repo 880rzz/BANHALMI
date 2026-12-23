@@ -679,5 +679,145 @@
     "date": "2026-11-13",
     "dateKind": "publication",
     "credit": "Bánhalmi Norbert / Nagy Réka Hanna"
+  },
+  {
+    "url": "https://www.lakaskultura.hu/egyeb/starbucks-muveszet-elvitelre/",
+    "title": "Lakáskultúra · Art to Go charity exhibition",
+    "publisher": "Lakáskultúra",
+    "kind": "press",
+    "titles": [
+      "Lakáskultúra · Art to Go charity exhibition",
+      "Lakáskultúra · Kunst zum Mitnehmen-Benefizausstellung",
+      "Lakáskultúra · Művészet Elvitelre jótékonysági kiállítás"
+    ],
+    "date": "2021",
+    "dateKind": "publication",
+    "sources": []
+  },
+  {
+    "url": "https://www.linkedin.com/posts/vikospeier_m%C5%B1v%C3%A9szetelvitelre-activity-6874060944188698624-M28L",
+    "title": "Vikó Speier · 2021 exhibition and ten donated photographs",
+    "publisher": "Vikó Speier · LinkedIn",
+    "kind": "event",
+    "titles": [
+      "Vikó Speier · 2021 exhibition and ten donated photographs",
+      "Vikó Speier · Ausstellung 2021 und zehn gespendete Fotografien",
+      "Speier Vikó · kiállítás és tíz felajánlott saját fotó"
+    ],
+    "date": "2021",
+    "dateKind": "publication",
+    "sources": []
+  },
+  {
+    "url": "https://www.milcclub.com/post/a-nagy-mentoakcio",
+    "title": "MILC Club · Roszberger Bandi’s campaign report",
+    "publisher": "Olympus MILC Club",
+    "kind": "press",
+    "titles": [
+      "MILC Club · Roszberger Bandi’s campaign report",
+      "MILC Club · Kampagnenbericht von Roszberger Bandi",
+      "MILC Club · Roszberger Bandi beszámolója"
+    ],
+    "date": "2021-11-12",
+    "dateKind": "publication",
+    "sources": []
+  },
+  {
+    "url": "https://www.milcclub.com/muveszet-elvitelre",
+    "title": "MILC Club · official project and exhibition locations",
+    "publisher": "Olympus MILC Club",
+    "kind": "event",
+    "titles": [
+      "MILC Club · official project and exhibition locations",
+      "MILC Club · offizielle Projekt- und Ausstellungsseite",
+      "MILC Club · hivatalos projekt- és kiállítási helyszínek"
+    ],
+    "date": "2021-09-20",
+    "dateKind": "event",
+    "sources": []
+  },
+  {
+    "url": "https://infoneked.hu/eleteket-menthet-az-uj-muveszeti-projekt/",
+    "title": "InfoPont · campaign report",
+    "publisher": "InfoPont",
+    "kind": "press",
+    "titles": [
+      "InfoPont · campaign report",
+      "InfoPont · Bericht zur Spendenaktion",
+      "InfoPont · beszámoló a gyűjtésről"
+    ],
+    "date": "2021-12-01",
+    "dateKind": "publication",
+    "sources": []
+  },
+  {
+    "url": "https://voilamode.blog.hu/2021/10/01/most_egy_foto_megvasarlasaval_te_is_beleadhatsz_egy_uj_mentoautoba",
+    "title": "VoilaMode · campaign report with Norbert’s artwork",
+    "publisher": "VoilaMode",
+    "kind": "press",
+    "titles": [
+      "VoilaMode · campaign report with Norbert’s artwork",
+      "VoilaMode · Kampagnenbericht mit Norberts Werk",
+      "VoilaMode · beszámoló Norbert alkotásával"
+    ],
+    "date": "2021-10-01",
+    "dateKind": "publication",
+    "sources": []
+  },
+  {
+    "url": "https://www.keruletiujsag.hu/budapest-te-draga/hirek/eleteket-menthet-az-uj-muveszeti-projekt",
+    "title": "Kerületi Újság · 2025 republication of 2021 campaign coverage",
+    "publisher": "Kerületi Újság",
+    "kind": "press",
+    "titles": [
+      "Kerületi Újság · 2025 republication of 2021 campaign coverage",
+      "Kerületi Újság · Wiederveröffentlichung 2025 zum Projekt von 2021",
+      "Kerületi Újság · 2021-es projektbeszámoló 2025-ös újraközlése"
+    ],
+    "date": "2025-02-02",
+    "dateKind": "publication",
+    "sources": []
+  },
+  {
+    "url": "https://82nullanulla.hu/cikkek/2021/11/23/eletmentes-a-muveszet-erejevel-te-is-hozzajarulhatsz-egy-uj-gyermekmento-autohoz.html",
+    "title": "82nullanulla · Vikó Speier and Dániel Oravetz interview",
+    "publisher": "82nullanulla",
+    "kind": "press",
+    "titles": [
+      "82nullanulla · Vikó Speier and Dániel Oravetz interview",
+      "82nullanulla · Gespräch mit Vikó Speier und Dániel Oravetz",
+      "82nullanulla · Speier Vikó és Oravetz Dániel bemutatása"
+    ],
+    "date": "2021-11-23",
+    "dateKind": "publication",
+    "sources": []
+  },
+  {
+    "url": "https://teddprobara.hu/event",
+    "title": "OM SYSTEM Day 2025 · Live portrait workshop",
+    "publisher": "Tedd Próbára! · OM SYSTEM",
+    "kind": "authority",
+    "date": "2025-11-07",
+    "dateKind": "event",
+    "titles": [
+      "OM SYSTEM Day 2025 · Live portrait workshop",
+      "OM SYSTEM Day 2025 · Live-Porträtworkshop",
+      "OM SYSTEM Day 2025 · Élő portréworkshop"
+    ],
+    "sources": []
+  },
+  {
+    "url": "https://www.fotoplus.hu/om_system_pen_speier_viko",
+    "title": "OM SYSTEM PEN presentation · Vikó Speier",
+    "publisher": "FOTOPLUS",
+    "kind": "authority",
+    "date": "2026-10-01",
+    "dateKind": "event",
+    "titles": [
+      "OM SYSTEM PEN presentation · Vikó Speier",
+      "Präsentation der OM SYSTEM PEN · Vikó Speier",
+      "OM SYSTEM PEN-bemutató · Speier Vikó"
+    ],
+    "sources": []
   }
 ]

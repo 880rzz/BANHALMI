@@ -195,7 +195,7 @@ test('Primary reference cards project only the same visibly linked people, not r
    assert.deepEqual(node?.mentions||[],fromMarkup,id);
    checked+=fromMarkup.length;
   }
-  assert.equal(checked,203+commissionedPortraits.length,path+' expected verified profile mentions');
+  assert.equal(checked,228+commissionedPortraits.length,path+' expected verified profile mentions');
  }
 });
 
@@ -205,7 +205,7 @@ test('Mention parser ignores decorative text, hidden and unsafe person links and
 });
 
 test('Opt-in event facts and press references preserve visible evidence and separate dates and roles',()=>{
- assert.equal(verifiedFacts.size,5);
+ assert.equal(verifiedFacts.size,12);
  for(const [i,path] of paths.entries()){
   const canonical=base+path,html=fs.readFileSync(path.slice(1)+'index.html','utf8');
   const graph=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([,raw])=>{
@@ -223,7 +223,7 @@ test('Opt-in event facts and press references preserve visible evidence and sepa
     ...(fact.endDate?{endDate:fact.endDate}:{}),
     ...(fact.performers?{performer:fact.performers.map(p=>({'@type':p.type,name:p.name,url:p.url}))}:{}),
     location:{'@type':'Place',name:fact.venue,address:{'@type':'PostalAddress',addressLocality:fact.city[i],addressCountry:fact.country}},
-    ...(fact.organizer?{organizer:{'@type':'Organization',name:fact.organizer}}:{}),citation:fact.source
+    ...(fact.organizers?{organizer:fact.organizers.map(name=>({'@type':'Organization',name}))}:fact.organizer?{organizer:{'@type':'Organization',name:fact.organizer}}:{}),citation:fact.source
    });
    assert.equal(pageNode.organizer,undefined);
    assert.equal(pageNode.publisher,undefined);
@@ -359,6 +359,24 @@ test('Five books have one stable ISBN-bearing card, localized archive and eviden
    const p=html.indexOf('id="'+id+'"');const card=html.slice(html.lastIndexOf('<article ',p),html.indexOf('</article>',p));
    assert.ok(card.includes(b.isbn)&&card.includes(node.about.url),id);
    assert.equal(node.about.license,undefined);
+   if(b.cover){
+    assert.equal(node.image.isBasedOn,b.cover.source);
+    assert.equal(node.image.creditText,b.cover.credit);
+    assert.equal(node.image.license,undefined);
+    assert.equal(node.image.acquireLicensePage,undefined);
+    assert.equal(node.image.copyrightHolder,undefined);
+    assert.equal(node.image.width,556);
+    assert.equal(node.image.height,792);
+    assert.equal((card.match(/<img\b/g)||[]).length,1);
+    assert.ok(card.includes('menopauza-szexi-publisher-front-cover.webp'));
+    assert.equal(node.about.subjectOf.location.address.addressLocality,'Budapest');
+    assert.equal(node.about.subjectOf.startDate,'2026-11-13');
+   }
+   for(const source of b.externalSources||[]){
+    const href=source.url.replaceAll('&','&amp;');
+    assert.equal(card.split('href="'+href+'"').length-1,1,source.url);
+    assert.ok(node.about.citation.some(x=>x.url===source.url&&x.name===source.labels[i]),source.url);
+   }
   }
  }
 });

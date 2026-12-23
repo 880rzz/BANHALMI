@@ -48,7 +48,49 @@
           "Erika Elek",
           "Elek Erika"
         ],
-        "url": "https://vehir.hu/cikk/40103-kepesek-vagyunk-legyozni-a-rakot"
+        "url": "https://bookline.hu/szerzo/elek-erika/12929263?page=1"
+      }
+    ],
+    "externalSources": [
+      {
+        "url": "https://bookline.hu/product/home.action?_v=Elek_Erika_Banhalmi_Norbert_Ebredes_a&type=20&id=4006515",
+        "labels": [
+          "Bookline · bookseller record (waitlist)",
+          "Bookline · Buchhandelsdatensatz (vormerkbar)",
+          "Bookline · könyvesbolti adatlap (előjegyezhető)"
+        ]
+      },
+      {
+        "url": "https://www.lensculture.com/books/20590-awakening-a-new-beginning",
+        "labels": [
+          "LensCulture · photobook record",
+          "LensCulture · Fotobuchdatensatz",
+          "LensCulture · fotókönyvadatlap"
+        ]
+      },
+      {
+        "url": "https://14.kerulet.ittlakunk.hu/kultura-szabadido/170419/ebredes-megrazo-aktfotok-daganatos-holgyekrol",
+        "labels": [
+          "Ittlakunk.hu · 2017 exhibition and forthcoming book",
+          "Ittlakunk.hu · Ausstellung und geplantes Buch 2017",
+          "Ittlakunk.hu · 2017-es kiállítás és a készülő könyv"
+        ]
+      },
+      {
+        "url": "https://vehir.hu/cikk/40103-kepesek-vagyunk-legyozni-a-rakot",
+        "labels": [
+          "Vehír · 2018 book presentation in Veszprém",
+          "Vehír · Buchpräsentation 2018 in Veszprém",
+          "Vehír · 2018-as veszprémi könyvbemutató"
+        ]
+      },
+      {
+        "url": "https://web.archive.org/web/20221127081800/https://www.norbertbanhalmi.com/konyveim",
+        "labels": [
+          "BANHALMI · archived 2022 book page with original Női Egészségcentrum order link",
+          "BANHALMI · archivierte Buchseite 2022 mit Bestelllink des Frauengesundheitszentrums",
+          "BANHALMI · 2022-es archív könyvoldal a Női Egészségcentrum eredeti rendelési linkjével"
+        ]
       }
     ]
   },
@@ -76,6 +118,24 @@
     "contributors": [
       "Kovács Olga",
       "Telekes Péter"
+    ],
+    "externalSources": [
+      {
+        "url": "https://web.archive.org/web/20201203103917/https://moly.hu/konyvek/vincent-vincent-szosszenetek",
+        "labels": [
+          "Moly · archived book record and 2017 reader review",
+          "Moly · archivierter Buchdatensatz und Leserrezension 2017",
+          "Moly · archivált könyvadatlap és 2017-es olvasói értékelés"
+        ]
+      },
+      {
+        "url": "https://web.archive.org/web/20221127081800/https://www.norbertbanhalmi.com/konyveim",
+        "labels": [
+          "BANHALMI · archived 2022 page with original order link",
+          "BANHALMI · archivierte Seite 2022 mit ursprünglichem Bestelllink",
+          "BANHALMI · 2022-es archív könyvoldal az eredeti rendelési linkkel"
+        ]
+      }
     ]
   },
   {
@@ -119,6 +179,40 @@
           "Lénárt Éva"
         ],
         "url": "https://www.axioart.com/tetel/a-no-vilaga-banhalmi-norbert-1979-szerk-lenart-eva-m"
+      }
+    ],
+    "externalSources": [
+      {
+        "url": "https://www.libri.hu/konyv/banhalmi_norbert.a-no-vilaga.html",
+        "labels": [
+          "Libri · original edition bookseller record",
+          "Libri · Buchhandelsdatensatz der Originalausgabe",
+          "Libri · eredeti kiadás könyvesbolti adatlapja"
+        ]
+      },
+      {
+        "url": "https://www.libri.hu/konyv/A-no-vilaga-17.html",
+        "labels": [
+          "Libri Antikvár · secondhand edition listing",
+          "Libri Antikvár · Antiquariatsangebot",
+          "Libri Antikvár · antikvár példány adatlapja"
+        ]
+      },
+      {
+        "url": "https://www.szukits.hu/a-no-vilaga",
+        "labels": [
+          "Szukits · bookseller record (waitlist)",
+          "Szukits · Buchhandelsdatensatz (vormerkbar)",
+          "Szukits · könyvesbolti adatlap (előjegyezhető)"
+        ]
+      },
+      {
+        "url": "https://www.axioart.com/tetel/a-no-vilaga-banhalmi-norbert-1979-szerk-lenart-eva-m-fb1f6bde",
+        "labels": [
+          "Axioart / Darabanth · archived auction lot, 21 November 2024",
+          "Axioart / Darabanth · Auktionsarchiv, 21. November 2024",
+          "Axioart / Darabanth · 2024. november 21-i árverési archívum"
+        ]
       }
     ]
   },
@@ -173,6 +267,16 @@
         ],
         "url": "https://pinkdex.hu/index.php/2018/09/08/az-olvasotabor-olyan-szines-mint-a-konyveim-interju-becca-priorral"
       }
+    ],
+    "externalSources": [
+      {
+        "url": "https://www.goodreads.com/book/show/51468235-mes-s-k-nyv",
+        "labels": [
+          "Goodreads · book catalogue",
+          "Goodreads · Buchkatalog",
+          "Goodreads · könyvkatalógus"
+        ]
+      }
     ]
   },
   {
@@ -188,9 +292,9 @@
     ],
     "published": "2026-11-13",
     "story": [
-      "Papaya Therapy wrote this 2026 book about menopause. Norbert Bánhalmi initiated the concept and contributed photography alongside Réka Hanna Nagy. The publisher records 13 November 2026 as the publication date; FUGA held a launch and exhibition in Budapest that evening.",
-      "Papaya Therapy schrieb dieses Buch über die Menopause. Norbert Bánhalmi initiierte das Projekt und fotografierte gemeinsam mit Réka Hanna Nagy. Der Verlag nennt den 13. November 2026 als Erscheinungsdatum; am selben Abend fanden bei FUGA in Budapest die Buchpräsentation und eine Ausstellung statt.",
-      "A menopauzáról szóló kötet szerzője a Papaya Therapy. Bánhalmi Norbert ötletgazdaként és Nagy Réka Hanna mellett fotósként működött közre. A kiadó 2026. november 13-át jelöli meg megjelenésként; aznap este a budapesti FUGA adott helyet a könyvbemutatónak és a kiállításnak."
+      "Papaya Therapy’s 2026 interview book explores menopause, femininity and self-acceptance through ten women’s stories. The author’s foreword and official book website identify Bánhalmi Norbert as the initiator and visual concept creator; he contributed photography alongside Nagy Réka Hanna. The launch and exhibition took place on 13 November 2026 at FUGA in Budapest, moderated by Szentesi Szilvi, a sensuality expert. Platthy Ildikó, initiator of the Ridikül women’s salons, publicly thanked Norbert for his photographic work on 14 November. Cover design: Jung Gyöngyi (PearlyArt).",
+      "Das Interviewbuch von Papaya Therapy aus dem Jahr 2026 beleuchtet Menopause, Weiblichkeit und Selbstakzeptanz anhand der Geschichten von zehn Frauen. Das Vorwort und die offizielle Buchwebsite benennen Bánhalmi Norbert als Ideengeber und Urheber des visuellen Konzepts; gemeinsam mit Nagy Réka Hanna war er an der Fotografie beteiligt. Die Buchpräsentation mit Ausstellung fand am 13. November 2026 im FUGA in Budapest statt, moderiert von Szentesi Szilvi, Expertin für Sinnlichkeit. Platthy Ildikó, Initiatorin der Ridikül-Frauensalons, bedankte sich am 14. November öffentlich bei Norbert für seine fotografische Arbeit. Covergestaltung: Jung Gyöngyi (PearlyArt).",
+      "A Papaya Therapy 2026-os interjúkötete tíz nő történetén keresztül beszél a változókorról, a nőiségről és az önelfogadásról. A szerző előszava és a könyv hivatalos oldala szerint Bánhalmi Norbert volt az ötletgazda és a vizuális koncepció megalkotója; Nagy Réka Hanna mellett fotósként is közreműködött. A könyvbemutatót és kiállítást 2026. november 13-án a budapesti FUGA-ban tartották, Szentesi Szilvi, az érzékiség szakértője moderálásával. Platthy Ildikó, a Ridikül női szalonok kezdeményezője november 14-én nyilvános bejegyzésben köszönte meg Norbert fotós munkáját. Borítóterv: Jung Gyöngyi (PearlyArt)."
     ],
     "authors": [
       "Papaya Therapy"
@@ -208,7 +312,187 @@
           "Papaya Therapy"
         ],
         "url": "https://www.lira.hu/hu/szerzo/papaya-therapy-1"
+      },
+      {
+        "names": [
+          "Szentesi Szilvi",
+          "Szentesi Szilvi",
+          "Szentesi Szilvi"
+        ],
+        "url": "https://szentesiszilvi.hu/rolam-szentesi-szilvi/"
+      },
+      {
+        "names": [
+          "Platthy Ildikó",
+          "Platthy Ildikó",
+          "Platthy Ildikó"
+        ],
+        "url": "https://www.facebook.com/ildiko.platthy/"
+      },
+      {
+        "names": [
+          "Jung Gyöngyi",
+          "Jung Gyöngyi",
+          "Jung Gyöngyi"
+        ],
+        "url": "https://www.facebook.com/profile.php?id=61560714607037"
       }
-    ]
+    ],
+    "externalSources": [
+      {
+        "url": "https://www.a-menopauza-szexi.hu/norbi/",
+        "labels": [
+          "A menopauza szexi · photographer and visual concept",
+          "A menopauza szexi · Fotograf und visuelles Konzept",
+          "A menopauza szexi · a fotográfus és a vizuális koncepció"
+        ]
+      },
+      {
+        "url": "https://www.stilusestechnika.hu/2026/10/19/papaya-therapy-a-menopauza-szexi/",
+        "labels": [
+          "Stílus és Technika · published foreword",
+          "Stílus és Technika · veröffentlichtes Vorwort",
+          "Stílus és Technika · a kötet előszava"
+        ]
+      },
+      {
+        "url": "https://www.a-menopauza-szexi.hu/",
+        "labels": [
+          "A menopauza szexi · official book website",
+          "A menopauza szexi · offizielle Buchwebsite",
+          "A menopauza szexi · hivatalos könyvoldal"
+        ]
+      },
+      {
+        "url": "https://www.a-menopauza-szexi.hu/rolunk/",
+        "labels": [
+          "A menopauza szexi · author’s introduction",
+          "A menopauza szexi · Vorstellung der Autorin",
+          "A menopauza szexi · a szerző bemutatkozása"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/ildiko.platthy/posts/pfbid0z1FELUEEC7bRyjxrEh3cCZRvMszFuLjTNfXFJcdZVtGquVDMwnVTGcZiBBBhpP7Kl",
+        "labels": [
+          "Facebook · Platthy Ildikó’s public thank-you post, 14 November 2026",
+          "Facebook · öffentlicher Dank von Platthy Ildikó, 14. November 2026",
+          "Facebook · Platthy Ildikó nyilvános köszönőposztja, 2026. november 14."
+        ]
+      },
+      {
+        "url": "https://www.a-menopauza-szexi.hu/konyvbemutato-2026-11-13/",
+        "labels": [
+          "A menopauza szexi · official launch gallery",
+          "A menopauza szexi · offizielle Bildergalerie zur Buchpräsentation",
+          "A menopauza szexi · a könyvbemutató hivatalos galériája"
+        ]
+      },
+      {
+        "url": "https://programradar.hu/e/9522bed051396b97",
+        "labels": [
+          "Programradar · book launch and exhibition",
+          "Programradar · Buchpräsentation und Ausstellung",
+          "Programradar · könyvbemutató és kiállítás"
+        ]
+      },
+      {
+        "url": "https://www.stilusestechnika.hu/events/",
+        "labels": [
+          "Stílus és Technika · publisher event programme",
+          "Stílus és Technika · Veranstaltungsprogramm des Verlags",
+          "Stílus és Technika · kiadói eseményprogram"
+        ]
+      },
+      {
+        "url": "https://www.libri.hu/konyv/a-menopauza-szexi.html",
+        "labels": [
+          "Libri · bookseller record",
+          "Libri · Buchhandelsdatensatz",
+          "Libri · könyvesbolti adatlap"
+        ]
+      },
+      {
+        "url": "https://alexandra.hu/konyv/stilus-es-technika-kiado/papaya-therapy/a-menopauza-szexi",
+        "labels": [
+          "Alexandra · bookseller record",
+          "Alexandra · Buchhandelsdatensatz",
+          "Alexandra · könyvesbolti adatlap"
+        ]
+      },
+      {
+        "url": "https://www.xpress.hu/a-menopauza-szexi",
+        "labels": [
+          "Xpress · bookseller record",
+          "Xpress · Buchhandelsdatensatz",
+          "Xpress · könyvesbolti adatlap"
+        ]
+      },
+      {
+        "url": "https://port.hu/esemeny/egyeb/a-menopauza-szexi-konyvbemutato-es-kiallitas/event-6292306",
+        "labels": [
+          "PORT.hu · book launch and exhibition",
+          "PORT.hu · Buchpräsentation und Ausstellung",
+          "PORT.hu · könyvbemutató és kiállítás"
+        ]
+      },
+      {
+        "url": "https://webshop.rozsavolgyi.hu/hu/konyv/ismeretterjeszto-1/tarsadalomtudomany/a-menopauza-szexi-1",
+        "labels": [
+          "Rózsavölgyi · bookseller record",
+          "Rózsavölgyi · Buchhandelsdatensatz",
+          "Rózsavölgyi · könyvesbolti adatlap"
+        ]
+      },
+      {
+        "url": "https://www.konyvespolc.ro/a-menopauza-szexi-198806",
+        "labels": [
+          "Könyvespolc.ro · bookseller record",
+          "Könyvespolc.ro · Buchhandelsdatensatz",
+          "Könyvespolc.ro · könyvesbolti adatlap"
+        ]
+      },
+      {
+        "url": "https://www.regikonyvek.hu/kiadas/a-menopauza-szexi-2026-stilus-es-technika-kiado",
+        "labels": [
+          "Régikönyvek · edition record",
+          "Régikönyvek · Ausgabedatensatz",
+          "Régikönyvek · kiadási adatlap"
+        ]
+      },
+      {
+        "url": "https://kulturfelnott.hu/termek/a-menopauza-szexi/",
+        "labels": [
+          "Kultúr Felnőtt · bookseller record",
+          "Kultúr Felnőtt · Buchhandelsdatensatz",
+          "Kultúr Felnőtt · könyvesbolti adatlap"
+        ]
+      },
+      {
+        "url": "https://konyv.arukereso.hu/a-menopauza-szexi-isbn-9786156748478-m58115929/",
+        "labels": [
+          "Árukereső · bookseller comparison",
+          "Árukereső · Buchhandelsvergleich",
+          "Árukereső · könyvkereskedői összehasonlítás"
+        ]
+      }
+    ],
+    "cover": {
+      "source": "https://www.stilusestechnika.hu/wp-content/uploads/2026/10/a_menopauza_szexi_borito_front.webp",
+      "credit": "PearlyArt – Jung Gyöngyi"
+    },
+    "launch": {
+      "date": "2026-11-13",
+      "url": "https://fuga.org.hu/fevent/a-menopauza-szexi-konyvbemutato-es-kiallitas/",
+      "venue": "FUGA Budapesti Építészeti Központ",
+      "streetAddress": "Petőfi Sándor utca 5.",
+      "postalCode": "1052",
+      "city": "Budapest",
+      "country": "HU",
+      "titles": [
+        "Book launch and exhibition",
+        "Buchpräsentation und Ausstellung",
+        "Könyvbemutató és kiállítás"
+      ]
+    }
   }
 ]
