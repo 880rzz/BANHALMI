@@ -223,6 +223,10 @@ for (const path of ['/about/', '/hu/eletmu/', '/de-at/werk/']) {
     const poster=page.locator('figure[data-youtube-id="npJ6YeYxQ64"]');
     const play=poster.getByRole('button');
     const image=poster.locator('img');
+    const caption=page.locator('#about-film-caption');
+    await expect(caption).toContainText('Ébredés');
+    await expect(caption.locator('a')).toHaveAttribute('href','https://www.youtube.com/watch?v=npJ6YeYxQ64');
+    await expect(play).toHaveAttribute('aria-describedby','about-film-caption');
     await image.scrollIntoViewIfNeeded();
     await expect(image).toHaveAttribute('src','/assets/img/video/youtube-npJ6YeYxQ64-maxres.jpg');
     await expect(image).toHaveJSProperty('naturalWidth',1280);
@@ -232,6 +236,8 @@ for (const path of ['/about/', '/hu/eletmu/', '/de-at/werk/']) {
     await play.focus();
     await page.keyboard.press('Enter');
     await expect(poster.locator('iframe')).toHaveAttribute('src',/^https:\/\/www\.youtube-nocookie\.com\/embed\/npJ6YeYxQ64\?/);
+    await expect(poster.locator('iframe')).toHaveAttribute('title',/Ébredés/);
+    await expect(caption).toBeVisible();
     await expect.poll(()=>requests.length).toBe(1);
   });
 }
