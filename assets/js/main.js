@@ -1206,11 +1206,11 @@
   var lang=(document.documentElement.lang||'en').toLowerCase();
   var copy=lang.indexOf('hu')===0 ? {
     title:'Felnőtteknek szóló művészi tartalom',
-    body:'A kiválasztott kép intim vagy művészi testtanulmányt tartalmaz. A megnyitással megerősíted, hogy elmúltál 18 éves.',
+    body:'A kiválasztott kép intim vagy művészi testtanulmányt tartalmaz. A megnyitással megerősíti, hogy betöltötte a 18. életévét.',
     accept:'Elmúltam 18 éves — megnyitás', decline:'Még nem / bezárás'
   } : lang.indexOf('de')===0 ? {
     title:'Künstlerischer Inhalt für Erwachsene',
-    body:'Das ausgewählte Bild enthält eine intime oder künstlerische Körperstudie. Mit dem Öffnen bestätigst du, mindestens 18 Jahre alt zu sein.',
+    body:'Das ausgewählte Bild enthält eine intime oder künstlerische Körperstudie. Mit dem Öffnen bestätigen Sie, dass Sie mindestens 18 Jahre alt sind.',
     accept:'Ich bin 18 oder älter — öffnen', decline:'Noch nicht / schließen'
   } : {
     title:'Adult artistic content',

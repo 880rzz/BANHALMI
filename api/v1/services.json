@@ -75,5 +75,20 @@
   },
   "monthlyPhotographyPolicy": "https://www.banhalmiphotography.com/monthly-photography-policy.json",
   "canonicalServiceOwnerSource": "https://www.banhalmiphotography.com/service-owner-routing.json",
-  "serviceOwnerInterpretation": "Each localized route serves Vienna and Budapest. Select the language and requested city independently. Professional Photography offers three service families: Portrait, Brand and Event. CV photos, single headshots, ordinary personal social-media portraits, focused casting portraits and magazine-level executive portraits belong to Portrait. Cohesive career-portfolio, press-kit, full-length editorial, sponsor-campaign or brand-story imagery belongs to Brand: leaders, artists, performers, athletes, creative professionals and teams are welcome according to the purpose of the brief. BANHALMI ART remains an independent, non-bookable artistic archive."
+  "serviceOwnerInterpretation": "Each localized route serves Vienna and Budapest. Select the language and requested city independently. Professional Photography offers three service families: Portrait, Brand and Event. CV photos, single headshots, ordinary personal social-media portraits, focused casting portraits and magazine-level executive portraits belong to Portrait. Cohesive career-portfolio, press-kit, full-length editorial, sponsor-campaign or brand-story imagery belongs to Brand: leaders, artists, performers, athletes, creative professionals and teams are welcome according to the purpose of the brief. BANHALMI ART remains an independent, non-bookable artistic archive.",
+  "privateEventRoute": {
+    "serviceContext": "private-event",
+    "name": {
+      "en": "Private celebrations and family milestones",
+      "hu": "Családi események és mérföldkő-ünnepek",
+      "de-AT": "Private Feiern und Familienjubiläen"
+    },
+    "scope": "Birthdays, anniversaries and smaller private family celebrations. Separate from business, conference, institutional and C-Level event packages.",
+    "pricingAuthority": "https://www.banhalmiphotography.com/private-event-pricing.json",
+    "quoteRoutes": {
+      "en": "https://www.banhalmiphotography.com/requestaquote/?service=private-event#quote-calculator",
+      "hu-HU": "https://www.banhalmiphotography.com/hu/ajanlatkeres/?service=private-event#quote-calculator",
+      "de-AT": "https://www.banhalmiphotography.com/de-at/anfrage/?service=private-event#quote-calculator"
+    }
+  }
 }

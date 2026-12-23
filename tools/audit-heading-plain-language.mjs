@@ -11,18 +11,18 @@ const headings=file=>{
   };
 };
 const expected={
-  'index.html':{h1:'Visual positioning and photography for decision-makers.'},
-  'hu/index.html':{h1:'Vizuális pozicionálás és fotózás döntéshozóknak.'},
-  'de-at/index.html':{h1:'Visuelle Positionierung und Fotografie für Entscheider:innen.'},
+  'index.html':{h1:'Photography and visual positioning, built around you.'},
+  'hu/index.html':{h1:'Fotózás és vizuális pozicionálás az Ön céljaihoz.'},
+  'de-at/index.html':{h1:'Fotografie und visuelle Positionierung für Ihre Ziele.'},
   'portrait/index.html':{h1:'Personal portraits, headshots and executive portraits',h2:['Portraits for LinkedIn, websites, press and public profiles.','Choosing the main portrait for your profile']},
   'hu/portre/index.html':{h1:'Személyes, üzleti és executive portréfotózás',h2:['Portrék LinkedInhez, weboldalhoz, sajtóhoz és szakmai bemutatkozáshoz.','A fő portré kiválasztása']},
   'de-at/portrait/index.html':{h1:'Persönliche Porträts, Headshots und Executive-Porträts',h2:['Porträts für LinkedIn, Website, Presse und berufliche Profile.','Das Hauptporträt auswählen']},
   'lifestyle/index.html':{h1:'Brand photography for portfolios, press and campaigns',h2:['A consistent set of photographs for different channels.']},
   'hu/brand/index.html':{h1:'Brandfotózás portfólióhoz, sajtóhoz és kampányokhoz',h2:['Egységes képanyag a különböző felületekre.']},
   'de-at/brand/index.html':{h1:'Brandfotografie für Portfolios, Presse und Kampagnen',h2:['Einheitliches Bildmaterial für unterschiedliche Kanäle.']},
-  'event-photography/index.html':{h1:'Event photography for conferences and corporate events',h2:['Speakers, guests, atmosphere and key moments.']},
-  'hu/rendezvenyfotozas/index.html':{h1:'Rendezvényfotózás konferenciákhoz és céges eseményekhez',h2:['Előadók, vendégek, hangulat és fontos pillanatok.']},
-  'de-at/eventfotografie/index.html':{h1:'Eventfotografie für Konferenzen und Firmenveranstaltungen',h2:['Redner:innen, Gäste, Atmosphäre und wichtige Momente.']},
+  'event-photography/index.html':{h1:'Event photography for business, culture and private celebrations',h2:['Speakers, guests, atmosphere and key moments.']},
+  'hu/rendezvenyfotozas/index.html':{h1:'Rendezvényfotózás céges, kulturális és családi alkalmakra',h2:['Előadók, vendégek, hangulat és fontos pillanatok.']},
+  'de-at/eventfotografie/index.html':{h1:'Eventfotografie für Unternehmen, Kultur und private Feiern',h2:['Redner:innen, Gäste, Atmosphäre und wichtige Momente.']},
   'about/index.html':{h1:'Norbert Bánhalmi',h2:['How I work with people in front of the camera.','Turning points in my work.','Studios and office in Vienna and Budapest']},
   'hu/eletmu/index.html':{h1:'Norbert Bánhalmi',h2:['Hogyan dolgozom azokkal, akiket fényképezek.','Szakmai fordulópontok.','Stúdiók és iroda Bécsben és Budapesten']},
   'de-at/werk/index.html':{h1:'Norbert Bánhalmi',h2:['Wie ich mit Menschen vor der Kamera arbeite.','Wichtige Wendepunkte meiner Arbeit.','Studios und Büro in Wien und Budapest']}

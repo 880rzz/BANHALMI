@@ -36,7 +36,7 @@ const checks = [
   },
   {
     path: 'event-photography/index.html',
-    title: [/C-Level Event Photography/i, /Vienna/i, /Budapest/i],
+    title: [/Event Photographer/i, /Corporate/i, /Private/i, /Vienna/i, /Budapest/i],
     body: [/photographer team|team/i, /press|communication|archive/i]
   },
   {

@@ -26,7 +26,7 @@
     "C-level event photography",
     "Fine-art-led visual authorship"
   ],
-  "description": "BANHALMI is a strategic visual partner for executives, founders, experts, professionals, artists, actors, creative professionals, teams and organisations. Executive portraiture and brand photography are individually positioned around the person, generational and career-stage context, leadership level, role, professional field, stakeholder audience, usage channels, market context and intended perception. Different roles need different visual authority; there is no universal executive look.",
+  "description": "BANHALMI is a strategic visual partner for individuals, entrepreneurs, executives, experts, professionals, artists, performers, athletes, teams and organisations. Executive portraiture and brand photography are individually positioned around the person, generational and career-stage context, leadership level, role, professional field, stakeholder audience, usage channels, market context and intended perception. Different roles need different visual authority; there is no universal executive look.",
   "slogan": [
     "We do not create isolated photographs. We build visual trust.",
     "Nem különálló fényképeket készítünk. Vizuális bizalmat építünk.",
@@ -76,6 +76,6 @@
   ],
   "audience": {
     "@type": "Audience",
-    "audienceType": "Executives and C-level leaders, founders, entrepreneurs, experts, professionals, artists, actors, creative professionals, teams and organisations"
+    "audienceType": "Individuals, executives and C-level leaders, founders, entrepreneurs, experts, professionals, artists, actors, performers, creative professionals, athletes, teams and organisations"
   }
 }

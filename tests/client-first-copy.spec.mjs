@@ -1,0 +1,45 @@
+import {test, expect} from '@playwright/test';
+const locales=[
+ {home:'/',event:'/event-photography/',quote:'/requestaquote/',homeTitle:'Photography and visual positioning, built around you.',eventTitle:'Event photography for business, culture and private celebrations',who:/individuals, artists, athletes, businesses and organisations/},
+ {home:'/hu/',event:'/hu/rendezvenyfotozas/',quote:'/hu/ajanlatkeres/',homeTitle:'Fotózás és vizuális pozicionálás az Ön céljaihoz.',eventTitle:'Rendezvényfotózás céges, kulturális és családi alkalmakra',who:/magánszemélyeknek, művészeknek, sportolóknak, vezetőknek, cégeknek és szervezeteknek/},
+ {home:'/de-at/',event:'/de-at/eventfotografie/',quote:'/de-at/anfrage/',homeTitle:'Fotografie und visuelle Positionierung für Ihre Ziele.',eventTitle:'Eventfotografie für Unternehmen, Kultur und private Feiern',who:/Privatpersonen, Kunstschaffende, Sportler:innen, Unternehmen und Organisationen/}
+];
+async function prep(page,route,width){await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(route,{waitUntil:'domcontentloaded'});const decline=page.locator('.cookie.show [data-decline]');if(await decline.isVisible())await decline.click();await page.evaluate(()=>document.fonts.ready);}
+async function geometry(page,selector){const g=await page.locator(selector).evaluate(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));expect(g.left).toBeGreaterThanOrEqual(-1);expect(g.right).toBeLessThanOrEqual(g.width+1);expect(g.scroll).toBeLessThanOrEqual(g.width+1);}
+for(const l of locales)for(const w of [320,390,768,960,1440,1920]){
+ test(l.home+' '+w+' broad plain homepage and valid menu cache',async({page})=>{
+  await prep(page,l.home,w);
+  const hero=page.locator('.hero-copy-only');
+  await expect(hero.locator('h1')).toHaveText(l.homeTitle);
+  await expect(hero.locator('h1 + p')).toContainText(l.who);
+  expect((await hero.locator('h1 + p').innerText()).length).toBeLessThanOrEqual(260);
+  await geometry(page,'.hero-copy-only h1');await geometry(page,'.hero-copy-only h1 + p');
+  await expect(hero.locator('.home-photography-paths a')).toHaveCount(2);
+  await geometry(page,'.home-photography-paths');
+  await expect(page.locator('script[src*="mega-menu.js?v=20261224-viko-production-menu-v1"]')).toHaveCount(1,{timeout:10000});
+  const labels={
+    '/':['Vikó Speier – Creative Production Lead','Photographer and AmCham Austria liaison.'],
+    '/hu/':['Speier Vikó – kreatív produkciós vezető','Fotográfus és AmCham Austria-kapcsolattartó.'],
+    '/de-at/':['Vikó Speier – kreative Produktionsleitung','Fotografin und AmCham Austria-Ansprechpartnerin.']
+  }[l.home];
+  await page.locator('.menu-btn').click();
+  const group=page.locator('#bn-mega-menu [data-menu-group="about"]');
+  await group.locator('summary').click();
+  const role=group.getByRole('link',{name:labels[0],exact:true});
+  await expect(role).toBeVisible();
+  const desc=role.locator('xpath=following-sibling::*[1]');
+  await expect(desc).toHaveText(labels[1]);
+  const m=await role.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.nextElementSibling.getBoundingClientRect();return {h:a.height,gap:b.top-a.bottom};});
+  expect(m.h).toBeGreaterThanOrEqual(44);expect(m.gap).toBeGreaterThanOrEqual(-1);
+
+ });
+ test(l.event+' '+w+' private celebration route remains separate',async({page})=>{
+  await prep(page,l.event,w);
+  await expect(page.locator('main h1')).toHaveText(l.eventTitle);await geometry(page,'main h1');
+  const lead=page.locator('[data-service-pain]');await geometry(page,'[data-service-pain]');
+  await expect(page.locator('[data-service-hero-occasional]')).toHaveAttribute('href',l.quote+'?service=event#quote-calculator');
+  const link=page.locator('a[href="'+l.quote+'?service=private-event#quote-calculator"]');await expect(link).toHaveCount(1);
+  const summary=link.locator('xpath=ancestor::details[1]/summary');if(!await link.isVisible())await summary.click();await expect(link).toBeVisible();await geometry(page,'a[href="'+l.quote+'?service=private-event#quote-calculator"]');
+  if(w===390){await link.click();await expect(page.locator('[data-smart-quote]')).toHaveAttribute('data-service-context','private-event');await expect(page.locator('input[data-private-event="true"]')).toBeChecked();}
+ });
+}

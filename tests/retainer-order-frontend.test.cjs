@@ -206,9 +206,9 @@ test('single-column menu fits a short viewport and expanded routes scroll in eve
         assert.equal(await chapter.locator('.bn-mega-desc:visible').count(),count,home+' localized route descriptions');
         if(group==='about'){
           const expected={
-            '/':[['/about/','Norbert Bánhalmi – founder'],['/speier-viko/','Vikó Speier – studio lead'],['/faq/','FAQ'],['https://www.linkedin.com/company/banhalmi','News']],
-            '/hu/':[['/hu/eletmu/','Bánhalmi Norbert – alapító'],['/hu/speier-viko/','Speier Vikó – stúdióvezető'],['/hu/gyik/','GYIK'],['https://www.linkedin.com/company/banhalmi','Hírek']],
-            '/de-at/':[['/de-at/werk/','Norbert Bánhalmi – Gründer'],['/de-at/speier-viko/','Vikó Speier – Studioleitung'],['/de-at/faq/','FAQ'],['https://www.linkedin.com/company/banhalmi','Aktuelles']]
+            '/':[['/about/','Norbert Bánhalmi – founder'],['/speier-viko/','Vikó Speier – Creative Production Lead'],['/faq/','FAQ'],['https://www.linkedin.com/company/banhalmi','News']],
+            '/hu/':[['/hu/eletmu/','Bánhalmi Norbert – alapító'],['/hu/speier-viko/','Speier Vikó – kreatív produkciós vezető'],['/hu/gyik/','GYIK'],['https://www.linkedin.com/company/banhalmi','Hírek']],
+            '/de-at/':[['/de-at/werk/','Norbert Bánhalmi – Gründer'],['/de-at/speier-viko/','Vikó Speier – kreative Produktionsleitung'],['/de-at/faq/','FAQ'],['https://www.linkedin.com/company/banhalmi','Aktuelles']]
           }[home];
           const actual=await chapter.locator('a:visible').evaluateAll(nodes=>nodes.map(a=>[a.getAttribute('href'),Array.from(a.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()]));
           assert.deepEqual(actual,expected,home+' exact localized leadership, FAQ and News order');

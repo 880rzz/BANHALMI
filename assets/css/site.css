@@ -8164,6 +8164,8 @@ html body .site-footer .footer-membership-links > .footer-wko-profile img{
   block-size:auto;
   max-inline-size:100%;
   opacity:1;
+  background:transparent;
+  filter:brightness(0) invert(1);
 }
 html body .site-footer .footer-amcham-profile img{
   inline-size:clamp(36px,3vw,44px);
@@ -10289,7 +10291,7 @@ html body main .contact-layout > .contact-locations .map-card-link{display:inlin
 html body main .contact-layout .contact-team-profiles{margin-block:clamp(20px,3vw,34px) 0;padding:0;min-inline-size:0;}
 html body main .contact-layout .contact-team-profiles > h2{margin-block:0 12px;font-size:clamp(1.2rem,2vw,1.65rem);}
 html body main .contact-layout .contact-team-person{min-inline-size:0;border-block-start:1px solid #d5d7db;padding-block:16px;}
-html body main .contact-layout .contact-team-person-layout{display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(12px,1.5vw,20px);}
+html body main .contact-layout .contact-team-person-layout{display:flex;flex-direction:column;align-items:stretch;gap:clamp(18px,2.4vw,28px);}
 html body main .contact-layout .contact-team-person img{display:block;width:100%;height:auto;object-fit:contain;min-inline-size:0;}
 html body main .contact-layout .contact-team-person h3{margin-block:0 .4rem;font-size:1rem;}
 html body main .contact-layout .contact-team-person p{margin-block:0;}
@@ -10351,8 +10353,8 @@ html body main .contact-team-profiles>[data-urgent-phones]>li{margin:0;padding:0
 html body main .contact-team-person.contact-urgent-block{margin:0;padding:clamp(14px,2vw,24px);border:1px solid #5d837e;border-radius:12px;min-width:0;}
 html body main .contact-team-person.contact-urgent-block:nth-child(1){--bn-panel-ink:var(--bn-diagonal-blue-index);}
 html body main .contact-team-profiles>[data-urgent-phones]>li:nth-child(2) .contact-team-person{--bn-panel-ink:var(--bn-diagonal-blue-register);}
-html body main .contact-layout .contact-team-person-bio{flex:1 1 150px;min-inline-size:0;}
-html body main .contact-layout .contact-team-person img{flex:none;width:clamp(120px,12vw,168px);max-width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 38%;border-radius:50%;display:block;}
+html body main .contact-layout .contact-team-person-bio{flex:none;inline-size:100%;min-inline-size:0;}
+html body main .contact-layout .contact-team-person img{flex:none;align-self:center;width:clamp(172px,58%,220px);max-width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 38%;border-radius:50%;display:block;}
 html body main .contact-layout .contact-team-person img[src*="official-wikimedia-portrait"]{object-position:center;}
 html body main .contact-layout .contact-team-person h3{margin:0 0 .35rem;font-size:1.04rem;--bn-heading-bg:none;--bn-heading-clip:border-box;--bn-heading-fill:currentColor;}
 html body main .contact-layout .contact-team-profile-link{display:inline-flex;align-items:center;min-block-size:44px;max-inline-size:100%;color:#e5cc91;text-decoration:underline;text-underline-offset:.2em;}
