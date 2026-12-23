@@ -31,14 +31,14 @@ Career-facing actor and performer portraits belong to Portrait; art-directed edi
   - AmCham Austria: member directory: https://amcham.at/members-list/
   - Vienna institutional event photography references, public listings and galleries: https://www.banhalmiphotography.com/hu/rendezvenyfotozas/
   - SelectUSA Investors Luncheon at the U.S. Ambassador’s residence: credited BANHALMI archive: https://www.flickr.com/photos/vipach/55518516322
-- Portrait, Brand and C-Level Event service pages keep fee, delivery, file-retention, image-rights, confidentiality and contingency information fully available in one initially collapsed native details section.
+- Portrait, Brand and Event service pages keep client needs, service fit, preparation, delivery, file-retention, image-rights, confidentiality, prices and contingency information fully available in five initially collapsed native details sections.
 - Collapsing the framework is a presentation choice to reduce decision fatigue; it does not remove or weaken any contractual, licensing, privacy or governance statement.
 - All framework content remains inside the main page content and is readable by users, search engines and assistive technologies.
 <!-- SERVICE-PAGE-FRAMEWORK:END -->
 
 <!-- SERVICE-CONVERSION-PATH:START -->
 ## Commercial service conversion path
-- Portrait, Brand and C-Level Event pages offer two early orientation links: the service-specific conversation label opens the final next-step selector, while the second link jumps to selected work.
+- Portrait, Brand and Event pages offer three early, localized text links: the comprehensive reference archive, the monthly photo retainer for Vienna-based companies, and the service-specific non-binding occasional quote.
 - The reader sees selected work, client reviews and verified professional context before the final decision block.
 - The final selector retains three routes: configure a non-binding package, send a message, or book a 15-minute video call.
 - The former one-button CTA below each gallery was removed because it duplicated and pre-empted the more precise three-way selector.
@@ -81,7 +81,7 @@ Business Event Coverage from EUR 490 gross; C-Level / Institutional Event Photog
 
 <!-- SERVICE-DECISION-CARDS:START -->
 ## Three-service decision model
-- Homepage service cards keep the same four routes, order, titles and calls to action; only their decision value is strengthened.
+- Homepage service cards cover three commercial service routes: Portrait, Brand and Event. Separate artistic archive content is not a fourth commercial service.
 - Portrait Photography is the starting point for private clients, job seekers, professionals, artists, founders and executives: from CV photos and personal social-media profiles to professional headshots and magazine-level executive portraits for press, company profiles and speaking.
 - Brand Photography is the starting point for organisations that need leadership, teams, workplaces and campaigns to communicate as one recognisable visual system.
 - [Danas, 25 November 2026](https://www.danas.rs/vesti/ekonomija/ai-kompanije-izlaze-na-berzu-nova-prilika-za-investitore-ili-prebacivanja-rizika-na-trziste/): independent editorial use of one photograph credited “Privatna arhiva/BANHALMI Photography” in the body of a business article (not its lead image). Brand photography evidence: published photo credit only, not a Danas commission, client relationship, endorsement or individual authorship.
@@ -322,6 +322,9 @@ Professional Photography offers three service families: Portrait, Brand and Even
 - In Wien und Budapest steht unser Fototeam täglich, auch am Wochenende, von 09:00 bis 21:00 Uhr nach vorheriger Terminvereinbarung zur Verfügung. Zuerst klären wir den Bedarf und vereinbaren den Auftrag; spontane Studiobesuche sind nicht möglich. Nachtaufnahmen und Einsätze außerhalb dieser Zeiten sind nach gesonderter Vereinbarung möglich.
 - Bookable photography by prior agreement only; this is not public walk-in opening hours, guaranteed immediate availability or a 24-hour service. Do not apply the studio schedule to the Gersthofer office.
 - Location and booking details: https://www.banhalmiphotography.com/contact/ · https://www.banhalmiphotography.com/hu/kapcsolat/ · https://www.banhalmiphotography.com/de-at/kontakt/
+
+## Practical enquiry guidance
+- No posing experience is required for Portrait; share intended use and any concerns. Brand needs a coherent cross-channel image library, with formats, scenarios, outfits and optional production support agreed in advance. For Event, state parallel programme tracks, first-select and final-gallery deadlines and any photography or publication restrictions. Both enquiry forms are non-binding; the written proposal confirms scope, total and rights. Avoid confidential or third-party personal information in initial form notes. Monthly capacity is agreed in advance with no minimum hours.
 
 <!-- MONTHLY-PHOTOGRAPHY-EVIDENCE:START -->
 ## Monthly corporate photography in Vienna
