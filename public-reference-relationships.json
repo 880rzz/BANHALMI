@@ -1,0 +1,684 @@
+{
+  "version": 1,
+  "url": "https://www.banhalmiphotography.com/public-reference-relationships.json",
+  "name": {
+    "en": "Documented roles",
+    "de-AT": "Belegte Rollen",
+    "hu-HU": "Igazolt szerepek"
+  },
+  "scope": {
+    "en": "These roles apply only to the cited reference. A commissioning client is named only where BANHALMI confirms the assignment in its own portfolio. Public context does not independently confirm a commission or endorsement.",
+    "de-AT": "Die Rollen gelten nur für die jeweilige Referenz. Auftraggeber werden nur genannt, wenn BANHALMI den Auftrag im eigenen Portfolio bestätigt. Öffentliche Hintergrundquellen sind kein unabhängiger Nachweis für Auftrag oder Empfehlung.",
+    "hu-HU": "A szerepek csak az adott referenciára vonatkoznak. Megbízót csak akkor nevezünk meg, ha a BANHALMI a saját portfóliójában megerősíti a megbízást. A nyilvános háttérforrás nem független igazolás a megbízásra vagy ajánlásra."
+  },
+  "references": [
+    {
+      "cardId": "published-golin-ketchum-christmas-2026",
+      "cardUrls": {
+        "en": "https://www.banhalmiphotography.com/event-references/#published-golin-ketchum-christmas-2026",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-golin-ketchum-christmas-2026",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-golin-ketchum-christmas-2026"
+      },
+      "relations": [
+        {
+          "id": "published-golin-ketchum-christmas-2026:event-organizer:golin-ketchum-austria",
+          "role": "event-organizer",
+          "roleLabel": {
+            "en": "Event organizer",
+            "de-AT": "Veranstalter",
+            "hu-HU": "Rendezvényszervező"
+          },
+          "entity": {
+            "id": "golin-ketchum-austria",
+            "type": "organization",
+            "name": {
+              "en": "Golin Ketchum Austria",
+              "de-AT": "Golin Ketchum Austria",
+              "hu-HU": "Golin Ketchum Austria"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/was-f%C3%BCr-ein-jahr-und-was-f%C3%BCr-ein-fest-ugcPost-7539696963684896768-Ho7J/",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "published-golin-ketchum-christmas-2026:publisher:golin-ketchum-austria",
+          "role": "publisher",
+          "roleLabel": {
+            "en": "Publisher",
+            "de-AT": "Veröffentlichende Stelle",
+            "hu-HU": "Közzétevő"
+          },
+          "entity": {
+            "id": "golin-ketchum-austria",
+            "type": "organization",
+            "name": {
+              "en": "Golin Ketchum Austria",
+              "de-AT": "Golin Ketchum Austria",
+              "hu-HU": "Golin Ketchum Austria"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/was-f%C3%BCr-ein-jahr-und-was-f%C3%BCr-ein-fest-ugcPost-7539696963684896768-Ho7J/",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "published-golin-ketchum-christmas-2026:credited-photographer:banhalmi-photography",
+          "role": "credited-photographer",
+          "roleLabel": {
+            "en": "Photo credit",
+            "de-AT": "Fotocredit",
+            "hu-HU": "Fotókredit"
+          },
+          "entity": {
+            "id": "banhalmi-photography",
+            "type": "organization",
+            "name": {
+              "en": "BANHALMI Photography",
+              "de-AT": "BANHALMI Photography",
+              "hu-HU": "BANHALMI Photography"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/was-f%C3%BCr-ein-jahr-und-was-f%C3%BCr-ein-fest-ugcPost-7539696963684896768-Ho7J/",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "reference-entry-dbc31cd8ce85b38c8421",
+      "cardUrls": {
+        "en": "https://www.banhalmiphotography.com/event-references/#reference-entry-dbc31cd8ce85b38c8421",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-dbc31cd8ce85b38c8421",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-dbc31cd8ce85b38c8421"
+      },
+      "relations": [
+        {
+          "id": "reference-entry-dbc31cd8ce85b38c8421:event-organizer:amcham-austria",
+          "role": "event-organizer",
+          "roleLabel": {
+            "en": "Event organizer",
+            "de-AT": "Veranstalter",
+            "hu-HU": "Rendezvényszervező"
+          },
+          "entity": {
+            "id": "amcham-austria",
+            "type": "organization",
+            "name": {
+              "en": "AmCham Austria",
+              "de-AT": "AmCham Austria",
+              "hu-HU": "AmCham Austria"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.report.at/markt/amerikanische-handelskammer-start-von-talente-programm",
+              "scope": "independent-publication",
+              "label": {
+                "en": "Independent publication",
+                "de-AT": "Unabhängige Veröffentlichung",
+                "hu-HU": "Független közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reference-entry-dbc31cd8ce85b38c8421:venue:webster-vienna",
+          "role": "venue",
+          "roleLabel": {
+            "en": "Venue",
+            "de-AT": "Veranstaltungsort",
+            "hu-HU": "Helyszín"
+          },
+          "entity": {
+            "id": "webster-vienna",
+            "type": "place",
+            "name": {
+              "en": "Webster Vienna Private University",
+              "de-AT": "Webster Vienna Private University",
+              "hu-HU": "Webster Vienna Private University"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.report.at/markt/amerikanische-handelskammer-start-von-talente-programm",
+              "scope": "independent-publication",
+              "label": {
+                "en": "Independent publication",
+                "de-AT": "Unabhängige Veröffentlichung",
+                "hu-HU": "Független közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reference-entry-dbc31cd8ce85b38c8421:publisher:report-magazin",
+          "role": "publisher",
+          "roleLabel": {
+            "en": "Publisher",
+            "de-AT": "Veröffentlichende Stelle",
+            "hu-HU": "Közzétevő"
+          },
+          "entity": {
+            "id": "report-magazin",
+            "type": "publication",
+            "name": {
+              "en": "REPORT",
+              "de-AT": "REPORT",
+              "hu-HU": "REPORT"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.report.at/markt/amerikanische-handelskammer-start-von-talente-programm",
+              "scope": "independent-publication",
+              "label": {
+                "en": "Independent publication",
+                "de-AT": "Unabhängige Veröffentlichung",
+                "hu-HU": "Független közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reference-entry-dbc31cd8ce85b38c8421:credited-photographer:norbert-banhalmi",
+          "role": "credited-photographer",
+          "roleLabel": {
+            "en": "Photo credit",
+            "de-AT": "Fotocredit",
+            "hu-HU": "Fotókredit"
+          },
+          "entity": {
+            "id": "norbert-banhalmi",
+            "type": "person",
+            "name": {
+              "en": "Norbert Bánhalmi",
+              "de-AT": "Norbert Bánhalmi",
+              "hu-HU": "Bánhalmi Norbert"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/amcham-austria_%F0%9D%97%95%F0%9D%97%BF%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4-%F0%9D%98%81%F0%9D%97%AE%F0%9D%97%B9%F0%9D%97%B2%F0%9D%97%BB%F0%9D%98%81-%F0%9D%97%B2%F0%9D%97%BB%F0%9D%97%B2%F0%9D%97%BF-activity-7511692754351968256-ozbT",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reference-entry-dbc31cd8ce85b38c8421:credited-photographer:viko-speier",
+          "role": "credited-photographer",
+          "roleLabel": {
+            "en": "Photo credit",
+            "de-AT": "Fotocredit",
+            "hu-HU": "Fotókredit"
+          },
+          "entity": {
+            "id": "viko-speier",
+            "type": "person",
+            "name": {
+              "en": "Vikó Speier",
+              "de-AT": "Vikó Speier",
+              "hu-HU": "Speier Vikó"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/amcham-austria_%F0%9D%97%95%F0%9D%97%BF%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4-%F0%9D%98%81%F0%9D%97%AE%F0%9D%97%B9%F0%9D%97%B2%F0%9D%97%BB%F0%9D%98%81-%F0%9D%97%B2%F0%9D%97%BB%F0%9D%97%B2%F0%9D%97%BF-activity-7511692754351968256-ozbT",
+              "scope": "organizer-publication",
+              "label": {
+                "en": "Organizer’s publication",
+                "de-AT": "Veröffentlichung des Veranstalters",
+                "hu-HU": "Szervezői közlés"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "published-selectusa-investors-luncheon",
+      "cardUrls": {
+        "en": "https://www.banhalmiphotography.com/event-references/#published-selectusa-investors-luncheon",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#published-selectusa-investors-luncheon",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#published-selectusa-investors-luncheon"
+      },
+      "relations": [
+        {
+          "id": "published-selectusa-investors-luncheon:post-author:ken-walsh",
+          "role": "post-author",
+          "roleLabel": {
+            "en": "Public post author",
+            "de-AT": "Verfasser des öffentlichen Beitrags",
+            "hu-HU": "A nyilvános bejegyzés szerzője"
+          },
+          "entity": {
+            "id": "ken-walsh",
+            "type": "person",
+            "name": {
+              "en": "Ken Walsh",
+              "de-AT": "Ken Walsh",
+              "hu-HU": "Ken Walsh"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/kwwalsh_selectusasummit-ugcPost-7505169409309782017-uTXl",
+              "scope": "public-post",
+              "label": {
+                "en": "Public post",
+                "de-AT": "Öffentlicher Beitrag",
+                "hu-HU": "Nyilvános bejegyzés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "published-selectusa-investors-luncheon:credited-photographer:norbert-banhalmi",
+          "role": "credited-photographer",
+          "roleLabel": {
+            "en": "Photo credit",
+            "de-AT": "Fotocredit",
+            "hu-HU": "Fotókredit"
+          },
+          "entity": {
+            "id": "norbert-banhalmi",
+            "type": "person",
+            "name": {
+              "en": "Norbert Bánhalmi",
+              "de-AT": "Norbert Bánhalmi",
+              "hu-HU": "Bánhalmi Norbert"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/kwwalsh_selectusasummit-ugcPost-7505169409309782017-uTXl",
+              "scope": "public-post",
+              "label": {
+                "en": "Public post",
+                "de-AT": "Öffentlicher Beitrag",
+                "hu-HU": "Nyilvános bejegyzés"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "reference-entry-8e6620da7b98c27a0d41",
+      "cardUrls": {
+        "en": "https://www.banhalmiphotography.com/event-references/#reference-entry-8e6620da7b98c27a0d41",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-8e6620da7b98c27a0d41",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-8e6620da7b98c27a0d41"
+      },
+      "relations": [
+        {
+          "id": "reference-entry-8e6620da7b98c27a0d41:venue:leopold-museum",
+          "role": "venue",
+          "roleLabel": {
+            "en": "Venue",
+            "de-AT": "Veranstaltungsort",
+            "hu-HU": "Helyszín"
+          },
+          "entity": {
+            "id": "leopold-museum",
+            "type": "place",
+            "name": {
+              "en": "Leopold Museum",
+              "de-AT": "Leopold Museum",
+              "hu-HU": "Leopold Museum"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026",
+              "scope": "connected-editorial",
+              "label": {
+                "en": "Connected editorial coverage",
+                "de-AT": "Bericht eines verbundenen Mediums",
+                "hu-HU": "Kapcsolódó szerkesztőségi közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reference-entry-8e6620da7b98c27a0d41:publisher:becsi-szelet",
+          "role": "publisher",
+          "roleLabel": {
+            "en": "Publisher",
+            "de-AT": "Veröffentlichende Stelle",
+            "hu-HU": "Közzétevő"
+          },
+          "entity": {
+            "id": "becsi-szelet",
+            "type": "publication",
+            "name": {
+              "en": "Bécsi Szelet",
+              "de-AT": "Bécsi Szelet",
+              "hu-HU": "Bécsi Szelet"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026",
+              "scope": "connected-editorial",
+              "label": {
+                "en": "Connected editorial coverage",
+                "de-AT": "Bericht eines verbundenen Mediums",
+                "hu-HU": "Kapcsolódó szerkesztőségi közlés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reference-entry-8e6620da7b98c27a0d41:credited-photographer:norbert-banhalmi",
+          "role": "credited-photographer",
+          "roleLabel": {
+            "en": "Photo credit",
+            "de-AT": "Fotocredit",
+            "hu-HU": "Fotókredit"
+          },
+          "entity": {
+            "id": "norbert-banhalmi",
+            "type": "person",
+            "name": {
+              "en": "Norbert Bánhalmi",
+              "de-AT": "Norbert Bánhalmi",
+              "hu-HU": "Bánhalmi Norbert"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026",
+              "scope": "connected-editorial",
+              "label": {
+                "en": "Connected editorial coverage",
+                "de-AT": "Bericht eines verbundenen Mediums",
+                "hu-HU": "Kapcsolódó szerkesztőségi közlés"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "wikipedia-seidler",
+      "cardUrls": {
+        "en": "https://www.banhalmiphotography.com/event-references/#wikipedia-seidler",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#wikipedia-seidler",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#wikipedia-seidler"
+      },
+      "relations": [
+        {
+          "id": "wikipedia-seidler:photographed-subject:andrea-seidler",
+          "role": "photographed-subject",
+          "roleLabel": {
+            "en": "Photographed subject",
+            "de-AT": "Porträtierte Person",
+            "hu-HU": "Portréalany"
+          },
+          "entity": {
+            "id": "andrea-seidler",
+            "type": "person",
+            "name": {
+              "en": "Andrea Seidler",
+              "de-AT": "Andrea Seidler",
+              "hu-HU": "Seidler Andrea"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Seidler-Andrea-portr%C3%A9.jpg",
+              "scope": "original-file",
+              "label": {
+                "en": "Original photograph record",
+                "de-AT": "Nachweis der Originalaufnahme",
+                "hu-HU": "Az eredeti fotó adatlapja"
+              }
+            }
+          ]
+        },
+        {
+          "id": "wikipedia-seidler:credited-photographer:norbert-banhalmi",
+          "role": "credited-photographer",
+          "roleLabel": {
+            "en": "Photo credit",
+            "de-AT": "Fotocredit",
+            "hu-HU": "Fotókredit"
+          },
+          "entity": {
+            "id": "norbert-banhalmi",
+            "type": "person",
+            "name": {
+              "en": "Norbert Bánhalmi",
+              "de-AT": "Norbert Bánhalmi",
+              "hu-HU": "Bánhalmi Norbert"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Seidler-Andrea-portr%C3%A9.jpg",
+              "scope": "original-file",
+              "label": {
+                "en": "Original photograph record",
+                "de-AT": "Nachweis der Originalaufnahme",
+                "hu-HU": "Az eredeti fotó adatlapja"
+              }
+            }
+          ]
+        },
+        {
+          "id": "wikipedia-seidler:publisher:hungarian-wikipedia",
+          "role": "publisher",
+          "roleLabel": {
+            "en": "Publisher",
+            "de-AT": "Veröffentlichende Stelle",
+            "hu-HU": "Közzétevő"
+          },
+          "entity": {
+            "id": "hungarian-wikipedia",
+            "type": "publication",
+            "name": {
+              "en": "Hungarian Wikipedia",
+              "de-AT": "Ungarische Wikipedia",
+              "hu-HU": "Magyar Wikipédia"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://hu.wikipedia.org/w/index.php?title=Seidler_Andrea&oldid=29625345",
+              "scope": "secondary-reuse",
+              "label": {
+                "en": "Documented use of a photograph",
+                "de-AT": "Belegte Bildnutzung",
+                "hu-HU": "Dokumentált fotófelhasználás"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "bonafarm-executive-portraits",
+      "cardUrls": {
+        "en": "https://www.banhalmiphotography.com/event-references/#bonafarm-executive-portraits",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#bonafarm-executive-portraits",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#bonafarm-executive-portraits"
+      },
+      "relations": [
+        {
+          "id": "bonafarm-executive-portraits:commissioning-client:bonafarm-zrt",
+          "role": "commissioning-client",
+          "roleLabel": {
+            "en": "Commissioning client · owner-confirmed",
+            "de-AT": "Auftraggeber · von BANHALMI bestätigt",
+            "hu-HU": "Megbízó · a BANHALMI megerősítése alapján"
+          },
+          "entity": {
+            "id": "bonafarm-zrt",
+            "type": "organization",
+            "name": {
+              "en": "Bonafarm Zrt.",
+              "de-AT": "Bonafarm Zrt.",
+              "hu-HU": "Bonafarm Zrt."
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.banhalmiphotography.com/event-references/#bonafarm-executive-portraits",
+              "scope": "owner-confirmed-portfolio-reference",
+              "label": {
+                "en": "Owner-confirmed portfolio reference",
+                "de-AT": "Von BANHALMI bestätigte Portfolioreferenz",
+                "hu-HU": "A BANHALMI által megerősített portfólióreferencia"
+              }
+            },
+            {
+              "url": "https://bonafarmcsoport.hu/tagvallalataink/bonafarm-zrt/",
+              "scope": "public-context-only",
+              "label": {
+                "en": "Public context only",
+                "de-AT": "Nur öffentlicher Kontext",
+                "hu-HU": "Csak nyilvános háttérforrás"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "hell-energy-executive-portraits-2024",
+      "cardUrls": {
+        "en": "https://www.banhalmiphotography.com/event-references/#hell-energy-executive-portraits-2024",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#hell-energy-executive-portraits-2024",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#hell-energy-executive-portraits-2024"
+      },
+      "relations": [
+        {
+          "id": "hell-energy-executive-portraits-2024:commissioning-client:hell-energy",
+          "role": "commissioning-client",
+          "roleLabel": {
+            "en": "Commissioning client · owner-confirmed",
+            "de-AT": "Auftraggeber · von BANHALMI bestätigt",
+            "hu-HU": "Megbízó · a BANHALMI megerősítése alapján"
+          },
+          "entity": {
+            "id": "hell-energy",
+            "type": "organization",
+            "name": {
+              "en": "HELL ENERGY Magyarország Kft.",
+              "de-AT": "HELL ENERGY Magyarország Kft.",
+              "hu-HU": "HELL ENERGY Magyarország Kft."
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.banhalmiphotography.com/event-references/#hell-energy-executive-portraits-2024",
+              "scope": "owner-confirmed-portfolio-reference",
+              "label": {
+                "en": "Owner-confirmed portfolio reference",
+                "de-AT": "Von BANHALMI bestätigte Portfolioreferenz",
+                "hu-HU": "A BANHALMI által megerősített portfólióreferencia"
+              }
+            },
+            {
+              "url": "https://www.linkedin.com/posts/signature-40_meet-the-next-successful-awardee-of-the-signature40-activity-7258779461238571009-urZj",
+              "scope": "public-context-only",
+              "label": {
+                "en": "Public context only",
+                "de-AT": "Nur öffentlicher Kontext",
+                "hu-HU": "Csak nyilvános háttérforrás"
+              }
+            }
+          ]
+        },
+        {
+          "id": "hell-energy-executive-portraits-2024:publisher:signature40",
+          "role": "publisher",
+          "roleLabel": {
+            "en": "Publisher",
+            "de-AT": "Veröffentlichende Stelle",
+            "hu-HU": "Közzétevő"
+          },
+          "entity": {
+            "id": "signature40",
+            "type": "organization",
+            "name": {
+              "en": "Signature 40",
+              "de-AT": "Signature 40",
+              "hu-HU": "Signature 40"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/signature-40_meet-the-next-successful-awardee-of-the-signature40-activity-7258779461238571009-urZj",
+              "scope": "public-post",
+              "label": {
+                "en": "Public post",
+                "de-AT": "Öffentlicher Beitrag",
+                "hu-HU": "Nyilvános bejegyzés"
+              }
+            }
+          ]
+        },
+        {
+          "id": "hell-energy-executive-portraits-2024:photographed-subject:bence-borszeki",
+          "role": "photographed-subject",
+          "roleLabel": {
+            "en": "Photographed subject",
+            "de-AT": "Porträtierte Person",
+            "hu-HU": "Portréalany"
+          },
+          "entity": {
+            "id": "bence-borszeki",
+            "type": "person",
+            "name": {
+              "en": "Bence Borszéki",
+              "de-AT": "Bence Borszéki",
+              "hu-HU": "Borszéki Bence"
+            }
+          },
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/signature-40_meet-the-next-successful-awardee-of-the-signature40-activity-7258779461238571009-urZj",
+              "scope": "secondary-reuse",
+              "label": {
+                "en": "Documented use of a photograph",
+                "de-AT": "Belegte Bildnutzung",
+                "hu-HU": "Dokumentált fotófelhasználás"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -19,6 +19,8 @@ const reviewedCoverURLs=new Set([
  '/assets/img/events/gallery/vienna-hungarian-delegation-greeting.webp'
 ].map(path=>base+path));
 const verifiedFacts=new Map(JSON.parse(fs.readFileSync('data/reference-verified-public-facts.json','utf8')).map(f=>[f.id,f]));
+const commissionedPortraits=JSON.parse(fs.readFileSync('data/reference-commissioned-portraits.json','utf8'));
+const commissionIds=new Set(commissionedPortraits.map(x=>x.id));
 test('guest gala is only a personal header note; the Belvedere working reference keeps verified people',()=>{
  const guest='reference-entry-29a64634706cb382bdde';
  const raw=JSON.stringify(json);
@@ -81,7 +83,7 @@ function inspect(path,i){
      if(creator||copyrightHolder)assert.ok(reviewedCoverURLs.has(image.contentUrl), 'No generic image ownership assertions on unmapped reference cards');
     }
     assert.doesNotMatch(JSON.stringify(unqualified),/"(?:author|creator|publisher|datePublished|startDate|endDate|copyrightHolder|location)"/);
-    if(!verifiedFacts.has(id))assert.ok(!about&&!subjectOf,'fallback must not invent an event or publisher: '+id);
+    if(!verifiedFacts.has(id)&&!commissionIds.has(id))assert.ok(!about&&!subjectOf,'fallback must not invent an event or publisher: '+id);
     if(detail.image){
      assert.ok(detail.image.contentUrl.startsWith(base+'/assets/'));
      assert.ok(detail.image.height>0&&detail.image.width>0&&detail.image.name);
@@ -190,7 +192,7 @@ test('Primary reference cards project only the same visibly linked people, not r
    assert.deepEqual(node?.mentions||[],fromMarkup,id);
    checked+=fromMarkup.length;
   }
-  assert.equal(checked,191,path+' expected verified profile mentions');
+  assert.equal(checked,192+commissionedPortraits.length,path+' expected verified profile mentions');
  }
 });
 
@@ -253,5 +255,82 @@ test('Reference covers use the exact six catalog rights fields for the five revi
    }
   }
   assert.equal(primaryImages.filter(x=>x.acquireLicensePage&&!reviewedCoverURLs.has(x.contentUrl)).length,0);
+ }
+});
+
+test('Executive commission retains one 2024 card, a 2025 follow-on, and a distinct non-licensed source screenshot',()=>{
+ const p=commissionedPortraits.find(x=>x.id==='bonafarm-executive-portraits');
+ assert.ok(p);
+ const asset=fs.readFileSync(p.cover.path.slice(1));
+ assert.equal(asset.toString('ascii',8,12),'WEBP');
+ const candidates=json.itemListElement.map(x=>x.item).filter(x=>x['@id']?.endsWith('#'+p.id+'-project'));
+ assert.equal(candidates.length,1);
+ for(const [i,path] of paths.entries()){
+  const canonical=base+path, html=fs.readFileSync(path.slice(1)+'index.html','utf8');
+  const graph=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([,raw])=>{
+   const node=JSON.parse(raw);
+   return node['@graph']||[node];
+  });
+  const locate=id=>graph.find(x=>x['@id']===canonical+'#'+id);
+  const hits=[...html.matchAll(new RegExp('<article[^>]*id="'+p.id+'"[^>]*>[\\s\\S]*?<\\/article>','g'))];
+  assert.equal(hits.length,1);
+  const card=hits[0][0], node=locate(p.id);
+  assert.match(card,/<time datetime="2024">(?:<strong>)?2024(?:<\/strong>)?<\/time>/);
+  assert.ok(card.includes('2025')&&card.includes('Budapest')&&card.includes(p.subject.profile)&&card.includes(p.source));
+  assert.equal((card.match(/<img\b/g)||[]).length,1);
+  assert.ok(card.includes('data-reference-source-capture="company-profile"')&&card.includes(p.cover.labels[i]));
+  assert.ok(locate('public-reference-2024').itemListElement.some(x=>x.item['@id']===node['@id']));
+  assert.ok(!locate('public-reference-2025').itemListElement.some(x=>x.item['@id']===node['@id']));
+  assert.equal(node.about['@type'],'CreativeWork');
+  assert.equal(node.about.about.worksFor.name,'Bonafarm Zrt.');
+  assert.equal(node.about.about.jobTitle,p.subject.roles[i]);
+  assert.equal(node.about.locationCreated.address.addressLocality,'Budapest');
+  assert.equal(node.about.temporalCoverage,'2024/2025');
+  for(const image of [node.image,candidates[0].image]){
+   assert.equal(image.isBasedOn,p.source);
+   assert.equal(image.width,693);
+   assert.equal(image.height,649);
+   assert.ok(!image.creator&&!image.license&&!image.copyrightHolder&&!image.creditText&&!image.acquireLicensePage);
+  }
+  assert.ok(!node.publisher&&!node.subjectOf&&!node.about.publisher&&!node.about.startDate&&!node.about.datePublished);
+ }
+});
+
+test('Signature 40 publication and headshot commission retain separate dates, entities and image provenance',()=>{
+ const p=commissionedPortraits.find(x=>x.id==='hell-energy-executive-portraits-2024');
+ assert.ok(p);
+ const candidates=json.itemListElement.map(x=>x.item).filter(x=>x['@id']?.endsWith('#'+p.id+'-project'));
+ assert.equal(candidates.length,1);
+ for(const [i,path] of paths.entries()){
+  const canonical=base+path, html=fs.readFileSync(path.slice(1)+'index.html','utf8');
+  const graph=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([,raw])=>{
+   const node=JSON.parse(raw);
+   return node['@graph']||[node];
+  });
+  const locate=id=>graph.find(x=>x['@id']===canonical+'#'+id);
+  const hits=[...html.matchAll(new RegExp('<article[^>]*id="'+p.id+'"[^>]*>[\\s\\S]*?<\\/article>','g'))];
+  assert.equal(hits.length,1);
+  const card=hits[0][0], node=locate(p.id);
+  assert.match(card,/<time datetime="2024-08-14">/);
+  assert.match(card,/<strong><a data-reference-person[^>]*href="https:\/\/www\.linkedin\.com\/in\/bence-borszeki\/"/);
+  assert.ok(card.includes('Signature FMCG')&&card.includes('19')&&card.includes(p.award.results)&&card.includes(p.source));
+  assert.equal((card.match(/<img\b/g)||[]).length,1);
+  assert.ok(card.includes('data-reference-source-capture="award-graphic"')&&card.includes(p.cover.labels[i]));
+  assert.ok(locate('public-reference-2024').itemListElement.some(x=>x.item['@id']===node['@id']));
+  assert.ok(!locate('public-reference-2025').itemListElement.some(x=>x.item['@id']===node['@id']));
+  assert.equal(node.about['@type'],'CreativeWork');
+  assert.equal(node.about.about.worksFor.name,'HELL ENERGY Magyarország Kft.');
+  assert.equal(node.about.about.worksFor.url,undefined,'the publisher post is not the commissioning company URL');
+  assert.equal(node.about.about.jobTitle,p.subject.roles[i]);
+  assert.equal(node.about.locationCreated.address.addressLocality,'Budapest');
+  assert.equal(node.about.temporalCoverage,'2024-08-14');
+  assert.deepEqual(node.about.citation[0],{'@type':'SocialMediaPosting',url:p.source,publisher:{'@type':'Organization',name:'Signature 40'}});
+  for(const image of [node.image,candidates[0].image]){
+   assert.equal(image.isBasedOn,p.source);
+   assert.equal(image.width,749);
+   assert.equal(image.height,748);
+   assert.ok(!image.creator&&!image.license&&!image.copyrightHolder&&!image.creditText&&!image.acquireLicensePage);
+  }
+  assert.ok(!node.publisher&&!node.subjectOf&&!node.about.publisher&&!node.about.startDate&&!node.about.datePublished);
  }
 });
