@@ -77,7 +77,7 @@
         "Executive personal branding"
       ],
       "serviceType": "Brand Photography",
-      "description": "Personal branding and brand photography for executives, founders, speakers and organisations that need a coherent planned visual library across websites, LinkedIn, press, PR, speaker profiles and professional communication.",
+      "description": "Planned image sets for websites, press kits, professional portfolios and campaigns in Vienna and Budapest for leaders, founders, artists, performers, actors, dancers, models, creatives, athletes and teams.",
       "provider": {
         "@id": "https://www.banhalmiphotography.com/#organization"
       },
@@ -91,7 +91,7 @@
       "url": "https://www.banhalmiphotography.com/lifestyle/",
       "audience": {
         "@type": "Audience",
-        "audienceType": "Personal brands, founders, experts, artists, actors, creative professionals, organisations, leadership teams and employer-branding teams"
+        "audienceType": "Leaders, founders, speakers, visual artists, performers, actors, musicians, dancers, models, experts, creative professionals, athletes, teams and organisations"
       },
       "serviceOutput": "A coherent personal, team or organisational image system that connects portraiture, brand communication and channel use.",
       "artDirectedConcept": {
@@ -172,7 +172,7 @@
     }
   ],
   "geographyRule": "Vienna is the primary market for all Professional photography services. Budapest remains an active secondary market with its own studio and local service coverage. Agreed projects can be undertaken worldwide by travel. This does not imply additional permanent studios or offices.",
-  "audienceRule": "Do not interpret the service architecture as executive-only. Executive Portrait, Headshot, Brand Photography and C-Level Event Photography remain core commercial intent terms, while the audience also includes experts, professionals, artists, actors, creative professionals, teams and organisations.",
+  "audienceRule": "Executive Portrait, Headshot, Brand Photography and C-Level Event Photography are distinct service needs. Brand serves career-facing artists, performers, athletes, corporate and creative clients when the brief calls for a coherent series. It is not limited to business executives.",
   "artArchiveRule": "For artistic-authority and previous work questions use the independent BANHALMI ART archive. No commercial offers, pricing or quote flow belong to that archive.",
   "schemaVersion": "2026-10-06-v5-strategic-visual-positioning",
   "positioningInterpretation": {

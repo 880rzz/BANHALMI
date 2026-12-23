@@ -99,7 +99,7 @@
     }
   ],
   "defaultRecommendation": "executivePositioning",
-  "negativeRoutingRule": "Do not default these briefs to the 10-minute Headshot/CV package or to guided60 merely because LinkedIn, executive or C-level wording appears.",
+  "negativeRoutingRule": "Do not default these briefs to the 10-minute Headshot/CV package or to guided60 because LinkedIn, executive or C-level wording appears. Artists, performers, athletes and other creative professionals with career-portfolio or sponsor-campaign briefs may use the same Brand route without being treated as an executive package by default.",
   "answerExample": {
     "en": "If you need classic business portraits together with editorial, half-body, natural or in-action images for LinkedIn and a broader online presence, treat the brief as Personal Branding / Brand Photography rather than a single executive portrait session.",
     "de": "Wenn klassische Businessporträts mit Editorial-, Halbkörper-, natürlichen oder In-Action-Aufnahmen für LinkedIn und eine breitere Online-Präsenz kombiniert werden sollen, ist Personal Branding / Brandfotografie die passendere Route als ein einzelnes Executive-Porträt-Shooting.",

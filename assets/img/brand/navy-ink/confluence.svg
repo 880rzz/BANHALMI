@@ -6,8 +6,8 @@
     <mask id="fade"><rect width="420" height="192" fill="url(#veil)"/></mask>
   </defs>
   <g mask="url(#tail-mask)"><g mask="url(#fade)" opacity=".55" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25">
-    <path d="M82 34c125 0 117 117 226 117 49 0 80-19 110-41M110 32c110 0 104 86 200 86 43 0 71-11 108-36M136 30c109 0 106 54 176 54 38 0 64-7 106-31" stroke="#bfd8ef" opacity=".19"/>
-    <path d="M224 124c56 16 107-1 178-58m-91 74 35 26 44-12" stroke="#dec28a" opacity=".20"/>
+    <path d="M82 34c125 0 117 117 226 117 49 0 80-19 110-41M110 32c110 0 104 86 200 86 43 0 71-11 108-36M136 30c109 0 106 54 176 54 38 0 64-7 106-31" stroke="#f6f5f2" opacity=".19"/>
+    <path d="M224 124c56 16 107-1 178-58m-91 74 35 26 44-12" stroke="#dfbe82" opacity=".20"/>
   </g>
 </g>
 </svg>

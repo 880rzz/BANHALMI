@@ -34,7 +34,7 @@ for(const rel of priority){
 const required=[
   ['index.html','Visual positioning and photography for decision-makers.'],
   ['de-at/index.html','Visuelle Positionierung und Fotografie für Entscheider:innen.'],
-  ['lifestyle/index.html','If your website, press kit and LinkedIn all show a different side of your business'],
+  ['lifestyle/index.html','If your website, press kit and social profiles tell different stories, it’s harder to see what sets your work apart.'],
   ['speier-viko/index.html','Viko Speier — strategy and photography together'],
   ['de-at/speier-viko/index.html','Viko Speier — Strategie und Fotografie zusammen']
 ];
