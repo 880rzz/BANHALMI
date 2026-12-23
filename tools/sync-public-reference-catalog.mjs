@@ -976,6 +976,8 @@ const verifiedPublicFacts=new Map();
 for(const fact of read('data/reference-verified-public-facts.json')){
  if(!fact.id||verifiedPublicFacts.has(fact.id)||!trilingual(fact.eventName)||!trilingual(fact.city)||!fact.venue||
     !/^[A-Z]{2}$/.test(fact.country)||!date(fact.eventDate)||!normalize(fact.source)||
+    (fact.endDate&&(!date(fact.endDate)||fact.endDate<fact.eventDate))||
+    (fact.performers&&(!Array.isArray(fact.performers)||fact.performers.some(p=>!["Person","MusicGroup"].includes(p.type)||!p.name||!normalize(p.url))))||
     (fact.visibleIntro&&!trilingual(fact.visibleIntro))||
     (fact.press&&(!fact.press.publisher||!fact.press.inLanguage||!date(fact.press.datePublished)))) throw Error('Invalid public reference fact: '+fact.id);
  verifiedPublicFacts.set(fact.id,fact);
@@ -985,6 +987,8 @@ function attachPublicFacts(node,card,i,canonical){
  if(!fact)return;
  if(!card.visibleSourceURLs.some(url=>referenceLinkKey(url,canonical)===referenceLinkKey(fact.source,canonical))) throw Error('Missing matching visible event source: '+card.id);
  const event={'@type':'Event','@id':canonical+'#'+card.id+'-event',name:fact.eventName[i],startDate:fact.eventDate,
+  ...(fact.endDate?{endDate:fact.endDate}:{}),
+  ...(fact.performers?{performer:fact.performers.map(p=>({'@type':p.type,name:p.name,url:p.url}))}:{}),
   location:{'@type':'Place',name:fact.venue,address:{'@type':'PostalAddress',addressLocality:fact.city[i],addressCountry:fact.country}},
   ...(fact.organizer?{organizer:{'@type':'Organization',name:fact.organizer}}:{}),citation:fact.source};
  if(node.about)throw Error('Verified events must not overwrite an existing topic: '+card.id);
@@ -1676,7 +1680,7 @@ for(const [i,path] of paths.entries()){
    (html.match(/data-reference-date=/g)||[]).length!==dated.length-projectPrimaryCount||
    (undated.length&&html.slice(html.indexOf('id="public-reference-undated"')).includes('data-reference-date=')))throw Error(file+' reference/date parity error');
  const visibleFilmIds=[...html.matchAll(/data-archive-film="([0-9A-Za-z_-]{11})"/g)].map(m=>m[1]);
- if(visibleFilmIds.length!==[...filmYears.values()].flat().reduce((n,x)=>n+(x.alternate?2:1),0)||new Set(visibleFilmIds).size!==visibleFilmIds.length)throw Error(file+' historical film chronology parity error');
+ if(visibleFilmIds.length!==[...filmYears.values()].flat().reduce((n,x)=>n+(x.groupedVideos?.length||(x.alternate?2:1)),0)||new Set(visibleFilmIds).size!==visibleFilmIds.length)throw Error(file+' historical film chronology parity error');
  if(renderedAlbums.size!==firstPartyAlbumKeys.size)throw Error('Public Flickr collection and linked reference graph disagree: '+file+' missing '+[...firstPartyAlbumKeys].filter(k=>!renderedAlbums.has(k)).join(', '));
  checkVisibleRelationships(publicRelationships,renderedRelationships,languages[i]);
  const publicIndex=reference.graph['@graph'][0];

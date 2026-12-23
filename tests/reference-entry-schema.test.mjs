@@ -194,7 +194,7 @@ test('Primary reference cards project only the same visibly linked people, not r
    assert.deepEqual(node?.mentions||[],fromMarkup,id);
    checked+=fromMarkup.length;
   }
-  assert.equal(checked,192+commissionedPortraits.length,path+' expected verified profile mentions');
+  assert.equal(checked,194+commissionedPortraits.length,path+' expected verified profile mentions');
  }
 });
 
@@ -204,7 +204,7 @@ test('Mention parser ignores decorative text, hidden and unsafe person links and
 });
 
 test('Opt-in event facts and press references preserve visible evidence and separate dates and roles',()=>{
- assert.equal(verifiedFacts.size,4);
+ assert.equal(verifiedFacts.size,5);
  for(const [i,path] of paths.entries()){
   const canonical=base+path,html=fs.readFileSync(path.slice(1)+'index.html','utf8');
   const graph=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([,raw])=>{
@@ -219,6 +219,8 @@ test('Opt-in event facts and press references preserve visible evidence and sepa
    const event=pageNode.about;
    assert.deepEqual(event,{
     '@type':'Event','@id':canonical+'#'+id+'-event',name:fact.eventName[i],startDate:fact.eventDate,
+    ...(fact.endDate?{endDate:fact.endDate}:{}),
+    ...(fact.performers?{performer:fact.performers.map(p=>({'@type':p.type,name:p.name,url:p.url}))}:{}),
     location:{'@type':'Place',name:fact.venue,address:{'@type':'PostalAddress',addressLocality:fact.city[i],addressCountry:fact.country}},
     ...(fact.organizer?{organizer:{'@type':'Organization',name:fact.organizer}}:{}),citation:fact.source
    });

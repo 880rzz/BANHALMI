@@ -62,5 +62,41 @@
       "datePublished": "2026-01-20",
       "inLanguage": "hu"
     }
+  },
+  {
+    "id": "reference-film-gfE5Nrh5dGg",
+    "eventName": [
+      "Fundango Snowattack 2011",
+      "Fundango Snowattack 2011",
+      "Fundango Snowattack 2011"
+    ],
+    "eventDate": "2011-01-29",
+    "endDate": "2011-02-05",
+    "venue": "Puy Saint Vincent ski resort",
+    "city": [
+      "Puy Saint Vincent",
+      "Puy Saint Vincent",
+      "Puy Saint Vincent"
+    ],
+    "country": "FR",
+    "organizer": "MEEX",
+    "source": "https://www.pulzar.hu/partyajanlok/2011/01/29/snowattack-2011",
+    "performers": [
+      {
+        "type": "Person",
+        "name": "Afrojack",
+        "url": "https://www.amsterdam-dance-event.nl/en/artists-speakers/afrojack/17319/"
+      },
+      {
+        "type": "MusicGroup",
+        "name": "Pendulum",
+        "url": "https://pendulum.com/pages/about-dj"
+      },
+      {
+        "type": "Person",
+        "name": "Krafty Kuts",
+        "url": "https://www.insomniac.com/magazine/the-kids-are-all-right-krafty-kuts/"
+      }
+    ]
   }
 ]

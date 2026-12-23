@@ -129,3 +129,26 @@ for(const [locale,file] of Object.entries(files))test('Paul van Dyk artist repub
  assert.deepEqual(schema.mentions.map(x=>[x.name,x.subjectOf.url]),[['Paul van Dyk',profile]]);
  assert.equal(schema.license,undefined);
 });
+
+for(const [locale,file] of Object.entries(files))test('Snowattack 2011 has one project, one cover, nine preserved video links and source-backed performers: '+locale,()=>{
+ const html=fs.readFileSync(file,'utf8');
+ const id='reference-film-gfE5Nrh5dGg', card=around(html,id);
+ const project=read('data/reference-historical-films.json').find(x=>x.id==='snow');
+ assert.match(card,/Fundango Snowattack 2011/);
+ assert.equal((card.match(/<img\b/g)||[]).length,1);
+ for(const video of project.videos){
+  assert.equal(links(card).filter(url=>url==='https://www.youtube.com/watch?v='+video.id).length,1);
+  assert.equal(attributes(html).filter(x=>x==='reference-film-'+video.id).length,1);
+ }
+ assert.equal(links(card).filter(url=>url===project.url).length,1);
+ const visible=card.slice(0,card.indexOf('<details '));
+ for(const name of ['Afrojack','Krafty','Pendulum','MEEX','Red Bull','Puy Saint Vincent'])assert.ok(visible.includes(name),name);
+ const node=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .flatMap(x=>JSON.parse(x[1])['@graph']||[]).find(x=>x['@id']?.endsWith('#'+id));
+ assert.equal(node.about.startDate,'2011-01-29');
+ assert.equal(node.about.endDate,'2011-02-05');
+ assert.equal(node.about.organizer.name,'MEEX');
+ assert.deepEqual(node.about.performer.map(x=>[x.name,x['@type']]),[['Afrojack','Person'],['Pendulum','MusicGroup'],['Krafty Kuts','Person']]);
+ assert.equal(node.about.attendee,undefined);
+ assert.equal(node.image.license,undefined);
+});

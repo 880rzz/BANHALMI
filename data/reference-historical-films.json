@@ -715,7 +715,8 @@
     "brands": [
       "Snowattack",
       "Fundango",
-      "Red Bull"
+      "Red Bull",
+      "MEEX"
     ],
     "videos": [
       {
@@ -889,7 +890,33 @@
           "height": 360
         }
       }
-    ]
+    ],
+    "projectEvidence": {
+      "startDate": "2011-01-29",
+      "endDate": "2011-02-05",
+      "location": "Puy Saint Vincent, France",
+      "role": "official-event-photography",
+      "partners": [
+        "Red Bull",
+        "MEEX"
+      ],
+      "programme": "https://www.pulzar.hu/partyajanlok/2011/01/29/snowattack-2011",
+      "lineup": "https://partyflock.nl/party/189563%3ASnowattack",
+      "performers": [
+        {
+          "name": "Afrojack",
+          "profile": "https://www.amsterdam-dance-event.nl/en/artists-speakers/afrojack/17319/"
+        },
+        {
+          "name": "Pendulum",
+          "profile": "https://pendulum.com/pages/about-dj"
+        },
+        {
+          "name": "Krafty Kuts",
+          "profile": "https://www.insomniac.com/magazine/the-kids-are-all-right-krafty-kuts/"
+        }
+      ]
+    }
   },
   {
     "id": "roxy",
