@@ -658,5 +658,29 @@
       "Desktop-Screenshot des Tripont-Beitrags über RGB-Licht mit Artikeltitel und Außenporträt",
       "A Tripont RGB-világításról szóló cikkének asztali képernyőképe a címmel és a szabadtéri portréval"
     ]
+  },
+  {
+    "url": "https://bookberry.hu/termek/meses-konyv/",
+    "path": "/assets/img/events/reference-covers/banhalmi-art-2019-meses-konyv-book-heading.webp",
+    "width": 800,
+    "height": 139,
+    "alt": [
+      "Mesés könyv · anthology · BANHALMI ART · ISBN 978-615-6030-04-7",
+      "Mesés könyv · Anthologie · BANHALMI ART · ISBN 978-615-6030-04-7",
+      "Mesés könyv · antológia · BANHALMI ART · ISBN 978-615-6030-04-7"
+    ],
+    "sourcePage": "https://www.banhalmi.art/hu/books/book-meses-konyv.html"
+  },
+  {
+    "url": "https://www.stilusestechnika.hu/termek/papaya-therapy-a-menopauza-szexi/",
+    "path": "/assets/img/events/reference-covers/banhalmi-art-2026-menopauza-szexi-book-heading.webp",
+    "width": 800,
+    "height": 139,
+    "alt": [
+      "A menopauza szexi · photobook · BANHALMI ART · ISBN 978-615-6748-47-8",
+      "A menopauza szexi · Fotobuch · BANHALMI ART · ISBN 978-615-6748-47-8",
+      "A menopauza szexi · fotókönyv · BANHALMI ART · ISBN 978-615-6748-47-8"
+    ],
+    "sourcePage": "https://www.banhalmi.art/hu/books/book-menopauza-szexi.html"
   }
 ]
