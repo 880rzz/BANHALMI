@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "entities": {
+    "golin-ketchum-austria": {
+      "type": "organization",
+      "name": "Golin Ketchum Austria"
+    },
+    "banhalmi-photography": {
+      "type": "organization",
+      "name": "BANHALMI Photography"
+    },
+    "amcham-austria": {
+      "type": "organization",
+      "name": "AmCham Austria"
+    },
+    "webster-vienna": {
+      "type": "place",
+      "name": "Webster Vienna Private University"
+    },
+    "report-magazin": {
+      "type": "publication",
+      "name": "REPORT"
+    },
+    "norbert-banhalmi": {
+      "type": "person",
+      "name": [
+        "Norbert Bánhalmi",
+        "Norbert Bánhalmi",
+        "Bánhalmi Norbert"
+      ]
+    },
+    "viko-speier": {
+      "type": "person",
+      "name": [
+        "Vikó Speier",
+        "Vikó Speier",
+        "Speier Vikó"
+      ]
+    },
+    "ken-walsh": {
+      "type": "person",
+      "name": "Ken Walsh"
+    },
+    "leopold-museum": {
+      "type": "place",
+      "name": "Leopold Museum"
+    },
+    "becsi-szelet": {
+      "type": "publication",
+      "name": "Bécsi Szelet"
+    },
+    "andrea-seidler": {
+      "type": "person",
+      "name": [
+        "Andrea Seidler",
+        "Andrea Seidler",
+        "Seidler Andrea"
+      ]
+    },
+    "hungarian-wikipedia": {
+      "type": "publication",
+      "name": [
+        "Hungarian Wikipedia",
+        "Ungarische Wikipedia",
+        "Magyar Wikipédia"
+      ]
+    },
+    "bonafarm-zrt": {
+      "type": "organization",
+      "name": "Bonafarm Zrt."
+    },
+    "hell-energy": {
+      "type": "organization",
+      "name": "HELL ENERGY Magyarország Kft."
+    },
+    "signature40": {
+      "type": "organization",
+      "name": "Signature 40"
+    },
+    "bence-borszeki": {
+      "type": "person",
+      "name": [
+        "Bence Borszéki",
+        "Bence Borszéki",
+        "Borszéki Bence"
+      ]
+    }
+  },
+  "cards": [
+    {
+      "cardId": "published-golin-ketchum-christmas-2026",
+      "relations": [
+        {
+          "entityId": "golin-ketchum-austria",
+          "role": "event-organizer",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/was-f%C3%BCr-ein-jahr-und-was-f%C3%BCr-ein-fest-ugcPost-7539696963684896768-Ho7J/",
+              "scope": "organizer-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "golin-ketchum-austria",
+          "role": "publisher",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/was-f%C3%BCr-ein-jahr-und-was-f%C3%BCr-ein-fest-ugcPost-7539696963684896768-Ho7J/",
+              "scope": "organizer-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "banhalmi-photography",
+          "role": "credited-photographer",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/was-f%C3%BCr-ein-jahr-und-was-f%C3%BCr-ein-fest-ugcPost-7539696963684896768-Ho7J/",
+              "scope": "organizer-publication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "reference-entry-dbc31cd8ce85b38c8421",
+      "relations": [
+        {
+          "entityId": "amcham-austria",
+          "role": "event-organizer",
+          "evidence": [
+            {
+              "url": "https://www.report.at/markt/amerikanische-handelskammer-start-von-talente-programm",
+              "scope": "independent-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "webster-vienna",
+          "role": "venue",
+          "evidence": [
+            {
+              "url": "https://www.report.at/markt/amerikanische-handelskammer-start-von-talente-programm",
+              "scope": "independent-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "report-magazin",
+          "role": "publisher",
+          "evidence": [
+            {
+              "url": "https://www.report.at/markt/amerikanische-handelskammer-start-von-talente-programm",
+              "scope": "independent-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "norbert-banhalmi",
+          "role": "credited-photographer",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/amcham-austria_%F0%9D%97%95%F0%9D%97%BF%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4-%F0%9D%98%81%F0%9D%97%AE%F0%9D%97%B9%F0%9D%97%B2%F0%9D%97%BB%F0%9D%98%81-%F0%9D%97%B2%F0%9D%97%BB%F0%9D%97%B2%F0%9D%97%BF-activity-7511692754351968256-ozbT",
+              "scope": "organizer-publication"
+            }
+          ]
+        },
+        {
+          "entityId": "viko-speier",
+          "role": "credited-photographer",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/amcham-austria_%F0%9D%97%95%F0%9D%97%BF%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4-%F0%9D%98%81%F0%9D%97%AE%F0%9D%97%B9%F0%9D%97%B2%F0%9D%97%BB%F0%9D%98%81-%F0%9D%97%B2%F0%9D%97%BB%F0%9D%97%B2%F0%9D%97%BF-activity-7511692754351968256-ozbT",
+              "scope": "organizer-publication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "published-selectusa-investors-luncheon",
+      "relations": [
+        {
+          "entityId": "ken-walsh",
+          "role": "post-author",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/kwwalsh_selectusasummit-ugcPost-7505169409309782017-uTXl",
+              "scope": "public-post"
+            }
+          ]
+        },
+        {
+          "entityId": "norbert-banhalmi",
+          "role": "credited-photographer",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/kwwalsh_selectusasummit-ugcPost-7505169409309782017-uTXl",
+              "scope": "public-post"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "reference-entry-8e6620da7b98c27a0d41",
+      "relations": [
+        {
+          "entityId": "leopold-museum",
+          "role": "venue",
+          "evidence": [
+            {
+              "url": "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026",
+              "scope": "connected-editorial"
+            }
+          ]
+        },
+        {
+          "entityId": "becsi-szelet",
+          "role": "publisher",
+          "evidence": [
+            {
+              "url": "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026",
+              "scope": "connected-editorial"
+            }
+          ]
+        },
+        {
+          "entityId": "norbert-banhalmi",
+          "role": "credited-photographer",
+          "evidence": [
+            {
+              "url": "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026",
+              "scope": "connected-editorial"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "wikipedia-seidler",
+      "relations": [
+        {
+          "entityId": "andrea-seidler",
+          "role": "photographed-subject",
+          "evidence": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Seidler-Andrea-portr%C3%A9.jpg",
+              "scope": "original-file"
+            }
+          ]
+        },
+        {
+          "entityId": "norbert-banhalmi",
+          "role": "credited-photographer",
+          "evidence": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Seidler-Andrea-portr%C3%A9.jpg",
+              "scope": "original-file"
+            }
+          ]
+        },
+        {
+          "entityId": "hungarian-wikipedia",
+          "role": "publisher",
+          "evidence": [
+            {
+              "url": "https://hu.wikipedia.org/w/index.php?title=Seidler_Andrea&oldid=29625345",
+              "scope": "secondary-reuse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "bonafarm-executive-portraits",
+      "relations": [
+        {
+          "entityId": "bonafarm-zrt",
+          "role": "commissioning-client",
+          "evidence": [
+            {
+              "url": "https://www.banhalmiphotography.com/event-references/#bonafarm-executive-portraits",
+              "scope": "owner-confirmed-portfolio-reference"
+            },
+            {
+              "url": "https://bonafarmcsoport.hu/tagvallalataink/bonafarm-zrt/",
+              "scope": "public-context-only"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "hell-energy-executive-portraits-2024",
+      "relations": [
+        {
+          "entityId": "hell-energy",
+          "role": "commissioning-client",
+          "evidence": [
+            {
+              "url": "https://www.banhalmiphotography.com/event-references/#hell-energy-executive-portraits-2024",
+              "scope": "owner-confirmed-portfolio-reference"
+            },
+            {
+              "url": "https://www.linkedin.com/posts/signature-40_meet-the-next-successful-awardee-of-the-signature40-activity-7258779461238571009-urZj",
+              "scope": "public-context-only"
+            }
+          ]
+        },
+        {
+          "entityId": "signature40",
+          "role": "publisher",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/signature-40_meet-the-next-successful-awardee-of-the-signature40-activity-7258779461238571009-urZj",
+              "scope": "public-post"
+            }
+          ]
+        },
+        {
+          "entityId": "bence-borszeki",
+          "role": "photographed-subject",
+          "evidence": [
+            {
+              "url": "https://www.linkedin.com/posts/signature-40_meet-the-next-successful-awardee-of-the-signature40-activity-7258779461238571009-urZj",
+              "scope": "secondary-reuse"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

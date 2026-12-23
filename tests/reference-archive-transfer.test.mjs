@@ -101,3 +101,31 @@ test('verified AmCham posts are catalog citations on their existing album projec
   }
  }
 });
+
+for(const [locale,file] of Object.entries(files))test('Paul van Dyk artist republication is one source of the existing 2011 film: '+locale,()=>{
+ const html=fs.readFileSync(file,'utf8');
+ const project='reference-film-GMDKsYn_sPM';
+ const original='https://www.youtube.com/watch?v=GMDKsYn_sPM';
+ const artist='https://www.youtube.com/watch?v=wkg598KAGw8';
+ const profile='https://www.grammy.com/news/paul-van-dyks-new-era-of-remixing/';
+ const context='https://www.prae.hu/news/11789-paul-van-dyk-es-a-drum-amp-piano-a-coke-clubban/';
+ const card=around(html,project);
+ assert.match(html,/<li class="historical-film-card" data-archive-film="GMDKsYn_sPM" data-timeline-date="2011-07-22">/);
+ assert.equal(attributes(html).filter(id=>id===project).length,1);
+ assert.doesNotMatch(html,/(?:id="reference-film-|data-archive-film=")wkg598KAGw8/);
+ assert.equal((card.match(/<img\b/g)||[]).length,1);
+ assert.match(card,/film-archive\/yt-GMDKsYn_sPM\.webp/);
+ assert.equal(links(html).filter(url=>url===artist).length,1);
+ const sources=card.slice(card.indexOf('<details class="reference-publication-links reference-source-disclosure"'));
+ assert.deepEqual(links(sources).filter(url=>[original,artist,context].includes(url)),[original,artist,context]);
+ assert.match(sources,/datetime="2011-12-14"/);
+ const visible=card.slice(0,card.indexOf('<details '));
+ assert.ok(visible.includes('href="'+profile+'"'));
+ assert.match(visible,/<strong><a data-reference-person [^>]+>Paul van Dyk[^<]*<svg[^>]+class="reference-person-arrow"/);
+ assert.match(visible,{'en':/Grammy-nominated producer/,'de-AT':/Grammy-nominierter Produzent/,'hu':/Grammy-jelölt producer/}[locale]);
+ const schema=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .flatMap(x=>JSON.parse(x[1])['@graph']||[]).find(x=>x['@id']?.endsWith('#'+project));
+ assert.deepEqual(schema.citation,[original,artist,context]);
+ assert.deepEqual(schema.mentions.map(x=>[x.name,x.subjectOf.url]),[['Paul van Dyk',profile]]);
+ assert.equal(schema.license,undefined);
+});

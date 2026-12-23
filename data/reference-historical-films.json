@@ -2197,12 +2197,17 @@
         ],
         "brandRole": "named-context",
         "production": "studio-upload",
-        "listedDate": "2011-07-22",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-GMDKsYn_sPM.webp",
           "source": "https://i.ytimg.com/vi/GMDKsYn_sPM/hqdefault.jpg",
           "width": 480,
           "height": 360
+        },
+        "eventDate": "2011-07-22",
+        "eventDateSource": "https://www.prae.hu/news/11789-paul-van-dyk-es-a-drum-amp-piano-a-coke-clubban/",
+        "artistPublication": {
+          "url": "https://www.youtube.com/watch?v=wkg598KAGw8",
+          "date": "2011-12-14"
         }
       },
       {

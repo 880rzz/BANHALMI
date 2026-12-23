@@ -1,0 +1,66 @@
+[
+  {
+    "id": "bonafarm-executive-portraits",
+    "client": "Bonafarm Zrt.",
+    "source": "https://bonafarmcsoport.hu/tagvallalataink/bonafarm-zrt/",
+    "startYear": "2024",
+    "continuationYear": "2025",
+    "city": "Budapest",
+    "country": "HU",
+    "titles": ["Bonafarm Zrt. executive portrait project", "Führungskräfteporträt für Bonafarm Zrt.", "A Bonafarm Zrt. vezetői portréprojektje"],
+    "subject": {
+      "names": ["Attila Csányi", "Attila Csányi", "Csányi Attila"],
+      "roles": ["CEO", "Generaldirektor (CEO)", "vezérigazgató"],
+      "profile": "https://vezetokepzo.mcc.hu/mcc_hir/tanacsadobol-lett-vezerigazgato-csanyi-attila-volt-a-vezetokepzo-akademia-leadership-clubjanak-vendege"
+    },
+    "cover": {
+      "path": "/assets/img/events/reference-covers/bonafarm-csanyi-attila-source-screenshot.webp",
+      "width": 693,
+      "height": 649,
+      "labels": ["Screenshot of the public Bonafarm Group company profile", "Bildschirmausschnitt des öffentlichen Unternehmensprofils der Bonafarm-Gruppe", "A Bonafarm Csoport nyilvános vállalati adatlapjának képernyőrészlete"]
+    }
+  },
+  {
+    "id": "hell-energy-executive-portraits-2024",
+    "client": "HELL ENERGY Magyarország Kft.",
+    "source": "https://www.linkedin.com/posts/signature-40_meet-the-next-successful-awardee-of-the-signature40-activity-7258779461238571009-urZj",
+    "startYear": "2024",
+    "projectDate": "2024-08-14",
+    "city": "Budapest",
+    "country": "HU",
+    "titles": [
+      "HELL ENERGY business headshots",
+      "Businessporträts für HELL ENERGY",
+      "Üzleti portréfotózás a HELL ENERGY számára"
+    ],
+    "subject": {
+      "names": [
+        "Bence Borszéki",
+        "Bence Borszéki",
+        "Borszéki Bence"
+      ],
+      "roles": [
+        "Brand Manager",
+        "Brand Manager",
+        "márkamenedzser"
+      ],
+      "profile": "https://www.linkedin.com/in/bence-borszeki/"
+    },
+    "award": {
+      "publisher": "Signature 40",
+      "results": "https://palyazat.signature40.hu/signature-40-2024",
+      "rank": 19,
+      "nomination": "Signature FMCG"
+    },
+    "cover": {
+      "path": "/assets/img/events/reference-covers/hell-signature40-borszeki-source-screenshot.webp",
+      "width": 749,
+      "height": 748,
+      "labels": [
+        "Screenshot of the award graphic in the Signature 40 LinkedIn post",
+        "Bildschirmausschnitt der Auszeichnungsgrafik aus dem LinkedIn-Beitrag von Signature 40",
+        "A Signature 40 LinkedIn-posztjában szereplő díjazotti grafika képernyőrészlete"
+      ]
+    }
+  }
+]

@@ -16,7 +16,7 @@ const personName=parts=>text(parts.join('').replace(/&(?:#8239|#x202f|#160|#xa0|
 const voidElements=new Set(['img','br','hr','input','source','meta','link','wbr','col','embed','area','track','param']);
 export function referenceElement(html,canonical,language,{referenceLinkKey,ignoreIds=new Set(),firstPartyAlbumKeys=new Set()}){
  const slots={title:[],summary:[],details:[]};
- const stack=[], links=new Map(), firstPartyAlbums=new Map(), mentions=new Map();
+ const stack=[], links=new Map(), firstPartyAlbums=new Map(), mentions=new Map(), visibleOwnerClaims=new Set();
  let id,image,done=false,inArticle=0;
  for(const [,slash,tag,attributes,raw] of html.matchAll(token)){
   if(done)break;
@@ -66,6 +66,9 @@ export function referenceElement(html,canonical,language,{referenceLinkKey,ignor
   const markedPerson=inArticle===1&&tag==='a'&&/(?:^|\s)data-reference-person(?:[=\s]|$)/.test(attributes);
   const person=markedPerson&&personLink(attr(attributes,'href')||'');
   const hidden=attr(attributes,'aria-hidden')==='true'||/(?:^|\s)hidden(?:[=\s]|$)/.test(attributes);
+  const ownerClient=attr(attributes,'data-owner-commissioning-client');
+  if(inArticle===1&&tag==='p'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(ownerClient||'')&&!hidden&&
+     stack.some(x=>x.slot==='summary'||x.slot==='details')&&!stack.some(x=>x.hidden))visibleOwnerClaims.add(ownerClient);
   if(!voidElements.has(tag))stack.push({tag,slot,reference,hidden,...(person?{person:{url:person,parts:[]}}:{})});
  }
  const name=text(slots.title.join(''));
@@ -73,13 +76,14 @@ export function referenceElement(html,canonical,language,{referenceLinkKey,ignor
  const albums=[...firstPartyAlbums.values()];
  const mentioned=[...mentions.values()];
  const visibleSourceURLs=[...links.values(),...albums];
- if(ignoreIds.has(id))return {id,name,albums,mentions:mentioned,visibleSourceURLs};
+ const ownerVisibility=visibleOwnerClaims.size?{visibleOwnerCommissioningClaims:[...visibleOwnerClaims]}:{};
+ if(ignoreIds.has(id))return {id,name,albums,mentions:mentioned,visibleSourceURLs,...ownerVisibility};
  // Detailed narrative stays in the server HTML rather than being repeated
  // at full length in JSON-LD. Use the same opening, and keep source identity
  // on the card's canonical URL; only the first three citations are projected.
  const narrative=text([text(slots.summary.join('')),text(slots.details.join(' '))].filter(Boolean).join(' '));
  const description=narrative.length<=220?narrative:narrative.slice(0,221).replace(/\s+\S*$/,'')+'…';
  const url=canonical+'#'+id;
- return {id,name,albums,visibleSourceURLs,schema:{'@type':'WebPageElement','@id':url,url,inLanguage:language,name,
+ return {id,name,albums,visibleSourceURLs,...ownerVisibility,schema:{'@type':'WebPageElement','@id':url,url,inLanguage:language,name,
   isPartOf:{'@id':canonical+'#webpage'},...(description?{description}:{}),...(image?{image}:{}),...(mentioned.length?{mentions:mentioned}:{}),...(links.size?{citation:[...links.values()].slice(0,3)}:{})}};
 }

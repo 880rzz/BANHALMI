@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import {referenceRecordAnchor} from './reference-entry-identity.mjs';
 import {referenceElement} from './reference-entry-schema.mjs';
+import {addVisibleRelationships,buildPublicRelationships,checkVisibleRelationships,ownerCommissioningClaim,relationshipRoute} from './reference-public-relationships.mjs';
 import {referenceDate as date} from './reference-date.mjs';
 import {referenceLinkKey,uniqueReferenceLinks} from './reference-link-identity.mjs';
 import {eventReferenceCardModels,meta as eventMeta} from './event-reference-cards.mjs';
@@ -14,6 +15,7 @@ const base='https://www.banhalmiphotography.com';
 const paths=['/event-references/','/de-at/eventreferenzen/','/hu/rendezvenyreferenciak/'];
 const languages=['en','de-AT','hu-HU'];
 const uri=base+'/public-reference-catalog.json';
+const publicRelationships=buildPublicRelationships(read('data/reference-public-relationship-evidence.json'),base,paths,languages,read('data/reference-public-commissioning-approvals.json'));
 const types={
   event:['Event publication','Eventveröffentlichung','Rendezvénymegjelenés'],
   press:['Press publication','Presseveröffentlichung','Sajtómegjelenés'],
@@ -297,6 +299,54 @@ const derivativeFor=url=>portraitDerivatives.find(x=>x.url===url);
 const sourceTransfer=read('data/reference-archive-transfer.json');
 const newArchiveCase=sourceTransfer.newCase;
 add({url:newArchiveCase.url,title:newArchiveCase.title[0],publisher:'BANHALMI ART Blog',kind:'portfolio',date:newArchiveCase.eventDate,dateKind:'event',credit:newArchiveCase.credit});
+const commissionedPortraits=read('data/reference-commissioned-portraits.json');
+const commissionByUrl=new Map(), commissionById=new Map();
+for(const project of commissionedPortraits){
+ const {id,source,client,startYear,projectDate,continuationYear,city,country,subject,cover,award}=project;
+ if(!/^[a-z0-9-]+$/.test(id)||commissionById.has(id)||!normalize(source)||rows.has(identity(source))||
+    !text(client)||!/^20\d{2}$/.test(startYear)||
+    continuationYear&&(!/^20\d{2}$/.test(continuationYear)||continuationYear<=startYear)||
+    projectDate&&(date(projectDate)?.length!==10||projectDate.slice(0,4)!==startYear)||
+    !continuationYear&&!projectDate||
+    award&&(!text(award.publisher)||!normalize(award.results)||identity(award.results)===identity(source)||
+    !Number.isInteger(award.rank)||award.rank<1||!text(award.nomination))||
+    !text(city)||!/^[A-Z]{2}$/.test(country)||!albumText(project.titles)||!albumText(subject.names)||
+    !albumText(subject.roles)||!(normalize(subject.profile)||/^https:\/\/(?:[a-z]+\.)?linkedin\.com\/in\/[a-z0-9-]+\/$/i.test(subject.profile))||!albumText(cover.labels)||
+    !/^\/assets\/img\/events\/reference-covers\/[a-z0-9-]+\.webp$/.test(cover.path)||!fs.existsSync(cover.path.slice(1))||
+    !Number.isInteger(cover.width)||cover.width<1||!Number.isInteger(cover.height)||cover.height<1)throw Error('Invalid or already represented commissioned portrait: '+id);
+ const row=add({url:source,title:project.titles[0],publisher:award?.publisher||client,kind:'portfolio',date:projectDate||startYear,dateKind:'event',slug:id});
+ if(!row||row.url!==source||row.slug!==id)throw Error('Missing commissioned portrait reference: '+id);
+ commissionById.set(id,project);
+ commissionByUrl.set(row.url,project);
+}
+function commissionImage(project,i){
+ const {cover,source}=project;
+ return {'@type':'ImageObject',contentUrl:base+cover.path,name:cover.labels[i],width:cover.width,height:cover.height,isBasedOn:source};
+}
+function commissionNarrative(project,i,name){
+ const {client,startYear,continuationYear,city,subject,award}=project, role=subject.roles[i];
+ if(award)return [
+  client+' commissioned a business headshot session in '+city+'. '+name+', then '+role+' at HELL ENERGY, was photographed during the session by Bánhalmi Norbert. Signature 40 featured this portrait in its award graphic, listing him '+award.rank+'th overall and naming him a '+award.nomination+' nominee.',
+  client+' beauftragte das Businessporträt-Shooting in '+city+'. Bei diesem Termin porträtierte Norbert Bánhalmi '+name+', damals '+role+' bei HELL ENERGY. Signature 40 nutzte das Porträt in seiner Auszeichnungsgrafik: Platz '+award.rank+' in der Gesamtwertung und eine Nominierung für '+award.nomination+'.',
+  'A '+client+' budapesti üzleti portréfotózásán Bánhalmi Norbert készítette '+name+' portréját, aki akkor a HELL ENERGY '+role+'e volt. A képet a Signature 40 a díjazotti grafikájában közölte: a szakember a '+award.rank+'. helyen végzett az összesített listán, és a '+award.nomination+' kategóriában is jelölték.'
+ ][i];
+ return [
+  client+' commissioned this executive portrait project in '+city+' in '+startYear+'. Bánhalmi Norbert photographed '+name+', the company’s '+role+'. The project continued in '+continuationYear+'.',
+  client+' beauftragte das Führungskräfteporträtprojekt '+startYear+' in '+city+'. Norbert Bánhalmi porträtierte '+name+', den '+role+' des Unternehmens. '+continuationYear+' wurde das Projekt fortgesetzt.',
+  'A '+client+' '+startYear+'-ben Budapesten bízta meg Bánhalmi Norbertet vezetői portréfotózással. A fotózás alanya '+name+', a vállalat '+role+'ja volt. A projekt '+continuationYear+'-ben folytatódott.'
+ ][i];
+}
+function commissionTopic(project,i){
+ const {id,startYear,projectDate,continuationYear,city,country,subject,client,source,award}=project;
+ return {'@type':'CreativeWork','@id':base+paths[i]+'#'+id+'-project',name:project.titles[i],inLanguage:languages[i],
+  genre:['Commissioned executive portrait project','Beauftragtes Führungskräfteporträt','Megbízásos vezetői portréprojekt'][i],
+  description:commissionNarrative(project,i,subject.names[i]),temporalCoverage:continuationYear?startYear+'/'+continuationYear:projectDate,
+  locationCreated:{'@type':'Place',name:city,address:{'@type':'PostalAddress',addressLocality:city,addressCountry:country}},
+  creator:{'@type':'Person',name:'Bánhalmi Norbert'},
+  about:{'@type':'Person',name:subject.names[i],jobTitle:subject.roles[i],worksFor:{'@type':'Organization',name:client,...(award?{}:{url:source})},
+   subjectOf:{'@type':'WebPage',url:subject.profile}},
+  ...(award?{citation:[{'@type':'SocialMediaPosting',url:source,publisher:{'@type':'Organization',name:award.publisher}},award.results]}:{})};
+}
 const items=[...rows.values()].filter(x=>x.slug||!claimed.has(identity(x.url))).sort((a,b)=>
   (b.date||'').localeCompare(a.date||'')||a.title.localeCompare(b.title,'en')||a.url.localeCompare(b.url));
 for(const key of firstPartyAlbumLinks.keys())if(items.filter(r=>identity(r.url)===key).length!==1)throw Error('Unresolved Flickr album project: '+key);
@@ -483,6 +533,8 @@ const json={
  url:uri,description:'Public editorial, institutional and partner sources with documented chronology where available. Dates sort newest first; undated records follow. Source roles are not endorsements.',
  itemListOrder:'https://schema.org/ItemListOrderDescending',numberOfItems:items.length,subjectOf:paths.map((path,i)=>({'@type':'WebPage',url:base+path+'#public-reference-catalog',inLanguage:languages[i]})),
  itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,item:{
+  ...(commissionByUrl.has(x.url)?{...commissionTopic(commissionByUrl.get(x.url),0),image:commissionImage(commissionByUrl.get(x.url),0),
+   url:base+paths[0]+'#'+x.slug,...(commissionByUrl.get(x.url).award?{}:{citation:[x.url]})}:{
   '@type':x.kind==='video'?'CreativeWork':x.kind==='portfolio'?'CreativeWork':x.kind==='authority'?'WebPage':'CreativeWork',
   name:mediaEntry(x)?.title[0]||reviewByUrl.get(x.url)?.titles[0]||x.title,url:x.url,genre:mediaEntry(x)?mediumLabels[mediaEntry(x).kind][0]:types[reviewByUrl.get(x.url)?.photo.scope==='embedded'?'press':x.kind][0],
   ...(mediaEntry(x)?{about:{'@type':'CreativeWork',name:projects.get(mediaEntry(x).project).name[0]},...(exactMediaImage(mediaEntry(x))?{image:{'@type':'ImageObject',contentUrl:base+mediaEntry(x).image.path,isBasedOn:mediaEntry(x).image.source,...(mediaEntry(x).image.credit?{creditText:mediaEntry(x).image.credit}:{}),...(mediaEntry(x).image.license?{license:mediaEntry(x).image.license}:{}),...(derivativeFor(x.url)?{isBasedOn:[mediaEntry(x).image.derivedFrom,mediaEntry(x).image.source],dateCreated:mediaEntry(x).image.captureDate,copyrightHolder:{'@type':'Person',name:'Bánhalmi Norbert'}}:{})}}:{}),...(mediaEntry(x).related?{citation:mediaEntry(x).related}:{}),...(mediaEntry(x).relatedEvent?{subjectOf:{'@type':'Event',name:mediaEntry(x).relatedEvent.name,startDate:mediaEntry(x).relatedEvent.date,url:mediaEntry(x).url,organizer:{'@type':'Organization',name:'BANHALMI'},location:{'@type':'Place',name:'Studio BANHALMI, Budapest'}}}:{})}:{}),
@@ -501,6 +553,7 @@ const json={
   ...(selectedImages.has(x.url)&&!mediaEntry(x)?{image:{'@type':'ImageObject',contentUrl:base+selectedImages.get(x.url).path,
     creator:{'@type':'Person',name:'Bánhalmi Norbert'},license:selectedImages.get(x.url).license,creditText:selectedImages.get(x.url).creditText}}:{}),
   ...(ownerCoverByUrl.has(x.url)?{image:ownerCoverImage(ownerCoverByUrl.get(x.url),0)}:{})
+  })
  }}))
 };
 function save(path,data){
@@ -1109,9 +1162,28 @@ function appendAmchamPeople(item,i){
   item.publication=referencePublicationLine('AmCham Austria',rec.url,i);
  }
 }
+function commissionCard(r,i,project){
+ const {client,source,startYear,projectDate,city,subject,cover,award}=project;
+ const label=(award?['Signature 40 award post · LinkedIn','Signature 40: Beitrag zur Auszeichnung · LinkedIn','Signature 40 díjazotti poszt · LinkedIn']:
+  ['Company profile · Bonafarm Group','Unternehmensprofil · Bonafarm-Gruppe','Bonafarm Csoport · vállalati adatlap'])[i];
+ const plain=commissionNarrative(project,i,subject.names[i]), parts=plain.split(subject.names[i]);
+ if(parts.length!==2)throw Error('Invalid portrait subject placement: '+project.id);
+ const [beforeRole,afterRole]=parts[1].split(subject.roles[i]);
+ const suffix=i===2?(award?'e':'ja'):'';
+ if(afterRole===undefined)throw Error('Missing portrait subject role: '+project.id);
+ const narrator=escape(parts[0])+referencePersonAnchor(subject.names[i],subject.profile)+escape(beforeRole)+
+  '<strong class="reference-person-role">'+escape(subject.roles[i]+suffix)+'</strong>'+escape(afterRole.slice(suffix.length));
+ return {variant:'illustrated',attributes:'id="'+escape(project.id)+'" tabindex="-1"',title:escape(project.titles[i]),label:referenceSourceLabel[i],
+  media:'<figure class="event-reference-story-figure" data-reference-source-capture="'+(award?'award-graphic':'company-profile')+'"><img src="'+escape(cover.path)+'" width="'+cover.width+'" height="'+cover.height+'" loading="lazy" decoding="async" alt="'+escape(cover.labels[i])+'"><figcaption>'+escape(cover.labels[i])+'</figcaption></figure>',
+  meta:'<p class="event-reference-meta"><time datetime="'+(projectDate||startYear)+'">'+escape(projectDate?localeDate(projectDate,languages[i]):startYear)+'</time> · '+escape(city)+'</p>',
+  summary:ownerCommissioningClaim(publicRelationships,project.id,languages[i],escape)+'<p class="event-reference-story">'+narrator+'</p>',
+  publication:award?referencePublicationLine(award.publisher,source,i):'<div class="reference-publication-credit">'+escape(['Public context: ','Öffentlicher Kontext: ','Nyilvános háttérforrás: '][i])+'<strong>'+escape(client)+'</strong> · '+escape(['company profile','Unternehmensprofil','vállalati adatlap'][i])+'</div>',
+  primary:[externalMedia(source,label),...(award?[externalMedia(award.results,['Signature 40 · official 2024 ranking','Signature 40 · offizielle Rangliste 2024','Signature 40 · hivatalos 2024-es rangsor'][i])]:[])]};
+}
 function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
  const firstParty=firstPartyAlbumByUrl.get(r.url);
- const item=firstParty?firstPartyAlbumCard(r,i,firstParty):r.url===nemanjaForbes.url?nemanjaModel(r,i):
+ const commission=commissionByUrl.get(r.url);
+ const item=commission?commissionCard(r,i,commission):firstParty?firstPartyAlbumCard(r,i,firstParty):r.url===nemanjaForbes.url?nemanjaModel(r,i):
   illustrated.has(r.slug)?{...illustrated.get(r.slug)}:mediaEntry(r)?mediaModel(r,i,mediaEntry(r)):recordModel(r,i);
  // Add timeline appearances before editorial cross-citations, so a dated appearance remains in its named region.
  applyRelatedAppearances(item,r,i);
@@ -1422,7 +1494,7 @@ for(const [i,path] of paths.entries()){
  const canonical=base+path;
  const richCards=new Map(reference.graph['@graph'].filter(x=>x['@id']).map(x=>[x['@id'].split('#').at(-1),x]));
  const hasRichCard=new Set(richCards.keys());
- const renderedAlbums=new Set();
+ const renderedAlbums=new Set(), renderedRelationships=new Set();
  const entryNodes=[], yearNodes=[], renderedHero=[];
  let replaced=0;
  src=src.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(script,body)=>{
@@ -1435,6 +1507,8 @@ for(const [i,path] of paths.entries()){
  const feeds=['Public references and sources','Öffentliche Referenzen und Quellen','Nyilvános referenciák és források'];
  src=src.replace(/<link rel="alternate" href="\/public-reference-catalog\.json" type="application\/json" title="[^"]*">\n?/g,'')
   .replace('</head>','<link rel="alternate" href="/public-reference-catalog.json" type="application/json" title="'+escape(feeds[i])+'">\n</head>');
+ src=src.replace(/<link rel="alternate" href="\/public-reference-relationships\.json" type="application\/json" title="[^"]*">\n?/g,'')
+   .replace('</head>','<link rel="alternate" href="'+relationshipRoute+'" type="application/json" title="'+escape(publicRelationships.document.name[languages[i]])+'">\n</head>');
  const block=(heading,rs,id,films,open=false)=>{
    const wikis=wikiRecords.filter(r=>r.uploadDate.slice(0,4)===heading);
    const timeline=[
@@ -1445,6 +1519,7 @@ for(const [i,path] of paths.entries()){
    ].sort((a,b)=>b.date.localeCompare(a.date));
    const display=timeline.map(r=>uniqueReferenceLinks(r.html,canonical,normalize));
    const cards=display.map(x=>referenceElement(x,canonical,languages[i],{referenceLinkKey,ignoreIds:hasRichCard,firstPartyAlbumKeys}));
+   const withRelationships=display.map((html,k)=>addVisibleRelationships(html,cards[k],publicRelationships,languages[i],canonical,referenceLinkKey,renderedRelationships,escape));
    const oldIndex=reference.graph['@graph'][0];
    const parent=oldIndex.itemListElement.find(x=>x.url===canonical+'#'+id);
    if(!parent)throw Error('Missing reference chronology item '+id);
@@ -1485,6 +1560,14 @@ for(const [i,path] of paths.entries()){
      }
      const imageRights=exactReferenceCoverRights.get(node.image?.contentUrl);
      if(imageRights)node.image={...node.image,...imageRights};
+     const commissioned=commissionById.get(card.id);
+     if(commissioned){
+       const image=commissionImage(commissioned,i);
+       if(node.image?.contentUrl!==image.contentUrl||!card.visibleSourceURLs.includes(commissioned.source))
+         throw Error('Commission and source screenshot must both be visible: '+card.id);
+       node.image=image;
+       node.about=commissionTopic(commissioned,i);
+     }
      attachPublicFacts(node,card,i,canonical);
      if(card.schema)entryNodes.push(card.schema);
      const url=canonical+'#'+card.id;
@@ -1495,7 +1578,7 @@ for(const [i,path] of paths.entries()){
    yearNodes.push({'@type':'ItemList','@id':url,url,name:heading,inLanguage:languages[i],
      itemListOrder:'https://schema.org/ItemListOrderDescending',numberOfItems:cards.length,itemListElement});
    return '<details class="public-reference-group event-context-disclosure" name="reference-year" id="'+id+'"'+(open?' open':'')+'><summary><span>'+escape(heading)+'</span> <span aria-hidden="true">•</span> <span class="public-reference-count">'+timeline.length+'</span></summary>\n'+
-     '<ul class="reference-work-list">'+display.join('\n')+'</ul>'+projectYearLinks(heading,i)+'</details>';
+     '<ul class="reference-work-list">'+withRelationships.join('\n')+'</ul>'+projectYearLinks(heading,i)+'</details>';
  };
  const yearLabel=['Jump to year','Zum Jahr wechseln','Ugrás egy évhez'][i];
  const missingImages=['Where the matching image has not been verified, the original source is linked without a preview.','Wo das passende Bild nicht bestätigt ist, führt ein Link ohne Vorschaubild zur Originalquelle.','Ha a megjelenéshez tartozó kép nem igazolható, előnézet helyett az eredeti forrást linkeljük.'][i];
@@ -1503,7 +1586,7 @@ for(const [i,path] of paths.entries()){
  const yearPicker='<label class="reference-year-picker" hidden>'+escape(yearLabel)+' <select data-reference-year-select><option value="" disabled>'+escape(yearLabel)+'</option>'+yearOptions+'</select></label>';
  const html=marker+'\n'+renderWikiPortraitIndex(i,escape)+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title" data-service-evidence="event-registry">\n'+
    '<div class="container wrap"><span id="reference-source-archive" data-reference-legacy tabindex="-1"></span><h2 id="public-reference-title">'+escape(f.title)+'</h2><p class="public-reference-intro">'+escape(f.intro)+'</p>'+
-   '<p class="reference-preview-note">'+escape(missingImages)+'</p>'+yearPicker+'\n'+years.map(year=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,filmYears.get(year)||[],year==='2026')).join('\n')+'\n'+(undated.length||filmYears.has('undated')?block(l.path,undated,'public-reference-undated',filmYears.get('undated')||[]):'')+
+   '<p class="reference-preview-note">'+escape(missingImages)+'</p><p><a href="'+relationshipRoute+'">'+escape(publicRelationships.document.name[languages[i]])+' (JSON)</a> · '+escape(publicRelationships.document.scope[languages[i]])+'</p>'+yearPicker+'\n'+years.map(year=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,filmYears.get(year)||[],year==='2026')).join('\n')+'\n'+(undated.length||filmYears.has('undated')?block(l.path,undated,'public-reference-undated',filmYears.get('undated')||[]):'')+
    '\n<p class="event-reference-credit">'+escape(eventMeta[i].boundary)+'</p></div></section>\n'+schemaTag({...reference.graph,'@graph':[...reference.graph['@graph'],...yearNodes,...entryNodes]})+'\n'+wikiSchema+'\n<script src="/assets/js/reference-explorer.js?v=one-source-fold-20261221" defer></script>\n'+end;
  const topics=[
   ['Some moments catch our eye at a business event or during a portrait session; other work finds its audience on a gallery wall. Alongside the images we make for brands, this archive follows where our photographs went next: into the press, onto Wikipedia and into professional archives.',
@@ -1589,6 +1672,7 @@ for(const [i,path] of paths.entries()){
  const visibleFilmIds=[...html.matchAll(/data-archive-film="([0-9A-Za-z_-]{11})"/g)].map(m=>m[1]);
  if(visibleFilmIds.length!==[...filmYears.values()].flat().reduce((n,x)=>n+(x.alternate?2:1),0)||new Set(visibleFilmIds).size!==visibleFilmIds.length)throw Error(file+' historical film chronology parity error');
  if(renderedAlbums.size!==firstPartyAlbumKeys.size)throw Error('Public Flickr collection and linked reference graph disagree: '+file+' missing '+[...firstPartyAlbumKeys].filter(k=>!renderedAlbums.has(k)).join(', '));
+ checkVisibleRelationships(publicRelationships,renderedRelationships,languages[i]);
  const publicIndex=reference.graph['@graph'][0];
  json.subjectOf[i]={'@type':'CollectionPage','@id':canonical+'#webpage',url:canonical+'#public-reference-catalog',
   inLanguage:languages[i],mainEntity:{...publicIndex,inLanguage:languages[i],
@@ -1599,3 +1683,4 @@ for(const [i,path] of paths.entries()){
  save(file,src);
 }
 save('public-reference-catalog.json',JSON.stringify(json,null,2)+'\n');
+save(relationshipRoute.slice(1),JSON.stringify(publicRelationships.document,null,2)+'\n');
