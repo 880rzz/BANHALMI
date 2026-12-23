@@ -16,6 +16,7 @@ for(const [partner,faq,ref,heading,footer,holiday,seal] of locales)for(const wid
   const tiles=grid.locator('.partner-card');await expect(tiles).toHaveCount(34);
   await expect(grid.locator('img[src$="/hososz.png"]')).toHaveCount(1);
   await expect(grid.locator('img[src$="/meex.png"]')).toHaveCount(1);
+  await expect(grid.locator('img[src$="/worldskills-kazan-2019.png"]')).toHaveCount(1);
   const checks=await tiles.evaluateAll(ns=>ns.map(n=>({bg:getComputedStyle(n).backgroundColor,color:getComputedStyle(n.querySelector('.partner-name')).color,box:n.getBoundingClientRect().toJSON(),scroll:n.scrollWidth,width:n.clientWidth})));
   for(const a of checks){expect(a.bg).toBe('rgb(31, 67, 63)');expect(a.color).toBe('rgb(255, 255, 255)');expect(a.scroll).toBeLessThanOrEqual(a.width+1);expect(a.box.left).toBeGreaterThanOrEqual(-1);expect(a.box.right).toBeLessThanOrEqual(width+1);}
   await expect(page.locator('main article.partner-card')).toHaveCount(0);

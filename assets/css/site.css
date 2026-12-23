@@ -2765,6 +2765,7 @@ input,select,textarea,button{font-size:max(16px,1rem);}
    actual source artwork stays unchanged. */
 .partner-logo img[src$="/bomba-energy.png"]{filter:url("/assets/img/brand/partner-white-marks.svg#light-wordmark");mix-blend-mode:normal}
 .partner-logo img[src$="/starbucks-official-wordmark.png"]{filter:url("/assets/img/brand/partner-white-marks.svg#dark-wordmark");mix-blend-mode:normal;clip-path:inset(0 3% 0 0)}
+.partner-logo img[src$="/worldskills-kazan-2019.png"]{filter:url("/assets/img/brand/partner-white-marks.svg#dark-wordmark");mix-blend-mode:normal;clip-path:inset(0 3% 0 0);}
 .partner-logo img[src$="/hososz.png"]{max-width:70%;filter:grayscale(1) brightness(1.05);}
 .partner-logo img[src$="/meex.png"]{width:82%;height:auto;aspect-ratio:456/81;object-fit:cover;object-position:top;filter:url("/assets/img/brand/partner-white-marks.svg#inverse-alpha");mix-blend-mode:normal;}
 .partner-name{font-size:.78rem;font-weight:650;line-height:1.35;letter-spacing:.04em;text-transform:uppercase}

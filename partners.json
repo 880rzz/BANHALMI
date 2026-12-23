@@ -459,11 +459,13 @@
         "@type": "Organization",
         "name": "WorldSkills Hungary · Kazan 2019",
         "category": "selected client or collaboration",
-        "description": "Owner-confirmed Hungarian team media work at WorldSkills Kazan 2019; no claim that WorldSkills International commissioned the work.",
+        "description": "Owner-confirmed Hungarian team media work at WorldSkills Kazan 2019; no claim that WorldSkills International commissioned the work. The Kazan 2019 event mark identifies the historical project, not a claim of endorsement or commissioning by WorldSkills International.",
         "subjectOf": {
           "@type": "CreativeWork",
           "url": "https://www.banhalmiphotography.com/event-references/#reference-film-KeLVKz1jmgg"
-        }
+        },
+        "logo": "https://www.banhalmiphotography.com/assets/img/partners/worldskills-kazan-2019.png",
+        "logoSource": "https://commons.wikimedia.org/wiki/File:Logo_WSC2019Kazan.png"
       }
     },
     {
