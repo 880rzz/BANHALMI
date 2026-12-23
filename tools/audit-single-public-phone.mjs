@@ -5,8 +5,10 @@ const ROOT=process.cwd();
 const NORBERT={compact:'+4367761655592',display:'+43 677 616 55592'};
 const VIKO={compact:'+4367764733262',display:'+43 677 647 332 62'};
 const RETIRED=['+36704698397','+36 70 469 8397','+36 70 469 83 97'];
-// Owner-approved Hungarian direct lines may appear only on the three localized Contact pages.
+// Owner-approved Hungarian direct lines may appear on localized Contact pages and precisely one inert personal-profile template per localized Norbert page.
 const CONTACT_PAGES=new Set(['contact/index.html','hu/kapcsolat/index.html','de-at/kontakt/index.html']);
+const NORBERT_PROFILE_PAGES=new Set(['about/index.html','hu/eletmu/index.html','de-at/werk/index.html']);
+const NORBERT_PROFILE_HU='<template data-contact-target><a class="profile-contact-value" href="tel:+36704698397"><strong>+36 70 469 8397</strong></a></template>';
 const SKIP=new Set(['.git','.github','node_modules','_site','artifacts']);
 const failures=[];
 
@@ -37,7 +39,15 @@ for(const file of files(ROOT)){
     if(m[1]!==expected.compact||m[2]!==expected.display) failures.push(`${rel}: footer phone drift ${m[2]} / ${m[1]}`);
   }
   if(!html.includes('https://wa.me/4367761655592')) failures.push(`${rel}: canonical Norbert WhatsApp missing`);
-  if(!CONTACT_PAGES.has(rel)) for(const token of RETIRED) if(html.includes(token)) failures.push(`${rel}: Hungarian direct phone outside Contact ${token}`);
+  if(!CONTACT_PAGES.has(rel)){
+    let scoped=html;
+    if(NORBERT_PROFILE_PAGES.has(rel)){
+      const panel=html.match(/<aside class="person-profile-network-card reveal profile-contact-panel"[^>]*>[\s\S]*?<\/aside>/)?.[0]||'';
+      if(panel.split(NORBERT_PROFILE_HU).length!==2||html.split(NORBERT_PROFILE_HU).length!==2) failures.push(`${rel}: one Hungarian direct number must live in the approved inert profile contact template`);
+      else scoped=html.replace(NORBERT_PROFILE_HU,'');
+    }
+    for(const token of RETIRED) if(scoped.includes(token)) failures.push(`${rel}: Hungarian direct phone outside authorized Contact or profile template ${token}`);
+  }
 }
 
 for(const rel of ['assets/js/main.js','js/main.js']){

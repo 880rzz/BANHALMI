@@ -107,7 +107,9 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
       await chapter.locator('summary').press('Enter');
       const described=await chapter.evaluate(el=>[...el.querySelectorAll('a')].every(a=>{
         const desc=document.getElementById(a.getAttribute('aria-describedby')), r=a.getBoundingClientRect();
-        return r.height>=43.5&&desc?.textContent.trim()&&desc.getClientRects().length&&desc.scrollWidth<=desc.clientWidth+1;
+        if(!desc?.textContent.trim()||!desc.getClientRects().length||desc.scrollWidth>desc.clientWidth+1||r.height<43.5)return false;
+        const range=document.createRange();range.selectNodeContents(desc);
+        return desc.getBoundingClientRect().top>=r.bottom-.5&&[...range.getClientRects()].filter(x=>x.width&&x.height).every(x=>x.top>=r.bottom-.5);
       }));
       if(!described || await overlay.locator('.bn-mega-seal').isVisible() || await overlay.locator('details[open]').count()!==1 || await chapter.locator('.bn-mega-desc:visible').count()!==count)
         failures.push(`${width}px ${pathname}: menu group ${group} lost a touch target, local description or disclosure state`);

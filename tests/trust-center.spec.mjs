@@ -204,3 +204,17 @@ for(const [home,founder,leader,contactLabel] of [
   }
  });
 }
+
+for(const route of ['/','/hu/','/de-at/'])for(const width of [320,390,768,960,1024,1440,1920]){
+ test(`${route} ${width}px: each open menu group keeps description below the link hit area`,async({page})=>{
+  await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(route,{waitUntil:'domcontentloaded'});
+  const menu=page.locator('#bn-mega-menu'),trigger=page.locator('.site-header .menu-btn');await trigger.press('Enter');
+  for(const name of ['services','prices','work','journal','about','contact']){
+   const group=menu.locator(`[data-menu-group="${name}"]`),label=group.locator('summary');await label.press('Enter');await expect(menu.locator('details[open]')).toHaveCount(1);
+   const results=await group.evaluate(el=>[...el.querySelectorAll('.bn-mega-item > a')].map(a=>{const desc=document.getElementById(a.getAttribute('aria-describedby')),r=a.getBoundingClientRect(),d=desc.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(desc);return {width:r.width,height:r.height,boxGap:d.top-r.bottom,glyphGap:Math.min(...[...range.getClientRects()].filter(x=>x.width&&x.height).map(x=>x.top-r.bottom)),overflow:desc.scrollWidth-desc.clientWidth};}));
+   expect(results.length).toBeGreaterThan(0);for(const r of results){expect(r.width).toBeGreaterThanOrEqual(43.5);expect(r.height).toBeGreaterThanOrEqual(43.5);expect(r.boxGap).toBeGreaterThanOrEqual(-.5);expect(r.glyphGap).toBeGreaterThanOrEqual(-.5);expect(r.overflow).toBeLessThanOrEqual(1);}
+   const dims=await menu.evaluate(el=>({horizontal:el.scrollWidth-el.clientWidth,vertical:el.scrollHeight-el.clientHeight}));expect(dims.horizontal).toBeLessThanOrEqual(1);if(width>=960)expect(dims.vertical).toBeLessThanOrEqual(1);await label.press('Enter');
+  }
+  await page.keyboard.press('Escape');await expect(trigger).toBeFocused();
+ });
+}

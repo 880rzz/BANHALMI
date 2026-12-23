@@ -2,9 +2,9 @@ import {test, expect} from '@playwright/test';
 import {createHash} from 'node:crypto';
 
 const locales=[
-  {routes:['/portrait/','/lifestyle/','/event-photography/'],title:'Pricing & packages',labels:['References','Monthly quote','One-off quote'],ref:'/event-references/',monthly:'/monthly-photography/',quote:'/requestaquote/'},
-  {routes:['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/'],title:'Árak és csomagajánlatok',labels:['Referenciák','Havi ajánlat','Alkalmi ajánlat'],ref:'/hu/rendezvenyreferenciak/',monthly:'/hu/havi-ceges-fotokeret/',quote:'/hu/ajanlatkeres/'},
-  {routes:['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/'],title:'Preise & Pakete',labels:['Referenzen','Monatsangebot','Einmaliges Angebot'],ref:'/de-at/eventreferenzen/',monthly:'/de-at/fotografie-monatskontingent/',quote:'/de-at/anfrage/'}
+  {routes:['/portrait/','/lifestyle/','/event-photography/'],title:'Pricing & packages',labels:['References','Monthly plan · Vienna firms','One-off quote'],ref:'/event-references/',monthly:'/monthly-photography/',quote:'/requestaquote/'},
+  {routes:['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/'],title:'Árak és csomagajánlatok',labels:['Referenciák','Havi keret · bécsi cégek','Alkalmi ajánlat'],ref:'/hu/rendezvenyreferenciak/',monthly:'/hu/havi-ceges-fotokeret/',quote:'/hu/ajanlatkeres/'},
+  {routes:['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/'],title:'Preise & Pakete',labels:['Referenzen','Monatsplan · Wiener Firmen','Einmaliges Angebot'],ref:'/de-at/eventreferenzen/',monthly:'/de-at/fotografie-monatskontingent/',quote:'/de-at/anfrage/'}
 ];
 const portraitOrder='5d5a3928fa70055c9df456e58d2e3a519c1a6882013b85c6297a739c29f93727';
 const spread=values=>Math.max(...values)-Math.min(...values);
@@ -27,7 +27,7 @@ for(const {routes,title,labels,ref,monthly,quote} of locales)for(const route of 
     await expect(links.nth(0)).toHaveAttribute('href',ref);
     await expect(links.nth(1)).toHaveAttribute('href',monthly);
     const kind=routes.indexOf(route);
-    const query=['?service=brand&brand_duration=brand60','?service=brand&brand_duration=brand120','?service=event'][kind];
+    const query=['?service=portrait','?service=brand&brand_duration=brand120','?service=event'][kind];
     await expect(links.nth(2)).toHaveAttribute('href',quote+query+'#quote-calculator');
     await expect(page.locator('main .service-archive-link a')).toHaveCount(1);
     await expect(page.locator('main .service-closing .service-archive-link')).toHaveCount(0);

@@ -75,8 +75,9 @@ function metadataWithoutJsonLd(html){
 for(const [relative,config] of Object.entries(pages)){
   const html=fs.readFileSync(path.join(root,relative),'utf8');
   const expected=config.quote+'?service='+config.service+(config.packageSelection?'&amp;brand_duration='+config.packageSelection:'')+'#quote-calculator';
-  const expectedCount=4;
-  if(!html.includes('data-service-hero-occasional href="'+expected+'"')) errors.push(relative+': hero one-off quote must retain the service context');
+  const heroExpected=config.packageSelection==='brand60'?config.quote+'?service=portrait#quote-calculator':expected;
+  const expectedCount=config.packageSelection==='brand60'?3:4;
+  if(!html.includes('data-service-hero-occasional href="'+heroExpected+'"')) errors.push(relative+': hero one-off quote must retain the service context');
   if((html.split('href="'+expected+'"').length-1)!==expectedCount) errors.push(relative+': expected '+expectedCount+' service-context quote links');
   if(config.kind==='commercial'&&!html.includes('data-service-custom-quote="true" href="'+expected+'"')) errors.push(relative+': service custom-quote handoff missing');
   if(config.packageSelection==='brand60'){

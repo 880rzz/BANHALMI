@@ -70,9 +70,9 @@
     {
       "id": "portrait",
       "name": {
-        "en": "Headshots, executive portraits and C-level business photography",
-        "hu": "Headshot, executive portré és C-level üzleti fotózás",
-        "de-AT": "Headshots, Executive-Porträts und C-Level-Businessfotografie"
+        "en": "Personal portraits, CV headshots, executive portraits and business photography",
+        "hu": "Személyes portréfotózás, CV-headshot, vezetői portré és üzleti fotózás",
+        "de-AT": "Persönliche Porträts, Bewerbungsfotos, Executive-Porträts und Businessfotografie"
       },
       "scope": [
         "professional headshot",

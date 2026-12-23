@@ -368,3 +368,27 @@ for(const [route,viko,norbert] of [
   for(const link of await locations.locator('.map-card-link').all())expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
  });
 }
+
+for (const [route,role,locale,linkedin,channels] of [
+ ['/speier-viko/','viko','en','https://www.linkedin.com/in/vikospeier/',['mailto:viko@banhalmi.at','tel:+36304788850','tel:+4367761655592']],
+ ['/hu/speier-viko/','viko','hu','https://www.linkedin.com/in/vikospeier/',['mailto:viko@banhalmi.at','tel:+36304788850','tel:+4367761655592']],
+ ['/de-at/speier-viko/','viko','de','https://www.linkedin.com/in/vikospeier/',['mailto:viko@banhalmi.at','tel:+36304788850','tel:+4367761655592']],
+ ['/about/','norbert','en','https://www.linkedin.com/in/norbertbanhalmi/',['mailto:hello@norbertbanhalmi.com','tel:+36704698397','tel:+4367761655592']],
+ ['/hu/eletmu/','norbert','hu','https://www.linkedin.com/in/norbertbanhalmi/',['mailto:hello@norbertbanhalmi.com','tel:+36704698397','tel:+4367761655592']],
+ ['/de-at/werk/','norbert','de','https://www.linkedin.com/in/norbertbanhalmi/',['mailto:hello@norbertbanhalmi.com','tel:+36704698397','tel:+4367761655592']]
+]) for (const width of [320,390,820,960,1440,1920]) {
+ test(`${route} ${width}: paired profile portrait rail and labelled contact disclosure`,async({page})=>{
+  await page.setViewportSize({width,height:900});await page.goto(route,{waitUntil:'domcontentloaded'});
+  const hero=page.locator(`[data-profile-portrait="${role}"]`),rail=hero.locator('.profile-portrait-rail'),figure=rail.locator('figure'),image=figure.locator('img'),social=rail.locator('a');
+  await expect(social).toHaveCount(1);await expect(social).toHaveAttribute('href',linkedin);await expect(social).toHaveText({en:'LinkedIn profile',hu:'LinkedIn-profil',de:'LinkedIn-Profil'}[locale]);await expect(rail.locator('figure+ a.profile-portrait-social')).toHaveCount(1);await expect(hero.locator('.viko-profile-hero-actions')).toHaveCount(0);
+  const geometry=await figure.evaluate(async el=>{const im=el.querySelector('img');await im.decode();const f=el.getBoundingClientRect(),r=im.getBoundingClientRect(),a=el.nextElementSibling.getBoundingClientRect();return {width:f.width,height:f.height,iw:r.width,ih:r.height,nw:im.naturalWidth,nh:im.naturalHeight,delta:a.top-f.bottom,linkHeight:a.height,scroll:document.documentElement.scrollWidth-document.documentElement.clientWidth};});
+  expect(Math.abs(geometry.width-geometry.iw)).toBeLessThan(3);expect(Math.abs(geometry.height-geometry.ih)).toBeLessThan(3);expect(Math.abs(geometry.iw/geometry.ih-geometry.nw/geometry.nh)).toBeLessThan(.015);expect(geometry.delta).toBeGreaterThanOrEqual(10);expect(geometry.linkHeight).toBeGreaterThanOrEqual(44);expect(geometry.scroll).toBeLessThanOrEqual(1);
+  expect(await figure.evaluate(el=>getComputedStyle(el,"::after").content)).toBe("none");
+  await expect(social).toHaveCSS("color","rgb(229, 204, 145)");
+  const panel=page.locator('.profile-contact-panel');const fields=panel.locator('.profile-contact-field');await expect(panel).toHaveCount(1);await expect(fields).toHaveCount(3);await expect(panel.locator('.profile-contact-social')).toHaveAttribute('href',linkedin);
+  const labels={en:['Email','Budapest studio','Vienna office'],hu:['E-mail','Budapesti stúdió','Bécsi központ'],de:['E-Mail','Studio Budapest','Zentrale Wien']}[locale];
+  for(let i=0;i<3;i++){const field=fields.nth(i);await expect(field.locator(':scope > span')).toHaveText(labels[i]);await expect(field.locator('button')).toBeVisible();await expect(field.locator('a')).toHaveCount(0);expect(await field.evaluate(e=>e.scrollWidth-e.clientWidth)).toBeLessThanOrEqual(1);expect((await field.locator('button').boundingBox()).height).toBeGreaterThanOrEqual(44);}
+  for(let i=0;i<3;i++){const field=fields.nth(i);await field.locator('button').press('Enter');await expect(field.locator(':scope > span')).toHaveText(labels[i]);await expect(field.locator('a')).toHaveAttribute('href',channels[i]);await expect(field.locator('a')).toBeFocused();await expect(panel.locator('button[data-contact-reveal]')).toHaveCount(2-i);}
+  if(role==='norbert')await expect(page.locator('#wikimedia-self-portrait-credit a[rel="license"]')).toHaveAttribute('href','https://creativecommons.org/licenses/by-sa/4.0/');
+ });
+}
