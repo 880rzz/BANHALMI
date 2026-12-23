@@ -10,6 +10,7 @@ const files=[
 ];
 const scope=JSON.parse(fs.readFileSync('public-reference-catalog.json','utf8'));
 const records=scope.itemListElement.map(x=>x.item);
+const wikiRecords=JSON.parse(fs.readFileSync('data/wiki-portrait-uses.json','utf8'));
 test('The dated-source catalogue has its own scope and accurate 1956 references',()=>{
  assert.equal(scope.numberOfItems,records.length);
  assert.equal(records.find(x=>x.url.includes('1RoKCXdWAu')).temporalCoverage,'2026-11-09');
@@ -54,7 +55,7 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
  assert.equal(ebredes.filter(x=>x.isBasedOn.startsWith('https://she.life.hu/')).length,4);
  assert.equal(ebredes.find(x=>x.isBasedOn.includes('veol.hu')).datePublished,'2018-03-08');
  assert.ok(!find('project-euforia').hasPart.some(x=>x['@id'].endsWith('#wikipedia-azahriah')));
- assert.ok(find('wikipedia-azahriah').image.contentUrl.endsWith('/wiki-azahriah.webp'));
+ assert.ok(find('wikipedia-azahriah').image.contentUrl.endsWith('/wiki-original-azahriah.webp'));
  const portrait=find('project-euforia').hasPart.find(x=>x['@id'].endsWith('#wikipedia-magyar'));
  const derivative=portrait.subjectOf.find(x=>x.isBasedOn==='https://magyarjelen.hu/velemeny/33151-tiszavirag-eletu-lesz-a-tisza');
  anchor(getId(derivative.url));
@@ -69,28 +70,37 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
 
 
  const wiki=find('wikipedia-uses');
- assert.equal(wiki.itemListElement.find(x=>x.item.url.endsWith('#wikipedia-azahriah')).item.image.about.dateCreated,'2026-04-10');
+ assert.equal(wiki.itemListElement.find(x=>x.item.url.endsWith('#wikipedia-azahriah')).item.image.dateCreated,'2026-04-10');
  const seidler=wiki.itemListElement.find(({item})=>item.url.endsWith('#wikipedia-seidler')).item;
- assert.equal(seidler.image.license,'https://creativecommons.org/licenses/by-sa/4.0/');
- assert.equal(seidler.image.dateCreated,'2026-12-23');
- assert.equal(seidler.image.about.license,'https://creativecommons.org/licenses/by/4.0/');
- assert.equal(seidler.image.about.dateCreated,'2026-12-21');
- assert.equal(seidler.image.about.locationCreated.address.addressCountry,'AT');
- assert.equal(seidler.image.about.locationCreated.name,({en:'Vienna','de-AT':'Wien','hu-HU':'Bécs'})[locale]);
- assert.match(seidler.image.about.contentUrl,/\/5\/56\/Seidler-Andrea-portr%C3%A9\.jpg$/);
- assert.ok(seidler.image.isBasedOn.some(url=>url.includes('oldid=29625345')));
+ assert.equal(seidler.image.license,'https://creativecommons.org/licenses/by/4.0/');
+ assert.equal(seidler.image.dateCreated,'2026-12-21');
+ assert.equal(seidler.image.isBasedOn.license,'https://creativecommons.org/licenses/by/4.0/');
+ assert.equal(seidler.image.isBasedOn.dateCreated,'2026-12-21');
+ assert.equal(seidler.image.locationCreated.address.addressCountry,'AT');
+ assert.equal(seidler.image.locationCreated.name,({en:'Vienna','de-AT':'Wien','hu-HU':'Bécs'})[locale]);
+ assert.match(seidler.image.isBasedOn.contentUrl,/\/5\/56\/Seidler-Andrea-portr%C3%A9\.jpg$/);
+ assert.ok(seidler.subjectOf.sameAs.includes('oldid=29625345'));
  assert.equal(wiki.numberOfItems,7);
  const htmlIndex=html.slice(html.indexOf('id="wikipedia-uses"'),html.indexOf('id="public-reference-catalog"'));
  for(const {item} of wiki.itemListElement){
   assert.equal(item['@type'],'Person');
   anchor(getId(item.url));
-  assert.ok(htmlIndex.includes('src="'+new URL(item.image.contentUrl).pathname+'"'));
+  const row=wikiRecords.find(r=>'wikipedia-'+r.id===getId(item.url));
+  assert.ok(htmlIndex.includes('src="'+row.original.preview.path+'"'));
   assert.ok(htmlIndex.includes('href="'+item.subjectOf.url.replaceAll('&','&amp;')+'"'));
-  assert.ok(item.image.about.url.startsWith('https://commons.wikimedia.org/wiki/File:'));
-  assert.equal(item.image.license,'https://creativecommons.org/licenses/by-sa/4.0/');
-  assert.ok(item.image.about.creator.name.length>6);
-  assert.equal(item.image.copyrightHolder[1].name,'Wikipedia contributors');
-  assert.equal(item.image.about.copyrightHolder.name,item.image.about.creator.name);
+  assert.equal(item.image.contentUrl,base+row.original.preview.path);
+  assert.equal(item.image.isBasedOn.url,row.source);
+  assert.equal(item.image.isBasedOn.contentUrl,row.original.url);
+  assert.equal(item.image.license,row.photoLicense);
+  assert.equal(item.image.isBasedOn.license,row.photoLicense);
+  assert.equal(item.image.creator.name,row.credits);
+  assert.equal(item.image.copyrightHolder.name,row.credits);
+  assert.equal(item.image.acquireLicensePage,row.source);
+  assert.equal(item.image.dateCreated,row.photoDate);
+  assert.equal(item.image.width,row.original.preview.width);
+  assert.equal(item.image.height,row.original.preview.height);
+  const own=find('wikipedia-'+row.id);
+  if(own?.image?.contentUrl)assert.deepEqual(own.image,item.image);
  }
  assert.equal(new Set(wiki.itemListElement.map(x=>x.item.name)).size,7);
  const visit=find('story-peter-magyar-official-vienna-visit-2026');

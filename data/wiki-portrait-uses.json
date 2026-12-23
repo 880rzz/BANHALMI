@@ -265,7 +265,20 @@
       }
     ],
     "uploadDate": "2026-03-19",
-    "primaryDate": "2026-04-12"
+    "primaryDate": "2026-04-12",
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Peter-Magyar-portrait-2026.jpg",
+      "width": 3384,
+      "height": 4509,
+      "sha1": "11520426f2c0ae3d0686ae890896b7dfadb62ba9",
+      "preview": {
+        "path": "/assets/img/references/media/wiki-original-magyar.webp",
+        "width": 1201,
+        "height": 1600,
+        "sha256": "390911a4c21056b2a44cb92d773d6ab3e61447888b07cb73533345cf7a1d8ccd"
+      }
+    },
+    "photoDate": "2026-03-15"
   },
   {
     "id": "gauder",
@@ -304,7 +317,20 @@
         ]
       }
     ],
-    "uploadDate": "2026-12-08"
+    "uploadDate": "2026-12-08",
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Gauder-Mil%C3%A1n-Portre.jpg",
+      "width": 2902,
+      "height": 3869,
+      "sha1": "2bf7dd7c03fc49c66bbf97cca944b3c3cf7c6224",
+      "preview": {
+        "path": "/assets/img/references/media/wiki-original-gauder.webp",
+        "width": 1200,
+        "height": 1600,
+        "sha256": "4e8bb81f07d4f461091815655d63300b51507af56d0ba1fb6cd11f651dc330aa"
+      }
+    },
+    "photoDate": "2026-05-11"
   },
   {
     "id": "deak",
@@ -343,7 +369,20 @@
         ]
       }
     ],
-    "uploadDate": "2026-11-30"
+    "uploadDate": "2026-11-30",
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/De%C3%A1k_Ern%C5%91.jpg",
+      "width": 3888,
+      "height": 5184,
+      "sha1": "cae75979201e27b74f6d4b177bb724ca64dcaa6f",
+      "preview": {
+        "path": "/assets/img/references/media/wiki-original-deak.webp",
+        "width": 1200,
+        "height": 1600,
+        "sha256": "0eca966236e79e5568e42066bcc68dc6702b9187544952cabcd3e2cdb53d625b"
+      }
+    },
+    "photoDate": "2026-11-26"
   },
   {
     "id": "azahriah",
@@ -386,7 +425,20 @@
         ]
       }
     ],
-    "uploadDate": "2026-04-11"
+    "uploadDate": "2026-04-11",
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Azahriah%2C_Rendszerbont%C3%B3_Nagykoncert._2026.04.10._Budapest%2C_Hero_square.jpg",
+      "width": 3456,
+      "height": 5184,
+      "sha1": "822e7beb2451fa898eafa4e617366de9e078d4d3",
+      "preview": {
+        "path": "/assets/img/references/media/wiki-original-azahriah.webp",
+        "width": 1067,
+        "height": 1600,
+        "sha256": "67e9f57dc33e3fa84c2aee30da1ffede347ba901e09b253250bd1e55c52b2bad"
+      }
+    },
+    "photoDate": "2026-04-10"
   },
   {
     "id": "peter-bence",
@@ -469,7 +521,20 @@
         ]
       }
     ],
-    "uploadDate": "2026-10-15"
+    "uploadDate": "2026-10-15",
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/P%C3%A9ter_Bence_%E2%80%94_MVM_Dome%2C_Budapest_-_10_October_2026.jpg",
+      "width": 3456,
+      "height": 5184,
+      "sha1": "259eb7c21aba87bb5ca297183641fd56e58993f3",
+      "preview": {
+        "path": "/assets/img/references/media/wiki-original-peter-bence.webp",
+        "width": 1067,
+        "height": 1600,
+        "sha256": "3a18920c768bf16af2f0ef39708a5c03b32844547732f7cf2d664f664b380446"
+      }
+    },
+    "photoDate": "2026-10-10"
   },
   {
     "id": "fellegi",
@@ -512,7 +577,20 @@
         ]
       }
     ],
-    "uploadDate": "2026-10-15"
+    "uploadDate": "2026-10-15",
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Music_and_Words_presents-_%C3%81d%C3%A1m_Fellegi_%E2%80%93_Beethoven%E2%80%99s_Three_Faces.jpg",
+      "width": 3456,
+      "height": 5184,
+      "sha1": "8cc2b336df939e811698f006ca588ef2c60d45a2",
+      "preview": {
+        "path": "/assets/img/references/media/wiki-original-fellegi.webp",
+        "width": 1067,
+        "height": 1600,
+        "sha256": "227473c3fd608fc4ae380c2e6e87c119b85daf300b9a542889f21b5a686f3a4e"
+      }
+    },
+    "photoDate": "2026-09-24"
   },
   {
     "id": "seidler",
@@ -528,9 +606,15 @@
     "photoDate": "2026-12-21",
     "original": {
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Seidler-Andrea-portr%C3%A9.jpg",
-      "width": 5184,
+      "width": 2767,
       "height": 3888,
-      "sha1": "428e58542a29080b2afed5212c31b0cc940e3c91",
+      "sha1": "08deeb472c5cf6ccb455354c954293f4d9d61a19",
+      "preview": {
+        "path": "/assets/img/references/media/wiki-original-seidler.webp",
+        "width": 1139,
+        "height": 1600,
+        "sha256": "56ad17f0d9657abd2ae9430600d0bfe2b256da0e88d2a77233732ec92222d6fa"
+      },
       "location": {
         "name": [
           "Vienna",

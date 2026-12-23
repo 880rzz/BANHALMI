@@ -55,7 +55,7 @@ for (const [route, service] of pages) {
       const azahriah=year(2026).locator('#wikipedia-azahriah');
       await expect(azahriah).toHaveAttribute('data-reference-card','wiki');
       await expect(catalog.locator('#project-euforia #wikipedia-azahriah')).toHaveCount(0);
-      await expect(azahriah.locator('img[src*="wiki-azahriah"]')).toHaveCount(1);
+      await expect(azahriah.locator('img[src*="wiki-original-azahriah"]')).toHaveCount(1);
       await expect(year(2026).locator('#wikipedia-gauder time')).toHaveAttribute('datetime','2026-12-08');
       const portrait=year(2026).locator('#wikipedia-magyar');
       await year(2026).locator('#project-euforia .project-appearances > summary').click();
@@ -116,9 +116,9 @@ for (const [route, service] of pages) {
       await expect(portraits).toBeVisible();
       await expect(catalog).toBeHidden();
       await expect(portraits.locator('.wrap > ul > li')).toHaveCount(7);
-      await expect(portraits.locator('img[src*="wiki-magyar"]')).toHaveCount(1);
-      await expect(portraits.locator('img[src*="frontpage-2026_April_13.webp"]')).toBeVisible();
-      await expect(portraits.locator('img[src*="wiki-azahriah"]')).toHaveCount(1);
+      await expect(portraits.locator('img[src*="wiki-original-magyar"]')).toHaveCount(1);
+      await expect(portraits.locator('img[src*="wiki-original-magyar.webp"]')).toBeVisible();
+      await expect(portraits.locator('img[src*="wiki-original-azahriah"]')).toHaveCount(1);
       await expect(portraits.locator('h3 a[data-reference-person][href="https://novekedes.hu/interju/egyedulallo-koncert-zongoraval-sutemennyel"]')).toBeVisible();
       const fellegi=year(2026).locator('#wikipedia-fellegi');
       await expect(fellegi.locator('[data-reference-slot="sources"] a[href="https://volksgruppen.orf.at/magyarok/stories/3372658/"]')).toHaveCount(1);

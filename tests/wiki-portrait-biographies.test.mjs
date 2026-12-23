@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 
 const data=JSON.parse(readFileSync('data/wiki-portrait-biographies.json','utf8'));
@@ -27,6 +28,11 @@ for(const [i,page] of pages.entries())test(page+' shows seven verified portrait 
   const imageRecord=records.find(x=>x.id===person.id);
   assert.ok(html.includes('href="'+escaped(imageRecord.source)+'"')&&html.includes('href="'+imageRecord.photoLicense+'"'),person.id+' still credits its Commons record and licence');
   assert.ok(html.includes('id="wikipedia-'+person.id+'"'),person.id+' stable reference anchor');
+  const preview=imageRecord.original.preview, photo=readFileSync(preview.path.slice(1));
+  assert.equal(createHash('sha256').update(photo).digest('hex'),preview.sha256);
+  assert.ok(photo.includes(Buffer.from(imageRecord.photoLicense)),'Original license embedded in WebP');
+  assert.equal((index.match(new RegExp('<img[^>]*src="'+preview.path+'"','g'))||[]).length,1,person.id+' only one image in portrait index');
+  for(const capture of imageRecord.captures)assert.ok(!html.includes('src="'+capture.path+'"'),person.id+' no article screenshot presented as portrait');
  }
 });
 

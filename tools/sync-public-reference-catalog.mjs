@@ -6,7 +6,7 @@ import {referenceDate as date} from './reference-date.mjs';
 import {referenceLinkKey,uniqueReferenceLinks} from './reference-link-identity.mjs';
 import {eventReferenceCardModels,meta as eventMeta} from './event-reference-cards.mjs';
 import {renderReferenceCard,referenceSourceLabel,referencePublicationLine,referencePersonAnchor} from './reference-card-content.mjs';
-import {renderWikiEntry,renderWikiPortraitIndex,wikiGallerySchema,wikiRecords,wikiPublicationLinks,wikiPortraitTitle} from './wiki-reference-gallery.mjs';
+import {renderWikiEntry,renderWikiPortraitIndex,wikiGallerySchema,wikiPortraitImageSchema,wikiRecords,wikiPublicationLinks,wikiPortraitTitle} from './wiki-reference-gallery.mjs';
 import {mediaRows, projects, mediumLabels, visualLabels, videoPlaylist, artLinks} from './reference-media.mjs';
 import {historicalFilmGroups,renderHistoricalFilm} from './reference-historical-films.mjs';
 const check=process.argv.includes('--check');
@@ -1560,6 +1560,12 @@ for(const [i,path] of paths.entries()){
      }
      const imageRights=exactReferenceCoverRights.get(node.image?.contentUrl);
      if(imageRights)node.image={...node.image,...imageRights};
+     const wiki=wikiRecords.find(r=>'wikipedia-'+r.id===card.id);
+     if(wiki&&node.image){
+       const verified=wikiPortraitImageSchema(wiki,base,i);
+       if(node.image.contentUrl!==verified.contentUrl)throw Error('Incorrect original Wikipedia portrait on card: '+card.id);
+       node.image=verified;
+     }
      const commissioned=commissionById.get(card.id);
      if(commissioned){
        const image=commissionImage(commissioned,i);

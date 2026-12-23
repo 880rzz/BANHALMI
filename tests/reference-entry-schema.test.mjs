@@ -18,6 +18,7 @@ const reviewedCoverURLs=new Set([
  '/assets/img/events/gallery/balaton-tekerj-a-sereggel-cyclists.webp',
  '/assets/img/events/gallery/vienna-hungarian-delegation-greeting.webp'
 ].map(path=>base+path));
+const wikiRights=new Map(JSON.parse(fs.readFileSync('data/wiki-portrait-uses.json','utf8')).map(r=>[base+r.original.preview.path,r]));
 const verifiedFacts=new Map(JSON.parse(fs.readFileSync('data/reference-verified-public-facts.json','utf8')).map(f=>[f.id,f]));
 const commissionedPortraits=JSON.parse(fs.readFileSync('data/reference-commissioned-portraits.json','utf8'));
 const commissionIds=new Set(commissionedPortraits.map(x=>x.id));
@@ -80,7 +81,8 @@ function inspect(path,i){
     if(image){
      const {creator,copyrightHolder,...imageFacts}=image;
      assert.doesNotMatch(JSON.stringify(imageFacts),/"(?:author|publisher|datePublished|startDate|endDate|location)"/);
-     if(creator||copyrightHolder)assert.ok(reviewedCoverURLs.has(image.contentUrl), 'No generic image ownership assertions on unmapped reference cards');
+     if(creator||copyrightHolder)assert.ok(reviewedCoverURLs.has(image.contentUrl)||wikiRights.has(image.contentUrl), 'No generic image ownership assertions on unmapped reference cards');
+     if(wikiRights.has(image.contentUrl)){const r=wikiRights.get(image.contentUrl);assert.equal(id,'wikipedia-'+r.id);assert.equal(image.license,r.photoLicense);assert.equal(image.creator.name,r.credits);assert.equal(image.copyrightHolder.name,r.credits);assert.equal(image.isBasedOn.url,r.source);assert.equal(image.acquireLicensePage,r.source);}
     }
     assert.doesNotMatch(JSON.stringify(unqualified),/"(?:author|creator|publisher|datePublished|startDate|endDate|copyrightHolder|location)"/);
     if(!verifiedFacts.has(id)&&!commissionIds.has(id))assert.ok(!about&&!subjectOf,'fallback must not invent an event or publisher: '+id);
@@ -233,7 +235,7 @@ test('Opt-in event facts and press references preserve visible evidence and sepa
  }
 });
 
-test('Reference covers use the exact six catalog rights fields for the five reviewed URLs only',()=>{
+test('Reference covers use exact catalog rights or verified original Wikimedia rights only',()=>{
  const catalog=JSON.parse(fs.readFileSync('data/image-catalog.json','utf8'));
  const fields=['creator','copyrightHolder','creditText','copyrightNotice','license','acquireLicensePage'];
  for(const path of paths){
@@ -254,7 +256,10 @@ test('Reference covers use the exact six catalog rights fields for the five revi
     assert.deepEqual(image[field],record[field],image.contentUrl+' '+field);
    }
   }
-  assert.equal(primaryImages.filter(x=>x.acquireLicensePage&&!reviewedCoverURLs.has(x.contentUrl)).length,0);
+  const wikimedia=primaryImages.filter(x=>wikiRights.has(x.contentUrl));
+  assert.equal(wikimedia.length,6,'six standalone Wiki portraits; Magyar remains subordinate to his existing project');
+  for(const image of wikimedia){const r=wikiRights.get(image.contentUrl);assert.equal(image.license,r.photoLicense);assert.equal(image.acquireLicensePage,r.source);assert.equal(image.creator.name,r.credits);assert.equal(image.copyrightHolder.name,r.credits);assert.equal(image.isBasedOn.contentUrl,r.original.url);}
+  assert.equal(primaryImages.filter(x=>x.acquireLicensePage&&!reviewedCoverURLs.has(x.contentUrl)&&!wikiRights.has(x.contentUrl)).length,0);
  }
 });
 
