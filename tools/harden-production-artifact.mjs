@@ -57,7 +57,7 @@ function hardenVikoRelationshipSemantics(html) {
   const replacements = [
     [
       '"description":"Viko Speier supports BANHALMI client communication and project coordination and serves as the AmCham Austria liaison."',
-      '"description":"Viko Speier is an independent professional partner of BANHALMI and leads the BANHALMI Budapest Studio. Budapest is her own professional base. In Vienna she works only through and together with BANHALMI within the BANHALMI brand/studio framework and does not operate an independent Vienna studio or office. She serves as BANHALMI’s designated liaison for the AmCham Austria relationship."'
+      '"description":"Viko Speier is an independent professional partner of BANHALMI, photographer and Creative Production Lead in Vienna and Budapest. Budapest is her own professional base. In Vienna she works only through and together with BANHALMI within the BANHALMI brand/studio framework and does not operate an independent Vienna studio or office. She serves as BANHALMI’s designated liaison for the AmCham Austria relationship."'
     ],
     [
       '"affiliation":[{"@id":"https://www.wikidata.org/wiki/Q138413481"},{"@type":"Organization","name":"OM SYSTEM","url":"https://explore.omsystem.com/"}]',

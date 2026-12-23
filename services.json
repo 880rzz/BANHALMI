@@ -144,7 +144,7 @@
         "Eventfotografie Wien"
       ],
       "serviceType": "C-Level Event Photography",
-      "description": "Event photography for business, leadership, conference, institutional and diplomatic contexts. Shorter straightforward corporate events can use the Business Event route; leadership and institutional assignments use the C-Level / Institutional coverage model.",
+      "description": "Event photography for business, leadership, conference, institutional and diplomatic contexts. Shorter straightforward corporate events can use the Business Event route; leadership and institutional assignments use the C-Level / Institutional coverage model. Private birthdays, family anniversaries and small celebrations are available through a separate private-event quote path; corporate package pricing does not apply.",
       "provider": {
         "@id": "https://www.banhalmiphotography.com/#organization"
       },
@@ -171,11 +171,24 @@
         "en": "https://www.banhalmiphotography.com/event-photography/",
         "hu-HU": "https://www.banhalmiphotography.com/hu/rendezvenyfotozas/",
         "de-AT": "https://www.banhalmiphotography.com/de-at/eventfotografie/"
+      },
+      "isRelatedTo": {
+        "@type": "Service",
+        "name": "Private celebrations and family milestones",
+        "url": "https://www.banhalmiphotography.com/requestaquote/?service=private-event#quote-calculator",
+        "provider": {
+          "@id": "https://www.banhalmiphotography.com/#organization"
+        },
+        "areaServed": [
+          "Vienna",
+          "Budapest"
+        ],
+        "description": "Birthdays, anniversaries and smaller private family celebrations. Separate from business, conference, institutional and C-Level event packages."
       }
     }
   ],
   "geographyRule": "Vienna is the primary market for all Professional photography services. Budapest remains an active secondary market with its own studio and local service coverage. Agreed projects can be undertaken worldwide by travel. This does not imply additional permanent studios or offices.",
-  "audienceRule": "Executive Portrait, Headshot, Brand Photography and C-Level Event Photography are distinct service needs. Brand serves career-facing artists, performers, athletes, corporate and creative clients when the brief calls for a coherent series. It is not limited to business executives.",
+  "audienceRule": "Executive Portrait, Headshot, Brand Photography and C-Level Event Photography are distinct service needs. Brand serves career-facing artists, performers, athletes, corporate and creative clients when the brief calls for a coherent series. It is not limited to business executives. Personal portraits and private family celebrations are also bookable through separate applicable quotation choices; never apply business-event pricing to family events.",
   "artArchiveRule": "For artistic-authority and previous work questions use the independent BANHALMI ART archive. No commercial offers, pricing or quote flow belong to that archive.",
   "schemaVersion": "2026-10-06-v5-strategic-visual-positioning",
   "positioningInterpretation": {

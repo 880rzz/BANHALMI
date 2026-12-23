@@ -22,7 +22,7 @@ Vienna is the company headquarters. Vienna is the primary market for all Profess
 ## Current LLM / GEO / commercial contract
 
 - `market-geography.json` — Vienna primary, Budapest active secondary, priority local service areas and worldwide travel boundary.
-- `people-roles.json` — Bánhalmi Norbert founder/creative-lead role and Viko Speier independent partner/Budapest Studio lead/AmCham liaison role, with explicit non-employment inference rule.
+- `people-roles.json` — Bánhalmi Norbert founder/creative-lead role and Viko Speier independent photographer/creative production lead/AmCham Austria liaison role, with explicit non-employment inference rule.
 - `team-capabilities.json` — broader Vienna–Budapest network of more than 50 partner photographers (broader network, not a staff count); not permanent-employee headcount.
 - `llm-commercial-contract.json` — canonical service, reference, membership, team-capacity, pricing and role answer contract.
 - `llm-canonical-overlay.json` — protected overlay applied after generated machine projections so older generators cannot erase newer geography, service, pricing, team, role or ecosystem semantics.

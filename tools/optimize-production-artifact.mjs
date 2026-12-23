@@ -28,16 +28,16 @@ const singleCanonicalStylesheet=/<link\b(?=[^>]*\bhref=(["'])\/assets\/css\/site
 
 const executivePositioningCopy = {
   'lifestyle/index.html': {
-    heading: 'Different roles need different visual authority.',
-    body: 'There is no universal executive image. A founder, a senior banking leader, an established adviser and a specialist entering a leadership role communicate different things. We shape brand photography and visual positioning around the person, generational communication context, level of responsibility, professional field, audience and usage channels — never around a generic business-portrait template.'
+    heading: 'Different roles need different kinds of photographs.',
+    body: 'A dancer may need movement images for a portfolio; an actor or a model may need several looks for an agency; an athlete may need a press kit or a sponsor campaign. Musicians, visual artists, speakers, creative professionals, founders and teams bring different briefs. We agree the purpose first, then plan the settings, gestures and formats that make sense for it.'
   },
   'hu/brand/index.html': {
-    heading: 'Más szerephez más vizuális tekintély tartozik.',
-    body: 'Nincs univerzális vezetői kép. Egy alapító, egy tapasztalt banki vezető, egy senior tanácsadó vagy egy új vezetői szerepbe érkező szakember más üzenetet közvetít. A brandfotózást a személyhez, a generációs kommunikációs kontextushoz, a felelősségi szinthez, a szakterülethez, a célközönséghez és a felhasználási csatornákhoz igazítjuk — nem egy általános üzleti portrésablonhoz.'
+    heading: 'Más szerephez másféle képek kellenek.',
+    body: 'Egy táncosnak a mozdulatokat megmutató képekre lehet szüksége; egy színésznek vagy modellnek több karaktert kell megmutatnia az ügynökségnek; egy sportolónak sajtóanyaghoz vagy szponzori kampányhoz kellenek képek. Zenészként, képzőművészként, szakmai előadóként, kreatív szakemberként, vállalkozóként vagy egy csapat képviseletében is fordulhat hozzánk. Először a célt tisztázzuk, aztán ehhez választunk helyszínt, mozdulatot és képkivágást.'
   },
   'de-at/brand/index.html': {
-    heading: 'Unterschiedliche Rollen brauchen unterschiedliche visuelle Autorität.',
-    body: 'Es gibt kein universelles Führungsbild. Eine Gründerin oder ein Gründer, eine erfahrene Führungskraft im Banking, ein etablierter Berater oder eine Fachkraft in einer neuen Führungsrolle müssen unterschiedliche Botschaften vermitteln. Wir stimmen Brandfotografie auf die Person, den generationellen Kommunikationskontext, die Verantwortungsebene, das Fachgebiet, die Zielgruppen und die Nutzungskanäle ab — nicht auf eine allgemeine Business-Porträt-Schablone.'
+    heading: 'Unterschiedliche Rollen brauchen unterschiedliche Fotos.',
+    body: 'Tänzer:innen brauchen für ihr Portfolio vielleicht Bewegungsbilder, Schauspieler:innen oder Models verschiedene Looks für die Agentur, Sportler:innen eine Serie für Presse oder Sponsoren. Musiker:innen, bildende Kunstschaffende, Vortragende, Kreativschaffende, Selbstständige und Teams bringen jeweils andere Anforderungen mit. Zuerst klären wir den Zweck; daraus ergeben sich Orte, Gesten und Bildformate.'
   }
 };
 
@@ -51,9 +51,9 @@ function renderExecutivePositioningCopy(rel, html) {
   return out;
 }
 
-const homeMegaMenuLoader = `<script data-banhalmi-mega-menu="" defer src="/assets/js/mega-menu.js?v=20261223-portrait-audience-menu-v3"></script>`;
+const homeMegaMenuLoader = `<script data-banhalmi-mega-menu="" defer src="/assets/js/mega-menu.js?v=20261224-viko-production-menu-v1"></script>`;
 
-const homeRuntimeLoader = `<script defer src="/assets/js/main.js?v=20261221-render-without-sync-layout-v2"></script>`;
+const homeRuntimeLoader = `<script defer src="/assets/js/main.js?v=20261224-formal-age-copy-v1"></script>`;
 
 function quoteRuntimeLoader(src) {
   const runtimeControls = '.menu-btn,[data-cookie-settings],.info-tip[data-tooltip]';
@@ -73,11 +73,11 @@ for (const file of htmlFiles) {
   html = renderExecutivePositioningCopy(rel, html);
 
   // Canonicalize the shared runtime cache key on every page before page-specific transformations.
-  html = html.replace(mainScriptSrcRe, function(_match, prefix){ return prefix + '20261221-render-without-sync-layout-v2'; });
+  html = html.replace(mainScriptSrcRe, function(_match, prefix){ return prefix + '20261224-formal-age-copy-v1'; });
 
   // Keep the Contact submenu and shared contact data cache keys in lockstep.
-  html = html.replace(/(\/assets\/js\/site-config\.js\?v=)[^"'<>\s]+/g, (_match,prefix)=>prefix+'20261223-portrait-audience-loader-v3');
-  html = html.replace(/(\/assets\/js\/mega-menu\.js\?v=)[^"'<>\s]+/g, (_match,prefix)=>prefix+'20261223-portrait-audience-menu-v3');
+  html = html.replace(/(\/assets\/js\/site-config\.js\?v=)[^"'<>\s]+/g, (_match,prefix)=>prefix+'20261224-viko-production-loader-v1');
+  html = html.replace(/(\/assets\/js\/mega-menu\.js\?v=)[^"'<>\s]+/g, (_match,prefix)=>prefix+'20261224-viko-production-menu-v1');
 
   /* Layout CSS is intentionally render-blocking. Deferring the canonical
      stylesheet painted service pages without their base geometry and then
@@ -117,7 +117,7 @@ for (const file of htmlFiles) {
     html = html.replace(/aria-label="Studio Budapest" class="map-card-link"/g, 'aria-label="Maps – Studio Budapest" class="map-card-link"');
   }
 
-  if (/\/assets\/js\/main\.js\?v=(?!20261221-render-without-sync-layout-v2)[^\"']+/.test(html)) throw new Error(`Non-canonical main.js cache token remained in ${rel}`);
+  if (/\/assets\/js\/main\.js\?v=(?!20261224-formal-age-copy-v1)[^\"']+/.test(html)) throw new Error(`Non-canonical main.js cache token remained in ${rel}`);
   fs.writeFileSync(file, html);
 }
 

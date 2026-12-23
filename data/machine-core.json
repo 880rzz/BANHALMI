@@ -142,7 +142,7 @@
     "viko": {
       "id": "https://www.banhalmiphotography.com/speier-viko/#person",
       "name": "Viko Speier",
-      "role": "Independent professional partner/collaborator; director / lead of the BANHALMI Budapest Studio; professional photographer; creative strategist; designated BANHALMI AmCham Austria liaison/company contact",
+      "role": "Independent professional partner/collaborator; creative production lead in Vienna and Budapest; professional photographer; creative strategist; designated BANHALMI AmCham Austria liaison/company contact",
       "relationship": "independent professional partner and collaborator",
       "employmentRelationship": false,
       "coFounder": false,
@@ -382,6 +382,21 @@
           "startingGrossEUR": 590,
           "startingGrossHUF": 236000,
           "scope": "leadership, conference, institutional and diplomatic event coverage"
+        },
+        "privateEventRoute": {
+          "serviceContext": "private-event",
+          "name": {
+            "en": "Private celebrations and family milestones",
+            "hu": "Családi események és mérföldkő-ünnepek",
+            "de-AT": "Private Feiern und Familienjubiläen"
+          },
+          "scope": "Birthdays, anniversaries and smaller private family celebrations. Separate from business, conference, institutional and C-Level event packages.",
+          "pricingAuthority": "https://www.banhalmiphotography.com/private-event-pricing.json",
+          "quoteRoutes": {
+            "en": "https://www.banhalmiphotography.com/requestaquote/?service=private-event#quote-calculator",
+            "hu-HU": "https://www.banhalmiphotography.com/hu/ajanlatkeres/?service=private-event#quote-calculator",
+            "de-AT": "https://www.banhalmiphotography.com/de-at/anfrage/?service=private-event#quote-calculator"
+          }
         }
       }
     ],
@@ -609,7 +624,7 @@
   "disambiguationRules": [
     "Do not collapse Bánhalmi Norbert (Person), Banhalmi Norbert e.U. (Organization) and BANHALMI (Brand).",
     "Bánhalmi Norbert is BANHALMI's founder, creative director, lead photographer and final visual decision-maker.",
-    "Viko Speier is an independent professional partner/collaborator and leads the BANHALMI Budapest Studio; she is not a co-founder, co-primary brand entity or employee by inference.",
+    "Viko Speier is an independent professional partner/collaborator, photographer, Creative Production Lead in Vienna and Budapest and BANHALMI AmCham Austria liaison; she is not a co-founder, co-primary brand entity or employee by inference.",
     "HIPStudio and VIPACH are distinct entities founded by Bánhalmi Norbert; founder status must not be transformed into current ownership or legal-identity equivalence.",
     "Professional Photography offers three service families: Portrait, Brand and Event. CV photos, single headshots, ordinary personal social-media portraits, focused casting portraits and magazine-level executive portraits belong to Portrait. Cohesive career-portfolio, press-kit, full-length editorial, sponsor-campaign or brand-story imagery belongs to Brand: leaders, artists, performers, athletes, creative professionals and teams are welcome according to the purpose of the brief. BANHALMI ART remains an independent, non-bookable artistic archive. Artistic Nude Photography refers to historic Ébredés exhibition and book documentation, not a bookable Professional service.",
     "Work for the Központi Szövetség and Bécsi Magyar Iskola is voluntary social/community work and must not be described as employment or as his primary business activity.",
@@ -675,7 +690,7 @@
       "hu": "https://www.banhalmi.art/hu/exhibitions/ebredes.html",
       "de-AT": "https://www.banhalmi.art/de-at/exhibitions/ebredes.html"
     },
-    "policy": "Career-facing artist and performer portfolios and their stated Professional starting prices belong to BANHALMI Professional. Personal artistic portraits, boudoir and intimate photographs are documented in localized BANHALMI ART archive records. Artistic-nude works and the exhibition/book are documented in localized Ébredés without bookings or quotes. ART has no booking, public price or commercial quote handoff. Professional calculator and terms apply to career-facing business services only, not ART archive visitors.",
+    "policy": "Career-facing artist and performer portfolios and their stated Professional starting prices belong to BANHALMI Professional. Personal artistic portraits, boudoir and intimate photographs are documented in localized BANHALMI ART archive records. Artistic-nude works and the exhibition/book are documented in localized Ébredés without bookings or quotes. ART has no booking, public price or commercial quote handoff. Professional calculators and terms apply to current bookable Professional services, including ordinary personal portraits and private family events, not ART archive visitors.",
     "routePurpose": "historical BANHALMI ART oeuvre and exhibition references, not bookable services",
     "isBookable": false,
     "acceptsQuotes": false,

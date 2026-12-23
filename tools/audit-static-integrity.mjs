@@ -49,9 +49,9 @@ const canonicalServiceId = 'https://www.banhalmiphotography.com/#visual-trust-pa
 assert(corpus.includes(canonicalPersonId), `canonical Person ID missing: ${canonicalPersonId}`);
 
 const requiredHomepageCopy = {
-  'index.html': ['Visual positioning and photography for decision-makers.', 'Vienna, our primary market', 'active Budapest studio', 'more than 50 partner photographers', 'Over 20 years'],
-  'hu/index.html': ['Vizuális pozicionálás és fotózás döntéshozóknak.', 'központja és elsődleges piaca', 'Budapest aktív másodlagos piac', 'több mint 50 partnerfotósból', 'Húsz éve'],
-  'de-at/index.html': ['Visuelle Positionierung und Fotografie für Entscheider:innen.', 'arbeitet vor allem in Wien', 'Budapest bleibt ein aktiver zweiter Markt', 'mehr als 50 Partnerfotograf:innen', 'über 20 Jahren']
+  'index.html': ['Photography and visual positioning, built around you.', 'Vienna and Budapest', 'more than 50 partner photographers', 'Over 20 years', 'individuals, artists, athletes, businesses and organisations'],
+  'hu/index.html': ['Fotózás és vizuális pozicionálás az Ön céljaihoz.', 'Bécsben és Budapesten', 'több mint 50 partnerfotós', 'Több mint 20 év', 'magánszemélyeknek, művészeknek, sportolóknak, vezetőknek, cégeknek és szervezeteknek'],
+  'de-at/index.html': ['Fotografie und visuelle Positionierung für Ihre Ziele.', 'Wien und Budapest', 'mehr als 50 Partnerfotograf:innen', 'Über 20 Jahre', 'Privatpersonen, Kunstschaffende, Sportler:innen, Unternehmen und Organisationen']
 };
 for (const [file, phrases] of Object.entries(requiredHomepageCopy)) {
   const body = visibleBody(read(file));

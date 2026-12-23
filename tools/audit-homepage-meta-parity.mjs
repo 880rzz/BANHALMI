@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 
 const expected = {
-  'index.html': ['BANHALMI | Visual positioning & photography | Vienna–Budapest','Visual positioning and photography for decision-makers and companies. Based in Vienna with a Budapest studio, we photograph portraits, brands and events.'],
-  'hu/index.html': ['BANHALMI | Vizuális pozicionálás és fotózás | Bécs–Budapest','Vizuális pozicionálás és fotózás döntéshozóknak és cégeknek. Üzleti portré, brand- és rendezvényfotózás bécsi központtal és budapesti stúdióval.'],
-  'de-at/index.html': ['BANHALMI | Visuelle Positionierung & Fotografie | Wien–Budapest','Visuelle Positionierung und Fotografie für Entscheider:innen und Unternehmen. Businessporträts, Brand- und Eventfotografie in Wien und Budapest.']
+  'index.html': ['BANHALMI | Visual positioning & photography | Vienna–Budapest','Portrait, brand and event photography for individuals, artists, athletes, businesses and organisations. Visual positioning in Vienna and Budapest.'],
+  'hu/index.html': ['BANHALMI | Vizuális pozicionálás és fotózás | Bécs–Budapest','Portré-, brand- és rendezvényfotózás magánszemélyeknek, művészeknek, sportolóknak, cégeknek és szervezeteknek. Vizuális pozicionálás Bécsben és Budapesten.'],
+  'de-at/index.html': ['BANHALMI | Visuelle Positionierung & Fotografie | Wien–Budapest','Porträt-, Brand- und Eventfotografie für Privatpersonen, Kunstschaffende, Sportler:innen, Unternehmen und Organisationen in Wien und Budapest.']
 };
 const failures=[];
 function decode(v=''){return v.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>')}

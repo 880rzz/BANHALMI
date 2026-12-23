@@ -85,9 +85,9 @@ function build(initialOpen){
   }[l];
   var about={en:'About & resources',hu:'Rólunk és tudnivalók',de:'Über uns & Wissenswertes'};
   var leadership={
-    en:[['/about/','Norbert Bánhalmi – founder','Photographer since 1999; visual strategy and professional photography.'],['/speier-viko/','Vikó Speier – studio lead','Budapest studio and creative production.']],
-    hu:[['/hu/eletmu/','Bánhalmi Norbert – alapító','Fotográfus 1999 óta; vizuális stratégia és professzionális fotográfia.'],['/hu/speier-viko/','Speier Vikó – stúdióvezető','Budapesti stúdió és kreatív produkciók.']],
-    de:[['/de-at/werk/','Norbert Bánhalmi – Gründer','Fotograf seit 1999; visuelle Strategie und professionelle Fotografie.'],['/de-at/speier-viko/','Vikó Speier – Studioleitung','Studio Budapest und kreative Produktionen.']]
+    en:[['/about/','Norbert Bánhalmi – founder','Photographer since 1999; visual strategy and professional photography.'],['/speier-viko/','Vikó Speier – Creative Production Lead','Photographer and AmCham Austria liaison.']],
+    hu:[['/hu/eletmu/','Bánhalmi Norbert – alapító','Fotográfus 1999 óta; vizuális stratégia és professzionális fotográfia.'],['/hu/speier-viko/','Speier Vikó – kreatív produkciós vezető','Fotográfus és AmCham Austria-kapcsolattartó.']],
+    de:[['/de-at/werk/','Norbert Bánhalmi – Gründer','Fotograf seit 1999; visuelle Strategie und professionelle Fotografie.'],['/de-at/speier-viko/','Vikó Speier – kreative Produktionsleitung','Fotografin und AmCham Austria-Ansprechpartnerin.']]
   }[l];
   var contactTitle={en:'Contact & leadership',hu:'Kapcsolat és vezetőség',de:'Kontakt & Leitung'}[l];
   var contactHint={en:'Contact form and direct leadership contacts.',hu:'Kapcsolatfelvételi űrlap és közvetlen vezetői elérhetőségek.',de:'Kontaktformular und direkter Kontakt zur Leitung.'}[l];

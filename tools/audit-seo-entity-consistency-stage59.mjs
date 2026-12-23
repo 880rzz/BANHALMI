@@ -45,14 +45,14 @@ for (const token of ['Actor headshot photography','Dance photography','Performin
 }
 
 const expectedPersonDescriptions={
-  en:'Strategic visual partnership for leaders and organisations. Executive portraiture, brand photography and C-level event imagery designed as one coherent system that builds visual trust.',
-  hu:'Stratégiai vizuális partnerség vezetőknek és szervezeteknek. Az executive portré, a brandfotózás és a C-level eseményfotózás egyetlen koherens rendszert alkot, amely vizuális bizalmat épít.',
-  de:'Strategische visuelle Partnerschaft für Führungskräfte und Organisationen. Executive-Porträts, Brandfotografie und C-Level-Eventbilder bilden ein kohärentes System, das visuelles Vertrauen aufbaut.'
+  en:"Norbert Bánhalmi has worked as a photographer since 1999. He leads BANHALMI Photography, making personal and executive portraits, headshots, brand and event photographs for individuals, artists, athletes, businesses and organisations in Vienna and Budapest.",
+  hu:"Bánhalmi Norbert 1999 óta fotográfus. A BANHALMI Photography szakmai irányítójaként személyes és executive portrékat, headshotokat, brand- és rendezvényfotókat készít magánszemélyeknek, művészeknek, sportolóknak, cégeknek és szervezeteknek Bécsben és Budapesten.",
+  de:"Norbert Bánhalmi arbeitet seit 1999 als Fotograf. Er leitet BANHALMI Photography und gestaltet persönliche und Executive-Porträts, Headshots, Brand- und Eventfotos für Privatpersonen, Kunstschaffende, Sportler:innen, Unternehmen und Organisationen in Wien und Budapest."
 };
 for (const rel of ['index.html','hu/index.html','de-at/index.html']) {
   const html=await readFile(rel,'utf8');
   const lang=rel.startsWith('hu/')?'hu':rel.startsWith('de-at/')?'de':'en';
-  assert.ok(html.includes(JSON.stringify(expectedPersonDescriptions[lang]).slice(1,-1)), rel+' canonical executive-first Person description');
+  assert.ok(html.includes(JSON.stringify(expectedPersonDescriptions[lang]).slice(1,-1)), rel+' canonical audience-inclusive Person description');
 }
 
-console.log('SEO/GEO/entity consistency stage59: current executive-first identity and Fine Art / Artists & Performers service family are aligned.');
+console.log('SEO/GEO/entity consistency stage59: current audience-inclusive identity and Fine Art / Artists & Performers service family are aligned.');

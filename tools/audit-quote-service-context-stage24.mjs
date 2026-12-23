@@ -104,9 +104,21 @@ for(const [relative,config] of Object.entries(pages)){
   }
   for(const match of html.matchAll(/href="([^"]+\?service=([^"&#]+))/g)) contextualOccurrences.push({file:relative,href:match[1],service:match[2]});
 }
-const expectedScopes=45+2*Object.values(pages).filter(p=>p.packageSelection==='brand60').length;
+const expectedScopes=45+2*Object.values(pages).filter(p=>p.packageSelection==='brand60').length+3;
 if(contextualOccurrences.length!==expectedScopes) errors.push('expected exactly '+expectedScopes+' scoped service-context links, found '+contextualOccurrences.length);
-for(const item of contextualOccurrences) if(!Object.prototype.hasOwnProperty.call(allowed,item.service)) errors.push(item.file+': unsupported public service context '+item.service);
+for(const item of contextualOccurrences) {
+  // The existing private-event module is a separate quote context, not a C-Level package.
+  if(item.service==='private-event'){
+    const config=pages[item.file];
+    if(config?.service!=='event'||item.href!==config.quote+'?service=private-event'||!fs.readFileSync(path.join(root,item.file),'utf8').includes('href="'+config.quote+'?service=private-event#quote-calculator"')) errors.push(item.file+': private-event handoff must be the exact same-language separate family-event path');
+  } else if(!Object.prototype.hasOwnProperty.call(allowed,item.service)) errors.push(item.file+': unsupported public service context '+item.service);
+}
+for (const [file,config] of Object.entries(pages).filter(([,p])=>p.service==='event')) {
+  if(contextualOccurrences.filter(x=>x.file===file&&x.service==='private-event').length!==1) errors.push(file+': one separate family-event handoff required');
+}
+const privateEngine=fs.readFileSync(path.join(root,'assets/js/private-event-quote.js'),'utf8');
+if(!privateEngine.includes("get('service')||'').toLowerCase()==='private-event'")) errors.push('separate private-event selection engine missing');
+
 const engine=fs.readFileSync(path.join(root,'assets/js/quote-calculator.js'),'utf8');
 for(const token of ['serviceContextToCategory','categoryToServiceContext','new URLSearchParams(window.location.search)','Object.prototype.hasOwnProperty.call(serviceContextToCategory','applyRequestedServiceContext(f)','syncServiceContextFromCategory(f,true)','input[name="service_context"]','updateServiceContextLanguageLinks','window.history.replaceState','brand_duration','ensureBrandDurationDefault','legacyArtDestination','private-photography.html']) if(!engine.includes(token)) errors.push('quote-calculator.js: missing '+token);
 for(const [service,category] of Object.entries(allowed)) if(!engine.includes((service.includes('-')?"'"+service+"'":service)+":'"+category+"'")) errors.push('quote-calculator.js: missing allowlist mapping '+service+' → '+category);
@@ -122,4 +134,4 @@ for(const relative of quotePages){
   if((html.match(/name="category"[^>]*value="individual"|value="individual"[^>]*name="category"/g)||[]).length<1) errors.push(relative+': individual fallback category missing');
 }
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
-console.log('Stage-twenty-four quote service-context audit passed: 51 scoped links map three public services safely across three localized quote builders.');
+console.log('Stage-twenty-four quote service-context audit passed: 54 scoped links map three public services and a separate private-event choice safely across three localized quote builders.');

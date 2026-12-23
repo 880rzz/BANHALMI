@@ -55,7 +55,7 @@ fail(roles.norbert?.role?.includes('Founder') && roles.norbert?.role?.includes('
 fail(roles.viko?.relationship === 'independent professional partner and collaborator', 'Viko independent-partner semantics drift');
 fail(roles.viko?.employmentRelationship === false, 'Viko must not become an employee by inference');
 fail(roles.viko?.coFounder === false && roles.viko?.coPrimaryBrandEntity === false, 'Viko must not become co-founder/co-primary brand entity');
-fail(roles.viko?.role?.includes('Budapest Studio') && roles.viko?.role?.includes('AmCham Austria'), 'Viko Budapest Studio/AmCham liaison semantics missing');
+fail(/creative production lead/i.test(roles.viko?.role||'') && /photographer/i.test(roles.viko?.role||'') && roles.viko?.role?.includes('AmCham Austria') && !/studio (?:lead|director)|director.*studio/i.test(roles.viko?.role||''), 'Viko photographer / creative production lead / AmCham liaison role missing or erroneous studio leadership');
 
 const studios = (core.locations || []).filter((location) => location.type === 'studio');
 const offices = (core.locations || []).filter((location) => location.type === 'office');

@@ -350,10 +350,17 @@ for(const [route,viko,norbert] of [
   await expect(team.locator('#contact-norbert-photo-credit a').first()).toHaveAttribute('href','https://commons.wikimedia.org/wiki/File:Norbert-Banhalmi-self-portrait.jpg');
   for(const image of await team.locator('img').all()){
     await image.scrollIntoViewIfNeeded();
-    const result=await image.evaluate(async el=>{await el.decode();const r=el.getBoundingClientRect();return {w:r.width,h:r.height,nw:el.naturalWidth,nh:el.naturalHeight,fit:getComputedStyle(el).objectFit,radius:getComputedStyle(el).borderRadius};});
+    const result=await image.evaluate(async el=>{await el.decode();const r=el.getBoundingClientRect(),parent=el.closest('.contact-team-person-layout').getBoundingClientRect(),bio=el.closest('.contact-team-person-layout').querySelector('.contact-team-person-bio').getBoundingClientRect();return {w:r.width,h:r.height,nw:el.naturalWidth,nh:el.naturalHeight,fit:getComputedStyle(el).objectFit,radius:getComputedStyle(el).borderRadius,centerOffset:Math.abs(r.left+r.width/2-parent.left-parent.width/2),gap:bio.top-r.bottom};});
     expect(result.nw).toBeGreaterThan(0);expect(result.nh).toBeGreaterThan(0);
-    expect(result.fit).toBe('cover');expect(result.radius).toBe('50%');expect(Math.abs(result.h-result.w)).toBeLessThan(1);expect(result.w).toBeGreaterThanOrEqual(width>=1440?150:112);
+    expect(result.fit).toBe('cover');expect(result.radius).toBe('50%');expect(Math.abs(result.h-result.w)).toBeLessThan(1);expect(result.w).toBeGreaterThanOrEqual(171);expect(result.centerOffset).toBeLessThan(1);expect(result.gap).toBeGreaterThanOrEqual(17);
   }
+  const wko=page.locator('.site-footer .footer-wko-profile img');
+  await wko.scrollIntoViewIfNeeded();
+  await expect(wko).toHaveAttribute('src','/assets/img/partners/wko-wien.png');
+  const wkoStyle=await wko.evaluate(async img=>{await img.decode();return {w:img.naturalWidth,h:img.naturalHeight,filter:getComputedStyle(img).filter,bg:getComputedStyle(img).backgroundColor,parentBg:getComputedStyle(img.parentElement).backgroundColor};});
+  expect(wkoStyle.w).toBe(236);expect(wkoStyle.h).toBe(76);
+  expect(wkoStyle.filter).toBe('brightness(0) invert(1)');
+  expect(wkoStyle.bg).toBe('rgba(0, 0, 0, 0)');expect(wkoStyle.parentBg).toBe('rgba(0, 0, 0, 0)');
   await expect(locations).toHaveJSProperty('open',true);
   await expect(locations.locator('.map-card-link')).toHaveCount(3);
   await page.evaluate(()=>document.fonts.ready);

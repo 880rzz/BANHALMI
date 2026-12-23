@@ -33,7 +33,7 @@ for(const item of pages){
  for(const token of required) if(!section.includes(token)) errors.push(`${relative}: missing ${token}`);
  const lower=section.toLowerCase();
  if(!/(creative lead|kreatív vezető|kreative.*leitung)/.test(lower)) errors.push(`${relative}: Norbert creative lead role unclear`);
- if(!/(budapest studio|budapesti stúdió|budapester studio)/.test(lower)) errors.push(`${relative}: Viko Budapest studio role unclear`);
+ if(!/(budapest studio|budapesti stúdió|budapester studio)/.test(lower)) errors.push(`${relative}: Viko creative production and AmCham Austria role unclear`);
  if(!compact && !/(same professional system|ugyanannak a szakmai rendszernek|desselben professionellen systems)/.test(lower)) errors.push(`${relative}: two-base one-company model unclear`);
  if(compact && section.includes(studios)) errors.push(`${relative}: redundant two-base project-system card remains on compact contact page`);
 }
