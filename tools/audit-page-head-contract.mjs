@@ -15,6 +15,13 @@ function inspect(rel,file){if(/(^|\/)404\.html$/i.test(rel))return;const h=fs.re
  if (['requestaquote/index.html','hu/ajanlatkeres/index.html','de-at/anfrage/index.html'].includes(rel)) {
    const head=h.split('</head>',1)[0], css=head.search(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']\/assets\/css\/site\.css\?v=/i), graph=head.search(/<script\b[^>]*type=["']application\/ld\+json["']/i);
    if(css<0||css>1024||graph<0||css>graph) failures.push(`${rel}: canonical stylesheet must be discoverable before the structured graph`);
+   // All existing classic deferred quote scripts are discoverable early, in
+   // the same execution order. No async conversion or runtime delay.
+   const deferred=[...h.matchAll(/<script\b(?=[^>]*\bdefer(?:=""|(?=\s|>)))(?=[^>]*\bsrc="\/assets\/js\/)[^>]*><\/script>/g)];
+   const order=['analytics','quote-path-picker','site-config','form-turnstile','pricing-data','main','quote-calculator','private-event-quote'];
+   const names=deferred.map(m=>m[0].match(/\/assets\/js\/([^.?]+)\.js/)?.[1]);
+   if(JSON.stringify(names)!==JSON.stringify(order)||deferred.some(m=>m.index<=css||m.index>=graph)) failures.push(`${rel}: all eight deferred quote scripts must keep their dependency order and be discovered before JSON-LD`);
+
  }
  const title=(h.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'').replace(/<[^>]+>/g,' ').trim();if(!title)failures.push(`${rel}: title missing`);
  if(!meta(h,'description'))failures.push(`${rel}: meta description missing`);
