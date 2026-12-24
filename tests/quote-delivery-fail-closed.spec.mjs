@@ -759,3 +759,35 @@ for (const locale of routes) {
     expect(posts).toBe(0);
   });
 }
+
+for (const locale of routes) {
+  test(locale.lang + ': bundled contact disclosure preserves the static fallback and keyboard focus', async ({page}) => {
+    const requests = [];
+    page.on('request', request => requests.push(new URL(request.url()).pathname));
+    let posts = 0;
+    await mockFormPost(page, route => { posts++; return route.abort(); });
+    await page.goto(locale.path);
+    await page.waitForLoadState('load');
+    expect(requests.filter(path => path === '/assets/js/quote-path-picker.js')).toHaveLength(1);
+    expect(requests.filter(path => path === '/assets/js/contact-disclosure.js')).toHaveLength(0);
+    const note = page.locator('[data-form-note]');
+    await expect(note).toBeHidden();
+    const calculator = page.locator('#quote-calculator');
+    if (!await calculator.evaluate(node => node.open)) await calculator.locator(':scope > summary').click();
+    // Reveal the original hidden fallback only in this test fixture; no real form
+    // submit, navigation, or receipt simulation is involved.
+    await note.evaluate(node => { node.hidden = false; });
+    const button = note.locator('button[data-contact-reveal="email"]');
+    const template = note.locator('template[data-contact-target]');
+    const href = await template.evaluate(node => node.content.firstElementChild.getAttribute('href'));
+    expect(href).toMatch(/^mailto:/);
+    await button.focus();
+    await button.press('Enter');
+    await expect(button).toHaveCount(0);
+    await expect(template).toHaveCount(0);
+    const link = note.locator('a[href^="mailto:"]');
+    await expect(link).toHaveAttribute('href', href);
+    await expect(link).toBeFocused();
+    expect(posts).toBe(0);
+  });
+}
