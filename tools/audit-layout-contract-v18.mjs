@@ -34,9 +34,10 @@ must(heroV28.includes('--homepage-hero-media-height:561px'),'short-height deskto
 must(heroV28.includes('>.hero-copy-only'),'homepage hero copy panel contract missing');
 const heroAuthority=authority.visualGeometry?.homepageHeroMedia||{};
 must(heroAuthority.reductionFraction===0.15,'design authority must record the 15% homepage hero media reduction');
-must(heroAuthority.tabletMinPx===621&&heroAuthority.tabletMaxPx===1179,'design authority tablet hero range mismatch');
+must(heroAuthority.tabletMinPx===769&&heroAuthority.tabletMaxPx===1179,'design authority tablet hero range mismatch');
 must(heroAuthority.desktopMinPx===1180,'design authority desktop hero breakpoint mismatch');
 must(heroAuthority.tabletHeightVw===39.5604,'design authority tablet hero height mismatch');
+must(heroAuthority.mobileRightFocalMaxPx===768 && heroAuthority.mobileRightFocalHeight==='clamp(260px,82vw,620px)' && heroAuthority.mobileRightFocalObjectPosition==='right center' && fluid.includes('HOMEPAGE-RIGHT-PORTRAIT-20261224') && fluid.includes('--bn-mobile-signature-height:clamp(260px,82vw,620px)') && fluid.includes('object-position:right center'),'approved mobile right-focal signature portrait contract missing');
 must(heroAuthority.desktopHeight==='clamp(600px,42.8vw,720px)','design authority desktop hero height mismatch');
 must(fluid.includes('FINAL-LAYOUT-RUNTIME-CLOSURE-20260921'),'final hero/footer runtime closure marker missing');
 must(fluid.includes('HOMEPAGE-MOBILE-HERO-EDGE-V43-20260925'),'mobile curved homepage hero edge contract missing');

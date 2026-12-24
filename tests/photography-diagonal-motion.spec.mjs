@@ -90,8 +90,8 @@ test('sparse upper strokes fade on the photographed home and portrait surfaces',
   await page.setViewportSize({width:1180,height:820});
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/',{waitUntil:'domcontentloaded'});
-  await expect(page.locator('.hero-copy-only')).toHaveCSS('background-image',/blue-fold\.svg\?v=quiet-v7-petrol-circular/);
-  await expect(page.locator('#services')).toHaveCSS('background-image',/paper-fold\.svg\?v=quiet-v7-petrol-circular/);
+  await expect(page.locator('.hero-copy-only')).toHaveCSS('background-image',/blue-fold\.svg\?v=quiet-v8-large-arcs/);
+  await expect(page.locator('#services')).toHaveCSS('background-image',/paper-fold\.svg\?v=quiet-v8-large-arcs/);
   await page.goto('/portrait/',{waitUntil:'domcontentloaded'});
   for(const scope of ['[data-service-first-fold]']){
     const el=page.locator(scope);
@@ -100,14 +100,14 @@ test('sparse upper strokes fade on the photographed home and portrait surfaces',
       const s=getComputedStyle(e,'::before');
       return {image:s.backgroundImage,mask:s.maskImage,repeat:s.backgroundRepeat};
     });
-    expect(ink.image).toMatch(/blue-index\.svg\?v=quiet-v7-petrol-circular/);
+    expect(ink.image).toMatch(/blue-index\.svg\?v=quiet-v8-large-arcs/);
     expect(ink.image).not.toContain('repeating-linear-gradient');
     expect(ink.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
     expect(ink.repeat).toBe('no-repeat');
   }
   const approach=page.locator('[data-service-approach][data-surface="soft"]');
-  await expect(approach).toHaveCSS('background-color','rgb(241, 243, 245)');
-  await expect(approach).toHaveCSS('background-image',/^linear-gradient\(.*90%\), linear-gradient\(135deg,/);
+  await expect(approach).toHaveCSS('background-color','rgb(238, 236, 231)');
+  await expect(approach).toHaveCSS('background-image',/^url\(.*paper-mount\.svg.*linear-gradient\(.*90%\), linear-gradient\(135deg,/);
   await expect(page.locator('[data-service-decisions]')).toHaveCSS('background-color','rgb(255, 255, 255)');
   for(const name of ['blue-index','blue-fold','paper-fold','navy-rail-fade','paper-rail-fade']){
     const asset=await page.evaluate(async(name)=>{
@@ -136,7 +136,7 @@ for(const route of ['/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/']){
         hero:getComputedStyle(el).backgroundImage, heading:[bounds.x,bounds.width,bounds.height] };
     });
     const first=await capture();
-    expect(first.ink.match(/linear-gradient/g)).toHaveLength(3);
+    expect(first.ink.match(/radial-gradient/g)).toHaveLength(3);
     expect(first.ink).not.toContain('url(');
     expect(first.hero).not.toContain('url(');
     expect(first.mask).toMatch(/rgba\(0, 0, 0, 0\) 82%/);

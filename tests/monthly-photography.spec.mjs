@@ -133,7 +133,7 @@ for (const [plan,quote] of routes) for (const width of [820,1024]) {
       }
       expect(layers.base).toMatch(/linear-gradient/);
     }
-    const asset = await page.request.get('/assets/img/brand/diagonal/blue-index.svg?v=quiet-v7-petrol-circular');
+    const asset = await page.request.get('/assets/img/brand/diagonal/blue-index.svg?v=quiet-v8-large-arcs');
     expect(asset.ok()).toBe(true);
     await page.emulateMedia({forcedColors:'active'});
     await expect(page.locator('.ro-card.ro-notes')).toHaveCSS('background-image','none');
@@ -295,13 +295,13 @@ for (const [plan, quote] of routes) for (const width of [320, 390, 820, 1440]) {
         art:ink?getComputedStyle(ink).backgroundImage:style.backgroundImage,
         mask:clip?getComputedStyle(clip).maskImage:null,pointer:clip?getComputedStyle(clip).pointerEvents:null};
     });
-    expect(footerPaint.art).toContain('/assets/img/brand/diagonal/blue-register.svg?v=quiet-v7-petrol-circular');
+    expect(footerPaint.art).toContain('/assets/img/brand/diagonal/blue-register.svg?v=quiet-v8-large-arcs');
     if(footerPaint.mask){
       expect(footerPaint.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
       expect(footerPaint.pointer).toBe('none');
       expect(footerPaint.image).toMatch(/^none, radial-gradient/);
     }else expect(footerPaint.image).toMatch(/^url\(/);
-    expect(footerPaint.image).toMatch(/radial-gradient\(.*rgba\(0, 0, 0, 0\) 100%\), linear-gradient\((?:180deg, )?rgb\(27, 59, 55\), rgb\(38, 75, 71\) 100%\)$/);
+    expect(footerPaint.image).toMatch(/radial-gradient\(.*rgba\(0, 0, 0, 0\) 100%\), linear-gradient\((?:180deg, )?rgb\(39, 42, 40\), rgb\(21, 23, 22\) 100%\)$/);
     expect(footerPaint.size).toMatch(/92%, 100% 100%$/);
     expect(footerPaint.repeat).toBe('no-repeat, no-repeat, no-repeat');
     // These are now light outlined controls, not the older decorative navy

@@ -43,3 +43,14 @@ for(const l of locales)for(const w of [320,390,768,960,1440,1920]){
   if(w===390){await link.click();await expect(page.locator('[data-smart-quote]')).toHaveAttribute('data-service-context','private-event');await expect(page.locator('input[data-private-event="true"]')).toBeChecked();}
  });
 }
+
+// Owner-approved original signature hero: mobile right portrait, wider complete composition.
+for(const route of ['/','/hu/','/de-at/']) for(const width of [320,390,430,620,621,720,768,1024,1440]) {
+ test(`signature photo right focus only on narrow views: ${route} ${width}`,async({page})=>{
+  await page.setViewportSize({width,height:900});await page.goto(route,{waitUntil:'domcontentloaded'});
+  const state=await page.locator('.hero-visual-only').evaluate(async el=>{const im=el.querySelector('picture>img'),logo=el.querySelector('.hero-center-logo'),sig=el.querySelector('.hero-signature-line'),copy=el.nextElementSibling;await im.decode();const r=el.getBoundingClientRect(),f=im.getBoundingClientRect();return {src:im.currentSrc,fit:getComputedStyle(im).objectFit,position:getComputedStyle(im).objectPosition,width:r.width,height:r.height,iw:f.width,ih:f.height,logo:logo.getBoundingClientRect().left,sig:sig.getBoundingClientRect().left,gap:copy.getBoundingClientRect().top-r.bottom,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};});
+  expect(state.src).toMatch(/hero-signature-/);expect(state.overflow).toBeLessThanOrEqual(1);expect(Math.abs(state.gap)).toBeLessThanOrEqual(2);
+  if(width<=768){expect(state.fit).toBe('cover');expect(state.position).toBe('100% 50%');expect(Math.abs(state.height-Math.min(620,Math.max(260,width*.82)))).toBeLessThan(2);expect(Math.abs(state.ih-state.height)).toBeLessThan(2);expect(state.logo).toBeGreaterThanOrEqual(0);expect(state.sig).toBeGreaterThanOrEqual(0);}
+  else{expect(state.position).not.toBe('100% 50%');}
+ });
+}

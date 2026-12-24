@@ -25,7 +25,7 @@ async function checkAction(page,loc,expected,pattern=false){
   await expect(loc).toBeVisible();
   const initial=await read(loc);
   expect(initial).toMatchObject({color:expected.color,background:expected.background,edge:expected.color,thickness:'1px',kind:'solid'});
-  if(pattern)expect(initial.image).toMatch(/linear-gradient.*linear-gradient/);
+  if(pattern)expect(initial.image).toMatch(/radial-gradient.*radial-gradient/);
   else expect(initial.image).toBe('none');
   expect(initial.height).toBeGreaterThanOrEqual(44);
   expect(contrast(initial.color,initial.background)).toBeGreaterThanOrEqual(4.5);
@@ -174,11 +174,11 @@ for(const [kind,...routes] of serviceMediaRoutes)for(const route of routes)for(c
     });
     expect(layer).toMatchObject({base:'rgb(24, 57, 53)',size:'100% 100%',inset:'0px',position:'absolute',pointerEvents:'none'});
     expect(layer.priorOverlay).toMatch(/linear-gradient\(rgb/);
-    expect(layer.ink).toContain('blue-index.svg?v=quiet-v7-petrol-circular');
+    expect(layer.ink).toContain('blue-index.svg?v=quiet-v8-large-arcs');
     expect(layer.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
     const approach=page.locator('[data-service-approach][data-surface="soft"]');
-    await expect(approach).toHaveCSS('background-color','rgb(241, 243, 245)');
-    await expect(approach).toHaveCSS('background-image',/^linear-gradient\(.*90%\), linear-gradient\(135deg,/);
+    await expect(approach).toHaveCSS('background-color','rgb(238, 236, 231)');
+    await expect(approach).toHaveCSS('background-image',/^url\(.*paper-mount\.svg.*linear-gradient\(.*90%\), linear-gradient\(135deg,/);
     await expect(approach.locator('h2')).toHaveCSS('color','rgb(29, 63, 59)');
     if(kind==='event')await expect(page.locator('#event-showreel-dialog, iframe[src*="youtube"]')).toHaveCount(0);
   });

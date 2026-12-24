@@ -38,7 +38,7 @@ async function menuPaint(page,menu){
 }
 
 for(const locale of editions)for(const viewport of sizes){
-  test(`two quiet menu motifs fade into the original base: ${locale} ${viewport.width}×${viewport.height}`,async({page})=>{
+  test(`faint large menu arcs fade into the approved petrol base: ${locale} ${viewport.width}×${viewport.height}`,async({page})=>{
     await page.setViewportSize(viewport);
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.goto(locale,{waitUntil:'domcontentloaded'});
@@ -51,10 +51,10 @@ for(const locale of editions)for(const viewport of sizes){
       return {base:getComputedStyle(element).backgroundImage,pointer:paint.pointerEvents,pin:paint.position,
         shape:paint.backgroundImage,scrollWidth:element.scrollWidth,clientWidth:element.clientWidth};
     });
-    expect(style.base).toBe('linear-gradient(165deg, rgb(41, 82, 77) 0%, rgb(32, 69, 64) 58%, rgb(26, 61, 57) 100%)');
+    expect(style.base).toBe('linear-gradient(165deg, rgb(36, 73, 68) 0%, rgb(32, 69, 64) 58%, rgb(28, 59, 56) 100%)');
     expect(style.pointer).toBe('none');
     expect(style.pin).toBe('fixed');
-    expect((style.shape.match(/linear-gradient\(135deg/g)||[])).toHaveLength(2);
+    expect(style.shape).toMatch(/blue-register\.svg\?v=quiet-v8-large-arcs/);expect(style.shape).not.toContain('repeating-linear-gradient');
     expect(style.scrollWidth).toBe(style.clientWidth);
 
     const image=await menuPaint(page,menu);

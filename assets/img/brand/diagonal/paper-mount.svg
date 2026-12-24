@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" preserveAspectRatio="xMaxYMin meet">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMin meet">
   <defs>
     <linearGradient id="tail" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="12%" stop-color="#fff"/>
+      <stop offset="0%" stop-color="#fff"/>
+      <stop offset="38%" stop-color="#fff"/>
       <stop offset="88%" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
-    <mask id="fade" mask-type="alpha">
-      <rect width="100%" height="100%" fill="url(#tail)"/>
-    </mask>
+    <mask id="fade" mask-type="alpha"><rect width="100%" height="100%" fill="url(#tail)"/></mask>
   </defs>
-  <g mask="url(#fade)" fill="none" stroke-width="1.25" stroke-linecap="round">
-    <path d="M536 97 A156 96 -20 1 0 830 -8 A156 96 -20 1 0 536 97 Z" fill="#224b46" fill-opacity=".048" stroke="#224b46" stroke-opacity=".135" vector-effect="non-scaling-stroke"/>
-    <path d="M612 89 A123 70 -20 0 0 820 144" stroke="#224b46" stroke-opacity=".12" vector-effect="non-scaling-stroke"/>
-    <path d="M560 0 A153 108 19 0 0 827 184" stroke="#b89353" stroke-opacity=".21" vector-effect="non-scaling-stroke"/>
+  <g mask="url(#fade)" fill="none" stroke-width="1" stroke-linecap="round">
+    <path d="M -1400 630 A 1020 1020 0 1 0 640 630 A 1020 1020 0 1 0 -1400 630" stroke="#254b44" stroke-opacity="0.065" vector-effect="non-scaling-stroke"/>
+    <path d="M -110 1250 A 1170 1170 0 1 0 2230 1250 A 1170 1170 0 1 0 -110 1250" stroke="#b79559" stroke-opacity="0.085" vector-effect="non-scaling-stroke"/>
+    <path d="M -1440 630 A 1060 1060 0 1 0 680 630 A 1060 1060 0 1 0 -1440 630" stroke="#254b44" stroke-opacity="0.045" vector-effect="non-scaling-stroke"/>
   </g>
 </svg>

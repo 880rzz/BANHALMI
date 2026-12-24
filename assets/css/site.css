@@ -8,7 +8,7 @@
   --title-accent:#1a3d39; /* WCAG AA on #fff and #f5f5f7; reserved for sparse display emphasis */
   --graphite:#202530;
   --ink:#202530;         /* graphite editorial body text */
-  --muted:#6e6e73;       /* secondary text */
+  --muted:#626267;       /* secondary text */
   --line:rgba(0,0,0,.11); /* hairline */
   --gold:#B79C44;        /* BANHALMI brand gold: decorative accents and filled UI */
   --gold-deep:#8A681F;   /* WCAG AA text gold on white */
@@ -3206,7 +3206,7 @@ html body #bn-mega-menu{
   overflow-y:auto;
   overscroll-behavior:contain;
   scroll-padding-block:12px;
-  background:linear-gradient(165deg,#29524d 0%,#204540 58%,#1a3d39 100%);
+  background:linear-gradient(165deg,#244944 0%,#204540 58%,#1c3b38 100%);
   color:var(--bn-nav-ink);
 }
 
@@ -3217,9 +3217,8 @@ html body #bn-mega-menu{
     inset:var(--header-h,72px) 0 0 0;
     z-index:-1;
     pointer-events:none;
-    background:
-      linear-gradient(135deg,transparent 57.8%,rgba(223,190,130,.033) 58.2%,transparent 58.55%),
-      linear-gradient(135deg,transparent 70.5%,rgba(250,248,244,.029) 70.95%,rgba(250,248,244,.020) 71.8%,transparent 72.25%);
+    background:var(--bn-diagonal-blue-register) center top / cover no-repeat;
+    opacity:.40;
     --bn-menu-accent-fade:linear-gradient(to bottom,#000 0%,#000 26%,rgba(0,0,0,.8) 44%,rgba(0,0,0,.35) 62%,rgba(0,0,0,.07) 78%,transparent 88%,transparent 100%);
     -webkit-mask-image:var(--bn-menu-accent-fade);
     mask-image:var(--bn-menu-accent-fade);
@@ -4955,40 +4954,39 @@ html body main .smart-quote-layout [data-smart-quote] > .quote-step{padding-inli
   }
 }
 
-/* MOBILE-ROOT-CAUSE-CLOSURE-20260921 */
-/* The source hero artwork contains a soft-grey tail below the gold sweep.
-   On mobile the full intrinsic image exposed that tail. Crop the media by the
-   same 15% visual reduction used by the responsive contract and keep the copy
-   on a white surface. The menu leaves a bottom safety zone for mobile browser
-   chrome and remains scrollable. */
-@media (max-width:620px){
-  html body main[data-homepage-redesign="stage76"]>.hero-visual-only{
-    height:39.5604vw;
-    min-height:39.5604vw;
-    max-height:39.5604vw;
+/* MOBILE-ROOT-CAUSE-CLOSURE-20260921 / HOMEPAGE-RIGHT-PORTRAIT-20261224
+   Original signature photograph, right-focused crop on narrow displays.
+   Desktop keeps the complete original composition and 15% height contract. */
+@media (max-width:768px){
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only{
+    --bn-mobile-signature-height:clamp(260px,82vw,620px);
+    height:var(--bn-mobile-signature-height);
+    min-height:var(--bn-mobile-signature-height);
+    max-height:var(--bn-mobile-signature-height);
     padding:0;
     margin:0;
     background:#fff;
     overflow:hidden;
   }
-  html body main[data-homepage-redesign="stage76"]>.hero-visual-only>.wrap,
-  html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-figure,
-  html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-figure>picture,
-  html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-figure>picture>img{
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only>.wrap,
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure,
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure>picture,
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure>picture>img{
     width:100%;
     height:100%;
+    block-size:100%;
     min-height:0;
     max-height:none;
     margin:0;
     padding:0;
   }
-  html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-figure{
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure{
     overflow:hidden;
     background:#fff;
   }
-  html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-figure>picture>img{
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure>picture>img{
     object-fit:cover;
-    object-position:center top;
+    object-position:right center;
   }
   html body main[data-homepage-redesign="stage76"]>.hero-copy-only{
     margin-top:0;
@@ -6557,13 +6555,16 @@ html body main .contact-profile-contact strong{
 }
 /* /CONTACT_PROFILE_CONTACT_ROW_20261030 */
 
-/* MOBILE_HOME_HERO_MONOGRAM_POSITION_20261030: known-good mobile position restored. */
-@media (max-width:720px){
-  html body main[data-homepage-redesign="stage76"]>.hero-visual-only .hero-figure .hero-center-logo{
-    top:calc(50% - 20px);
-    width:clamp(46.4px,6.4vw,94.4px);
-    max-width:80%;
-    height:auto;
+/* MOBILE_HOME_HERO_MONOGRAM_POSITION_20261030: owner-approved right portrait emphasis. */
+@media (max-width:768px){
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure>picture>img{
+    object-fit:cover;object-position:right center;
+  }
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure .hero-center-logo{
+    left:27%;top:41%;width:clamp(58px,13vw,96px);max-width:42%;height:auto;
+  }
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure .hero-signature-line{
+    left:27%;top:58%;width:min(42%,240px);max-width:42%;font-size:clamp(11px,3vw,16px);text-align:center;line-height:1.28;text-shadow:none;
   }
 }
 /* /MOBILE_HOME_HERO_MONOGRAM_POSITION_20261030 */
@@ -7122,15 +7123,16 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
 @media(max-width:40rem){.plan-paths{grid-template-columns:1fr}}
 
 :root{
-  --bn-paper-warm:#f5f5f5;
-  --bn-paper-cool:#f3f3f3;
-  --bn-paper-white:#f7f8fa;
+  --bn-paper-warm:#faf8f3;
+  --bn-paper-cool:#eeece7;
+  --bn-paper-white:#faf8f3;
   --bn-paper-edge:#dfe4eb;
   /* The first layer controls the lower fade; the second is a low contrast
      45-degree tonal fold. Background only: no foreground layer or request. */
-  --bn-chapter-white:linear-gradient(180deg,transparent 12%,#fff 84%),linear-gradient(135deg,#fff 20%,#f4efe3 39%,#e8edf3 57%,#fff 80%);
-  --bn-chapter-soft:linear-gradient(180deg,transparent 32%,#fafbfc 90%),linear-gradient(135deg,#f1f3f5 16%,#eee9df 34%,#dce4ec 54%,#f3f5f7 79%);
-  --bn-chapter-navy:linear-gradient(180deg,transparent 25%,#183935 90%),linear-gradient(135deg,#224844 16%,#3b4e4c 39%,#345c57 56%,#1c3f3b 82%);
+  --bn-chapter-white:linear-gradient(180deg,transparent 12%,#fff 84%),linear-gradient(135deg,#fff,#faf8f3);
+  --bn-chapter-soft:linear-gradient(180deg,transparent 32%,#faf8f3 90%),linear-gradient(135deg,#eeece7,#faf8f3);
+  --bn-chapter-navy:linear-gradient(180deg,transparent 25%,#1c3b38 90%),linear-gradient(135deg,#244944,#1c3b38);
+  --bn-chapter-graphite:linear-gradient(135deg,#272a28,#151716);
   /* Two off-axis lenses for cool paper and silver, with no ornament at
      the lower seam. Detune the folds rather than repeating a stripe. */
   --bn-paper-lens:radial-gradient(ellipse 72% 66% at 94% 0%,rgb(32 69 64 / .11),rgb(184 147 83 / .11) 38%,transparent 100%);
@@ -7140,29 +7142,29 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
   --bn-panel-small-lens:radial-gradient(ellipse 68% 66% at 100% 0%,rgb(248 248 246 / .12),rgb(223 190 130 / .075) 48%,transparent 100%);
   --bn-navy-lens:radial-gradient(ellipse 74% 68% at 94% 0%,rgb(248 248 246 / .16),rgb(223 190 130 / .10) 43%,transparent 100%);
   --bn-navy-lens-warm:radial-gradient(ellipse 66% 64% at 83% 0%,rgb(223 190 130 / .16),rgb(248 248 246 / .09) 53%,transparent 100%);
-  --bn-chapter-reference-navy:linear-gradient(180deg,transparent 25%,#224743 90%),linear-gradient(135deg,#224743 21%,#3a4d4b 38%,#325a55 56%,#224743 82%);
+  --bn-chapter-reference-navy:linear-gradient(180deg,transparent 25%,#1c3b38 90%),linear-gradient(135deg,#244944,#1c3b38);
   --bn-panel-gap:clamp(20px,2.7vw,38px);
   --bn-panel-inset:clamp(20px,2.85vw,40px);
-  --bn-diagonal-blue-fold:url("/assets/img/brand/diagonal/blue-fold.svg?v=quiet-v7-petrol-circular");
-  --bn-diagonal-blue-register:url("/assets/img/brand/diagonal/blue-register.svg?v=quiet-v7-petrol-circular");
-  --bn-diagonal-blue-index:url("/assets/img/brand/diagonal/blue-index.svg?v=quiet-v7-petrol-circular");
-  --bn-diagonal-paper-fold:url("/assets/img/brand/diagonal/paper-fold.svg?v=quiet-v7-petrol-circular");
-  --bn-diagonal-paper-counter:url("/assets/img/brand/diagonal/paper-counter.svg?v=quiet-v7-petrol-circular");
-  --bn-diagonal-paper-mount:url("/assets/img/brand/diagonal/paper-mount.svg?v=quiet-v7-petrol-circular");
-  --bn-diagonal-paper:linear-gradient(180deg,#f6f7f9,#fcfcfc 96%);
-  --bn-diagonal-field-size:min(68%,560px) auto;
+  --bn-diagonal-blue-fold:url("/assets/img/brand/diagonal/blue-fold.svg?v=quiet-v8-large-arcs");
+  --bn-diagonal-blue-register:url("/assets/img/brand/diagonal/blue-register.svg?v=quiet-v8-large-arcs");
+  --bn-diagonal-blue-index:url("/assets/img/brand/diagonal/blue-index.svg?v=quiet-v8-large-arcs");
+  --bn-diagonal-paper-fold:url("/assets/img/brand/diagonal/paper-fold.svg?v=quiet-v8-large-arcs");
+  --bn-diagonal-paper-counter:url("/assets/img/brand/diagonal/paper-counter.svg?v=quiet-v8-large-arcs");
+  --bn-diagonal-paper-mount:url("/assets/img/brand/diagonal/paper-mount.svg?v=quiet-v8-large-arcs");
+  --bn-diagonal-paper:linear-gradient(180deg,#eeece7,#faf8f3 96%);
+  --bn-diagonal-field-size:100% auto;
   --bn-reading-edge:clamp(12px,1.8vw,22px);
   --bn-reading-card-edge:8px;
-  --bn-diagonal-placement:right top;
-  --bn-ink-cadence:url("/assets/img/brand/navy-ink/cadence.svg?v=quiet-v7-petrol-circular");
-  --bn-ink-parallax:url("/assets/img/brand/navy-ink/parallax.svg?v=quiet-v7-petrol-circular");
-  --bn-ink-frame:url("/assets/img/brand/navy-ink/frame.svg?v=quiet-v7-petrol-circular");
-  --bn-ink-arc:url("/assets/img/brand/navy-ink/arc.svg?v=quiet-v7-petrol-circular");
-  --bn-ink-fold:url("/assets/img/brand/navy-ink/fold.svg?v=quiet-v7-petrol-circular");
-  --bn-ink-ledger:url("/assets/img/brand/navy-ink/ledger.svg?v=quiet-v7-petrol-circular");
-  --bn-ink-confluence:url("/assets/img/brand/navy-ink/confluence.svg?v=quiet-v7-petrol-circular");
-  --bn-ink-calibration:url("/assets/img/brand/navy-ink/calibration.svg?v=quiet-v7-petrol-circular");
-  --bn-card-etch:url("/assets/img/brand/editorial-card-contour.svg?v=quiet-paper-v1");
+  --bn-diagonal-placement:center top;
+  --bn-ink-cadence:url("/assets/img/brand/navy-ink/cadence.svg?v=quiet-v8-large-arcs");
+  --bn-ink-parallax:url("/assets/img/brand/navy-ink/parallax.svg?v=quiet-v8-large-arcs");
+  --bn-ink-frame:url("/assets/img/brand/navy-ink/frame.svg?v=quiet-v8-large-arcs");
+  --bn-ink-arc:url("/assets/img/brand/navy-ink/arc.svg?v=quiet-v8-large-arcs");
+  --bn-ink-fold:url("/assets/img/brand/navy-ink/fold.svg?v=quiet-v8-large-arcs");
+  --bn-ink-ledger:url("/assets/img/brand/navy-ink/ledger.svg?v=quiet-v8-large-arcs");
+  --bn-ink-confluence:url("/assets/img/brand/navy-ink/confluence.svg?v=quiet-v8-large-arcs");
+  --bn-ink-calibration:url("/assets/img/brand/navy-ink/calibration.svg?v=quiet-v8-large-arcs");
+  --bn-card-etch:url("/assets/img/brand/editorial-card-contour.svg?v=quiet-paper-v2-arcs");
   --bn-card-border:#d8dfe8;
   --bn-card-border-cool:#d2dbe8;
   --bn-card-glow:linear-gradient(180deg,transparent 11%,#f7f8fa 89%),linear-gradient(135deg,#fcfcfc 10%,#f1ede4 35%,#e7edf3 55%,#f8f9fa 80%);
@@ -7174,12 +7176,19 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
 
 html body main > section[data-surface="soft"]:not(.hero,.contact-form-section),
 html body main :is(.service-reading-fold__body,.event-reading-fold__body) > section[data-surface="soft"]:not(.hero){
-  background-color:#f1f3f5;
-  background-image:var(--bn-chapter-soft);
+  background-color:#eeece7;
+  background-image:var(--bn-section-diagonal,var(--bn-diagonal-paper-mount)),var(--bn-chapter-soft);
+  background-repeat:no-repeat;
+  background-position:center top,center,center;
+  background-size:100% auto,100% 100%,100% 100%;
 }
 html body main > section[data-surface="white"]:not(.hero,.contact-form-section,[data-quote-next-steps]),
 html body main > section.section-band:not([data-surface]):not(.hero,.cta-band,.trust-proof){
-  background-image:var(--bn-chapter-white);
+  background-color:#fff;
+  background-image:var(--bn-section-diagonal,var(--bn-diagonal-paper-fold)),var(--bn-chapter-white);
+  background-repeat:no-repeat;
+  background-position:center top,center,center;
+  background-size:100% auto,100% 100%,100% 100%;
 }
 html body main > section.section-band[data-surface="white"]:not(.hero),
 html body main > section.section-band:not([data-surface]):not(.hero,.cta-band,.trust-proof){
@@ -7191,6 +7200,13 @@ html body main > section.section-band:not([data-surface]):not(.hero,.cta-band,.t
     --bn-chapter-soft:none;
     --bn-chapter-navy:none;
     --bn-chapter-reference-navy:none;
+    --bn-chapter-graphite:none;
+    --bn-diagonal-blue-fold:none;
+    --bn-diagonal-blue-register:none;
+    --bn-diagonal-blue-index:none;
+    --bn-diagonal-paper-fold:none;
+    --bn-diagonal-paper-counter:none;
+    --bn-diagonal-paper-mount:none;
     --bn-paper-counterlight:none;
     --bn-paper-arc:none;
     --bn-paper-quiet:none;
@@ -7232,17 +7248,26 @@ html body main > section.quote-pricing-overview[data-surface="soft"]{
   html body main:not(:has(> .quote-hero:not(.ro-intro))) > :where(
     section.customer-intent-faq,section.artistic-parent-faq,section.trustindex-evidence,
     section.legal-navigation,section.art-archive-bridge,section.team-role-bridge){
-    background-image:var(--bn-paper-counterlight),var(--bn-chapter-white);
+    background-image:var(--bn-diagonal-paper-counter),var(--bn-paper-counterlight),var(--bn-chapter-white);
+    background-position:center top,center,center,center;
+    background-size:100% auto,100% 100%,100% 100%,100% 100%;
+    background-repeat:no-repeat;
   }
   html body main:not(:has(> .quote-hero:not(.ro-intro))) > section[data-surface="white"]:where(
-    :nth-of-type(3n),.service-decisions):not(.hero,.contact-form-section,[data-quote-next-steps],
-    #editorial-publication,.service-approach,.cta-band,.trust-proof,[data-homepage-archive-bridge]){
-    background-image:var(--bn-paper-arc),var(--bn-chapter-white);
+    :nth-of-type(3n)):not(.hero,.contact-form-section,[data-quote-next-steps],
+    #editorial-publication,.service-approach,.service-decisions,.cta-band,.trust-proof,[data-homepage-archive-bridge]){
+    background-image:var(--bn-diagonal-paper-fold),var(--bn-paper-arc),var(--bn-chapter-white);
+    background-position:center top,center,center,center;
+    background-size:100% auto,100% 100%,100% 100%,100% 100%;
+    background-repeat:no-repeat;
   }
   html body main:not(:has(> .quote-hero:not(.ro-intro))) > section[data-surface="soft"]:where(
     :nth-of-type(3n + 1),.reference-overview):not(.hero,.contact-form-section,
     #services,.service-approach,[data-homepage-archive-bridge]){
-    background-image:var(--bn-paper-counterlight),var(--bn-chapter-soft);
+    background-image:var(--bn-diagonal-paper-mount),var(--bn-paper-counterlight),var(--bn-chapter-soft);
+    background-position:center top,center,center,center;
+    background-size:100% auto,100% 100%,100% 100%,100% 100%;
+    background-repeat:no-repeat;
   }
 }
 html body main[data-homepage-redesign] > section[data-surface][data-homepage-archive-bridge]{
@@ -7250,7 +7275,10 @@ html body main[data-homepage-redesign] > section[data-surface][data-homepage-arc
 }
 @media screen and (forced-colors:none){
   html body main[data-homepage-redesign] > section[data-surface][data-homepage-archive-bridge]{
-    background-image:var(--bn-paper-lens),var(--bn-chapter-white);
+    background-image:var(--bn-diagonal-paper-counter),var(--bn-paper-lens),var(--bn-chapter-white);
+    background-position:center top,center,center,center;
+    background-size:100% auto,100% 100%,100% 100%,100% 100%;
+    background-repeat:no-repeat;
   }
 }
 
@@ -7896,7 +7924,7 @@ html body :is(main,#main,.site-header,.site-footer,#bn-mega-menu,.banhalmi-conta
    content route; the local artwork is a background, not a foreground layer. */
 :root{
   --bn-editorial-rule:#af955b;
-  --bn-hero-navy:linear-gradient(180deg,#244a46 0%,#183935 96%);
+  --bn-hero-navy:linear-gradient(180deg,#244944 0%,#1c3b38 96%);
 }
 html body :is(main,#main) [data-bn-hero-edition]{
   --bn-hero-ink:#f4f6fb;
@@ -7906,7 +7934,7 @@ html body :is(main,#main) [data-bn-hero-edition]{
   --bn-prose-action-ink:var(--bn-hero-ink);
   color:var(--bn-hero-ink);
   background-color:#183935;
-  background-image:var(--bn-hero-backdrop,var(--bn-panel-small-lens)),var(--bn-hero-navy);
+  background-image:var(--bn-hero-backdrop,var(--bn-diagonal-blue-fold)),var(--bn-hero-navy);
   background-repeat:no-repeat;
   background-position:right top,center;
   background-size:var(--bn-diagonal-field-size),100% 100%;
@@ -8553,7 +8581,7 @@ html body main .section-dark{--bn-band-ink:var(--bn-ink-frame);}
 }
 
 html body main[data-homepage-redesign] .hero-copy-only[data-bn-hero-edition]{
-  --bn-hero-navy:linear-gradient(180deg,var(--bn-home-hero-seam,#183935) 0%,#244a46 100%);
+  --bn-hero-navy:linear-gradient(180deg,var(--bn-home-hero-seam,#183935) 0%,#244944 100%);
   --bn-hero-backdrop:var(--bn-diagonal-blue-fold);
   background-size:var(--bn-diagonal-field-size),100% 100%;
 }
@@ -8570,14 +8598,14 @@ html body main .quote-hero:not(.ro-intro)[data-bn-hero-edition]{
     content:"";
     position:absolute;
     inset:0 0 auto auto;
-    inline-size:min(100%,52.5rem);
+    inline-size:100%;
     block-size:100%;
     z-index:-1;
     pointer-events:none;
     background:
-      linear-gradient(45deg,transparent 49.5%,rgb(246 245 242 / .085) 49.75% 50.25%,transparent 50.5%) 49% 7% / clamp(42px,14vw,119px) clamp(42px,14vw,119px),
-      linear-gradient(45deg,transparent 49.5%,rgb(246 245 242 / .070) 49.75% 50.25%,transparent 50.5%) 80% 16% / clamp(50px,16vw,133px) clamp(50px,16vw,133px),
-      linear-gradient(45deg,transparent 49.4%,rgb(223 190 130 / .080) 49.7% 50.3%,transparent 50.6%) 96% 38% / clamp(34px,10vw,82px) clamp(34px,10vw,82px);
+      radial-gradient(circle at 108% -40%,transparent 61.6%,rgb(246 245 242 / .070) 61.72% 61.84%,transparent 61.96%) 49% 7% / 100% 120%,
+      radial-gradient(circle at -18% 110%,transparent 68.6%,rgb(246 245 242 / .055) 68.72% 68.84%,transparent 68.96%) 80% 16% / 100% 120%,
+      radial-gradient(circle at 112% -44%,transparent 67.6%,rgb(223 190 130 / .075) 67.72% 67.84%,transparent 67.96%) 96% 38% / 100% 120%;
     background-repeat:no-repeat;
     mask-image:linear-gradient(to bottom,#000 12%,transparent 82%);
   }
@@ -10125,8 +10153,8 @@ html body main[data-homepage-redesign] .hero-copy-only .home-photography-paths >
   html body :is(main,#main) .service-closing .hero-actions > a.btn:is(.btn-primary,.btn-ghost,.btn-secondary)[href],
   html body :is(main,#main)[data-services-overview-2027] .overview-monthly-option > a.btn.btn-primary[href]{
     background-image:
-      linear-gradient(135deg, transparent 53%, color-mix(in srgb, currentColor 14%, transparent) 53.5% 54%, transparent 54.5%),
-      linear-gradient(135deg, transparent 67%, color-mix(in srgb, currentColor 9%, transparent) 67.5% 68%, transparent 68.5%);
+      radial-gradient(circle at 110% -35%, transparent 54%, color-mix(in srgb, currentColor 14%, transparent) 54.4% 55%, transparent 55.4%),
+      radial-gradient(circle at 110% -35%, transparent 65%, color-mix(in srgb, currentColor 9%, transparent) 65.4% 66%, transparent 66.4%);
     background-size:clamp(2.4rem,24%,5.5rem) 100%;
     background-position:right center;
     background-repeat:no-repeat;
@@ -10299,43 +10327,55 @@ html body main .contact-layout .contact-team-person .contact-team-credit{margin-
 html body main .contact-layout > .contact-locations .contact-location-list{grid-template-columns:minmax(0,1fr);align-items:stretch;}
 @media (min-width:960px){html body main .contact-layout > .contact-locations .contact-location-list{grid-template-columns:repeat(3,minmax(0,1fr));}}
 
+/* APPROVED ARC SURFACES 20261224: varied large hairline arcs, stable per chapter;
+   contrast, structure, photo rights and form controls remain unchanged. */
+@media screen and (forced-colors:none){
+  html body main > section[data-surface]:nth-of-type(3n):not(.hero,.contact-form-section){--bn-section-diagonal:var(--bn-diagonal-paper-counter);}
+  html body main > section[data-surface]:nth-of-type(3n + 1):not(.hero,.contact-form-section){--bn-section-diagonal:var(--bn-diagonal-paper-mount);}
+  html body main > section[data-surface="white"]:nth-of-type(5n):not(.hero,.contact-form-section,[data-quote-next-steps]){--bn-chapter-white:linear-gradient(#fff,#fff);}
+  html body main .trust-proof:not([data-bn-hero-edition]){--bn-chapter-navy:var(--bn-chapter-graphite);background-color:#151716;}
+}
 /* ARTISTIC SURFACE RHYTHM: actual geometric relief above quiet tonal bases.
    Alternate existing motifs on selected reading surfaces, not nested controls.
    The vector fades within its own short field; the panel itself keeps the
    original full-height gradient and contrast. */
 @media screen and (forced-colors:none){
-  html body main .service-approach[data-surface="soft"]{
+  html body main > section.service-approach[data-surface="soft"]{
     background-image:var(--bn-diagonal-paper-mount),var(--bn-chapter-soft);
-    background-position:right top,center;
+    background-position:center top,center,center;
     background-repeat:no-repeat;
-    background-size:min(64%,32rem) auto,100% 100%;
+    background-size:100% auto,100% 100%,100% 100%;
   }
-  html body main .service-decisions[data-surface="white"]{
+  html body main > section.service-decisions[data-surface="white"]{
     background-image:var(--bn-diagonal-paper-counter),var(--bn-paper-counterlight),var(--bn-chapter-white);
-    background-position:right top,center,center;
+    background-position:center top,center,center,center;
     background-repeat:no-repeat;
-    background-size:min(60%,31rem) auto,100% 100%,100% 100%;
+    background-size:100% auto,100% 100%,100% 100%,100% 100%;
   }
   html body main .contact-location-list .location-card-linkable:nth-child(even){
-    background:var(--bn-diagonal-paper-mount) right top / min(72%,18rem) auto no-repeat,var(--bn-chapter-white);
+    background:var(--bn-diagonal-paper-mount) right top / 100% auto no-repeat,var(--bn-chapter-white);
     background-color:#fff;
   }
   html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(4n + 1 of :not([hidden])){
-    --bn-reference-ornament:var(--bn-diagonal-paper-mount) right top / min(64%,27rem) auto no-repeat,var(--bn-paper-counterlight),var(--bn-chapter-white);
+    --bn-reference-ornament:var(--bn-diagonal-paper-mount) right top / 100% auto no-repeat,var(--bn-paper-counterlight),var(--bn-chapter-white);
   }
   html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(4n + 2 of :not([hidden])){
-    --bn-reference-ornament:var(--bn-diagonal-blue-fold) right top / min(64%,27rem) auto no-repeat,var(--bn-panel-small-lens),var(--bn-chapter-reference-navy);
+    --bn-reference-ornament:var(--bn-diagonal-blue-fold) right top / 100% auto no-repeat,var(--bn-panel-small-lens),var(--bn-chapter-reference-navy);
   }
   html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(4n + 3 of :not([hidden])){
-    --bn-reference-ornament:var(--bn-diagonal-paper-counter) right top / min(64%,27rem) auto no-repeat,var(--bn-paper-arc),var(--bn-chapter-white);
+    --bn-reference-ornament:var(--bn-diagonal-paper-counter) right top / 100% auto no-repeat,var(--bn-paper-arc),var(--bn-chapter-white);
   }
   html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(4n of :not([hidden])){
-    --bn-reference-ornament:var(--bn-diagonal-blue-register) right top / min(64%,27rem) auto no-repeat,var(--bn-navy-lens-warm),var(--bn-chapter-reference-navy);
+    --bn-reference-ornament:var(--bn-diagonal-blue-register) right top / 100% auto no-repeat,var(--bn-navy-lens-warm),var(--bn-chapter-reference-navy);
+  }
+  html body main.partner-reference-page :is(#public-reference-catalog .reference-work-list,#wikipedia-uses > .wrap > ul) > li:nth-child(8n of :not([hidden])){
+    --bn-reference-ornament:var(--bn-diagonal-blue-index) center top / 100% auto no-repeat,var(--bn-navy-lens-warm),var(--bn-chapter-graphite);
+    background-color:#151716;
   }
   html body .site-footer{
-    background:var(--bn-diagonal-blue-register) right top / min(60%,37rem) auto no-repeat,
+    background:var(--bn-diagonal-blue-register) center top / cover no-repeat,
                var(--bn-panel-small-lens) right top / min(83%,56rem) 92% no-repeat,
-               linear-gradient(180deg,#1b3b37,#264b47 100%) center / 100% 100% no-repeat #1e413d;
+               linear-gradient(180deg,#272a28,#151716 100%) center / 100% 100% no-repeat #151716;
   }
 }
 
@@ -10384,12 +10424,14 @@ html body.monthly-photography:has([data-monthly-plan] :is(input:not([type=radio]
 @media(max-width:440px){html body.monthly-photography .plan-running-total{inset-inline:8px;}}
 @media(max-height:430px),print{html body.monthly-photography .plan-running-total{position:static;}}
 
-/* PROFILE-PORTRAIT-RAIL-20261223: original image ratio, one social link, visible contact labels. */
-html body main .hero.oeuvre-hero[data-profile-portrait]>.wrap>.profile-portrait-rail{width:100%;max-inline-size:min(100%,520px);margin:clamp(22px,3vw,34px) auto 0;min-inline-size:0;align-self:start;justify-self:center;}
-html body main .hero.oeuvre-hero[data-profile-portrait] .profile-portrait-rail>.service-hero-image{width:100%;max-width:none;min-block-size:0;block-size:auto;max-block-size:none;aspect-ratio:auto;margin:0;overflow:hidden;border-radius:var(--bn-media-radius,18px);}
+/* PROFILE-PORTRAIT-RAIL-20261223: circular presenter portraits, original assets,
+   one social link and visible contact labels; commissioned/work photos unaffected. */
+html body main .hero.oeuvre-hero[data-profile-portrait]>.wrap>.profile-portrait-rail{width:100%;max-inline-size:min(100%,390px);margin:clamp(22px,3vw,34px) auto 0;min-inline-size:0;align-self:start;justify-self:center;}
+html body main .hero.oeuvre-hero[data-profile-portrait] .profile-portrait-rail>.service-hero-image{width:100%;max-width:none;min-block-size:0;block-size:auto;max-block-size:none;aspect-ratio:1/1;margin:0;overflow:hidden;border-radius:50%;}
 html body main .hero.oeuvre-hero[data-profile-portrait] .profile-portrait-rail>.service-hero-image::after{content:none;}
-html body main .hero.oeuvre-hero[data-profile-portrait] .profile-portrait-rail>.service-hero-image>picture{display:block;width:100%;height:auto;}
-html body main .hero.oeuvre-hero[data-profile-portrait] .profile-portrait-rail>.service-hero-image>picture>img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;}
+html body main .hero.oeuvre-hero[data-profile-portrait] .profile-portrait-rail>.service-hero-image>picture{display:block;width:100%;height:100%;block-size:100%;aspect-ratio:1/1;}
+html body main .hero.oeuvre-hero[data-profile-portrait] .profile-portrait-rail>.service-hero-image>picture>img{display:block;width:100%;height:100%;block-size:100%;max-height:none;aspect-ratio:1/1;object-fit:cover;object-position:center 38%;border-radius:50%;}
+html body main .hero.oeuvre-hero[data-profile-portrait="norbert"] .profile-portrait-rail>.service-hero-image>picture>img{object-position:center;}
 html body :is(main,#main) .hero.oeuvre-hero[data-profile-portrait] .profile-portrait-social[href]{display:inline-flex;align-items:center;gap:.45em;min-block-size:44px;max-inline-size:100%;margin-block-start:12px;padding:0;color:#e5cc91;text-decoration:underline;text-underline-offset:.2em;font-style:normal;}
 html body main .hero.oeuvre-hero[data-profile-portrait] .profile-portrait-social:focus-visible{outline:2px solid #e5cc91;outline-offset:3px;}
 @media (min-width:761px){html body main .hero.oeuvre-hero[data-profile-portrait]>.wrap>.profile-portrait-rail{grid-column:2;grid-row:1/span 8;margin:0;align-self:center;}}
