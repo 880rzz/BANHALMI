@@ -87,7 +87,7 @@ test('Each edition links the verified people whose names are already in the proj
 test('The two Vienna Hungarian School charity portrait campaigns remain distinct and source-backed in all three languages',()=>{
  const groups=[['reference-entry-2b5b7bdbd77ad46a3255','https://volksgruppen.orf.at/magyarok/stories/3295966/','https://www.magyariskola.at/tamogatoink','2025-03-06',/90/,/200/,/(?:3[,. ]?500)/],['reference-entry-65e1a7989bb231a5f299','https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/','https://www.magyariskola.at/zongora-projekt','2025-10-27',/24/,/14/,/2025/]];
  const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
- assert.equal(catalog.numberOfItems,253);
+ assert.equal(catalog.numberOfItems,256);
  for(const [id,primary,school,date,...facts] of groups){
   const rows=catalog.itemListElement.filter(x=>x.item.url===primary);assert.equal(rows.length,1);assert.equal(rows[0].item.datePublished,date);assert.ok(rows[0].item.citation.includes(school));
   for(const locale of ['event-references','hu/rendezvenyreferenciak','de-at/eventreferenzen']){
@@ -95,5 +95,33 @@ test('The two Vienna Hungarian School charity portrait campaigns remain distinct
    assert.equal([...card.matchAll(/<img\b/g)].length,1);assert.match(card,/data-source-text-excerpt/);assert.equal(card.split('href="'+school+'"').length,2);assert.equal(card.split('href="'+primary+'"').length,2);assert.ok(card.includes('Schwedenplatz'));assert.ok(card.includes('datetime="'+date+'"'));
    const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+id));assert.equal(graph.length,1);assert.deepEqual(graph[0].citation,[primary,school]);for(const re of facts)assert.match(graph[0].description,re);
   }
+ }
+});
+
+test('The Apa lettem historical project retains its separate 2016 source and video upload date',()=>{
+ const raw=JSON.parse(readFileSync(new URL('../data/reference-media.json',import.meta.url),'utf8'));
+ const video=raw.find(x=>x.url==='https://www.youtube.com/watch?v=dDfbT7JlDi4');
+ assert.equal(video.date,'2024-12-27'); assert.equal(video.dateKind,'upload');
+ for(const locale of ['event-references','hu/rendezvenyreferenciak','de-at/eventreferenzen']){
+  const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');
+  const start=src.indexOf('id="reference-entry-9c7c317a2588afa43155"');assert.notEqual(start,-1);
+  const card=src.slice(start,src.indexOf('</article>',start));
+  for(const d of ['2016','2016-05-08','2024-12-27'])assert.ok(card.includes('datetime="'+d+'"'),locale+' missing date '+d);
+  assert.match(card,/web\.archive\.org\/web\/20160523015155\/http:\/\/csaladhalo\.hu:80\//);
+ }
+});
+
+test('Selected archived articles preserve publisher, verified person role, and genuine screenshot provenance',()=>{
+ const raw=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
+ const items=raw.itemListElement.map(x=>x.item);
+ const oly=items.find(r=>r.url?.includes('20181107032149'));
+ assert.equal(oly.author.name,'Bánhalmi Norbert');assert.equal(oly.author['@id'],'https://www.banhalmi.art/#about');
+ assert.equal(oly.publisher.name,'Tripont Problog');assert.equal(oly.datePublished,'2018-08-01');assert.equal(oly.image.isBasedOn,oly.url);
+ assert.equal(oly.image.license,undefined);assert.equal(oly.image.creator,undefined);
+ for(const stamp of ['20160921220309','20160523015155']){const row=items.find(x=>x.url?.includes(stamp));assert.equal(row.about.name,'Bánhalmi Norbert');assert.equal(row.author,undefined);}
+ assert.equal(items.filter(x=>x.url?.includes('20180621233214')).length,0);
+ for(const locale of ['event-references','hu/rendezvenyreferenciak','de-at/eventreferenzen']){
+  const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');const index=src.indexOf('id="reference-entry-70978c9196179d599814"');const card=src.slice(index,src.indexOf('</article>',index));
+  assert.ok(card.includes('data-source-text-excerpt'));assert.ok(card.includes('tripont-olympus-wayback-source-excerpt.webp'));assert.match(card,/Tripont Problog ·(?: | )Wayback Machine/);
  }
 });

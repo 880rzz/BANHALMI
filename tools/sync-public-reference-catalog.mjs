@@ -88,7 +88,7 @@ const reviewedDates = [
  ['tixa.hu/mituzensz_akepeiddel_workshop_','2017-10-28','event'],
  ['milcclub.com/post/%C3%BAton-a-f%C3%B6ld-','2020-12-12','publication'],
  ['w.roadster.hu/culture/indul-az-ev-legfontosabb-podcastje-','2026-02-10','publication'],
- ['tripont.hu/rgb-fotozas-az-uj-trend','2023-08-28','publication'],
+ ['tripont.hu/rgb-fotozas-az-uj-trend','2021-12-07','publication'],
  ['mandiner.hu/kultura/2016/10/mismas-gyorgy-1956-usa-corvin-koz','2016-10-30','publication'],
  ['danas.rs/vesti/ekonomija/lekcije-za-zapadni','2026-10-10','publication'],
  ['becsinaplo.at/post/becsi-magyar-latogatas-a-protokollon-tul','2026-05-24','publication'],
@@ -271,7 +271,7 @@ const selectedReferences=read('data/selected-public-reference-sources.json');
 for(const row of selectedReferences){
  if(!Array.isArray(row.titles)||row.titles.length!==3||!row.titles.every(x=>text(x))||
     !row.sources.every(x=>normalize(x)||x==='https://at.linkedin.com/company/ukkv')||row.places&&!albumText(row.places)||
-    row.date&&!date(row.date)||row.spotlight&&!/^featured-[a-z0-9-]+$/.test(row.spotlight))
+    row.date&&!date(row.date)||row.spotlight&&!/^featured-[a-z0-9-]+$/.test(row.spotlight)||row.verifiedPersonRole&&(!['author','about'].includes(row.verifiedPersonRole.property)||row.verifiedPersonRole.name!=='Bánhalmi Norbert'||row.verifiedPersonRole.id!=='https://www.banhalmi.art/#about'))
   throw Error('Invalid reviewed reference: '+row.url);
  const item=add({...row,slug:row.spotlight});
  if(!item||item.url!==row.url||row.spotlight&&item.slug!==row.spotlight)throw Error('Missing reviewed reference: '+row.url);
@@ -577,6 +577,7 @@ const json={
   ...(x.publisher?{publisher:{'@type':'Organization',name:mediaEntry(x)?.project==='artineris'?'BANHALMI ART':x.publisher}}:{}),
   ...(x.date?{[mediaEntry(x)?.dateKind==='upload'?'uploadDate':x.dateKind==='event'||mediaEntry(x)?.dateKind==='edition'?'temporalCoverage':'datePublished']:x.date}:{}),
   ...(x.credit?{creditText:x.credit}:{}),
+  ...(selectedByUrl.get(x.url)?.verifiedPersonRole?{[selectedByUrl.get(x.url).verifiedPersonRole.property]:{'@type':'Person','@id':selectedByUrl.get(x.url).verifiedPersonRole.id,name:selectedByUrl.get(x.url).verifiedPersonRole.name}}:{}),
   ...(selectedByUrl.has(x.url)?{citation:[...new Set([...selectedByUrl.get(x.url).sources,...(bookByUrl.get(x.url)?.externalSources||[]).map(s=>s.url)])]}:{}),
   ...(reviewByUrl.has(x.url)&&!mediaEntry(x)?{image:{'@type':'ImageObject',contentUrl:base+reviewByUrl.get(x.url).photo.path,
     creator:{'@type':'Person',name:'Bánhalmi Norbert'},creditText:reviewByUrl.get(x.url).photo.publishedCredit||reviewByUrl.get(x.url).photo.creditText,
@@ -881,7 +882,7 @@ function mediaModel(r,i,m){
  const im=m.image,l=labels[i];
  const eventVenue=m.eventVenue?.[i];
  if(eventVenue&&(r.dateKind!=='event'||!r.date))throw Error('Missing reviewed event date for '+m.url);
- const dateline=eventVenue?escape(l.eventDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time> · '+escape(eventVenue)+
+ const dateline=!eventVenue&&r.dateKind==='event'&&m.dateKind==='upload'&&m.date!==r.date?escape(l.eventDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time> · '+escape(['Uploaded','Hochgeladen','Feltöltve'][i])+': <time datetime="'+m.date+'">'+escape(localeDate(m.date,languages[i]))+'</time>':eventVenue?escape(l.eventDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time> · '+escape(eventVenue)+
   (m.dateKind==='publication'&&m.date!==r.date?' · '+escape(l.publicDate)+': <time datetime="'+m.date+'">'+escape(localeDate(m.date,languages[i]))+'</time>':''):
   r.date?(m.kind==='membership'?['Member since','Mitglied seit','Tag ettől az évtől'][i]:m.dateKind==='edition'?['Edition','Ausgabe','Kiadás'][i]:m.dateKind==='upload'?['Uploaded','Hochgeladen','Feltöltve'][i]:m.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>':'';
  const localizedUrl=m.project==='artineris'?['https://www.banhalmi.art/writing.html#budapest-artineris','https://www.banhalmi.art/de-at/writing.html#budapest-artineris',m.url][i]:m.url;
@@ -1495,7 +1496,7 @@ function recordModel(r,i){
  const photoCredit=r.credit||(r.url===origoFoodReference?reviewByUrl.get(r.url)?.photo.creditText:null);
  const archiveOwner=archiveCases.get(identity(r.url));
  const printed=timelineGroups.get(r.url);
- const galleryCaption=printed?.archiveLabels?.[0]?.[i]||archiveOwner?.primaryLabels?.[i]||(curatedAlb.has(identity(r.url))?l.gallery:l.link);
+ const galleryCaption=printed?.archiveLabels?.[0]?.[i]||archiveOwner?.primaryLabels?.[i]||selectedByUrl.get(r.url)?.primaryLabels?.[i]||(curatedAlb.has(identity(r.url))?l.gallery:l.link);
  const languagePrimary=printed?.printedPage?r.url+'#page='+printed.printedPage:r.url===newArchiveCase.url?archiveOwner?.links.slice(1)[i]?.url:null;
  const originalSource=externalMedia(languagePrimary||printed?.archiveMirrors?.[r.url]||r.url,galleryCaption);
  const linkedAlbumSlug=r.url.includes('7534142063668326401')?'amcham-retail-battleground':r.url.includes('7440776079557939200')?'amcham-power-of-art':r.url.includes('7511696380088700929')||r.url.includes('report.at/markt/amerikanische-handelskammer-start-von-talente-programm')?'amcham-empowerus-launch':'';

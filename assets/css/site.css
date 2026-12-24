@@ -3418,9 +3418,9 @@ html body #bn-mega-menu .bn-mega-signature{
 html body #bn-mega-menu .bn-mega-since{
   color:#f3d9a1;
   font-family:var(--font,system-ui,sans-serif);
-  font-size:clamp(11px,.85vw,15px);
+  font-size:clamp(10px,.72vw,12px);
   font-style:normal;
-  font-weight:650;
+  font-weight:400;
   line-height:1.3;
   letter-spacing:.075em;
   white-space:nowrap;
@@ -3446,7 +3446,7 @@ html body #bn-mega-menu .bn-mega-panel:has(.bn-mega-group[open]) .bn-mega-seal{d
   html body #bn-mega-menu .bn-mega-seal::before{inline-size:36px;}
   html body #bn-mega-menu .bn-mega-seal{gap:2px;}
   html body #bn-mega-menu .bn-mega-signature{font-size:11px;}
-  html body #bn-mega-menu .bn-mega-since{font-size:11px;}
+  html body #bn-mega-menu .bn-mega-since{font-size:10px;}
 }
 
 @media (min-width:960px){
@@ -6606,6 +6606,41 @@ html body main .contact-profile-contact strong{
 }
 /* /MOBILE_HOME_HERO_MONOGRAM_POSITION_20261030 */
 
+/* DESKTOP_SIGNATURE_RIGHT_PORTRAIT_20261224: same authentic source as mobile.
+   The original photograph has a uniform #e8e8e8 center; crop out the left
+   portrait at the genuine neutral source edge, keep the right photograph
+   and visually center the mark/motto on the left. The source and mobile
+   artwork, height, gold sweep and handoff remain unchanged. */
+@media (min-width:769px){
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only>.wrap{
+    inline-size:100%;max-inline-size:none;width:100%;max-width:none;margin-inline:0;padding-inline:0;
+  }
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure{
+    inline-size:100%;max-inline-size:none;width:100%;max-width:none;margin-inline:0;left:auto;right:auto;transform:none;
+  }
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure,
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure>picture{
+    background:#e8e8e8;
+  }
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure>picture{
+    position:relative;display:block;width:100%;height:100%;overflow:hidden;
+  }
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure>picture>img{
+    position:absolute;inset:auto 0 auto auto;top:50%;width:auto;height:100%;min-width:0;max-width:none;min-height:0;max-height:none;
+    object-fit:contain;object-position:right center;clip-path:inset(0 0 0 43%);
+    /* Feather only the genuine neutral source edge, preventing a one-pixel seam. */
+    -webkit-mask-image:linear-gradient(90deg,transparent 43%,#000 46%);mask-image:linear-gradient(90deg,transparent 43%,#000 46%);
+    transform:translateY(-50%) scale(1.45);transform-origin:right center;transition:none;
+  }
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure .hero-center-logo{
+    position:absolute;left:27%;top:42%;width:clamp(58px,6.6vw,104px);max-width:42%;height:auto;transform:translate(-50%,-50%);
+  }
+  html body main[data-homepage-redesign="stage76"]>.hero.hero-image-first.hero-visual-only .hero-figure .hero-signature-line{
+    position:absolute;left:27%;top:56%;width:min(42%,480px);max-width:42%;font-size:clamp(13px,1.15vw,19px);text-align:center;line-height:1.28;text-shadow:none;text-transform:none;letter-spacing:normal;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;transform:translateX(-50%);
+  }
+}
+
+
 /* CONTENT_EDGE_INSET_20261101:START
    Left-aligned copy shares one mobile inset. Earlier breakpoints had shrunk
    .wrap padding to 19–22px and apple-gutter to 20px, so text sat against the
@@ -7659,11 +7694,11 @@ html body main[data-homepage-redesign="stage76"] > .hero-visual-only .hero-signa
   color:#785718;
   -webkit-text-fill-color:currentColor;
   font-family:var(--font,system-ui,sans-serif);
-  font-size:inherit;
-  font-weight:650;
+  font-size:clamp(10px,.82em,12px);
+  font-weight:400;
   font-style:normal;
   line-height:1.3;
-  letter-spacing:.075em;
+  letter-spacing:.06em;
   white-space:nowrap;
 }
 @media (forced-colors:active){
@@ -10569,3 +10604,19 @@ html body main .profile-contact-panel :is(button[data-contact-reveal],a.profile-
 html body main .profile-contact-section .person-profile-network{align-items:start;}
 html body main .profile-contact-section .person-profile-network .prose{min-inline-size:0;}
 @media (forced-colors:active){html body :is(main,#main) .hero.oeuvre-hero[data-profile-portrait] .profile-portrait-social[href],html body main .profile-contact-panel :is(button[data-contact-reveal],a.profile-contact-value){color:LinkText;}html body main .hero.oeuvre-hero[data-profile-portrait] .profile-portrait-social:focus-visible,html body main .profile-contact-panel :is(button[data-contact-reveal],a.profile-contact-value,a.profile-contact-social):focus-visible{outline-color:Highlight;}}
+
+/* OCCASIONAL-ESTIMATE-PAINT-20261224: match the monthly running-total
+   surface, without changing calculation, position or form control colors. */
+@media screen and (forced-colors:none){
+  html body :is(main,#main) [data-quote-root] .quote-summary-card{
+    background:var(--bn-ink-calibration) right center / min(45%,220px) auto no-repeat,linear-gradient(110deg,#1c3c39,#2f5e58);
+    background-color:#1f433f;
+    color:#f4f6fb;
+    border-color:#527672;
+    border-inline-start:2px solid #a68b51;
+  }
+  html body :is(main,#main) [data-quote-root] .quote-summary-card :is(.eyebrow,.quote-total,dt,dd,.quote-amount,[data-vat-note]){
+    color:#f4f6fb;
+  }
+  html body :is(main,#main) [data-quote-root] .quote-summary-card.reverse{border-color:#a68b51;}
+}

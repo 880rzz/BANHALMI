@@ -684,5 +684,27 @@
     "photoSource": "https://www.stilusestechnika.hu/wp-content/uploads/2026/10/a_menopauza_szexi_borito_front.webp",
     "credit": "PearlyArt – Jung Gyöngyi",
     "bookCover": true
+  },
+  {
+    "url": "https://web.archive.org/web/20160921220309/http://imagazin.hu/fotos-utomunkara-ipad-lehetseges/",
+    "path": "/assets/img/events/reference-covers/imagazin-ipad-workflow-source.webp",
+    "width": 900,
+    "height": 649,
+    "alt": [
+      "Excerpt from the owner's saved iMagazin publication showing the article title and photograph of the camera and iPad workflow",
+      "Auszug aus der vom Fotografen aufbewahrten iMagazin-Veröffentlichung mit Artikeltitel und Aufnahme von Kamera und iPad-Arbeitsablauf",
+      "A fotográfus megőrzött iMagazin-kiadványának részlete, a cikk címével és a fényképezőgépet, illetve az iPad-es munkafolyamatot bemutató felvétellel"
+    ]
+  },
+  {
+    "url": "https://web.archive.org/web/20181107032149/http://www.tripont.hu/problog/3182/a_legkisebbel_a_nagyok_kozott",
+    "path": "/assets/img/events/reference-covers/tripont-olympus-wayback-source-excerpt.webp",
+    "width": 1080,
+    "height": 160,
+    "alt": [
+      "Cropped title, publication date, editor field and author introduction from the original Tripont Problog article as archived on 7 November 2018; archived photographs are not restored",
+      "Ausschnitt aus dem ursprünglichen Tripont-Problog-Beitrag mit Titel, Publikationsdatum, Redaktionsfeld und Einführung des Autors, archiviert am 7. November 2018; archivierte Fotografien wurden nicht rekonstruiert",
+      "Az eredeti Tripont Problog-cikk címe, dátuma, szerkesztői mezője és a szerző bevezetője a 2018. november 7-i archív mentés képernyőképén; az archív fotók nincsenek helyreállítva"
+    ]
   }
 ]

@@ -50,6 +50,8 @@ for(const locale of editions)for(const viewport of sizes){
     await expect(seal.locator('.bn-mega-signature')).toHaveText(words[0]);
     await expect(seal.locator('.bn-mega-since')).toHaveText(words[1]);
     await expect(seal.locator('.bn-mega-since')).toHaveCSS('color','rgb(243, 217, 161)');
+    await expect(seal.locator('.bn-mega-since')).toHaveCSS('font-weight','400');
+    const stampSize=await seal.locator('.bn-mega-since').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));expect(stampSize).toBeGreaterThanOrEqual(10);expect(stampSize).toBeLessThanOrEqual(12);
     const initial=await menu.evaluate(el=>({overflow:el.scrollHeight-el.clientHeight,visible:el.querySelector('.bn-mega-since').getBoundingClientRect().bottom<=el.getBoundingClientRect().bottom+1}));
     expect(initial.overflow).toBeLessThanOrEqual(1);expect(initial.visible).toBe(true);
     const center=await seal.locator('.bn-mega-since').evaluate(el=>{const r=el.getBoundingClientRect(),m=el.closest('#bn-mega-menu').getBoundingClientRect();return Math.abs(r.left+r.width/2-(m.left+m.width/2));});
