@@ -195,7 +195,7 @@ test('Primary reference cards project only the same visibly linked people, not r
    assert.deepEqual(node?.mentions||[],fromMarkup,id);
    checked+=fromMarkup.length;
   }
-  assert.equal(checked,228+commissionedPortraits.length,path+' expected verified profile mentions');
+  assert.equal(checked,247+commissionedPortraits.length,path+' expected verified profile mentions');
  }
 });
 
