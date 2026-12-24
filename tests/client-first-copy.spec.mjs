@@ -16,6 +16,14 @@ for(const l of locales)for(const w of [320,390,768,960,1440,1920]){
   await geometry(page,'.hero-copy-only h1');await geometry(page,'.hero-copy-only h1 + p');
   await expect(hero.locator('.home-photography-paths a')).toHaveCount(2);
   await geometry(page,'.home-photography-paths');
+  const continuity=page.locator('#professional-continuity');
+  await expect(continuity).toHaveAttribute('data-surface','dark');
+  await expect(continuity).toHaveCSS('background-image',/rgb\(12, 115, 115\)/);
+  await expect(continuity.locator('.section-head h2')).toHaveCSS('color','rgb(244, 246, 251)');
+  await expect(continuity.locator('.section-head .eyebrow')).toHaveCSS('color','rgb(243, 217, 161)');
+  for(const p of await continuity.locator('.structural-prose > p').all())await expect(p).toHaveCSS('color','rgb(244, 246, 251)');
+  await geometry(page,'#professional-continuity .structural-prose');
+
   await expect(page.locator('script[src*="mega-menu.js?v=20261224-signature-menu-v2"]')).toHaveCount(1,{timeout:10000});
   const labels={
     '/':['Vikó Speier – Creative Production Lead','Photographer and AmCham Austria liaison.'],
@@ -55,8 +63,11 @@ for(const route of ['/','/hu/','/de-at/']) for(const width of [320,390,430,620,6
   const stamp=await since.evaluate(el=>{const r=el.getBoundingClientRect(),hero=el.closest('.hero-visual-only').getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,heroTop:hero.top,heroBottom:hero.bottom,heroRight:hero.right,height:r.height,scroll:document.documentElement.scrollWidth-document.documentElement.clientWidth};});
   expect(stamp.left).toBeGreaterThanOrEqual(0);expect(stamp.right).toBeLessThanOrEqual(stamp.heroRight+1);expect(stamp.top).toBeGreaterThan(stamp.heroTop);expect(stamp.bottom).toBeLessThan(stamp.heroBottom-6);expect(stamp.height).toBeGreaterThanOrEqual(13);expect(stamp.scroll).toBeLessThanOrEqual(1);
   const handoff=await page.locator('.hero-copy-only').evaluate(el=>({bg:getComputedStyle(el).backgroundImage,size:getComputedStyle(el).backgroundSize,position:getComputedStyle(el).backgroundPosition,color:getComputedStyle(el).backgroundColor,rule:getComputedStyle(el.previousElementSibling.querySelector('.hero-figure'),'::after').backgroundColor}));
-  expect(handoff.bg).toMatch(/linear-gradient\(rgb\(24, 57, 53\) 0%, rgb\(24, 57, 53\) 45%/);
-  expect(handoff.size).toContain('100% 52%');
+  expect(handoff.bg).toMatch(/linear-gradient\(rgb\(24, 57, 53\) 0%, rgb\(24, 57, 53\) 36%/);
+  expect(handoff.size.split(',').map(x=>x.trim())).toEqual(['100% 52%',...Array(width<=960?4:3).fill('100% 100%')]);
+  expect(handoff.bg).toMatch(/radial-gradient\(66% 80% at 98% 14%, rgba\(20, 146, 140, 0.9\)/);
+  await expect(page.locator('.hero-copy-only h1')).toHaveCSS('background-image',/linear-gradient\(103deg, rgb\(255, 255, 255\) 0%, rgb\(255, 248, 233\) 42%, rgb\(234, 203, 135\) 100%\)/);
+  await expect(page.locator('.hero-copy-only h1')).toHaveCSS('-webkit-text-fill-color','rgba(0, 0, 0, 0)');
   expect(handoff.position).toContain('100% 100%');
   expect(handoff.color).toBe('rgb(24, 57, 53)');
   if(width<=768)expect(handoff.rule).toBe(handoff.color);
@@ -74,11 +85,11 @@ for(const route of ['/portrait/','/hu/portre/','/de-at/portrait/'])for(const wid
  test(`approved opal gradient keeps reading contrast: ${route} ${width}`,async({page})=>{
   await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(route,{waitUntil:'domcontentloaded'});
   const hero=page.locator('[data-service-first-fold]');const light=page.locator('[data-service-approach] h2');
-  await expect(hero).toHaveCSS('background-image',/rgb\(10, 96, 96\)/);
+  await expect(hero).toHaveCSS('background-image',/rgb\(12, 115, 115\)/);
   await expect(hero.locator('h1')).toHaveCSS('color','rgb(244, 246, 251)');
   await expect(hero.locator('.eyebrow')).toHaveCSS('color','rgb(243, 217, 161)');
   const colors=await light.evaluate(el=>({image:getComputedStyle(el).backgroundImage,fill:getComputedStyle(el).webkitTextFillColor,base:getComputedStyle(el.closest('section')).backgroundColor}));
-  expect(colors.image).toMatch(/rgb\(11, 115, 115\)/);expect(colors.fill).toBe('rgba(0, 0, 0, 0)');
+  expect(colors.image).toMatch(/rgb\(8, 109, 111\)/);expect(colors.fill).toBe('rgba(0, 0, 0, 0)');
   const L=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
   const base=L(colors.base.match(/\d+/g).slice(0,3).map(Number));
   for(const matched of colors.image.matchAll(/rgb\((\d+), (\d+), (\d+)\)/g)){const ink=L(matched.slice(1).map(Number));expect((base+.05)/(ink+.05)).toBeGreaterThanOrEqual(4.5);}

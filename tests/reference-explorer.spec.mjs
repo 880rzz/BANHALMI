@@ -461,7 +461,8 @@ for (const [route, service] of pages) {
       const light=channels(css.backgroundColor)[0]>120;
       const l=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
       const stops=[...css.backgroundImage.matchAll(/rgb\((\d+), (\d+), (\d+)\)/g)].map(m=>m.slice(1).map(Number));
-      const backgrounds=stops.length?stops:[channels(css.backgroundColor)];
+      const backgrounds=light?(stops.length?stops:[channels(css.backgroundColor)]):[...stops,[20,146,140]].map(rgb=>rgb.map((v,i)=>Math.min(255,Math.round(v*.46+[20,58,53][i]*.54)+5)));
+      if(!light && !css.backgroundImage.includes('rgba(20, 58, 53, 0.54)'))throw Error('Missing dark-card reading veil');
       const ink=[title,...(link?[getComputedStyle(link).color]:[])].map(c=>l(channels(c))).map(x=>Math.min(...backgrounds.map(rgb=>{const bg=l(rgb);return (Math.max(x,bg)+.05)/(Math.min(x,bg)+.05)})));
       const divider=getComputedStyle(el.querySelector('[data-reference-slot="sources"]')).borderTopWidth;
       return {light,ratio:Math.min(...ink),divider,paint:css.backgroundImage};
@@ -470,7 +471,7 @@ for (const [route, service] of pages) {
       const result=await colors(rows);
       expect(result.length).toBeGreaterThan(2);
       expect(new Set(result.slice(0,4).map(row=>row.paint)).size).toBe(Math.min(4,result.length));
-      expect(result.every(row=>row.paint.includes('radial-gradient')&&row.paint.includes('linear-gradient(135deg'))).toBe(true);
+      expect(result.every(row=>row.paint.includes('radial-gradient')&&row.paint.includes(row.light?'linear-gradient(135deg':'linear-gradient(112deg'))).toBe(true);
       result.forEach(({light,ratio,divider},i)=>{
         expect(light).toBe(i%2===0);
         expect(ratio).toBeGreaterThanOrEqual(4.5);
@@ -535,4 +536,25 @@ test('native year controls work without JavaScript',async({browser})=>{
     await catalog.locator('#public-reference-2025 > summary').click();
     await expect(catalog.locator('details[name="reference-year"][open]')).toHaveAttribute('id','public-reference-2025');
   } finally {await page.close();}
+});
+
+// The original Wikimedia portrait should fill the exact allocated media track;
+// do not revive the legacy 13rem/20rem cap or crop the archival photograph.
+for(const [route] of pages)test(`Wikimedia portrait track uses full width without crop: ${route}`,async({page})=>{
+  test.setTimeout(120000);
+  await page.goto(route+'#wikipedia-uses',{waitUntil:'domcontentloaded'});
+  const wiki=page.locator('#wikipedia-uses');
+  await expect(wiki.locator('article[data-reference-card="wiki-index"]')).toHaveCount(7);
+  for(const width of [320,375,390,430,621,720,721,768,1024,1440,1920,3840]){
+    await page.setViewportSize({width,height:900});
+    const result=await wiki.evaluate(el=>({scroll:document.documentElement.scrollWidth,cards:[...el.querySelectorAll('article[data-reference-card="wiki-index"]')].map(a=>{
+      const media=a.querySelector('.reference-card-media').getBoundingClientRect(),img=a.querySelector('img'),rect=img.getBoundingClientRect(),copy=a.querySelector('.reference-card-content').getBoundingClientRect();
+      return {rightGap:media.right-rect.right,leftGap:rect.left-media.left,ratioError:Math.abs(rect.width/rect.height-Number(img.getAttribute('width'))/Number(img.getAttribute('height'))),textGap:copy.left-rect.right,textLeft:copy.left-rect.left,fit:getComputedStyle(img).objectFit};
+    })}));
+    expect(result.scroll).toBe(width);
+    for(const card of result.cards){
+      expect(Math.abs(card.leftGap)).toBeLessThan(1.1);expect(Math.abs(card.rightGap)).toBeLessThan(1.1);expect(card.ratioError).toBeLessThan(.01);expect(card.fit).toBe('contain');
+      if(width<=720)expect(Math.abs(card.textLeft)).toBeLessThan(1.1);else{expect(card.textGap).toBeGreaterThanOrEqual(0);expect(card.textGap).toBeLessThan(33);}
+    }
+  }
 });

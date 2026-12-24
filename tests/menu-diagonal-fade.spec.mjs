@@ -62,7 +62,9 @@ for(const locale of editions)for(const viewport of sizes){
       return {base:getComputedStyle(element).backgroundImage,pointer:paint.pointerEvents,pin:paint.position,
         shape:paint.backgroundImage,scrollWidth:element.scrollWidth,clientWidth:element.clientWidth};
     });
-    expect(style.base).toBe('linear-gradient(165deg, rgb(31, 67, 63) 0%, rgb(20, 58, 53) 29%, rgb(11, 91, 89) 72%, rgb(10, 96, 96) 100%)');
+    expect(style.base).toContain('radial-gradient(66% 80% at 98% 76%, rgba(20, 146, 140, 0.9), rgba(20, 146, 140, 0) 100%)');
+    expect(style.base).toContain('linear-gradient(112deg, rgb(27, 99, 92) 0%, rgb(20, 58, 53) 42%, rgb(11, 91, 89) 57%, rgb(12, 115, 115) 100%)');
+    expect(style.base).toMatch(/linear-gradient\(rgba\(20, 58, 53, 0.56\) 0%, rgba\(20, 58, 53, 0.56\) (70|100)%/);
     expect(style.pointer).toBe('none');
     expect(style.pin).toBe('fixed');
     expect(style.shape).toMatch(/blue-register\.svg\?v=quiet-v8-large-arcs/);expect(style.shape).not.toContain('repeating-linear-gradient');
@@ -72,8 +74,10 @@ for(const locale of editions)for(const viewport of sizes){
     await expect(priced).toHaveCSS('color','rgb(234, 213, 163)');
     const L=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
     const gold=L([234,213,163]);
-    for(const matched of style.base.matchAll(/rgb\((\d+), (\d+), (\d+)\)/g)){
-      const brightest=L(matched.slice(1).map(v=>Math.min(255,Number(v)+7)));
+    // Conservative composite of *all* four hero stops and the separate opal
+    // highlight beneath the 56% reading veil, plus the 7-channel arc tolerance.
+    for(const rgb of [[27,99,92],[20,58,53],[11,91,89],[12,115,115],[20,146,140]]){
+      const brightest=L(rgb.map((v,i)=>Math.min(255,Math.round(v*.44+[20,58,53][i]*.56)+7)));
       expect((gold+.05)/(brightest+.05)).toBeGreaterThanOrEqual(4.5);
     }
     expect(await priced.evaluate(el=>getComputedStyle(el,'::before').backgroundColor)).toBe('rgb(227, 197, 82)');

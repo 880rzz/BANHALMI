@@ -73,7 +73,8 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
       expect(surfaces.decisions.images).toMatch(/^url\(.*paper-counter\.svg.*radial-gradient\(.*rgba\(0, 0, 0, 0\) 100%\), linear-gradient/);
       expect(surfaces.edge).toBeGreaterThan(0);
       expect(surfaces.hero).toMatchObject({base:'rgb(24, 57, 53)',inset:'0px',pointer:'none'});
-      expect(surfaces.hero.images).toMatch(/^linear-gradient/);
+      expect(surfaces.hero.images).toMatch(/^(linear-gradient|radial-gradient)/);
+      expect(surfaces.hero.images).toContain('linear-gradient(112deg, rgb(27, 99, 92) 0%');
       expect(surfaces.hero.ink).toMatch(/diagonal\/blue-/);
       expect(surfaces.hero.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
       expect(surfaces.overflow).toBeLessThanOrEqual(1);
