@@ -7168,7 +7168,10 @@ main :is(details.quote-calculator-disclosure,details.pricing-logic-card,details.
      45-degree tonal fold. Background only: no foreground layer or request. */
   --bn-chapter-white:linear-gradient(180deg,transparent 12%,#fff 84%),linear-gradient(135deg,#fff,#faf8f3);
   --bn-chapter-soft:linear-gradient(180deg,transparent 32%,#faf8f3 90%),linear-gradient(135deg,#eeece7,#faf8f3);
-  --bn-petrol-spectrum:radial-gradient(ellipse 66% 80% at 98% 14%,rgba(20,146,140,.9),rgba(20,146,140,0) 100%),linear-gradient(112deg,#1b635c 0%,#143a35 42%,#0b5b59 57%,#0c7373 100%);
+  --bn-petrol-base:linear-gradient(112deg,#1b635c 0%,#143a35 42%,#0b5b59 57%,#0c7373 100%);
+  --bn-petrol-spectrum:radial-gradient(ellipse 66% 80% at 98% 14%,rgba(20,146,140,.9),rgba(20,146,140,0) 100%),var(--bn-petrol-base);
+  /* Compact quote closing actions need AA even at the brightest individual stop. */
+  --bn-petrol-quote-spectrum:radial-gradient(ellipse 66% 80% at 98% 14%,rgba(20,146,140,.36),rgba(20,146,140,0) 100%),var(--bn-petrol-base);
   /* The luminous right edge of the approved demo is intentionally kept in
      spacious chapters. On compact copy surfaces a continuous petrol reading
      veil retains the palette and prevents gold/white text dimming below AA. */
@@ -8140,9 +8143,9 @@ html body :is(main,#main) [data-bn-hero-edition] :is(.btn-ghost,.btn-secondary):
 html body main [data-quote-next-steps]{
   --bn-prose-action-ink:#e7eef9;
   background-color:#183935;
-  background-image:var(--bn-ink-confluence),var(--bn-hero-navy);
-  background-position:right top,center;
-  background-size:min(58%,480px) auto,100% 100%;
+  background-image:var(--bn-ink-confluence),var(--bn-petrol-quote-spectrum);
+  background-position:right top,center,center;
+  background-size:min(58%,480px) auto,100% 100%,100% 100%;
   background-repeat:no-repeat;
   color:#f4f6fb;
 }

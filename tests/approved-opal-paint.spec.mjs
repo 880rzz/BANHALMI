@@ -47,3 +47,12 @@ for(const [home,portrait] of routes)for(const width of [390,1440])test(`approved
   await page.goto(portrait,{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);await contrastAtText(page,page.locator('[data-service-first-fold] .eyebrow'));await contrastAtText(page,page.locator('[data-service-first-fold] .service-hero-links a').first());await contrastAtText(page,page.locator('[data-service-approach] h2'),4.5,true);
   await page.emulateMedia({forcedColors:'active'});await expect(page.locator('[data-service-approach] h2')).not.toHaveCSS('-webkit-text-fill-color','rgba(0, 0, 0, 0)');
 });
+
+for(const route of ['/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/'])for(const width of [390,1440])test(`quote closing opal paint remains readable ${route} ${width}`,async({page})=>{
+  test.setTimeout(120000);
+  await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(route,{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);
+  const reject=page.locator('.cookie.show [data-decline]');if(await reject.isVisible())await reject.click();
+  const closing=page.locator('[data-quote-next-steps]');await expect(closing).toHaveCSS('background-image',/confluence\.svg.*radial-gradient.*linear-gradient/);
+  await contrastAtText(page,closing.locator('h2'),4.5);
+  await contrastAtText(page,closing.locator('p').first(),4.5);
+});
