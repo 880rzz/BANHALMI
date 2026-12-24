@@ -9,9 +9,9 @@ test.beforeEach(async({page,baseURL})=>{
 });
 
 const pages = [
-  ['/event-references/', '/event-photography/'],
-  ['/de-at/eventreferenzen/', '/de-at/eventfotografie/'],
-  ['/hu/rendezvenyreferenciak/', '/hu/rendezvenyfotozas/'],
+  ['/references/', '/event-photography/'],
+  ['/de-at/referenzen/', '/de-at/eventfotografie/'],
+  ['/hu/referenciak/', '/hu/rendezvenyfotozas/'],
 ];
 
 for (const [route, service] of pages) {
@@ -530,7 +530,7 @@ for (const [route, service] of pages) {
 test('native year controls work without JavaScript',async({browser})=>{
   const page=await browser.newPage({javaScriptEnabled:false});
   try {
-    await page.goto('/event-references/');
+    await page.goto('/references/');
     const catalog=page.locator('#public-reference-catalog');
     await expect(catalog.locator('.reference-year-picker')).toBeHidden();
     await catalog.locator('#public-reference-2025 > summary').click();

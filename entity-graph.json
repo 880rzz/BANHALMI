@@ -278,7 +278,7 @@
           "@id": "https://spectrejournal.com/the-hungarian-spring/#article"
         },
         {
-          "@id": "https://politicsuk.com/news/a-new-dawn-for-hungary-the-election-that-ended-the-16-year-orban-era/#article"
+          "@id": "https://about.politicsuk.com/news/a-new-dawn-for-hungary-the-election-that-ended-the-16-year-orban-era/#article"
         },
         {
           "@id": "https://www.americanthinker.com/articles/2026/04/hungary_a_thorny_transition_after_the_election.html#article"
@@ -666,8 +666,8 @@
     },
     {
       "@type": "NewsArticle",
-      "@id": "https://politicsuk.com/news/a-new-dawn-for-hungary-the-election-that-ended-the-16-year-orban-era/#article",
-      "url": "https://politicsuk.com/news/a-new-dawn-for-hungary-the-election-that-ended-the-16-year-orban-era/",
+      "@id": "https://about.politicsuk.com/news/a-new-dawn-for-hungary-the-election-that-ended-the-16-year-orban-era/#article",
+      "url": "https://about.politicsuk.com/news/a-new-dawn-for-hungary-the-election-that-ended-the-16-year-orban-era/",
       "headline": "A New Dawn for Hungary: The Election That Ended the 16-Year Orbán Era",
       "datePublished": "2026-04-16",
       "inLanguage": "en",
@@ -944,7 +944,7 @@
     "https://easternherald.com/2026/06/10/hungary-anti-corruption-bill-eu-funds-magyar/",
     "https://ua.news/en/world/peter-madiar-pleminnik-eksprezidenta-ugorshchini-ta-onuk-suddi",
     "https://spectrejournal.com/the-hungarian-spring/",
-    "https://politicsuk.com/news/a-new-dawn-for-hungary-the-election-that-ended-the-16-year-orban-era/",
+    "https://about.politicsuk.com/news/a-new-dawn-for-hungary-the-election-that-ended-the-16-year-orban-era/",
     "https://www.americanthinker.com/articles/2026/04/hungary_a_thorny_transition_after_the_election.html",
     "https://themilitaryanalyst.com/2026/04/13/orban-surrenders-a-lesson-for-russia-europe-and-america/",
     "https://www.banhalmiphotography.com/media-usage.json",

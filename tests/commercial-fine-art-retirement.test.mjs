@@ -5,9 +5,9 @@ import { runInNewContext } from 'node:vm';
 const origin='https://www.banhalmiphotography.com';
 const read=p=>readFileSync(p,'utf8');
 const triples=[
- ['/fine-art/','/portrait/','/lifestyle/','/event-photography/','/','/services-2027/','/event-references/','https://www.banhalmi.art/#works'],
- ['/hu/muveszi-fotografia/','/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/','/hu/','/hu/szolgaltatasok-2027/','/hu/rendezvenyreferenciak/','https://www.banhalmi.art/hu/#works'],
- ['/de-at/fine-art/','/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/','/de-at/','/de-at/leistungen-2027/','/de-at/eventreferenzen/','https://www.banhalmi.art/de-at/#works']
+ ['/fine-art/','/portrait/','/lifestyle/','/event-photography/','/','/services-2027/','/references/','https://www.banhalmi.art/#works'],
+ ['/hu/muveszi-fotografia/','/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/','/hu/','/hu/szolgaltatasok-2027/','/hu/referenciak/','https://www.banhalmi.art/hu/#works'],
+ ['/de-at/fine-art/','/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/','/de-at/','/de-at/leistungen-2027/','/de-at/referenzen/','https://www.banhalmi.art/de-at/#works']
 ];
 const body=p=>read(p.slice(1)+'index.html');
 const sitemap=read('sitemap.xml');

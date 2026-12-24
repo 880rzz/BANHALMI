@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const data=JSON.parse(readFileSync('data/wiki-portrait-biographies.json','utf8'));
 const records=JSON.parse(readFileSync('data/wiki-portrait-uses.json','utf8'));
 const individual=JSON.parse(readFileSync('data/reference-individual-portrait-profiles.json','utf8'));
-const pages=['event-references/index.html','de-at/eventreferenzen/index.html','hu/rendezvenyreferenciak/index.html'];
+const pages=['references/index.html','de-at/referenzen/index.html','hu/referenciak/index.html'];
 const escaped=url=>url.replaceAll('&','&amp;');
 for(const [i,page] of pages.entries())test(page+' shows seven verified portrait profiles without relabelling credit',()=>{
  const html=readFileSync(page,'utf8');

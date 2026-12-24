@@ -24,7 +24,7 @@ for(const l of locales)for(const w of [320,390,768,960,1440,1920]){
   for(const p of await continuity.locator('.structural-prose > p').all())await expect(p).toHaveCSS('color','rgb(244, 246, 251)');
   await geometry(page,'#professional-continuity .structural-prose');
 
-  await expect(page.locator('script[src*="mega-menu.js?v=20261224-signature-menu-v2"]')).toHaveCount(1,{timeout:10000});
+  await expect(page.locator('script[src*="mega-menu.js?v=20261224-consent-menu-v3"]')).toHaveCount(1,{timeout:10000});
   const labels={
     '/':['Vikó Speier – Creative Production Lead','Photographer and AmCham Austria liaison.'],
     '/hu/':['Speier Vikó – kreatív produkciós vezető','Fotográfus és AmCham Austria-kapcsolattartó.'],

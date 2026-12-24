@@ -7,7 +7,7 @@ import {referenceElement} from '../tools/reference-entry-schema.mjs';
 import {referenceLinkKey} from '../tools/reference-link-identity.mjs';
 
 const base='https://www.banhalmiphotography.com';
-const paths=['/event-references/','/de-at/eventreferenzen/','/hu/rendezvenyreferenciak/'];
+const paths=['/references/','/de-at/referenzen/','/hu/referenciak/'];
 const locale=['en','de-AT','hu-HU'];
 const json=JSON.parse(fs.readFileSync('public-reference-catalog.json','utf8'));
 const getId=url=>new URL(url).hash.slice(1);

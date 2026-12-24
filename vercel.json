@@ -7,6 +7,9 @@
     }
   },
   "redirects": [
+    {"source": "/de-at/eventreferenzen", "destination": "/de-at/referenzen/", "permanent": true},
+    {"source": "/hu/rendezvenyreferenciak", "destination": "/hu/referenciak/", "permanent": true},
+    {"source": "/event-references", "destination": "/references/", "permanent": true},
     {
       "source": "/de-at/trust/",
       "destination": "/de-at/vertrauen/",

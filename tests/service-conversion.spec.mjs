@@ -6,7 +6,7 @@ const groups = [
   ['event-photography','hu/rendezvenyfotozas','de-at/eventfotografie'],
   ['fine-art','hu/muveszi-fotografia','de-at/fine-art'],
 ];
-const archives=['/event-references/','/hu/rendezvenyreferenciak/','/de-at/eventreferenzen/'];
+const archives=['/references/','/hu/referenciak/','/de-at/referenzen/'];
 for(const [kind,routes] of groups.entries()) for(const [locale,route] of routes.entries()){
   test('/'+route+'/ keeps a single service flow, without named showcases',async({page})=>{
     await page.goto('/'+route+'/');

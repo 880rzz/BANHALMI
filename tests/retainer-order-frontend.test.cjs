@@ -195,9 +195,9 @@ test('single-column menu fits a short viewport and expanded routes scroll in eve
         '/de-at/':['/de-at/anfrage/','/de-at/fotografie-monatskontingent/']
       };
       const references = {
-        '/': '/event-references/',
-        '/hu/': '/hu/rendezvenyreferenciak/',
-        '/de-at/': '/de-at/eventreferenzen/'
+        '/': '/references/',
+        '/hu/': '/hu/referenciak/',
+        '/de-at/': '/de-at/referenzen/'
       };
       for(const [group,count] of [['services',3],['prices',2],['work',4],['journal',4],['about',4],['contact',4]]){
         const chapter=menu.locator('[data-menu-group="'+group+'"]');

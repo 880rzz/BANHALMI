@@ -35,9 +35,9 @@ for (const [index,record] of legacyRecords.entries()) {
   assert.match(record.relationshipGuardrail, /endorsement/);
 }
 for (const [path, destination] of [
-  ["event-photography/index.html","event-references/index.html"],
-  ["hu/rendezvenyfotozas/index.html","hu/rendezvenyreferenciak/index.html"],
-  ["de-at/eventfotografie/index.html","de-at/eventreferenzen/index.html"],
+  ["event-photography/index.html","references/index.html"],
+  ["hu/rendezvenyfotozas/index.html","hu/referenciak/index.html"],
+  ["de-at/eventfotografie/index.html","de-at/referenzen/index.html"],
 ]) {
   const event = readFileSync(path, "utf8");
   const html = readFileSync(destination, "utf8");

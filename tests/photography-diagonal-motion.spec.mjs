@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 
 const editions=[
  ['/','main #services','h2'],
- ['/hu/rendezvenyreferenciak/','.event-reference-site-hero','h1'],
+ ['/hu/referenciak/','.event-reference-site-hero','h1'],
  ['/de-at/brand/','[data-service-first-fold]','h1'],
  ['/event-photography/','[data-service-first-fold]','h1'],
 ];
@@ -78,7 +78,7 @@ test('without native timeline support the original static fade stays in place',a
     CSS.supports=(name,value)=>name==='animation-timeline'?false:supported(name,value);
   });
   await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.goto('/event-references/',{waitUntil:'domcontentloaded'});
+  await page.goto('/references/',{waitUntil:'domcontentloaded'});
   const hero=page.locator('.event-reference-site-hero');
   await expect(hero).not.toHaveAttribute('data-bn-diagonal-motion');
   await expect(hero).toHaveCSS('background-image',/blue-index\.svg/);

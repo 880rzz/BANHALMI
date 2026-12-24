@@ -16,9 +16,9 @@ assert.match(record.creditContext, /📷: Bánhalmi Norbert/);
 assert.ok(trust.services.event.externalEvidenceIds.includes(id));
 
 const pages = [
-  'event-references/index.html',
-  'hu/rendezvenyreferenciak/index.html',
-  'de-at/eventreferenzen/index.html',
+  'references/index.html',
+  'hu/referenciak/index.html',
+  'de-at/referenzen/index.html',
 ];
 for (const path of pages) {
   const html = fs.readFileSync(path, 'utf8');

@@ -42,7 +42,7 @@ for(const group of groups){
     check(s.includes('Q56391118'),path+': verified person identifier');
     check(/Wien|Vienna|Bécs/.test(s)&&/Budapest/.test(s),path+': Vienna/Budapest intent');
     const main=s.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] || '';
-    const archive=['/event-references/','/hu/rendezvenyreferenciak/','/de-at/eventreferenzen/'][i];
+    const archive=['/references/','/hu/referenciak/','/de-at/referenzen/'][i];
     check(main.split('href="'+archive+'"').length===2 && !main.includes('href="'+archive+'#'),path+': exactly one complete localized reference archive link');
     check(!main.includes('href="'+rapidReference+'"'),path+': no additional reference download on the service page');
     check(fs.existsSync(rapidReference.slice(1)) && fs.statSync(rapidReference.slice(1)).size>0,path+': retained reference PDF resource exists and is nonempty');

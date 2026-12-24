@@ -2,9 +2,9 @@ import {test, expect} from '@playwright/test';
 import {createHash} from 'node:crypto';
 
 const locales=[
-  {routes:['/portrait/','/lifestyle/','/event-photography/'],title:'Pricing & packages',labels:['References','Monthly plan · Vienna firms','One-off quote'],ref:'/event-references/',monthly:'/monthly-photography/',quote:'/requestaquote/'},
-  {routes:['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/'],title:'Árak és csomagajánlatok',labels:['Referenciák','Havi keret · bécsi cégek','Alkalmi ajánlat'],ref:'/hu/rendezvenyreferenciak/',monthly:'/hu/havi-ceges-fotokeret/',quote:'/hu/ajanlatkeres/'},
-  {routes:['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/'],title:'Preise & Pakete',labels:['Referenzen','Monatsplan · Wiener Firmen','Einmaliges Angebot'],ref:'/de-at/eventreferenzen/',monthly:'/de-at/fotografie-monatskontingent/',quote:'/de-at/anfrage/'}
+  {routes:['/portrait/','/lifestyle/','/event-photography/'],title:'Pricing & packages',labels:['References','Monthly plan · Vienna firms','One-off quote'],ref:'/references/',monthly:'/monthly-photography/',quote:'/requestaquote/'},
+  {routes:['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/'],title:'Árak és csomagajánlatok',labels:['Referenciák','Havi keret · bécsi cégek','Alkalmi ajánlat'],ref:'/hu/referenciak/',monthly:'/hu/havi-ceges-fotokeret/',quote:'/hu/ajanlatkeres/'},
+  {routes:['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/'],title:'Preise & Pakete',labels:['Referenzen','Monatsplan · Wiener Firmen','Einmaliges Angebot'],ref:'/de-at/referenzen/',monthly:'/de-at/fotografie-monatskontingent/',quote:'/de-at/anfrage/'}
 ];
 const portraitOrder='5d5a3928fa70055c9df456e58d2e3a519c1a6882013b85c6297a739c29f93727';
 const spread=values=>Math.max(...values)-Math.min(...values);

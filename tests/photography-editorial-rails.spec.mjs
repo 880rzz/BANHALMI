@@ -1,9 +1,9 @@
 import { expect,test } from '@playwright/test';
 
 const editions=[
-  ['/', '/event-references/', ['/portrait/','/lifestyle/','/event-photography/']],
-  ['/hu/', '/hu/rendezvenyreferenciak/', ['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/']],
-  ['/de-at/', '/de-at/eventreferenzen/', ['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/']]
+  ['/', '/references/', ['/portrait/','/lifestyle/','/event-photography/']],
+  ['/hu/', '/hu/referenciak/', ['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/']],
+  ['/de-at/', '/de-at/referenzen/', ['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/']]
 ];
 const viewportWidths=[320,390,820,1024,1440];
 const ruleForHeading=el=>{
@@ -338,7 +338,7 @@ for(const [home] of editions)for(const viewport of [{width:390,height:844},{widt
    tonal paper/navy fill. Exercise browser paint, not just CSS declarations. */
 test('shared paper and navy diagonal assets leave the final rows transparent',async({page})=>{
   await page.setViewportSize({width:1024,height:768});
-  await page.goto('/event-references/',{waitUntil:'domcontentloaded'});
+  await page.goto('/references/',{waitUntil:'domcontentloaded'});
   const consent=page.locator('.cookie.show [data-decline]');
   if(await consent.isVisible())await consent.click();
   const variants=['paper-rail-fade','navy-rail-fade','paper-fold','paper-counter','paper-mount','blue-fold','blue-register','blue-index'];

@@ -108,7 +108,7 @@ for (const path of pages) {
   }
 }
 
-for (const [path, referencePath] of [['/event-photography/', '/event-references/'], ['/hu/rendezvenyfotozas/', '/hu/rendezvenyreferenciak/'], ['/de-at/eventfotografie/', '/de-at/eventreferenzen/']]) {
+for (const [path, referencePath] of [['/event-photography/', '/references/'], ['/hu/rendezvenyfotozas/', '/hu/referenciak/'], ['/de-at/eventfotografie/', '/de-at/referenzen/']]) {
   test(`event reading sections stay closed and preserve native navigation: ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(path);

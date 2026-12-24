@@ -193,7 +193,7 @@ const proofServices = [
   ['brand', ['lifestyle', 'hu/brand', 'de-at/brand'], ['reference-entry-b4352411ba8c91223040', 'reference-entry-9eaf46acf580d49a33db']],
   ['event', ['event-photography', 'hu/rendezvenyfotozas', 'de-at/eventfotografie'], ['published-golin-ketchum-christmas-2026', 'reference-entry-dbc31cd8ce85b38c8421']]
 ];
-const archives = ['/event-references/', '/hu/rendezvenyreferenciak/', '/de-at/eventreferenzen/'];
+const archives = ['/references/', '/hu/referenciak/', '/de-at/referenzen/'];
 // Historical art evidence must still be reachable after consolidation.
 for(const archive of archives){
  const html=fs.readFileSync(archive.slice(1)+'index.html','utf8');
