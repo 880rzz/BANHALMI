@@ -53,7 +53,12 @@ for(const route of ['/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/'])for
   await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(route,{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);
   const reject=page.locator('.cookie.show [data-decline]');if(await reject.isVisible())await reject.click();
   const closing=page.locator('[data-quote-next-steps]');await expect(closing).toHaveCSS('background-image',/confluence\.svg.*radial-gradient.*linear-gradient/);
-  await contrastAtText(page,closing.locator('h2'),4.5);
+  const title=page.locator('.quote-hero h1');
+  await expect(title).toHaveCSS('color','rgb(244, 246, 251)');
+  await expect(title).toHaveCSS('-webkit-text-fill-color','rgba(0, 0, 0, 0)');
+  await expect(title).toHaveCSS('background-clip','text');
+  await contrastAtText(page,title,4.5,true);
+  await contrastAtText(page,closing.locator('h2'),4.5,true);
   await contrastAtText(page,closing.locator('p').first(),4.5);
 });
 

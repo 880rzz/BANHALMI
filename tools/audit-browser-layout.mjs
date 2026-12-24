@@ -256,8 +256,17 @@ for(const heading of document.querySelectorAll('main h1,main .section-head h2,ma
     :ornamentAbsent;
   if(Math.abs(parseFloat(css.fontSize)-size)>.5 || (title?weight<650:weight>500) || contentInset>.5 || !correctRule)
     badOverlap.push(`${tag(heading)}: typography, aligned text or the editorial marker failed`);
-  if(heroTitle && hero.matches('.quote-hero') && css.webkitTextFillColor!=='rgb(244, 246, 251)')
-    badOverlap.push('quote hero title must remain readable on navy');
+  // Actual contrast over the painted text rail is pixel-tested in approved-opal-paint.
+  // Here verify the accessible solid fallback and all ink stops over that fallback;
+  // distant decorative background stops do not necessarily intersect the title.
+  if(heroTitle && hero.matches('.quote-hero') && !matchMedia('(forced-colors: active)').matches){
+    const paint=getComputedStyle(hero),base=rgba(paint.backgroundColor),
+      inkStops=[...(css.backgroundImage.match(/rgba?\([^)]*\)/g)||[])].map(rgba).filter(Boolean);
+    if(css.color!=='rgb(244, 246, 251)'||css.webkitTextFillColor!=='rgba(0, 0, 0, 0)'||css.backgroundClip!=='text'||
+      !css.backgroundImage.includes('linear-gradient')||inkStops.length!==3||!base||
+      inkStops.some(ink=>ratio(blend(ink,base),base)<4.5))
+      badOverlap.push('quote hero title must retain accessible white-to-gold gradient and solid fallback');
+  }
 }
 // The closing quote action paints text on a navy gradient, not merely a navy base color.
 const quoteNextSteps=document.querySelector('[data-quote-next-steps]');

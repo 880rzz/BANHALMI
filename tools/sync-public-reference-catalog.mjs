@@ -466,13 +466,73 @@ const exactSupplementalPressLeads=new Map([
   ]
  ]
 ]);
+// Exact reviewed Vikó image/source pairs; no generic cross-origin or client inference.
+const exactVikoCovers=new Map([
+ [
+  "https://uniside.hu/service-design-day-uniside-kerekasztal-sziget-vakvarju-elte-szolgaltatas/",
+  [
+   "https://cms.uniside.hu/wp-content/uploads/2026/10/Photo-2026.-10.-15.-15-19-34-scaled.jpg",
+   "/assets/img/events/reference-covers/viko-service-design-day-photo.webp",
+   "Speier Vikó",
+   false
+  ]
+ ],
+ [
+  "https://thepactmusicsociety.wordpress.com/2020/06/14/career-highlights-budapest-based-photographer-viko-speier-takes-on-a-viscerally-artistic-project-for-an-art-based-magazine-after-recording-artist-christones-newest-release/",
+  [
+   "https://thepactmusicsociety.wordpress.com/wp-content/uploads/2020/06/img_0313.jpg",
+   "/assets/img/events/reference-covers/viko-christone-photo.webp",
+   "Viko Speier",
+   false
+  ]
+ ],
+ [
+  "https://maltai.hu/cikk/hir/3160",
+  [
+   "https://static.wixstatic.com/media/94a708_9d94b7a7689547e885cfb82b7c5440ef~mv2.jpg",
+   "/assets/img/events/reference-covers/viko-balatoni-bormamor-photo.webp",
+   "Speier Vikó",
+   true
+  ]
+ ],
+ [
+  "https://www.milcclub.com/post/styled-shoot-tihany",
+  [
+   "https://static.wixstatic.com/media/b0aee1_a53684bb962442ddb42900fe3ac5b684~mv2.jpg",
+   "/assets/img/events/reference-covers/viko-tihany-styled-photo.webp",
+   "Speier Viktória",
+   false
+  ]
+ ],
+ [
+  "https://www.milcclub.com/post/a-sz%C3%B3-amit-keresek",
+  [
+   "https://static.wixstatic.com/media/b0aee1_4dd599d95c424129aadaa7e1e3a79a4e~mv2.jpg",
+   "/assets/img/events/reference-covers/viko-medvesi-photo.webp",
+   "Speier Vikó",
+   false
+  ]
+ ],
+ [
+  "https://www.eea.europa.eu/highlights/milan-uhersky-brod-nicosia-take",
+  [
+   "https://static.wixstatic.com/media/94a708_d763cc8c6891438da2c93a47f2243cfe~mv2.jpg",
+   "/assets/img/events/reference-covers/viko-sunrise-ride-photo.webp",
+   "Viktória Speier",
+   false
+  ]
+ ]
+]);
 const supplementalCoverByUrl=new Map(), supplementalCoverByPath=new Map();
 for(const image of read('data/reference-priority-covers.json')){
  const url=normalize(image.url), source=image.photoSource&&normalize(image.photoSource);
  const primary=items.find(r=>url&&identity(r.url)===identity(url));
  const verifiedLead=exactSupplementalPressLeads.get(url);
+ const approvedViko=exactVikoCovers.get(url);
+ const exactViko=source===approvedViko?.[0]&&image.path===approvedViko?.[1]&&image.credit===approvedViko?.[2];
+ const separateViko=Boolean(exactViko&&approvedViko[3]&&image.separateCoverCredit===true);
  const approvedPhotoSource=url&&source&&(new URL(source).origin===new URL(url).origin||
-   (source===verifiedLead?.[0]&&image.path===verifiedLead[1]));
+   (source===verifiedLead?.[0]&&image.path===verifiedLead[1])||exactViko);
  const bookCover=bookByUrl.get(url)?.cover;
  const verifiedBookCover=image.bookCover===true&&bookCover&&bookCover.source===source&&bookCover.credit===image.credit;
  const excerptPage=image.sourcePage&&normalize(image.sourcePage);
@@ -486,7 +546,8 @@ for(const image of read('data/reference-priority-covers.json')){
    !Number.isInteger(image.width)||image.width<(image.photoSource?250:110)||!Number.isInteger(image.height)||image.height<(image.photoSource?170:15)||
    !Array.isArray(image.alt)||image.alt.length!==3||!image.alt.every(x=>text(x))||
    (image.bookCover&&!verifiedBookCover)||
-   (image.photoSource?(!approvedPhotoSource||(!verifiedBookCover&&image.credit!==primary.credit)):!!image.credit))
+   (image.separateCoverCredit&&!separateViko)||
+   (image.photoSource?(!approvedPhotoSource||(!verifiedBookCover&&!separateViko&&image.credit!==primary.credit)):!!image.credit))
   throw Error('Invalid matched supplemental cover: '+image.url);
  supplementalCoverByUrl.set(primary.url,image);
  supplementalCoverByPath.set(image.path,image);
@@ -1243,7 +1304,7 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
  const supplemental=supplementalCoverByUrl.get(r.url);
  if(supplemental){
   if(item.media?.toString().trim())throw Error('Supplemental cover would replace a visual: '+r.url);
-  item.media='<figure class="event-reference-story-figure"'+(supplemental.photoSource?'':' data-source-text-excerpt')+'><img src="'+escape(supplemental.path)+'" width="'+supplemental.width+'" height="'+supplemental.height+'" alt="'+escape(supplemental.alt[i])+'" loading="lazy" decoding="async"></figure>';
+  item.media='<figure class="event-reference-story-figure"'+(supplemental.photoSource?'':' data-source-text-excerpt')+'><img src="'+escape(supplemental.path)+'" width="'+supplemental.width+'" height="'+supplemental.height+'" alt="'+escape(supplemental.alt[i])+'" loading="lazy" decoding="async">'+(supplemental.separateCoverCredit?'<figcaption>'+escape(copy[i].photo)+': '+escape(supplemental.credit)+'</figcaption>':'')+'</figure>';
   item.variant='illustrated';
  }
  if(!subordinate)applyOwnerCover(item,r,i);
@@ -1637,6 +1698,11 @@ for(const [i,path] of paths.entries()){
      if(book){if(node.about)throw Error('Book cannot replace an existing topic: '+card.id);
        for(const source of book.externalSources||[])if(!card.visibleSourceURLs.some(url=>referenceLinkKey(url,canonical)===referenceLinkKey(source.url,canonical)))throw Error('Book citation is not visible on its reference card: '+source.url);
        node.about=bookTopic(book,i);}
+     if(card.id===referenceRecordAnchor(identity('https://uniside.hu/service-design-day-uniside-kerekasztal-sziget-vakvarju-elte-szolgaltatas/'))){
+       const extra=timelineGroups.get('https://uniside.hu/service-design-day-uniside-kerekasztal-sziget-vakvarju-elte-szolgaltatas/').related.map(r=>r.url);
+       for(const url of extra)if(!card.visibleSourceURLs.includes(url))throw Error('UNIside source not visible: '+url);
+       node.citation=[...new Set([...(node.citation||[]),...extra])];
+     }
      attachPublicFacts(node,card,i,canonical);
      if(card.schema)entryNodes.push(card.schema);
      const url=canonical+'#'+card.id;

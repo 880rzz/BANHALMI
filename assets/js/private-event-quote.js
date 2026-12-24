@@ -37,21 +37,24 @@
 
   function durationLabels(f,privateMode){var c=copy[language(f)]||copy.en;f.querySelectorAll('[name="event_duration"]').forEach(function(input){var label=input.closest('label');if(!label)return;if(!label.hasAttribute('data-corporate-html'))label.setAttribute('data-corporate-html',label.innerHTML);var code=input.value;if(privateMode){if(code==='eventBusiness'||code==='eventFullDay'){label.hidden=true;input.disabled=true;if(input.checked){var preferred=f.querySelector('[name="event_duration"][value="'+privateDuration+'"]');if(preferred)preferred.checked=true;}return;}label.hidden=false;input.disabled=false;var text=c.dur[code];if(!text)return;var checked=input.checked,id=input.id,type=input.type,name=input.name,value=input.value;label.innerHTML='';var fresh=document.createElement('input');fresh.type=type;fresh.name=name;fresh.value=value;fresh.checked=checked;if(id)fresh.id=id;label.appendChild(fresh);var s=document.createElement('span');var item=window.BANHALMI_PRIVATE_EVENT_PRICING.packages.find(function(p){return p.durationHours===({event60:1,event120:2,event180:3,event240:4})[code];});var hu=language(f)==='hu';s.textContent=text+(item?' \u00b7 '+new Intl.NumberFormat(hu?'hu-HU':language(f)==='de'?'de-AT':'en-GB',{style:'currency',currency:hu?'HUF':'EUR',maximumFractionDigits:0}).format(hu?item.grossHUF:item.grossEUR):'');label.appendChild(s);}else{var html=label.getAttribute('data-corporate-html');if(html!=null)label.innerHTML=html;label.hidden=false;var restored=label.querySelector('[name="event_duration"]');if(restored)restored.disabled=false;}});}
 
-  function sync(f,replaceUrl){if(!f)return;var privateMode=isPrivate(f);var priorMode=f.getAttribute('data-private-mode-rendered');if(priorMode!==String(privateMode)){
+  function sync(f,replaceUrl,skipPaint){if(!f)return;var privateMode=isPrivate(f);var priorMode=f.getAttribute('data-private-mode-rendered');if(priorMode!==String(privateMode)){
       // Initial public controls already have the correct copy. Rewriting them from innerHTML here would erase the selected public deep-link duration.
       if(privateMode){var preferred=f.querySelector('[name="event_duration"][value="'+privateDuration+'"]');if(preferred)preferred.checked=true;}
       if(privateMode||priorMode!==null)durationLabels(f,privateMode);
       f.setAttribute('data-private-mode-rendered',String(privateMode));
     }setServiceContext(f);setUrl(f,replaceUrl);var ret=f.querySelector('[name="retouched_images"]');var retLabel=f.querySelector('[data-retouch-label]');if(isPrivate(f)){if(ret)ret.max='500';if(retLabel)retLabel.textContent=language(f)==='hu'?'Becsült átadott képek':language(f)==='de'?'Voraussichtlich gelieferte Bilder':'Estimated delivered images';}
     f.querySelectorAll('[data-private-event-guide]').forEach(function(el){el.hidden=!isPrivate(f);});f.querySelectorAll('[data-corporate-event-guide]').forEach(function(el){el.hidden=isPrivate(f);});
-    var q=api();if(q&&typeof q.paint==='function')q.paint(f);
+    var q=api();if(!skipPaint&&q&&typeof q.paint==='function')q.paint(f);
   }
 
   function requestedPrivate(){try{return (new URLSearchParams(location.search).get('service')||'').toLowerCase()==='private-event';}catch(_){return false;}}
   document.addEventListener('DOMContentLoaded',function(){
     var f=form();if(!f)return;var p=cloneCategoryCard(f);
     if(p&&requestedPrivate()){p.checked=true;var d=f.querySelector('[name="event_duration"][value="'+privateDuration+'"]');if(d)d.checked=true;}
-    sync(f,false);
+    // The core has already painted the verified zero estimate on an untouched quote.
+    // Keep every selected, restored, private or unavailable-pricing startup unchanged.
+    var q=api();var pristine=!!(q&&typeof q.isPricingReady==='function'&&q.isPricingReady()&&!f.querySelector('[name="category"]:checked'));
+    sync(f,false,pristine);
     f.addEventListener('change',function(ev){
       if(isPrivate(f)&&ev.target.name==='event_duration')privateDuration=ev.target.value;
       if(ev.target.name==='private_event_city'){

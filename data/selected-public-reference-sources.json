@@ -402,8 +402,28 @@
       "HIPStudio · Ankündigung einer Babyfotografie-Ausstellung",
       "HIPStudio · tervezett babafotó-kiállítás bejelentése"
     ],
-    "sources": [],
-    "date": "2010-03-07"
+    "sources": [
+      "https://polgarnoemi-oldala.hupont.hu/85/babafotokiallitas",
+      "https://polgarnoemi-oldala.hupont.hu/91/babadivat-babafoto-kiallitas-megnyitoja"
+    ],
+    "date": "2010-03-07",
+    "sourceLabels": [
+      [
+        "Original announcement",
+        "Polgár Noémi · Charity baby photography exhibition",
+        "Polgár Noémi · Exhibition opening report"
+      ],
+      [
+        "Originalankündigung",
+        "Polgár Noémi · Benefiz-Ausstellung mit Babyfotografie",
+        "Polgár Noémi · Bericht zur Ausstellungseröffnung"
+      ],
+      [
+        "Eredeti bejelentés",
+        "Polgár Noémi · Jótékonysági babafotó-kiállítás",
+        "Polgár Noémi · Beszámoló a kiállítás megnyitójáról"
+      ]
+    ]
   },
   {
     "url": "https://epa.oszk.hu/01900/01927/00394/#3948",
@@ -957,5 +977,166 @@
       "name": "Bánhalmi Norbert",
       "id": "https://www.banhalmi.art/#about"
     }
+  },
+  {
+    "url": "https://uniside.hu/service-design-day-uniside-kerekasztal-sziget-vakvarju-elte-szolgaltatas/",
+    "title": "Service Design Day Budapest · UNIside panel",
+    "titles": [
+      "Service Design Day Budapest · UNIside panel",
+      "Service Design Day Budapest · UNIside-Podium",
+      "Service Design Day Budapest · UNIside-kerekasztal"
+    ],
+    "publisher": "UNIside",
+    "kind": "press",
+    "date": "2026-10-19",
+    "dateKind": "publication",
+    "credit": "Speier Vikó",
+    "sources": [
+      "https://servicedesignconf.com/session/pszichologiai-biztonsag-a-kivalo-ugyfelelmeny-szolgalataban/"
+    ],
+    "places": [
+      "Central European University (CEU), Budapest",
+      "Central European University (CEU), Budapest",
+      "Közép-európai Egyetem (CEU), Budapest"
+    ]
+  },
+  {
+    "url": "https://uniside.hu/service-design-day-2026-ai-mesterseges-intelligencia-szolgaltatas-konferencia/",
+    "title": "UNIside · AI and service innovation",
+    "titles": [
+      "UNIside · AI and service innovation",
+      "UNIside · KI und Serviceinnovation",
+      "UNIside · AI és szolgáltatásinnováció"
+    ],
+    "publisher": "UNIside",
+    "kind": "press",
+    "date": "2026-10-16",
+    "dateKind": "publication",
+    "credit": "Speier Vikó",
+    "sources": []
+  },
+  {
+    "url": "https://uniside.hu/ai-service-design-day-gerendai-sziget-konferencia-beszamolo/",
+    "title": "UNIside · Gerendai and conference insights",
+    "titles": [
+      "UNIside · Gerendai and conference insights",
+      "UNIside · Gerendai und Konferenzeinblicke",
+      "UNIside · Gerendai és a konferencia tanulságai"
+    ],
+    "publisher": "UNIside",
+    "kind": "press",
+    "date": "2026-10-21",
+    "dateKind": "publication",
+    "credit": "Speier Vikó",
+    "sources": []
+  },
+  {
+    "url": "https://www.filharmonikusok.hu/wp-content/uploads/2020/03/nfz_musorfuzet_martonvasar_2020_web.pdf",
+    "title": "National Philharmonic programme · Kristóf Tóth portrait",
+    "titles": [
+      "National Philharmonic programme · Kristóf Tóth portrait",
+      "Programm der Ungarischen Nationalphilharmonie · Porträt Kristóf Tóth",
+      "Nemzeti Filharmonikusok műsorfüzete · Tóth Kristóf portréja"
+    ],
+    "publisher": "Nemzeti Filharmonikusok",
+    "kind": "press",
+    "date": "2020-07-04",
+    "dateKind": "event",
+    "credit": "Speier Viktória",
+    "sources": [],
+    "places": [
+      "Brunszvik Castle Park, Martonvásár",
+      "Schlosspark Brunszvik, Martonvásár",
+      "Brunszvik-kastély parkja, Martonvásár"
+    ]
+  },
+  {
+    "url": "https://thepactmusicsociety.wordpress.com/2020/06/14/career-highlights-budapest-based-photographer-viko-speier-takes-on-a-viscerally-artistic-project-for-an-art-based-magazine-after-recording-artist-christones-newest-release/",
+    "title": "Artist Reach · Christone promotional portrait",
+    "titles": [
+      "Artist Reach · Christone promotional portrait",
+      "Artist Reach · Christone-Promoporträt",
+      "Artist Reach · Christone promóciós portréja"
+    ],
+    "publisher": "Artist Reach",
+    "kind": "press",
+    "date": "2020-06-14",
+    "dateKind": "publication",
+    "credit": "Viko Speier",
+    "sources": [
+      "https://www.vikospeier.com/en/media"
+    ]
+  },
+  {
+    "url": "https://maltai.hu/cikk/hir/3160",
+    "title": "Balatoni Bormámor charity photography exhibition",
+    "titles": [
+      "Balatoni Bormámor charity photography exhibition",
+      "Benefiz-Fotoausstellung Balatoni Bormámor",
+      "Balatoni Bormámor jótékonysági fotókiállítás"
+    ],
+    "publisher": "Magyar Máltai Szeretetszolgálat",
+    "kind": "press",
+    "date": "2018-08-27",
+    "dateKind": "publication",
+    "sources": [
+      "https://www.vikospeier.com/media",
+      "https://www.vikospeier.com/balatoni-borm%C3%A1mor-2018"
+    ],
+    "places": [
+      "Balatonalmádi Wine Festival",
+      "Weinfestival Balatonalmádi",
+      "Almádi Borfesztivál"
+    ]
+  },
+  {
+    "url": "https://www.milcclub.com/post/styled-shoot-tihany",
+    "title": "Olympus Styled Shoot · Tihany",
+    "titles": [
+      "Olympus Styled Shoot · Tihany",
+      "Olympus Styled Shoot · Tihany",
+      "Olympus Styled Shoot · Tihany"
+    ],
+    "publisher": "Olympus MILC Club",
+    "kind": "press",
+    "date": "2021-05-01",
+    "dateKind": "publication",
+    "credit": "Speier Viktória",
+    "sources": [
+      "https://www.youtube.com/watch?v=uvjCBoOtppw"
+    ]
+  },
+  {
+    "url": "https://www.milcclub.com/post/a-sz%C3%B3-amit-keresek",
+    "title": "Medvesi Photography Marathon · Olympus team",
+    "titles": [
+      "Medvesi Photography Marathon · Olympus team",
+      "Medvesi-Fotomarathon · Olympus-Team",
+      "Medvesi Fotós Maraton · Olympus csapat"
+    ],
+    "publisher": "Olympus MILC Club",
+    "kind": "press",
+    "date": "2020-10-14",
+    "dateKind": "publication",
+    "credit": "Speier Vikó",
+    "sources": []
+  },
+  {
+    "url": "https://www.eea.europa.eu/highlights/milan-uhersky-brod-nicosia-take",
+    "title": "Sunrise ride · EEA My City Public Choice Award",
+    "titles": [
+      "Sunrise ride · EEA My City Public Choice Award",
+      "Sunrise ride · EEA My City Publikumspreis",
+      "Sunrise ride · EEA My City közönségdíj"
+    ],
+    "publisher": "European Environment Agency",
+    "kind": "authority",
+    "date": "2016-10-31",
+    "dateKind": "publication",
+    "credit": "Viktória Speier",
+    "sources": [
+      "https://www.eea.europa.eu/en/newsroom/photo-competitions",
+      "https://www.vikospeier.com/media"
+    ]
   }
 ]

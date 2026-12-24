@@ -461,5 +461,37 @@
         "CsaládHáló · Wayback Machine"
       ]
     }
+  },
+  {
+    "primary": "https://uniside.hu/service-design-day-uniside-kerekasztal-sziget-vakvarju-elte-szolgaltatas/",
+    "related": [
+      "https://uniside.hu/service-design-day-2026-ai-mesterseges-intelligencia-szolgaltatas-konferencia/",
+      "https://uniside.hu/ai-service-design-day-gerendai-sziget-konferencia-beszamolo/"
+    ],
+    "eventDate": "2026-10-15",
+    "sourceLabels": {
+      "https://uniside.hu/service-design-day-2026-ai-mesterseges-intelligencia-szolgaltatas-konferencia/": [
+        "UNIside · report, 16 October",
+        "UNIside · Bericht, 16. Oktober",
+        "UNIside · beszámoló, október 16."
+      ],
+      "https://uniside.hu/ai-service-design-day-gerendai-sziget-konferencia-beszamolo/": [
+        "UNIside · report, 21 October",
+        "UNIside · Bericht, 21. Oktober",
+        "UNIside · beszámoló, október 21."
+      ]
+    }
+  },
+  {
+    "primary": "https://www.filharmonikusok.hu/wp-content/uploads/2020/03/nfz_musorfuzet_martonvasar_2020_web.pdf",
+    "related": [],
+    "printedPage": 8,
+    "archiveLabels": [
+      [
+        "National Philharmonic · programme, PDF page 8",
+        "Ungarische Nationalphilharmonie · Programm, PDF-Seite 8",
+        "Nemzeti Filharmonikusok · műsorfüzet, PDF 8. oldal"
+      ]
+    ]
   }
 ]

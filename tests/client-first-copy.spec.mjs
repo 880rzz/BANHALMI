@@ -91,7 +91,7 @@ for(const route of ['/portrait/','/hu/portre/','/de-at/portrait/'])for(const wid
   await expect(hero.locator('h1')).toHaveCSS('color','rgb(244, 246, 251)');
   await expect(hero.locator('.eyebrow')).toHaveCSS('color','rgb(243, 217, 161)');
   const colors=await light.evaluate(el=>({image:getComputedStyle(el).backgroundImage,fill:getComputedStyle(el).webkitTextFillColor,base:getComputedStyle(el.closest('section')).backgroundColor}));
-  expect(colors.image).toMatch(/rgb\(8, 109, 111\)/);expect(colors.fill).toBe('rgba(0, 0, 0, 0)');
+  expect(colors.image).toMatch(/rgb\(115, 83, 25\)/);expect(colors.fill).toBe('rgba(0, 0, 0, 0)');
   const L=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
   const base=L(colors.base.match(/\d+/g).slice(0,3).map(Number));
   for(const matched of colors.image.matchAll(/rgb\((\d+), (\d+), (\d+)\)/g)){const ink=L(matched.slice(1).map(Number));expect((base+.05)/(ink+.05)).toBeGreaterThanOrEqual(4.5);}
