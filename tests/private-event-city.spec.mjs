@@ -24,6 +24,34 @@ async function privateVenue(page,path){
  return form;
 }
 for(const path of routes){
+  test(path+' pristine quote avoids duplicate private-adapter paint and preserves the first selection',async({page})=>{
+    await page.addInitScript(()=>{
+      let engine;
+      window.__qaExternalQuotePaints=0;
+      Object.defineProperty(window,'BANHALMI_QUOTE',{configurable:true,get:()=>engine,set:value=>{
+        engine=value;
+        const paint=value.paint;
+        value.paint=function(...args){window.__qaExternalQuotePaints++;return paint.apply(this,args);};
+      }});
+    });
+    let posts=0;
+    await mockFormPost(page,route=>{posts++;return route.abort();});
+    await page.goto(path);
+    await openDetailedCalculator(page);
+    const form=page.locator('[data-smart-quote]');
+    await expect(form).toHaveAttribute('data-pricing-ready','true');
+    await expect(form).toHaveAttribute('data-private-mode-rendered','false');
+    await expect(form.locator('[data-private-event="true"]')).toHaveCount(1);
+    await expect(form.locator('[name="category"]:checked')).toHaveCount(0);
+    expect(await estimate(page)).toMatchObject({gross:0,category:'',pricingReady:true});
+    expect(await page.evaluate(()=>window.__qaExternalQuotePaints)).toBe(0);
+    await form.locator('[data-private-event="true"]').check();
+    await expect(form.locator('[data-private-event-guide]')).toBeVisible();
+    await expect(form.locator('[name="event_duration"][value="event120"]')).toBeChecked();
+    expect(await estimate(page)).toMatchObject({gross:590,canonicalPackageCode:'privateEvent120',serviceContext:'private-event'});
+    expect(await page.evaluate(()=>window.__qaExternalQuotePaints)).toBeGreaterThan(0);
+    expect(posts).toBe(0);
+  });
  test(path+' private venue uses city travel, not studio identity or a global fee override',async({page})=>{
   const form=await privateVenue(page,path);
   let e=await estimate(page);
