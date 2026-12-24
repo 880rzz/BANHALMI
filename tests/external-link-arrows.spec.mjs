@@ -268,22 +268,25 @@ for(const [route,title] of [['/','News'],['/hu/','Hírek'],['/de-at/','Aktuelles
   }
 }
 
-for(const [route,title] of [
- ['/event-photography/','View the original post (German)'],
- ['/hu/rendezvenyfotozas/','Az eredeti bejegyzés (németül)'],
- ['/de-at/eventfotografie/','Zum Originalbeitrag']
+// The owner retired named project highlights on the commercial service pages.
+// The identical source links remain in the dedicated reference collection.
+for(const [service,route,title] of [
+ ['/event-photography/','/event-references/','Original post · LinkedIn'],
+ ['/hu/rendezvenyfotozas/','/hu/rendezvenyreferenciak/','Eredeti poszt · LinkedIn'],
+ ['/de-at/eventfotografie/','/de-at/eventreferenzen/','Originalbeitrag · LinkedIn']
 ]){
  test('Editorial LinkedIn and legacy Flickr references use the same SVG treatment: '+route,async({page})=>{
+  await page.goto(service);
+  await expect(page.locator('a[href*="7539696963684896768"],a[href*="72177720336086811"]')).toHaveCount(0);
+  await expect(page.locator('[data-service-first-fold] a[href="'+route+'"]')).toHaveCount(1);
   await page.goto(route);
-  await page.evaluate(()=>document.querySelectorAll('main details').forEach(detail=>{detail.open=true;}));
-  const golin=page.locator('#golin-ketchum-austria a');
+  const golin=page.locator('#published-golin-ketchum-christmas-2026 a[href*="7539696963684896768"]');
   const concert=page.locator('a[href*="72177720336086811"]').first();
+  for(const source of [golin,concert])await source.evaluate(el=>{for(let node=el;node;node=node.parentElement){if(node.tagName==='DETAILS')node.open=true;}});
   await expect(golin).toHaveAccessibleName(title);
   for(const reference of [golin,concert]){
    await expect(reference.locator('svg.banhalmi-link-arrow path')).toHaveCount(1);
    await expect(reference).not.toContainText('↗');
-   await expect(reference).toHaveCSS('font-style','italic');
-   await expect(reference).toHaveCSS('text-decoration-line','none');
   }
   const footerLinkedIn=page.locator('[data-social-footer] a[href*="linkedin.com"]').first();
   await expect(footerLinkedIn.locator('svg.banhalmi-link-arrow')).toHaveCount(1);
@@ -388,8 +391,8 @@ for (const [route,role,locale,linkedin,channels] of [
   await page.setViewportSize({width,height:900});await page.goto(route,{waitUntil:'domcontentloaded'});
   const hero=page.locator(`[data-profile-portrait="${role}"]`),rail=hero.locator('.profile-portrait-rail'),figure=rail.locator('figure'),image=figure.locator('img'),social=rail.locator('a');
   await expect(social).toHaveCount(1);await expect(social).toHaveAttribute('href',linkedin);await expect(social).toHaveText({en:'LinkedIn profile',hu:'LinkedIn-profil',de:'LinkedIn-Profil'}[locale]);await expect(rail.locator('figure+ a.profile-portrait-social')).toHaveCount(1);await expect(hero.locator('.viko-profile-hero-actions')).toHaveCount(0);
-  const geometry=await figure.evaluate(async el=>{const im=el.querySelector('img');await im.decode();const f=el.getBoundingClientRect(),r=im.getBoundingClientRect(),a=el.nextElementSibling.getBoundingClientRect();return {width:f.width,height:f.height,iw:r.width,ih:r.height,nw:im.naturalWidth,nh:im.naturalHeight,delta:a.top-f.bottom,linkHeight:a.height,scroll:document.documentElement.scrollWidth-document.documentElement.clientWidth};});
-  expect(Math.abs(geometry.width-geometry.iw)).toBeLessThan(3);expect(Math.abs(geometry.height-geometry.ih)).toBeLessThan(3);expect(Math.abs(geometry.iw/geometry.ih-geometry.nw/geometry.nh)).toBeLessThan(.015);expect(geometry.delta).toBeGreaterThanOrEqual(10);expect(geometry.linkHeight).toBeGreaterThanOrEqual(44);expect(geometry.scroll).toBeLessThanOrEqual(1);
+  const geometry=await figure.evaluate(async el=>{const im=el.querySelector('img');await im.decode();const f=el.getBoundingClientRect(),r=im.getBoundingClientRect(),a=el.nextElementSibling.getBoundingClientRect();return {width:f.width,height:f.height,iw:r.width,ih:r.height,nw:im.naturalWidth,nh:im.naturalHeight,shape:getComputedStyle(el).borderRadius,crop:getComputedStyle(im).objectFit,src:im.currentSrc,delta:a.top-f.bottom,linkHeight:a.height,scroll:document.documentElement.scrollWidth-document.documentElement.clientWidth};});
+  expect(Math.abs(geometry.width-geometry.iw)).toBeLessThan(3);expect(Math.abs(geometry.height-geometry.ih)).toBeLessThan(3);expect(Math.abs(geometry.iw/geometry.ih-1)).toBeLessThan(.015);expect(geometry.shape).toBe("50%");expect(geometry.crop).toBe("cover");expect(geometry.nw).toBeGreaterThan(0);expect(geometry.nh).toBeGreaterThan(0);expect(geometry.src).toMatch(role==="norbert"?/official-wikimedia-portrait/:/speier-viko-profile/);expect(geometry.delta).toBeGreaterThanOrEqual(10);expect(geometry.linkHeight).toBeGreaterThanOrEqual(44);expect(geometry.scroll).toBeLessThanOrEqual(1);
   expect(await figure.evaluate(el=>getComputedStyle(el,"::after").content)).toBe("none");
   await expect(social).toHaveCSS("color","rgb(229, 204, 145)");
   const panel=page.locator('.profile-contact-panel');const fields=panel.locator('.profile-contact-field');await expect(panel).toHaveCount(1);await expect(fields).toHaveCount(3);await expect(panel.locator('.profile-contact-social')).toHaveAttribute('href',linkedin);

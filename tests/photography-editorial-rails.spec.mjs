@@ -62,15 +62,15 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
       // Light sections keep the text rail clear; the navy hero's optional art is
       // non-interactive and fades out before the next section instead of hard clipping.
       expect(surfaces.main.images).toBe('none');
-      expect(surfaces.approach).toMatchObject({ink:'none',base:'rgb(241, 243, 245)'});
+      expect(surfaces.approach).toMatchObject({ink:'none',base:'rgb(238, 236, 231)'});
       expect(surfaces.decisions).toMatchObject({ink:'none',base:'rgb(255, 255, 255)'});
       for(const paper of [surfaces.approach,surfaces.decisions]){
         expect(paper.images).toMatch(/linear-gradient\(.*(?:84|90)%\), linear-gradient\(135deg,/);
         expect(paper.images).toContain('linear-gradient(135deg,');
-        expect(paper.images).not.toMatch(/url\(|repeating-linear-gradient/);
+        expect(paper.images).toMatch(/diagonal\/paper-(mount|counter)\.svg/);expect(paper.images).not.toMatch(/repeating-linear-gradient/);
       }
       expect(surfaces.approach.images).not.toBe(surfaces.decisions.images);
-      expect(surfaces.decisions.images).toMatch(/^radial-gradient\(.*rgba\(0, 0, 0, 0\) 100%\), linear-gradient/);
+      expect(surfaces.decisions.images).toMatch(/^url\(.*paper-counter\.svg.*radial-gradient\(.*rgba\(0, 0, 0, 0\) 100%\), linear-gradient/);
       expect(surfaces.edge).toBeGreaterThan(0);
       expect(surfaces.hero).toMatchObject({base:'rgb(24, 57, 53)',inset:'0px',pointer:'none'});
       expect(surfaces.hero.images).toMatch(/^linear-gradient/);
@@ -187,7 +187,7 @@ for(const [home,reference,services] of editions)for(const width of viewportWidth
     expect(Math.abs(archive.cardOffset)).toBeLessThanOrEqual(1);
     checkRule(await page.locator('.event-reference-site-hero h1').evaluate(ruleForHeading));
     checkRule(await page.locator('.reference-work-list .reference-card-title').first().evaluate(ruleForHeading));
-    expect(archive.railSize).toMatch(/^min\(\d+%, \d+px\) auto, 100% 100%$/);
+    expect(archive.railSize).toMatch(/^100% auto, 100% 100%$/);
     expect(archive.railPaint).toMatch(/diagonal\/blue-.*linear-gradient/);
     expect(archive.railPosition).toMatch(/^100%|^right/);
     expect(archive.overflow).toBeLessThanOrEqual(1);

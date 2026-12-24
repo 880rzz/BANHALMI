@@ -194,7 +194,10 @@
     "homepageHeroMedia": {
       "reductionFraction": 0.15,
       "mobileUnchangedMaxPx": 0,
-      "tabletMinPx": 621,
+      "mobileRightFocalMaxPx": 768,
+      "mobileRightFocalHeight": "clamp(260px,82vw,620px)",
+      "mobileRightFocalObjectPosition": "right center",
+      "tabletMinPx": 769,
       "tabletMaxPx": 1179,
       "tabletHeightVw": 39.5604,
       "desktopMinPx": 1180,
