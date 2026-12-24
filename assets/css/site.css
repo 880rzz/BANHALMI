@@ -9342,8 +9342,8 @@ html body main.partner-reference-page .wiki-portrait-index li {
   border-block-start: 1px solid #c6b790;
   padding-block: clamp(18px,3.8vw,42px);
 }
-html body main.partner-reference-page .wiki-portrait-index figure { margin: 0; min-inline-size: 0; }
-html body main.partner-reference-page .wiki-portrait-index img { display: block; inline-size: 100%; block-size: auto; }
+html body main.partner-reference-page .wiki-portrait-index figure { margin: 0; min-inline-size: 0; inline-size:100%; max-inline-size:100%; }
+html body main.partner-reference-page .wiki-portrait-index img { display: block; inline-size: 100%; max-inline-size:100%; block-size: auto; max-block-size:none; object-fit:contain; }
 html body main.partner-reference-page .wiki-portrait-index figcaption { margin-top: .55rem; font-size: .82rem; }
 html body main.partner-reference-page .wiki-portrait-index h3 { margin: 0 0 .65rem; }
 html body main.partner-reference-page .wiki-portrait-index a { overflow-wrap: anywhere; }
@@ -9715,7 +9715,7 @@ html body main.partner-reference-page :is(#public-reference-catalog,#wikipedia-u
 html body main.partner-reference-page .wiki-portrait-index li { display:block; }
 html body main.partner-reference-page .wiki-portrait-index .reference-card {
   display:grid;
-  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  grid-template-columns:minmax(0,min(38%,22rem)) minmax(0,1fr);
   gap:clamp(.85rem,2.4vw,1.55rem);
   align-items:start;
 }

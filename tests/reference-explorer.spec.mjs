@@ -537,3 +537,24 @@ test('native year controls work without JavaScript',async({browser})=>{
     await expect(catalog.locator('details[name="reference-year"][open]')).toHaveAttribute('id','public-reference-2025');
   } finally {await page.close();}
 });
+
+// The original Wikimedia portrait should fill the exact allocated media track;
+// do not revive the legacy 13rem/20rem cap or crop the archival photograph.
+for(const [route] of pages)test(`Wikimedia portrait track uses full width without crop: ${route}`,async({page})=>{
+  test.setTimeout(120000);
+  await page.goto(route+'#wikipedia-uses',{waitUntil:'domcontentloaded'});
+  const wiki=page.locator('#wikipedia-uses');
+  await expect(wiki.locator('article[data-reference-card="wiki-index"]')).toHaveCount(7);
+  for(const width of [320,375,390,430,621,720,721,768,1024,1440,1920,3840]){
+    await page.setViewportSize({width,height:900});
+    const result=await wiki.evaluate(el=>({scroll:document.documentElement.scrollWidth,cards:[...el.querySelectorAll('article[data-reference-card="wiki-index"]')].map(a=>{
+      const media=a.querySelector('.reference-card-media').getBoundingClientRect(),img=a.querySelector('img'),rect=img.getBoundingClientRect(),copy=a.querySelector('.reference-card-content').getBoundingClientRect();
+      return {rightGap:media.right-rect.right,leftGap:rect.left-media.left,ratioError:Math.abs(rect.width/rect.height-Number(img.getAttribute('width'))/Number(img.getAttribute('height'))),textGap:copy.left-rect.right,textLeft:copy.left-rect.left,fit:getComputedStyle(img).objectFit};
+    })}));
+    expect(result.scroll).toBe(width);
+    for(const card of result.cards){
+      expect(Math.abs(card.leftGap)).toBeLessThan(1.1);expect(Math.abs(card.rightGap)).toBeLessThan(1.1);expect(card.ratioError).toBeLessThan(.01);expect(card.fit).toBe('contain');
+      if(width<=720)expect(Math.abs(card.textLeft)).toBeLessThan(1.1);else{expect(card.textGap).toBeGreaterThanOrEqual(0);expect(card.textGap).toBeLessThan(33);}
+    }
+  }
+});
