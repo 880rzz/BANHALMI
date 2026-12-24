@@ -99,7 +99,7 @@ if (['/','/hu/','/de-at/'].includes(pathname)) {
         '/hu/':['/hu/ajanlatkeres/','/hu/havi-ceges-fotokeret/'],
         '/de-at/':['/de-at/anfrage/','/de-at/fotografie-monatskontingent/']
       };
-    const references={'/':'/event-references/','/hu/':'/hu/rendezvenyreferenciak/','/de-at/':'/de-at/eventreferenzen/'};
+    const references={'/':'/references/','/hu/':'/hu/referenciak/','/de-at/':'/de-at/referenzen/'};
     const partners={'/':'/partners/','/hu/':'/hu/partnerek/','/de-at/':'/de-at/partner/'};
     const referenceLabels={'/':'References','/hu/':'Referenciák','/de-at/':'Referenzen'};
     for(const [group,count] of [['services',3],['prices',2],['work',4],['journal',4],['about',4],['contact',4]]){
@@ -152,7 +152,7 @@ if(await decisionRegion.count()){
     const ordered=['[data-service-pain]','[data-service-approach]','[data-service-decisions]','section[data-service-gallery]'].map(sel=>document.querySelector(sel));
     const sizes=[...ordered[2].querySelectorAll('summary')].map(n=>n.getBoundingClientRect());
     const links=[...document.querySelectorAll('main .service-archive-link a')].map(a=>a.getAttribute('href'));
-    const referencesByLanguage={en:'/event-references/','hu-HU':'/hu/rendezvenyreferenciak/','de-AT':'/de-at/eventreferenzen/'};
+    const referencesByLanguage={en:'/references/','hu-HU':'/hu/referenciak/','de-AT':'/de-at/referenzen/'};
     const locale=document.documentElement.lang;
     const expected=[referencesByLanguage[locale]];
     return ordered.every((n,i)=>n && (!i || ordered[i-1].compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING)) &&

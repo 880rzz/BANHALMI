@@ -32,10 +32,10 @@ const commercialContext = localHome.match(/<p data-production-capability>([\s\S]
 assert.ok(commercialContext?.includes('href="/de-at/eventfotografie/">Konferenzen und Firmenevents als Fotoreportage'));
 assert.ok(commercialContext?.includes('href="/de-at/portrait/">Porträtfotografie für Führungskräfte und Teams'));
 const viennaEvent = fs.readFileSync('de-at/eventfotografie/index.html', 'utf8');
-assert.match(viennaEvent, /class="service-archive-link"[^>]*><a[^>]*href="\/de-at\/eventreferenzen\/"/);
-assert.ok(fs.readFileSync('de-at/eventreferenzen/index.html','utf8').includes('id="linkedin-amcham-austria-retail-battleground-20261127"'));
+assert.match(viennaEvent, /class="service-archive-link"[^>]*><a[^>]*href="\/de-at\/referenzen\/"/);
+assert.ok(fs.readFileSync('de-at/referenzen/index.html','utf8').includes('id="linkedin-amcham-austria-retail-battleground-20261127"'));
 const viennaPortrait = fs.readFileSync('de-at/portrait/index.html', 'utf8');
 assert.ok(viennaPortrait.includes('Wiener Studio am Schwedenplatz'));
 assert.doesNotMatch(viennaPortrait, /https:\/\/viennafamilynetwork\.com\/about-us\//);
-assert.ok(fs.readFileSync('de-at/eventreferenzen/index.html','utf8').includes('https://viennafamilynetwork.com/about-us/'));
+assert.ok(fs.readFileSync('de-at/referenzen/index.html','utf8').includes('https://viennafamilynetwork.com/about-us/'));
 console.log('GSC commercial query owner contract PASS (localized service pages and documented Vienna contexts, no ranking claim)');

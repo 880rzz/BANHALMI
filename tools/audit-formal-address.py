@@ -33,7 +33,7 @@ for entry in ET.parse('sitemap.xml').getroot():
     if rule:
         for copy in ui.copy:
             # Authentic historical title and French bank street name are not informal address.
-            if route=='/hu/rendezvenyreferenciak/': copy=copy.replace('Te is lehetsz…','')
+            if route=='/hu/referenciak/': copy=copy.replace('Te is lehetsz…','')
             if route=='/de-at/impressum/': copy=copy.replace('Rue du Trône','')
             if rule.search(copy): errors.append(f'{route}: {copy[:200]}')
 assert count==63, f'Expected 63 canonical pages; got {count}'

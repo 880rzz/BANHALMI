@@ -123,3 +123,34 @@ for (const route of ['/about/', '/hu/eletmu/', '/de-at/werk/']) {
     await expect(cookie).toHaveClass(/show/);
   });
 }
+
+for (const route of routes) {
+  for (const choice of ['all','essential']) {
+    test(`visible consent is operable above the mobile menu on ${route} (${choice})`, async ({ browser }, testInfo) => {
+      const context=await browser.newContext({baseURL:testInfo.project.use.baseURL,viewport:{width:390,height:680},isMobile:true,hasTouch:true});
+      const page=await context.newPage();
+      try {
+        const optional=[];
+        page.on('request',request=>{if(optionalHost.test(request.url()))optional.push(request.url());});
+        const origin=new URL(testInfo.project.use.baseURL).origin;
+        await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+        await page.goto(route,{waitUntil:'domcontentloaded'});
+        await expect(page.locator('.cookie.show')).toBeVisible();
+        await page.locator('.site-header .menu-btn').tap();
+        await expect(page.locator('#bn-mega-menu')).toBeVisible();
+        const control=page.locator('.cookie '+(choice==='all'?'[data-accept]':'[data-decline]'));
+        await expect(control).toBeVisible();
+        expect(await control.evaluate(el=>!!el.closest('[inert]'))).toBe(false);
+        expect(await control.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})).toBe(true);
+        await control.focus();
+        await expect(control).toBeFocused();
+        expect(optional).toEqual([]);
+        await control.tap();
+        await expect(page.locator('.cookie')).not.toHaveClass(/show/);
+        expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('banhalmi_consent_v3')).choice)).toBe(choice);
+        if(choice==='essential')expect(optional).toEqual([]);
+        await expect(page.locator('#bn-mega-menu')).toBeVisible();
+      } finally { await context.close(); }
+    });
+  }
+}

@@ -8,7 +8,7 @@ import {referenceLinkKey} from '../tools/reference-link-identity.mjs';
 
 const read=path=>JSON.parse(readFileSync(path,'utf8'));
 const base='https://www.banhalmiphotography.com';
-const paths=['/event-references/','/de-at/eventreferenzen/','/hu/rendezvenyreferenciak/'];
+const paths=['/references/','/de-at/referenzen/','/hu/referenciak/'];
 const languages=['en','de-AT','hu-HU'];
 const data=()=>read('data/reference-public-relationship-evidence.json');
 const approvals=()=>read('data/reference-public-commissioning-approvals.json');
@@ -32,7 +32,7 @@ test('Dated new roles use exact evidence without manufacturing a commission',()=
  for (const [id,date,dateKind] of [["flickr-public-72177720337623409","2026-12-17","event-date"],["reference-entry-5c23999b3e712bea6901","2026-11-27","event-date"],["reference-entry-b4352411ba8c91223040","2026-10-22","event-date"],["nemanja-lazendic-references","2026-11-04","publication-date"]]){
   const project=data().cards.find(card=>card.cardId===id);
   assert.ok(project.relations.every(relation=>relation.role!=='commissioning-client'));
-  const html=readFileSync('event-references/index.html','utf8');
+  const html=readFileSync('references/index.html','utf8');
   const at=html.indexOf('id="'+id+'"');
   assert.ok(at>=0,id);
   const card=html.slice(at,html.indexOf('</article>',at));

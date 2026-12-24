@@ -22,17 +22,17 @@
   "subjectOf": [
     {
       "@type": "WebPage",
-      "url": "https://www.banhalmiphotography.com/event-references/#event-references",
+      "url": "https://www.banhalmiphotography.com/references/#event-references",
       "inLanguage": "en"
     },
     {
       "@type": "WebPage",
-      "url": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#event-references",
+      "url": "https://www.banhalmiphotography.com/de-at/referenzen/#event-references",
       "inLanguage": "de-AT"
     },
     {
       "@type": "WebPage",
-      "url": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#event-references",
+      "url": "https://www.banhalmiphotography.com/hu/referenciak/#event-references",
       "inLanguage": "hu-HU"
     }
   ],

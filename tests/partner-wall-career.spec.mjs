@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 const locales=[
- ['/partners/','/faq/','/event-references/','Partners from more than 20 years of work','photographer since 1999','excluding public holidays','Photographer since 1999'],
- ['/hu/partnerek/','/hu/gyik/','/hu/rendezvenyreferenciak/','Több mint 20 év partnerei','fotográfus 1999 óta','ünnepnapok kivételével','Fotográfus 1999 óta'],
- ['/de-at/partner/','/de-at/faq/','/de-at/eventreferenzen/','Partner aus mehr als 20 Jahren Arbeit','Fotograf seit 1999','außer an gesetzlichen Feiertagen','Fotograf seit 1999']
+ ['/partners/','/faq/','/references/','Partners from more than 20 years of work','photographer since 1999','excluding public holidays','Photographer since 1999'],
+ ['/hu/partnerek/','/hu/gyik/','/hu/referenciak/','Több mint 20 év partnerei','fotográfus 1999 óta','ünnepnapok kivételével','Fotográfus 1999 óta'],
+ ['/de-at/partner/','/de-at/faq/','/de-at/referenzen/','Partner aus mehr als 20 Jahren Arbeit','Fotograf seit 1999','außer an gesetzlichen Feiertagen','Fotograf seit 1999']
 ];
 const widths=[320,390,768,960,1440,1920];
 for(const [partner,faq,ref,heading,footer,holiday,seal] of locales)for(const width of widths){

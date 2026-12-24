@@ -187,9 +187,9 @@ for(const [kind,...routes] of serviceMediaRoutes)for(const route of routes)for(c
 }
 
 const readingRoutes=[
- ['/lifestyle/','/faq/','/monthly-photography/','/about/','/event-references/','/terms-conditions/'],
- ['/de-at/brand/','/de-at/faq/','/de-at/fotografie-monatskontingent/','/de-at/werk/','/de-at/eventreferenzen/','/de-at/agb/'],
- ['/hu/brand/','/hu/gyik/','/hu/havi-ceges-fotokeret/','/hu/eletmu/','/hu/rendezvenyreferenciak/','/hu/aszf/']
+ ['/lifestyle/','/faq/','/monthly-photography/','/about/','/references/','/terms-conditions/'],
+ ['/de-at/brand/','/de-at/faq/','/de-at/fotografie-monatskontingent/','/de-at/werk/','/de-at/referenzen/','/de-at/agb/'],
+ ['/hu/brand/','/hu/gyik/','/hu/havi-ceges-fotokeret/','/hu/eletmu/','/hu/referenciak/','/hu/aszf/']
 ];
 const firstTextX=loc=>loc.evaluate(el=>{
   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);

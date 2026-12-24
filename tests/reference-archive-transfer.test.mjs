@@ -5,7 +5,7 @@ import {referenceLinkKey} from '../tools/reference-link-identity.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const f=read('tests/reference-archive-transfer-fixture.json');
 const transfer=read('data/reference-archive-transfer.json');
-const files={'en':'event-references/index.html','de-AT':'de-at/eventreferenzen/index.html','hu':'hu/rendezvenyreferenciak/index.html'};
+const files={'en':'references/index.html','de-AT':'de-at/referenzen/index.html','hu':'hu/referenciak/index.html'};
 const aliases=new Map(Object.entries(transfer.sameSourceAliases));
 const decoded=s=>s.replaceAll('&amp;','&');
 const key=s=>referenceLinkKey(decoded(s),'https://www.banhalmiphotography.com/');

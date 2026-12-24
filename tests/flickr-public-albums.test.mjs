@@ -29,7 +29,7 @@ test('Public portfolio albums need no external publication and attachments do no
    }
    if(!custom)assert.match(matches[0].image.contentUrl,new RegExp('flickr-album-'+r.id+'\\.webp$'));
   }
-  for(const p of ['event-references','de-at/eventreferenzen','hu/rendezvenyreferenciak']){
+  for(const p of ['references','de-at/referenzen','hu/referenciak']){
    const doc=fs.readFileSync(p+'/index.html','utf8');
    assert.equal(doc.split('href="'+href+'"').length-1,1,p+' '+r.id);
    assert.equal(doc.includes('id="flickr-public-'+r.id+'"'),!(r.attachTo||r.wikiPortrait||r.attachProject));
@@ -41,7 +41,7 @@ test('Every album in the verified public collection appears exactly once in each
  const snapshot=read('data/flickr-public-collection-snapshot.json');
  assert.equal(new Set(snapshot.albumIds).size,snapshot.albumIds.length);
  assert.ok(snapshot.albumIds.length>=40&&snapshot.albumIds.includes('72177720337673039'));
- for(const p of ['event-references','de-at/eventreferenzen','hu/rendezvenyreferenciak']){
+ for(const p of ['references','de-at/referenzen','hu/referenciak']){
   const doc=fs.readFileSync(p+'/index.html','utf8').split('id="public-reference-catalog"')[1].split('</section>')[0];
   const refs=[...doc.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(x=>referenceLinkKey(x[1]));
   for(const id of snapshot.albumIds)assert.equal(refs.filter(key=>key==='flickr-album:'+id).length,1,p+' '+id);
@@ -55,7 +55,7 @@ test('ConnectUs keeps the credited AmCham post under the existing album in each 
  assert.deepEqual(album.citation,[url]);
  assert.equal(album.temporalCoverage,'2026-12-17');
  assert.equal(catalog.filter(x=>x.url===url).length,0);
- for(const p of ['event-references','de-at/eventreferenzen','hu/rendezvenyreferenciak']){
+ for(const p of ['references','de-at/referenzen','hu/referenciak']){
   const doc=fs.readFileSync(p+'/index.html','utf8');
   const card=doc.split('id="flickr-public-'+r.id+'"')[1].split('</article>')[0];
   assert.equal(doc.split('href="'+url+'"').length-1,1,p);
@@ -70,7 +70,7 @@ test('ConnectUs keeps the credited AmCham post under the existing album in each 
 test('reviewed AmCham photo publications add tagged people on the existing cards only',()=>{
  const rows=read('data/reference-amcham-post-tags.json');
  assert.equal(rows.length,10);
- for(const p of ['event-references','de-at/eventreferenzen','hu/rendezvenyreferenciak']){
+ for(const p of ['references','de-at/referenzen','hu/referenciak']){
   const doc=fs.readFileSync(p+'/index.html','utf8');
   assert.equal(doc.split('data-amcham-tagged-people').length-1,rows.length);
   for(const row of rows){

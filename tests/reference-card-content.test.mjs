@@ -62,7 +62,7 @@ test('Emphasis identifies the main date, publisher and evidence link without bol
 });
 
 test('Each edition links the verified people whose names are already in the project descriptions',()=>{
- const locales=['event-references','hu/rendezvenyreferenciak','de-at/eventreferenzen'];
+ const locales=['references','hu/referenciak','de-at/referenzen'];
  const checks={
   'reference-entry-d9e8fb6c570c0ac63201':'https://geschichte.univie.ac.at/en/persons/andrea-seidler',
   'reference-entry-8b43d3efa9096a1a7fd5':'https://hu.linkedin.com/in/vikospeier',
@@ -90,7 +90,7 @@ test('The two Vienna Hungarian School charity portrait campaigns remain distinct
  assert.equal(catalog.numberOfItems,265);
  for(const [id,primary,school,date,...facts] of groups){
   const rows=catalog.itemListElement.filter(x=>x.item.url===primary);assert.equal(rows.length,1);assert.equal(rows[0].item.datePublished,date);assert.ok(rows[0].item.citation.includes(school));
-  for(const locale of ['event-references','hu/rendezvenyreferenciak','de-at/eventreferenzen']){
+  for(const locale of ['references','hu/referenciak','de-at/referenzen']){
    const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');const cards=[...src.matchAll(new RegExp('<article[^>]+id="'+id+'"[\\s\\S]*?</article>','g'))];assert.equal(cards.length,1);const card=cards[0][0];
    assert.equal([...card.matchAll(/<img\b/g)].length,1);assert.match(card,/data-source-text-excerpt/);assert.equal(card.split('href="'+school+'"').length,2);assert.equal(card.split('href="'+primary+'"').length,2);assert.ok(card.includes('Schwedenplatz'));assert.ok(card.includes('datetime="'+date+'"'));
    const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+id));assert.equal(graph.length,1);assert.deepEqual(graph[0].citation,[primary,school]);for(const re of facts)assert.match(graph[0].description,re);
@@ -102,7 +102,7 @@ test('The Apa lettem historical project retains its separate 2016 source and vid
  const raw=JSON.parse(readFileSync(new URL('../data/reference-media.json',import.meta.url),'utf8'));
  const video=raw.find(x=>x.url==='https://www.youtube.com/watch?v=dDfbT7JlDi4');
  assert.equal(video.date,'2024-12-27'); assert.equal(video.dateKind,'upload');
- for(const locale of ['event-references','hu/rendezvenyreferenciak','de-at/eventreferenzen']){
+ for(const locale of ['references','hu/referenciak','de-at/referenzen']){
   const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');
   const start=src.indexOf('id="reference-entry-9c7c317a2588afa43155"');assert.notEqual(start,-1);
   const card=src.slice(start,src.indexOf('</article>',start));
@@ -120,7 +120,7 @@ test('Selected archived articles preserve publisher, verified person role, and g
  assert.equal(oly.image.license,undefined);assert.equal(oly.image.creator,undefined);
  for(const stamp of ['20160921220309','20160523015155']){const row=items.find(x=>x.url?.includes(stamp));assert.equal(row.about.name,'Bánhalmi Norbert');assert.equal(row.author,undefined);}
  assert.equal(items.filter(x=>x.url?.includes('20180621233214')).length,0);
- for(const locale of ['event-references','hu/rendezvenyreferenciak','de-at/eventreferenzen']){
+ for(const locale of ['references','hu/referenciak','de-at/referenzen']){
   const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');const index=src.indexOf('id="reference-entry-70978c9196179d599814"');const card=src.slice(index,src.indexOf('</article>',index));
   assert.ok(card.includes('data-source-text-excerpt'));assert.ok(card.includes('tripont-olympus-wayback-source-excerpt.webp'));assert.match(card,/Tripont Problog ·(?: | )Wayback Machine/);
  }
@@ -128,14 +128,14 @@ test('Selected archived articles preserve publisher, verified person role, and g
 
 test('Vikó reviewed original images and PDF excerpt retain exact source and locale card provenance',()=>{
  const oldEEAAnchor='reference-entry-64a3b5039fb3bbab617b';
- for(const locale of ['event-references','hu/rendezvenyreferenciak','de-at/eventreferenzen'])assert.match(readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8'),new RegExp('id="'+oldEEAAnchor+'" data-legacy-anchor'),locale+' legacy EEA anchor');
+ for(const locale of ['references','hu/referenciak','de-at/referenzen'])assert.match(readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8'),new RegExp('id="'+oldEEAAnchor+'" data-legacy-anchor'),locale+' legacy EEA anchor');
  const groups=[{"url": "https://uniside.hu/service-design-day-uniside-kerekasztal-sziget-vakvarju-elte-szolgaltatas/", "sources": ["https://uniside.hu/service-design-day-uniside-kerekasztal-sziget-vakvarju-elte-szolgaltatas/", "https://uniside.hu/service-design-day-2026-ai-mesterseges-intelligencia-szolgaltatas-konferencia/", "https://uniside.hu/ai-service-design-day-gerendai-sziget-konferencia-beszamolo/"], "path": "/assets/img/events/reference-covers/viko-service-design-day-photo.webp", "basedOn": "https://cms.uniside.hu/wp-content/uploads/2026/10/Photo-2026.-10.-15.-15-19-34-scaled.jpg", "credit": "Speier Vikó", "separate": false}, {"url": "https://www.filharmonikusok.hu/wp-content/uploads/2020/03/nfz_musorfuzet_martonvasar_2020_web.pdf", "sources": ["https://www.filharmonikusok.hu/wp-content/uploads/2020/03/nfz_musorfuzet_martonvasar_2020_web.pdf"], "path": "/assets/img/events/reference-covers/viko-toth-kristof-source-excerpt.webp", "basedOn": "https://www.filharmonikusok.hu/wp-content/uploads/2020/03/nfz_musorfuzet_martonvasar_2020_web.pdf#page=8", "credit": null, "separate": false}, {"url": "https://thepactmusicsociety.wordpress.com/2020/06/14/career-highlights-budapest-based-photographer-viko-speier-takes-on-a-viscerally-artistic-project-for-an-art-based-magazine-after-recording-artist-christones-newest-release/", "sources": ["https://thepactmusicsociety.wordpress.com/2020/06/14/career-highlights-budapest-based-photographer-viko-speier-takes-on-a-viscerally-artistic-project-for-an-art-based-magazine-after-recording-artist-christones-newest-release/"], "path": "/assets/img/events/reference-covers/viko-christone-photo.webp", "basedOn": "https://thepactmusicsociety.wordpress.com/wp-content/uploads/2020/06/img_0313.jpg", "credit": "Viko Speier", "separate": false}, {"url": "https://maltai.hu/cikk/hir/3160", "sources": ["https://maltai.hu/cikk/hir/3160"], "path": "/assets/img/events/reference-covers/viko-balatoni-bormamor-photo.webp", "basedOn": "https://static.wixstatic.com/media/94a708_9d94b7a7689547e885cfb82b7c5440ef~mv2.jpg", "credit": "Speier Vikó", "separate": true}, {"url": "https://www.milcclub.com/post/styled-shoot-tihany", "sources": ["https://www.milcclub.com/post/styled-shoot-tihany"], "path": "/assets/img/events/reference-covers/viko-tihany-styled-photo.webp", "basedOn": "https://static.wixstatic.com/media/b0aee1_a53684bb962442ddb42900fe3ac5b684~mv2.jpg", "credit": "Speier Viktória", "separate": false}, {"url": "https://www.milcclub.com/post/a-sz%C3%B3-amit-keresek", "sources": ["https://www.milcclub.com/post/a-sz%C3%B3-amit-keresek"], "path": "/assets/img/events/reference-covers/viko-medvesi-photo.webp", "basedOn": "https://static.wixstatic.com/media/b0aee1_4dd599d95c424129aadaa7e1e3a79a4e~mv2.jpg", "credit": "Speier Vikó", "separate": false}, {"url": "https://web.archive.org/web/20161102154620/http://www.eea.europa.eu/highlights/milan-uhersky-brod-nicosia-take", "sources": ["https://web.archive.org/web/20161102154620/http://www.eea.europa.eu/highlights/milan-uhersky-brod-nicosia-take"], "path": "/assets/img/events/reference-covers/viko-sunrise-ride-photo.webp", "basedOn": "https://static.wixstatic.com/media/94a708_d763cc8c6891438da2c93a47f2243cfe~mv2.jpg", "credit": "Viktória Speier", "separate": false}];
  const rows=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8')).itemListElement.map(x=>x.item);
  for(const g of groups){
   for(const u of g.sources)assert.equal(rows.filter(x=>x.url===u).length,1,u);
   const r=rows.find(x=>x.url===g.url);assert.equal(r.image.isBasedOn,g.basedOn);assert.equal(r.image.creditText,g.credit||undefined);assert.equal(r.image.license,undefined);
   if(g.separate)assert.equal(r.creditText,undefined);
-  for(const locale of ['event-references','hu/rendezvenyreferenciak','de-at/eventreferenzen']){
+  for(const locale of ['references','hu/referenciak','de-at/referenzen']){
    const html=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');
    const i=html.indexOf('src="'+g.path+'"');assert.ok(i>=0);assert.equal(html.indexOf('src="'+g.path+'"',i+1),-1);
    const card=html.slice(html.lastIndexOf('<article',i),html.indexOf('</article>',i));assert.equal([...card.matchAll(/<img\b/g)].length,1);
@@ -148,7 +148,7 @@ test('Vikó reviewed original images and PDF excerpt retain exact source and loc
    if(g.sources.length>1)for(const u of g.sources)assert.ok(node.citation.includes(u));
   }
  }
- for(const locale of ['event-references','hu/rendezvenyreferenciak','de-at/eventreferenzen']){
+ for(const locale of ['references','hu/referenciak','de-at/referenzen']){
   const html=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');
   assert.ok(html.includes('https://mkik.hu/download/160/ue7-ws-2019-szeptember#page=2'));
   assert.ok(html.includes('https://polgarnoemi-oldala.hupont.hu/91/babadivat-babafoto-kiallitas-megnyitoja'));

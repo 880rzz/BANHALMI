@@ -271,9 +271,9 @@ for(const [route,title] of [['/','News'],['/hu/','Hírek'],['/de-at/','Aktuelles
 // The owner retired named project highlights on the commercial service pages.
 // The identical source links remain in the dedicated reference collection.
 for(const [service,route,title] of [
- ['/event-photography/','/event-references/','Original post · LinkedIn'],
- ['/hu/rendezvenyfotozas/','/hu/rendezvenyreferenciak/','Eredeti poszt · LinkedIn'],
- ['/de-at/eventfotografie/','/de-at/eventreferenzen/','Originalbeitrag · LinkedIn']
+ ['/event-photography/','/references/','Original post · LinkedIn'],
+ ['/hu/rendezvenyfotozas/','/hu/referenciak/','Eredeti poszt · LinkedIn'],
+ ['/de-at/eventfotografie/','/de-at/referenzen/','Originalbeitrag · LinkedIn']
 ]){
  test('Editorial LinkedIn and legacy Flickr references use the same SVG treatment: '+route,async({page})=>{
   await page.goto(service);

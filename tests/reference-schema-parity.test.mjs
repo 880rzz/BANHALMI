@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 
 const base='https://www.banhalmiphotography.com';
 const files=[
- ['/event-references/','en'],
- ['/de-at/eventreferenzen/','de-AT'],
- ['/hu/rendezvenyreferenciak/','hu-HU']
+ ['/references/','en'],
+ ['/de-at/referenzen/','de-AT'],
+ ['/hu/referenciak/','hu-HU']
 ];
 const scope=JSON.parse(fs.readFileSync('public-reference-catalog.json','utf8'));
 const records=scope.itemListElement.map(x=>x.item);

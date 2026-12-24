@@ -26,9 +26,9 @@ const trustPages = [
   'de-at/vertrauen/index.html',
 ];
 const eventPages = [
-  ['event-photography/index.html', '/event-references/'],
-  ['hu/rendezvenyfotozas/index.html', '/hu/rendezvenyreferenciak/'],
-  ['de-at/eventfotografie/index.html', '/de-at/eventreferenzen/'],
+  ['event-photography/index.html', '/references/'],
+  ['hu/rendezvenyfotozas/index.html', '/hu/referenciak/'],
+  ['de-at/eventfotografie/index.html', '/de-at/referenzen/'],
 ];
 
 const failures = [];

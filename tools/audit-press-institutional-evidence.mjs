@@ -71,7 +71,7 @@ const usAlbum='https://www.flickr.com/photos/vipach/albums/72177720331699246/';
 const honvedUrl='https://honvedelem.hu/hirek/ismet-tekert-a-sereg.html';
 const honvedAlbum='https://www.flickr.com/photos/vipach/albums/72177720334092675/';
 
-for (const page of ['event-references/index.html','hu/rendezvenyreferenciak/index.html','de-at/eventreferenzen/index.html']) {
+for (const page of ['references/index.html','hu/referenciak/index.html','de-at/referenzen/index.html']) {
   const html=fs.readFileSync(page,'utf8');
   const section=html.match(/<section class="public-reference-catalog[^>]*>[\s\S]*?<\/section>/)?.[0]||'';
   // The documented pfbid aliases resolve to one identical canonical Embassy post.

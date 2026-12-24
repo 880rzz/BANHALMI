@@ -12,7 +12,7 @@ import {historicalFilmGroups,renderHistoricalFilm} from './reference-historical-
 const check=process.argv.includes('--check');
 const read=path=>JSON.parse(fs.readFileSync(path,'utf8'));
 const base='https://www.banhalmiphotography.com';
-const paths=['/event-references/','/de-at/eventreferenzen/','/hu/rendezvenyreferenciak/'];
+const paths=['/references/','/de-at/referenzen/','/hu/referenciak/'];
 const languages=['en','de-AT','hu-HU'];
 const referenceServicePaths=[["/portrait/","/lifestyle/","/event-photography/"],["/de-at/portrait/","/de-at/brand/","/de-at/eventfotografie/"],["/hu/portre/","/hu/brand/","/hu/rendezvenyfotozas/"]];
 const uri=base+'/public-reference-catalog.json';
@@ -663,9 +663,9 @@ function save(path,data){
 console.log(JSON.stringify({total:items.length,dated:items.filter(x=>x.date).length,undated:items.filter(x=>!x.date).length,groups:Object.fromEntries(Object.keys(types).map(k=>[k,items.filter(x=>x.kind===k).length]))}));
 
 const copy=[
- {headline:'Photography references and media coverage', description:'Explore original partner posts, press coverage, interviews and photo archives from BANHALMI Photography. Vienna first, with selected Budapest and international work.', photo:'Photo credit', highlights:'View the featured story'},
- {headline:'Fotografie-Referenzen und Medienberichte', description:'Originalbeiträge von Partnern, Presseberichte, Interviews und Fotoarchive von BANHALMI Photography. Mit Schwerpunkt Wien und ausgewählten Arbeiten aus Budapest und weiteren Orten.', photo:'Fotocredit', highlights:'Zum vorgestellten Beitrag'},
- {headline:'Fotós referenciák és médiamegjelenések', description:'Partnereink eredeti posztjai, sajtómegjelenések, interjúk és fotóarchívumok a BANHALMI Photography munkáiról. Elsősorban Bécsből, valamint Budapestről és más helyszínekről.', photo:'Fotós kredit', highlights:'Ugrás a kiemelt történethez'},
+ {headline:'References', description:'Explore original partner posts, press coverage, interviews and photo archives from BANHALMI Photography. Vienna first, with selected Budapest and international work.', photo:'Photo credit', highlights:'View the featured story'},
+ {headline:'Referenzen', description:'Originalbeiträge von Partnern, Presseberichte, Interviews und Fotoarchive von BANHALMI Photography. Mit Schwerpunkt Wien und ausgewählten Arbeiten aus Budapest und weiteren Orten.', photo:'Fotocredit', highlights:'Zum vorgestellten Beitrag'},
+ {headline:'Referenciák', description:'Partnereink eredeti posztjai, sajtómegjelenések, interjúk és fotóarchívumok a BANHALMI Photography munkáiról. Elsősorban Bécsből, valamint Budapestről és más helyszínekről.', photo:'Fotós kredit', highlights:'Ugrás a kiemelt történethez'},
 ];
 const escape=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const marker='<!-- BEGIN generated public reference catalog -->';

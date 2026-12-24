@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-const site="https://www.banhalmiphotography.com", archives=["/event-references/","/de-at/eventreferenzen/","/hu/rendezvenyreferenciak/"], services=[["/portrait/","/lifestyle/","/event-photography/"],["/de-at/portrait/","/de-at/brand/","/de-at/eventfotografie/"],["/hu/portre/","/hu/brand/","/hu/rendezvenyfotozas/"]], cta=["References","Referenzen","Referenciák"], homes=["index.html","de-at/index.html","hu/index.html"], maps=["https://maps.app.goo.gl/QsMeDA8Bgq5yKxAo8","https://maps.app.goo.gl/nEvcjbCA1wmgQtXJA","https://www.google.com/maps?cid=2272502483364985043"], labels=["Customer reviews","Kundenbewertungen","Ügyfélértékelések"];
+const site="https://www.banhalmiphotography.com", archives=["/references/","/de-at/referenzen/","/hu/referenciak/"], services=[["/portrait/","/lifestyle/","/event-photography/"],["/de-at/portrait/","/de-at/brand/","/de-at/eventfotografie/"],["/hu/portre/","/hu/brand/","/hu/rendezvenyfotozas/"]], cta=["References","Referenzen","Referenciák"], homes=["index.html","de-at/index.html","hu/index.html"], maps=["https://maps.app.goo.gl/QsMeDA8Bgq5yKxAo8","https://maps.app.goo.gl/nEvcjbCA1wmgQtXJA","https://www.google.com/maps?cid=2272502483364985043"], labels=["Customer reviews","Kundenbewertungen","Ügyfélértékelések"];
 const read=f=>readFileSync(f,'utf8');
 const nodes=html=>[...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([,raw])=>{const d=JSON.parse(raw);return d["@graph"]||[d];});
 for(const [i,group] of services.entries()){
@@ -40,3 +40,17 @@ for(const [i,group] of services.entries()){
  assert.ok(nodes(home).every(x=>!["Review","AggregateRating"].includes(x["@type"])&&!x.aggregateRating));
 }
 console.log("Nine localized service archive links, publication-first archive and machine discovery, and three dated review profiles verified.");
+
+// Preserve historic public reference links, including arbitrary query and project fragment.
+for (const [oldRoute,newRoute] of [['/event-references/','/references/'],['/hu/rendezvenyreferenciak/','/hu/referenciak/'],['/de-at/eventreferenzen/','/de-at/referenzen/']]) {
+  const alias=readFileSync('.'+oldRoute+'index.html','utf8');
+  assert.ok(alias.includes('window.location.replace("'+newRoute+'"+window.location.search+window.location.hash)'));
+  assert.ok(alias.includes('content="0;url='+newRoute+'"'));
+  assert.ok(alias.includes('https://www.banhalmiphotography.com'+newRoute+'"'));
+  const dest=readFileSync('.'+newRoute+'index.html','utf8');
+  assert.ok(dest.includes('id="event-references"'));
+  assert.ok(dest.includes('https://www.banhalmiphotography.com'+newRoute+'"'));
+  const sitemap=readFileSync('sitemap.xml','utf8');
+  assert.ok(!sitemap.includes('https://www.banhalmiphotography.com'+oldRoute+'<'));
+  assert.ok(sitemap.includes('https://www.banhalmiphotography.com'+newRoute+'<'));
+}

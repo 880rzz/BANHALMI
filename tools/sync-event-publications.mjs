@@ -15,7 +15,7 @@ const rows=load('data/event-publications-source.json').map(row=>{
 const base='https://www.banhalmiphotography.com';
 const id=base+'/event-publication-index.json';
 const sitePages=['/event-photography/','/de-at/eventfotografie/','/hu/rendezvenyfotozas/'];
-const referencePages=['/event-references/','/de-at/eventreferenzen/','/hu/rendezvenyreferenciak/'];
+const referencePages=['/references/','/de-at/referenzen/','/hu/referenciak/'];
 const languageList=a=>a.map((text,i)=>({'@value':text,'@language':locale[i]}));
 if(new Set(rows.map(x=>x.slug)).size!==rows.length)throw Error('Duplicate event publication key');
 for(const row of rows){

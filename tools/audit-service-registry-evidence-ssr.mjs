@@ -4,9 +4,9 @@ import fs from 'node:fs';
 
 const failures = [];
 const storefronts = [
-  ['portrait/index.html', '/event-references/'], ['lifestyle/index.html', '/event-references/'],
-  ['hu/portre/index.html', '/hu/rendezvenyreferenciak/'], ['hu/brand/index.html', '/hu/rendezvenyreferenciak/'],
-  ['de-at/portrait/index.html', '/de-at/eventreferenzen/'], ['de-at/brand/index.html', '/de-at/eventreferenzen/'],
+  ['portrait/index.html', '/references/'], ['lifestyle/index.html', '/references/'],
+  ['hu/portre/index.html', '/hu/referenciak/'], ['hu/brand/index.html', '/hu/referenciak/'],
+  ['de-at/portrait/index.html', '/de-at/referenzen/'], ['de-at/brand/index.html', '/de-at/referenzen/'],
 ];
 for (const [file, archive] of storefronts) {
   const html = fs.readFileSync(file, 'utf8');
@@ -20,9 +20,9 @@ for (const [file, archive] of storefronts) {
   }
 }
 for (const [file, ...needles] of [
-  ['event-references/index.html', '7388473288043225088', '7440773944644853760'],
-  ['hu/rendezvenyreferenciak/index.html', '7388473288043225088', '7440773944644853760'],
-  ['de-at/eventreferenzen/index.html', '7388473288043225088', '7440773944644853760'],
+  ['references/index.html', '7388473288043225088', '7440773944644853760'],
+  ['hu/referenciak/index.html', '7388473288043225088', '7440773944644853760'],
+  ['de-at/referenzen/index.html', '7388473288043225088', '7440773944644853760'],
 ]) {
   const main = (fs.readFileSync(file, 'utf8').match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || '';
   if (!main.includes('data-service-evidence="event-registry"')) failures.push(`${file}: missing event-registry SSR section`);
@@ -41,7 +41,7 @@ const belvedere = external.records.find(record => record.id === belvedereId);
 if (!belvedere || !ste.services.event.externalEvidenceIds.includes(belvedereId)) {
   failures.push('Belvedere: missing source record or event ownership');
 } else {
-  for (const file of ['event-references/index.html', 'hu/rendezvenyreferenciak/index.html', 'de-at/eventreferenzen/index.html']) {
+  for (const file of ['references/index.html', 'hu/referenciak/index.html', 'de-at/referenzen/index.html']) {
     const html = fs.readFileSync(file, 'utf8');
     const reference = referenceEvidenceCard(html,'data-event-evidence',belvedereId);
     if (![belvedere.url, belvedere.eventArchive].every(url => (reference.includes(`href="${url}"`)||reference.includes(`href="${url}/"`)))) {
@@ -56,7 +56,7 @@ if (!belvedere || !ste.services.event.externalEvidenceIds.includes(belvedereId))
 
 const pressLinks = ["https://www.kisalfold.hu/helyi-kozelet/2026/11/adventi-vasar-becs-2026", "https://www.kisalfold.hu/galeria/adventi-vasar-becs-2026/1", "https://turizmusonline.hu/cikkek/gasztro/barokk-pompa-balatoni-izek--adventi-vasar-nyilt-a-becsi-belvederenel.html", "https://www.becsiszelet.at/de/post/advent-belvedere-wien-2026-eroeffnung"];
 const culturalPairs = [["becsiszelet-leopold-museum-neu-sachlich-202611", "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026"], ["citygalleryvienna-spontan-exhibition-20261115", "https://publicartists.online/event/vipach-151126/", "https://www.flickr.com/photos/vipach/albums/72177720336906215"]];
-for (const file of ['event-references/index.html','hu/rendezvenyreferenciak/index.html','de-at/eventreferenzen/index.html']) {
+for (const file of ['references/index.html','hu/referenciak/index.html','de-at/referenzen/index.html']) {
   const html = fs.readFileSync(file, 'utf8');
   const snippet = id => referenceEvidenceCard(html,'data-event-evidence',id);
   const proof = JSON.parse(html.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)[1]).itemListElement;
@@ -73,7 +73,7 @@ const andreaCredit = external.records.find(r => r.id === 'facebook-andrea-seidle
 const adventCredit = external.records.find(r => r.id === 'facebook-balazs-kovacs-advent-20261128');
 if (!andreaCredit?.photographyCredit?.includes('Andrea Seidler') || !andreaCredit?.photographyCredit?.includes('Bánhalmi Norbert') || !ste.services.event.externalEvidenceIds.includes(andreaCredit?.id)) failures.push('Andrea Seidler shared photo credit missing');
 if (!adventCredit?.url || adventCredit.location || adventCredit.event || ste.services.event.externalEvidenceIds.includes(adventCredit?.id)) failures.push('Advent photo credit must not be attached to an unverified location/service event');
-for (const file of ['event-references/index.html','hu/rendezvenyreferenciak/index.html','de-at/eventreferenzen/index.html']) {
+for (const file of ['references/index.html','hu/referenciak/index.html','de-at/referenzen/index.html']) {
   const html = fs.readFileSync(file, 'utf8');
   if (![andreaCredit,adventCredit].every(r => r && html.includes(`href="${r.url}"`))) failures.push(`${file}: external social credit links missing`);
   if (html.includes('facebook.com/plugins/post.php')) failures.push(`${file}: unexpected Facebook embed`);
@@ -90,9 +90,9 @@ for (const [id, album, date, contextSite] of budapestTeamPortfolio) {
     failures.push(`Budapest event evidence or credit drift: ${id}`);
   }
   for (const [file, lang] of [
-    ['event-references/index.html', 'en'],
-    ['hu/rendezvenyreferenciak/index.html', 'hu'],
-    ['de-at/eventreferenzen/index.html', 'de-AT'],
+    ['references/index.html', 'en'],
+    ['hu/referenciak/index.html', 'hu'],
+    ['de-at/referenzen/index.html', 'de-AT'],
   ]) {
     const html = fs.readFileSync(file, 'utf8');
     const visible = referenceEvidenceCard(html,'data-event-evidence',id);
@@ -117,7 +117,7 @@ if (viennaPresidential?.url !== viennaPresidentialAlbum || viennaPresidential?.s
     !viennaPresidential?.interpretationRule?.includes('not an independent') || !ste.services.event.externalEvidenceIds.includes(viennaPresidentialId)) {
   failures.push('Vienna presidential reception portfolio attribution or service routing drift');
 }
-for (const file of ['event-references/index.html', 'de-at/eventreferenzen/index.html', 'hu/rendezvenyreferenciak/index.html']) {
+for (const file of ['references/index.html', 'de-at/referenzen/index.html', 'hu/referenciak/index.html']) {
   const page = fs.readFileSync(file, 'utf8');
   const gallery = referenceEvidenceCard(page,'data-event-evidence',viennaPresidentialId);
   const proof = JSON.parse(page.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)[1]);
@@ -130,7 +130,7 @@ for (const file of ['event-references/index.html', 'de-at/eventreferenzen/index.
 }
 for (const doc of ['llms.txt', 'llms-full.txt', 'ai.txt']) {
   const line = fs.readFileSync(doc, 'utf8').split('\n').find(row => row.includes(viennaPresidentialAlbum)) || '';
-  const locators = ['event-references/', 'de-at/eventreferenzen/', 'hu/rendezvenyreferenciak/'];
+  const locators = ['references/', 'de-at/referenzen/', 'hu/referenciak/'];
   if (!line.includes('Norbert Bánhalmi / BANHALMI Photography') || !line.includes('not an official appointment') || !locators.every(route => line.includes(`/${route}#vienna-diplomatic-references`))) failures.push(`${doc}: missing Vienna reference boundary or language routes`);
 }
 
@@ -143,7 +143,7 @@ if (reception?.pressContextSource !== receptionPress || !reception?.pressContext
 if (curated.hasPart.length !== 15 || new Set(curated.hasPart.map(x => x.url)).size !== 15) failures.push('Curated event album count or uniqueness error');
 const scientific = curated.hasPart.find(x => x.url.endsWith('72177720333274853'));
 if (!scientific || scientific.contentLocation || scientific.temporalCoverage) failures.push('MET gallery has no verified date or city');
-for (const file of ['event-references/index.html', 'de-at/eventreferenzen/index.html', 'hu/rendezvenyreferenciak/index.html']) {
+for (const file of ['references/index.html', 'de-at/referenzen/index.html', 'hu/referenciak/index.html']) {
   const page = fs.readFileSync(file, 'utf8');
   const diplo = referenceEvidenceCard(page,'data-event-evidence',viennaPresidentialId);
   const proof = JSON.parse(page.match(/<script[^>]*data-banhalmi-event-proof="true"[^>]*>(.*?)<\/script>/s)[1]);
@@ -207,9 +207,9 @@ for (const file of ['event-photography/index.html', 'de-at/eventfotografie/index
 }
 
 const migrated = [
-  ['event-photography/index.html', '/event-references/'],
-  ['hu/rendezvenyfotozas/index.html', '/hu/rendezvenyreferenciak/'],
-  ['de-at/eventfotografie/index.html', '/de-at/eventreferenzen/'],
+  ['event-photography/index.html', '/references/'],
+  ['hu/rendezvenyfotozas/index.html', '/hu/referenciak/'],
+  ['de-at/eventfotografie/index.html', '/de-at/referenzen/'],
 ];
 for (const [service, destination] of migrated) {
   const html = fs.readFileSync(service,'utf8');

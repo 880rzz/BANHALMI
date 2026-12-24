@@ -54,7 +54,7 @@ function card(r,t,locale){
   }[r.id]||'':'';
   return `<article id="${esc(r.id)}" class="partner-card"><h3 class="partner-name">${esc(r.name)}</h3>${logo}${date?`<small>${esc(date)}</small>`:""}<p>${esc(r.description[locale])}${viennaEventContext}</p><small class="partner-reference-links">${refs.join('')}</small></article>`;
 }
-const referenceRoutes={en:'/event-references/',de:'/de-at/eventreferenzen/',hu:'/hu/rendezvenyreferenciak/'};
+const referenceRoutes={en:'/references/',de:'/de-at/referenzen/',hu:'/hu/referenciak/'};
 const wallCopy={
  en:{h1:'Partners from more than 20 years of work',lead:'A selection of past commissions and collaborations. The detailed projects are documented in the references.',heading:'Selected partners',copy:'The logos and names document past professional relationships, not current endorsements.',alt:'logo — documented historical collaboration',cta:'View references',index:'Project reference links',history:'Norbert Bánhalmi founded HIPStudio in 2006. Earlier HIPStudio projects belong to that period.'},
  de:{h1:'Partner aus mehr als 20 Jahren Arbeit',lead:'Eine Auswahl früherer Aufträge und Kooperationen. Die Projekte sind in den Referenzen dokumentiert.',heading:'Ausgewählte Partner',copy:'Die Logos und Namen dokumentieren frühere berufliche Beziehungen, keine aktuellen Empfehlungen.',alt:'Logo — dokumentierte frühere Kooperation',cta:'Referenzen ansehen',index:'Links zu den Projektreferenzen',history:'Norbert Bánhalmi gründete HIPStudio 2006. Frühere HIPStudio-Projekte gehören in diese Zeit.'},
