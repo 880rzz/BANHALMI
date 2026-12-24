@@ -1431,7 +1431,7 @@
                   "@type": "ListItem",
                   "position": 1,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-64a3b5039fb3bbab617b"
+                    "@id": "https://www.banhalmiphotography.com/event-references/#reference-entry-ac83784a8fcda87cfa8a"
                   }
                 },
                 {
@@ -3711,7 +3711,7 @@
                   "@type": "ListItem",
                   "position": 1,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-64a3b5039fb3bbab617b"
+                    "@id": "https://www.banhalmiphotography.com/de-at/eventreferenzen/#reference-entry-ac83784a8fcda87cfa8a"
                   }
                 },
                 {
@@ -5991,7 +5991,7 @@
                   "@type": "ListItem",
                   "position": 1,
                   "item": {
-                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-64a3b5039fb3bbab617b"
+                    "@id": "https://www.banhalmiphotography.com/hu/rendezvenyreferenciak/#reference-entry-ac83784a8fcda87cfa8a"
                   }
                 },
                 {
@@ -11704,7 +11704,7 @@
       "item": {
         "@type": "WebPage",
         "name": "Sunrise ride · EEA My City Public Choice Award",
-        "url": "https://www.eea.europa.eu/highlights/milan-uhersky-brod-nicosia-take",
+        "url": "https://web.archive.org/web/20161102154620/http://www.eea.europa.eu/highlights/milan-uhersky-brod-nicosia-take",
         "genre": "Professional recognition or affiliation",
         "publisher": {
           "@type": "Organization",

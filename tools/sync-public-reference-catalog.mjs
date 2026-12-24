@@ -514,7 +514,7 @@ const exactVikoCovers=new Map([
   ]
  ],
  [
-  "https://www.eea.europa.eu/highlights/milan-uhersky-brod-nicosia-take",
+  "https://web.archive.org/web/20161102154620/http://www.eea.europa.eu/highlights/milan-uhersky-brod-nicosia-take",
   [
    "https://static.wixstatic.com/media/94a708_d763cc8c6891438da2c93a47f2243cfe~mv2.jpg",
    "/assets/img/events/reference-covers/viko-sunrise-ride-photo.webp",
@@ -1256,6 +1256,7 @@ function firstPartyAlbumCard(r,i,entry){
   primary:[...(entry.publication?[externalMedia(entry.publication.url,entry.publication.labels[i])]:[]),externalMedia(r.url,flickrAlbumLabel[i]),...(photo?[externalMedia(image.isBasedOn,['Cover photograph · Flickr','Titelfoto · Flickr','Borítókép · Flickr'][i])]:[]),...(entry.programme?[externalMedia(entry.programme.url,entry.programme.labels[i])]:[])]};
 }
 const referencePermalinks=new Map([
+ ["https://web.archive.org/web/20161102154620/http://www.eea.europa.eu/highlights/milan-uhersky-brod-nicosia-take","https://www.eea.europa.eu/highlights/milan-uhersky-brod-nicosia-take"],
  ["https://open.spotify.com/episode/4r1M10P4Gcuu6HlAaBxwNv","https://jazzy.hu/adasok/banhalmi-norbert-fotomuvesz"],
  ["https://epa.oszk.hu/01900/01927/00394/#3948","https://epa.oszk.hu/01900/01927/00394/"],
  ['https://mokapodcast.libsyn.com/website/115-speier-vik','https://mokapodcast.libsyn.com/website/2022/07'],
