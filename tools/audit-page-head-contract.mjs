@@ -10,6 +10,12 @@ function meta(h,key){for(const m of h.matchAll(/<meta\b[^>]*>/gi)){const a=attrs
 function link(h,rel){for(const m of h.matchAll(/<link\b[^>]*>/gi)){const a=attrs(m[0]);if((a.rel||'').toLowerCase().split(/\s+/).includes(rel))return a.href||''}return''}
 function expectedLang(rel){if(rel.startsWith('hu/'))return'hu';if(rel.startsWith('de-at/'))return'de';return'en'}
 function inspect(rel,file){if(/(^|\/)404\.html$/i.test(rel))return;const h=fs.readFileSync(file,'utf8');if(isRedirect(h)||!/<main\b/i.test(h))return;const visible=(h.match(/<main\b[\s\S]*?<\/main>/i)?.[0]||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(visible.length<160)return;pages++;
+ // The pricing pages carry large structured-data graphs. Discover the single
+ // canonical stylesheet immediately after the referrer policy, before JSON-LD.
+ if (['requestaquote/index.html','hu/ajanlatkeres/index.html','de-at/anfrage/index.html'].includes(rel)) {
+   const head=h.split('</head>',1)[0], css=head.search(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']\/assets\/css\/site\.css\?v=/i), graph=head.search(/<script\b[^>]*type=["']application\/ld\+json["']/i);
+   if(css<0||css>1024||graph<0||css>graph) failures.push(`${rel}: canonical stylesheet must be discoverable before the structured graph`);
+ }
  const title=(h.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'').replace(/<[^>]+>/g,' ').trim();if(!title)failures.push(`${rel}: title missing`);
  if(!meta(h,'description'))failures.push(`${rel}: meta description missing`);
  const canonical=link(h,'canonical');if(!canonical)failures.push(`${rel}: canonical missing`);else{let u;try{u=new URL(canonical)}catch{}if(!u||u.origin!==origin)failures.push(`${rel}: canonical must use ${origin}: ${canonical}`);}
