@@ -7,6 +7,9 @@ on:
       - 'assets/js/main.js'
       - 'assets/js/form-turnstile.js'
       - 'assets/js/quote-calculator.js'
+      - 'assets/js/quote-path-picker.js'
+      - 'assets/js/contact-disclosure.js'
+      - 'lighthouserc.mobile.cjs'
       - 'assets/js/monthly-photography.js'
       - 'tests/monthly-photography.spec.mjs'
       - 'assets/css/site.css'
@@ -51,3 +54,30 @@ jobs:
         run: npx playwright test tests/quote-delivery-fail-closed.spec.mjs tests/contact-delivery-attribution.spec.mjs tests/monthly-photography.spec.mjs --workers=2
       - name: Verify direct portrait selection and description scale
         run: npx playwright test tests/quote-hardening.spec.mjs tests/quote-calculator.spec.mjs --grep 'direct portrait package|explicit tap on the already selected|a saved explicit portrait|quote description scale' --workers=2
+
+  # Pre-merge performance evidence for quote/CSS changes. The exact same
+  # mobile thresholds and six URLs as the production gate are used, but this
+  # job has no Pages environment, deployment authority, or external emails.
+  quote-mobile-performance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare immutable local artifact for Lighthouse
+        run: |
+          rm -rf _site
+          mkdir _site
+          git archive --format=tar HEAD | tar -xf - -C _site
+          rm -rf _site/.git _site/.github _site/tools _site/tests _site/node_modules _site/artifacts _site/_site _site/package.json _site/package-lock.json
+          rm -f _site/.gitignore _site/docs/.responsive-4k-audit-ready
+          find _site -name .DS_Store -type f -delete
+          printf '%s\n' "$GITHUB_SHA" > _site/deployment-sha.txt
+      - name: Run existing production mobile Lighthouse thresholds before merge
+        run: npx --yes @lhci/cli@0.15.1 autorun --config=./lighthouserc.mobile.cjs
+      - name: Preserve local mobile performance evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: quote-mobile-preflight-${{ github.sha }}
+          path: artifacts/lighthouse-mobile/*.report.json
+          if-no-files-found: warn
+          retention-days: 7

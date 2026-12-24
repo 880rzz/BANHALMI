@@ -13,6 +13,7 @@ const ANCHOR = /<a\b[^>]*\bhref=["']((?:tel:|mailto:|https:\/\/wa\.me\/)[^"']+)[
 const INERT = /<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi;
 export const CONTACT_PREFIX_PAGES = new Set(['contact/index.html','hu/kapcsolat/index.html','de-at/kontakt/index.html']);
 const staticScript = '<script defer src="/assets/js/contact-disclosure.js?v=1"></script>';
+const quoteBundleScript = '<script defer src="/assets/js/quote-path-picker.js?v=20261224-reveal-bundle-v2"></script>';
 
 function containContact(text) {
   return !!text.match(EMAIL) || !!text.match(PHONE);
@@ -63,7 +64,9 @@ export function rewriteContactDisclosure(html, showPrefix = false) {
     return token.replace(EMAIL, value => contactDisclosure(`<a href="mailto:${value}">${value}</a>`, locale, 'email'))
       .replace(PHONE, value => contactDisclosure(`<a href="tel:${value.replace(/\s/g, '')}">${value}</a>`, locale, 'phone', false, showPrefix));
   });
-  const inject = body.includes('data-contact-reveal=') && !body.includes(staticScript);
+  const bundled = before.includes(quoteBundleScript);
+  const inject = body.includes('data-contact-reveal=') && !bundled && !body.includes(staticScript);
+  if (bundled && body.includes(staticScript)) throw new Error('Quote contact disclosure is loaded twice');
   return before + (inject ? body.replace('</body>', `${staticScript}</body>`) : body);
 }
 
@@ -77,6 +80,9 @@ function htmlFiles(dir) {
 }
 
 function run(write) {
+  const bundle = fs.readFileSync('assets/js/quote-path-picker.js', 'utf8');
+  const reveal = fs.readFileSync('assets/js/contact-disclosure.js', 'utf8');
+  if (!bundle.endsWith(reveal)) throw new Error('Quote contact disclosure bundle must retain the exact delegated reveal implementation');
   let total = 0;
   let changed = 0;
   for (const file of htmlFiles('.')) {
