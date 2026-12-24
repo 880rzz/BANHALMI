@@ -92,10 +92,26 @@ for (const token of [
 }
 
 const emergency=workflows.get('emergency-pages-deploy.yml')||'';
-for(const token of ['audit-machine-core.mjs','audit-authority-integrity.mjs','audit-llm-commercial-contract.mjs','assert-production-integrity.mjs','llm-canonical-overlay.json','more than 50','independent professional partner','1190 Döbling','XII. kerület']){
-  if(!emergency.includes(token)) errors.push(`emergency-pages-deploy.yml must not bypass current LLM/authority contract: missing ${token}`);
+const releaseGuard="    if: github.repository == '880rzz/BANHALMI' && github.ref == 'refs/heads/main'";
+const emergencyLines=[
+  'name: BANHALMI emergency Pages deploy','on:','  workflow_dispatch:','jobs:','  release:',releaseGuard,
+  '    permissions:','      contents: read','      actions: read','      pages: write','      id-token: write',
+  '    uses: ./.github/workflows/pages.yml'
+];
+if(emergency.trimEnd()!==emergencyLines.join('\n'))
+  errors.push('Emergency dispatch must be a same-commit, main-only wrapper of the normal Pages release with no independent deploy path.');
+if(!pages.includes('  workflow_call:\n') || !pages.includes('  deploy:\n'+releaseGuard+'\n') ||
+   !pages.includes('    environment:\n      name: github-pages\n'))
+  errors.push('Reusable production deploy must preserve the main-only, github-pages gate.');
+const expectedConcurrency="  group: ${{ github.repository == '880rzz/BANHALMI' && github.ref == 'refs/heads/main' && 'pages' || format('pages-ineligible-{0}', github.run_id) }}";
+if(!pages.includes(expectedConcurrency+'\n') || !pages.includes('  cancel-in-progress: true\n'))
+  errors.push('Ineligible refs must not share the production Pages concurrency group.');
+for(const [name,text] of workflows){
+  if(name!=='pages.yml'&&text.includes('actions/deploy-pages@')) errors.push(name+': independent Pages deployment is forbidden');
 }
-if(/without quality gates/i.test(emergency)) errors.push('emergency-pages-deploy.yml must not advertise or implement a quality-gate bypass');
+if(!pages.includes('bash .github/security/scan.sh artifact') ||
+   !pages.includes('    needs: deploy\n') || !pages.includes('    needs: exact-live\n'))
+  errors.push('Both dispatch paths must scan the deployment tar and require the complete exact-live chain.');
 
 const liveProbe=workflows.get('live-production-probe.yml')||'';
 if(/Unsupported (?:employee|worksFor) semantics|Employment regression|worksFor regression/i.test(liveProbe)) errors.push('live-production-probe.yml must not block a corrective PR by requiring production to already contain the proposed semantic fix; post-deploy semantic checks belong in llm-live-integrity.yml');

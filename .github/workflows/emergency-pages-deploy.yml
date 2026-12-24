@@ -1,111 +1,12 @@
 name: BANHALMI emergency Pages deploy
 on:
   workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout exact committed revision
-        uses: actions/checkout@v4
-      - name: Run current authority and machine safeguards
-        run: |
-          node tools/audit-machine-core.mjs
-          node tools/audit-authority-integrity.mjs
-          node tools/audit-llm-commercial-contract.mjs
-          test -f llm-canonical-overlay.json
-          grep -q 'more than 50' llm-commercial-contract.json
-          grep -q 'independent professional partner' llm-commercial-contract.json
-          grep -q '1190 Döbling' market-geography.json
-          grep -q 'XII. kerület' market-geography.json
-          grep -q 'protectedCanonicalOverlay' ai-entry.json
-      - name: Build immutable committed artifact
-        run: |
-          rm -rf _site
-          mkdir _site
-          git archive --format=tar HEAD | tar -xf - -C _site
-          # Keep committed .nojekyll so Pages does not run Jekyll and drop .well-known/.
-          rm -rf _site/.git _site/.github _site/tools _site/tests _site/node_modules _site/artifacts _site/_site _site/package.json _site/package-lock.json
-          rm -f _site/.gitignore _site/docs/.responsive-4k-audit-ready
-          find _site -name .DS_Store -type f -delete
-          printf '%s\n' "$GITHUB_SHA" > _site/deployment-sha.txt
-          test -f _site/.nojekyll
-          test -s _site/.well-known/agent.json
-          cmp -s .nojekyll _site/.nojekyll
-          cmp -s .well-known/agent.json _site/.well-known/agent.json
-          test -s _site/.well-known/tdmrep.json
-          cmp -s .well-known/tdmrep.json _site/.well-known/tdmrep.json
-          test -s _site/sitemap.xml
-          test -s _site/references/portfolio.pdf
-          python3 -c "from pathlib import Path; p=Path('_site/references/portfolio.pdf'); assert p.read_bytes()[:5] == b'%PDF-', 'Invalid reference PDF bytes'"
-          test "$(cat _site/deployment-sha.txt)" = "$GITHUB_SHA"
-          python3 - <<'PY'
-          from pathlib import Path
-          site = Path('_site')
-          required = ['.nojekyll', '.well-known/agent.json', '.well-known/tdmrep.json']
-          missing = [name for name in required if not (site / name).is_file()]
-          if missing:
-              raise SystemExit('Pages artifact missing required discovery files: ' + ', '.join(missing))
-          print('Artifact discovery files present:', ', '.join(required))
-          for path in sorted(site.rglob('*')):
-              if path.is_file():
-                  print(path.relative_to(site).as_posix())
-          PY
-          node tools/assert-production-integrity.mjs _site
-          python3 tools/package-pages-artifact.py --site _site --output "$RUNNER_TEMP/artifact.tar" --expected-sha "$GITHUB_SHA"
-      # upload-pages-artifact@v4 drops dotfiles even with include-hidden-files: true.
-      - name: Prove deployable tar retains machine discovery files
-        run: |
-          tar -tf "$RUNNER_TEMP/artifact.tar" | grep -Fx './.nojekyll'
-          tar -tf "$RUNNER_TEMP/artifact.tar" | grep -Fx './.well-known/agent.json'
-          tar -tf "$RUNNER_TEMP/artifact.tar" | grep -Fx './references/portfolio.pdf'
-          tar -xOf "$RUNNER_TEMP/artifact.tar" './.well-known/agent.json' > /tmp/packed-agent.json
-          cmp -s .well-known/agent.json /tmp/packed-agent.json
-          tar -xOf "$RUNNER_TEMP/artifact.tar" './.well-known/tdmrep.json' > /tmp/packed-tdmrep.json
-          cmp -s .well-known/tdmrep.json /tmp/packed-tdmrep.json
-      - name: Block secrets from the exact Pages artifact
-        run: bash .github/security/scan.sh artifact "$RUNNER_TEMP/artifact.tar"
-
-      - name: Upload immutable artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: github-pages
-          path: ${{ runner.temp }}/artifact.tar
-          retention-days: 1
-          if-no-files-found: error
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-      - name: Verify canonical reference PDF exact-live
-        run: |
-          for attempt in 1 2 3 4 5 6; do
-            status="$(curl -sS -L -o /tmp/live-portfolio.pdf -w '%{http_code}' -H 'Cache-Control: no-cache' https://www.banhalmiphotography.com/references/portfolio.pdf || true)"
-            if [ "$status" = "200" ] && cmp -s references/portfolio.pdf /tmp/live-portfolio.pdf; then
-              echo "Canonical reference PDF is live and matches source bytes"
-              exit 0
-            fi
-            echo "reference-pdf attempt=$attempt status=$status"
-            sleep 20
-          done
-          echo "Canonical reference PDF exact-live gate failed"
-          exit 1
-      - name: Verify machine discovery bytes on the custom domain
-        run: |
-          for attempt in 1 2 3 4 5 6; do
-            agent_code="$(curl -sS -o live-agent.json -w '%{http_code}' -L https://www.banhalmiphotography.com/.well-known/agent.json || true)"
-            tdm_code="$(curl -sS -o live-tdmrep.json -w '%{http_code}' -L https://www.banhalmiphotography.com/.well-known/tdmrep.json || true)"
-            nojekyll_code="$(curl -sS -o /dev/null -w '%{http_code}' -L https://www.banhalmiphotography.com/.nojekyll || true)"
-            if [ "$agent_code" = "200" ] && [ "$nojekyll_code" = "200" ] && [ "$tdm_code" = "200" ] && cmp -s .well-known/tdmrep.json live-tdmrep.json && cmp -s .well-known/agent.json live-agent.json; then
-              curl -sS -I -L https://www.banhalmiphotography.com/.well-known/agent.json | tr -d '\r'
-              curl -sS -I -L https://www.banhalmiphotography.com/.nojekyll | tr -d '\r'
-              echo "Live agent.json matches committed source bytes for $GITHUB_SHA"
-              exit 0
-            fi
-            echo "attempt=$attempt agent_http=$agent_code nojekyll_http=$nojekyll_code"
-            sleep 20
-          done
-          echo "Machine discovery exact-live gate failed for $GITHUB_SHA"
-          exit 1
+  release:
+    if: github.repository == '880rzz/BANHALMI' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

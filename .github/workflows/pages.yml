@@ -5,6 +5,7 @@ on:
     branches:
       - main
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -13,11 +14,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ github.repository == '880rzz/BANHALMI' && github.ref == 'refs/heads/main' && 'pages' || format('pages-ineligible-{0}', github.run_id) }}
   cancel-in-progress: true
 
 jobs:
   deploy:
+    if: github.repository == '880rzz/BANHALMI' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -29,8 +29,8 @@ req(pages.includes('cmp -s "$file" "$live"'),'SEO/LLM exact-live gate must valid
 req(pages.includes('git archive --format=tar HEAD'),'Production deploy must build an immutable committed artifact');
 req(pages.includes('test -s _site/sitemap.xml'),'Production deploy must verify the committed sitemap exists');
 req(!pages.includes('render-production-sitemap-lastmod.mjs _site'),'Production deploy must not mutate sitemap lastmod after checkout');
-req(emergency.includes('git archive --format=tar HEAD'),'Emergency deploy must build an immutable committed artifact');
-req(emergency.includes('test -s _site/sitemap.xml'),'Emergency deploy must verify the committed sitemap exists');
+req(emergency.includes('    uses: ./.github/workflows/pages.yml'),'Emergency deploy must reuse the exact same immutable normal production workflow');
+req(!emergency.includes('actions/deploy-pages@'),'Emergency dispatch must not deploy through an independent workflow');
 req(!emergency.includes('render-production-sitemap-lastmod.mjs _site'),'Emergency deploy must not mutate sitemap lastmod after checkout');
 req(fs.existsSync('external-photography-evidence.json')&&fs.existsSync('press-institutional-evidence.json')&&fs.existsSync('media-usage-evidence.json'),'Protected evidence registry missing');
 
