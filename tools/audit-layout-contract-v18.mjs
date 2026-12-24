@@ -37,7 +37,7 @@ must(heroAuthority.reductionFraction===0.15,'design authority must record the 15
 must(heroAuthority.tabletMinPx===769&&heroAuthority.tabletMaxPx===1179,'design authority tablet hero range mismatch');
 must(heroAuthority.desktopMinPx===1180,'design authority desktop hero breakpoint mismatch');
 must(heroAuthority.tabletHeightVw===39.5604,'design authority tablet hero height mismatch');
-must(heroAuthority.mobileRightFocalMaxPx===768 && heroAuthority.mobileRightFocalHeight==='clamp(260px,82vw,620px)' && heroAuthority.mobileRightFocalObjectPosition==='right center' && fluid.includes('HOMEPAGE-RIGHT-PORTRAIT-20261224') && fluid.includes('--bn-mobile-signature-height:clamp(260px,82vw,620px)') && fluid.includes('object-position:right center'),'approved mobile right-focal signature portrait contract missing');
+must(heroAuthority.mobileRightFocalMaxPx===768 && heroAuthority.mobileRightFocalHeight==='clamp(260px,82vw,620px)' && heroAuthority.mobileRightFocalObjectPosition==='right center' && heroAuthority.mobileRightFocalScale===1.075 && fluid.includes('transform:scale(1.075);transform-origin:right center;') && fluid.includes('HOMEPAGE-RIGHT-PORTRAIT-20261224') && fluid.includes('--bn-mobile-signature-height:clamp(260px,82vw,620px)') && fluid.includes('object-position:right center'),'approved mobile right-focal signature portrait contract missing');
 must(heroAuthority.desktopHeight==='clamp(600px,42.8vw,720px)','design authority desktop hero height mismatch');
 must(fluid.includes('FINAL-LAYOUT-RUNTIME-CLOSURE-20260921'),'final hero/footer runtime closure marker missing');
 must(fluid.includes('HOMEPAGE-MOBILE-HERO-EDGE-V43-20260925'),'mobile curved homepage hero edge contract missing');
@@ -70,7 +70,7 @@ must(!/collage-gallery\{column-count:[456]/.test(fluid),'legacy 4/5/6-column gal
 
 const menuAuthority=authority.navigation?.megaMenu||{};
 must(menuAuthority.contractVersion==='v34','mega menu authority must be v34');
-must(menuAuthority.desktopColumns===4&&menuAuthority.desktopDefaultState==='all-expanded'&&menuAuthority.mobileColumns===1&&menuAuthority.mobileExclusiveExpandedGroups===true,'navigation must expand four wide columns and preserve one exclusive narrow column');
+must(menuAuthority.desktopColumns===4&&menuAuthority.desktopDefaultState==='all-collapsed'&&menuAuthority.mobileColumns===1&&menuAuthority.mobileExclusiveExpandedGroups===true,'navigation must start with four collapsed wide columns and preserve one exclusive narrow column');
 must(menuAuthority.collapsedDirectActions.length===0&&menuAuthority.contactGroupChildCount===4&&menuAuthority.pricingGroupChildCount===2,'Contact must show four appointments/form/WhatsApp/phone actions, Prices two sublinks');
 must(menuAuthority.desktopOverlayBelowHeader===true&&menuAuthority.mobileStartsBelowHeader===true,'mega menu must begin below the real header at every viewport');
 must(menuAuthority.duplicateBrandIntroHidden===true&&menuAuthority.duplicateTailHidden===true,'duplicated BANHALMI intro/tail must remain hidden');
