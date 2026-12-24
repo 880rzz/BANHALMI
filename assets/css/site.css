@@ -7625,7 +7625,7 @@ html body main[data-homepage-redesign="stage76"] > .hero-visual-only .hero-signa
   color:#785718;
   -webkit-text-fill-color:currentColor;
   font-family:var(--font,system-ui,sans-serif);
-  font-size:clamp(11px,.85vw,15px);
+  font-size:inherit;
   font-weight:650;
   font-style:normal;
   line-height:1.3;
