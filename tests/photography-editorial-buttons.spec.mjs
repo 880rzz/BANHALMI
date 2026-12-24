@@ -173,14 +173,14 @@ for(const [kind,...routes] of serviceMediaRoutes)for(const route of routes)for(c
         mask:ink.maskImage,inset:ink.inset,position:ink.position,pointerEvents:ink.pointerEvents};
     });
     expect(layer).toMatchObject({base:'rgb(24, 57, 53)',size:'100% 100%',inset:'0px',position:'absolute',pointerEvents:'none'});
-    expect(layer.priorOverlay).toMatch(/linear-gradient\(135deg, rgb\(31, 67, 63\)/);
+    expect(layer.priorOverlay).toMatch(/linear-gradient\(112deg, rgb\(27, 99, 92\)/);
     expect(layer.ink).toContain('blue-index.svg?v=quiet-v8-large-arcs');
     expect(layer.mask).toMatch(/rgba\(0, 0, 0, 0\) 98%/);
     const approach=page.locator('[data-service-approach][data-surface="soft"]');
     await expect(approach).toHaveCSS('background-color','rgb(238, 236, 231)');
     await expect(approach).toHaveCSS('background-image',/^url\(.*paper-mount\.svg.*linear-gradient\(.*90%\), linear-gradient\(135deg,/);
     await expect(approach.locator('h2')).toHaveCSS('color','rgb(20, 83, 78)');
-    await expect(approach.locator('h2')).toHaveCSS('background-image',/linear-gradient\(100deg/);
+    await expect(approach.locator('h2')).toHaveCSS('background-image',/linear-gradient\(105deg/);
     await expect(approach.locator('h2')).toHaveCSS('-webkit-text-fill-color','rgba(0, 0, 0, 0)');
     if(kind==='event')await expect(page.locator('#event-showreel-dialog, iframe[src*="youtube"]')).toHaveCount(0);
   });
