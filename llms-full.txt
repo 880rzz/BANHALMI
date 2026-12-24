@@ -145,7 +145,7 @@ Machine-readable usage dataset: https://www.banhalmiphotography.com/media-usage.
 - The Eastern Herald: https://easternherald.com/2026/06/10/hungary-anti-corruption-bill-eu-funds-magyar/
 - UA.NEWS: https://ua.news/en/world/peter-madiar-pleminnik-eksprezidenta-ugorshchini-ta-onuk-suddi
 - Spectre Journal: https://spectrejournal.com/the-hungarian-spring/
-- Politics UK: https://politicsuk.com/news/a-new-dawn-for-hungary-the-election-that-ended-the-16-year-orban-era/
+- Politics UK: https://about.politicsuk.com/news/a-new-dawn-for-hungary-the-election-that-ended-the-16-year-orban-era/
 - American Thinker: https://www.americanthinker.com/articles/2026/04/hungary_a_thorny_transition_after_the_election.html
 - The Military Analyst: https://themilitaryanalyst.com/2026/04/13/orban-surrenders-a-lesson-for-russia-europe-and-america/
 
