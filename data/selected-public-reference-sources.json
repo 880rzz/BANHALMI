@@ -889,5 +889,73 @@
       "Wiener Ungarische Schule · Schwedenplatz",
       "Bécsi Magyar Iskola · Schwedenplatz"
     ]
+  },
+  {
+    "url": "https://web.archive.org/web/20160921220309/http://imagazin.hu/fotos-utomunkara-ipad-lehetseges/",
+    "title": "Fotós utómunkára iPad? Lehetséges!",
+    "titles": [
+      "Fotós utómunkára iPad? Lehetséges! · iMagazin",
+      "Fotós utómunkára iPad? Lehetséges! · iMagazin",
+      "Fotós utómunkára iPad? Lehetséges! · iMagazin"
+    ],
+    "publisher": "iMagazin",
+    "kind": "press",
+    "date": "2015-04-14",
+    "dateKind": "publication",
+    "credit": "Bánhalmi Norbert",
+    "sources": [],
+    "primaryLabels": [
+      "iMagazin · Wayback Machine",
+      "iMagazin · Wayback Machine",
+      "iMagazin · Wayback Machine"
+    ],
+    "verifiedPersonRole": {
+      "property": "about",
+      "name": "Bánhalmi Norbert",
+      "id": "https://www.banhalmi.art/#about"
+    }
+  },
+  {
+    "url": "https://web.archive.org/web/20181107032149/http://www.tripont.hu/problog/3182/a_legkisebbel_a_nagyok_kozott",
+    "title": "A legkisebbel a nagyok között",
+    "titles": [
+      "A legkisebbel a nagyok között",
+      "A legkisebbel a nagyok között",
+      "A legkisebbel a nagyok között"
+    ],
+    "publisher": "Tripont Problog",
+    "kind": "press",
+    "date": "2018-08-01",
+    "dateKind": "publication",
+    "sources": [],
+    "primaryLabels": [
+      "Tripont Problog · Wayback Machine",
+      "Tripont Problog · Wayback Machine",
+      "Tripont Problog · Wayback Machine"
+    ],
+    "verifiedPersonRole": {
+      "property": "author",
+      "name": "Bánhalmi Norbert",
+      "id": "https://www.banhalmi.art/#about"
+    }
+  },
+  {
+    "url": "https://web.archive.org/web/20160523015155/http://csaladhalo.hu:80/felderito/velemenyek/banhalmi-norbert-ezek-apak-hosok-mert-fel-mertek-vallalni-erzelmeiket",
+    "title": "Bánhalmi Norbert: Ezek az apák hősök, mert fel merték vállalni érzelmeiket",
+    "titles": [
+      "Bánhalmi Norbert: Ezek az apák hősök, mert fel merték vállalni érzelmeiket",
+      "Bánhalmi Norbert: Ezek az apák hősök, mert fel merték vállalni érzelmeiket",
+      "Bánhalmi Norbert: Ezek az apák hősök, mert fel merték vállalni érzelmeiket"
+    ],
+    "publisher": "CsaládHáló",
+    "kind": "press",
+    "date": "2016-05-08",
+    "dateKind": "publication",
+    "sources": [],
+    "verifiedPersonRole": {
+      "property": "about",
+      "name": "Bánhalmi Norbert",
+      "id": "https://www.banhalmi.art/#about"
+    }
   }
 ]

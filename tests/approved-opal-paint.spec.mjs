@@ -56,3 +56,28 @@ for(const route of ['/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/'])for
   await contrastAtText(page,closing.locator('h2'),4.5);
   await contrastAtText(page,closing.locator('p').first(),4.5);
 });
+
+const totalRoutes=[
+  ['/requestaquote/','/monthly-photography/'],
+  ['/hu/ajanlatkeres/','/hu/havi-ceges-fotokeret/'],
+  ['/de-at/anfrage/','/de-at/fotografie-monatskontingent/']
+];
+for(const [occasional,monthly] of totalRoutes)for(const width of [320,390,1440])test(`occasional estimate matches monthly paint ${occasional} ${width}`,async({page})=>{
+  test.setTimeout(120000);
+  await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto(monthly,{waitUntil:'domcontentloaded'});
+  const monthlyPaint=await page.locator('.plan-running-total').evaluate(el=>getComputedStyle(el).backgroundImage);
+  expect(monthlyPaint).toContain('calibration.svg');
+  await page.goto(occasional,{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);
+  const reject=page.locator('.cookie.show [data-decline]');if(await reject.isVisible())await reject.click();
+  const total=page.locator('[data-quote-summary]');
+  await expect(total).toHaveCSS('background-image',monthlyPaint);
+  await contrastAtText(page,total.locator('.eyebrow'));
+  await contrastAtText(page,total.locator('[data-estimate-gross]'));
+  if(await total.locator('dl').isVisible()){
+    await contrastAtText(page,total.locator('dt').first());
+    await contrastAtText(page,total.locator('dd').first());
+  }
+  await page.emulateMedia({forcedColors:'active'});
+  await expect(total).not.toHaveCSS('background-image',monthlyPaint);
+});
