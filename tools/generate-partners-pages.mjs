@@ -35,7 +35,7 @@ function localizeShell(source,t){let header=(source.match(/<header class="site-h
   header=header.replace(/<div aria-label="[^"]+" class="lang-switch" role="group">[\s\S]*?<\/div><button/,`<div aria-label="Language" class="lang-switch" role="group"><a class="${t.lang==='en'?'active':''}" href="/partners/" hreflang="en">EN</a><span class="sep">/</span><a class="${t.lang==='de-AT'?'active':''}" href="/de-at/partner/" hreflang="de-AT">DE</a><span class="sep">/</span><a class="${t.lang==='hu-HU'?'active':''}" href="/hu/partnerek/" hreflang="hu-HU">HU</a></div><button`);
   const profile=t.lang==='en'?'Profile':t.lang==='de-AT'?'Profil':'Bemutatkozás';
   footer=footer.replace(new RegExp(`(<details class="footer-accordion"><summary>${profile}<\\/summary><ul>)`),`$1<li><a href="${menuLink}">${t.partnerLabel}</a></li>`);
-  tail=tail.replace(/\/assets\/js\/site-config\.js(?:\?v=[^"']+)?/,'/assets/js/site-config.js?v=20261224-viko-production-loader-v1').replace(/\/assets\/js\/main\.js\?v=[^"']+/,'/assets/js/main.js?v=20261224-formal-age-copy-v1');
+  tail=tail.replace(/\/assets\/js\/site-config\.js(?:\?v=[^"']+)?/,'/assets/js/site-config.js?v=20261224-signature-loader-v2').replace(/\/assets\/js\/main\.js\?v=[^"']+/,'/assets/js/main.js?v=20261224-formal-age-copy-v1');
   return {header,footer,tail};
 }
 for(const t of Object.values(locales)){

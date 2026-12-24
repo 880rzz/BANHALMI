@@ -16,7 +16,7 @@ for(const l of locales)for(const w of [320,390,768,960,1440,1920]){
   await geometry(page,'.hero-copy-only h1');await geometry(page,'.hero-copy-only h1 + p');
   await expect(hero.locator('.home-photography-paths a')).toHaveCount(2);
   await geometry(page,'.home-photography-paths');
-  await expect(page.locator('script[src*="mega-menu.js?v=20261224-viko-production-menu-v1"]')).toHaveCount(1,{timeout:10000});
+  await expect(page.locator('script[src*="mega-menu.js?v=20261224-signature-menu-v2"]')).toHaveCount(1,{timeout:10000});
   const labels={
     '/':['Vikó Speier – Creative Production Lead','Photographer and AmCham Austria liaison.'],
     '/hu/':['Speier Vikó – kreatív produkciós vezető','Fotográfus és AmCham Austria-kapcsolattartó.'],
@@ -48,9 +48,41 @@ for(const l of locales)for(const w of [320,390,768,960,1440,1920]){
 for(const route of ['/','/hu/','/de-at/']) for(const width of [320,390,430,620,621,720,768,1024,1440]) {
  test(`signature photo right focus only on narrow views: ${route} ${width}`,async({page})=>{
   await page.setViewportSize({width,height:900});await page.goto(route,{waitUntil:'domcontentloaded'});
-  const state=await page.locator('.hero-visual-only').evaluate(async el=>{const im=el.querySelector('picture>img'),logo=el.querySelector('.hero-center-logo'),sig=el.querySelector('.hero-signature-line'),copy=el.nextElementSibling;await im.decode();const r=el.getBoundingClientRect(),f=im.getBoundingClientRect();return {src:im.currentSrc,fit:getComputedStyle(im).objectFit,position:getComputedStyle(im).objectPosition,width:r.width,height:r.height,iw:f.width,ih:f.height,logo:logo.getBoundingClientRect().left,sig:sig.getBoundingClientRect().left,gap:copy.getBoundingClientRect().top-r.bottom,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};});
+  const state=await page.locator('.hero-visual-only').evaluate(async el=>{const im=el.querySelector('picture>img'),logo=el.querySelector('.hero-center-logo'),sig=el.querySelector('.hero-signature-line'),copy=el.nextElementSibling;await im.decode();const r=el.getBoundingClientRect(),f=im.getBoundingClientRect();return {src:im.currentSrc,fit:getComputedStyle(im).objectFit,position:getComputedStyle(im).objectPosition,width:r.width,height:r.height,iw:f.width,ih:f.height,layoutHeight:im.offsetHeight,scale:new DOMMatrix(getComputedStyle(im).transform).m11,logo:logo.getBoundingClientRect().left,sig:sig.getBoundingClientRect().left,gap:copy.getBoundingClientRect().top-r.bottom,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};});
+  const since=page.locator('.hero-signature-line > .hero-signature-since');
+  await expect(since).toHaveText({'/':'Since 1999','/hu/':'1999 óta','/de-at/':'Seit 1999'}[route]);
+  await expect(since).toHaveCSS('color','rgb(120, 87, 24)');
+  const stamp=await since.evaluate(el=>{const r=el.getBoundingClientRect(),hero=el.closest('.hero-visual-only').getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,heroTop:hero.top,heroBottom:hero.bottom,heroRight:hero.right,height:r.height,scroll:document.documentElement.scrollWidth-document.documentElement.clientWidth};});
+  expect(stamp.left).toBeGreaterThanOrEqual(0);expect(stamp.right).toBeLessThanOrEqual(stamp.heroRight+1);expect(stamp.top).toBeGreaterThan(stamp.heroTop);expect(stamp.bottom).toBeLessThan(stamp.heroBottom-6);expect(stamp.height).toBeGreaterThanOrEqual(13);expect(stamp.scroll).toBeLessThanOrEqual(1);
+  const handoff=await page.locator('.hero-copy-only').evaluate(el=>({bg:getComputedStyle(el).backgroundImage,size:getComputedStyle(el).backgroundSize,position:getComputedStyle(el).backgroundPosition,color:getComputedStyle(el).backgroundColor,rule:getComputedStyle(el.previousElementSibling.querySelector('.hero-figure'),'::after').backgroundColor}));
+  expect(handoff.bg).toMatch(/linear-gradient\(rgb\(24, 57, 53\) 0%, rgb\(24, 57, 53\) 45%/);
+  expect(handoff.size).toContain('100% 52%');
+  expect(handoff.position).toContain('100% 100%');
+  expect(handoff.color).toBe('rgb(24, 57, 53)');
+  if(width<=768)expect(handoff.rule).toBe(handoff.color);
   expect(state.src).toMatch(/hero-signature-/);expect(state.overflow).toBeLessThanOrEqual(1);expect(Math.abs(state.gap)).toBeLessThanOrEqual(2);
-  if(width<=768){expect(state.fit).toBe('cover');expect(state.position).toBe('100% 50%');expect(Math.abs(state.height-Math.min(620,Math.max(260,width*.82)))).toBeLessThan(2);expect(Math.abs(state.ih-state.height)).toBeLessThan(2);expect(state.logo).toBeGreaterThanOrEqual(0);expect(state.sig).toBeGreaterThanOrEqual(0);}
-  else{expect(state.position).not.toBe('100% 50%');}
+  if(width<=768){
+   const clear=await page.locator('.hero-visual-only').evaluate(el=>{const im=el.querySelector('picture>img'),w=el.clientWidth,h=el.clientHeight,nw=im.naturalWidth,nh=im.naturalHeight,sc=Math.max(w/nw,h/nh)*1.075,c=document.createElement('canvas');c.width=nw;c.height=nh;const cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0);const x0=nw-w/sc,y0=(nh-h/sc)/2;let min=255;for(const x of [0,.03,.06,.10])for(const y of [.75,.85,.92,.95,.97]){const p=cx.getImageData(Math.round(x0+x*w/sc),Math.round(y0+y*h/sc),1,1).data;min=Math.min(min,(p[0]+p[1]+p[2])/3);}return min;});
+   expect(clear).toBeGreaterThan(200);expect(state.fit).toBe('cover');expect(state.position).toBe('100% 50%');expect(Math.abs(state.height-Math.min(620,Math.max(260,width*.82)))).toBeLessThan(2);expect(Math.abs(state.layoutHeight-state.height)).toBeLessThan(2);expect(Math.abs(state.scale-1.075)).toBeLessThan(.001);expect(Math.abs(state.ih-state.height*1.075)).toBeLessThan(2);expect(state.logo).toBeGreaterThanOrEqual(0);expect(state.sig).toBeGreaterThanOrEqual(0);}
+  else{expect(state.position).not.toBe('100% 50%');expect(Math.abs(state.scale-1)).toBeLessThan(.001);}
+ });
+}
+
+// Opal turquoise is only a paint change. Preserve the dark copy panel and the
+// separate accessible light reading heading, original photo and dark fallback.
+for(const route of ['/portrait/','/hu/portre/','/de-at/portrait/'])for(const width of [320,390,768,1440,3840]){
+ test(`approved opal gradient keeps reading contrast: ${route} ${width}`,async({page})=>{
+  await page.setViewportSize({width,height:900});await page.emulateMedia({reducedMotion:'reduce'});await page.goto(route,{waitUntil:'domcontentloaded'});
+  const hero=page.locator('[data-service-first-fold]');const light=page.locator('[data-service-approach] h2');
+  await expect(hero).toHaveCSS('background-image',/rgb\(10, 96, 96\)/);
+  await expect(hero.locator('h1')).toHaveCSS('color','rgb(244, 246, 251)');
+  await expect(hero.locator('.eyebrow')).toHaveCSS('color','rgb(243, 217, 161)');
+  const colors=await light.evaluate(el=>({image:getComputedStyle(el).backgroundImage,fill:getComputedStyle(el).webkitTextFillColor,base:getComputedStyle(el.closest('section')).backgroundColor}));
+  expect(colors.image).toMatch(/rgb\(11, 115, 115\)/);expect(colors.fill).toBe('rgba(0, 0, 0, 0)');
+  const L=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+  const base=L(colors.base.match(/\d+/g).slice(0,3).map(Number));
+  for(const matched of colors.image.matchAll(/rgb\((\d+), (\d+), (\d+)\)/g)){const ink=L(matched.slice(1).map(Number));expect((base+.05)/(ink+.05)).toBeGreaterThanOrEqual(4.5);}
+  await page.emulateMedia({forcedColors:'active'});expect(await light.evaluate(el=>getComputedStyle(el).webkitTextFillColor)).not.toBe('rgba(0, 0, 0, 0)');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
  });
 }

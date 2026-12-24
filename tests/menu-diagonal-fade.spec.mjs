@@ -45,17 +45,38 @@ for(const locale of editions)for(const viewport of sizes){
     const trigger=page.locator('.site-header .menu-btn'),menu=page.locator('#bn-mega-menu');
     await trigger.press('Enter');
     await expect(menu.locator('details[open]')).toHaveCount(0);
+    const seal=menu.locator('.bn-mega-seal');
+    const words={'/':['The Art of Presence. Making what matters visible.','Since 1999'],'/hu/':['A jelenlét művészete. Láthatóvá tenni, ami számít.','1999 óta'],'/de-at/':['Die Kunst der Präsenz. Sichtbar machen, was zählt.','Seit 1999']}[locale];
+    await expect(seal.locator('.bn-mega-signature')).toHaveText(words[0]);
+    await expect(seal.locator('.bn-mega-since')).toHaveText(words[1]);
+    await expect(seal.locator('.bn-mega-since')).toHaveCSS('color','rgb(243, 217, 161)');
+    const initial=await menu.evaluate(el=>({overflow:el.scrollHeight-el.clientHeight,visible:el.querySelector('.bn-mega-since').getBoundingClientRect().bottom<=el.getBoundingClientRect().bottom+1}));
+    expect(initial.overflow).toBeLessThanOrEqual(1);expect(initial.visible).toBe(true);
+    const center=await seal.locator('.bn-mega-since').evaluate(el=>{const r=el.getBoundingClientRect(),m=el.closest('#bn-mega-menu').getBoundingClientRect();return Math.abs(r.left+r.width/2-(m.left+m.width/2));});
+    expect(center).toBeLessThanOrEqual(2);
+
+
     await page.evaluate(()=>document.fonts.ready);
     const style=await menu.evaluate(element=>{
       const paint=getComputedStyle(element,'::before');
       return {base:getComputedStyle(element).backgroundImage,pointer:paint.pointerEvents,pin:paint.position,
         shape:paint.backgroundImage,scrollWidth:element.scrollWidth,clientWidth:element.clientWidth};
     });
-    expect(style.base).toBe('linear-gradient(165deg, rgb(36, 73, 68) 0%, rgb(32, 69, 64) 58%, rgb(28, 59, 56) 100%)');
+    expect(style.base).toBe('linear-gradient(165deg, rgb(31, 67, 63) 0%, rgb(20, 58, 53) 29%, rgb(11, 91, 89) 72%, rgb(10, 96, 96) 100%)');
     expect(style.pointer).toBe('none');
     expect(style.pin).toBe('fixed');
     expect(style.shape).toMatch(/blue-register\.svg\?v=quiet-v8-large-arcs/);expect(style.shape).not.toContain('repeating-linear-gradient');
     expect(style.scrollWidth).toBe(style.clientWidth);
+    // Readable gold is deliberately distinct from the original gold icon.
+    const priced=menu.locator('[data-menu-group="prices"] > summary');
+    await expect(priced).toHaveCSS('color','rgb(234, 213, 163)');
+    const L=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+    const gold=L([234,213,163]);
+    for(const matched of style.base.matchAll(/rgb\((\d+), (\d+), (\d+)\)/g)){
+      const brightest=L(matched.slice(1).map(v=>Math.min(255,Number(v)+7)));
+      expect((gold+.05)/(brightest+.05)).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(await priced.evaluate(el=>getComputedStyle(el,'::before').backgroundColor)).toBe('rgb(227, 197, 82)');
 
     const image=await menuPaint(page,menu);
     expect(image.coverage).toBeGreaterThan(.002);

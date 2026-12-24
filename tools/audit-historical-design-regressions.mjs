@@ -46,7 +46,7 @@ must(authority.navigation?.activeFill==='none'&&authority.navigation?.activeBord
 const mega=authority.navigation?.megaMenu||{};
 must(mega.contractVersion==='v34','BANHALMI mega-menu authority must remain v34');
 must(mega.panelMaxPx===1280 && mega.mobilePanelMaxPx===576 && mega.desktopMinPx===960 && mega.desktopColumns===4 && mega.mobileColumns===1,'BANHALMI navigation must use four bounded wide columns and one narrow column');
-must(mega.desktopDefaultState==='all-expanded'&&mega.mobileExclusiveExpandedGroups===true,'BANHALMI navigation must open expanded on wide displays and exclusive on narrow screens');
+must(mega.desktopDefaultState==='all-collapsed'&&mega.mobileExclusiveExpandedGroups===true,'BANHALMI navigation must open collapsed on wide displays and exclusive on narrow screens');
 must(mega.desktopOverlayBelowHeader===true&&mega.mobileStartsBelowHeader===true,'BANHALMI menu must stay below the real header');
 must(mega.duplicateBrandIntroHidden===true&&mega.duplicateTailHidden===true,'BANHALMI duplicate menu branding/tail must remain suppressed');
 must(mega.desktopDescriptionsHidden===false&&mega.mobileDescriptionsHidden===false,'BANHALMI desktop and mobile menu descriptions must remain visible');

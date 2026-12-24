@@ -126,6 +126,13 @@ function build(initialOpen){
   var seal=document.createElement('span');
   seal.className='bn-mega-seal';
   seal.dataset.since={hu:'Fotográfus 1999 óta',de:'Fotograf seit 1999',en:'Photographer since 1999'}[l];
+  var signature=document.createElement('span');
+  signature.className='bn-mega-signature';
+  signature.textContent={hu:'A jelenlét művészete. Láthatóvá tenni, ami számít.',de:'Die Kunst der Präsenz. Sichtbar machen, was zählt.',en:'The Art of Presence. Making what matters visible.'}[l];
+  var since=document.createElement('span');
+  since.className='bn-mega-since';
+  since.textContent={hu:'1999 óta',de:'Seit 1999',en:'Since 1999'}[l];
+  seal.append(signature,since);
   // Keep the visual reading and keyboard order identical in both layouts.
   [[groups[0],groups[1]],[groups[2]],[groups[3]],[groups[4],groups[5]]].forEach(function(entries){
     var column=document.createElement('div');
@@ -203,7 +210,12 @@ function focusEdge(backwards){
   (edge||panel).focus();
 }
 function alignMenuRail(){
-  if(o.hidden||wideMenu.matches)return;
+  if(o.hidden)return;
+  if(wideMenu.matches){
+    o.style.removeProperty('--bn-menu-rail-gap');
+    o.style.removeProperty('--bn-menu-seal-offset');
+    return;
+  }
   var box=btn.getBoundingClientRect(), viewport=o.getBoundingClientRect(), css=getComputedStyle(o);
   var panelEdge=parseFloat(css.getPropertyValue('--bn-menu-panel-edge'))||20;
   var arrowHalf=(parseFloat(css.getPropertyValue('--bn-menu-arrow-size'))||10)/2;
