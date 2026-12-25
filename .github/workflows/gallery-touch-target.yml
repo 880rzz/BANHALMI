@@ -10,6 +10,14 @@ on:
       - 'tools/audit-browser-layout.mjs'
       - 'tests/fine-art-private-journey.spec.mjs'
       - 'tests/service-desktop-layout.spec.mjs'
+      - 'tests/partner-wall-career.spec.mjs'
+      - 'partners/index.html'
+      - 'hu/partnerek/index.html'
+      - 'de-at/partner/index.html'
+      - 'partners.json'
+      - 'partner-logo-provenance.json'
+      - 'assets/img/partners/**'
+      - 'tools/sync-public-partner-references.mjs'
       - 'portrait/index.html'
       - 'lifestyle/index.html'
       - 'event-photography/index.html'
@@ -48,3 +56,5 @@ jobs:
         run: npx playwright test tests/fine-art-private-journey.spec.mjs
       - name: Verify the localized desktop service CTA and balanced portrait lightbox
         run: npx playwright test tests/service-desktop-layout.spec.mjs --workers=2
+      - name: Verify the localized partner wall and career across responsive widths
+        run: npx playwright test tests/partner-wall-career.spec.mjs --workers=2

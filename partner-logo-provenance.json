@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "purpose": "Source provenance for identified historical and official marks; mark ownership is separate from the documented photography relationship. A source location is not a blanket redistribution license, an endorsement, or evidence of an ongoing contract.",
+  "marks": [
+    {
+      "organization": "96.4 Roxy Rádió",
+      "asset": "https://www.banhalmiphotography.com/assets/img/partners/roxy-radio-964.png",
+      "sourceUrl": "https://web.archive.org/web/20110422115834id_/http://www.roxy.hu/images/logo_al_egyben.png",
+      "contextUrl": "https://web.archive.org/web/20110424062755id_/http://www.roxy.hu/",
+      "sourceType": "Archived official brand site and exact original PNG",
+      "displayTreatment": "Grayscale highlights; preserve contrasting letterforms and alpha."
+    },
+    {
+      "organization": "RISE FM",
+      "asset": "https://www.banhalmiphotography.com/assets/img/partners/rise-fm-registered-mark.png",
+      "sourceUrl": "https://sztnh.gov.hu/sw/static/file/I_01_Vedjegy_meghirdetes_II_0802.pdf#page=18",
+      "contextUrl": "https://sztnh.gov.hu/sw/static/file/I_01_Vedjegy_meghirdetes_II_0802.pdf#page=18",
+      "sourceType": "Hungarian IP Office public trademark gazette, application M 07 03553; historical mark",
+      "displayTreatment": "Extract original raster with PDF presentation orientation; display as white mark, paper field removed by a CSS filter."
+    },
+    {
+      "organization": "WorldSkills Hungary · Kazan 2019",
+      "asset": "https://www.banhalmiphotography.com/assets/img/partners/worldskills-kazan-2019.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_WSC2019Kazan.png",
+      "contextUrl": "https://commons.wikimedia.org/wiki/File:Logo_WSC2019Kazan.png",
+      "sourceType": "Wikimedia Commons original event mark; source supplied by site owner",
+      "displayTreatment": "Existing historical mark and non-destructive display filter retained."
+    },
+    {
+      "organization": "Golin Ketchum Austria",
+      "asset": "https://www.banhalmiphotography.com/assets/img/partners/golin-ketchum-official.png",
+      "sourceUrl": "https://golinketchum.com/wp-content/themes/golinketchum-theme/assets/images/logo-footer-mobile.svg",
+      "contextUrl": "https://www.ketchum.com/austria/news/jetzt-neu-golin-ketchum/",
+      "sourceType": "Official Golin Ketchum global website reversed logo; Austria official rebrand context",
+      "displayTreatment": "Rasterize original SVG proportionately and render white from source transparency."
+    }
+  ]
+}
