@@ -17,10 +17,10 @@ for(const [partner,faq,ref,heading,footer,holiday,seal] of locales)for(const wid
   await expect(grid.locator('img[src$="/hososz.png"]')).toHaveCount(1);
   await expect(grid.locator('img[src$="/meex.png"]')).toHaveCount(1);
   await expect(grid.locator('img[src$="/worldskills-kazan-2019.png"]')).toHaveCount(1);
-  for (const asset of ['roxy-radio-964.png','rise-fm-registered-mark.png','golin-ketchum-official.png']) await expect(grid.locator('img[src$="/'+asset+'"]')).toHaveCount(1);
-  await expect(grid.locator('.partner-text-only')).toHaveCount(1);
+  for (const asset of ['roxy-radio-964.png','rise-fm-registered-mark.png','golin-ketchum-official.png','coke-club-siofok-owner-reference.png']) await expect(grid.locator('img[src$="/'+asset+'"]')).toHaveCount(1);
+  await expect(grid.locator('.partner-text-only')).toHaveCount(0);
   const allMarks=page.locator('main .partner-grid .partner-logo img');
-  await expect(allMarks).toHaveCount(38);
+  await expect(allMarks).toHaveCount(39);
   // White ink only, normal blending and no clipping. MEEX deliberately presents its original logo-only top strip.
   const markStyles=await allMarks.evaluateAll(imgs=>imgs.map(img=>({file:img.getAttribute('src').split('/').at(-1),filter:getComputedStyle(img).filter,blend:getComputedStyle(img).mixBlendMode,clip:getComputedStyle(img).clipPath,fit:getComputedStyle(img).objectFit})));
   for(const m of markStyles){

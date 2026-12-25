@@ -29,8 +29,12 @@ assert.equal(new Set(logoProvenance.marks.map(x=>x.organization)).size,logoProve
 for (const mark of logoProvenance.marks) {
  const org=partners.find(x=>x.name===mark.organization);
  assert.equal(org?.logo,mark.asset,mark.organization+' source manifest asset mismatch');
- assert.equal(new URL(mark.sourceUrl).protocol,'https:');
- assert.equal(new URL(mark.contextUrl).protocol,'https:');
+ if(mark.sourceKind==='owner-provided-historical-reference') {
+  assert(!mark.sourceUrl && !mark.contextUrl,'Owner-supplied private reference must not disclose a source URL');
+ } else {
+  assert.equal(new URL(mark.sourceUrl).protocol,'https:');
+  assert.equal(new URL(mark.contextUrl).protocol,'https:');
+ }
  assert(mark.sourceType.length>20 && mark.displayTreatment.length>20);
 }
 assert(partners.every(x=>!Object.hasOwn(x,'logoSource')),'Logo provenance must remain separate from Schema.org');

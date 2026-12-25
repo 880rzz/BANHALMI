@@ -33,6 +33,13 @@
       "contextUrl": "https://www.ketchum.com/austria/news/jetzt-neu-golin-ketchum/",
       "sourceType": "Official Golin Ketchum global website reversed logo; Austria official rebrand context",
       "displayTreatment": "Rasterize original SVG proportionately and render white from source transparency."
+    },
+    {
+      "organization": "Coke Club Siófok",
+      "asset": "https://www.banhalmiphotography.com/assets/img/partners/coke-club-siofok-owner-reference.png",
+      "sourceKind": "owner-provided-historical-reference",
+      "sourceType": "Owner-provided authentic historical event poster and explicitly approved reconstructed monochrome identification mark; not an original official vector.",
+      "displayTreatment": "Main lettering traced from the original poster, retained small circular mark, legible subtitle recreated in visually matched lettering; transparent white raster. No private source attachment or URL is published."
     }
   ]
 }
