@@ -80,10 +80,11 @@ export function renderClientLogos(locale){
 export function renderPublicReferences(locale){
  const t=wallCopy[locale];assert(t);
  const all=[...records,...history];
- return start+'\n<div class="wrap partner-reference-index" id="public-project-references"><p class="partner-cta"><a class="btn btn-primary" href="'+referenceRoutes[locale]+'">'+esc(t.cta)+'</a></p><details id="historical-studio-projects"><summary>'+esc(t.index)+'</summary><p>'+esc(t.history)+'</p><div class="partner-source-links">'+all.map(r=>{
+ const legacyAnchors=all.map(r=>{
   assert.match(r.referenceAnchor,/^[a-zA-Z0-9-]+$/);
-  return '<a id="'+esc(r.id)+'" href="'+referenceRoutes[locale]+'#'+esc(r.referenceAnchor)+'">'+esc(r.name)+'</a>';
- }).join('')+'</div></details></div>\n'+end;
+  return '<span id="'+esc(r.id)+'" aria-hidden="true"></span>';
+ }).join('');
+ return start+'\n<div class="wrap partner-reference-index" id="public-project-references"><span id="historical-studio-projects" aria-hidden="true"></span>'+legacyAnchors+'<p class="partner-cta"><a class="btn btn-primary" href="'+referenceRoutes[locale]+'">'+esc(t.cta)+'</a></p></div>\n'+end;
 }
 function synchronizeWall(html,locale){
  const t=wallCopy[locale];

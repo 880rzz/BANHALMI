@@ -421,7 +421,9 @@
         "subjectOf": {
           "@type": "CreativeWork",
           "url": "https://www.banhalmiphotography.com/references/#reference-film-XbYEqSck8cY"
-        }
+        },
+        "logo": "https://www.banhalmiphotography.com/assets/img/partners/roxy-radio-964.png",
+        "logoSource": "https://web.archive.org/web/20110422115834id_/http://www.roxy.hu/images/logo_al_egyben.png"
       }
     },
     {
@@ -435,7 +437,9 @@
         "subjectOf": {
           "@type": "CreativeWork",
           "url": "https://www.banhalmiphotography.com/references/#reference-film-kL5Wjj1lCa8"
-        }
+        },
+        "logo": "https://www.banhalmiphotography.com/assets/img/partners/rise-fm-registered-mark.png",
+        "logoSource": "https://sztnh.gov.hu/sw/static/file/I_01_Vedjegy_meghirdetes_II_0802.pdf#page=18"
       }
     },
     {
@@ -479,7 +483,9 @@
         "subjectOf": {
           "@type": "CreativeWork",
           "url": "https://www.banhalmiphotography.com/references/#published-golin-ketchum-christmas-2026"
-        }
+        },
+        "logo": "https://www.banhalmiphotography.com/assets/img/partners/golin-ketchum-official.png",
+        "logoSource": "https://golinketchum.com/wp-content/themes/golinketchum-theme/assets/images/logo-footer-mobile.svg"
       }
     }
   ]

@@ -17,12 +17,18 @@ for(const [partner,faq,ref,heading,footer,holiday,seal] of locales)for(const wid
   await expect(grid.locator('img[src$="/hososz.png"]')).toHaveCount(1);
   await expect(grid.locator('img[src$="/meex.png"]')).toHaveCount(1);
   await expect(grid.locator('img[src$="/worldskills-kazan-2019.png"]')).toHaveCount(1);
+  for (const asset of ['roxy-radio-964.png','rise-fm-registered-mark.png','golin-ketchum-official.png']) await expect(grid.locator('img[src$="/'+asset+'"]')).toHaveCount(1);
+  await expect(grid.locator('.partner-text-only')).toHaveCount(1);
   const checks=await tiles.evaluateAll(ns=>ns.map(n=>({bg:getComputedStyle(n).backgroundColor,color:getComputedStyle(n.querySelector('.partner-name')).color,box:n.getBoundingClientRect().toJSON(),scroll:n.scrollWidth,width:n.clientWidth})));
   for(const a of checks){expect(a.bg).toBe('rgb(31, 67, 63)');expect(a.color).toBe('rgb(255, 255, 255)');expect(a.scroll).toBeLessThanOrEqual(a.width+1);expect(a.box.left).toBeGreaterThanOrEqual(-1);expect(a.box.right).toBeLessThanOrEqual(width+1);}
   await expect(page.locator('main article.partner-card')).toHaveCount(0);
-  const index=page.locator('#historical-studio-projects');await expect(index).toHaveJSProperty('open',false);
-  await index.locator('summary').click();await expect(index.locator('a')).toHaveCount(13);
-  await expect(index.locator('#hipstudio-snowattack')).toHaveAttribute('href',ref+'#reference-film-gfE5Nrh5dGg');
+  const index=page.locator('#public-project-references');
+  await expect(index.locator('details')).toHaveCount(0);
+  await expect(index.locator('a')).toHaveCount(1);
+  await expect(index.locator('a')).toHaveAttribute('href',ref);
+  await expect(index.locator('#historical-studio-projects')).toHaveCount(1);
+  await expect(index.locator('span[id]')).toHaveCount(14);
+  await expect(index.locator('#hipstudio-snowattack')).toBeAttached();
   const footerText=page.locator('footer').getByText(footer,{exact:false}).first();
   await expect(footerText).toBeAttached();
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);

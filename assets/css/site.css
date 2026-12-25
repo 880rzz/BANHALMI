@@ -2752,6 +2752,13 @@ input,select,textarea,button{font-size:max(16px,1rem);}
 .partner-logo{display:flex;width:100%;height:112px;align-items:center;justify-content:center}
 .partner-logo img{display:block;max-width:82%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:grayscale(1) brightness(1.7);mix-blend-mode:screen;opacity:1}
 
+/* Plain transparent wordmarks: a uniform white display, preserving their source alpha. */
+.partner-grid .partner-logo img:is([src$="/sony-music.png"],[src$="/samsung.png"],[src$="/converse.png"],[src$="/siemens.png"],[src$="/nike.png"],[src$="/audi.png"],[src$="/burn-energy.png"],[src$="/coca-cola.png"],[src$="/dell.png"],[src$="/bonafarm.png"],[src$="/olympus.png"],[src$="/european-jewish-congress.png"],[src$="/microsoft.png"],[src$="/wko-wien.png"],[src$="/amcham-austria.png"],[src$="/om-system.png"],[src$="/berufsfotografie-austria.png"],[src$="/golin-ketchum-official.png"]){filter:brightness(0) invert(1);mix-blend-mode:normal;}
+/* The original radio badge is multi-tone; retain its dark lettering and white highlights. */
+.partner-grid .partner-logo img[src$="/roxy-radio-964.png"]{filter:grayscale(1) brightness(1.45);mix-blend-mode:screen;}
+/* The historical trademark scan is a gray mark on an opaque white paper field. */
+.partner-grid .partner-logo img[src$="/rise-fm-registered-mark.png"]{filter:url("/assets/img/brand/partner-white-marks.svg#dark-wordmark");mix-blend-mode:normal;}
+
 .partner-logo img:is([src$="/red-bull.png"],[src$="/ferrari.png"],
   [src$="/gumball-3000.png"],[src$="/oreo.png"],
   [src$="/hell-energy.png"],[src$="/the-voice.png"]){filter:grayscale(1) brightness(1.12)}
@@ -7320,9 +7327,6 @@ html body main .partner-grid > :is(figure,a).partner-card .partner-name{color:#f
 html body main .partner-grid > a.partner-card.partner-text-only{justify-content:center;text-align:center;}
 html body main .partner-grid .partner-text-only .partner-name{font-size:clamp(.85rem,1.3vw,1.1rem);text-transform:none;letter-spacing:0;}
 .partner-reference-index{margin-block:clamp(1.2rem,2vw,2rem);}
-.partner-reference-index details{margin-block:.65rem;}
-.partner-reference-index .partner-source-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.5rem 1rem;margin-block:1rem;}
-.partner-reference-index .partner-source-links a{min-height:44px;display:inline-flex;align-items:center;}
 html body main .partner-grid > a.partner-card:is(:hover,:focus-visible){
   border-color:#e5cc91;color:#fff;
 }
