@@ -2750,24 +2750,14 @@ input,select,textarea,button{font-size:max(16px,1rem);}
 .partner-card{display:flex;min-width:0;min-height:190px;margin:0;padding:1.2rem;flex-direction:column;align-items:center;justify-content:center;gap:max(1rem,var(--bn-media-info-gap));border:1px solid #d5dfeb;background:#f4f6fb;color:#1f433f;text-align:center;text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .partner-card:hover,.partner-card:focus-visible{transform:translateY(-3px);border-color:#8a681f;color:#1f433f;box-shadow:0 14px 34px rgba(0,0,0,.08)}
 .partner-logo{display:flex;width:100%;height:112px;align-items:center;justify-content:center}
-.partner-logo img{display:block;max-width:82%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:grayscale(1) brightness(1.7);mix-blend-mode:screen;opacity:1}
-
-/* Plain transparent wordmarks: a uniform white display, preserving their source alpha. */
-.partner-grid .partner-logo img:is([src$="/sony-music.png"],[src$="/samsung.png"],[src$="/converse.png"],[src$="/siemens.png"],[src$="/nike.png"],[src$="/audi.png"],[src$="/burn-energy.png"],[src$="/coca-cola.png"],[src$="/dell.png"],[src$="/bonafarm.png"],[src$="/olympus.png"],[src$="/european-jewish-congress.png"],[src$="/microsoft.png"],[src$="/wko-wien.png"],[src$="/amcham-austria.png"],[src$="/om-system.png"],[src$="/berufsfotografie-austria.png"],[src$="/golin-ketchum-official.png"]){filter:brightness(0) invert(1);mix-blend-mode:normal;}
-/* The original radio badge is multi-tone; retain its dark lettering and white highlights. */
-.partner-grid .partner-logo img[src$="/roxy-radio-964.png"]{filter:grayscale(1) brightness(1.45);mix-blend-mode:screen;}
-/* The historical trademark scan is a gray mark on an opaque white paper field. */
-.partner-grid .partner-logo img[src$="/rise-fm-registered-mark.png"]{filter:url("/assets/img/brand/partner-white-marks.svg#dark-wordmark");mix-blend-mode:normal;}
-
-.partner-logo img:is([src$="/red-bull.png"],[src$="/ferrari.png"],
-  [src$="/gumball-3000.png"],[src$="/oreo.png"],
-  [src$="/hell-energy.png"],[src$="/the-voice.png"]){filter:grayscale(1) brightness(1.12)}
-
-.partner-logo img[src$="/bomba-energy.png"]{filter:url("/assets/img/brand/partner-white-marks.svg#light-wordmark");mix-blend-mode:normal}
-.partner-logo img[src$="/starbucks-official-wordmark.png"]{filter:url("/assets/img/brand/partner-white-marks.svg#dark-wordmark");mix-blend-mode:normal;clip-path:inset(0 3% 0 0)}
-.partner-logo img[src$="/worldskills-kazan-2019.png"]{filter:url("/assets/img/brand/partner-white-marks.svg#dark-wordmark");mix-blend-mode:normal;clip-path:inset(0 3% 0 0);}
-.partner-logo img[src$="/hososz.png"]{max-width:70%;filter:grayscale(1) brightness(1.05);}
-.partner-logo img[src$="/meex.png"]{width:82%;height:auto;aspect-ratio:456/81;object-fit:cover;object-position:top;filter:url("/assets/img/brand/partner-white-marks.svg#inverse-alpha");mix-blend-mode:normal;}
+.partner-logo img{display:block;max-width:82%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:brightness(0) invert(1);mix-blend-mode:normal;opacity:1}
+/* The wall uses only white pigment. Complex marks keep their internal detail as transparent negative space. */
+.partner-grid .partner-logo img:is([src$="/red-bull.png"],[src$="/ferrari.png"],[src$="/gumball-3000.png"],[src$="/hell-energy.png"],[src$="/the-voice.png"],[src$="/hososz.png"],[src$="/rise-fm-registered-mark.png"],[src$="/starbucks-official-wordmark.png"],[src$="/worldskills-kazan-2019.png"]){filter:url("/assets/img/brand/partner-white-marks.svg#white-detail-dark");}
+.partner-grid .partner-logo img:is([src$="/roxy-radio-964.png"],[src$="/oreo.png"],[src$="/monster-energy.png"]){filter:url("/assets/img/brand/partner-white-marks.svg#white-detail-light");}
+.partner-grid .partner-logo img[src$="/bomba-energy.png"]{filter:url("/assets/img/brand/partner-white-marks.svg#white-bomba-wordmark");}
+.partner-grid .partner-logo img[src$="/hososz.png"]{max-width:70%;}
+/* The existing MEEX source also contains an advertisement beneath its mark: show the original top logo only, not the ad. */
+.partner-grid .partner-logo img[src$="/meex.png"]{width:82%;height:auto;aspect-ratio:456/81;object-fit:cover;object-position:top;}
 .partner-name{font-size:.78rem;font-weight:650;line-height:1.35;letter-spacing:.04em;text-transform:uppercase}
 
 html body main article.partner-card{align-items:flex-start;text-align:left;justify-content:flex-start;}

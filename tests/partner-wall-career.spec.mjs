@@ -19,6 +19,16 @@ for(const [partner,faq,ref,heading,footer,holiday,seal] of locales)for(const wid
   await expect(grid.locator('img[src$="/worldskills-kazan-2019.png"]')).toHaveCount(1);
   for (const asset of ['roxy-radio-964.png','rise-fm-registered-mark.png','golin-ketchum-official.png']) await expect(grid.locator('img[src$="/'+asset+'"]')).toHaveCount(1);
   await expect(grid.locator('.partner-text-only')).toHaveCount(1);
+  const allMarks=page.locator('main .partner-grid .partner-logo img');
+  await expect(allMarks).toHaveCount(38);
+  // White ink only, normal blending and no clipping. MEEX deliberately presents its original logo-only top strip.
+  const markStyles=await allMarks.evaluateAll(imgs=>imgs.map(img=>({file:img.getAttribute('src').split('/').at(-1),filter:getComputedStyle(img).filter,blend:getComputedStyle(img).mixBlendMode,clip:getComputedStyle(img).clipPath,fit:getComputedStyle(img).objectFit})));
+  for(const m of markStyles){
+    const dark=['red-bull.png','ferrari.png','gumball-3000.png','hell-energy.png','the-voice.png','hososz.png','rise-fm-registered-mark.png','starbucks-official-wordmark.png','worldskills-kazan-2019.png'];
+    const exact=dark.includes(m.file)?'white-detail-dark':['roxy-radio-964.png','oreo.png','monster-energy.png'].includes(m.file)?'white-detail-light':m.file==='bomba-energy.png'?'white-bomba-wordmark':'brightness(0) invert(1)';
+    expect(m.filter).toContain(exact);expect(m.blend).toBe('normal');expect(m.clip).toBe('none');
+    expect(m.fit).toBe(m.file==='meex.png'?'cover':'contain');
+  }
   const checks=await tiles.evaluateAll(ns=>ns.map(n=>({bg:getComputedStyle(n).backgroundColor,color:getComputedStyle(n.querySelector('.partner-name')).color,box:n.getBoundingClientRect().toJSON(),scroll:n.scrollWidth,width:n.clientWidth})));
   for(const a of checks){expect(a.bg).toBe('rgb(31, 67, 63)');expect(a.color).toBe('rgb(255, 255, 255)');expect(a.scroll).toBeLessThanOrEqual(a.width+1);expect(a.box.left).toBeGreaterThanOrEqual(-1);expect(a.box.right).toBeLessThanOrEqual(width+1);}
   await expect(page.locator('main article.partner-card')).toHaveCount(0);

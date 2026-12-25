@@ -8,7 +8,7 @@
       "sourceUrl": "https://web.archive.org/web/20110422115834id_/http://www.roxy.hu/images/logo_al_egyben.png",
       "contextUrl": "https://web.archive.org/web/20110424062755id_/http://www.roxy.hu/",
       "sourceType": "Archived official brand site and exact original PNG",
-      "displayTreatment": "Grayscale highlights; preserve contrasting letterforms and alpha."
+      "displayTreatment": "White pigment from the bright mark regions; darker letterforms remain negative space. Original geometry and alpha preserved."
     },
     {
       "organization": "RISE FM",
@@ -16,7 +16,7 @@
       "sourceUrl": "https://sztnh.gov.hu/sw/static/file/I_01_Vedjegy_meghirdetes_II_0802.pdf#page=18",
       "contextUrl": "https://sztnh.gov.hu/sw/static/file/I_01_Vedjegy_meghirdetes_II_0802.pdf#page=18",
       "sourceType": "Hungarian IP Office public trademark gazette, application M 07 03553; historical mark",
-      "displayTreatment": "Extract original raster with PDF presentation orientation; display as white mark, paper field removed by a CSS filter."
+      "displayTreatment": "Extract original raster with PDF presentation orientation; white pigment from the historical gray mark, retaining negative space and removing the white paper field."
     },
     {
       "organization": "WorldSkills Hungary · Kazan 2019",
@@ -24,7 +24,7 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_WSC2019Kazan.png",
       "contextUrl": "https://commons.wikimedia.org/wiki/File:Logo_WSC2019Kazan.png",
       "sourceType": "Wikimedia Commons original event mark; source supplied by site owner",
-      "displayTreatment": "Existing historical mark and non-destructive display filter retained."
+      "displayTreatment": "Original event mark retained; white pigment and transparent detail replace the color and opaque paper field without cropping the original."
     },
     {
       "organization": "Golin Ketchum Austria",
