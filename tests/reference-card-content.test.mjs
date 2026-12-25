@@ -170,7 +170,7 @@ test('Credited We Love Budapest and ELTE publications form two source-backed pro
    assert.equal([...card.matchAll(/<img\b/g)].length,1);assert.match(card,/data-source-text-excerpt/);assert.ok(card.includes(group.credit));
    for(const date of group.dates)assert.ok(card.includes('datetime="'+date+'"'));
    for(const url of group.sources)assert.equal(card.split('href="'+url+'"').length,2);
-   const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+group.id));assert.equal(graph.length,1);assert.deepEqual(graph[0].citation,group.sources);assert.equal(graph[0].mentions.length,group.mentions);assert.ok(!graph[0].image.license);assert.ok(!graph[0].about?.performer);
+   const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+group.id));assert.equal(graph.length,1);if(group.mentions===1){const contexts=catalog.itemListElement.find(x=>x.item.url===group.sources[0]).item.citation;assert.equal(contexts.length,6);for(const u of contexts)assert.equal(card.split('href=\"'+u+'\"').length,2);assert.deepEqual(graph[0].citation,[group.sources[0],...contexts.slice(0,2)]);assert.match(graph[0].name,/Love Chapel/);assert.equal(graph[0].about.startDate,'2016-08-10');assert.equal(graph[0].about.endDate,'2016-08-17');assert.equal(graph[0].about.organizer.name,'We Love Budapest');}else assert.deepEqual(graph[0].citation,group.sources);assert.equal(graph[0].mentions.length,group.mentions);assert.ok(!graph[0].image.license);assert.ok(!graph[0].about?.performer);
   }
  }
 });

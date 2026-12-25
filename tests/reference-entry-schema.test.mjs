@@ -205,7 +205,7 @@ test('Mention parser ignores decorative text, hidden and unsafe person links and
 });
 
 test('Opt-in event facts and press references preserve visible evidence and separate dates and roles',()=>{
- assert.equal(verifiedFacts.size,12);
+ assert.equal(verifiedFacts.size,13);
  for(const [i,path] of paths.entries()){
   const canonical=base+path,html=fs.readFileSync(path.slice(1)+'index.html','utf8');
   const graph=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([,raw])=>{

@@ -1186,22 +1186,58 @@
   },
   {
     "url": "https://welovebudapest.com/en/article/2016/08/19/photo-essay-sziget-festival-2016-part-3/",
-    "title": "Sziget Festival 2016 — editorial photographs",
+    "title": "Sziget Festival 2016 – Love Chapel and editorial photography",
     "publisher": "We Love Budapest",
     "kind": "press",
     "date": "2016-08-19",
     "dateKind": "publication",
     "credit": "Norbert Bánhalmi",
     "titles": [
-      "Sziget Festival 2016 — editorial photographs",
-      "Sziget Festival 2016 – redaktionelle Fotografien",
-      "Sziget Fesztivál 2016 – sajtófotók"
+      "Sziget Festival 2016 – Love Chapel and editorial photography",
+      "Sziget Festival 2016 – Love Chapel und redaktionelle Fotografie",
+      "Sziget Fesztivál 2016 – Love Chapel és sajtófotózás"
     ],
-    "sources": [],
+    "sources": [
+      "https://welovebudapest.com/cikk/2016/08/10/hazasodj-a-szigeten-es-nyerd-meg-almaid-budapesti-naszutjat/",
+      "https://welovebudapest.com/cikk/2016/08/17/ime-kedvenc-sztorijaink-a-love-chapel-hazassagkoto-satorbol/",
+      "https://welovebudapest.com/cikk/2016/08/19/igy-hazasodtatok-a-szigeten-kisfilmet-is-keszitettunk-rolatok/",
+      "https://welovebudapest.com/cikk/2016/10/27/tortaeves-a-dunan-ilyen-volt-a-szigetes-nyerteseink-budapesti-alomnaszutja/",
+      "https://welovebudapest.com/cikk/2016/08/17/ilyen-volt-a-2016-os-sziget-fesztival-fotogaleria/",
+      "https://welovebudapest.com/en/event/sziget-festival-2016/"
+    ],
     "places": [
       "Budapest, Óbuda Island",
       "Budapest, Óbuda-Insel",
       "Budapest, Óbudai-sziget"
+    ],
+    "sourceLabels": [
+      [
+        "Original photo essay",
+        "Love Chapel · campaign announcement",
+        "Love Chapel · original festival recap",
+        "Love Chapel · publisher’s short film and photo campaign",
+        "Love Chapel · campaign follow-up",
+        "Hungarian edition of the credited festival photo essay",
+        "Festival dates · programme"
+      ],
+      [
+        "Original-Fotoreportage",
+        "Love Chapel · Ankündigung der Aktion",
+        "Love Chapel · ursprünglicher Festivalbericht",
+        "Love Chapel · Kurzfilm und Fotoaktion des Mediums",
+        "Love Chapel · Nachbericht zur Aktion",
+        "Ungarische Fassung der Fotoreportage mit Fotocredit",
+        "Festivaltage · Programm"
+      ],
+      [
+        "Eredeti fotógaléria",
+        "Love Chapel · a kampány beharangozója",
+        "Love Chapel · eredeti fesztiválbeszámoló",
+        "Love Chapel · a kiadó kisfilmje és fotókampánya",
+        "Love Chapel · a kampány utókövetése",
+        "A név szerinti kreditet tartalmazó magyar fotógaléria",
+        "Fesztivál időpontja · program"
+      ]
     ]
   },
   {

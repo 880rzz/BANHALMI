@@ -11949,7 +11949,7 @@
       "position": 228,
       "item": {
         "@type": "CreativeWork",
-        "name": "Sziget Festival 2016 — editorial photographs",
+        "name": "Sziget Festival 2016 – Love Chapel and editorial photography",
         "url": "https://welovebudapest.com/en/article/2016/08/19/photo-essay-sziget-festival-2016-part-3/",
         "genre": "Press publication",
         "publisher": {
@@ -11958,7 +11958,14 @@
         },
         "datePublished": "2016-08-19",
         "creditText": "Norbert Bánhalmi",
-        "citation": [],
+        "citation": [
+          "https://welovebudapest.com/cikk/2016/08/10/hazasodj-a-szigeten-es-nyerd-meg-almaid-budapesti-naszutjat/",
+          "https://welovebudapest.com/cikk/2016/08/17/ime-kedvenc-sztorijaink-a-love-chapel-hazassagkoto-satorbol/",
+          "https://welovebudapest.com/cikk/2016/08/19/igy-hazasodtatok-a-szigeten-kisfilmet-is-keszitettunk-rolatok/",
+          "https://welovebudapest.com/cikk/2016/10/27/tortaeves-a-dunan-ilyen-volt-a-szigetes-nyerteseink-budapesti-alomnaszutja/",
+          "https://welovebudapest.com/cikk/2016/08/17/ilyen-volt-a-2016-os-sziget-fesztival-fotogaleria/",
+          "https://welovebudapest.com/en/event/sziget-festival-2016/"
+        ],
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/wlb-sziget-2016-source-excerpt.webp",
