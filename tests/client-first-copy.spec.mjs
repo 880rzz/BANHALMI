@@ -24,7 +24,7 @@ for(const l of locales)for(const w of [320,390,768,960,1440,1920]){
   for(const p of await continuity.locator('.structural-prose > p').all())await expect(p).toHaveCSS('color','rgb(244, 246, 251)');
   await geometry(page,'#professional-continuity .structural-prose');
 
-  await expect(page.locator('script[src*="mega-menu.js?v=20261224-consent-menu-v3"]')).toHaveCount(1,{timeout:10000});
+  await expect(page.locator('script[src*="mega-menu.js?v=20261225-decision-menu-v1"]')).toHaveCount(1,{timeout:10000});
   const labels={
     '/':['Vikó Speier – Creative Production Lead','Photographer and AmCham Austria liaison.'],
     '/hu/':['Speier Vikó – kreatív produkciós vezető','Fotográfus és AmCham Austria-kapcsolattartó.'],
@@ -99,3 +99,26 @@ for(const route of ['/portrait/','/hu/portre/','/de-at/portrait/'])for(const wid
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
  });
 }
+
+// Decision support without pressure: evidence, clear service choice, and a non-binding estimate.
+const decisionPaths=[
+  {home:'/',svc:['/portrait/','/lifestyle/','/event-photography/'],quote:'/requestaquote/',monthly:'/monthly-photography/',faq:'/faq/',label:'Download estimate (PDF)'},
+  {home:'/hu/',svc:['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/'],quote:'/hu/ajanlatkeres/',monthly:'/hu/havi-ceges-fotokeret/',faq:'/hu/gyik/',label:'Irányár letöltése (PDF)'},
+  {home:'/de-at/',svc:['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/'],quote:'/de-at/anfrage/',monthly:'/de-at/fotografie-monatskontingent/',faq:'/de-at/faq/',label:'Kostenschätzung herunterladen (PDF)'}
+];
+for(const l of decisionPaths) for(const w of [390,1440]) test('decision journey '+l.home+' '+w,async({page})=>{
+  await prep(page,l.home,w);
+  const proof=page.locator('[data-home-decision-evidence]');
+  await expect(proof).toBeVisible(); await expect(proof.locator('a')).toHaveCount(3); await geometry(page,'[data-home-decision-evidence]');
+  for(const route of l.svc){
+    await prep(page,route,w); await expect(page.locator('[data-service-decision-summary]')).toBeVisible(); await geometry(page,'[data-service-decision-summary]');
+    await expect(page.locator('details[data-service-decision]')).toHaveCount(5);
+    await expect(page.locator('details[data-service-decision][open]')).toHaveCount(0);
+  }
+  await prep(page,l.quote,w); await expect(page.locator('[data-download-quote-pdf]')).toHaveText(l.label);
+  await prep(page,l.monthly,w); await expect(page.locator('[data-monthly-rate-summary]')).toBeVisible();
+  await expect(page.locator('[data-monthly-rate-summary]')).toContainText('200');
+  await expect(page.locator('[data-monthly-rate-summary]')).toContainText('150');
+  await prep(page,l.faq,w); const topics=page.locator('[data-faq-topic-index] a'); await expect(topics).toHaveCount(5);
+  for(const link of await topics.all()) await expect(page.locator(await link.getAttribute('href'))).toHaveCount(1);
+});

@@ -51,7 +51,7 @@ function renderExecutivePositioningCopy(rel, html) {
   return out;
 }
 
-const homeMegaMenuLoader = `<script data-banhalmi-mega-menu="" defer src="/assets/js/mega-menu.js?v=20261224-consent-menu-v3"></script>`;
+const homeMegaMenuLoader = `<script data-banhalmi-mega-menu="" defer src="/assets/js/mega-menu.js?v=20261225-decision-menu-v1"></script>`;
 
 const homeRuntimeLoader = `<script defer src="/assets/js/main.js?v=20261224-formal-age-copy-v1"></script>`;
 
@@ -77,7 +77,7 @@ for (const file of htmlFiles) {
 
   // Keep the Contact submenu and shared contact data cache keys in lockstep.
   html = html.replace(/(\/assets\/js\/site-config\.js\?v=)[^"'<>\s]+/g, (_match,prefix)=>prefix+'20261224-consent-loader-v3');
-  html = html.replace(/(\/assets\/js\/mega-menu\.js\?v=)[^"'<>\s]+/g, (_match,prefix)=>prefix+'20261224-consent-menu-v3');
+  html = html.replace(/(\/assets\/js\/mega-menu\.js\?v=)[^"'<>\s]+/g, (_match,prefix)=>prefix+'20261225-decision-menu-v1');
 
   /* Layout CSS is intentionally render-blocking. Deferring the canonical
      stylesheet painted service pages without their base geometry and then
