@@ -104,7 +104,7 @@ for(const route of ['/portrait/','/hu/portre/','/de-at/portrait/'])for(const wid
 const decisionPaths=[
   {home:'/',svc:['/portrait/','/lifestyle/','/event-photography/'],quote:'/requestaquote/',monthly:'/monthly-photography/',faq:'/faq/',label:'Download estimate (PDF)'},
   {home:'/hu/',svc:['/hu/portre/','/hu/brand/','/hu/rendezvenyfotozas/'],quote:'/hu/ajanlatkeres/',monthly:'/hu/havi-ceges-fotokeret/',faq:'/hu/gyik/',label:'Irányár letöltése (PDF)'},
-  {home:'/de-at/',svc:['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/'],quote:'/de-at/anfrage/',monthly:'/de-at/fotografie-monatskontingent/',faq:'/de-at/faq/',label:'Kostenschätzung herunterladen (PDF)'}
+  {home:'/de-at/',svc:['/de-at/portrait/','/de-at/brand/','/de-at/eventfotografie/'],quote:'/de-at/anfrage/',monthly:'/de-at/fotografie-monatskontingent/',faq:'/de-at/faq/',label:'PDF-Kostenschätzung'}
 ];
 for(const l of decisionPaths) for(const w of [390,1440]) test('decision journey '+l.home+' '+w,async({page})=>{
   await prep(page,l.home,w);
