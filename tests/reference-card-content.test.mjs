@@ -87,7 +87,7 @@ test('Each edition links the verified people whose names are already in the proj
 test('The two Vienna Hungarian School charity portrait campaigns remain distinct and source-backed in all three languages',()=>{
  const groups=[['reference-entry-2b5b7bdbd77ad46a3255','https://volksgruppen.orf.at/magyarok/stories/3295966/','https://www.magyariskola.at/tamogatoink','2025-03-06',/90/,/200/,/(?:3[,. ]?500)/],['reference-entry-65e1a7989bb231a5f299','https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/','https://www.magyariskola.at/zongora-projekt','2025-10-27',/24/,/14/,/2025/]];
  const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
- assert.equal(catalog.numberOfItems,265);
+ assert.equal(catalog.numberOfItems,270);
  for(const [id,primary,school,date,...facts] of groups){
   const rows=catalog.itemListElement.filter(x=>x.item.url===primary);assert.equal(rows.length,1);assert.equal(rows[0].item.datePublished,date);assert.ok(rows[0].item.citation.includes(school));
   for(const locale of ['references','hu/referenciak','de-at/referenzen']){
@@ -152,5 +152,25 @@ test('Vikó reviewed original images and PDF excerpt retain exact source and loc
   const html=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');
   assert.ok(html.includes('https://mkik.hu/download/160/ue7-ws-2019-szeptember#page=2'));
   assert.ok(html.includes('https://polgarnoemi-oldala.hupont.hu/91/babadivat-babafoto-kiallitas-megnyitoja'));
+ }
+});
+
+test('Credited We Love Budapest and ELTE publications form two source-backed project cards',()=>{
+ const groups=[
+  {id:'reference-entry-d5f36054a9da9c7f48a8',dates:['2020-12-14','2021-02-18','2021-07-05'],sources:['https://welovebudapest.com/cikk/2020/12/14/ferjen-bele-a-normalitasba-a-veszteseg-interju-limpar-imre-pszichologussal/','https://welovebudapest.com/cikk/2021/02/18/szabadido-budapesti-programajanlo-02-18-24/','https://elteonline.hu/kozelet/2021/07/05/ismerd-meg-a-szabalyokat-es-jatssz-tudatosan-munkaeropiaci-pokerjatszmak/'],credit:'Speier Viktória',mentions:2},
+  {id:'reference-entry-67ae65c45ee310cccc87',dates:['2016-08-19','2017-02-22'],sources:['https://welovebudapest.com/en/article/2016/08/19/photo-essay-sziget-festival-2016-part-3/','https://welovebudapest.com/en/article/2017/02/22/53-performers-already-confirmed-for-the-2017-sziget-festival/'],credit:'Norbert Bánhalmi',mentions:1}
+ ];
+ const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
+ for(const group of groups){
+  for(const [i,url] of group.sources.entries()){
+   const rows=catalog.itemListElement.filter(x=>x.item.url===url);assert.equal(rows.length,1);const row=rows[0].item;assert.equal(row.datePublished,group.dates[i]);assert.equal(row.creditText,group.credit);assert.equal(row.image.isBasedOn,url);assert.ok(!row.image.license,'a source screenshot is not an original licensed photo');
+  }
+  for(const locale of ['references','hu/referenciak','de-at/referenzen']){
+   const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');const cards=[...src.matchAll(new RegExp('<article[^>]+id="'+group.id+'"[\\s\\S]*?</article>','g'))];assert.equal(cards.length,1);const card=cards[0][0];
+   assert.equal([...card.matchAll(/<img\b/g)].length,1);assert.match(card,/data-source-text-excerpt/);assert.ok(card.includes(group.credit));
+   for(const date of group.dates)assert.ok(card.includes('datetime="'+date+'"'));
+   for(const url of group.sources)assert.equal(card.split('href="'+url+'"').length,2);
+   const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+group.id));assert.equal(graph.length,1);assert.deepEqual(graph[0].citation,group.sources);assert.equal(graph[0].mentions.length,group.mentions);assert.ok(!graph[0].image.license);assert.ok(!graph[0].about?.performer);
+  }
  }
 });

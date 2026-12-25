@@ -493,5 +493,39 @@
         "Nemzeti Filharmonikusok · műsorfüzet, PDF 8. oldal"
       ]
     ]
+  },
+  {
+    "primary": "https://welovebudapest.com/cikk/2020/12/14/ferjen-bele-a-normalitasba-a-veszteseg-interju-limpar-imre-pszichologussal/",
+    "related": [
+      "https://welovebudapest.com/cikk/2021/02/18/szabadido-budapesti-programajanlo-02-18-24/",
+      "https://elteonline.hu/kozelet/2021/07/05/ismerd-meg-a-szabalyokat-es-jatssz-tudatosan-munkaeropiaci-pokerjatszmak/"
+    ],
+    "preserveRecordAnchors": true,
+    "sourceLabels": {
+      "https://welovebudapest.com/cikk/2021/02/18/szabadido-budapesti-programajanlo-02-18-24/": [
+        "We Love Budapest · weekly programme guide",
+        "We Love Budapest · Wochenprogramm",
+        "We Love Budapest · heti programajánló"
+      ],
+      "https://elteonline.hu/kozelet/2021/07/05/ismerd-meg-a-szabalyokat-es-jatssz-tudatosan-munkaeropiaci-pokerjatszmak/": [
+        "ELTE Online · career day report",
+        "ELTE Online · Bericht zum Karrieretag",
+        "ELTE Online · beszámoló a Karriernapról"
+      ]
+    }
+  },
+  {
+    "primary": "https://welovebudapest.com/en/article/2016/08/19/photo-essay-sziget-festival-2016-part-3/",
+    "related": [
+      "https://welovebudapest.com/en/article/2017/02/22/53-performers-already-confirmed-for-the-2017-sziget-festival/"
+    ],
+    "preserveRecordAnchors": true,
+    "sourceLabels": {
+      "https://welovebudapest.com/en/article/2017/02/22/53-performers-already-confirmed-for-the-2017-sziget-festival/": [
+        "We Love Budapest · 2017 festival preview",
+        "We Love Budapest · Festivalvorschau 2017",
+        "We Love Budapest · 2017-es fesztiválelőzetes"
+      ]
+    }
   }
 ]
