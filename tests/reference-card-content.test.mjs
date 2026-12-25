@@ -181,13 +181,16 @@ test('The 2012 Miskolc Város Hangja award evidence stays a historical HIPStudio
  const primary='https://www.boon.hu/helyi-kozelet/2012/05/boonhetfo-ki-lesz-a-varos-hangja';
  const brochure='https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=21';
  const minap='https://minap.hu/sites/default/files/miskolci-naplo/2025-11/minap201218.pdf#page=10';
+ const video='https://www.youtube.com/watch?v=fnQivsllXbA';
+ const category='https://web.archive.org/web/20121028023855/http://www.z9consulting.hu/Mm_versenypalyazat';
+ const venue='https://web.archive.org/web/20130430060047/http://www.z9consulting.hu/Hirek/midnight_meeting_opening_party_2012_11_24';
  const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
  const rows=catalog.itemListElement.filter(x=>x.item.url===primary);assert.equal(rows.length,1);
- assert.equal(rows[0].item.datePublished,'2012-05-20');assert.deepEqual(rows[0].item.citation,[brochure,minap]);assert.match(rows[0].item.name,/Varga Zsuzsa/);assert.equal(rows[0].item.image.isBasedOn,brochure);assert.equal(rows[0].item.image.license,undefined);
+ assert.equal(rows[0].item.datePublished,'2012-05-20');assert.deepEqual(rows[0].item.citation,[video,brochure,minap,category,venue]);assert.match(rows[0].item.name,/Varga Zsuzsa/);assert.equal(rows[0].item.image.isBasedOn,brochure);assert.equal(rows[0].item.image.license,undefined);
  for(const locale of ['references','hu/referenciak','de-at/referenzen']){
   const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');const start=src.indexOf('id="'+id+'"');assert.notEqual(start,-1);assert.equal(src.split('id="'+id+'"').length,2);
-  const card=src.slice(start,src.indexOf('</article>',start));assert.match(card,/data-source-text-excerpt/);assert.match(card,/Varga Zsuzsa/);assert.match(card,/Ustream/);assert.match(card,/Miskolc/);assert.doesNotMatch(card,/Arany Tűsarok|youtube\.com|400.?000/);
-  for(const u of [primary,brochure,minap])assert.equal(card.split('href="'+u+'"').length,2);
-  const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+id));assert.equal(graph.length,1);assert.deepEqual(graph[0].citation,[primary,brochure,minap]);assert.match(graph[0].description,/Varga Zsuzsa/);assert.equal(graph[0].image.isBasedOn,brochure);
+  const card=src.slice(start,src.indexOf('</article>',start));assert.match(card,/data-source-text-excerpt/);assert.match(card,/Varga Zsuzsa/);assert.match(card,/Ustream/);assert.match(card,/Miskolc/);assert.match(card,/New Kids on the Block/);assert.match(card,/Midnight Meeting/);assert.match(card,/2012/);assert.doesNotMatch(card,/400.?000|Magyar Marketing Szövetség|<iframe|youtube-nocookie|ytimg/);
+  for(const u of [primary,video,brochure,minap,category,venue])assert.equal(card.split('href="'+u+'"').length,2);
+  const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+id));assert.equal(graph.length,1);assert.deepEqual(graph[0].citation,[primary,video,brochure]);assert.match(graph[0].description,/Varga Zsuzsa/);assert.equal(graph[0].image.isBasedOn,brochure);
  }
 });

@@ -1262,35 +1262,47 @@
   },
   {
     "url": "https://www.boon.hu/helyi-kozelet/2012/05/boonhetfo-ki-lesz-a-varos-hangja",
-    "title": "Miskolc Város Hangja – historical HIPStudio production and marketing award; project leader Varga Zsuzsa",
+    "title": "Miskolc Város Hangja – historical HIPStudio production and Golden High Heel Award (New Kids on the Block), Varga Zsuzsa",
     "publisher": "BOON",
     "kind": "press",
     "date": "2012-05-20",
     "dateKind": "publication",
     "titles": [
-      "Miskolc Város Hangja – historical HIPStudio production and marketing award",
-      "Miskolc Város Hangja – damalige HIPStudio-Produktion und Marketingauszeichnung",
-      "Miskolc Város Hangja – korabeli HIPStudio-produkció és marketingdíj"
+      "Miskolc Város Hangja – historical HIPStudio production and Golden High Heel Award",
+      "Miskolc Város Hangja – damalige HIPStudio-Produktion und Golden High Heel Award",
+      "Miskolc Város Hangja – korabeli HIPStudio-produkció és Arany Tűsarok díj"
     ],
     "sources": [
+      "https://www.youtube.com/watch?v=fnQivsllXbA",
       "https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=21",
-      "https://minap.hu/sites/default/files/miskolci-naplo/2025-11/minap201218.pdf#page=10"
+      "https://minap.hu/sites/default/files/miskolci-naplo/2025-11/minap201218.pdf#page=10",
+      "https://web.archive.org/web/20121028023855/http://www.z9consulting.hu/Mm_versenypalyazat",
+      "https://web.archive.org/web/20130430060047/http://www.z9consulting.hu/Hirek/midnight_meeting_opening_party_2012_11_24"
     ],
     "sourceLabels": [
       [
         "BOON · contemporary report, 20 May 2012",
+        "Original HIPStudio video · award ceremony, 24 November 2012",
         "HIPStudio · company brochure, p. 21 (production and award)",
-        "Miskolci Napló · competition announcement, p. 10"
+        "Miskolci Napló · competition announcement, p. 10",
+        "Midnight Meeting · category announcement (organiser archive)",
+        "Midnight Meeting · venue and date (organiser archive)"
       ],
       [
         "BOON · zeitgenössischer Bericht, 20. Mai 2012",
+        "Originalvideo von HIPStudio · Preisverleihung, 24. November 2012",
         "HIPStudio · Firmenbroschüre, S. 21 (Produktion und Auszeichnung)",
-        "Miskolci Napló · Wettbewerbsausschreibung, S. 10"
+        "Miskolci Napló · Wettbewerbsausschreibung, S. 10",
+        "Midnight Meeting · Kategorieausschreibung (Veranstalterarchiv)",
+        "Midnight Meeting · Ort und Datum (Veranstalterarchiv)"
       ],
       [
         "BOON · korabeli cikk, 2012. május 20.",
+        "Eredeti HIPStudio-videó · díjátadó, 2012. november 24.",
         "HIPStudio · cégbemutató, 21. oldal (produkció és díj)",
-        "Miskolci Napló · versenyfelhívás, 10. oldal"
+        "Miskolci Napló · versenyfelhívás, 10. oldal",
+        "Midnight Meeting · kategóriakiírás (szervezői archívum)",
+        "Midnight Meeting · helyszín és időpont (szervezői archívum)"
       ]
     ],
     "places": [

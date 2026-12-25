@@ -12134,7 +12134,7 @@
       "position": 233,
       "item": {
         "@type": "CreativeWork",
-        "name": "Miskolc Város Hangja – historical HIPStudio production and marketing award; project leader Varga Zsuzsa",
+        "name": "Miskolc Város Hangja – historical HIPStudio production and Golden High Heel Award (New Kids on the Block), Varga Zsuzsa",
         "url": "https://www.boon.hu/helyi-kozelet/2012/05/boonhetfo-ki-lesz-a-varos-hangja",
         "genre": "Press publication",
         "publisher": {
@@ -12143,8 +12143,11 @@
         },
         "datePublished": "2012-05-20",
         "citation": [
+          "https://www.youtube.com/watch?v=fnQivsllXbA",
           "https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=21",
-          "https://minap.hu/sites/default/files/miskolci-naplo/2025-11/minap201218.pdf#page=10"
+          "https://minap.hu/sites/default/files/miskolci-naplo/2025-11/minap201218.pdf#page=10",
+          "https://web.archive.org/web/20121028023855/http://www.z9consulting.hu/Mm_versenypalyazat",
+          "https://web.archive.org/web/20130430060047/http://www.z9consulting.hu/Hirek/midnight_meeting_opening_party_2012_11_24"
         ],
         "image": {
           "@type": "ImageObject",
