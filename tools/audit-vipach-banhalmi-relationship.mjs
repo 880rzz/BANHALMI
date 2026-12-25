@@ -103,6 +103,8 @@ assert.equal(coreContinuity.interpretationRule, continuity.interpretationRule);
 assert.equal(coreContinuity.evidenceMap, origin+'/service-trust-evidence.json');
 assert.deepEqual(coreContinuity.visibleContext, continuity.visibleContext);
 assert.match(continuity.summary, /photographic career began in 1999/);
+assert.match(continuity.summary, /portraits of business leaders and decision-makers/);
+assert.match(continuity.summary, /photographic coverage of business, diplomatic and institutional events/);
 assert.match(continuity.interpretationRule, /not a company founding date/);
 assert.match(continuity.interpretationRule, /do not establish an endorsement/);
 for (const [locale,file,route,refs,trust] of [
@@ -121,6 +123,8 @@ for (const [locale,file,route,refs,trust] of [
   assert.ok(para);
   assert.equal(section.split('data-professional-trust-continuity').length,2);
   assert.match(para,/1999/);
+  assert.match(para, /decision-makers|döntéshozók|Entscheidungsträger:innen/);
+  assert.match(para, /diplomatic and institutional events|diplomáciai és intézményi rendezvények|diplomatischen und institutionellen Anlässen/);
   assert.ok(para.includes('href="'+refs+'"'));
   assert.ok(para.includes('href="'+trust+'"'));
   const allNodes=[...page.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m=>JSON.parse(m[1])['@graph']||[]);
