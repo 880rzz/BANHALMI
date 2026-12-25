@@ -87,7 +87,7 @@ test('Each edition links the verified people whose names are already in the proj
 test('The two Vienna Hungarian School charity portrait campaigns remain distinct and source-backed in all three languages',()=>{
  const groups=[['reference-entry-2b5b7bdbd77ad46a3255','https://volksgruppen.orf.at/magyarok/stories/3295966/','https://www.magyariskola.at/tamogatoink','2025-03-06',/90/,/200/,/(?:3[,. ]?500)/],['reference-entry-65e1a7989bb231a5f299','https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/','https://www.magyariskola.at/zongora-projekt','2025-10-27',/24/,/14/,/2025/]];
  const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
- assert.equal(catalog.numberOfItems,270);
+ assert.equal(catalog.numberOfItems,271);
  for(const [id,primary,school,date,...facts] of groups){
   const rows=catalog.itemListElement.filter(x=>x.item.url===primary);assert.equal(rows.length,1);assert.equal(rows[0].item.datePublished,date);assert.ok(rows[0].item.citation.includes(school));
   for(const locale of ['references','hu/referenciak','de-at/referenzen']){
@@ -172,5 +172,22 @@ test('Credited We Love Budapest and ELTE publications form two source-backed pro
    for(const url of group.sources)assert.equal(card.split('href="'+url+'"').length,2);
    const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+group.id));assert.equal(graph.length,1);if(group.mentions===1){const contexts=catalog.itemListElement.find(x=>x.item.url===group.sources[0]).item.citation;assert.equal(contexts.length,6);for(const u of contexts)assert.equal(card.split('href=\"'+u+'\"').length,2);assert.deepEqual(graph[0].citation,[group.sources[0],...contexts.slice(0,2)]);assert.match(graph[0].name,/Love Chapel/);assert.equal(graph[0].about.startDate,'2016-08-10');assert.equal(graph[0].about.endDate,'2016-08-17');assert.equal(graph[0].about.organizer.name,'We Love Budapest');}else assert.deepEqual(graph[0].citation,group.sources);assert.equal(graph[0].mentions.length,group.mentions);assert.ok(!graph[0].image.license);assert.ok(!graph[0].about?.performer);
   }
+ }
+});
+
+
+test('The 2012 Miskolc Város Hangja award evidence stays a historical HIPStudio team reference',()=>{
+ const id='reference-entry-4103943ff2278fe6e571';
+ const primary='https://www.boon.hu/helyi-kozelet/2012/05/boonhetfo-ki-lesz-a-varos-hangja';
+ const brochure='https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=21';
+ const minap='https://minap.hu/sites/default/files/miskolci-naplo/2025-11/minap201218.pdf#page=10';
+ const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
+ const rows=catalog.itemListElement.filter(x=>x.item.url===primary);assert.equal(rows.length,1);
+ assert.equal(rows[0].item.datePublished,'2012-05-20');assert.deepEqual(rows[0].item.citation,[brochure,minap]);assert.match(rows[0].item.name,/Varga Zsuzsa/);assert.equal(rows[0].item.image.isBasedOn,brochure);assert.equal(rows[0].item.image.license,undefined);
+ for(const locale of ['references','hu/referenciak','de-at/referenzen']){
+  const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');const start=src.indexOf('id="'+id+'"');assert.notEqual(start,-1);assert.equal(src.split('id="'+id+'"').length,2);
+  const card=src.slice(start,src.indexOf('</article>',start));assert.match(card,/data-source-text-excerpt/);assert.match(card,/Varga Zsuzsa/);assert.match(card,/Ustream/);assert.match(card,/Miskolc/);assert.doesNotMatch(card,/Arany Tűsarok|youtube\.com|400.?000/);
+  for(const u of [primary,brochure,minap])assert.equal(card.split('href="'+u+'"').length,2);
+  const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+id));assert.equal(graph.length,1);assert.deepEqual(graph[0].citation,[primary,brochure,minap]);assert.match(graph[0].description,/Varga Zsuzsa/);assert.equal(graph[0].image.isBasedOn,brochure);
  }
 });

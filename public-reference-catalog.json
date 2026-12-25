@@ -6,7 +6,7 @@
   "url": "https://www.banhalmiphotography.com/public-reference-catalog.json",
   "description": "Public editorial, institutional and partner sources with documented chronology where available. Dates sort newest first; undated records follow. Source roles are not endorsements.",
   "itemListOrder": "https://schema.org/ItemListOrderDescending",
-  "numberOfItems": 270,
+  "numberOfItems": 271,
   "subjectOf": [
     {
       "@type": "CollectionPage",
@@ -24,7 +24,7 @@
         "url": "https://www.banhalmiphotography.com/references/#public-reference-catalog",
         "name": "All references",
         "itemListOrder": "https://schema.org/ItemListOrderDescending",
-        "numberOfItems": 18,
+        "numberOfItems": 19,
         "description": "Press coverage, partner posts crediting our work, public uses of our photographs and our own Flickr galleries, in chronological order. Choose a year to explore.",
         "itemListElement": [
           {
@@ -1535,6 +1535,26 @@
           {
             "@type": "ListItem",
             "position": 15,
+            "url": "https://www.banhalmiphotography.com/references/#public-reference-2012",
+            "name": "2012",
+            "item": {
+              "@type": "ItemList",
+              "@id": "https://www.banhalmiphotography.com/references/#public-reference-2012",
+              "numberOfItems": 1,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "item": {
+                    "@id": "https://www.banhalmiphotography.com/references/#reference-entry-4103943ff2278fe6e571"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
             "url": "https://www.banhalmiphotography.com/references/#public-reference-2011",
             "name": "2011",
             "item": {
@@ -1813,7 +1833,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 16,
+            "position": 17,
             "url": "https://www.banhalmiphotography.com/references/#public-reference-2010",
             "name": "2010",
             "item": {
@@ -1945,7 +1965,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 17,
+            "position": 18,
             "url": "https://www.banhalmiphotography.com/references/#public-reference-2009",
             "name": "2009",
             "item": {
@@ -1993,7 +2013,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 18,
+            "position": 19,
             "url": "https://www.banhalmiphotography.com/references/#public-reference-undated",
             "name": "Undated sources",
             "item": {
@@ -2318,7 +2338,7 @@
         "url": "https://www.banhalmiphotography.com/de-at/referenzen/#public-reference-catalog",
         "name": "Alle Referenzen",
         "itemListOrder": "https://schema.org/ItemListOrderDescending",
-        "numberOfItems": 18,
+        "numberOfItems": 19,
         "description": "Medienberichte, Beiträge von Partnern mit Fotocredit, öffentliche Nutzungen unserer Bilder und unsere eigenen Flickr-Galerien in einer Chronik. Wählen Sie das gewünschte Jahr.",
         "itemListElement": [
           {
@@ -3829,6 +3849,26 @@
           {
             "@type": "ListItem",
             "position": 15,
+            "url": "https://www.banhalmiphotography.com/de-at/referenzen/#public-reference-2012",
+            "name": "2012",
+            "item": {
+              "@type": "ItemList",
+              "@id": "https://www.banhalmiphotography.com/de-at/referenzen/#public-reference-2012",
+              "numberOfItems": 1,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "item": {
+                    "@id": "https://www.banhalmiphotography.com/de-at/referenzen/#reference-entry-4103943ff2278fe6e571"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
             "url": "https://www.banhalmiphotography.com/de-at/referenzen/#public-reference-2011",
             "name": "2011",
             "item": {
@@ -4107,7 +4147,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 16,
+            "position": 17,
             "url": "https://www.banhalmiphotography.com/de-at/referenzen/#public-reference-2010",
             "name": "2010",
             "item": {
@@ -4239,7 +4279,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 17,
+            "position": 18,
             "url": "https://www.banhalmiphotography.com/de-at/referenzen/#public-reference-2009",
             "name": "2009",
             "item": {
@@ -4287,7 +4327,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 18,
+            "position": 19,
             "url": "https://www.banhalmiphotography.com/de-at/referenzen/#public-reference-undated",
             "name": "Nicht datierte Quellen",
             "item": {
@@ -4612,7 +4652,7 @@
         "url": "https://www.banhalmiphotography.com/hu/referenciak/#public-reference-catalog",
         "name": "Összes referencia",
         "itemListOrder": "https://schema.org/ItemListOrderDescending",
-        "numberOfItems": 18,
+        "numberOfItems": 19,
         "description": "Sajtómegjelenések, partnereink bennünket megjelölő bejegyzései, képeink nyilvános felhasználásai és saját Flickr-galériáink egyetlen időrendben. Válassza ki a keresett évet.",
         "itemListElement": [
           {
@@ -6123,6 +6163,26 @@
           {
             "@type": "ListItem",
             "position": 15,
+            "url": "https://www.banhalmiphotography.com/hu/referenciak/#public-reference-2012",
+            "name": "2012",
+            "item": {
+              "@type": "ItemList",
+              "@id": "https://www.banhalmiphotography.com/hu/referenciak/#public-reference-2012",
+              "numberOfItems": 1,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "item": {
+                    "@id": "https://www.banhalmiphotography.com/hu/referenciak/#reference-entry-4103943ff2278fe6e571"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
             "url": "https://www.banhalmiphotography.com/hu/referenciak/#public-reference-2011",
             "name": "2011",
             "item": {
@@ -6401,7 +6461,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 16,
+            "position": 17,
             "url": "https://www.banhalmiphotography.com/hu/referenciak/#public-reference-2010",
             "name": "2010",
             "item": {
@@ -6533,7 +6593,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 17,
+            "position": 18,
             "url": "https://www.banhalmiphotography.com/hu/referenciak/#public-reference-2009",
             "name": "2009",
             "item": {
@@ -6581,7 +6641,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 18,
+            "position": 19,
             "url": "https://www.banhalmiphotography.com/hu/referenciak/#public-reference-undated",
             "name": "Dátum nélküli referenciák",
             "item": {
@@ -12074,6 +12134,33 @@
       "position": 233,
       "item": {
         "@type": "CreativeWork",
+        "name": "Miskolc Város Hangja – historical HIPStudio production and marketing award; project leader Varga Zsuzsa",
+        "url": "https://www.boon.hu/helyi-kozelet/2012/05/boonhetfo-ki-lesz-a-varos-hangja",
+        "genre": "Press publication",
+        "publisher": {
+          "@type": "Organization",
+          "name": "BOON"
+        },
+        "datePublished": "2012-05-20",
+        "citation": [
+          "https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=21",
+          "https://minap.hu/sites/default/files/miskolci-naplo/2025-11/minap201218.pdf#page=10"
+        ],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/hipstudio-varos-hangja-award-source-excerpt.webp",
+          "width": 871,
+          "height": 97,
+          "name": "HIPStudio company brochure, page 21: excerpt documenting the marketing award for Város Hangja",
+          "isBasedOn": "https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=21"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 234,
+      "item": {
+        "@type": "CreativeWork",
         "name": "HIPStudio: Baba fotó kiállítás",
         "url": "https://n4b.hu/kozlemenyek/press_release.php?id=8653&lstresults=22&no_results_total=852",
         "genre": "Portfolio archive",
@@ -12098,7 +12185,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 234,
+      "position": 235,
       "item": {
         "@type": "CreativeWork",
         "name": "„Die Menschen wollen ein pro-europäisches, demokratisches Ungarn“: OSZE-Wahlbeobachterin Wieninger über die Wahl",
@@ -12113,7 +12200,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 235,
+      "position": 236,
       "item": {
         "@type": "CreativeWork",
         "name": "1956 commemoration at St. Stephen’s Cathedral",
@@ -12128,7 +12215,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 236,
+      "position": 237,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria",
@@ -12142,7 +12229,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 237,
+      "position": 238,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria",
@@ -12156,7 +12243,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 238,
+      "position": 239,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria",
@@ -12170,7 +12257,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 239,
+      "position": 240,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria / Karim Taga business breakfast context",
@@ -12184,7 +12271,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 240,
+      "position": 241,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Austria Team — Botond R. Pap portrait credit",
@@ -12209,7 +12296,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 241,
+      "position": 242,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham EmpowerUs ConnectUs 2026",
@@ -12224,7 +12311,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 242,
+      "position": 243,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: Business Breakfast – U.S.–Austria Trade Relations",
@@ -12242,7 +12329,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 243,
+      "position": 244,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: From the Lab to the Marketplace",
@@ -12257,7 +12344,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 244,
+      "position": 245,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: Growth Opportunities Over Panic Attack",
@@ -12272,7 +12359,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 245,
+      "position": 246,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: The New Gold Rush",
@@ -12290,7 +12377,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 246,
+      "position": 247,
       "item": {
         "@type": "CreativeWork",
         "name": "AmCham Talks: Vienna at the Crossroads of Global Attention",
@@ -12305,7 +12392,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 247,
+      "position": 248,
       "item": {
         "@type": "CreativeWork",
         "name": "Balassi Translation Prize: György Buda",
@@ -12320,7 +12407,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 248,
+      "position": 249,
       "item": {
         "@type": "CreativeWork",
         "name": "Balint Ladanyi (LinkedIn author display name)",
@@ -12334,7 +12421,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 249,
+      "position": 250,
       "item": {
         "@type": "CreativeWork",
         "name": "BANHALMI | Executive Portrait & Visual Branding Strategy",
@@ -12357,7 +12444,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 250,
+      "position": 251,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert – Pannon Fényképészkör Egyesület",
@@ -12379,7 +12466,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 251,
+      "position": 252,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert — fotóművész, előadás/workshop",
@@ -12406,7 +12493,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 252,
+      "position": 253,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert | Executive portré és Művészeti fotográfia",
@@ -12428,7 +12515,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 253,
+      "position": 254,
       "item": {
         "@type": "CreativeWork",
         "name": "Bánhalmi Norbert fotóművész — Dr. Jazzy",
@@ -12442,7 +12529,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 254,
+      "position": 255,
       "item": {
         "@type": "CreativeWork",
         "name": "Droht nach der Ungarn-Wahl Gewalt?",
@@ -12457,7 +12544,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 255,
+      "position": 256,
       "item": {
         "@type": "CreativeWork",
         "name": "Életeket menthet az új művészeti projekt",
@@ -12471,7 +12558,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 256,
+      "position": 257,
       "item": {
         "@type": "CreativeWork",
         "name": "HIPStudio — founder and historical professional role",
@@ -12493,7 +12580,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 257,
+      "position": 258,
       "item": {
         "@type": "WebPage",
         "name": "Hivatalos magyarországi nagykövetek | OM System",
@@ -12515,7 +12602,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 258,
+      "position": 259,
       "item": {
         "@type": "CreativeWork",
         "name": "Honvédfutás: running event at Vérmező",
@@ -12530,7 +12617,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 259,
+      "position": 260,
       "item": {
         "@type": "CreativeWork",
         "name": "INDIGO & DENIM exhibition opening",
@@ -12545,7 +12632,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 260,
+      "position": 261,
       "item": {
         "@type": "CreativeWork",
         "name": "Kufstein conference / digitalization and fundraising advice",
@@ -12559,7 +12646,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 261,
+      "position": 262,
       "item": {
         "@type": "CreativeWork",
         "name": "Magyar the Savior Is Doing His Best, and the Hungarians Like It So Far",
@@ -12574,7 +12661,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 262,
+      "position": 263,
       "item": {
         "@type": "CreativeWork",
         "name": "MET Scientific Conference photo archive",
@@ -12589,7 +12676,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 263,
+      "position": 264,
       "item": {
         "@type": "WebPage",
         "name": "Most Vagy Soha fotópályázat és kiállítás — modellfotózás workshop",
@@ -12603,7 +12690,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 264,
+      "position": 265,
       "item": {
         "@type": "CreativeWork",
         "name": "Nemanja Lazendic",
@@ -12617,7 +12704,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 265,
+      "position": 266,
       "item": {
         "@type": "CreativeWork",
         "name": "Olympus X Samsung • The Frame - Digitális Fotóművészeti kiállítás - Tihany",
@@ -12631,7 +12718,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 266,
+      "position": 267,
       "item": {
         "@type": "CreativeWork",
         "name": "Péter Magyar’s EUFÓRIA portrait in the SmartMigrate study guide",
@@ -12659,7 +12746,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 267,
+      "position": 268,
       "item": {
         "@type": "CreativeWork",
         "name": "The Frame – Digitális Fotóművészeti Kiállítás Tihanyban",
@@ -12673,7 +12760,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 268,
+      "position": 269,
       "item": {
         "@type": "CreativeWork",
         "name": "Vienna Family Network",
@@ -12688,7 +12775,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 269,
+      "position": 270,
       "item": {
         "@type": "CreativeWork",
         "name": "Visit of Hungarian Prime Minister Péter Magyar to Vienna",
@@ -12703,7 +12790,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 270,
+      "position": 271,
       "item": {
         "@type": "CreativeWork",
         "name": "Wiener Kaiser Wiesn 2026 – Opening Day & Hungarian Lángos at the Wiesn Dorf",
