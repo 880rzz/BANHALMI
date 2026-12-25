@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "purpose": "Source provenance for identified historical and official marks; mark ownership is separate from the documented photography relationship. A source location is not a blanket redistribution license, an endorsement, or evidence of an ongoing contract.",
+  "marks": [
+    {
+      "organization": "96.4 Roxy Rádió",
+      "asset": "https://www.banhalmiphotography.com/assets/img/partners/roxy-radio-964.png",
+      "sourceUrl": "https://web.archive.org/web/20110422115834id_/http://www.roxy.hu/images/logo_al_egyben.png",
+      "contextUrl": "https://web.archive.org/web/20110424062755id_/http://www.roxy.hu/",
+      "sourceType": "Archived official brand site and exact original PNG",
+      "displayTreatment": "White pigment from the bright mark regions; darker letterforms remain negative space. Original geometry and alpha preserved."
+    },
+    {
+      "organization": "RISE FM",
+      "asset": "https://www.banhalmiphotography.com/assets/img/partners/rise-fm-registered-mark.png",
+      "sourceUrl": "https://sztnh.gov.hu/sw/static/file/I_01_Vedjegy_meghirdetes_II_0802.pdf#page=18",
+      "contextUrl": "https://sztnh.gov.hu/sw/static/file/I_01_Vedjegy_meghirdetes_II_0802.pdf#page=18",
+      "sourceType": "Hungarian IP Office public trademark gazette, application M 07 03553; historical mark",
+      "displayTreatment": "Extract original raster with PDF presentation orientation; white pigment from the historical gray mark, retaining negative space and removing the white paper field."
+    },
+    {
+      "organization": "WorldSkills Hungary · Kazan 2019",
+      "asset": "https://www.banhalmiphotography.com/assets/img/partners/worldskills-kazan-2019.png",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_WSC2019Kazan.png",
+      "contextUrl": "https://commons.wikimedia.org/wiki/File:Logo_WSC2019Kazan.png",
+      "sourceType": "Wikimedia Commons original event mark; source supplied by site owner",
+      "displayTreatment": "Original event mark retained; white pigment and transparent detail replace the color and opaque paper field without cropping the original."
+    },
+    {
+      "organization": "Golin Ketchum Austria",
+      "asset": "https://www.banhalmiphotography.com/assets/img/partners/golin-ketchum-official.png",
+      "sourceUrl": "https://golinketchum.com/wp-content/themes/golinketchum-theme/assets/images/logo-footer-mobile.svg",
+      "contextUrl": "https://www.ketchum.com/austria/news/jetzt-neu-golin-ketchum/",
+      "sourceType": "Official Golin Ketchum global website reversed logo; Austria official rebrand context",
+      "displayTreatment": "Rasterize original SVG proportionately and render white from source transparency."
+    },
+    {
+      "organization": "Coke Club Siófok",
+      "asset": "https://www.banhalmiphotography.com/assets/img/partners/coke-club-siofok-owner-reference.png",
+      "sourceKind": "owner-provided-historical-reference",
+      "sourceType": "Owner-provided authentic historical event poster and explicitly approved reconstructed monochrome identification mark; not an original official vector.",
+      "displayTreatment": "Main lettering traced from the original poster, retained small circular mark, legible subtitle recreated in visually matched lettering; transparent white raster. No private source attachment or URL is published."
+    }
+  ]
+}

@@ -421,7 +421,8 @@
         "subjectOf": {
           "@type": "CreativeWork",
           "url": "https://www.banhalmiphotography.com/references/#reference-film-XbYEqSck8cY"
-        }
+        },
+        "logo": "https://www.banhalmiphotography.com/assets/img/partners/roxy-radio-964.png"
       }
     },
     {
@@ -435,7 +436,8 @@
         "subjectOf": {
           "@type": "CreativeWork",
           "url": "https://www.banhalmiphotography.com/references/#reference-film-kL5Wjj1lCa8"
-        }
+        },
+        "logo": "https://www.banhalmiphotography.com/assets/img/partners/rise-fm-registered-mark.png"
       }
     },
     {
@@ -449,7 +451,8 @@
         "subjectOf": {
           "@type": "CreativeWork",
           "url": "https://www.banhalmiphotography.com/references/#reference-film-1xiQGpn2NyQ"
-        }
+        },
+        "logo": "https://www.banhalmiphotography.com/assets/img/partners/coke-club-siofok-owner-reference.png"
       }
     },
     {
@@ -464,8 +467,7 @@
           "@type": "CreativeWork",
           "url": "https://www.banhalmiphotography.com/references/#reference-film-KeLVKz1jmgg"
         },
-        "logo": "https://www.banhalmiphotography.com/assets/img/partners/worldskills-kazan-2019.png",
-        "logoSource": "https://commons.wikimedia.org/wiki/File:Logo_WSC2019Kazan.png"
+        "logo": "https://www.banhalmiphotography.com/assets/img/partners/worldskills-kazan-2019.png"
       }
     },
     {
@@ -479,7 +481,8 @@
         "subjectOf": {
           "@type": "CreativeWork",
           "url": "https://www.banhalmiphotography.com/references/#published-golin-ketchum-christmas-2026"
-        }
+        },
+        "logo": "https://www.banhalmiphotography.com/assets/img/partners/golin-ketchum-official.png"
       }
     }
   ]

@@ -23,6 +23,21 @@ const mediaCopy={
 };
 const publicMediaHosts=new Set(['www.banhalmi.art','blog.banhalmi.art','www.flickr.com','www.youtube.com','www.milcclub.com','www.danas.rs','www.therecursive.com']);
 const partners=JSON.parse(fs.readFileSync('partners.json','utf8')).itemListElement.map(x=>x.item);
+const logoProvenance=JSON.parse(fs.readFileSync('partner-logo-provenance.json','utf8'));
+assert.equal(logoProvenance.version,1);
+assert.equal(new Set(logoProvenance.marks.map(x=>x.organization)).size,logoProvenance.marks.length);
+for (const mark of logoProvenance.marks) {
+ const org=partners.find(x=>x.name===mark.organization);
+ assert.equal(org?.logo,mark.asset,mark.organization+' source manifest asset mismatch');
+ if(mark.sourceKind==='owner-provided-historical-reference') {
+  assert(!mark.sourceUrl && !mark.contextUrl,'Owner-supplied private reference must not disclose a source URL');
+ } else {
+  assert.equal(new URL(mark.sourceUrl).protocol,'https:');
+  assert.equal(new URL(mark.contextUrl).protocol,'https:');
+ }
+ assert(mark.sourceType.length>20 && mark.displayTreatment.length>20);
+}
+assert(partners.every(x=>!Object.hasOwn(x,'logoSource')),'Logo provenance must remain separate from Schema.org');
 const start='<!-- PUBLIC-PROJECT-REFERENCES:START -->', end='<!-- PUBLIC-PROJECT-REFERENCES:END -->';
 const marker=new RegExp(start+'[\\s\\S]*?'+end,'g');
 function link(url,label,isExternal=true){return `<a href="${esc(url)}"${isExternal?' rel="noopener noreferrer"':''}>${esc(label)}</a>`;}
@@ -80,10 +95,11 @@ export function renderClientLogos(locale){
 export function renderPublicReferences(locale){
  const t=wallCopy[locale];assert(t);
  const all=[...records,...history];
- return start+'\n<div class="wrap partner-reference-index" id="public-project-references"><p class="partner-cta"><a class="btn btn-primary" href="'+referenceRoutes[locale]+'">'+esc(t.cta)+'</a></p><details id="historical-studio-projects"><summary>'+esc(t.index)+'</summary><p>'+esc(t.history)+'</p><div class="partner-source-links">'+all.map(r=>{
+ const legacyAnchors=all.map(r=>{
   assert.match(r.referenceAnchor,/^[a-zA-Z0-9-]+$/);
-  return '<a id="'+esc(r.id)+'" href="'+referenceRoutes[locale]+'#'+esc(r.referenceAnchor)+'">'+esc(r.name)+'</a>';
- }).join('')+'</div></details></div>\n'+end;
+  return '<span id="'+esc(r.id)+'" aria-hidden="true"></span>';
+ }).join('');
+ return start+'\n<div class="wrap partner-reference-index" id="public-project-references"><span id="historical-studio-projects" aria-hidden="true"></span>'+legacyAnchors+'<p class="partner-cta"><a class="btn btn-primary" href="'+referenceRoutes[locale]+'">'+esc(t.cta)+'</a></p></div>\n'+end;
 }
 function synchronizeWall(html,locale){
  const t=wallCopy[locale];

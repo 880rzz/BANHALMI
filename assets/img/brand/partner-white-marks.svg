@@ -9,4 +9,17 @@
     <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1 -1 -1 0 2.5"/>
     <feComposite operator="in" in2="SourceAlpha"/>
   </filter>
+  <!-- Every filter below supplies only white RGB and preserves original source alpha. -->
+  <filter id="white-detail-dark" x="0%" y="0%" width="100%" height="100%">
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1.2756 -4.2912 -0.4332 0 5.76"/>
+    <feComposite operator="in" in2="SourceAlpha"/>
+  </filter>
+  <filter id="white-detail-light" x="0%" y="0%" width="100%" height="100%">
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.6378 2.1456 0.2166 0 -1.56"/>
+    <feComposite operator="in" in2="SourceAlpha"/>
+  </filter>
+  <filter id="white-bomba-wordmark" x="0%" y="0%" width="100%" height="100%">
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2 0 2 0 -3"/>
+    <feComposite operator="in" in2="SourceAlpha"/>
+  </filter>
 </svg>
