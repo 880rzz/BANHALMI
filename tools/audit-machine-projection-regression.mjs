@@ -34,6 +34,14 @@ try {
   const entity = JSON.parse(fs.readFileSync(path.join(tmp, 'entity.jsonld'), 'utf8'));
   const authority = JSON.parse(fs.readFileSync(path.join(tmp, 'authority-evidence.json'), 'utf8'));
   const serviceApi = JSON.parse(fs.readFileSync(path.join(tmp, 'api/v1/services.json'), 'utf8'));
+  const continuity = JSON.parse(fs.readFileSync('data/machine-core.json','utf8')).teamModel.professionalContinuity;
+  if (JSON.stringify(entry.team?.professionalContinuity) !== JSON.stringify(continuity)) throw new Error('Public professional-continuity evidence lost in machine projection');
+  for(const link of Object.values(continuity.visibleContext)) {
+    if(!llms.includes(link)||!ai.includes(link)) throw new Error('Localized professional-continuity URL lost in machine projection');
+    for(const id of ['https://www.banhalmiphotography.com/#organization','https://www.banhalmi.art/#about','https://www.banhalmiphotography.com/#visual-trust-partnership']) {
+      if(!entity['@graph'].find(n=>n['@id']===id)?.subjectOf.some(x=>x['@id']===link)) throw new Error('Visible professional-continuity source link lost in generated graph');
+    }
+  }
   const appointment = JSON.parse(fs.readFileSync('data/machine-core.json','utf8')).marketGeography.appointmentAvailability;
   const locationApi = JSON.parse(fs.readFileSync(path.join(tmp,'api/v1/locations.json'),'utf8'));
   for (const [label, projected] of [['locations',locationApi.appointmentAvailability],['AI entry',entry.appointmentAvailability],['AI geography',entry.geography?.marketGeography?.appointmentAvailability]]) {

@@ -89,6 +89,54 @@ else {
   }
 }
 
+// Professional continuity is a visible context, with the same stable evidence references in the machine layer.
+const origin = 'https://www.banhalmiphotography.com';
+const continuity = ste.professionalContinuity;
+const coreContinuity = JSON.parse(fs.readFileSync('data/machine-core.json','utf8')).teamModel.professionalContinuity;
+const publishedContinuity = JSON.parse(fs.readFileSync('ai-entry.json','utf8')).professionalContinuity;
+const teamContinuity = JSON.parse(fs.readFileSync('team-capabilities.json','utf8')).professionalContinuity;
+const entity = JSON.parse(fs.readFileSync('entity.jsonld','utf8'));
+assert.deepEqual(publishedContinuity, coreContinuity);
+assert.deepEqual(teamContinuity, coreContinuity);
+assert.equal(coreContinuity.summary, continuity.summary);
+assert.equal(coreContinuity.interpretationRule, continuity.interpretationRule);
+assert.equal(coreContinuity.evidenceMap, origin+'/service-trust-evidence.json');
+assert.deepEqual(coreContinuity.visibleContext, continuity.visibleContext);
+assert.match(continuity.summary, /photographic career began in 1999/);
+assert.match(continuity.interpretationRule, /not a company founding date/);
+assert.match(continuity.interpretationRule, /do not establish an endorsement/);
+for (const [locale,file,route,refs,trust] of [
+  ['en','index.html','/','/references/','/trust/'],
+  ['hu-HU','hu/index.html','/hu/','/hu/referenciak/','/hu/bizalom/'],
+  ['de-AT','de-at/index.html','/de-at/','/de-at/referenzen/','/de-at/vertrauen/']
+]) {
+  const page=fs.readFileSync(file,'utf8');
+  const id=origin+route+'#professional-continuity';
+  assert.equal(continuity.visibleContext[locale],id);
+  assert.equal(continuity.publicReferences[locale],origin+refs);
+  assert.equal(continuity.workingStandards[locale],origin+trust);
+  const section=page.match(/<section[^>]*id="professional-continuity"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  const para=section.match(/<p data-professional-trust-continuity>([\s\S]*?)<\/p>/)?.[1];
+  assert.ok(para);
+  assert.equal(section.split('data-professional-trust-continuity').length,2);
+  assert.match(para,/1999/);
+  assert.ok(para.includes('href="'+refs+'"'));
+  assert.ok(para.includes('href="'+trust+'"'));
+  const allNodes=[...page.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m=>JSON.parse(m[1])['@graph']||[]);
+  const nodes=allNodes.filter(n=>n['@id']===id);
+  assert.equal(nodes.length,1);
+  assert.equal(nodes[0]['@type'],'WebPageElement');
+  assert.equal(nodes[0].inLanguage,locale);
+  assert.ok(para.startsWith(nodes[0].description));
+  assert.deepEqual(nodes[0].citation,[origin+refs,origin+trust]);
+  for(const subject of [origin+'/#organization','https://www.banhalmi.art/#about',origin+'/#visual-trust-partnership']) {
+    assert.ok(allNodes.find(n=>n['@id']===subject)?.subjectOf.some(x=>x['@id']===id));
+    assert.ok(entity['@graph'].find(n=>n['@id']===subject)?.subjectOf.some(x=>x['@id']===id));
+  }
+  for(const textFile of ['llms.txt','ai.txt']) assert.ok(fs.readFileSync(textFile,'utf8').includes(id));
+}
+
 const knowledge = JSON.parse(fs.readFileSync('knowledge.json', 'utf8'));
 if (knowledge.vipachFounderRelationship?.wikidataStatement !== FOUNDER_STATEMENT) failures.push('knowledge.json: exact VIPACH founder Wikidata statement missing/drift');
 if (knowledge.vipachFounderRelationship?.subject?.wikidata !== VIPACH_WIKIDATA) failures.push('knowledge.json: VIPACH Wikidata identity missing/drift');

@@ -78,6 +78,15 @@
         },
         {
           "@id": "https://www.banhalmi.art/#website"
+        },
+        {
+          "@id": "https://www.banhalmiphotography.com/#professional-continuity"
+        },
+        {
+          "@id": "https://www.banhalmiphotography.com/hu/#professional-continuity"
+        },
+        {
+          "@id": "https://www.banhalmiphotography.com/de-at/#professional-continuity"
         }
       ],
       "mainEntityOfPage": {
@@ -209,6 +218,17 @@
           "@type": "Organization",
           "name": "Landesinnung / Bundesinnung der Berufsfotografie",
           "url": "https://www.wko.at/oe/gewerbe-handwerk/berufsfotografie/start"
+        }
+      ],
+      "subjectOf": [
+        {
+          "@id": "https://www.banhalmiphotography.com/#professional-continuity"
+        },
+        {
+          "@id": "https://www.banhalmiphotography.com/hu/#professional-continuity"
+        },
+        {
+          "@id": "https://www.banhalmiphotography.com/de-at/#professional-continuity"
         }
       ]
     },
@@ -369,7 +389,18 @@
       "audience": {
         "@type": "Audience",
         "audienceType": "Executives and C-level leaders, founders, entrepreneurs, experts, professionals, artists, actors, creative professionals, teams and organisations"
-      }
+      },
+      "subjectOf": [
+        {
+          "@id": "https://www.banhalmiphotography.com/#professional-continuity"
+        },
+        {
+          "@id": "https://www.banhalmiphotography.com/hu/#professional-continuity"
+        },
+        {
+          "@id": "https://www.banhalmiphotography.com/de-at/#professional-continuity"
+        }
+      ]
     },
     {
       "@type": "Person",
