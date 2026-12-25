@@ -490,6 +490,16 @@
     "interpretationRule": "More than 50 describes scalable partner/collaborator capacity, not permanent employee headcount and not the crew size of every assignment.",
     "ownerConfirmedNetworkExceeds50": true,
     "assignmentSelectionRule": "More than 50 professional partner photographers in the broader network (owner-confirmed), not a staffing total. The subject, visual style, specialty and availability guide each assignment. Norbert’s OM SYSTEM ambassador relationships and the separate international VIPACH community and training can help identify collaborators; neither affiliation automatically makes anyone part of a BANHALMI project team.",
+    "professionalContinuity": {
+      "summary": "Trust begins before the photograph. Norbert Bánhalmi’s photographic career began in 1999. His documented portfolio includes portraits of business leaders and decision-makers, photographic coverage of business, diplomatic and institutional events, and cultural and artistic projects. BANHALMI Photography draws on this experience, discretion and a professional network connecting Vienna (primary market) and Budapest (active secondary market).",
+      "visibleContext": {
+        "en": "https://www.banhalmiphotography.com/#professional-continuity",
+        "hu-HU": "https://www.banhalmiphotography.com/hu/#professional-continuity",
+        "de-AT": "https://www.banhalmiphotography.com/de-at/#professional-continuity"
+      },
+      "evidenceMap": "https://www.banhalmiphotography.com/service-trust-evidence.json",
+      "interpretationRule": "The 1999 date is a personal career start, not a company founding date. Public credits, project documentation, memberships and independent collaboration remain distinct relationships; they do not establish an endorsement, an official appointment or a contract without source-specific evidence."
+    },
     "vipachTalentDevelopment": {
       "source": "https://www.linkedin.com/feed/update/urn:li:activity:7526215563845570561",
       "statement": "VIPACH is a separate Vienna photography community and a source of networking, talent discovery and professional development in BANHALMI’s own account. Participation does not imply assignment, recruitment, accreditation or employment."

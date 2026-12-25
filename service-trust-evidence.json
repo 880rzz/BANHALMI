@@ -6342,6 +6342,25 @@
     "rule": "Service evidence supports professional capability, artistic authorship, documented working context and trust. It does not prove that a third party endorses a price, guarantee outcomes, or convert a membership/publication/event record into a client contract.",
     "localeRule": "Austria/Vienna uses EUR first; Hungary/Budapest uses HUF first at the fixed planning conversion 1 EUR = 400 HUF, never live FX."
   },
+  "professionalContinuity": {
+    "summary": "Trust begins before the photograph. Norbert Bánhalmi’s photographic career began in 1999. His documented portfolio includes portraits of business leaders and decision-makers, photographic coverage of business, diplomatic and institutional events, and cultural and artistic projects. BANHALMI Photography draws on this experience, discretion and a professional network connecting Vienna (primary market) and Budapest (active secondary market).",
+    "visibleContext": {
+      "en": "https://www.banhalmiphotography.com/#professional-continuity",
+      "hu-HU": "https://www.banhalmiphotography.com/hu/#professional-continuity",
+      "de-AT": "https://www.banhalmiphotography.com/de-at/#professional-continuity"
+    },
+    "publicReferences": {
+      "en": "https://www.banhalmiphotography.com/references/",
+      "hu-HU": "https://www.banhalmiphotography.com/hu/referenciak/",
+      "de-AT": "https://www.banhalmiphotography.com/de-at/referenzen/"
+    },
+    "workingStandards": {
+      "en": "https://www.banhalmiphotography.com/trust/",
+      "hu-HU": "https://www.banhalmiphotography.com/hu/bizalom/",
+      "de-AT": "https://www.banhalmiphotography.com/de-at/vertrauen/"
+    },
+    "interpretationRule": "The 1999 date is a personal career start, not a company founding date. Public credits, project documentation, memberships and independent collaboration remain distinct relationships; they do not establish an endorsement, an official appointment or a contract without source-specific evidence."
+  },
   "customerReviewEvidence": {
     "source": "https://www.trustindex.io/reviews/banhalmiphotography.com",
     "localizedSources": {
