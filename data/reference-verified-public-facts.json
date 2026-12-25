@@ -242,5 +242,24 @@
     ],
     "country": "HU",
     "source": "https://www.mozgasvilag.hu/si-snowboard/hirek/kinyitottak-a-hutot---megnyitott-a-fridge"
+  },
+  {
+    "id": "reference-entry-67ae65c45ee310cccc87",
+    "eventName": [
+      "Love Chapel at Sziget Festival 2016",
+      "Love Chapel beim Sziget Festival 2016",
+      "Love Chapel a 2016-os Sziget Fesztiválon"
+    ],
+    "eventDate": "2016-08-10",
+    "endDate": "2016-08-17",
+    "venue": "Óbudai-sziget",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "organizer": "We Love Budapest",
+    "source": "https://welovebudapest.com/en/event/sziget-festival-2016/"
   }
 ]

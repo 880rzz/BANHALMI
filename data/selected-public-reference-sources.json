@@ -1138,5 +1138,126 @@
       "https://www.eea.europa.eu/en/newsroom/photo-competitions",
       "https://www.vikospeier.com/media"
     ]
+  },
+  {
+    "url": "https://welovebudapest.com/cikk/2020/12/14/ferjen-bele-a-normalitasba-a-veszteseg-interju-limpar-imre-pszichologussal/",
+    "title": "Imre Limpár: portrait publications",
+    "publisher": "We Love Budapest",
+    "kind": "press",
+    "date": "2020-12-14",
+    "dateKind": "publication",
+    "credit": "Speier Viktória",
+    "titles": [
+      "Imre Limpár: portrait publications",
+      "Imre Limpár: Porträtveröffentlichungen",
+      "Limpár Imre: portrémegjelenések"
+    ],
+    "sources": []
+  },
+  {
+    "url": "https://welovebudapest.com/cikk/2021/02/18/szabadido-budapesti-programajanlo-02-18-24/",
+    "title": "Imre Limpár in the weekly programme guide",
+    "publisher": "We Love Budapest",
+    "kind": "press",
+    "date": "2021-02-18",
+    "dateKind": "publication",
+    "credit": "Speier Viktória",
+    "titles": [
+      "Imre Limpár in the weekly programme guide",
+      "Imre Limpár im Wochenprogramm",
+      "Limpár Imre a heti programajánlóban"
+    ],
+    "sources": []
+  },
+  {
+    "url": "https://elteonline.hu/kozelet/2021/07/05/ismerd-meg-a-szabalyokat-es-jatssz-tudatosan-munkaeropiaci-pokerjatszmak/",
+    "title": "Imre Limpár at ELTE Career Day: portrait credit",
+    "publisher": "ELTE Online",
+    "kind": "press",
+    "date": "2021-07-05",
+    "dateKind": "publication",
+    "credit": "Speier Viktória",
+    "titles": [
+      "Imre Limpár at ELTE Career Day: portrait credit",
+      "Imre Limpár beim ELTE-Karrieretag: Fotocredit",
+      "Limpár Imre az ELTE Karriernapján: fotókredit"
+    ],
+    "sources": []
+  },
+  {
+    "url": "https://welovebudapest.com/en/article/2016/08/19/photo-essay-sziget-festival-2016-part-3/",
+    "title": "Sziget Festival 2016 – Love Chapel and editorial photography",
+    "publisher": "We Love Budapest",
+    "kind": "press",
+    "date": "2016-08-19",
+    "dateKind": "publication",
+    "credit": "Norbert Bánhalmi",
+    "titles": [
+      "Sziget Festival 2016 – Love Chapel and editorial photography",
+      "Sziget Festival 2016 – Love Chapel und redaktionelle Fotografie",
+      "Sziget Fesztivál 2016 – Love Chapel és sajtófotózás"
+    ],
+    "sources": [
+      "https://welovebudapest.com/cikk/2016/08/10/hazasodj-a-szigeten-es-nyerd-meg-almaid-budapesti-naszutjat/",
+      "https://welovebudapest.com/cikk/2016/08/17/ime-kedvenc-sztorijaink-a-love-chapel-hazassagkoto-satorbol/",
+      "https://welovebudapest.com/cikk/2016/08/19/igy-hazasodtatok-a-szigeten-kisfilmet-is-keszitettunk-rolatok/",
+      "https://welovebudapest.com/cikk/2016/10/27/tortaeves-a-dunan-ilyen-volt-a-szigetes-nyerteseink-budapesti-alomnaszutja/",
+      "https://welovebudapest.com/cikk/2016/08/17/ilyen-volt-a-2016-os-sziget-fesztival-fotogaleria/",
+      "https://welovebudapest.com/en/event/sziget-festival-2016/"
+    ],
+    "places": [
+      "Budapest, Óbuda Island",
+      "Budapest, Óbuda-Insel",
+      "Budapest, Óbudai-sziget"
+    ],
+    "sourceLabels": [
+      [
+        "Original photo essay",
+        "Love Chapel · campaign announcement",
+        "Love Chapel · original festival recap",
+        "Love Chapel · publisher’s short film and photo campaign",
+        "Love Chapel · campaign follow-up",
+        "Hungarian edition of the credited festival photo essay",
+        "Festival dates · programme"
+      ],
+      [
+        "Original-Fotoreportage",
+        "Love Chapel · Ankündigung der Aktion",
+        "Love Chapel · ursprünglicher Festivalbericht",
+        "Love Chapel · Kurzfilm und Fotoaktion des Mediums",
+        "Love Chapel · Nachbericht zur Aktion",
+        "Ungarische Fassung der Fotoreportage mit Fotocredit",
+        "Festivaltage · Programm"
+      ],
+      [
+        "Eredeti fotógaléria",
+        "Love Chapel · a kampány beharangozója",
+        "Love Chapel · eredeti fesztiválbeszámoló",
+        "Love Chapel · a kiadó kisfilmje és fotókampánya",
+        "Love Chapel · a kampány utókövetése",
+        "A név szerinti kreditet tartalmazó magyar fotógaléria",
+        "Fesztivál időpontja · program"
+      ]
+    ]
+  },
+  {
+    "url": "https://welovebudapest.com/en/article/2017/02/22/53-performers-already-confirmed-for-the-2017-sziget-festival/",
+    "title": "Sziget Festival 2017 preview: reuse of a 2016 photograph",
+    "publisher": "We Love Budapest",
+    "kind": "press",
+    "date": "2017-02-22",
+    "dateKind": "publication",
+    "credit": "Norbert Bánhalmi",
+    "titles": [
+      "Sziget Festival 2017 preview: reuse of a 2016 photograph",
+      "Vorschau Sziget Festival 2017: Wiederverwendung einer Aufnahme von 2016",
+      "Sziget Fesztivál 2017 – egy 2016-os fotó újraközlése"
+    ],
+    "sources": [],
+    "places": [
+      "Budapest, Óbuda Island",
+      "Budapest, Óbuda-Insel",
+      "Budapest, Óbudai-sziget"
+    ]
   }
 ]

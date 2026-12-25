@@ -436,7 +436,8 @@
       "om-system-day-2025-live-portrait-workshop",
       "milcclub.com/post/styled-shoot-tihany",
       "milcclub.com/post/a-sz%C3%B3-amit-keresek",
-      "n4b.hu/kozlemenyek/press_release.php?id=8653&lstresults=22&no_results_total=852"
+      "n4b.hu/kozlemenyek/press_release.php?id=8653&lstresults=22&no_results_total=852",
+      "https://welovebudapest.com/en/article/2016/08/19/photo-essay-sziget-festival-2016-part-3/"
     ]
   },
   {
@@ -774,7 +775,8 @@
       "maltai.hu/cikk/hir/3160",
       "milcclub.com/post/styled-shoot-tihany",
       "milcclub.com/post/a-sz%C3%B3-amit-keresek",
-      "eea.europa.eu/highlights/milan-uhersky-brod-nicosia-take"
+      "eea.europa.eu/highlights/milan-uhersky-brod-nicosia-take",
+      "https://welovebudapest.com/cikk/2020/12/14/ferjen-bele-a-normalitasba-a-veszteseg-interju-limpar-imre-pszichologussal/"
     ]
   },
   {
@@ -1231,6 +1233,16 @@
     "url": "https://www.gamosvideo.com",
     "projects": [
       "milcclub.com/post/a-sz%C3%B3-amit-keresek"
+    ]
+  },
+  {
+    "name": "Imre Limpár",
+    "aliases": [
+      "Limpár Imre"
+    ],
+    "url": "https://mindsetpszichologia.hu/limpar-imre-bele-kell-allni-abba-hogy-nem-vagyunk-mindig-online-working-title",
+    "projects": [
+      "https://welovebudapest.com/cikk/2020/12/14/ferjen-bele-a-normalitasba-a-veszteseg-interju-limpar-imre-pszichologussal/"
     ]
   }
 ]
