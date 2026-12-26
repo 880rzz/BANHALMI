@@ -18,6 +18,9 @@ const calc=read('assets/js/quote-calculator.js');
 for(const term of ['privateEventPackage','cityTravelIncluded','private_event_city','badCity','canonicalPackageCode','private-event-pricing.json']) assert.ok(calc.includes(term),term);
 for(const route of ['requestaquote/index.html','hu/ajanlatkeres/index.html','de-at/anfrage/index.html']){
  const text=read(route);
+ assert.equal((text.match(/id="category-event-private"/g)||[]).length,1,route+' has exactly one pre-rendered private event choice');
+ assert.equal((text.match(/data-quote-pristine-zero=""/g)||[]).length,4,route+' has the four pre-rendered zero displays');
+ assert.ok(text.includes('data-private-mode-rendered="false" data-private-event-active="false"'),route+' initial non-private mode is explicit');
  assert.equal((text.match(/id="private_event_city"/g)||[]).length,1,route+' has exactly one city input');
  assert.ok(text.includes('value="outside"'),route+' preserves the chargeable outside-city option');
  assert.ok(text.includes('id="quote-calculator" open'),route+' calculator is immediately available');

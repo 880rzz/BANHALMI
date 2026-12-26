@@ -43,13 +43,33 @@ for(const path of routes){
     await expect(form).toHaveAttribute('data-private-mode-rendered','false');
     await expect(form.locator('[data-private-event="true"]')).toHaveCount(1);
     await expect(form.locator('[name="category"]:checked')).toHaveCount(0);
+    await expect(page.locator('[data-quote-pristine-zero]')).toHaveCount(4);
+    await expect(page.locator('[data-estimate-gross] [data-currency="'+(path.startsWith('/hu/')?'HUF':'EUR')+'"]')).toBeVisible();
     expect(await estimate(page)).toMatchObject({gross:0,category:'',pricingReady:true});
     expect(await page.evaluate(()=>window.__qaExternalQuotePaints)).toBe(0);
     await form.locator('[data-private-event="true"]').check();
     await expect(form.locator('[data-private-event-guide]')).toBeVisible();
     await expect(form.locator('[name="event_duration"][value="event120"]')).toBeChecked();
     expect(await estimate(page)).toMatchObject({gross:590,canonicalPackageCode:'privateEvent120',serviceContext:'private-event'});
+    await expect(page.locator('[data-quote-pristine-zero]')).toHaveCount(0);
     expect(await page.evaluate(()=>window.__qaExternalQuotePaints)).toBeGreaterThan(0);
+    expect(posts).toBe(0);
+  });
+ test(path+' a pre-rendered zero never authorizes sending when pricing is unavailable',async({page})=>{
+    await page.route('**/assets/js/pricing-data.js*',route=>route.abort());
+    await page.route('**/pricing.json',route=>route.abort());
+    let posts=0;
+    await mockFormPost(page,route=>{posts++;return route.abort();});
+    await page.goto(path);
+    await openDetailedCalculator(page);
+    const form=page.locator('[data-smart-quote]');
+    await expect(form).toHaveAttribute('data-pricing-ready','false');
+    await expect(form.locator('button[type="submit"]')).toBeDisabled();
+    await expect(page.locator('[data-download-quote-pdf]')).toBeDisabled();
+    await form.locator('[data-private-event="true"]').check();
+    await expect(page.locator('[data-quote-pristine-zero]')).toHaveCount(0);
+    expect(await estimate(page)).toMatchObject({pricingReady:false,gross:0});
+    await expect(form.locator('button[type="submit"]')).toBeDisabled();
     expect(posts).toBe(0);
   });
  test(path+' private venue uses city travel, not studio identity or a global fee override',async({page})=>{
