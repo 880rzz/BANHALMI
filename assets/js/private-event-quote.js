@@ -49,12 +49,14 @@
 
   function requestedPrivate(){try{return (new URLSearchParams(location.search).get('service')||'').toLowerCase()==='private-event';}catch(_){return false;}}
   document.addEventListener('DOMContentLoaded',function(){
-    var f=form();if(!f)return;var p=cloneCategoryCard(f);
+    var f=form();if(!f)return;var p=privateInput(f)||cloneCategoryCard(f);
     if(p&&requestedPrivate()){p.checked=true;var d=f.querySelector('[name="event_duration"][value="'+privateDuration+'"]');if(d)d.checked=true;}
     // The core has already painted the verified zero estimate on an untouched quote.
     // Keep every selected, restored, private or unavailable-pricing startup unchanged.
     var q=api();var pristine=!!(q&&typeof q.isPricingReady==='function'&&q.isPricingReady()&&!f.querySelector('[name="category"]:checked'));
-    sync(f,false,pristine);
+    // The static quote already contains the exact private choice, inactive
+    // mode and guide visibility. Don't mutate the pristine DOM a second time.
+    if(!pristine||f.getAttribute('data-private-mode-rendered')!=='false'||f.getAttribute('data-private-event-active')!=='false')sync(f,false,pristine);
     f.addEventListener('change',function(ev){
       if(isPrivate(f)&&ev.target.name==='event_duration')privateDuration=ev.target.value;
       if(ev.target.name==='private_event_city'){
