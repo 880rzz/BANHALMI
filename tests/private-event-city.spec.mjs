@@ -47,6 +47,15 @@ for(const path of routes){
     await expect(page.locator('[data-estimate-gross] [data-currency="'+(path.startsWith('/hu/')?'HUF':'EUR')+'"]')).toBeVisible();
     expect(await estimate(page)).toMatchObject({gross:0,category:'',pricingReady:true});
     expect(await page.evaluate(()=>window.__qaExternalQuotePaints)).toBe(0);
+    // The static defaults must match a full runtime paint, including the
+    // two-currency VAT explanation and conditionally enabled fields.
+    const parity=await page.evaluate(()=>{
+      const f=document.querySelector('[data-smart-quote]');
+      const root=f.closest('[data-quote-root]')||f.closest('.smart-quote-layout')||f.parentElement;
+      function state(){return {fields:[...f.elements].map(el=>[el.name,el.value,el.checked,el.disabled,el.required,el.hidden,el.readOnly,el.min,el.max,el.getAttribute('aria-required')]),visibility:[...f.querySelectorAll('[data-panel],[data-private-event-guide],[data-corporate-event-guide],[data-retouch-extra],[data-quote-before-send] [hidden]')].map(el=>[el.tagName,el.hidden,el.textContent]),vat:(root.querySelector('[data-estimate-vat-note]')||root.querySelector('[data-vat-note]')).textContent,addons:[...f.querySelectorAll('[name="addons"]')].map(el=>el.closest('label').getAttribute('aria-disabled'))};}
+      const before=state();window.BANHALMI_QUOTE.paint(f);return {before,after:state()};
+    });
+    expect(parity.after).toEqual(parity.before);
     await form.locator('[data-private-event="true"]').check();
     await expect(form.locator('[data-private-event-guide]')).toBeVisible();
     await expect(form.locator('[name="event_duration"][value="event120"]')).toBeChecked();

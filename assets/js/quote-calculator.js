@@ -17,7 +17,7 @@
     if(embedded){
       try{
         applyPricingJson(embedded);
-        document.querySelectorAll('[data-smart-quote]').forEach(paint);
+        document.querySelectorAll('[data-smart-quote]').forEach(paintInitial);
         setPricingUi(true,'');
       }catch(embeddedError){
         pricingReady=false;
@@ -297,7 +297,24 @@ var loc=val(f,'location','vienna'),needs=loc!=='vienna'&&loc!=='budapest',w=f.qu
       node.removeAttribute('data-quote-pristine-zero');
     }
     node.replaceChildren();if(!estimate.pricingReady){node.textContent=pricingError?pricingUiError(f):(uiLang==='hu'?'Számítás…':uiLang==='de'?'Berechnung…':'Calculating…');return;}function value(currency,amount){var span=document.createElement('span');span.className='quote-amount';span.setAttribute('data-currency',currency);span.textContent=money(amount,currency,uiLang);return span;}node.appendChild(value(estimate.displayCurrency,estimate[amountKey==='gross'?'displayGross':amountKey==='net'?'displayNet':'displayVat']));if(uiLang==='hu'){var euro=value('EUR',estimate[amountKey]);euro.classList.add('quote-euro-equivalent');euro.setAttribute('aria-label',(amountKey==='gross'?'Bruttó':amountKey==='net'?'Nettó':'ÁFA')+' euróban: '+money(estimate[amountKey],'EUR',uiLang));node.appendChild(euro);}}
-  function paint(f){updatePanels(f);var e=calculate(f),uiLang=lang(f),l=copy[uiLang],root=quoteRoot(f),summary=f.querySelector('[data-estimate-summary]');if(summary)summary.value=e.parts;[['estimate_net',e.net],['estimate_vat',e.vat],['estimate_gross',e.gross],['estimate_vat_mode',e.vatMode],['estimate_summary',e.parts],['estimate_display_currency',e.displayCurrency],['estimate_display_rate',e.displayRate],['estimate_display_net',e.displayNet],['estimate_display_vat',e.displayVat],['estimate_display_gross',e.displayGross],['estimate_base_currency',e.baseCurrency]].forEach(function(pair){var x=f.querySelector('[name="'+pair[0]+'"]');if(x)x.value=pair[1];});var net=root.querySelector('[data-estimate-net]'),vat=root.querySelector('[data-estimate-vat]'),gross=root.querySelector('[data-estimate-gross]'),note=root.querySelector('[data-estimate-vat-note]')||root.querySelector('[data-vat-note]');renderAmount(net,e,'net',uiLang,f);renderAmount(vat,e,'vat',uiLang,f);renderAmount(gross,e,'gross',uiLang,f);paintQuoteRecap(f,e,uiLang);if(note)note.textContent=e.reverseEligible?l.reverse:l.vat20;var warning=root.querySelector('[data-custom-travel-warning]');if(warning)warning.hidden=!e.customTravel;return e;}
+  function writeEstimate(f,e){var summary=f.querySelector('[data-estimate-summary]');if(summary)summary.value=e.parts;[['estimate_net',e.net],['estimate_vat',e.vat],['estimate_gross',e.gross],['estimate_vat_mode',e.vatMode],['estimate_summary',e.parts],['estimate_display_currency',e.displayCurrency],['estimate_display_rate',e.displayRate],['estimate_display_net',e.displayNet],['estimate_display_vat',e.displayVat],['estimate_display_gross',e.displayGross],['estimate_base_currency',e.baseCurrency]].forEach(function(pair){var x=f.querySelector('[name="'+pair[0]+'"]');if(x)x.value=pair[1];});}
+  function untouchedStaticQuote(f){
+    if(f.getAttribute('data-quote-static-defaults')!=='true'||f.querySelector('[name="category"]:checked')||location.search||location.hash||quoteRoot(f).querySelectorAll('[data-quote-pristine-zero]').length!==4)return false;
+    // Restored drafts and browser autofill always take the full UI path.
+    return Array.from(f.elements).every(function(el){
+      if(el.type==='hidden'||el.type==='submit'||el.type==='button'||el.type==='fieldset'||!el.name)return true;
+      if(el.type==='checkbox'||el.type==='radio')return el.checked===el.defaultChecked;
+      if(el.tagName==='SELECT'){var options=Array.from(el.options),def=options.find(function(o){return o.defaultSelected;})||options[0];return el.value===(def?def.value:'');}
+      return el.value===el.defaultValue;
+    });
+  }
+  function paintInitial(f){
+    // Full controls and accessible zero estimates are static. Only the hidden
+    // estimate contract depends on validated live pricing for an untouched form.
+    if(!untouchedStaticQuote(f))return paint(f);
+    var e=calculate(f);writeEstimate(f,e);return e;
+  }
+  function paint(f){updatePanels(f);var e=calculate(f),uiLang=lang(f),l=copy[uiLang],root=quoteRoot(f);writeEstimate(f,e);var net=root.querySelector('[data-estimate-net]'),vat=root.querySelector('[data-estimate-vat]'),gross=root.querySelector('[data-estimate-gross]'),note=root.querySelector('[data-estimate-vat-note]')||root.querySelector('[data-vat-note]');renderAmount(net,e,'net',uiLang,f);renderAmount(vat,e,'vat',uiLang,f);renderAmount(gross,e,'gross',uiLang,f);paintQuoteRecap(f,e,uiLang);if(note)note.textContent=e.reverseEligible?l.reverse:l.vat20;var warning=root.querySelector('[data-custom-travel-warning]');if(warning)warning.hidden=!e.customTravel;return e;}
   function activatePortraitPackage(f,field){
     if(!field||field.name!=='individual_mode'||!field.checked||f.querySelector('[name="category"]:checked'))return false;
     var category=f.querySelector('[name="category"][value="individual"]');
