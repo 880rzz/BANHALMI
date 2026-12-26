@@ -160,10 +160,10 @@ for(const [locale,file] of Object.entries(files))test('Snowattack 2011 has one p
  assert.equal(node.image.license,undefined);
 });
 
-for (const [locale,file] of Object.entries(files)) test('Six historical music and event projects retain distinct original films, one cover, and sourced context: '+locale,()=>{
+for (const [locale,file] of Object.entries(files)) test('Seven historical music and event projects retain distinct original films, one cover, and sourced context: '+locale,()=>{
  const html=fs.readFileSync(file,'utf8');
  const archive=read('data/reference-historical-films.json').flatMap(c=>c.videos).filter(v=>v.historicalContext);
- assert.equal(archive.length,6);
+ assert.equal(archive.length,7);
  const graph=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);
  for(const v of archive){
   const id='reference-film-'+v.id, card=around(html,id);
@@ -227,5 +227,29 @@ for(const [locale,file] of Object.entries(files))test('Official HIPStudio event-
    assert.deepEqual(node.mentions.map(m=>m.name),['Steve Aoki','Parov Stelar','H.P. Baxxter','Dub FX']);
    assert.doesNotMatch(around(html,'reference-film-m-6ZLfC6I7U'),/official photographers|offizielles Fototeam|hivatalos fotósa/);
   }
+ }
+});
+
+
+for(const [locale,file] of Object.entries(files))test('Historical channel films preserve original thumbnails, publication dates, context and unique project links: '+locale,()=>{
+ const html=fs.readFileSync(file,'utf8');
+ const graph=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);
+ const films=read('data/reference-media.json').filter(x=>x.archiveUploadDate);
+ assert.equal(films.length,9);
+ for(const film of films){
+  const node=graph.find(x=>x.subjectOf?.some?.(s=>s.url===film.url));
+  assert.ok(node,film.url);
+  const card=around(html,node['@id'].split('#')[1]);
+  assert.equal(links(card).filter(url=>url===film.url).length,1);
+  assert.equal(node.about.startDate,film.date);
+  assert.equal(node.subjectOf.find(x=>x.url===film.url).uploadDate,film.archiveUploadDate);
+  assert.ok(card.includes('datetime="'+film.archiveUploadDate+'"'));
+  assert.equal(node.image.isBasedOn,film.image.source);
+  assert.equal(node.image.license,undefined);
+  for(const url of film.related)assert.equal(links(card).filter(x=>x===url).length,1,url);
+ }
+ for(const v of read('data/reference-historical-films.json').flatMap(c=>c.videos).filter(x=>x.archivalSources)){
+  const card=around(html,'reference-film-'+v.id);
+  for(const source of v.archivalSources)assert.equal(links(card).filter(x=>x===source.url).length,1);
  }
 });

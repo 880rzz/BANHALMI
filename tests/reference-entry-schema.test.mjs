@@ -123,7 +123,13 @@ test('Project fallback uses rendered role-safe locations, human copy, exact visu
 test('A verified upload is not an event or publication date',()=>{
  const uploads=json.itemListElement.map(x=>x.item).filter(x=>x.uploadDate);
  assert.ok(uploads.length>0);
- for(const source of uploads)assert.ok(!source.datePublished&&!source.temporalCoverage,source.url);
+ const archive=new Map(JSON.parse(fs.readFileSync('data/reference-media.json','utf8')).filter(x=>x.archiveUploadDate).map(x=>[x.url,x]));
+ for(const source of uploads){
+  assert.ok(!source.datePublished,source.url);
+  const known=archive.get(source.url);
+  if(known&&source.temporalCoverage){assert.equal(source.uploadDate,known.archiveUploadDate);assert.equal(source.temporalCoverage,known.date);}
+  else assert.ok(!source.temporalCoverage,source.url);
+ }
 });
 
 test('The 39 Flickr albums are first-party evidence and not new publications or photographic claims',()=>{
@@ -195,7 +201,7 @@ test('Primary reference cards project only the same visibly linked people, not r
    assert.deepEqual(node?.mentions||[],fromMarkup,id);
    checked+=fromMarkup.length;
   }
-  assert.equal(checked,250+commissionedPortraits.length,path+' expected verified profile mentions');
+  assert.equal(checked,253+commissionedPortraits.length,path+' expected verified profile mentions');
  }
 });
 
@@ -205,7 +211,7 @@ test('Mention parser ignores decorative text, hidden and unsafe person links and
 });
 
 test('Opt-in event facts and press references preserve visible evidence and separate dates and roles',()=>{
- assert.equal(verifiedFacts.size,13);
+ assert.equal(verifiedFacts.size,23);
  for(const [i,path] of paths.entries()){
   const canonical=base+path,html=fs.readFileSync(path.slice(1)+'index.html','utf8');
   const graph=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([,raw])=>{
@@ -233,6 +239,10 @@ test('Opt-in event facts and press references preserve visible evidence and sepa
      '@type':'Article',url:fact.source,...(fact.press.title?{name:fact.press.title}:{}),
      datePublished:fact.press.datePublished,inLanguage:fact.press.inLanguage,publisher:{'@type':'Organization',name:fact.press.publisher},about:{'@id':event['@id']}
     });
+   }else if(pageNode.subjectOf){
+    const archived=JSON.parse(fs.readFileSync('data/reference-media.json','utf8')).find(x=>x.archiveUploadDate&&pageNode.subjectOf.some(v=>v.url===x.url));
+    assert.ok(archived,id+' only reviewed archive films have video metadata');
+    assert.equal(pageNode.subjectOf.length,1);assert.equal(pageNode.subjectOf[0].uploadDate,archived.archiveUploadDate);
    }else assert.equal(pageNode.subjectOf,undefined);
   }
  }

@@ -87,7 +87,7 @@ test('Each edition links the verified people whose names are already in the proj
 test('The two Vienna Hungarian School charity portrait campaigns remain distinct and source-backed in all three languages',()=>{
  const groups=[['reference-entry-2b5b7bdbd77ad46a3255','https://volksgruppen.orf.at/magyarok/stories/3295966/','https://www.magyariskola.at/tamogatoink','2025-03-06',/90/,/200/,/(?:3[,. ]?500)/],['reference-entry-65e1a7989bb231a5f299','https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/','https://www.magyariskola.at/zongora-projekt','2025-10-27',/24/,/14/,/2025/]];
  const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
- assert.equal(catalog.numberOfItems,271);
+ assert.equal(catalog.numberOfItems,280);
  for(const [id,primary,school,date,...facts] of groups){
   const rows=catalog.itemListElement.filter(x=>x.item.url===primary);assert.equal(rows.length,1);assert.equal(rows[0].item.datePublished,date);assert.ok(rows[0].item.citation.includes(school));
   for(const locale of ['references','hu/referenciak','de-at/referenzen']){

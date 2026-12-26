@@ -41,6 +41,8 @@ for(const e of mediaRows){
     e.relatedLabels&&(!Array.isArray(e.related)||!Array.isArray(e.relatedLabels)||e.relatedLabels.length!==e.related.length||!e.relatedLabels.every(triple))||
     typeof e.publisher!=='string'||e.originalSource&&!url(e.originalSource)||e.profileIdentifier&&!/^[A-Z0-9]+$/.test(e.profileIdentifier)||
     e.relatedEvent&&(!e.originalSource||!triple(e.relatedEvent.text)||!/^\d{4}-\d{2}-\d{2}$/.test(e.relatedEvent.date)||!e.relatedEvent.name)||e.date&&!/^\d{4}(?:-\d\d(?:-\d\d)?)?$/.test(e.date)||
+    e.archiveUploadDate&&(!e.videoId||e.dateKind!=='event'||!/^\d{4}-\d{2}-\d{2}$/.test(e.archiveUploadDate))||
+    e.people&&(!Array.isArray(e.people)||e.people.some(p=>!triple(p.names)||!url(p.url)||p.names.some((name,i)=>!e.description[i].includes(name))))||
     !m||!visualKinds.has(m.kind)||!url(m.source)||!triple(m.alt)||!/^(?:\/assets\/img\/(?:references\/media|events\/reference-covers))\/[A-Za-z0-9_-]+\.(?:webp|jpg)$/.test(m.path)||
     !fs.existsSync(m.path.slice(1))||!Number.isInteger(m.width)||m.width<250||!Number.isInteger(m.height)||m.height<(m.kind==='public-screenshot'?70:170))
   throw Error('A public media entry is missing its source, project, date or visual provenance: '+e.url);
