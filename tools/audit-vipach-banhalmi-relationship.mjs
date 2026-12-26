@@ -45,6 +45,25 @@ for (const [path, marker] of aboutPages) {
   }
 }
 
+// Keep the market-entry project distinct from the photography brand and cultural VIPACH.
+const projectId='https://business.vipach.at/#service';
+for (const [file,uk,form,notice,formation] of [
+  ['about/index.html','en/','en/','en/impressum/','association in formation'],
+  ['hu/eletmu/index.html','','hu/','impressum/','alapítás alatt álló'],
+  ['de-at/werk/index.html','de-at/','de/','de-at/impressum/','Vereins in Gründung']
+]) {
+  const context=fs.readFileSync(file,'utf8').match(/<p id="vipach-business-context"[^>]*>[\s\S]*?<\/p>/)?.[0] || '';
+  assert.ok(context.includes('https://www.ukkv.at/'+uk) && context.includes('https://form.vipach.at/'+form) && context.includes('https://business.vipach.at/'+notice));
+  assert.ok(context.includes(formation) && context.includes('BANHALMI Photography'));
+}
+for(const file of ['entity.jsonld','institutional-relations.jsonld']) {
+  const nodes=JSON.parse(fs.readFileSync(file,'utf8'))['@graph'];
+  const node=nodes.find(x=>x['@id']===projectId);
+  assert.equal(node?.['@type'],'Project');
+  assert.equal(node?.founder?.['@id'],'https://www.banhalmi.art/#about');
+  assert.ok(!['provider','owner','parentOrganization'].some(k=>Object.hasOwn(node,k)));
+  assert.ok(!nodes.some(x=>x['@id']==='https://business.vipach.at/#organization'));
+}
 for (const path of homePages) {
   const html = fs.readFileSync(path, 'utf8');
   if (!html.includes('data-vipach-relationship="talent-development-home"')) failures.push(`${path}: missing home continuity section`);

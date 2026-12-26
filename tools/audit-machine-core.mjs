@@ -44,7 +44,9 @@ fail(core.serviceModel.privateCommissionRouting?.artisticNudeRoutes?.en?.endsWit
 
 const relations = core.publicInstitutionalRelations || {};
 fail(relations.vipach?.relationship === 'founder' && relations.vipach?.volunteer === false, 'VIPACH founder relationship drift');
-fail(relations.vipachBusiness?.relationship === 'founder' && relations.vipachBusiness?.volunteer === false, 'VIPACH for Business founder relationship drift');
+const businessProject=relations.vipachBusiness;
+fail(businessProject?.relationship === 'historical founder' && businessProject?.historicalFounder === 'https://www.banhalmi.art/#about' && businessProject?.projectId === 'https://business.vipach.at/#service' && businessProject?.formUrl === 'https://form.vipach.at/' && businessProject?.plannedProjectFramework === 'https://www.ukkv.at/#ukkv' && businessProject?.frameworkStatus === 'association in formation', 'VIPACH for Business project/founder transition drift');
+fail(businessProject.currentLegalOperatorNotice?.status === 'transfer not yet verified' && businessProject.currentLegalOperatorNotice?.source === 'https://business.vipach.at/impressum/' && !Object.hasOwn(businessProject,'volunteer') && !Object.hasOwn(businessProject,'parentOrganization'), 'VIPACH business transition must not imply current UKKV legal operation or relationship/ownership');
 fail(relations.centralAssociation?.volunteer === true && relations.centralAssociation?.employmentRelationship === false, 'Központi role must remain volunteer social work, not employment');
 fail(relations.viennaHungarianSchool?.volunteer === true && relations.viennaHungarianSchool?.employmentRelationship === false, 'BMI role must remain volunteer social work, not employment');
 fail(relations.evidence === 'https://rolunk.at/tag/banhalmi-norbert/', 'Independent role evidence URL drift');
