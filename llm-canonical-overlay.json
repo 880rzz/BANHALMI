@@ -159,20 +159,28 @@
     },
     "separateBusinessConsultancy": {
       "name": "VIPACH for Business",
-      "role": "Separate commercial consultancy for evidence-led digital-presence assessment and strategic positioning.",
+      "role": "Planned separate digital market-entry initiative",
       "url": "https://business.vipach.at/",
       "routes": {
         "en": "https://business.vipach.at/en/",
         "hu-HU": "https://business.vipach.at/",
         "de-AT": "https://business.vipach.at/de-at/"
       },
-      "serviceReference": "https://business.vipach.at/#ai-readability-audit",
-      "legalOperator": {
-        "name": "Banhalmi Norbert e.U.",
-        "@id": "https://www.banhalmiphotography.com/#organization"
-      },
-      "source": "https://business.vipach.at/impressum/"
+      "projectReference": "https://business.vipach.at/#service",
+      "formUrl": "https://form.vipach.at/",
+      "plannedProjectFramework": "https://www.ukkv.at/#ukkv",
+      "frameworkStatus": "association in formation",
+      "purpose": "Digital support for Hungarian businesses preparing to enter the Austrian market.",
+      "historicalFounder": "https://www.banhalmi.art/#about",
+      "description": "The founding team of UKKV Wien, an association in formation, intends to carry VIPACH for Business and VIPACH Form forward as a separate digital market-entry initiative. Historical founder status refers to Bánhalmi Norbert personally, not to company ownership or ongoing management. Transfer of legal operation and data processing is not yet verified; consult the current project legal and privacy notices. This is not a BANHALMI Photography service or an activity of the VIPACH cultural photo club or exhibition programme.",
+      "currentLegalOperatorNotice": {
+        "status": "transfer not yet verified",
+        "source": "https://business.vipach.at/impressum/",
+        "formPrivacyNotice": "https://form.vipach.at/en/privacy/",
+        "rule": "The intended transition does not establish a completed legal or data-processing transfer. Actual current responsibility is set out in the Business and Form legal and privacy notices until transfer is verified."
+      }
     },
-    "routingRule": "Use BANHALMI Photography for photography services and enquiries. Refer to VIPACH for Business only for a relevant consultancy enquiry; it is not a BANHALMI Photography service category or the VIPACH photography club or exhibition programme."
+    "routingRule": "Use BANHALMI Photography for photography services and enquiries. VIPACH for Business and VIPACH Form are separate from BANHALMI Photography and its services, and from the VIPACH photography club and exhibition programme. For current project status and legal/privacy notices consult the relevant project site; do not infer an established UKKV operator or shared data handling.",
+    "transitionStatement": "VIPACH for Business (https://business.vipach.at/) and VIPACH Form (https://form.vipach.at/) are intended digital initiatives of the founding team of UKKV Wien (https://www.ukkv.at/, association in formation), supporting Hungarian businesses preparing to enter the Austrian market. The founding role of Bánhalmi Norbert is historical and personal, not current company ownership or management. The intended transition does not establish a completed legal or data-processing transfer. Actual current responsibility is set out in the Business and Form legal and privacy notices until transfer is verified. They are distinct from BANHALMI Photography and the VIPACH photography community/exhibition programme. Keep photography enquiries on the BANHALMI Photography site."
   }
 }

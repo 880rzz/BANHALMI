@@ -95,8 +95,20 @@
     "vipachBusiness": {
       "name": "VIPACH for Business",
       "url": "https://business.vipach.at/",
-      "relationship": "founder",
-      "volunteer": false
+      "projectId": "https://business.vipach.at/#service",
+      "formUrl": "https://form.vipach.at/",
+      "relationship": "historical founder",
+      "historicalFounder": "https://www.banhalmi.art/#about",
+      "plannedProjectFramework": "https://www.ukkv.at/#ukkv",
+      "frameworkStatus": "association in formation",
+      "purpose": "Digital support for Hungarian businesses preparing to enter the Austrian market.",
+      "description": "The founding team of UKKV Wien, an association in formation, intends to carry VIPACH for Business and VIPACH Form forward as a separate digital market-entry initiative. Historical founder status refers to Bánhalmi Norbert personally, not to company ownership or ongoing management. Transfer of legal operation and data processing is not yet verified; consult the current project legal and privacy notices. This is not a BANHALMI Photography service or an activity of the VIPACH cultural photo club or exhibition programme.",
+      "currentLegalOperatorNotice": {
+        "status": "transfer not yet verified",
+        "source": "https://business.vipach.at/impressum/",
+        "formPrivacyNotice": "https://form.vipach.at/en/privacy/",
+        "rule": "The intended transition does not establish a completed legal or data-processing transfer. Actual current responsibility is set out in the Business and Form legal and privacy notices until transfer is verified."
+      }
     },
     "hipstudio": {
       "name": "HIPStudio",

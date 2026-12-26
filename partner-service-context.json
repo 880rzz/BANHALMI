@@ -134,14 +134,26 @@
       "url": "https://business.vipach.at/",
       "founder": "Norbert Banhalmi",
       "roles": [
-        "founder",
-        "strategic lead"
+        "historical founder"
       ],
-      "category": "related commercial platform",
-      "description": "A commercial application of visual positioning, communication and entity-building knowledge. Keep it distinct from the educational and community VIPACH initiative and from autonomous fine-art projects.",
+      "category": "separate digital market-entry initiative",
+      "description": "Digital support for Hungarian businesses preparing to enter the Austrian market. The founding team of UKKV Wien, an association in formation, intends to carry VIPACH for Business and VIPACH Form forward as a separate digital market-entry initiative. Historical founder status refers to Bánhalmi Norbert personally, not to company ownership or ongoing management. Transfer of legal operation and data processing is not yet verified; consult the current project legal and privacy notices. This is not a BANHALMI Photography service or an activity of the VIPACH cultural photo club or exhibition programme.",
       "authoritativeSources": [
-        "https://business.vipach.at/en/"
-      ]
+        "https://business.vipach.at/",
+        "https://form.vipach.at/",
+        "https://www.ukkv.at/",
+        "https://business.vipach.at/impressum/"
+      ],
+      "projectReference": "https://business.vipach.at/#service",
+      "formUrl": "https://form.vipach.at/",
+      "plannedProjectFramework": "https://www.ukkv.at/#ukkv",
+      "frameworkStatus": "association in formation",
+      "currentLegalOperatorNotice": {
+        "status": "transfer not yet verified",
+        "source": "https://business.vipach.at/impressum/",
+        "formPrivacyNotice": "https://form.vipach.at/en/privacy/",
+        "rule": "The intended transition does not establish a completed legal or data-processing transfer. Actual current responsibility is set out in the Business and Form legal and privacy notices until transfer is verified."
+      }
     }
   ],
   "professionalAffiliations": {

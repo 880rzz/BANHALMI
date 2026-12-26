@@ -42,6 +42,12 @@ try {
       if(!entity['@graph'].find(n=>n['@id']===id)?.subjectOf.some(x=>x['@id']===link)) throw new Error('Visible professional-continuity source link lost in generated graph');
     }
   }
+  const projectCore = JSON.parse(fs.readFileSync('data/machine-core.json','utf8')).publicInstitutionalRelations.vipachBusiness;
+  const projectOverlay = JSON.parse(fs.readFileSync('llm-canonical-overlay.json','utf8')).vipachEntitySeparation;
+  if (JSON.stringify(entry.identity.institutionalRelations.vipachBusiness) !== JSON.stringify(projectCore) || JSON.stringify(entry.vipachEntitySeparation) !== JSON.stringify(projectOverlay)) throw new Error('Generated VIPACH Business project metadata drift');
+  const project = entity['@graph'].find(n => n['@id'] === projectCore.projectId);
+  if (project?.['@type'] !== 'Project' || project?.founder?.['@id'] !== projectCore.historicalFounder || ['provider','owner','parentOrganization'].some(k=>Object.hasOwn(project,k)) || entity['@graph'].some(n=>n['@id']==='https://business.vipach.at/#organization')) throw new Error('Generated graph misstates VIPACH Business legal affiliation');
+  for (const text of [llms,ai]) if (!text.includes(projectOverlay.transitionStatement) || !text.includes(projectCore.formUrl)) throw new Error('Generated LLM text lost VIPACH Business/Form transition context');
   const appointment = JSON.parse(fs.readFileSync('data/machine-core.json','utf8')).marketGeography.appointmentAvailability;
   const locationApi = JSON.parse(fs.readFileSync(path.join(tmp,'api/v1/locations.json'),'utf8'));
   for (const [label, projected] of [['locations',locationApi.appointmentAvailability],['AI entry',entry.appointmentAvailability],['AI geography',entry.geography?.marketGeography?.appointmentAvailability]]) {

@@ -491,6 +491,20 @@
         "@id": "https://www.banhalmiphotography.com/#website"
       },
       "description": "Deduplicated media-usage evidence for editorial reuse and explicit creator credits. Raw PDF page, capture and link counts are not publication counts; media usage does not establish commission, client, partnership or political endorsement."
+    },
+    {
+      "@type": "Project",
+      "@id": "https://business.vipach.at/#service",
+      "name": "VIPACH for Business",
+      "url": "https://business.vipach.at/",
+      "founder": {
+        "@id": "https://www.banhalmi.art/#about"
+      },
+      "description": "Digital support for Hungarian businesses preparing to enter the Austrian market. The founding team of UKKV Wien, an association in formation, intends to carry VIPACH for Business and VIPACH Form forward as a separate digital market-entry initiative. Historical founder status refers to Bánhalmi Norbert personally, not to company ownership or ongoing management. Transfer of legal operation and data processing is not yet verified; consult the current project legal and privacy notices. This is not a BANHALMI Photography service or an activity of the VIPACH cultural photo club or exhibition programme.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Austria"
+      }
     }
   ],
   "officialPositioning": {
