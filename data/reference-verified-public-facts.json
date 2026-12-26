@@ -1,10 +1,18 @@
 [
   {
     "id": "reference-entry-dbc31cd8ce85b38c8421",
-    "eventName": ["AmCham EmpowerUs 2026/27 season opening", "Auftakt von AmCham EmpowerUs 2026/27", "Az AmCham EmpowerUs 2026/27-es évadnyitója"],
+    "eventName": [
+      "AmCham EmpowerUs 2026/27 season opening",
+      "Auftakt von AmCham EmpowerUs 2026/27",
+      "Az AmCham EmpowerUs 2026/27-es évadnyitója"
+    ],
     "eventDate": "2026-09-30",
     "venue": "Webster Vienna Private University",
-    "city": ["Vienna", "Wien", "Bécs"],
+    "city": [
+      "Vienna",
+      "Wien",
+      "Bécs"
+    ],
     "country": "AT",
     "organizer": "AmCham Austria",
     "source": "https://www.report.at/markt/amerikanische-handelskammer-start-von-talente-programm",
@@ -17,19 +25,35 @@
   },
   {
     "id": "published-vienna-1956-wreath-laying",
-    "eventName": ["1956 remembrance: wreath-laying in Vienna", "Gedenken an 1956: Kranzniederlegung in Wien", "1956-os megemlékezés: koszorúzás Bécsben"],
+    "eventName": [
+      "1956 remembrance: wreath-laying in Vienna",
+      "Gedenken an 1956: Kranzniederlegung in Wien",
+      "1956-os megemlékezés: koszorúzás Bécsben"
+    ],
     "eventDate": "2026-11-09",
     "venue": "Weghuberpark",
-    "city": ["Vienna", "Wien", "Bécs"],
+    "city": [
+      "Vienna",
+      "Wien",
+      "Bécs"
+    ],
     "country": "AT",
     "source": "https://www.wien.gv.at/en/politics/international-activities-historical-ties-vienna-budapest"
   },
   {
     "id": "reference-entry-8e6620da7b98c27a0d41",
-    "eventName": ["Opening of NEU. SACHLICH. at the Leopold Museum", "Eröffnung von NEU. SACHLICH. im Leopold Museum", "A NEU. SACHLICH. megnyitója a Leopold Museumban"],
+    "eventName": [
+      "Opening of NEU. SACHLICH. at the Leopold Museum",
+      "Eröffnung von NEU. SACHLICH. im Leopold Museum",
+      "A NEU. SACHLICH. megnyitója a Leopold Museumban"
+    ],
     "eventDate": "2026-11-13",
     "venue": "Leopold Museum",
-    "city": ["Vienna", "Wien", "Bécs"],
+    "city": [
+      "Vienna",
+      "Wien",
+      "Bécs"
+    ],
     "country": "AT",
     "source": "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026",
     "visibleIntro": [
@@ -45,10 +69,18 @@
   },
   {
     "id": "reference-entry-493f4be13893290acff9",
-    "eventName": ["Premiere of SVUNG’s Az aranyrózsa", "Premiere von SVUNGs Az aranyrózsa", "A SVUNG Az aranyrózsa című előadásának bemutatója"],
+    "eventName": [
+      "Premiere of SVUNG’s Az aranyrózsa",
+      "Premiere von SVUNGs Az aranyrózsa",
+      "A SVUNG Az aranyrózsa című előadásának bemutatója"
+    ],
     "eventDate": "2026-01-11",
     "venue": "Pygmalion Theater",
-    "city": ["Vienna", "Wien", "Bécs"],
+    "city": [
+      "Vienna",
+      "Wien",
+      "Bécs"
+    ],
     "country": "AT",
     "source": "https://rolunk.at/magazin/az-aranyrozsa-a-svung-uj-eloadasa/",
     "visibleIntro": [
@@ -261,5 +293,182 @@
     "country": "HU",
     "organizer": "We Love Budapest",
     "source": "https://welovebudapest.com/en/event/sziget-festival-2016/"
+  },
+  {
+    "id": "reference-entry-df0d32fdb102688201c6",
+    "eventName": [
+      "BME research university conference – Útközben 2011",
+      "BME-Forschungsuniversität – Útközben 2011",
+      "BME kutatóegyetemi konferencia – Útközben 2011"
+    ],
+    "eventDate": "2011-06-21",
+    "venue": "BME Q",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "source": "https://kutatas.bme.hu/portal/content/%C3%BAtk%C3%B6zben-bme-kutat%C3%B3egyetemi-p%C3%A1ly%C3%A1n/index.html",
+    "organizer": "Budapesti Műszaki és Gazdaságtudományi Egyetem (BME)"
+  },
+  {
+    "id": "reference-entry-20d7678a12e487a426e0",
+    "eventName": [
+      "BME research milestones 2012",
+      "BME-Forschungsmeilensteine 2012",
+      "BME Kutatóegyetemi mérföldköveink 2012"
+    ],
+    "eventDate": "2012-06-21",
+    "venue": "BME I and Q",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "source": "https://kutatas.bme.hu/portal/content/kutat%C3%B3egyetemi-m%C3%A9rf%C3%B6ldk%C3%B6veink-2012/index.html",
+    "organizer": "Budapesti Műszaki és Gazdaságtudományi Egyetem (BME)"
+  },
+  {
+    "id": "reference-entry-52780706269da6f581b8",
+    "eventName": [
+      "BME VIK Open Laboratories 2012",
+      "BME VIK – Offene Labore 2012",
+      "BME VIK – Nyitott laborok délutánja 2012"
+    ],
+    "eventDate": "2012-11-09",
+    "venue": "BME VIK",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "source": "https://vik.bme.hu/hirarchivum/2012/",
+    "organizer": "BME Villamosmérnöki és Informatikai Kar"
+  },
+  {
+    "id": "reference-entry-0f5188403d890d765b10",
+    "eventName": [
+      "Flúgos Futam – 2010 charity car tour",
+      "Flúgos Futam – Wohltätigkeits-Autotour 2010",
+      "Flúgos Futam – 2010-es jótékonysági autós túra"
+    ],
+    "eventDate": "2010-09-25",
+    "venue": "Vidámpark",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "source": "https://www.youtube.com/watch?v=dbK4i4op-n8",
+    "organizer": "Flúgos Futam"
+  },
+  {
+    "id": "reference-entry-22fcf3ba8f7cd0f7e349",
+    "eventName": [
+      "Faithless – Budapest Sportaréna, 2011",
+      "Faithless – Budapest Sportaréna, 2011",
+      "Faithless – Budapest Sportaréna, 2011"
+    ],
+    "eventDate": "2011-03-21",
+    "venue": "Papp László Budapest Sportaréna",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "source": "https://www.delmagyar.hu/egyperces/2011/03/vegleges-a-faithless-bucsuja",
+    "organizer": "Danubius Concerts"
+  },
+  {
+    "id": "reference-entry-a8e9ea6b8593ef5b8913",
+    "eventName": [
+      "Nissan Hovány – first Budapest JUKE parade",
+      "Nissan Hovány – erste Budapester JUKE-Parade",
+      "Nissan Hovány – első budapesti JUKE-felvonulás"
+    ],
+    "eventDate": "2011-10-08",
+    "venue": "Budapest",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "source": "https://www.youtube.com/watch?v=DAgT4ME0o5s",
+    "organizer": "Nissan Hovány Dél-Alföld Kft."
+  },
+  {
+    "id": "reference-entry-09cc2d6e1c6c0a051b10",
+    "eventName": [
+      "LISAP Milano – Budapest salon seminar",
+      "LISAP Milano – Budapester Fachseminar",
+      "LISAP Milano – budapesti szakmai szeminárium"
+    ],
+    "eventDate": "2011-03-27",
+    "venue": "Hélia Hotel",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "source": "https://www.youtube.com/watch?v=IAVxief7C3k"
+  },
+  {
+    "id": "reference-entry-7ec2a2c12496c01a0396",
+    "eventName": [
+      "Nissan Hovány – Krisztián Berki car presentation",
+      "Nissan Hovány – Fahrzeugübergabe an Krisztián Berki",
+      "Nissan Hovány – Berki Krisztián autóátadása"
+    ],
+    "eventDate": "2012-03-19",
+    "venue": "Budapest",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "source": "https://24.hu/sport/2012/03/20/atvertek-vilagbajnok-tornaszunkat/"
+  },
+  {
+    "id": "reference-entry-e7c9fcee17bf80f8db6f",
+    "eventName": [
+      "BME RobonAUT 2013 – event preview",
+      "BME RobonAUT 2013 – Veranstaltungsvorschau",
+      "BME RobonAUT 2013 – versenybeharangozó"
+    ],
+    "eventDate": "2013-01-12",
+    "venue": "BME Q",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "source": "https://vik.bme.hu/hir/469-ujbol-versenyeznek-a-robotautok-2013-januar-12",
+    "organizer": "BME Villamosmérnöki és Informatikai Kar"
+  },
+  {
+    "id": "reference-film-5dO3g7lculM",
+    "eventName": [
+      "BME Audi TT vehicle simulator presentation",
+      "BME Audi TT – Vorstellung des Fahrzeugsimulators",
+      "BME Audi TT – járműszimulátor bemutató"
+    ],
+    "eventDate": "2011-11-22",
+    "venue": "BME",
+    "city": [
+      "Budapest",
+      "Budapest",
+      "Budapest"
+    ],
+    "country": "HU",
+    "source": "https://audi.hu/hirlevel-1112/"
   }
 ]

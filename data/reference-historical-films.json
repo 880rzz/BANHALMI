@@ -65,7 +65,49 @@
           "source": "https://i.ytimg.com/vi/5dO3g7lculM/hqdefault.jpg",
           "width": 480,
           "height": 360
-        }
+        },
+        "eventDate": "2011-11-22",
+        "eventDateSource": "https://audi.hu/hirlevel-1112/",
+        "eventDateLabels": [
+          "Press conference",
+          "Pressekonferenz",
+          "Sajtótájékoztató"
+        ],
+        "historicalContext": {
+          "venue": "BME",
+          "city": [
+            "Budapest",
+            "Budapest",
+            "Budapest"
+          ],
+          "labels": [
+            "Audi Hungaria · official project report",
+            "Audi Hungaria · offizieller Projektbericht",
+            "Audi Hungaria · hivatalos projektbeszámoló"
+          ],
+          "story": [
+            "The BME Faculty of Transportation and Vehicle Engineering and Inventure developed an Audi TT-based vehicle simulator, presented on 22 November 2011. The archived promotional film is supplemented by the original press-conference film published the following day. Audi’s institutional report documents the presentation; it does not establish an individual photographer credit.",
+            "Die BME-Fakultät für Verkehrs- und Fahrzeugtechnik und Inventure entwickelten einen Audi-TT-basierten Fahrzeugsimulator, der am 22. November 2011 vorgestellt wurde. Zum Archiv-Promotionfilm gehört der am Folgetag veröffentlichte Pressekonferenzfilm. Audi dokumentiert die Vorstellung, ohne individuellen Fotocredit.",
+            "A BME Közlekedésmérnöki és Járműmérnöki Kara és az Inventure Audi TT alapú járműszimulátorát 2011. november 22-én mutatták be. Az archív promóciós filmet a másnap közzétett eredeti sajtótájékoztató-film egészíti ki. Az Audi intézményi beszámolója a bemutatót dokumentálja, nem egyéni fotós kreditet."
+          ],
+          "people": [],
+          "projectTitles": [
+            "BME Audi TT vehicle simulator presentation",
+            "BME Audi TT – Vorstellung des Fahrzeugsimulators",
+            "BME Audi TT – járműszimulátor bemutató"
+          ]
+        },
+        "archivalSources": [
+          {
+            "url": "https://www.youtube.com/watch?v=0Hl625G7EqA",
+            "date": "2011-11-23",
+            "labels": [
+              "Original press-conference film",
+              "Originalfilm der Pressekonferenz",
+              "Eredeti sajtótájékoztató-film"
+            ]
+          }
+        ]
       },
       {
         "id": "KsIfME9_Euw",
@@ -1041,9 +1083,9 @@
             "Médiainfó · a megnyitó bejelentése (2010. szeptember 2.)"
           ],
           "story": [
-            "The historical HIPStudio video documents the opening of the radio station’s publicly visible studio in Budapest’s Aréna Plaza. In a contemporary report, {Alexander Skvortsov}, managing director of Roxy Radio at the time, explained the new concept: listeners would be able to visit the station while it broadcast. The press announcement is event context, not a separate photo credit.",
-            "Das historische HIPStudio-Video dokumentiert die Eröffnung des öffentlich einsehbaren Radiostudios in der Budapester Aréna Plaza. Im damaligen Pressebericht erläuterte {Alexander Skvortsov}, seinerzeit Geschäftsführer von Roxy Radio, das neue Konzept: Hörer konnten während der Live-Sendung das Studio besuchen. Der Pressebericht ist Veranstaltungskontext, kein eigenständiger Fotocredit.",
-            "A HIPStudio korabeli filmje a Roxy Rádió budapesti, Aréna Plaza-i látványstúdiójának indulását dokumentálja. A megnyitóról szóló sajtóbeszámolóban {Alexander Skvortsov}, a Roxy Rádió akkori ügyvezető igazgatója ismertette az új koncepciót: a hallgatók élő adás közben is ellátogathattak a stúdióhoz. A sajtócikk az esemény háttere, nem külön fotómegjelenés."
+            "The historical HIPStudio video documents the opening of the radio station’s publicly visible studio in Budapest’s Aréna Plaza. In a contemporary report, {Alexander Skvortsov}, managing director of Roxy Radio at the time, explained the new concept: listeners would be able to visit the station while it broadcast. The press announcement is event context, not a separate photo credit. A second original film, published on 29 December 2010, explicitly credits Norbert Bánhalmi and HIPStudio for the studio photo/video coverage from 1 September; Norbert compiled the film.",
+            "Das historische HIPStudio-Video dokumentiert die Eröffnung des öffentlich einsehbaren Radiostudios in der Budapester Aréna Plaza. Im damaligen Pressebericht erläuterte {Alexander Skvortsov}, seinerzeit Geschäftsführer von Roxy Radio, das neue Konzept: Hörer konnten während der Live-Sendung das Studio besuchen. Der Pressebericht ist Veranstaltungskontext, kein eigenständiger Fotocredit. Ein zweiter Originalfilm vom 29. Dezember 2010 nennt Norbert Bánhalmi und HIPStudio für Fotos und Videos des Studioalltags ab 1. September; Norbert stellte den Film zusammen.",
+            "A HIPStudio korabeli filmje a Roxy Rádió budapesti, Aréna Plaza-i látványstúdiójának indulását dokumentálja. A megnyitóról szóló sajtóbeszámolóban {Alexander Skvortsov}, a Roxy Rádió akkori ügyvezető igazgatója ismertette az új koncepciót: a hallgatók élő adás közben is ellátogathattak a stúdióhoz. A sajtócikk az esemény háttere, nem külön fotómegjelenés. A 2010. december 29-i második eredeti film leírása Bánhalmi Norbertet és a HIPStudiót nevezi meg a szeptember 1-jétől készült stúdióélet-fotók és videók készítőiként; a filmet Norbert állította össze."
           ],
           "people": [
             {
@@ -1051,7 +1093,18 @@
               "url": "https://24.hu/fn/uzleti-tippek/2009/11/13/terjeszkedne_roxy_radio/"
             }
           ]
-        }
+        },
+        "archivalSources": [
+          {
+            "url": "https://www.youtube.com/watch?v=LXbMR2AM0m8",
+            "date": "2010-12-29",
+            "labels": [
+              "Original film · studio life, Norbert Bánhalmi / HIPStudio credits",
+              "Originalfilm · Studioalltag, Credits Norbert Bánhalmi / HIPStudio",
+              "Eredeti film · stúdióélet, Bánhalmi Norbert és HIPStudio kredit"
+            ]
+          }
+        ]
       },
       {
         "id": "ssIa8LFioqU",

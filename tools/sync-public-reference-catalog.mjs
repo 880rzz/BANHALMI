@@ -287,6 +287,7 @@ for(const m of mediaRows){
  mediaByIdentity.set(key,m);
 }
 const mediaEntry=x=>mediaByIdentity.get(identity(x.url));
+const archiveMediaByAnchor=new Map(mediaRows.filter(m=>m.archiveUploadDate).map(m=>[referenceRecordAnchor(identity(m.url)),m]));
 const portraitDerivatives=mediaRows.filter(m=>m.image.derivedFrom);
 for(const m of portraitDerivatives){
  const im=m.image;
@@ -636,6 +637,7 @@ const json={
   name:mediaEntry(x)?.title[0]||reviewByUrl.get(x.url)?.titles[0]||x.title,url:x.url,genre:mediaEntry(x)?mediumLabels[mediaEntry(x).kind][0]:types[reviewByUrl.get(x.url)?.photo.scope==='embedded'?'press':x.kind][0],
   ...(mediaEntry(x)?{about:{'@type':'CreativeWork',name:projects.get(mediaEntry(x).project).name[0]},...(exactMediaImage(mediaEntry(x))?{image:{'@type':'ImageObject',contentUrl:base+mediaEntry(x).image.path,isBasedOn:mediaEntry(x).image.source,...(mediaEntry(x).image.credit?{creditText:mediaEntry(x).image.credit}:{}),...(mediaEntry(x).image.license?{license:mediaEntry(x).image.license}:{}),...(derivativeFor(x.url)?{isBasedOn:[mediaEntry(x).image.derivedFrom,mediaEntry(x).image.source],dateCreated:mediaEntry(x).image.captureDate,copyrightHolder:{'@type':'Person',name:'Bánhalmi Norbert'}}:{})}}:{}),...(mediaEntry(x).related?{citation:mediaEntry(x).related}:{}),...(mediaEntry(x).relatedEvent?{subjectOf:{'@type':'Event',name:mediaEntry(x).relatedEvent.name,startDate:mediaEntry(x).relatedEvent.date,url:mediaEntry(x).url,organizer:{'@type':'Organization',name:'BANHALMI'},location:{'@type':'Place',name:'Studio BANHALMI, Budapest'}}}:{})}:{}),
   ...(x.publisher?{publisher:{'@type':'Organization',name:mediaEntry(x)?.project==='artineris'?'BANHALMI ART':x.publisher}}:{}),
+  ...(mediaEntry(x)?.archiveUploadDate?{uploadDate:mediaEntry(x).archiveUploadDate}:{}),
   ...(x.date?{[mediaEntry(x)?.dateKind==='upload'?'uploadDate':x.dateKind==='event'||mediaEntry(x)?.dateKind==='edition'?'temporalCoverage':'datePublished']:x.date}:{}),
   ...(x.credit?{creditText:x.credit}:{}),
   ...(selectedByUrl.get(x.url)?.verifiedPersonRole?{[selectedByUrl.get(x.url).verifiedPersonRole.property]:{'@type':'Person','@id':selectedByUrl.get(x.url).verifiedPersonRole.id,name:selectedByUrl.get(x.url).verifiedPersonRole.name}}:{}),
@@ -946,6 +948,9 @@ function mediaModel(r,i,m){
  const dateline=!eventVenue&&r.dateKind==='event'&&m.dateKind==='upload'&&m.date!==r.date?escape(l.eventDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time> · '+escape(['Uploaded','Hochgeladen','Feltöltve'][i])+': <time datetime="'+m.date+'">'+escape(localeDate(m.date,languages[i]))+'</time>':eventVenue?escape(l.eventDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time> · '+escape(eventVenue)+
   (m.dateKind==='publication'&&m.date!==r.date?' · '+escape(l.publicDate)+': <time datetime="'+m.date+'">'+escape(localeDate(m.date,languages[i]))+'</time>':''):
   r.date?(m.kind==='membership'?['Member since','Mitglied seit','Tag ettől az évtől'][i]:m.dateKind==='edition'?['Edition','Ausgabe','Kiadás'][i]:m.dateKind==='upload'?['Uploaded','Hochgeladen','Feltöltve'][i]:m.dateKind==='event'?l.eventDate:l.publicDate)+': <time datetime="'+r.date+'">'+escape(localeDate(r.date,languages[i]))+'</time>':'';
+ const archiveDate=m.archiveUploadDate?' · '+escape(['Uploaded','Hochgeladen','Feltöltve'][i])+': <time datetime="'+m.archiveUploadDate+'">'+escape(localeDate(m.archiveUploadDate,languages[i]))+'</time>':'';
+ let mediaStory=escape(m.description[i]);
+ for(const person of m.people||[])mediaStory=mediaStory.replace(escape(person.names[i]),referencePersonAnchor(person.names[i],person.url));
  const localizedUrl=m.project==='artineris'?['https://www.banhalmi.art/writing.html#budapest-artineris','https://www.banhalmi.art/de-at/writing.html#budapest-artineris',m.url][i]:m.url;
  const sourceLabel=m.profileIdentifier?['Documented programme and profile record','Dokumentiertes Programm und Profilnachweis','Dokumentált program- és profiladatok'][i]:['Publisher or event source','Verlag oder Veranstalter','A kiadó vagy szervező forrása'][i];
  const extras=[...(m.related||[]).map((u,n)=>externalMedia(u,m.relatedLabels?.[n]?.[i]||sourceLabel)),...(m.url.endsWith('/Horizont.03.Web_.pdf')?[]:artLinks(projects.get(m.project),i)).map(a=>externalMedia(a.url,a.title))].join(' ');
@@ -957,9 +962,9 @@ function mediaModel(r,i,m){
  const image=exactMediaImage(m)?'<figure'+(ownerArchiveExcerpt?' data-source-text-excerpt':'')+'><img src="'+escape(im.path)+'" width="'+im.width+'" height="'+im.height+'" loading="lazy" decoding="async" alt="'+escape(im.alt[i])+'"><figcaption>'+sourceCaption+'</figcaption></figure>':' ';
  return {variant:image.trim()?'illustrated':'unillustrated',attributes:(officialProfile?'data-member-profile-screenshot ':'')+'data-media-project="'+escape(m.project)+'"',
   media:image,title:escape(m.title[i]),label:referenceSourceLabel[i],publication:referencePublicationLine(m.publisher,localizedUrl,i),
-  meta:'<p class="event-reference-meta">'+escape(mediumLabels[m.kind][i])+(dateline?' · '+dateline:'')+'</p>'+
+  meta:'<p class="event-reference-meta">'+escape(mediumLabels[m.kind][i])+(dateline?' · '+dateline:'')+archiveDate+'</p>'+
    (m.credit?'<p class="event-reference-credit">'+escape(copy[i].photo)+': '+escape(m.credit)+'</p>':''),
-  summary:'<p class="event-reference-story">'+escape(m.description[i])+'</p>',
+  summary:'<p class="event-reference-story">'+mediaStory+'</p>',
   details:event?storyDetails(i,event):'',primary:[externalMedia(timelineGroups.get(r.url)?.archiveMirrors?.[r.url]||localizedUrl,timelineGroups.get(r.url)?.archiveLabels?.[0]?.[i]||l.link),extras]};
 }
 // These are explicitly matched events or the same recorded publication, not
@@ -1704,7 +1709,19 @@ for(const [i,path] of paths.entries()){
        for(const url of extra)if(!card.visibleSourceURLs.includes(url))throw Error('UNIside source not visible: '+url);
        node.citation=[...new Set([...(node.citation||[]),...extra])];
      }
+     const archiveFilm=rawFilmById.get(card.id.replace('reference-film-',''))?.video;
+     for(const source of archiveFilm?.archivalSources||[]){
+       if(!card.visibleSourceURLs.includes(source.url))throw Error('Missing archival film: '+source.url);
+       node.citation=[...new Set([...[node.citation||[]].flat(),source.url])];
+     }
      attachPublicFacts(node,card,i,canonical);
+     const archiveMedia=archiveMediaByAnchor.get(card.id);
+     if(archiveMedia){
+       const video={'@type':'VideoObject',name:archiveMedia.title[i],description:archiveMedia.description[i],url:archiveMedia.url,
+         uploadDate:archiveMedia.archiveUploadDate,thumbnailUrl:base+archiveMedia.image.path,publisher:{'@type':'Organization',name:archiveMedia.publisher}};
+       node.subjectOf=[...[node.subjectOf||[]].flat(),video];
+       node.image={...node.image,isBasedOn:archiveMedia.image.source};
+     }
      if(card.schema)entryNodes.push(card.schema);
      const url=canonical+'#'+card.id;
      return {'@type':'ListItem',position:k+1,name:card.name,url,item:{'@id':url}};
