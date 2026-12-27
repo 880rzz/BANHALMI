@@ -19,6 +19,15 @@ function imageMetadata(node){
  const holder=node.copyrightHolder;
  const owner=holder&&typeof holder==='object'&&holder.name;
  if(owner&&!node.copyrightNotice)node.copyrightNotice='© '+owner;
+ // The exact Péter Magyar Commons file is verified as Norbert Bánhalmi's own
+ // photograph by the Commons file records. Its separately rendered crop
+ // and source record may inherit creator/credit from that exact provenance.
+ const peter='https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg';
+ if((node.url===peter||oneOrMany(node.isBasedOn).includes(peter))&&holder?.['@id']==='https://www.banhalmi.art/#about'&&node.license==='https://creativecommons.org/licenses/by-sa/4.0/'){
+  if(!node.creator)node.creator={...holder};
+  if(!node.creditText)node.creditText=node.creator.name;
+ }
+
  const commons=commonsPage(node.url)||commonsPage(node.isBasedOn)||commonsPage(node.isBasedOn?.url);
  if(commons&&!node.acquireLicensePage&&/^https:\/\/creativecommons\.org\/licenses\/(?:by|by-sa)\/4\.0\/$/.test(node.license))node.acquireLicensePage=commons;
  return node;
