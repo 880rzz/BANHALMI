@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {referenceSearchProjection} from './reference-search-projection.mjs';
 import {locale,meta,escape} from './event-reference-cards.mjs';
 const check=process.argv.includes('--check');
 const save=(path,text)=>{
@@ -72,7 +73,8 @@ for(let i=0;i<sitePages.length;i++){
      'Válogatás a bécsi és budapesti rendezvényfotózásainkból.'
    ][i],
    thumbnailUrl:base+'/assets/img/video/banhalmi-event-showreel-poster.webp',
-   uploadDate:'2026-12-21',duration:'PT1M27S',
+   // Exact source upload: public asset-add commit 7a7ff4ca10ce84c9b81477b1b6ba2cda781fc760.
+   uploadDate:'2026-12-21T23:25:48+01:00',duration:'PT1M27S',
    url:base+sitePages[i]+'#event-film',
    contentUrl:base+'/assets/video/banhalmi-event-showreel.mp4',
    publisher:{'@id':base+'/#organization'}
@@ -80,7 +82,7 @@ for(let i=0;i<sitePages.length;i++){
  const script=(properties,attribute)=>'<script type="application/ld+json" '+attribute+'="true">'+JSON.stringify({'@context':'https://schema.org',...properties},null,2).replace(/</g,'\\u003c')+'</script>';
  if(!html.includes('<!-- EVENT-PUBLICATION-SCHEMA:START -->'))throw Error('Missing film metadata area');
  html=between(html,'EVENT-PUBLICATION-SCHEMA',script(film,'data-banhalmi-event-film'));
- reference=between(reference,'PARTNER-REFERENCE-SCHEMA',script({...localized,'@context':'https://schema.org'},'data-banhalmi-event-publications'));
+ reference=between(reference,'PARTNER-REFERENCE-SCHEMA',script(referenceSearchProjection({...localized,'@context':'https://schema.org'}),'data-banhalmi-event-publications'));
  save(referencePath,reference);
  save(path,html);
 }

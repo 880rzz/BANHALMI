@@ -1,3 +1,4 @@
+import {sourceEvidenceNode,sourceEvidenceGraph} from './helpers/reference-archive-facts.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -150,8 +151,8 @@ for(const [locale,file] of Object.entries(files))test('Snowattack 2011 has one p
  assert.equal(links(card).filter(url=>url===project.url).length,1);
  const visible=card.slice(0,card.indexOf('<details '));
  for(const name of ['Afrojack','Krafty','Pendulum','MEEX','Red Bull','Puy Saint Vincent'])assert.ok(visible.includes(name),name);
- const node=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
-  .flatMap(x=>JSON.parse(x[1])['@graph']||[]).find(x=>x['@id']?.endsWith('#'+id));
+ const node=sourceEvidenceNode([...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .flatMap(x=>JSON.parse(x[1])['@graph']||[]).find(x=>x['@id']?.endsWith('#'+id)));
  assert.equal(node.about.startDate,'2011-01-29');
  assert.equal(node.about.endDate,'2011-02-05');
  assert.equal(node.about.organizer.name,'MEEX');
@@ -171,7 +172,7 @@ for (const [locale,file] of Object.entries(files)) test('Seven historical music 
   assert.equal((card.match(/<img\b/g)||[]).length,1);
   assert.equal(links(card).filter(url=>url==='https://www.youtube.com/watch?v='+v.id).length,1,id+' original');
   assert.equal(links(card).filter(url=>url===v.eventDateSource).length,1,id+' independent context, one link');
-  const schema=graph.find(x=>x['@id']?.endsWith('#'+id));
+  const schema=sourceEvidenceNode(graph.find(x=>x['@id']?.endsWith('#'+id)));
   assert.equal(schema.about.startDate,v.eventDate);
   assert.equal(schema.about.location.name,v.historicalContext.venue||v.historicalContext.city[0]);
   assert.equal(schema.image.license,undefined);
@@ -189,7 +190,7 @@ for (const [locale,file] of Object.entries(files)) test('Starbucks and Olympus 2
  assert.equal((card.match(/<img\b/g)||[]).length,1);
  for(const source of ['https://www.lakaskultura.hu/egyeb/starbucks-muveszet-elvitelre/','https://www.linkedin.com/posts/vikospeier_m%C5%B1v%C3%A9szetelvitelre-activity-6874060944188698624-M28L','https://www.milcclub.com/post/a-nagy-mentoakcio','https://www.milcclub.com/muveszet-elvitelre','https://infoneked.hu/eleteket-menthet-az-uj-muveszeti-projekt/','https://voilamode.blog.hu/2021/10/01/most_egy_foto_megvasarlasaval_te_is_beleadhatsz_egy_uj_mentoautoba','https://www.keruletiujsag.hu/budapest-te-draga/hirek/eleteket-menthet-az-uj-muveszeti-projekt','https://82nullanulla.hu/cikkek/2021/11/23/eletmentes-a-muveszet-erejevel-te-is-hozzajarulhatsz-egy-uj-gyermekmento-autohoz.html'])assert.equal(links(card).filter(url=>url===source).length,1);
  const graph=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);
- const node=graph.find(x=>x['@id']?.endsWith('#'+id));
+ const node=sourceEvidenceNode(graph.find(x=>x['@id']?.endsWith('#'+id)));
  assert.equal(node.about.startDate,'2021-09-20');assert.equal(node.about.endDate,'2021-12-21');assert.deepEqual(node.about.organizer.map(x=>x.name),['Olympus','Starbucks Magyarország','HPIX Kft.']);
  assert.equal(node.about.location.address.addressLocality,'Budapest');assert.equal(node.mentions.length,6);assert.equal(node.image.license,undefined);
 });
@@ -237,7 +238,7 @@ for(const [locale,file] of Object.entries(files))test('Historical channel films 
  const films=read('data/reference-media.json').filter(x=>x.archiveUploadDate);
  assert.equal(films.length,9);
  for(const film of films){
-  const node=graph.find(x=>x.subjectOf?.some?.(s=>s.url===film.url));
+  const node=sourceEvidenceNode(graph.find(x=>x.subjectOf?.some?.(s=>s.url===film.url)));
   assert.ok(node,film.url);
   const card=around(html,node['@id'].split('#')[1]);
   assert.equal(links(card).filter(url=>url===film.url).length,1);

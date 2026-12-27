@@ -1,3 +1,4 @@
+import {sourceEvidenceNode} from './helpers/reference-archive-facts.mjs';
 import fs from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -49,8 +50,9 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
   for(const entry of node.hasPart)anchor(getId(entry['@id']));
  }
  const touch=find('project-touch').hasPart;
- assert.deepEqual(touch.map(r=>r.about.startDate).sort(),['2024-02-14','2024-05-15']);
- assert.ok(touch.every(r=>r.uploadDate==='2026-10-28'));
+ assert.deepEqual(touch.map(r=>r.about.temporalCoverage).sort(),['2024-02-14','2024-05-15']);
+ assert.ok(touch.every(r=>r.datePublished==='2026-10-28'&&r['@type']==='CreativeWork'));
+ assert.ok(sourceEvidenceNode(find('project-touch')).hasPart.every(r=>r.uploadDate==='2026-10-28'&&r['@type']==='VideoObject'));
  const ebredes=find('project-ebredes').hasPart;
  assert.equal(ebredes.filter(x=>x.isBasedOn.startsWith('https://she.life.hu/')).length,4);
  assert.equal(ebredes.find(x=>x.isBasedOn.includes('veol.hu')).datePublished,'2018-03-08');
@@ -105,7 +107,7 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
  assert.equal(new Set(wiki.itemListElement.map(x=>x.item.name)).size,7);
  const visit=find('story-peter-magyar-official-vienna-visit-2026');
  anchor(getId(visit['@id']));
- assert.equal(visit.startDate,'2026-05-21');
+ assert.equal(visit.temporalCoverage,'2026-05-21');assert.equal(sourceEvidenceNode(visit).startDate,'2026-05-21');
  assert.deepEqual(visit.subjectOf.map(x=>x.datePublished),['2026-05-24','2026-06-16']);
  assert.equal(visit.subjectOf[1].image.dateCreated,'2026-05-21');
  assert.equal(visit.subjectOf[1].image.creator.name,'Bánhalmi Norbert');
@@ -156,5 +158,35 @@ for(const [path,locale] of files)test('Consolidated archival references preserve
   for(const {image} of nodes){
    assert.ok(!image.creator&&!image.license&&!image.copyrightHolder&&!image.acquireLicensePage);
   }
+ }
+});
+
+test('Only eligible native video metadata is projected; original archival roles and linked sources remain exact in the public evidence feed',()=>{
+ const evidence=JSON.parse(fs.readFileSync('reference-archive-facts.json','utf8'));
+ const walk=(x,fn)=>{if(Array.isArray(x))x.forEach(v=>walk(v,fn));else if(x&&typeof x==='object'){fn(x);Object.values(x).forEach(v=>walk(v,fn));}};
+ for(const [path,locale] of files){
+  const html=fs.readFileSync(path.slice(1)+'index.html','utf8');
+  assert.match(html,/<link rel="alternate" href="\/reference-archive-facts\.json"/);
+  const scripts=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+  const ids=new Map();let historic=0,social=0,videos=0;
+  scripts.forEach(x=>walk(x,n=>{
+   assert.ok(!['Event','SocialMediaPosting','DiscussionForumPosting','VideoObject'].includes(n['@type']),n.name||n.url);
+   if(n['@id']&&n['@type'])ids.set(n['@id'],n);
+   if(n.genre==='Historical event record')historic++;
+   if(n.genre==='External social media publication')social++;
+   if(n.genre==='External archival video')videos++;
+  }));
+  assert.equal(historic,46);assert.equal(social,12);assert.equal(videos,12);
+  const source=evidence.locales[locale];assert.equal(source.page,base+path);
+  for(const record of source.records){const rendered=ids.get(record['@id']);assert.ok(rendered,record['@id']);assert.equal(rendered.name,record.name);}
+  const canonicalEvents=source.records.flatMap(n=>{const out=[];walk(n,v=>{if(v['@type']==='Event')out.push(v)});return out;});
+  assert.equal(canonicalEvents.length,46);assert.equal(canonicalEvents.filter(x=>!x.location).length,19);
+  for(const locations of canonicalEvents.filter(x=>x.location))assert.ok(locations.location.name);
+ }
+ for(const path of ['/event-photography/','/de-at/eventfotografie/','/hu/rendezvenyfotozas/']){
+  const html=fs.readFileSync(path.slice(1)+'index.html','utf8');
+  const match=html.match(/<script[^>]+data-banhalmi-event-film="true"[^>]*>([\s\S]*?)<\/script>/);
+  const film=JSON.parse(match[1]);assert.equal(film['@type'],'VideoObject');assert.equal(film.uploadDate,'2026-12-21T23:25:48+01:00');
+  assert.match(film.contentUrl,/banhalmi-event-showreel\.mp4$/);assert.match(film.thumbnailUrl,/banhalmi-event-showreel-poster\.webp$/);
  }
 });
