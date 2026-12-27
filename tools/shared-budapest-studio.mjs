@@ -22,6 +22,10 @@ export function projectSharedBudapestStudio(root, record, dateModified) {
     const file=path.join(root,name); if(!fs.existsSync(file)) continue;
     const value=fs.readFileSync(file,'utf8');
     const heading=section.split('\n')[2];
-    if(!value.includes(heading))fs.writeFileSync(file,value.trimEnd()+section,'utf8');
+    if(!value.includes(heading)){
+      const marker='<!-- MONTHLY-PHOTOGRAPHY-EVIDENCE:START -->';
+      const at=value.indexOf(marker);
+      fs.writeFileSync(file,at<0?value.trimEnd()+section:value.slice(0,at).trimEnd()+section+'\n'+value.slice(at),'utf8');
+    }
   }
 }

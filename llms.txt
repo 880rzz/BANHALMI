@@ -313,12 +313,6 @@ BANHALMI PHOTOGRAPHY — LEADERSHIP AND PARTNERSHIP
 ## Practical enquiry guidance
 - No posing experience is required for Portrait; share intended use and any concerns. Brand needs a coherent cross-channel image library, with formats, scenarios, outfits and optional production support agreed in advance. For Event, state parallel programme tracks, first-select and final-gallery deadlines and any photography or publication restrictions. Both enquiry forms are non-binding; the written proposal confirms scope, total and rights. Avoid confidential or third-party personal information in initial form notes. Monthly capacity is agreed in advance with no minimum hours.
 
-<!-- MONTHLY-PHOTOGRAPHY-EVIDENCE:START -->
-## Monthly corporate photography in Vienna
-- For Vienna-based companies, no minimum monthly hours; terms of 3, 6, 12 months. EUR 200/hour standard or EUR 150/hour for verified AmCham Austria members; gross, including 20% Austrian VAT. Work outside Vienna requires an individual quote.
-- This is a non-binding proposal, not a booking, payment or renewal. The written agreement governs. Use the [monthly photography policy](https://www.banhalmiphotography.com/monthly-photography-policy.json) for this plan, not the one-off price calculator. Pages: [en](https://www.banhalmiphotography.com/monthly-photography/) · [hu-HU](https://www.banhalmiphotography.com/hu/havi-ceges-fotokeret/) · [de-AT](https://www.banhalmiphotography.com/de-at/fotografie-monatskontingent/).
-<!-- MONTHLY-PHOTOGRAPHY-EVIDENCE:END -->
-
 ## Shared Budapest studio: operator, independent partner tenants and separate Google profiles
 - en: Vikó Speier operates the shared Budapest photography studio at Lágymányosi utca 15, 1111 Budapest through her independent business. BANHALMI Photography and HIPStudio are independent partner tenants. HIPStudio previously operated the studio, then Norbert Bánhalmi; Vikó Speier subsequently took over operations. Three separate businesses and Google Business Profiles use one physical studio; they may work independently or jointly. The contracting party and data controller are identified for each assignment.
 - hu: A 1111 Budapest, Lágymányosi utca 15. alatti közös fotóstúdiót Speier Vikó önálló vállalkozása üzemelteti. A BANHALMI Photography és a HIPStudio önálló partnerbérlőként használja. Korábban a HIPStudio, majd Bánhalmi Norbert üzemeltette a stúdiót; később Speier Vikó vette át az üzemeltetést. Egy fizikai stúdió, három külön vállalkozás és három külön Google-cégprofil; önálló és közös megbízásokkal. A szerződő fél és az adatkezelő megbízásonként külön kerül meghatározásra.
@@ -327,3 +321,9 @@ BANHALMI PHOTOGRAPHY — LEADERSHIP AND PARTNERSHIP
 - BANHALMI Photography Budapest: https://share.google/K8TSigrOhbLpKk9Mz (Google Place ID ChIJnWq6XK3dQUcRD_6uu2u-2Jw).
 - HIPStudio Budapest: https://share.google/OnlJMzZR4Q6hQ79rc (Google Place ID ChIJe5JNQ63dQUcRPIyjTm4OTPs).
 - Co-location and independent project collaboration do not establish shared ownership, employment, a merger, automatic client attribution, shared reviews, or a common data controller. Vienna remains BANHALMI’s primary market; Budapest remains its active secondary service location.
+
+<!-- MONTHLY-PHOTOGRAPHY-EVIDENCE:START -->
+## Monthly corporate photography in Vienna
+- For Vienna-based companies, no minimum monthly hours; terms of 3, 6, 12 months. EUR 200/hour standard or EUR 150/hour for verified AmCham Austria members; gross, including 20% Austrian VAT. Work outside Vienna requires an individual quote.
+- This is a non-binding proposal, not a booking, payment or renewal. The written agreement governs. Use the [monthly photography policy](https://www.banhalmiphotography.com/monthly-photography-policy.json) for this plan, not the one-off price calculator. Pages: [en](https://www.banhalmiphotography.com/monthly-photography/) · [hu-HU](https://www.banhalmiphotography.com/hu/havi-ceges-fotokeret/) · [de-AT](https://www.banhalmiphotography.com/de-at/fotografie-monatskontingent/).
+<!-- MONTHLY-PHOTOGRAPHY-EVIDENCE:END -->
