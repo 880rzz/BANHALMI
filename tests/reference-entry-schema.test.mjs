@@ -6,8 +6,10 @@ import assert from 'node:assert/strict';
 import {referenceRecordAnchor} from '../tools/reference-entry-identity.mjs';
 import {referenceElement} from '../tools/reference-entry-schema.mjs';
 import {referenceLinkKey} from '../tools/reference-link-identity.mjs';
+import {buildPhotoAttribution} from '../tools/reference-image-attribution.mjs';
 
 const base='https://www.banhalmiphotography.com';
+const exactPhotoAuthors=buildPhotoAttribution(p=>JSON.parse(fs.readFileSync(p,'utf8')),base);
 const paths=['/references/','/de-at/referenzen/','/hu/referenciak/'];
 const locale=['en','de-AT','hu-HU'];
 const json=JSON.parse(fs.readFileSync('public-reference-catalog.json','utf8'));
@@ -83,7 +85,8 @@ function inspect(path,i){
     if(image){
      const {creator,copyrightHolder,...imageFacts}=image;
      assert.doesNotMatch(JSON.stringify(imageFacts),/"(?:author|publisher|datePublished|startDate|endDate|location)"/);
-     if(creator||copyrightHolder)assert.ok(reviewedCoverURLs.has(image.contentUrl)||wikiRights.has(image.contentUrl), 'No generic image ownership assertions on unmapped reference cards');
+     if(copyrightHolder)assert.ok(reviewedCoverURLs.has(image.contentUrl)||wikiRights.has(image.contentUrl), 'No generic image ownership assertions on unmapped reference cards');
+     if(creator&&!reviewedCoverURLs.has(image.contentUrl)&&!wikiRights.has(image.contentUrl)){const exact=exactPhotoAuthors.get(image.contentUrl);assert.ok(exact, 'No generic creator assertions on unmapped reference photos');assert.equal(creator.name,exact.creator.name);assert.equal(copyrightHolder,undefined);}
      if(wikiRights.has(image.contentUrl)){const r=wikiRights.get(image.contentUrl);assert.equal(id,'wikipedia-'+r.id);assert.equal(image.license,r.photoLicense);assert.equal(image.creator.name,r.credits);assert.equal(image.copyrightHolder.name,r.credits);assert.equal(image.isBasedOn.url,r.source);assert.equal(image.acquireLicensePage,r.source);}
     }
     assert.doesNotMatch(JSON.stringify(unqualified),/"(?:author|creator|publisher|datePublished|startDate|endDate|copyrightHolder|location)"/);

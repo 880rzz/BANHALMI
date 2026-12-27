@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {buildPhotoAttribution,addExactPhotoAttribution} from './reference-image-attribution.mjs';
 import {archiveFactsRoute,hasArchiveType,referenceSearchProjection} from './reference-search-projection.mjs';
 import {referenceRecordAnchor} from './reference-entry-identity.mjs';
 import {referenceElement} from './reference-entry-schema.mjs';
@@ -13,6 +14,7 @@ import {historicalFilmGroups,renderHistoricalFilm} from './reference-historical-
 const check=process.argv.includes('--check');
 const read=path=>JSON.parse(fs.readFileSync(path,'utf8'));
 const base='https://www.banhalmiphotography.com';
+const photoAttribution=buildPhotoAttribution(read,base);
 const paths=['/references/','/de-at/referenzen/','/hu/referenciak/'];
 const languages=['en','de-AT','hu-HU'];
 const referenceServicePaths=[["/portrait/","/lifestyle/","/event-photography/"],["/de-at/portrait/","/de-at/brand/","/de-at/eventfotografie/"],["/hu/portre/","/hu/brand/","/hu/rendezvenyfotozas/"]];
@@ -451,6 +453,8 @@ const exactMediaImage=m=>m && !['archival-portrait','archival-studio'].includes(
  (!m.url.startsWith('https://rolunk.at/kultura/egyeves-a-bmi-fotoklub-') ||
   (m.image.path==='/assets/img/references/media/rolunk-as-i-like-it-exhibition-montage.webp'&&m.image.publicationImage==='https://rolunk.at/wp-content/uploads/2025/11/Bild5.jpg')) &&
  !m.url.includes('/1956-ujra-elmeselve-egy-forradalom-a-tudomany-es-a-kultura-tukreben');
+// A documented, distinctly labelled archival portrait of the interviewee, not the article photograph.
+const displayedMediaImage=m=>exactMediaImage(m)||!!(m&&m.url==='https://zarido.hu/muvesz-az-uzlet-mogott-3-resz-a-nagykovet/'&&m.image.kind==='archival-portrait'&&m.image.credit==='Ádám Bernadett'&&m.image.license==='https://creativecommons.org/licenses/by-sa/4.0/');
 const timelineGroupRows=read('data/reference-timeline-groups.json');
 // Exact credited publisher leads. These two delivery hosts differ from their article origins.
 const exactSupplementalPressLeads=new Map([
@@ -637,7 +641,7 @@ const json={
    url:base+paths[0]+'#'+x.slug,...(commissionByUrl.get(x.url).award?{}:{citation:[x.url]})}:{
   '@type':x.kind==='video'?'CreativeWork':x.kind==='portfolio'?'CreativeWork':x.kind==='authority'?'WebPage':'CreativeWork',
   name:mediaEntry(x)?.title[0]||reviewByUrl.get(x.url)?.titles[0]||x.title,url:x.url,genre:mediaEntry(x)?mediumLabels[mediaEntry(x).kind][0]:types[reviewByUrl.get(x.url)?.photo.scope==='embedded'?'press':x.kind][0],
-  ...(mediaEntry(x)?{about:{'@type':'CreativeWork',name:projects.get(mediaEntry(x).project).name[0]},...(exactMediaImage(mediaEntry(x))?{image:{'@type':'ImageObject',contentUrl:base+mediaEntry(x).image.path,isBasedOn:mediaEntry(x).image.source,...(mediaEntry(x).image.credit?{creditText:mediaEntry(x).image.credit}:{}),...(mediaEntry(x).image.license?{license:mediaEntry(x).image.license}:{}),...(derivativeFor(x.url)?{isBasedOn:[mediaEntry(x).image.derivedFrom,mediaEntry(x).image.source],dateCreated:mediaEntry(x).image.captureDate,copyrightHolder:{'@type':'Person',name:'Bánhalmi Norbert'}}:{})}}:{}),...(mediaEntry(x).related?{citation:mediaEntry(x).related}:{}),...(mediaEntry(x).relatedEvent?{subjectOf:{'@type':'Event',name:mediaEntry(x).relatedEvent.name,startDate:mediaEntry(x).relatedEvent.date,url:mediaEntry(x).url,organizer:{'@type':'Organization',name:'BANHALMI'},location:{'@type':'Place',name:'Studio BANHALMI, Budapest'}}}:{})}:{}),
+  ...(mediaEntry(x)?{about:{'@type':'CreativeWork',name:projects.get(mediaEntry(x).project).name[0]},...(displayedMediaImage(mediaEntry(x))?{image:{'@type':'ImageObject',contentUrl:base+mediaEntry(x).image.path,isBasedOn:mediaEntry(x).image.source,...(mediaEntry(x).image.credit?{creditText:mediaEntry(x).image.credit}:{}),...(mediaEntry(x).image.license?{license:mediaEntry(x).image.license}:{}),...(derivativeFor(x.url)?{isBasedOn:[mediaEntry(x).image.derivedFrom,mediaEntry(x).image.source],dateCreated:mediaEntry(x).image.captureDate,copyrightHolder:{'@type':'Person',name:'Bánhalmi Norbert'}}:{})}}:{}),...(mediaEntry(x).related?{citation:mediaEntry(x).related}:{}),...(mediaEntry(x).relatedEvent?{subjectOf:{'@type':'Event',name:mediaEntry(x).relatedEvent.name,startDate:mediaEntry(x).relatedEvent.date,url:mediaEntry(x).url,organizer:{'@type':'Organization',name:'BANHALMI'},location:{'@type':'Place',name:'Studio BANHALMI, Budapest'}}}:{})}:{}),
   ...(x.publisher?{publisher:{'@type':'Organization',name:mediaEntry(x)?.project==='artineris'?'BANHALMI ART':x.publisher}}:{}),
   ...(mediaEntry(x)?.archiveUploadDate?{uploadDate:mediaEntry(x).archiveUploadDate}:{}),
   ...(x.date?{[mediaEntry(x)?.dateKind==='upload'?'uploadDate':x.dateKind==='event'||mediaEntry(x)?.dateKind==='edition'?'temporalCoverage':'datePublished']:x.date}:{}),
@@ -961,7 +965,7 @@ function mediaModel(r,i,m){
  const ownerArchiveExcerpt=m.project==='artineris'&&im.kind==='public-screenshot'&&im.caption;
  const sourceCaption=ownerArchiveExcerpt?externalMedia(im.source,im.caption[i]):officialProfile?externalMedia(im.source,im.caption[i])+' · '+escape(['Captured','Aufgenommen','Készült'][i])+': '+portraitDate(i,im.captureDate)+' · '+externalMedia(im.path,['View the full screenshot','Screenshot in voller Größe','A teljes képernyőkép megnyitása'][i]):
   (im.publicationImage?escape(im.caption[i])+' '+externalMedia(m.url,['Original article','Originalbeitrag','Eredeti cikk'][i])+' · '+externalMedia(im.source,['Owner’s original archive image','Original im Archiv des Fotografen','A fotós archív képe'][i]):externalMedia(im.source,visualLabels[im.kind][i]))+(im.credit?' · '+escape(im.credit):'')+(im.license?' · '+externalMedia(im.license,'CC BY-SA 4.0')+' · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'');
- const image=exactMediaImage(m)?'<figure'+(ownerArchiveExcerpt?' data-source-text-excerpt':'')+'><img src="'+escape(im.path)+'" width="'+im.width+'" height="'+im.height+'" loading="lazy" decoding="async" alt="'+escape(im.alt[i])+'"><figcaption>'+sourceCaption+'</figcaption></figure>':' ';
+ const image=displayedMediaImage(m)?'<figure'+(ownerArchiveExcerpt?' data-source-text-excerpt':'')+'><img src="'+escape(im.path)+'" width="'+im.width+'" height="'+im.height+'" loading="lazy" decoding="async" alt="'+escape(im.alt[i])+'"><figcaption>'+sourceCaption+'</figcaption></figure>':' ';
  return {variant:image.trim()?'illustrated':'unillustrated',attributes:(officialProfile?'data-member-profile-screenshot ':'')+'data-media-project="'+escape(m.project)+'"',
   media:image,title:escape(m.title[i]),label:referenceSourceLabel[i],publication:referencePublicationLine(m.publisher,localizedUrl,i),
   meta:'<p class="event-reference-meta">'+escape(mediumLabels[m.kind][i])+(dateline?' · '+dateline:'')+archiveDate+'</p>'+
@@ -1300,7 +1304,7 @@ function commissionCard(r,i,project){
   publication:award?referencePublicationLine(award.publisher,source,i):'<div class="reference-publication-credit">'+escape(['Public context: ','Öffentlicher Kontext: ','Nyilvános háttérforrás: '][i])+'<strong>'+escape(client)+'</strong> · '+escape(['company profile','Unternehmensprofil','vállalati adatlap'][i])+'</div>',
   primary:[externalMedia(source,label),...(award?[externalMedia(award.results,['Signature 40 · official 2024 ranking','Signature 40 · offizielle Rangliste 2024','Signature 40 · hivatalos 2024-es rangsor'][i])]:[])]};
 }
-function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
+function archiveRow(r,i,illustrated,subordinate=false,onNarrative,projectCover=null){
  const firstParty=firstPartyAlbumByUrl.get(r.url);
  const commission=commissionByUrl.get(r.url);
  const item=commission?commissionCard(r,i,commission):firstParty?firstPartyAlbumCard(r,i,firstParty):r.url===nemanjaForbes.url?nemanjaModel(r,i):
@@ -1316,6 +1320,10 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative){
   item.variant='illustrated';
  }
  if(!subordinate)applyOwnerCover(item,r,i);
+ if(subordinate&&!item.media?.toString().trim()&&projectCover){
+  item.media='<figure class="event-reference-story-figure"><img src="'+escape(projectCover.path)+'" width="'+projectCover.width+'" height="'+projectCover.height+'" alt="'+escape(projectCover.caption[i])+'" loading="lazy" decoding="async"><figcaption>'+escape(projectCover.caption[i])+' · '+escape(projectCover.credit)+' · '+externalMedia(projectCover.source,['Project image source','Quelle des Projektbildes','A projektkép forrása'][i])+'</figcaption></figure>';
+  item.variant='illustrated';
+ }
  const witness=archiveEvidenceMarkers.get(identity(r.url));
  const albumLinks=firstPartyAlbumLinks.get(identity(r.url));
  if(albumLinks)item.primary=[...(item.primary||[]),...albumLinks.map(row=>externalMedia(row.url,flickrAlbumLabel[i]))];
@@ -1427,8 +1435,9 @@ const curatedProjectGroups=read('data/reference-verified-project-groups.json').m
 for(const key of firstPartyWorkAlbums.keys())if(!curatedProjectGroups.some(p=>p.id===key))throw Error('Unresolved Flickr work album: '+key);
 const projectPrimaryCount=curatedProjectGroups.filter(p=>p.primarySource).length;
 function projectArchiveGraph(graph,i){
- archiveFacts.locales[languages[i]]={page:base+paths[i],records:graph['@graph'].filter(hasArchiveType)};
- return referenceSearchProjection(graph);
+ const attributed=addExactPhotoAttribution(graph,photoAttribution);
+ archiveFacts.locales[languages[i]]={page:base+paths[i],records:attributed['@graph'].filter(hasArchiveType)};
+ return referenceSearchProjection(attributed);
 }
 const schemaTag=value=>'<script type="application/ld+json">'+JSON.stringify(value).replaceAll('<','\\u003c')+'</script>';
 function referenceGraph(path,i,years,undated){
@@ -1466,7 +1475,7 @@ function referenceGraph(path,i,years,undated){
      const dateKey=m?.dateKind==='upload'?'uploadDate':r.dateKind==='publication'?'datePublished':'temporalCoverage';
      return {...part(type,s.id,name),[dateKey]:s.date,isBasedOn:r.url,
       ...(r.publisher?{publisher:organization(r.publisher)}:{}),
-      ...(r.credit?{creditText:r.credit}:{})};
+      ...(r.credit?{creditText:r.credit}:{}),...(m&&displayedMediaImage(m)?{image:image(m.image,m.image.alt[i])}:p.id==='ebredes'&&p.cover?{image:image(p.cover,p.cover.caption[i])}:{})};
     }
    }
   })
@@ -1532,7 +1541,7 @@ function renderProject(p,i,illustrated){
  const onNarrative=(title,body)=>narratives.push('<div class="reference-linked-narrative"><p><strong>'+title+'</strong></p>'+body+'</div>');
  const render=entry=>{
   if(entry.type==='wiki')return timelineWiki(entry.record,i,entry.capture,true,onNarrative);
-  const row=entry.type==='film'?renderHistoricalFilm(entry.film,i,escape,true,onNarrative):archiveRow(entry.record,i,illustrated,true,onNarrative);
+  const row=entry.type==='film'?renderHistoricalFilm(entry.film,i,escape,true,onNarrative):archiveRow(entry.record,i,illustrated,true,onNarrative,p.id==='ebredes'?p.cover:null);
   return row.replace(/^<li\b/,'<li id="'+entry.id+'" tabindex="-1"');
  };
  const cover=p.cover?'<figure class="project-cover"'+(p.id==='euforia'?' id="peter-magyar-portrait-sources" tabindex="-1"':'')+'><img src="'+escape(p.cover.path)+'" width="'+p.cover.width+'" height="'+p.cover.height+'" loading="lazy" decoding="async" alt="'+escape(p.cover.caption[i])+'"><figcaption>'+escape(p.cover.caption[i])+' · '+escape(p.cover.credit)+' · '+externalMedia(p.cover.source,['Image source','Bildquelle','Képforrás'][i])+(p.cover.license?' · <a href="'+escape(p.cover.license)+'" rel="license">CC BY-SA 4.0</a> · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'')+'</figcaption></figure>':'';
@@ -1618,7 +1627,7 @@ for(const [i,path] of paths.entries()){
   model.primary=[externalMedia(r.url,labels[i].link),...row.sources.map((u,j)=>externalMedia(u,row.sourceLabels[i][j+1]||labels[i].context))];
   illustrated.set(row.spotlight,model);
  }
- const wikiSchema=schemaTag(referenceSearchProjection(wikiGallerySchema(base,path,i)));
+ const wikiSchema=schemaTag(referenceSearchProjection(addExactPhotoAttribution(wikiGallerySchema(base,path,i),photoAttribution)));
  const l=labels[i], c=copy[i];
  const dated=timelineItems.filter(x=>x.date), undated=timelineItems.filter(x=>!x.date);
  const years=[...new Set([...dated.map(x=>x.date.slice(0,4)),...wikiRecords.map(x=>x.uploadDate.slice(0,4)),...filmYears.keys()].filter(x=>x!=='undated'))].sort((a,b)=>b.localeCompare(a));
@@ -1847,6 +1856,6 @@ for(const row of json.itemListElement){
  const context=timelineGroups.get(row.item.url)?.archiveContext;
  if(context)row.item.citation=[...new Set([...(Array.isArray(row.item.citation)?row.item.citation:row.item.citation?[row.item.citation]:[]),...context.urls])];
 }
-save('public-reference-catalog.json',JSON.stringify(json,null,2)+'\n');
+save('public-reference-catalog.json',JSON.stringify(addExactPhotoAttribution(json,photoAttribution),null,2)+'\n');
 save(archiveFactsRoute.slice(1),JSON.stringify(archiveFacts,null,2)+'\n');
 save(relationshipRoute.slice(1),JSON.stringify(publicRelationships.document,null,2)+'\n');
