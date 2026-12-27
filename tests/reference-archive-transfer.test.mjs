@@ -57,12 +57,26 @@ for(const [locale,file] of Object.entries(files))test(`All old archive evidence 
 
  assert.ok(!around(catalog,'published-vienna-1956-wreath-laying').includes('1581539664012951'));
 
- const museumAt=catalog.indexOf('vertesszolos-museum-source-title.webp');
+ const museumAt=catalog.indexOf('vertesszolos-nosztalgiabusz-20250927.webp');
  assert.ok(museumAt>0);
  const museum=catalog.slice(catalog.lastIndexOf('<article ',museumAt),catalog.indexOf('</article>',museumAt));
- assert.match(museum,/data-source-text-excerpt/);
+ assert.doesNotMatch(museum,/data-source-text-excerpt/);
+ assert.match(museum,/datetime="2025-09-27"/);
+ assert.ok(links(museum).includes(transfer.cases[26].eventDateSource));
+ assert.match(museum,/Bánhalmi Norbert/);
+ assert.equal((museum.match(/<img\b/g)||[]).length,1);
  assert.match(museum,/datetime="2025-09-30"/);
  assert.ok(links(museum).some(u=>u.includes('1Cei4JkWjZ')));
+ const museumFacts=sourceEvidenceNode([...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .flatMap(x=>JSON.parse(x[1])['@graph']||[]).find(x=>x['@id']?.endsWith('#transferred-reference-27')));
+ assert.equal(museumFacts.about.startDate,'2025-09-27');
+ assert.equal(museumFacts.image.dateCreated,'2025-09-27');
+ assert.equal(museumFacts.image.creditText,'Bánhalmi Norbert / BANHALMI Photography');
+ assert.equal(museumFacts.image.creator.name,'Bánhalmi Norbert');
+ assert.equal(museumFacts.image.width,1200);assert.equal(museumFacts.image.height,800);
+ assert.equal(museumFacts.image.license,undefined,'no public reuse licence is asserted');
+ assert.ok(museumFacts.isBasedOn.includes(transfer.cases[26].eventDateSource));
+ assert.doesNotMatch(JSON.stringify(museumFacts),/drive\.google\.com|mail\.google\.com/);
  const dance=around(catalog,'vienna-hungarian-folk-dance-20261107');
  assert.match(dance,/vienna-folk-dance-meeting-20261107\.webp/);
  assert.match(dance,/datetime="2026-11-07"/);

@@ -780,42 +780,37 @@
       "url": "https://www.facebook.com/share/p/1Cei4JkWjZ/",
       "story": {
         "summary": [
-          "Hungarian National Museum — The screenshot of the Magyar Nemzeti Múzeum post dated 30 September 2025 shows this photo credit: “Photos by Norbert Bánhalmi.” The event date is not stated on the post.",
-          "Ungarisches Nationalmuseum — Der Screenshot des Magyar-Nemzeti-Múzeum-Beitrags vom 30. September 2025 zeigt diesen Fotohinweis: „Die Fotos stammen von Norbert Bánhalmi.“ Das Datum des Ausflugs wird nicht genannt.",
-          "Magyar Nemzeti Múzeum — A 2025. szeptember 30-i Magyar Nemzeti Múzeum-bejegyzés képernyőképe ezt a fotóskreditet mutatja: „A fotókat Bánhalmi Norbert készítette.” Az esemény dátuma nem szerepel rajta."
+          "The Hungarian National Museum organised a nostalgia-bus excursion to Vértesszőlős on 27 September 2025. Its post of 30 September credited the photographs to Bánhalmi Norbert.",
+          "Das Ungarische Nationalmuseum organisierte am 27. September 2025 einen Nostalgiebus-Ausflug nach Vértesszőlős. Im Beitrag vom 30. September wurde Norbert Bánhalmi als Fotograf genannt.",
+          "A Magyar Nemzeti Múzeum 2025. szeptember 27-én nosztalgiabuszos kirándulást szervezett Vértesszőlősre. A szeptember 30-án megjelent bejegyzés a fotókat Bánhalmi Norbertnek tulajdonítja."
         ],
         "detail": [
-          "Archaeologist György Lengyel guided visitors through the prehistoric site and excavation at Vértesszőlős, according to the museum’s report. The post credits Bánhalmi Norbert’s photography; no exact date is stated for the excursion.",
-          "Laut Museumsbeitrag führte der Archäologe György Lengyel die Gäste durch die prähistorische Fundstätte und Ausgrabung in Vértesszőlős. Der Beitrag nennt Norbert Bánhalmi als Fotografen; der genaue Tag des Ausflugs ist nicht angegeben.",
-          "A múzeum beszámolója szerint dr. Lengyel György régész mutatta be a látogatóknak a vértesszőlősi őskori lelőhelyet és ásatást. A fotóskredit Bánhalmi Norbertet nevezi meg; a kirándulás pontos napját a bejegyzés nem közli."
+          "Archaeologist György Lengyel guided visitors through the prehistoric site and excavation, as stated in the museum’s programme and report. This image of the empty vintage bus is an original photograph from Norbert’s archive of the outing; it is not asserted to be the exact frame published in the Facebook post.",
+          "Der Archäologe György Lengyel führte die Gäste durch die prähistorische Fundstätte und Ausgrabung, wie Programm und Bericht des Museums belegen. Dieses Bild des leeren Nostalgiebusses stammt aus Norberts Fotoarchiv des Ausflugs; es wird nicht behauptet, dass genau dieses Bild im Facebook-Beitrag erschien.",
+          "A múzeum programja és beszámolója szerint dr. Lengyel György régész mutatta be a látogatóknak az őskori lelőhelyet és ásatást. Az üres nosztalgiabuszról készült kép Norbert eredeti, a kirándulás során készült archív fotója; nem állítjuk, hogy a Facebook-bejegyzésben pontosan ez a képkocka jelent meg."
         ]
       },
-      "sourceExcerpt": {
-        "source": "https://www.facebook.com/share/p/1Cei4JkWjZ/",
-        "path": "/assets/img/references/media/vertesszolos-museum-source-title.webp",
-        "width": 1140,
-        "height": 255,
-        "title": [
-          "Hungarian National Museum’s Vértesszőlős post",
-          "Vértesszőlős-Beitrag des Ungarischen Nationalmuseums",
-          "A Magyar Nemzeti Múzeum vértesszőlősi bejegyzése"
-        ],
+      "title": [
+        "Vértesszőlős nostalgia bus excursion",
+        "Nostalgiebus-Ausflug nach Vértesszőlős",
+        "Vértesszőlősi nosztalgiabuszos kirándulás"
+      ],
+      "eventDate": "2025-09-27",
+      "eventDateSource": "https://mnmkk.hu/esemenyek/nosztalgiabuszos-regeszeti-asataslatogatas-vertesszolos",
+      "publicationDate": "2025-09-30",
+      "ownedMedia": {
+        "path": "/assets/img/references/media/vertesszolos-nosztalgiabusz-20250927.webp",
+        "source": "https://www.banhalmiphotography.com/assets/img/references/media/vertesszolos-nosztalgiabusz-20250927.webp",
+        "width": 1200,
+        "height": 800,
         "caption": [
-          "Hungarian National Museum Facebook post, source text excerpt",
-          "Facebook-Beitrag des Ungarischen Nationalmuseums, Textausschnitt",
-          "A Magyar Nemzeti Múzeum Facebook-bejegyzése, szöveges részlet"
+          "Empty vintage bus interior and window reflections, from the photographer’s original outing archive",
+          "Innenraum des leeren Nostalgiebusses mit Fensterspiegelungen, aus dem Originalarchiv des Fotografen",
+          "Az üres nosztalgiabusz belső tere és az ablak tükröződései, a fotós eredeti archívumából"
         ],
-        "creditLabel": [
-          "Photographer named in the post",
-          "Im Beitrag genannter Fotograf",
-          "A bejegyzésben szereplő fotókredit"
-        ],
-        "albumCredit": "Bánhalmi Norbert",
-        "description": [
-          "Text excerpt from the photographer-provided screenshot of the museum post; no gallery photographs",
-          "Textausschnitt aus dem vom Fotografen bereitgestellten Screenshot des Museumsbeitrags, ohne Galerieaufnahmen",
-          "Szöveges részlet a múzeum bejegyzéséről a fotós által átadott képernyőképből, galériafotók nélkül"
-        ]
+        "credit": "Bánhalmi Norbert / BANHALMI Photography",
+        "photoDate": "2025-09-27",
+        "rightsNote": "Author-approved publication on this reference page only; no public reuse licence granted."
       }
     },
     {
