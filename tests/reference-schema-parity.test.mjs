@@ -194,13 +194,13 @@ test('Only eligible native video metadata is projected; original archival roles 
 });
 
 
-test('Owner-declared, individually identified CV and brand originals link the real license inquiry; Commons authorship is exact',()=>{
+test('Private CV and brand references do not offer unsupported reuse; Commons authorship is exact',()=>{
  const groups=[[['portrait/index.html','hu/portre/index.html','de-at/portrait/index.html'],'cv-reference-',5],[['lifestyle/index.html','hu/brand/index.html','de-at/brand/index.html'],'brand-reference-',3]];
  for(const [pages,part,count] of groups)for(const page of pages){
   const html=fs.readFileSync(page,'utf8'),found=[];
   function walk(x){if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x==='object'){if(x['@type']==='ImageObject'&&x.contentUrl?.includes(part))found.push(x);Object.values(x).forEach(walk)}}
   for(const m of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))walk(JSON.parse(m[1]));
-  assert.ok(found.length>=count);for(const n of found){assert.equal(n.license,base+'/terms-conditions/');assert.equal(n.acquireLicensePage,base+'/requestaquote/');assert.equal(n.creator['@id'],'https://www.banhalmi.art/#about');}
+  assert.ok(found.length>=count);for(const n of found){assert.equal(n.license,base+'/terms-conditions/');assert.equal(n.acquireLicensePage,undefined,'The existing rights policy explicitly withholds acquisition for these client gallery photos');assert.equal(n.creator['@id'],'https://www.banhalmi.art/#about');}
  }
  const sample={'@type':'ImageObject',isBasedOn:'https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg',license:'https://creativecommons.org/licenses/by-sa/4.0/',copyrightHolder:{'@type':'Person','@id':'https://www.banhalmi.art/#about',name:'Bánhalmi Norbert'}};
  const verified=referenceSearchProjection(sample);assert.equal(verified.creator.name,'Bánhalmi Norbert');assert.equal(verified.creditText,'Bánhalmi Norbert');assert.equal(verified.acquireLicensePage,sample.isBasedOn);
