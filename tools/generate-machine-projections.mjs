@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {monthlyGuide,POLICY_PATH} from './monthly-photography-evidence.mjs';
 import { execFileSync } from 'node:child_process';
+import {projectSharedBudapestStudio} from './shared-budapest-studio.mjs';
 
 function commitDateFor(rel) {
   const attempts = [
@@ -259,6 +260,7 @@ export function generateMachineProjections(siteRoot = '_site') {
   };
   writeJson(path.join(root, 'machine-manifest.json'), manifest);
 
+  projectSharedBudapestStudio(root,core.marketGeography.sharedBudapestStudio,dateModified);
   const localBusinessNodes = graph.filter((node) => node['@type'] === 'ProfessionalService');
   if (localBusinessNodes.length !== 2) throw new Error('GEO projection must expose exactly two ProfessionalService studio nodes.');
   const generatedLlms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');

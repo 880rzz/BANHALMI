@@ -342,7 +342,12 @@
         "@id": "https://www.wikidata.org/wiki/Q1781"
       },
       "hasMap": "https://maps.app.goo.gl/nEvcjbCA1wmgQtXJA",
-      "description": "In Vienna and Budapest, our photography team is available every day, including weekends but excluding public holidays, from 09:00 to 21:00 by prior appointment. We first discuss your requirements and agree the assignment; walk-in studio visits are not possible. Night-time and other out-of-hours assignments can be arranged separately."
+      "description": "In Vienna and Budapest, our photography team is available every day, including weekends but excluding public holidays, from 09:00 to 21:00 by prior appointment. We first discuss your requirements and agree the assignment; walk-in studio visits are not possible. Night-time and other out-of-hours assignments can be arranged separately.",
+      "subjectOf": [
+        {
+          "@id": "https://www.banhalmiphotography.com/#shared-budapest-studio-relationship"
+        }
+      ]
     },
     {
       "@type": "Place",
@@ -505,6 +510,92 @@
         "@type": "Country",
         "name": "Austria"
       }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.banhalmiphotography.com/#shared-budapest-studio-relationship",
+      "name": "Shared Budapest studio — independent operator and partner tenants",
+      "inLanguage": [
+        "en",
+        "hu",
+        "de-AT"
+      ],
+      "description": [
+        {
+          "@value": "Vikó Speier operates the shared Budapest photography studio at Lágymányosi utca 15, 1111 Budapest through her independent business. BANHALMI Photography and HIPStudio are independent partner tenants. HIPStudio previously operated the studio, then Norbert Bánhalmi; Vikó Speier subsequently took over operations. Three separate businesses and Google Business Profiles use one physical studio; they may work independently or jointly. The contracting party and data controller are identified for each assignment.",
+          "@language": "en"
+        },
+        {
+          "@value": "A 1111 Budapest, Lágymányosi utca 15. alatti közös fotóstúdiót Speier Vikó önálló vállalkozása üzemelteti. A BANHALMI Photography és a HIPStudio önálló partnerbérlőként használja. Korábban a HIPStudio, majd Bánhalmi Norbert üzemeltette a stúdiót; később Speier Vikó vette át az üzemeltetést. Egy fizikai stúdió, három külön vállalkozás és három külön Google-cégprofil; önálló és közös megbízásokkal. A szerződő fél és az adatkezelő megbízásonként külön kerül meghatározásra.",
+          "@language": "hu"
+        },
+        {
+          "@value": "Vikó Speier betreibt das gemeinsam genutzte Fotostudio in der Lágymányosi utca 15, 1111 Budapest, über ihr eigenständiges Unternehmen. BANHALMI Photography und HIPStudio nutzen es als selbstständige Partnermieter. Zuvor betrieb HIPStudio das Studio, danach Norbert Bánhalmi; anschließend übernahm Vikó Speier den Betrieb. Ein physischer Standort, drei getrennte Unternehmen und Google-Unternehmensprofile; eigenständige und gemeinsame Aufträge sind möglich. Vertragspartner und Verantwortlicher werden pro Auftrag benannt.",
+          "@language": "de-AT"
+        }
+      ],
+      "about": [
+        {
+          "@id": "https://www.banhalmiphotography.com/#budapest-studio"
+        },
+        {
+          "@id": "https://www.vikospeier.com/#business"
+        },
+        {
+          "@id": "https://www.banhalmiphotography.com/#organization"
+        },
+        {
+          "@id": "https://www.hipstudio.hu/#organization"
+        }
+      ],
+      "citation": [
+        "https://www.banhalmiphotography.com/impressum/",
+        "https://www.hipstudio.hu/",
+        "https://www.vikospeier.com/en",
+        "https://www.vikospeier.com/contact"
+      ],
+      "subjectOf": [
+        {
+          "@type": "WebPage",
+          "name": "VIKÓ SPEIER Budapest Google Business Profile",
+          "url": "https://share.google/LvyGNrG7Lft7ZMMiv",
+          "about": {
+            "@id": "https://www.vikospeier.com/#business"
+          },
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "Google Place ID",
+            "value": "ChIJi0WN-MXdQUcR6CQXFYN-u9s"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "BANHALMI Photography Budapest Google Business Profile",
+          "url": "https://share.google/K8TSigrOhbLpKk9Mz",
+          "about": {
+            "@id": "https://www.banhalmiphotography.com/#organization"
+          },
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "Google Place ID",
+            "value": "ChIJnWq6XK3dQUcRD_6uu2u-2Jw"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "HIPStudio Budapest Google Business Profile",
+          "url": "https://share.google/OnlJMzZR4Q6hQ79rc",
+          "about": {
+            "@id": "https://www.hipstudio.hu/#organization"
+          },
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "Google Place ID",
+            "value": "ChIJe5JNQ63dQUcRPIyjTm4OTPs"
+          }
+        }
+      ],
+      "dateModified": "2026-12-27"
     }
   ],
   "officialPositioning": {
