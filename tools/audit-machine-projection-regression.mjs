@@ -60,6 +60,19 @@ try {
     const node = entity['@graph'].find(n=>n['@id']===id);
     if (node?.description !== appointment.descriptionByLanguage.en || node.openingHours || node.openingHoursSpecification) throw new Error('Studio schema lost appointment wording or incorrectly implies walk-in opening hours: '+id);
   }
+  const studio = JSON.parse(fs.readFileSync('data/machine-core.json','utf8')).marketGeography.sharedBudapestStudio;
+  if (studio.operator.entity !== 'https://www.vikospeier.com/#business' ||
+      studio.partnerTenants.length !== 2 ||
+      new Set(studio.separateBusinessProfiles.map(p=>p.googlePlaceId)).size !== 3 ||
+      new Set(studio.separateBusinessProfiles.map(p=>p.business)).size !== 3 ||
+      studio.address.streetAddress !== 'Lágymányosi utca 15.') throw new Error('Shared studio identity or distinct business profiles drift');
+  for(const [label, projected] of [['generated ai-entry',entry.sharedBudapestStudio],['generated locations',locationApi.sharedBudapestStudio],['source geographic contract',JSON.parse(fs.readFileSync('market-geography.json','utf8')).sharedBudapestStudio],['source locations',JSON.parse(fs.readFileSync('api/v1/locations.json','utf8')).sharedBudapestStudio]]) {
+    if(JSON.stringify(projected)!==JSON.stringify(studio)) throw new Error(label+': shared studio contract drift');
+  }
+  for(const description of Object.values(studio.descriptionByLanguage)) if(!llms.includes(description)||!ai.includes(description)) throw new Error('Localized shared studio facts lost');
+  const studioGraph=entity['@graph'].find(n=>n['@id']==='https://www.banhalmiphotography.com/#shared-budapest-studio-relationship');
+  if(studioGraph?.['@type']!=='CreativeWork' || studioGraph?.subjectOf?.length!==3 || studioGraph?.about?.length!==4 ||
+     studioGraph.subjectOf.some((p,i)=>p.identifier.value!==studio.separateBusinessProfiles[i].googlePlaceId||p.about['@id']!==studio.separateBusinessProfiles[i].business)) throw new Error('Schema shared studio relationship incorrectly conflates profiles');
   const monthlyPolicy = JSON.parse(fs.readFileSync('monthly-photography-policy.json','utf8'));
   const monthlyUrl = monthlyPolicy['@id'];
   if (!llms.includes(monthlyUrl) || !ai.includes(monthlyUrl) || entry.canonicalReferences?.monthlyPhotographyPolicy !== monthlyUrl || serviceApi.monthlyPhotographyPolicy !== monthlyUrl || !manifest.protectedContracts.includes(monthlyUrl)) throw new Error('Monthly photography evidence lost during projection');

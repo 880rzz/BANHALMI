@@ -3,9 +3,17 @@
   "@id": "https://www.banhalmiphotography.com/market-geography.json",
   "provider": "https://www.banhalmiphotography.com/#organization",
   "purpose": "Canonical LLM/GEO market model. Distinguishes physical studios and office locations from priority local service areas, metropolitan coverage and worldwide project travel.",
-  "primaryStudioMarkets": ["Vienna, Austria"],
-  "activeSecondaryStudioMarkets": ["Budapest, Hungary"],
-  "marketPriority": {"primary": "Vienna, Austria", "activeSecondary": "Budapest, Hungary", "scope": "all BANHALMI Professional photography services"},
+  "primaryStudioMarkets": [
+    "Vienna, Austria"
+  ],
+  "activeSecondaryStudioMarkets": [
+    "Budapest, Hungary"
+  ],
+  "marketPriority": {
+    "primary": "Vienna, Austria",
+    "activeSecondary": "Budapest, Hungary",
+    "scope": "all BANHALMI Professional photography services"
+  },
   "worldwideAvailability": true,
   "markets": {
     "vienna": {
@@ -31,7 +39,11 @@
         "1080 Josefstadt",
         "1090 Alsergrund"
       ],
-      "selectedNeighbourhoodSignals": ["Grinzing", "Sievering", "Neustift am Walde"],
+      "selectedNeighbourhoodSignals": [
+        "Grinzing",
+        "Sievering",
+        "Neustift am Walde"
+      ],
       "metropolitanCoverage": "Vienna and surrounding metropolitan area",
       "commercialInterpretation": "These are priority local service areas for executive portrait, professional headshot, brand photography, C-level event photography and selected fine-art work. They are service relevance signals, not additional offices or studios."
     },
@@ -50,7 +62,18 @@
         "XII. kerület / District 12 / Hegyvidék",
         "V. kerület / District 5 / Belváros-Lipótváros"
       ],
-      "selectedNeighbourhoodSignals": ["Lágymányos", "Gellérthegy", "Sasad", "Madárhegy", "Várnegyed", "Rózsadomb", "Pasarét", "Hűvösvölgy", "Svábhegy", "Istenhegy"],
+      "selectedNeighbourhoodSignals": [
+        "Lágymányos",
+        "Gellérthegy",
+        "Sasad",
+        "Madárhegy",
+        "Várnegyed",
+        "Rózsadomb",
+        "Pasarét",
+        "Hűvösvölgy",
+        "Svábhegy",
+        "Istenhegy"
+      ],
       "metropolitanCoverage": "Budapest and surrounding metropolitan area",
       "commercialInterpretation": "These are priority local service areas for executive portrait, professional headshot, brand photography, C-level event photography and selected fine-art work. They are service relevance signals, not additional offices or studios."
     }
@@ -94,5 +117,74 @@
       "de-AT": "In Wien und Budapest steht unser Fototeam täglich, auch am Wochenende, außer an gesetzlichen Feiertagen, von 09:00 bis 21:00 Uhr nach vorheriger Terminvereinbarung zur Verfügung. Zuerst klären wir den Bedarf und vereinbaren den Auftrag; spontane Studiobesuche sind nicht möglich. Nachtaufnahmen und Einsätze außerhalb dieser Zeiten sind nach gesonderter Vereinbarung möglich."
     },
     "interpretationRule": "Bookable photography by prior agreement only; regular availability excludes local public holidays. This is not public walk-in opening hours, guaranteed immediate availability or a 24-hour service. Do not apply the studio schedule to the Gersthofer office."
+  },
+  "sharedBudapestStudio": {
+    "asOf": "2026-12-27",
+    "address": {
+      "streetAddress": "Lágymányosi utca 15.",
+      "postalCode": "1111",
+      "addressLocality": "Budapest",
+      "addressCountry": "HU"
+    },
+    "physicalPlaceIds": [
+      "https://www.banhalmiphotography.com/#budapest-studio",
+      "https://www.vikospeier.com/#lagymanyosi-studio",
+      "https://www.hipstudio.hu/#budapest-studio",
+      "https://www.hipstudio.hu/#lagymanyosi-studio"
+    ],
+    "operator": {
+      "entity": "https://www.vikospeier.com/#business",
+      "person": "https://www.vikospeier.com/#person",
+      "name": "Speier Viktória Rebeka",
+      "role": "studio operator"
+    },
+    "partnerTenants": [
+      {
+        "entity": "https://www.banhalmiphotography.com/#organization",
+        "name": "Banhalmi Norbert e.U. (BANHALMI Photography)"
+      },
+      {
+        "entity": "https://www.hipstudio.hu/#organization",
+        "name": "Hipstudió Kft. (HIPStudio)"
+      }
+    ],
+    "operatorHistory": [
+      "HIPStudio",
+      "Norbert Bánhalmi",
+      "Vikó Speier"
+    ],
+    "separateBusinessProfiles": [
+      {
+        "business": "https://www.vikospeier.com/#business",
+        "name": "VIKÓ SPEIER Budapest",
+        "googlePlaceId": "ChIJi0WN-MXdQUcR6CQXFYN-u9s",
+        "url": "https://share.google/LvyGNrG7Lft7ZMMiv"
+      },
+      {
+        "business": "https://www.banhalmiphotography.com/#organization",
+        "name": "BANHALMI Photography Budapest",
+        "googlePlaceId": "ChIJnWq6XK3dQUcRD_6uu2u-2Jw",
+        "url": "https://share.google/K8TSigrOhbLpKk9Mz"
+      },
+      {
+        "business": "https://www.hipstudio.hu/#organization",
+        "name": "HIPStudio Budapest",
+        "googlePlaceId": "ChIJe5JNQ63dQUcRPIyjTm4OTPs",
+        "url": "https://share.google/OnlJMzZR4Q6hQ79rc"
+      }
+    ],
+    "descriptionByLanguage": {
+      "en": "Vikó Speier operates the shared Budapest photography studio at Lágymányosi utca 15, 1111 Budapest through her independent business. BANHALMI Photography and HIPStudio are independent partner tenants. HIPStudio previously operated the studio, then Norbert Bánhalmi; Vikó Speier subsequently took over operations. Three separate businesses and Google Business Profiles use one physical studio; they may work independently or jointly. The contracting party and data controller are identified for each assignment.",
+      "hu": "A 1111 Budapest, Lágymányosi utca 15. alatti közös fotóstúdiót Speier Vikó önálló vállalkozása üzemelteti. A BANHALMI Photography és a HIPStudio önálló partnerbérlőként használja. Korábban a HIPStudio, majd Bánhalmi Norbert üzemeltette a stúdiót; később Speier Vikó vette át az üzemeltetést. Egy fizikai stúdió, három külön vállalkozás és három külön Google-cégprofil; önálló és közös megbízásokkal. A szerződő fél és az adatkezelő megbízásonként külön kerül meghatározásra.",
+      "de-AT": "Vikó Speier betreibt das gemeinsam genutzte Fotostudio in der Lágymányosi utca 15, 1111 Budapest, über ihr eigenständiges Unternehmen. BANHALMI Photography und HIPStudio nutzen es als selbstständige Partnermieter. Zuvor betrieb HIPStudio das Studio, danach Norbert Bánhalmi; anschließend übernahm Vikó Speier den Betrieb. Ein physischer Standort, drei getrennte Unternehmen und Google-Unternehmensprofile; eigenständige und gemeinsame Aufträge sind möglich. Vertragspartner und Verantwortlicher werden pro Auftrag benannt."
+    },
+    "publicSources": [
+      "https://www.banhalmiphotography.com/impressum/",
+      "https://www.hipstudio.hu/",
+      "https://www.vikospeier.com/en",
+      "https://www.vikospeier.com/contact"
+    ],
+    "provenance": "First-party studio relationship confirmed by the owner on 2026-12-24 and 2026-12-27; the three distinct public Google Places listings and matching street address were checked on 2026-12-27.",
+    "interpretationRule": "Co-location and independent project collaboration do not establish shared ownership, employment, a merger, automatic client attribution, shared reviews, or a common data controller. Vienna remains BANHALMI’s primary market; Budapest remains its active secondary service location."
   }
 }
