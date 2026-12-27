@@ -38,6 +38,14 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "YouTube verified archive"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-npJ6YeYxQ64.webp",
+                "isBasedOn": "https://i.ytimg.com/vi/npJ6YeYxQ64/hqdefault.jpg",
+                "width": 480,
+                "height": 360,
+                "caption": "Video thumbnail: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection"
               }
             },
             {
@@ -50,6 +58,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "VEOL"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "Official photobook cover (project image, not a press photograph)",
+                "creditText": "BANHALMI ART"
               }
             },
             {
@@ -71,6 +88,14 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "BANHALMI Photography"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-beVLw0zzKNM.webp",
+                "isBasedOn": "https://i.ytimg.com/vi/beVLw0zzKNM/hqdefault.jpg",
+                "width": 480,
+                "height": 360,
+                "caption": "Video thumbnail: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő"
               }
             },
             {
@@ -83,6 +108,14 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "BANHALMI Photography"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-XI5WavAwFOY.webp",
+                "isBasedOn": "https://i.ytimg.com/vi/XI5WavAwFOY/hqdefault.jpg",
+                "width": 480,
+                "height": 360,
+                "caption": "Video thumbnail: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató"
               }
             },
             {
@@ -95,6 +128,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "SHE.hu"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "Official photobook cover (project image, not a press photograph)",
+                "creditText": "BANHALMI ART"
               }
             },
             {
@@ -107,6 +149,14 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "YouTube verified archive"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-rkSlrX6kEyg.webp",
+                "isBasedOn": "https://i.ytimg.com/vi/rkSlrX6kEyg/hqdefault.jpg",
+                "width": 480,
+                "height": 360,
+                "caption": "Video thumbnail: Ébredés – az Új kezdet! Interjú a fotókiállításról"
               }
             },
             {
@@ -119,6 +169,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "SHE.hu"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "Official photobook cover (project image, not a press photograph)",
+                "creditText": "BANHALMI ART"
               }
             },
             {
@@ -131,6 +190,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "SHE.hu"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "Official photobook cover (project image, not a press photograph)",
+                "creditText": "BANHALMI ART"
               }
             },
             {
@@ -143,6 +211,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "SHE.hu"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "Official photobook cover (project image, not a press photograph)",
+                "creditText": "BANHALMI ART"
               }
             }
           ],
@@ -852,7 +929,12 @@
             "height": 960,
             "name": "Visitors at the entrance to NEU. SACHLICH. at Vienna’s Leopold Museum",
             "isBasedOn": "https://static.wixstatic.com/media/d8992c_da6a0e388e744c8c870b8a773766dcad~mv2.jpeg",
-            "creditText": "Bánhalmi Norbert"
+            "creditText": "Bánhalmi Norbert",
+            "creator": {
+              "@type": "Person",
+              "name": "Bánhalmi Norbert",
+              "@id": "https://www.banhalmi.art/#about"
+            }
           },
           "citation": [
             "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026"
@@ -1333,7 +1415,12 @@
             "width": 1280,
             "height": 721,
             "name": "Stage scene from SVUNG’s production of The Golden Rose",
-            "creditText": "Bánhalmi Norbert"
+            "creditText": "Bánhalmi Norbert",
+            "creator": {
+              "@type": "Person",
+              "name": "Bánhalmi Norbert",
+              "@id": "https://www.banhalmi.art/#about"
+            }
           },
           "citation": [
             "https://rolunk.at/magazin/az-aranyrozsa-a-svung-uj-eloadasa/"
@@ -2690,6 +2777,14 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "YouTube verified archive"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-npJ6YeYxQ64.webp",
+                "isBasedOn": "https://i.ytimg.com/vi/npJ6YeYxQ64/hqdefault.jpg",
+                "width": 480,
+                "height": 360,
+                "caption": "Videotitelbild: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection"
               }
             },
             {
@@ -2702,6 +2797,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "VEOL"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "Offizielles Fotobuchcover (Projektbild, kein Pressefoto)",
+                "creditText": "BANHALMI ART"
               }
             },
             {
@@ -2723,6 +2827,14 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "BANHALMI Photography"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-beVLw0zzKNM.webp",
+                "isBasedOn": "https://i.ytimg.com/vi/beVLw0zzKNM/hqdefault.jpg",
+                "width": 480,
+                "height": 360,
+                "caption": "Videotitelbild: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő"
               }
             },
             {
@@ -2735,6 +2847,14 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "BANHALMI Photography"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-XI5WavAwFOY.webp",
+                "isBasedOn": "https://i.ytimg.com/vi/XI5WavAwFOY/hqdefault.jpg",
+                "width": 480,
+                "height": 360,
+                "caption": "Videotitelbild: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató"
               }
             },
             {
@@ -2747,6 +2867,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "SHE.hu"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "Offizielles Fotobuchcover (Projektbild, kein Pressefoto)",
+                "creditText": "BANHALMI ART"
               }
             },
             {
@@ -2759,6 +2888,14 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "YouTube verified archive"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-rkSlrX6kEyg.webp",
+                "isBasedOn": "https://i.ytimg.com/vi/rkSlrX6kEyg/hqdefault.jpg",
+                "width": 480,
+                "height": 360,
+                "caption": "Videotitelbild: Ébredés – az Új kezdet! Interjú a fotókiállításról"
               }
             },
             {
@@ -2771,6 +2908,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "SHE.hu"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "Offizielles Fotobuchcover (Projektbild, kein Pressefoto)",
+                "creditText": "BANHALMI ART"
               }
             },
             {
@@ -2783,6 +2929,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "SHE.hu"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "Offizielles Fotobuchcover (Projektbild, kein Pressefoto)",
+                "creditText": "BANHALMI ART"
               }
             },
             {
@@ -2795,6 +2950,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "SHE.hu"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "Offizielles Fotobuchcover (Projektbild, kein Pressefoto)",
+                "creditText": "BANHALMI ART"
               }
             }
           ],
@@ -3505,7 +3669,12 @@
             "height": 960,
             "name": "Besucherinnen und Besucher am Eingang der Ausstellung NEU. SACHLICH. im Wiener Leopold Museum",
             "isBasedOn": "https://static.wixstatic.com/media/d8992c_da6a0e388e744c8c870b8a773766dcad~mv2.jpeg",
-            "creditText": "Bánhalmi Norbert"
+            "creditText": "Bánhalmi Norbert",
+            "creator": {
+              "@type": "Person",
+              "name": "Bánhalmi Norbert",
+              "@id": "https://www.banhalmi.art/#about"
+            }
           },
           "citation": [
             "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026"
@@ -3986,7 +4155,12 @@
             "width": 1280,
             "height": 721,
             "name": "Bühnenszene aus der SVUNG-Produktion Die goldene Rose",
-            "creditText": "Bánhalmi Norbert"
+            "creditText": "Bánhalmi Norbert",
+            "creator": {
+              "@type": "Person",
+              "name": "Bánhalmi Norbert",
+              "@id": "https://www.banhalmi.art/#about"
+            }
           },
           "citation": [
             "https://rolunk.at/magazin/az-aranyrozsa-a-svung-uj-eloadasa/"
@@ -5343,6 +5517,14 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "YouTube verified archive"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-npJ6YeYxQ64.webp",
+                "isBasedOn": "https://i.ytimg.com/vi/npJ6YeYxQ64/hqdefault.jpg",
+                "width": 480,
+                "height": 360,
+                "caption": "A videó előképe: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection"
               }
             },
             {
@@ -5355,6 +5537,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "VEOL"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "A fotókönyv eredeti borítója (projektkép, nem sajtófotó)",
+                "creditText": "BANHALMI ART"
               }
             },
             {
@@ -5376,6 +5567,14 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "BANHALMI Photography"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-beVLw0zzKNM.webp",
+                "isBasedOn": "https://i.ytimg.com/vi/beVLw0zzKNM/hqdefault.jpg",
+                "width": 480,
+                "height": 360,
+                "caption": "A videó előképe: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő"
               }
             },
             {
@@ -5388,6 +5587,14 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "BANHALMI Photography"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-XI5WavAwFOY.webp",
+                "isBasedOn": "https://i.ytimg.com/vi/XI5WavAwFOY/hqdefault.jpg",
+                "width": 480,
+                "height": 360,
+                "caption": "A videó előképe: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató"
               }
             },
             {
@@ -5400,6 +5607,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "SHE.hu"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "A fotókönyv eredeti borítója (projektkép, nem sajtófotó)",
+                "creditText": "BANHALMI ART"
               }
             },
             {
@@ -5412,6 +5628,14 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "YouTube verified archive"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-rkSlrX6kEyg.webp",
+                "isBasedOn": "https://i.ytimg.com/vi/rkSlrX6kEyg/hqdefault.jpg",
+                "width": 480,
+                "height": 360,
+                "caption": "A videó előképe: Ébredés – az Új kezdet! Interjú a fotókiállításról"
               }
             },
             {
@@ -5424,6 +5648,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "SHE.hu"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "A fotókönyv eredeti borítója (projektkép, nem sajtófotó)",
+                "creditText": "BANHALMI ART"
               }
             },
             {
@@ -5436,6 +5669,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "SHE.hu"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "A fotókönyv eredeti borítója (projektkép, nem sajtófotó)",
+                "creditText": "BANHALMI ART"
               }
             },
             {
@@ -5448,6 +5690,15 @@
               "publisher": {
                 "@type": "Organization",
                 "name": "SHE.hu"
+              },
+              "image": {
+                "@type": "ImageObject",
+                "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/ebredes-project-book-cover.webp",
+                "isBasedOn": "https://www.banhalmi.art/assets/img/books/book-ebredes/book-ebredes-01.webp",
+                "width": 1281,
+                "height": 1800,
+                "caption": "A fotókönyv eredeti borítója (projektkép, nem sajtófotó)",
+                "creditText": "BANHALMI ART"
               }
             }
           ],
@@ -6158,7 +6409,12 @@
             "height": 960,
             "name": "Látogatók a bécsi Leopold Museum NEU. SACHLICH. kiállításának bejáratánál",
             "isBasedOn": "https://static.wixstatic.com/media/d8992c_da6a0e388e744c8c870b8a773766dcad~mv2.jpeg",
-            "creditText": "Bánhalmi Norbert"
+            "creditText": "Bánhalmi Norbert",
+            "creator": {
+              "@type": "Person",
+              "name": "Bánhalmi Norbert",
+              "@id": "https://www.banhalmi.art/#about"
+            }
           },
           "citation": [
             "https://www.becsiszelet.at/de/post/neu-sachlich-fotografie-leopold-museum-wien-2026"
@@ -6639,7 +6895,12 @@
             "width": 1280,
             "height": 721,
             "name": "Színpadi jelenet a SVUNG Az aranyrózsa című előadásából",
-            "creditText": "Bánhalmi Norbert"
+            "creditText": "Bánhalmi Norbert",
+            "creator": {
+              "@type": "Person",
+              "name": "Bánhalmi Norbert",
+              "@id": "https://www.banhalmi.art/#about"
+            }
           },
           "citation": [
             "https://rolunk.at/magazin/az-aranyrozsa-a-svung-uj-eloadasa/"

@@ -7273,7 +7273,11 @@
           "height": 683,
           "name": "Courts and players at the Hungarian Defence Forces padel tournament in Budapest",
           "isBasedOn": "https://www.flickr.com/photos/vipach/55696043784/",
-          "creditText": "Halász-Kovács Kevin | BANHALMI Photography"
+          "creditText": "Halász-Kovács Kevin | BANHALMI Photography",
+          "creator": {
+            "@type": "Person",
+            "name": "Halász-Kovács Kevin"
+          }
         }
       }
     },
@@ -7324,7 +7328,11 @@
           "height": 683,
           "name": "Arrival at the Hungarian Military Sports Awards in Budapest",
           "isBasedOn": "https://www.flickr.com/photos/vipach/55687053850/",
-          "creditText": "Halász-Kovács Kevin | BANHALMI Photography"
+          "creditText": "Halász-Kovács Kevin | BANHALMI Photography",
+          "creator": {
+            "@type": "Person",
+            "name": "Halász-Kovács Kevin"
+          }
         }
       }
     },
@@ -7344,7 +7352,12 @@
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/kiskegyed-belvedere-cover.webp",
           "isBasedOn": "https://www.flickr.com/photos/vipach/55677031586/",
-          "creditText": "Bánhalmi Norbert / BANHALMI Photography"
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         },
         "citation": [
           "https://www.flickr.com/photos/vipach/albums/72177720337063390/"
@@ -7389,7 +7402,12 @@
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/kiskegyed-belvedere-cover.webp",
           "isBasedOn": "https://www.flickr.com/photos/vipach/55677031586/",
-          "creditText": "Bánhalmi Norbert / BANHALMI Photography"
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         },
         "citation": [
           "https://www.flickr.com/photos/vipach/albums/72177720337063390/"
@@ -7533,7 +7551,11 @@
           "height": 683,
           "name": "Opening ceremony at the 19th Hungarian–Serbian Generals’ Football Match",
           "isBasedOn": "https://www.flickr.com/photos/vipach/55678352592/",
-          "creditText": "Halász-Kovács Kevin | BANHALMI Photography"
+          "creditText": "Halász-Kovács Kevin | BANHALMI Photography",
+          "creator": {
+            "@type": "Person",
+            "name": "Halász-Kovács Kevin"
+          }
         }
       }
     },
@@ -7656,7 +7678,12 @@
           "height": 960,
           "name": "Visitors at the entrance to NEU. SACHLICH. at Vienna’s Leopold Museum",
           "isBasedOn": "https://static.wixstatic.com/media/d8992c_da6a0e388e744c8c870b8a773766dcad~mv2.jpeg",
-          "creditText": "Bánhalmi Norbert"
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         }
       }
     },
@@ -7676,7 +7703,12 @@
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/vipach-spontan-album-cover.webp",
           "isBasedOn": "https://www.flickr.com/photos/vipach/55659618511/",
-          "creditText": "Bánhalmi Norbert · VIPACH"
+          "creditText": "Bánhalmi Norbert · VIPACH",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         },
         "citation": [
           "https://exhibition.vipach.at/",
@@ -7945,7 +7977,12 @@
           "height": 800,
           "name": "Speier Vikó's photograph of the UNIside panel at Service Design Day Budapest",
           "isBasedOn": "https://cms.uniside.hu/wp-content/uploads/2026/10/Photo-2026.-10.-15.-15-19-34-scaled.jpg",
-          "creditText": "Speier Vikó"
+          "creditText": "Speier Vikó",
+          "creator": {
+            "@type": "Person",
+            "name": "Vikó Speier",
+            "@id": "https://www.banhalmiphotography.com/speier-viko/#person"
+          }
         }
       }
     },
@@ -8071,7 +8108,12 @@
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/kiskegyed-kaiser-cover.webp",
           "isBasedOn": "https://www.flickr.com/photos/vipach/55548279924/",
-          "creditText": "Bánhalmi Norbert / BANHALMI Photography"
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         },
         "citation": [
           "https://www.flickr.com/photos/vipach/albums/72177720335803138/",
@@ -8101,7 +8143,12 @@
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/kiskegyed-kaiser-cover.webp",
           "isBasedOn": "https://www.flickr.com/photos/vipach/55548279924/",
-          "creditText": "Bánhalmi Norbert / BANHALMI Photography"
+          "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         },
         "citation": [
           "https://www.flickr.com/photos/vipach/albums/72177720335803138/"
@@ -8220,6 +8267,11 @@
           "copyrightHolder": {
             "@type": "Person",
             "name": "Bánhalmi Norbert"
+          },
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
           }
         },
         "publisher": {
@@ -8399,7 +8451,12 @@
           "height": 683,
           "name": "Helga Tarcsai, right, on stage at the 25th anniversary of Napraforgók",
           "isBasedOn": "https://rolunk.at/wp-content/uploads/2026/04/Medgyesi-Nemeth-Julia-Tarcsai-Helga-1024x683.jpg",
-          "creditText": "Bánhalmi Norbert"
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         }
       }
     },
@@ -8436,7 +8493,12 @@
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/peter-magyar-commons-reference.webp",
           "isBasedOn": "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg",
           "creditText": "Bánhalmi Norbert",
-          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         },
         "publisher": {
           "@type": "Organization",
@@ -8543,7 +8605,12 @@
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/viko-silvia.webp",
           "isBasedOn": "https://www.linkedin.com/posts/silvia-sulciova_megtart%C3%B3-er%C5%91k-bizalom-activity-7454039068788629504-_oTd",
-          "creditText": "Vikó Speier"
+          "creditText": "Vikó Speier",
+          "creator": {
+            "@type": "Person",
+            "name": "Vikó Speier",
+            "@id": "https://www.banhalmiphotography.com/speier-viko/#person"
+          }
         },
         "citation": [
           "https://www.artisbusiness.hu/hu/hireink/ertekkozosseg-az-uzlet-es-muveszet-metszespontjaban-3571/"
@@ -8842,7 +8909,12 @@
           "width": 853,
           "height": 1280,
           "name": "Studio portrait of podcast host Kata Bánhalmi",
-          "creditText": "Bánhalmi Norbert"
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         }
       }
     },
@@ -8868,7 +8940,12 @@
           "height": 683,
           "name": "Portrait of Erzsébet Schneider, published by Rólunk",
           "isBasedOn": "https://rolunk.at/wp-content/uploads/2026/02/SchneiderLisa_foto_BanhalmiNorbert-1024x683.jpg",
-          "creditText": "Bánhalmi Norbert"
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         }
       }
     },
@@ -8934,7 +9011,12 @@
           "width": 1280,
           "height": 721,
           "name": "Stage scene from SVUNG’s production of The Golden Rose",
-          "creditText": "Bánhalmi Norbert"
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         }
       }
     },
@@ -9066,7 +9148,12 @@
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/viko-tudashid.webp",
           "isBasedOn": "https://www.linkedin.com/posts/nora-laduver-0b384a252_tud%C3%A1sh%C3%ADd-p%C3%A1lyav%C3%A1laszt%C3%A1si-tudashid-activity-7420771927390269440-i3Lb",
-          "creditText": "Vikó Speier"
+          "creditText": "Vikó Speier",
+          "creator": {
+            "@type": "Person",
+            "name": "Vikó Speier",
+            "@id": "https://www.banhalmiphotography.com/speier-viko/#person"
+          }
         },
         "publisher": {
           "@type": "Organization",
@@ -9092,7 +9179,12 @@
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/viko-tulipan.webp",
           "isBasedOn": "https://www.linkedin.com/posts/tulipan-foundation_culture-art-creativity-activity-7490857990481395712-mt8C",
-          "creditText": "Vikó Speier"
+          "creditText": "Vikó Speier",
+          "creator": {
+            "@type": "Person",
+            "name": "Vikó Speier",
+            "@id": "https://www.banhalmiphotography.com/speier-viko/#person"
+          }
         },
         "publisher": {
           "@type": "Organization",
@@ -9249,7 +9341,12 @@
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fenymanok-2025-original.webp",
           "isBasedOn": "https://volksgruppen.orf.at/magyarok/stories/3330028/",
-          "creditText": "Bánhalmi Norbert / Bécsi Magyar Iskola"
+          "creditText": "Bánhalmi Norbert / Bécsi Magyar Iskola",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         },
         "publisher": {
           "@type": "Organization",
@@ -10098,7 +10195,12 @@
           "height": 630,
           "name": "Portrait of Tímea Rába from the GLAMOUR interview",
           "isBasedOn": "https://image.glamour.hu/1/b9yktlzaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMtdHJhbnNmb3Jtcy8xLzYyWmt0a3FUVVJCWHk4Mk4yTmhaRGhtWVRkaU5UYzNObUpoTmpJME1UTTFZalZqWldFeU0yTXlaaTVxY0dWbmtaVURBQUROQlV6TkF2c5GTBc0EsM0Cdg",
-          "creditText": "Bánhalmi Norbert"
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         }
       }
     },
@@ -10124,7 +10226,12 @@
           "height": 556,
           "name": "Tímea Rába in two portraits from the Story article",
           "isBasedOn": "https://images.story.hu/1/VPNk9mIaHR0cHM6Ly9pbWFnZXMuc3RvcnkuaHUvMS9NTDRrOWxHYUhSMGNITTZMeTl2WTJSdUxtVjFMM0IxYkhOamJYTXZUVVJCWHk5ak4yUTVNekpoTmkxaVpXVXlMVFF4WmprdFlUTTFPUzAyWVRWaE5HTTFNVEkyTWpVdWFuQmxaNURlQUFHaE1RUZGVAs0EsADCw94AAqEwBaExBA",
-          "creditText": "Bánhalmi Norbert"
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         }
       }
     },
@@ -10297,7 +10404,12 @@
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/collegium-hungaricum-ekf-2023.webp",
           "isBasedOn": "https://volksgruppen.orf.at/magyarok/stories/3214004/",
-          "creditText": "Bánhalmi Norbert"
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         },
         "publisher": {
           "@type": "Organization",
@@ -10735,7 +10847,12 @@
           "height": 682,
           "name": "Norbert Bánhalmi’s photo published by Bridges Magazine, showing a sailboat at sunset.",
           "isBasedOn": "https://sms-bridges.com/wp-content/uploads/2021/11/HU21-OM-Digital-photo-6-1024x682.jpg",
-          "creditText": "Bánhalmi Norbert"
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         }
       }
     },
@@ -10950,6 +11067,17 @@
           "@type": "CreativeWork",
           "name": "Interviews and profiles"
         },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/norbert-banhalmi-archival-portrait.webp",
+          "isBasedOn": "https://commons.wikimedia.org/wiki/File:B%C3%A1nhalmi_Norbert.jpg",
+          "creditText": "Ádám Bernadett",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creator": {
+            "@type": "Person",
+            "name": "Ádám Bernadett"
+          }
+        },
         "publisher": {
           "@type": "Organization",
           "name": "Záridő Magazin"
@@ -11138,7 +11266,12 @@
           "height": 1200,
           "name": "Fashion portrait by Speier Viktória at the Olympus Styled Shoot in Tihany",
           "isBasedOn": "https://static.wixstatic.com/media/b0aee1_a53684bb962442ddb42900fe3ac5b684~mv2.jpg",
-          "creditText": "Speier Viktória"
+          "creditText": "Speier Viktória",
+          "creator": {
+            "@type": "Person",
+            "name": "Vikó Speier",
+            "@id": "https://www.banhalmiphotography.com/speier-viko/#person"
+          }
         }
       }
     },
@@ -11307,7 +11440,12 @@
           "height": 683,
           "name": "Speier Vikó's portrait of Norbert Bánhalmi at the Medvesi Photography Marathon",
           "isBasedOn": "https://static.wixstatic.com/media/b0aee1_4dd599d95c424129aadaa7e1e3a79a4e~mv2.jpg",
-          "creditText": "Speier Vikó"
+          "creditText": "Speier Vikó",
+          "creator": {
+            "@type": "Person",
+            "name": "Vikó Speier",
+            "@id": "https://www.banhalmiphotography.com/speier-viko/#person"
+          }
         }
       }
     },
@@ -11437,7 +11575,12 @@
           "height": 799,
           "name": "Christone promotional portrait credited to Viko Speier in Artist Reach",
           "isBasedOn": "https://thepactmusicsociety.wordpress.com/wp-content/uploads/2020/06/img_0313.jpg",
-          "creditText": "Viko Speier"
+          "creditText": "Viko Speier",
+          "creator": {
+            "@type": "Person",
+            "name": "Vikó Speier",
+            "@id": "https://www.banhalmiphotography.com/speier-viko/#person"
+          }
         }
       }
     },
@@ -11589,7 +11732,12 @@
           "height": 1000,
           "name": "Fekete Borpince photograph by Vikó Speier, from the original Balatoni Bormámor charity project gallery",
           "isBasedOn": "https://static.wixstatic.com/media/94a708_9d94b7a7689547e885cfb82b7c5440ef~mv2.jpg",
-          "creditText": "Speier Vikó"
+          "creditText": "Speier Vikó",
+          "creator": {
+            "@type": "Person",
+            "name": "Vikó Speier",
+            "@id": "https://www.banhalmiphotography.com/speier-viko/#person"
+          }
         }
       }
     },
@@ -12114,7 +12262,12 @@
           "height": 800,
           "name": "Sunrise ride by Viktória Speier, My City 2016 Public Choice award photograph in her own media archive",
           "isBasedOn": "https://static.wixstatic.com/media/94a708_d763cc8c6891438da2c93a47f2243cfe~mv2.jpg",
-          "creditText": "Viktória Speier"
+          "creditText": "Viktória Speier",
+          "creator": {
+            "@type": "Person",
+            "name": "Vikó Speier",
+            "@id": "https://www.banhalmiphotography.com/speier-viko/#person"
+          }
         }
       }
     },
@@ -12744,7 +12897,12 @@
           "height": 831,
           "name": "Portrait of Botond R. Pap, Office & Event Manager, published by AmCham Austria",
           "isBasedOn": "https://amcham.at/wp-content/uploads/2026/03/55064631291_76cb001d06_o_edit2-edited.jpg",
-          "creditText": "Bánhalmi Norbert"
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert",
+            "@id": "https://www.banhalmi.art/#about"
+          }
         }
       }
     },

@@ -418,7 +418,7 @@ for (const [route, service] of pages) {
       order:[...card.querySelectorAll(':scope > [data-reference-slot], :scope > .reference-card-content > [data-reference-slot]')].map(e=>e.dataset.referenceSlot),
       empty:[...card.querySelectorAll(':scope > [data-reference-slot], :scope > .reference-card-content > [data-reference-slot]')].map(n=>n.textContent.trim()||n.querySelector('img')?'':n.dataset.referenceSlot).filter(Boolean),
       folded:card.querySelectorAll('details').length,
-      images:card.querySelectorAll('img').length,
+      images:[...card.querySelectorAll('img')].filter(n=>n.closest('[data-reference-card]')===card).length,
       afterPhoto:!!card.querySelector('figure figcaption'),
       unlabelled:card.querySelectorAll('.reference-source-disclosure a:not([data-reference-source-name]):not([data-reference-person])').length,
       appearance:card.hasAttribute('data-reference-appearance'),
@@ -431,7 +431,7 @@ for (const [route, service] of pages) {
       expect(card.title).toBeTruthy();
       expect(card.empty).toEqual([]);
       expect(card.folded).toBe(card.appearance?0:1);
-      expect(card.images).toBeLessThanOrEqual(card.appearance?0:1);
+      expect(card.images).toBe(1);
       expect(card.afterPhoto).toBe(false);
       expect(card.unlabelled).toBe(0);
       expect(card.escapedLinks).toEqual([]);
@@ -440,11 +440,11 @@ for (const [route, service] of pages) {
     const topLevelCards=await catalog.locator('.reference-work-list > li > article[data-reference-card]').count();
     expect(cards.filter(c=>!c.appearance)).toHaveLength(topLevelCards);
     expect(cards.filter(c=>c.appearance).length).toBeGreaterThan(0);
-    expect(new Set(cards.map(v=>v.variant))).toEqual(new Set(['featured','film','portrait','project','wiki','illustrated','unillustrated']));
+    expect(new Set(cards.map(v=>v.variant))).toEqual(new Set(['featured','film','portrait','project','wiki','illustrated']));
     for(const card of cards)assertCard(card);
     expect(cards.filter(c=>c.order.includes('media')).length).toBeGreaterThan(200);
     const linkOnly=cards.filter(c=>!c.appearance&&!c.order.includes('media'));
-    expect(linkOnly.map(c=>c.id).sort()).toEqual(['reference-entry-e414ce7f314896a3c5b7']);
+    expect(linkOnly).toHaveLength(0);
     // The second former link-only project now has a verified publication-spread image.
     await expect(catalog.locator('#reference-entry-f93e4b8800f85c1580c4 [data-reference-source-capture="publication-spread"] img')).toHaveCount(1);
     expect(linkOnly.every(c=>c.images===0&&c.order.includes('sources'))).toBe(true);

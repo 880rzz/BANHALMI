@@ -25,11 +25,12 @@ test('Hungarian dates, names and the source count preserve meaningful wrapping; 
   summary:'<p>Megjelent 2026. március 15. után.</p>',media:'<figure id="alternate"><img src="/archive.webp" alt="Exact photo"><figcaption>Photo credit</figcaption></figure>',
   primary:['<a href="https://youtube.com/watch?v=abcdefghijk">Videó</a>'],onNarrative:(_,text)=>{narrative=text}});
  assert.match(narrative,/2026\.\u00a0március\u00a015\./); assert.match(appearance,/Magyar\u00a0Péter/);
- assert.doesNotMatch(appearance,/<(?:img|details|summary)\b/);
- assert.match(appearance,/id="alternate".*href="\/archive.webp"/);
+ assert.match(appearance,/<figure data-reference-appearance-visual id="alternate"><img src="\/archive.webp" alt="Exact photo">/);
+ assert.doesNotMatch(appearance,/<(?:details|summary)\b/);
+ assert.match(appearance,/id="alternate".*src="\/archive.webp"/);
  const group=renderReferenceCard({title:'Projekt',label:referenceSourceLabel[2],count:2,sources:appearance});
  assert.match(group,/források\u00a0<span class="reference-source-count">\(2\)<\/span>/);
- assert.equal([...group.matchAll(/<details\b/g)].length,1);
+ assert.equal([...group.matchAll(/<details\b/g)].length,1);assert.equal([...group.matchAll(/<img\b/g)].length,1);
 });
 test('Scope verified people and keep one clickable canonical URL even when source chips add spans',()=>{
  const card=renderReferenceCard({title:'Known scope',attributes:'id="published-amcham-empowerus-launch"',

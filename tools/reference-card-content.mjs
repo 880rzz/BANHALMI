@@ -103,6 +103,8 @@ function collectLinks(fragment,refs) {
 }
 function sourcesWithoutExtraImages(fragment,i){
  return fragment.replace(figurePattern,fig=>{
+  // Preserve the single verified illustration on each independently documented project appearance.
+  if(/<figure\b[^>]*\bdata-reference-appearance-visual(?:\s|>)/i.test(fig))return fig;
   const id=attr(fig.match(/^<figure\b([^>]*)>/i)?.[1]||'','id');
   const src=attr(fig.match(/<img\b([^>]*)>/i)?.[1]||'','src');
   const alt=attr(fig.match(/<img\b([^>]*)>/i)?.[1]||'','alt');
@@ -128,9 +130,9 @@ export function renderReferenceCard({
  const refs=[], demoted=[], i=localeOf(label);
  const local=x=>relocate?collectLinks(from([x]),refs):from([x]);
  const mediaHtml=from([media]), figures=[...mediaHtml.matchAll(figurePattern)];
- const focal=takeCaption(subordinate?'':figures.length?figures[0][0]:mediaHtml);
- const visual=focal.visual;
- demoted.push(...figures.slice(subordinate?0:1).map(f=>f[0]));
+ const focal=takeCaption(figures.length?figures[0][0]:mediaHtml);
+ const visual=subordinate?focal.visual.replace(/<figure\b/,'<figure data-reference-appearance-visual'):focal.visual;
+ demoted.push(...figures.slice(1).map(f=>f[0]));
  const scope=new Set([...personScope,...(attributes+' '+from([details,aliases])).matchAll(/(?:id|data-project-story)="([^"]+)"/g)].map(x=>typeof x==='string'?x:x[1]));
  const fieldIds=[...attributes.matchAll(/(?:^|\s)id="([^"]+)"/g)].map(x=>x[1]);
  const portraitProfile=fieldIds.map(id=>portraitProfiles.get(id)).find(Boolean);
@@ -163,7 +165,7 @@ export function renderReferenceCard({
  const summaryLabel=escape(label)+(count?' <span class="reference-source-count">('+escape(count)+')</span>':'');
  const disclosed=evidence&&!subordinate?'<details class="reference-publication-links reference-source-disclosure'+(variant==='project'?' project-appearances':'')+'"><summary><span>'+summaryLabel+'</span></summary>'+evidence+'</details>':evidence;
  return '<article class="reference-card reference-media-row'+(classes?' '+classes:'')+'" data-reference-card="'+escape(variant)+'"'+(subordinate?' data-reference-appearance':'')+artAttrs+'>'+
-   block('div','media',subordinate?'':visual,' class="reference-card-media"')+
+   block('div','media',visual,' class="reference-card-media"')+
    '<div class="reference-card-content reference-media-text'+(contentClasses?' '+contentClasses:'')+'">'+
    block(subordinate?'h4':'h3','title',nameTitle,(titleId?' id="'+escape(titleId)+'"':'')+' class="reference-card-title"')+
    block('div','meta',metaCopy,' class="reference-card-meta"')+

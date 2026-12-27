@@ -1,0 +1,32 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {buildPhotoAttribution,addExactPhotoAttribution} from '../tools/reference-image-attribution.mjs';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const base='https://www.banhalmiphotography.com';
+const map=buildPhotoAttribution(read,base);
+const at=path=>map.get(base+'/assets/img/events/reference-covers/'+path+'.webp');
+test('Exact single named photo provenance, no mixed or third-party graphic inference',()=>{
+ assert.equal(at('owner-selected-padel-budapest-2026').creator.name,'Halász-Kovács Kevin');
+ assert.equal(at('viko-service-design-day-photo').creator.name,'Vikó Speier');
+ assert.equal(at('rolunk-schneider-erzsebet').creator.name,'Bánhalmi Norbert');
+ assert.equal(at('owner-selected-michael-lackner-empowerus-keynote-2026'),undefined);
+ assert.equal(at('menopauza-szexi-publisher-front-cover'),undefined);
+ assert.equal(at('legacy-gramofon-zadory'),undefined);
+ assert.equal(at('owner-selected-vienna-family-network-team-2026'),undefined);
+ for(const x of map.values())assert.deepEqual(Object.keys(x).sort(),['creator','creditText']);
+});
+test('Enrichment preserves existing credit, creator and rights; unknown source unchanged',()=>{
+ const url=base+'/assets/img/events/reference-covers/owner-selected-padel-budapest-2026.webp';
+ const node={'@type':'ImageObject',contentUrl:url,creditText:'Existing exact credit',license:'https://example.test/rights'};
+ const x=addExactPhotoAttribution(node,map);
+ assert.equal(x.creator.name,'Halász-Kovács Kevin');
+ assert.equal(x.creditText,node.creditText);
+ assert.equal(x.license,node.license);
+ assert.equal(x.acquireLicensePage,undefined);
+ assert.equal(x.copyrightHolder,undefined);
+ const unknown={'@type':'ImageObject',contentUrl:'https://example.test/screenshot.webp',creditText:'Bánhalmi Norbert'};
+ assert.deepEqual(addExactPhotoAttribution(unknown,map),unknown);
+ const own={...node,creator:{'@type':'Person',name:'Existing exact author'}};
+ assert.deepEqual(addExactPhotoAttribution(own,map),own);
+});
