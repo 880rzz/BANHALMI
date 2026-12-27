@@ -1,3 +1,5 @@
+import {sourceEvidenceNode} from './helpers/reference-archive-facts.mjs';
+import {referenceSearchProjection} from '../tools/reference-search-projection.mjs';
 import fs from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -49,8 +51,9 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
   for(const entry of node.hasPart)anchor(getId(entry['@id']));
  }
  const touch=find('project-touch').hasPart;
- assert.deepEqual(touch.map(r=>r.about.startDate).sort(),['2024-02-14','2024-05-15']);
- assert.ok(touch.every(r=>r.uploadDate==='2026-10-28'));
+ assert.deepEqual(touch.map(r=>r.about.temporalCoverage).sort(),['2024-02-14','2024-05-15']);
+ assert.ok(touch.every(r=>r.datePublished==='2026-10-28'&&r['@type']==='CreativeWork'));
+ assert.ok(sourceEvidenceNode(find('project-touch')).hasPart.every(r=>r.uploadDate==='2026-10-28'&&r['@type']==='VideoObject'));
  const ebredes=find('project-ebredes').hasPart;
  assert.equal(ebredes.filter(x=>x.isBasedOn.startsWith('https://she.life.hu/')).length,4);
  assert.equal(ebredes.find(x=>x.isBasedOn.includes('veol.hu')).datePublished,'2018-03-08');
@@ -105,7 +108,7 @@ for(const [path,locale] of files)test('Visible reference and schema anchors agre
  assert.equal(new Set(wiki.itemListElement.map(x=>x.item.name)).size,7);
  const visit=find('story-peter-magyar-official-vienna-visit-2026');
  anchor(getId(visit['@id']));
- assert.equal(visit.startDate,'2026-05-21');
+ assert.equal(visit.temporalCoverage,'2026-05-21');assert.equal(sourceEvidenceNode(visit).startDate,'2026-05-21');
  assert.deepEqual(visit.subjectOf.map(x=>x.datePublished),['2026-05-24','2026-06-16']);
  assert.equal(visit.subjectOf[1].image.dateCreated,'2026-05-21');
  assert.equal(visit.subjectOf[1].image.creator.name,'Bánhalmi Norbert');
@@ -157,4 +160,49 @@ for(const [path,locale] of files)test('Consolidated archival references preserve
    assert.ok(!image.creator&&!image.license&&!image.copyrightHolder&&!image.acquireLicensePage);
   }
  }
+});
+
+test('Only eligible native video metadata is projected; original archival roles and linked sources remain exact in the public evidence feed',()=>{
+ const evidence=JSON.parse(fs.readFileSync('reference-archive-facts.json','utf8'));
+ const walk=(x,fn)=>{if(Array.isArray(x))x.forEach(v=>walk(v,fn));else if(x&&typeof x==='object'){fn(x);Object.values(x).forEach(v=>walk(v,fn));}};
+ for(const [path,locale] of files){
+  const html=fs.readFileSync(path.slice(1)+'index.html','utf8');
+  assert.match(html,/<link rel="alternate" href="\/reference-archive-facts\.json"/);
+  const scripts=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+  const ids=new Map();let historic=0,social=0,videos=0;
+  scripts.forEach(x=>walk(x,n=>{
+   assert.ok(!['Event','SocialMediaPosting','DiscussionForumPosting','VideoObject'].includes(n['@type']),n.name||n.url);
+   if(n['@id']&&n['@type'])ids.set(n['@id'],n);
+   if(n.genre==='Historical event record')historic++;
+   if(n.genre==='External social media publication')social++;
+   if(n.genre==='External archival video')videos++;
+  }));
+  const source=evidence.locales[locale];assert.equal(source.page,base+path);
+  for(const record of source.records){const rendered=ids.get(record['@id']);assert.ok(rendered,record['@id']);assert.deepEqual(rendered,referenceSearchProjection(record));}
+  const counts={Event:0,SocialMediaPosting:0,VideoObject:0};
+  const originals=[...source.records,JSON.parse(fs.readFileSync('event-publication-index.json','utf8'))];
+  originals.forEach(n=>walk(n,v=>{if(Object.hasOwn(counts,v['@type']))counts[v['@type']]++}));
+  assert.equal(historic,counts.Event);assert.equal(social,counts.SocialMediaPosting);assert.equal(videos,counts.VideoObject);
+  assert.ok(historic>0&&social>0&&videos>0);
+ }
+ for(const path of ['/event-photography/','/de-at/eventfotografie/','/hu/rendezvenyfotozas/']){
+  const html=fs.readFileSync(path.slice(1)+'index.html','utf8');
+  const match=html.match(/<script[^>]+data-banhalmi-event-film="true"[^>]*>([\s\S]*?)<\/script>/);
+  const film=JSON.parse(match[1]);assert.equal(film['@type'],'VideoObject');assert.equal(film.uploadDate,'2026-12-21T23:25:48+01:00');
+  assert.match(film.contentUrl,/banhalmi-event-showreel\.mp4$/);assert.match(film.thumbnailUrl,/banhalmi-event-showreel-poster\.webp$/);
+ }
+});
+
+
+test('Private CV and brand references do not offer unsupported reuse; Commons authorship is exact',()=>{
+ const groups=[[['portrait/index.html','hu/portre/index.html','de-at/portrait/index.html'],'cv-reference-',5],[['lifestyle/index.html','hu/brand/index.html','de-at/brand/index.html'],'brand-reference-',3]];
+ for(const [pages,part,count] of groups)for(const page of pages){
+  const html=fs.readFileSync(page,'utf8'),found=[];
+  function walk(x){if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x==='object'){if(x['@type']==='ImageObject'&&x.contentUrl?.includes(part))found.push(x);Object.values(x).forEach(walk)}}
+  for(const m of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))walk(JSON.parse(m[1]));
+  assert.ok(found.length>=count);for(const n of found){assert.equal(n.license,base+'/terms-conditions/');assert.equal(n.acquireLicensePage,undefined,'The existing rights policy explicitly withholds acquisition for these client gallery photos');assert.equal(n.creator['@id'],'https://www.banhalmi.art/#about');}
+ }
+ const sample={'@type':'ImageObject',isBasedOn:'https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg',license:'https://creativecommons.org/licenses/by-sa/4.0/',copyrightHolder:{'@type':'Person','@id':'https://www.banhalmi.art/#about',name:'Bánhalmi Norbert'}};
+ const verified=referenceSearchProjection(sample);assert.equal(verified.creator.name,'Bánhalmi Norbert');assert.equal(verified.creditText,'Bánhalmi Norbert');assert.equal(verified.acquireLicensePage,sample.isBasedOn);
+ const screenshot=referenceSearchProjection({'@type':'ImageObject',creditText:'Publisher'});assert.equal(screenshot.license,undefined);assert.equal(screenshot.copyrightNotice,undefined);
 });

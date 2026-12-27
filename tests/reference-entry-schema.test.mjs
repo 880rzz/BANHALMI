@@ -1,3 +1,4 @@
+import {sourceEvidenceNode} from './helpers/reference-archive-facts.mjs';
 
 import fs from 'node:fs';
 import {test} from 'node:test';
@@ -219,7 +220,11 @@ test('Opt-in event facts and press references preserve visible evidence and sepa
    return node['@graph']||[node];
   });
   for(const [id,fact] of verifiedFacts){
-   const pageNode=graph.find(n=>n['@id']===canonical+'#'+id);
+   const projected=graph.find(n=>n['@id']===canonical+'#'+id);
+   const pageNode=sourceEvidenceNode(projected);
+   assert.equal(projected.about['@type'],'CreativeWork');
+   assert.equal(projected.about.temporalCoverage,fact.endDate?fact.eventDate+'/'+fact.endDate:fact.eventDate);
+   assert.deepEqual(projected.about.contentLocation,pageNode.about.location);
    const attrs=html.match(new RegExp('<article\\b[^>]*\\bid="'+id+'"[^>]*>[\\s\\S]*?<\\/article>'))?.[0];
    assert.ok(attrs?.includes(fact.source),id+' checked source remains visible');
    if(fact.visibleIntro)assert.ok(attrs.includes(fact.venue)&&pageNode.description.includes(fact.venue));
@@ -272,7 +277,7 @@ test('Reference covers use exact catalog rights or verified original Wikimedia r
   const wikimedia=primaryImages.filter(x=>wikiRights.has(x.contentUrl));
   assert.equal(wikimedia.length,6,'six standalone Wiki portraits; Magyar remains subordinate to his existing project');
   for(const image of wikimedia){const r=wikiRights.get(image.contentUrl);assert.equal(image.license,r.photoLicense);assert.equal(image.acquireLicensePage,r.source);assert.equal(image.creator.name,r.credits);assert.equal(image.copyrightHolder.name,r.credits);assert.equal(image.isBasedOn.contentUrl,r.original.url);}
-  assert.equal(primaryImages.filter(x=>x.acquireLicensePage&&!reviewedCoverURLs.has(x.contentUrl)&&!wikiRights.has(x.contentUrl)).length,0);
+  for(const image of primaryImages.filter(x=>x.acquireLicensePage&&!reviewedCoverURLs.has(x.contentUrl)&&!wikiRights.has(x.contentUrl))){assert.match(image.acquireLicensePage,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);assert.ok(image.license.startsWith('https://creativecommons.org/licenses/'));assert.ok([image.isBasedOn].flat().includes(image.acquireLicensePage));}
  }
 });
 
@@ -342,7 +347,7 @@ test('Signature 40 publication and headshot commission retain separate dates, en
   assert.equal(node.about.about.jobTitle,p.subject.roles[i]);
   assert.equal(node.about.locationCreated.address.addressLocality,'Budapest');
   assert.equal(node.about.temporalCoverage,'2024-08-14');
-  assert.deepEqual(node.about.citation[0],{'@type':'SocialMediaPosting',url:p.source,publisher:{'@type':'Organization',name:'Signature 40'}});
+  assert.equal(node.about.citation[0]['@type'],'CreativeWork');assert.deepEqual(sourceEvidenceNode(node).about.citation[0],{'@type':'SocialMediaPosting',url:p.source,publisher:{'@type':'Organization',name:'Signature 40'}});
   for(const image of [node.image,candidates[0].image]){
    assert.equal(image.isBasedOn,p.source);
    assert.equal(image.width,749);
@@ -379,8 +384,9 @@ test('Five books have one stable ISBN-bearing card, localized archive and eviden
     assert.equal(node.image.height,792);
     assert.equal((card.match(/<img\b/g)||[]).length,1);
     assert.ok(card.includes('menopauza-szexi-publisher-front-cover.webp'));
-    assert.equal(node.about.subjectOf.location.address.addressLocality,'Budapest');
-    assert.equal(node.about.subjectOf.startDate,'2026-11-13');
+    assert.equal(node.about.subjectOf.contentLocation.address.addressLocality,'Budapest');
+    assert.equal(node.about.subjectOf.temporalCoverage,'2026-11-13');
+    assert.equal(sourceEvidenceNode(node).about.subjectOf.startDate,'2026-11-13');
    }
    for(const source of b.externalSources||[]){
     const href=source.url.replaceAll('&','&amp;');

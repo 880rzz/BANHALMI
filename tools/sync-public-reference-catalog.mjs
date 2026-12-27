@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {archiveFactsRoute,hasArchiveType,referenceSearchProjection} from './reference-search-projection.mjs';
 import {referenceRecordAnchor} from './reference-entry-identity.mjs';
 import {referenceElement} from './reference-entry-schema.mjs';
 import {addVisibleRelationships,buildPublicRelationships,checkVisibleRelationships,ownerCommissioningClaim,relationshipRoute} from './reference-public-relationships.mjs';
@@ -16,6 +17,7 @@ const paths=['/references/','/de-at/referenzen/','/hu/referenciak/'];
 const languages=['en','de-AT','hu-HU'];
 const referenceServicePaths=[["/portrait/","/lifestyle/","/event-photography/"],["/de-at/portrait/","/de-at/brand/","/de-at/eventfotografie/"],["/hu/portre/","/hu/brand/","/hu/rendezvenyfotozas/"]];
 const uri=base+'/public-reference-catalog.json';
+const archiveFacts={schemaVersion:'1.0',description:'Source-linked historical event, publication and video evidence from the three reference pages. Not current event listings, ticket offers, forum posts or watch pages. A source credit, mention or appearance is not proof of endorsement or commission.',locales:{}};
 const publicRelationships=buildPublicRelationships(read('data/reference-public-relationship-evidence.json'),base,paths,languages,read('data/reference-public-commissioning-approvals.json'));
 const types={
   event:['Event publication','Eventveröffentlichung','Rendezvénymegjelenés'],
@@ -1424,6 +1426,10 @@ const curatedProjectGroups=read('data/reference-verified-project-groups.json').m
 });
 for(const key of firstPartyWorkAlbums.keys())if(!curatedProjectGroups.some(p=>p.id===key))throw Error('Unresolved Flickr work album: '+key);
 const projectPrimaryCount=curatedProjectGroups.filter(p=>p.primarySource).length;
+function projectArchiveGraph(graph,i){
+ archiveFacts.locales[languages[i]]={page:base+paths[i],records:graph['@graph'].filter(hasArchiveType)};
+ return referenceSearchProjection(graph);
+}
 const schemaTag=value=>'<script type="application/ld+json">'+JSON.stringify(value).replaceAll('<','\\u003c')+'</script>';
 function referenceGraph(path,i,years,undated){
  const canonical=base+path, lang=languages[i];
@@ -1612,7 +1618,7 @@ for(const [i,path] of paths.entries()){
   model.primary=[externalMedia(r.url,labels[i].link),...row.sources.map((u,j)=>externalMedia(u,row.sourceLabels[i][j+1]||labels[i].context))];
   illustrated.set(row.spotlight,model);
  }
- const wikiSchema=schemaTag(wikiGallerySchema(base,path,i));
+ const wikiSchema=schemaTag(referenceSearchProjection(wikiGallerySchema(base,path,i)));
  const l=labels[i], c=copy[i];
  const dated=timelineItems.filter(x=>x.date), undated=timelineItems.filter(x=>!x.date);
  const years=[...new Set([...dated.map(x=>x.date.slice(0,4)),...wikiRecords.map(x=>x.uploadDate.slice(0,4)),...filmYears.keys()].filter(x=>x!=='undated'))].sort((a,b)=>b.localeCompare(a));
@@ -1632,7 +1638,8 @@ for(const [i,path] of paths.entries()){
  if(replaced!==1)throw Error('Missing unique reference CollectionPage schema: '+file);
  const feeds=['Public references and sources','Öffentliche Referenzen und Quellen','Nyilvános referenciák és források'];
  src=src.replace(/<link rel="alternate" href="\/public-reference-catalog\.json" type="application\/json" title="[^"]*">\n?/g,'')
-  .replace('</head>','<link rel="alternate" href="/public-reference-catalog.json" type="application/json" title="'+escape(feeds[i])+'">\n</head>');
+  .replace(/<link rel="alternate" href="\/reference-archive-facts\.json" type="application\/json" title="[^"]*">\n?/g,'')
+  .replace('</head>','<link rel="alternate" href="/public-reference-catalog.json" type="application/json" title="'+escape(feeds[i])+'">\n<link rel="alternate" href="'+archiveFactsRoute+'" type="application/json" title="'+escape(['Historical reference facts','Historische Referenzdaten','Történeti referenciaadatok'][i])+'">\n</head>');
  src=src.replace(/<link rel="alternate" href="\/public-reference-relationships\.json" type="application\/json" title="[^"]*">\n?/g,'')
    .replace('</head>','<link rel="alternate" href="'+relationshipRoute+'" type="application/json" title="'+escape(publicRelationships.document.name[languages[i]])+'">\n</head>');
  const block=(heading,rs,id,films,open=false)=>{
@@ -1739,7 +1746,7 @@ for(const [i,path] of paths.entries()){
  const html=marker+'\n'+renderWikiPortraitIndex(i,escape)+'\n<section class="public-reference-catalog section event-publication-section" id="public-reference-catalog" aria-labelledby="public-reference-title" data-service-evidence="event-registry">\n'+
    '<div class="container wrap"><span id="reference-source-archive" data-reference-legacy tabindex="-1"></span><h2 id="public-reference-title">'+escape(f.title)+'</h2><p class="public-reference-intro">'+escape(f.intro)+'</p>'+
    yearPicker+'\n'+years.map(year=>block(year,dated.filter(r=>r.date.startsWith(year)),'public-reference-'+year,filmYears.get(year)||[],year==='2026')).join('\n')+'\n'+(undated.length||filmYears.has('undated')?block(l.path,undated,'public-reference-undated',filmYears.get('undated')||[]):'')+
-   '\n</div></section>\n'+schemaTag({...reference.graph,'@graph':[...reference.graph['@graph'],...yearNodes,...entryNodes]})+'\n'+wikiSchema+'\n<script src="/assets/js/reference-explorer.js?v=one-source-fold-20261221" defer></script>\n'+end;
+   '\n</div></section>\n'+schemaTag(projectArchiveGraph({...reference.graph,'@graph':[...reference.graph['@graph'],...yearNodes,...entryNodes]},i))+'\n'+wikiSchema+'\n<script src="/assets/js/reference-explorer.js?v=one-source-fold-20261221" defer></script>\n'+end;
  const topics=[
   ['Some moments catch our eye at a business event or during a portrait session; other work finds its audience on a gallery wall. Alongside the images we make for brands, this archive follows where our photographs went next: into the press, onto Wikipedia and into professional archives.',
    ['business event','portrait session','gallery wall']],
@@ -1841,4 +1848,5 @@ for(const row of json.itemListElement){
  if(context)row.item.citation=[...new Set([...(Array.isArray(row.item.citation)?row.item.citation:row.item.citation?[row.item.citation]:[]),...context.urls])];
 }
 save('public-reference-catalog.json',JSON.stringify(json,null,2)+'\n');
+save(archiveFactsRoute.slice(1),JSON.stringify(archiveFacts,null,2)+'\n');
 save(relationshipRoute.slice(1),JSON.stringify(publicRelationships.document,null,2)+'\n');
