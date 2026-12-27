@@ -630,6 +630,39 @@
         },
         {
           "@type": "CreativeWork",
+          "@id": "https://www.banhalmiphotography.com/references/#transferred-reference-27",
+          "url": "https://www.banhalmiphotography.com/references/#transferred-reference-27",
+          "name": "Vértesszőlős nostalgia bus excursion",
+          "inLanguage": "en",
+          "isBasedOn": [
+            "https://www.facebook.com/share/p/1Cei4JkWjZ/",
+            "https://mnmkk.hu/esemenyek/nosztalgiabuszos-regeszeti-asataslatogatas-vertesszolos"
+          ],
+          "description": "The Hungarian National Museum organised a nostalgia-bus excursion to Vértesszőlős on 27 September 2025. Its post of 30 September credited the photographs to Bánhalmi Norbert.",
+          "text": "Archaeologist György Lengyel guided visitors through the prehistoric site and excavation, as stated in the museum’s programme and report. This image of the empty vintage bus is an original photograph from Norbert’s archive of the outing; it is not asserted to be the exact frame published in the Facebook post.",
+          "about": {
+            "@type": "Event",
+            "name": "Vértesszőlős nostalgia bus excursion",
+            "startDate": "2025-09-27",
+            "isBasedOn": "https://mnmkk.hu/esemenyek/nosztalgiabuszos-regeszeti-asataslatogatas-vertesszolos"
+          },
+          "image": {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/vertesszolos-nosztalgiabusz-20250927.webp",
+            "isBasedOn": "https://www.banhalmiphotography.com/assets/img/references/media/vertesszolos-nosztalgiabusz-20250927.webp",
+            "width": 1200,
+            "height": 800,
+            "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+            "creator": {
+              "@type": "Person",
+              "@id": "https://www.banhalmi.art/#about",
+              "name": "Bánhalmi Norbert"
+            },
+            "dateCreated": "2025-09-27"
+          }
+        },
+        {
+          "@type": "CreativeWork",
           "@id": "https://www.banhalmiphotography.com/references/#transferred-reference-28",
           "url": "https://www.banhalmiphotography.com/references/#transferred-reference-28",
           "name": "27th Hungarian Folk Dance Meeting in Vienna",
@@ -3370,6 +3403,39 @@
         },
         {
           "@type": "CreativeWork",
+          "@id": "https://www.banhalmiphotography.com/de-at/referenzen/#transferred-reference-27",
+          "url": "https://www.banhalmiphotography.com/de-at/referenzen/#transferred-reference-27",
+          "name": "Nostalgiebus-Ausflug nach Vértesszőlős",
+          "inLanguage": "de-AT",
+          "isBasedOn": [
+            "https://www.facebook.com/share/p/1Cei4JkWjZ/",
+            "https://mnmkk.hu/esemenyek/nosztalgiabuszos-regeszeti-asataslatogatas-vertesszolos"
+          ],
+          "description": "Das Ungarische Nationalmuseum organisierte am 27. September 2025 einen Nostalgiebus-Ausflug nach Vértesszőlős. Im Beitrag vom 30. September wurde Norbert Bánhalmi als Fotograf genannt.",
+          "text": "Der Archäologe György Lengyel führte die Gäste durch die prähistorische Fundstätte und Ausgrabung, wie Programm und Bericht des Museums belegen. Dieses Bild des leeren Nostalgiebusses stammt aus Norberts Fotoarchiv des Ausflugs; es wird nicht behauptet, dass genau dieses Bild im Facebook-Beitrag erschien.",
+          "about": {
+            "@type": "Event",
+            "name": "Nostalgiebus-Ausflug nach Vértesszőlős",
+            "startDate": "2025-09-27",
+            "isBasedOn": "https://mnmkk.hu/esemenyek/nosztalgiabuszos-regeszeti-asataslatogatas-vertesszolos"
+          },
+          "image": {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/vertesszolos-nosztalgiabusz-20250927.webp",
+            "isBasedOn": "https://www.banhalmiphotography.com/assets/img/references/media/vertesszolos-nosztalgiabusz-20250927.webp",
+            "width": 1200,
+            "height": 800,
+            "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+            "creator": {
+              "@type": "Person",
+              "@id": "https://www.banhalmi.art/#about",
+              "name": "Bánhalmi Norbert"
+            },
+            "dateCreated": "2025-09-27"
+          }
+        },
+        {
+          "@type": "CreativeWork",
           "@id": "https://www.banhalmiphotography.com/de-at/referenzen/#transferred-reference-28",
           "url": "https://www.banhalmiphotography.com/de-at/referenzen/#transferred-reference-28",
           "name": "27. Ungarisches Volkstanztreffen in Wien",
@@ -6106,6 +6172,39 @@
             "name": "Hungarian Defence Forces / HOSOSZ — Tekerj a sereggel!",
             "startDate": "2026-06-06",
             "isBasedOn": "https://honvedelem.hu/hirek/ismet-tekert-a-sereg.html"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://www.banhalmiphotography.com/hu/referenciak/#transferred-reference-27",
+          "url": "https://www.banhalmiphotography.com/hu/referenciak/#transferred-reference-27",
+          "name": "Vértesszőlősi nosztalgiabuszos kirándulás",
+          "inLanguage": "hu-HU",
+          "isBasedOn": [
+            "https://www.facebook.com/share/p/1Cei4JkWjZ/",
+            "https://mnmkk.hu/esemenyek/nosztalgiabuszos-regeszeti-asataslatogatas-vertesszolos"
+          ],
+          "description": "A Magyar Nemzeti Múzeum 2025. szeptember 27-én nosztalgiabuszos kirándulást szervezett Vértesszőlősre. A szeptember 30-án megjelent bejegyzés a fotókat Bánhalmi Norbertnek tulajdonítja.",
+          "text": "A múzeum programja és beszámolója szerint dr. Lengyel György régész mutatta be a látogatóknak az őskori lelőhelyet és ásatást. Az üres nosztalgiabuszról készült kép Norbert eredeti, a kirándulás során készült archív fotója; nem állítjuk, hogy a Facebook-bejegyzésben pontosan ez a képkocka jelent meg.",
+          "about": {
+            "@type": "Event",
+            "name": "Vértesszőlősi nosztalgiabuszos kirándulás",
+            "startDate": "2025-09-27",
+            "isBasedOn": "https://mnmkk.hu/esemenyek/nosztalgiabuszos-regeszeti-asataslatogatas-vertesszolos"
+          },
+          "image": {
+            "@type": "ImageObject",
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/vertesszolos-nosztalgiabusz-20250927.webp",
+            "isBasedOn": "https://www.banhalmiphotography.com/assets/img/references/media/vertesszolos-nosztalgiabusz-20250927.webp",
+            "width": 1200,
+            "height": 800,
+            "creditText": "Bánhalmi Norbert / BANHALMI Photography",
+            "creator": {
+              "@type": "Person",
+              "@id": "https://www.banhalmi.art/#about",
+              "name": "Bánhalmi Norbert"
+            },
+            "dateCreated": "2025-09-27"
           }
         },
         {
