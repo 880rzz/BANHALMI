@@ -597,6 +597,12 @@ for(const image of read('data/reference-priority-covers.json')){
     "sourceSha256": "2f5b670ff2f7909d1d54d925a73fdbe8624ad05935cf8ed9e404ddf43df23425",
     "sourcePage": "https://epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf#page=10"
   },
+  "https://mokapodcast.libsyn.com/website/115-speier-vik": {
+    "kind": "original-desktop-view",
+    "publisher": "MÓKA Podcast · Libsyn",
+    "sourceSha256": "50498b2b0abcdc68ee66884dadb80559c2e016090e0cb9e45fe74d2aa27a82ee",
+    "sourcePage": null
+  },
   "https://www.veol.hu/helyi-kultura/2021/06/digitalis-kiallitas-nyilt-a-tihanyi-apatsagi-galeriaban": {
     "kind": "original-desktop-view",
     "publisher": "VEOL",
@@ -646,6 +652,13 @@ for(const image of read('data/reference-priority-covers.json')){
     "publisher": "OM SYSTEM · MILC Club",
     "sourceSha256": "8ca7ae3efd6b76d8fda81b0faa673a06464a71066d751f6b6e23cdfceb936ee9",
     "sourcePage": null
+  },
+  "https://www.boon.hu/helyi-kozelet/2012/05/boonhetfo-ki-lesz-a-varos-hangja": {
+    "kind": "original-video-frame",
+    "publisher": "BANHALMI X HIPStudio · YouTube",
+    "sourceSha256": "427365b7d34a3d18f9ca090cad8a48f8851fddd5beb4a830dc55ac5cc90a3a3a",
+    "frameSource": "https://i.ytimg.com/vi/fnQivsllXbA/hq1.jpg",
+    "sourcePage": "https://www.youtube.com/watch?v=fnQivsllXbA"
   }
 };
  const approvedCapture=approvedCaptures[primary?.url];
@@ -655,7 +668,8 @@ for(const image of read('data/reference-priority-covers.json')){
   (capture.photoCredit||null)===(approvedCapture.photoCredit||null)&&
   (capture.photoCreditScope||null)===(approvedCapture.photoCreditScope||null)&&
   (capture.page||null)===(approvedCapture.page||null)&&(excerptPage||null)===approvedCapture.sourcePage&&
-  !image.photoSource&&!image.credit&&image.width>=900&&image.height>=650);
+  (capture.frameSource||null)===(approvedCapture.frameSource||null)&&
+  !image.photoSource&&!image.credit&&(capture.kind==='original-video-frame'?image.width>=480&&image.height>=360:image.width>=900&&image.height>=650));
  if(capture&&!reviewedCapture)throw Error('Invalid original publication page capture: '+image.url);
 
  if(!primary||(image.sourcePage&&(!(knownRelatedPage||reviewedCapture)||image.photoSource))||supplementalCoverByUrl.has(primary.url)||supplementalCoverByPath.has(image.path)||
@@ -671,7 +685,7 @@ for(const image of read('data/reference-priority-covers.json')){
 }
 function supplementalImage(image,i){
  return {'@type':'ImageObject',contentUrl:base+image.path,width:image.width,height:image.height,name:image.alt[i],
-  isBasedOn:image.photoSource||image.sourcePage||image.url,...(image.credit?{creditText:image.credit}:{}),
+  isBasedOn:image.photoSource||image.captureEvidence?.frameSource||image.sourcePage||image.url,...(image.credit?{creditText:image.credit}:{}),
   ...(image.photoEvidence?.author?{creator:{'@type':'Person',name:image.photoEvidence.author}}:{})};
 }
 // A photograph or publication graphic explicitly selected by the portfolio owner
@@ -1432,7 +1446,7 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative,projectCover=n
  if(supplemental){
   if(item.media?.toString().trim())throw Error('Supplemental cover would replace a visual: '+r.url);
   item.media='<figure class="event-reference-story-figure"'+(supplemental.photoSource?'':supplemental.captureEvidence?' data-reference-source-capture="'+escape(supplemental.captureEvidence.kind)+'"':' data-source-text-excerpt')+'><img src="'+escape(supplemental.path)+'" width="'+supplemental.width+'" height="'+supplemental.height+'" alt="'+escape(supplemental.alt[i])+'" loading="lazy" decoding="async">'+(supplemental.separateCoverCredit||supplemental.photoEvidence?'<figcaption>'+escape(copy[i].photo)+': '+escape(supplemental.credit)+
-    (supplemental.photoEvidence?.scope==='owned-project'?' · '+escape(['Image from the original project archive, not the article photograph','Bild aus dem Originalprojektarchiv, nicht das Artikelfoto','Kép az eredeti projektarchívumból, nem a cikk fényképe'][i]):supplemental.photoEvidence?.scope==='related-project-photo'?' · '+escape(supplemental.photoEvidence.context?.[i]||['Same campaign, published by Rólunk, not the article photograph','Dieselbe Kampagne, veröffentlicht bei Rólunk, nicht das Artikelfoto','Ugyanaz a kampány, a Rólunk publikációjából, nem a cikk fényképe'][i]):'')+'</figcaption>':supplemental.captureEvidence?'<figcaption>'+escape(supplemental.captureEvidence.publisher+' · '+(supplemental.captureEvidence.kind==='original-pdf-page'?['Original printed source page','Originaldruckseite der Quelle','Az eredeti nyomtatott forrásoldal']:['Original desktop source view','Originale Desktopansicht der Quelle','Eredeti asztali forrásnézet'])[i]+' · '+(supplemental.captureEvidence.photoCredit?(supplemental.captureEvidence.photoCreditScope==='printed-collective'?['Printed collective photo credit; individual authorship not verified','Gedruckter Sammelcredit; individuelle Urheberschaft nicht bestätigt','Nyomtatott összesített fotókredit; az egyedi szerzőség nem igazolt'][i]:['Photo credit in the source','Fotocredit in der Quelle','A forrásban közölt fotókredit'][i])+': '+supplemental.captureEvidence.photoCredit:['Photographer not identified in the publication','Fotograf nicht genannt','A kiadvány nem nevezi meg a fotóst'][i]))+(supplemental.sourcePage?' · '+externalMedia(supplemental.sourcePage,['Original source page','Originalquellseite','Eredeti forrásoldal'][i]):'')+'</figcaption>':'')+'</figure>';
+    (supplemental.photoEvidence?.scope==='owned-project'?' · '+escape(['Image from the original project archive, not the article photograph','Bild aus dem Originalprojektarchiv, nicht das Artikelfoto','Kép az eredeti projektarchívumból, nem a cikk fényképe'][i]):supplemental.photoEvidence?.scope==='related-project-photo'?' · '+escape(supplemental.photoEvidence.context?.[i]||['Same campaign, published by Rólunk, not the article photograph','Dieselbe Kampagne, veröffentlicht bei Rólunk, nicht das Artikelfoto','Ugyanaz a kampány, a Rólunk publikációjából, nem a cikk fényképe'][i]):'')+'</figcaption>':supplemental.captureEvidence?'<figcaption>'+escape(supplemental.captureEvidence.publisher+' · '+(supplemental.captureEvidence.kind==='original-pdf-page'?['Original printed source page','Originaldruckseite der Quelle','Az eredeti nyomtatott forrásoldal']:supplemental.captureEvidence.kind==='original-video-frame'?['Original archival awards-film frame, not contest photograph','Originales Archivfilmstandbild der Preisverleihung, kein Wettbewerbsfoto','Az eredeti archív díjátadófilm képkockája, nem versenyfotó']:['Original desktop source view','Originale Desktopansicht der Quelle','Eredeti asztali forrásnézet'])[i]+' · '+(supplemental.captureEvidence.photoCredit?(supplemental.captureEvidence.photoCreditScope==='printed-collective'?['Printed collective photo credit; individual authorship not verified','Gedruckter Sammelcredit; individuelle Urheberschaft nicht bestätigt','Nyomtatott összesített fotókredit; az egyedi szerzőség nem igazolt'][i]:['Photo credit in the source','Fotocredit in der Quelle','A forrásban közölt fotókredit'][i])+': '+supplemental.captureEvidence.photoCredit:(supplemental.captureEvidence.kind==='original-video-frame'?['Individual filmmaker not verified','Einzelner Filmschaffender nicht bestätigt','Az egyéni mozgóképes alkotó nem igazolt']:['Photographer not identified in the publication','Fotograf nicht genannt','A kiadvány nem nevezi meg a fotóst'])[i]))+(supplemental.sourcePage&&supplemental.captureEvidence.kind!=='original-video-frame'?' · '+externalMedia(supplemental.sourcePage,['Original source page','Originalquellseite','Eredeti forrásoldal'][i]):'')+'</figcaption>':'')+'</figure>';
   item.variant='illustrated';
   if(supplemental.photoEvidence)item.primary=[...(item.primary||[]),externalMedia(supplemental.photoSource,['Original image source','Originalbildquelle','Eredeti kép forrása'][i]),...(supplemental.photoEvidence.scope==='related-project-photo'?[externalMedia(supplemental.photoEvidence.publication,['Source of the project image','Quelle des Projektbildes','A projektkép forrása'][i])]:[])];
  }

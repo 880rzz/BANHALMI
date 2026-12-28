@@ -117,18 +117,18 @@ test('The Apa lettem historical project retains its separate 2016 source and vid
  }
 });
 
-test('Selected archived articles preserve publisher, verified person role, and genuine screenshot provenance',()=>{
+test('Selected archived articles preserve publisher, verified person role, and exact original photo provenance',()=>{
  const raw=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
  const items=raw.itemListElement.map(x=>x.item);
  const oly=items.find(r=>r.url?.includes('20181107032149'));
  assert.equal(oly.author.name,'Bánhalmi Norbert');assert.equal(oly.author['@id'],'https://www.banhalmi.art/#about');
- assert.equal(oly.publisher.name,'Tripont Problog');assert.equal(oly.datePublished,'2018-08-01');assert.equal(oly.image.isBasedOn,oly.url);
- assert.equal(oly.image.license,undefined);assert.equal(oly.image.creator,undefined);
+ assert.equal(oly.publisher.name,'Tripont Problog');assert.equal(oly.datePublished,'2018-08-01');assert.equal(oly.image.isBasedOn,'https://3.bp.blogspot.com/-Y1o072fsSS4/W2DMd3MXfXI/AAAAAAAADro/56HYDl-HRy0JTwJTxWKndKGK2qBjKG4pQCEwYBhgL/s1600/BN170676.jpeg');
+ assert.equal(oly.image.license,undefined);assert.equal(oly.image.creator.name,'Bánhalmi Norbert');assert.equal(oly.image.creditText,'Bánhalmi Norbert');
  for(const stamp of ['20160921220309','20160523015155']){const row=items.find(x=>x.url?.includes(stamp));assert.equal(row.about.name,'Bánhalmi Norbert');assert.equal(row.author,undefined);}
  assert.equal(items.filter(x=>x.url?.includes('20180621233214')).length,0);
  for(const locale of ['references','hu/referenciak','de-at/referenzen']){
   const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');const index=src.indexOf('id="reference-entry-70978c9196179d599814"');const card=src.slice(index,src.indexOf('</article>',index));
-  assert.ok(card.includes('data-source-text-excerpt'));assert.ok(card.includes('tripont-olympus-wayback-source-excerpt.webp'));assert.match(card,/Tripont Problog ·(?: | )Wayback Machine/);
+  assert.ok(!card.includes('data-source-text-excerpt'));assert.ok(card.includes('verified-photo-tripont-epl7.webp'));assert.match(card,/Tripont Problog ·(?: | )Wayback Machine/);
  }
 });
 
@@ -192,11 +192,11 @@ test('The 2012 Miskolc Város Hangja award evidence stays a historical HIPStudio
  const venue='https://web.archive.org/web/20130430060047/http://www.z9consulting.hu/Hirek/midnight_meeting_opening_party_2012_11_24';
  const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
  const rows=catalog.itemListElement.filter(x=>x.item.url===primary);assert.equal(rows.length,1);
- assert.equal(rows[0].item.datePublished,'2012-05-20');assert.deepEqual(rows[0].item.citation,[video,brochure,minap,category,venue]);assert.match(rows[0].item.name,/Varga Zsuzsa/);assert.equal(rows[0].item.image.isBasedOn,brochure);assert.equal(rows[0].item.image.license,undefined);
+ assert.equal(rows[0].item.datePublished,'2012-05-20');assert.deepEqual(rows[0].item.citation,[video,brochure,minap,category,venue]);assert.match(rows[0].item.name,/Varga Zsuzsa/);assert.equal(rows[0].item.image.isBasedOn,'https://i.ytimg.com/vi/fnQivsllXbA/hq1.jpg');assert.equal(rows[0].item.image.license,undefined);
  for(const locale of ['references','hu/referenciak','de-at/referenzen']){
   const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');const start=src.indexOf('id="'+id+'"');assert.notEqual(start,-1);assert.equal(src.split('id="'+id+'"').length,2);
-  const card=src.slice(start,src.indexOf('</article>',start));assert.match(card,/data-source-text-excerpt/);assert.match(card,/Varga Zsuzsa/);assert.match(card,/Ustream/);assert.match(card,/Miskolc/);assert.match(card,/New Kids on the Block/);assert.match(card,/Midnight Meeting/);assert.match(card,/Symbol Budapest/);assert.match(card,/2012/);assert.match(card,/description of the original HIPStudio awards video|Beschreibung des HIPStudio-Originalvideos|díjátadóvideójának leírása szerint/);assert.doesNotMatch(card,/400.?000|Magyar Marketing Szövetség|<iframe|youtube-nocookie|ytimg/);
+  const card=src.slice(start,src.indexOf('</article>',start));assert.match(card,/data-reference-source-capture="original-video-frame"/);assert.match(card,/Varga Zsuzsa/);assert.match(card,/Ustream/);assert.match(card,/Miskolc/);assert.match(card,/New Kids on the Block/);assert.match(card,/Midnight Meeting/);assert.match(card,/Symbol Budapest/);assert.match(card,/2012/);assert.match(card,/description of the original HIPStudio awards video|Beschreibung des HIPStudio-Originalvideos|díjátadóvideójának leírása szerint/);assert.doesNotMatch(card,/400.?000|Magyar Marketing Szövetség|<iframe|youtube-nocookie|ytimg/);
   for(const u of [primary,video,brochure,minap,category,venue])assert.equal(card.split('href="'+u+'"').length,2);
-  const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+id));assert.equal(graph.length,1);assert.deepEqual(graph[0].citation,[primary,video,brochure]);assert.match(graph[0].description,/Varga Zsuzsa/);assert.equal(graph[0].image.isBasedOn,brochure);
+  const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+id));assert.equal(graph.length,1);assert.deepEqual(graph[0].citation,[primary,video,brochure]);assert.match(graph[0].description,/Varga Zsuzsa/);assert.equal(graph[0].image.isBasedOn,'https://i.ytimg.com/vi/fnQivsllXbA/hq1.jpg');
  }
 });

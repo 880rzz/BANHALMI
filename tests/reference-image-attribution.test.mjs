@@ -34,7 +34,7 @@ test('Enrichment preserves existing credit, creator and rights; unknown source u
 
 test('Reviewed original replacement covers preserve exact source and photographer and never infer licence',()=>{
  const photos=read('data/reference-priority-covers.json').filter(x=>x.photoEvidence);
- assert.equal(photos.length,13);
+ assert.equal(photos.length,15);
  const catalog=read('public-reference-catalog.json').itemListElement.map(x=>x.item);
  for(const row of photos){
   const evidence=row.photoEvidence;
@@ -85,16 +85,16 @@ test('Verőcei Tükör capture is the original complete printed source page, not
 
 test('Reviewed complete source captures retain original publisher and exact source without invented authorship',()=>{
  const rows=read('data/reference-priority-covers.json').filter(x=>x.captureEvidence);
- assert.equal(rows.length,10);
+ assert.equal(rows.length,12);
  const catalog=read('public-reference-catalog.json').itemListElement.map(x=>x.item);
  for(const row of rows){
   const c=catalog.find(x=>x.url===row.url);
   assert.ok(c);assert.equal(c.image.contentUrl,base+row.path);
-  assert.equal(c.image.isBasedOn,row.sourcePage||row.url);
+  assert.equal(c.image.isBasedOn,row.captureEvidence.frameSource||row.sourcePage||row.url);
   assert.equal(c.image.creator,undefined);assert.equal(c.image.license,undefined);
   assert.equal(c.image.copyrightHolder,undefined);
   assert.match(row.captureEvidence.sourceSha256,/^[a-f0-9]{64}$/);
-  assert.ok(row.width>=900&&row.height>=650);
+  assert.ok(row.captureEvidence.kind==='original-video-frame'?row.width>=480&&row.height>=360:row.width>=900&&row.height>=650);
   for(const path of ['references/index.html','de-at/referenzen/index.html','hu/referenciak/index.html']){
    const html=fs.readFileSync(path,'utf8');const index=html.indexOf('src="'+row.path+'"');assert.ok(index>=0);
    const card=html.slice(html.lastIndexOf('<article',index),html.indexOf('</article>',index));
