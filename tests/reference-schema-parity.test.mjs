@@ -134,7 +134,7 @@ for(const [path,locale] of files)test('Consolidated archival references preserve
  const milestones=sameCard(['Q9vXitVpo7Y','/legacy-lovas.webp','hungaryfoundation.org/milestones-hungarian-house-ny','mandiner.hu/kultura/2016/10/liptak-bela-mozi-helyett-forradalom','maszol.ro/kulfold/A-magyar-autonomia-eselye','id="reference-entry-999d5263dd0a10a34bb3"','id="reference-entry-ad30ebfcfe37d85f00e8"']);
  assert.equal((milestones.match(/<img\b/g)||[]).length,1);
  sameCard(['banhalmi-art-2018-a-no-vilaga-original-book-cover.webp','mindennapkonyv.hu/mindennapi/olvastuk/a-noi-let-kilenc-fordulopontja']);
- sameCard(['bn2025-6.pdf#page=8','talalunk-kozos-nevezot','becsinaplo-2025-kufstein-magyarok-ausztriaban-headline.webp']);
+ sameCard(['bn2025-6.pdf#page=8','talalunk-kozos-nevezot','verified-photo-kufstein.webp','Központi Szövetség/Bánhalmi Norbert']);
  const zarido=sameCard(['id="reference-entry-e414ce7f314896a3c5b7"','/web/20210723222905/https://zarido.hu/','/web/20210723223130/https://zarido.hu/','/web/20210723223124/https://zarido.hu/']);
  assert.equal((zarido.match(/href="https:\/\/web\.archive\.org\/web\//g)||[]).length,3);
  assert.doesNotMatch(zarido,/href="https:\/\/zarido\.hu\//);

@@ -540,6 +540,22 @@ for(const image of read('data/reference-priority-covers.json')){
  const separateViko=Boolean(exactViko&&approvedViko[3]&&image.separateCoverCredit===true);
  const approvedPhotoSource=url&&source&&(new URL(source).origin===new URL(url).origin||
    (source===verifiedLead?.[0]&&image.path===verifiedLead[1])||exactViko);
+ // A source-specific, reviewed original replaces an excerpt; this does not assert a new reuse licence.
+ const evidence=image.photoEvidence;
+ const projectPages=new Map([
+  ['https://tinkmara.com/2014/12/14/magyar-nok-new-yorkban/','https://www.banhalmi.art/exhibitions/fotokiallitas3.html'],
+  ['https://kultura.hu/percenkent-valtozo-kiallitas-nyilik-a-balatonnal/','https://www.banhalmi.art/exhibitions/theframe.html']
+ ]);
+ const reviewedOriginal=Boolean(evidence&&source&&primary&&text(evidence.description)&&
+  /^[a-f0-9]{64}$/.test(evidence.sourceSha256)&&evidence.credit===image.credit&&
+  ['Bánhalmi Norbert',''].includes(evidence.author)&&text(image.credit)&&
+  (evidence.scope==='publication-photo'&&normalize(evidence.publication)===primary.url||
+   evidence.scope==='related-project-photo'&&primary.url==='https://volksgruppen.orf.at/magyarok/stories/3295966/'&&
+   normalize(evidence.publication)==='https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/'&&
+   source==='https://rolunk.at/wp-content/uploads/2025/10/klimaBMi.jpg'||
+   evidence.scope==='owned-project'&&normalize(evidence.publication)===projectPages.get(primary.url)&&
+   new URL(source).origin==='https://www.banhalmi.art'&&/^\/assets\/img\/exhibitions\//.test(new URL(source).pathname)));
+ if(evidence&&!reviewedOriginal)throw Error('Invalid reviewed original photo evidence: '+image.url);
  const bookCover=bookByUrl.get(url)?.cover;
  const verifiedBookCover=image.bookCover===true&&bookCover&&bookCover.source===source&&bookCover.credit===image.credit;
  const excerptPage=image.sourcePage&&normalize(image.sourcePage);
@@ -548,20 +564,28 @@ for(const image of read('data/reference-priority-covers.json')){
    g.related.some(u=>u===excerptPage||g.relatedPages?.[u]&&excerptPage===u+'#page='+g.relatedPages[u]));
  const selectedSourcePage=excerptPage&&primary&&selectedByUrl.get(primary.url)?.sources?.some(u=>identity(u)===identity(excerptPage));
  const knownRelatedPage=isSamePdfPage||relatedSourcePage||selectedSourcePage||excerptPage&&primary&&mediaEntry(primary)?.related?.some(u=>identity(u)===identity(excerptPage));
+ const capture=image.captureEvidence;
+ const reviewedCapture=Boolean(capture&&capture.kind==='original-pdf-page'&&isSamePdfPage&&capture.photoAuthor==='unverified'&&
+  Number.isInteger(capture.page)&&excerptPage.endsWith('#page='+capture.page)&&text(capture.publisher)&&
+  /^[a-f0-9]{64}$/.test(capture.sourceSha256)&&!image.photoSource&&!image.credit&&image.width>=900&&image.height>=1200&&
+  primary.url==='https://epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf'&&capture.publisher==='Verőcei Tükör');
+ if(capture&&!reviewedCapture)throw Error('Invalid original publication page capture: '+image.url);
+
  if(!primary||(image.sourcePage&&(!knownRelatedPage||image.photoSource))||supplementalCoverByUrl.has(primary.url)||supplementalCoverByPath.has(image.path)||
    !/^\/assets\/img\/events\/reference-covers\/[a-z0-9-]+\.webp$/.test(image.path)||!fs.existsSync(image.path.slice(1))||
    !Number.isInteger(image.width)||image.width<(image.photoSource?250:110)||!Number.isInteger(image.height)||image.height<(image.photoSource?170:15)||
    !Array.isArray(image.alt)||image.alt.length!==3||!image.alt.every(x=>text(x))||
    (image.bookCover&&!verifiedBookCover)||
    (image.separateCoverCredit&&!separateViko)||
-   (image.photoSource?(!approvedPhotoSource||(!verifiedBookCover&&!separateViko&&image.credit!==primary.credit)):!!image.credit))
+   (image.photoSource?(!reviewedOriginal&&(!approvedPhotoSource||(!verifiedBookCover&&!separateViko&&image.credit!==primary.credit))):!!image.credit))
   throw Error('Invalid matched supplemental cover: '+image.url);
  supplementalCoverByUrl.set(primary.url,image);
  supplementalCoverByPath.set(image.path,image);
 }
 function supplementalImage(image,i){
  return {'@type':'ImageObject',contentUrl:base+image.path,width:image.width,height:image.height,name:image.alt[i],
-  isBasedOn:image.photoSource||image.sourcePage||image.url,...(image.credit?{creditText:image.credit}:{})};
+  isBasedOn:image.photoSource||image.sourcePage||image.url,...(image.credit?{creditText:image.credit}:{}),
+  ...(image.photoEvidence?.author?{creator:{'@type':'Person',name:image.photoEvidence.author}}:{})};
 }
 // A photograph or publication graphic explicitly selected by the portfolio owner
 // supersedes a title-only excerpt, never another project or a publisher file by inference.
@@ -964,7 +988,7 @@ function mediaModel(r,i,m){
  const officialProfile=m.kind==='membership'&&im.kind==='public-screenshot'&&im.captureDate&&im.caption;
  const ownerArchiveExcerpt=m.project==='artineris'&&im.kind==='public-screenshot'&&im.caption;
  const sourceCaption=ownerArchiveExcerpt?externalMedia(im.source,im.caption[i]):officialProfile?externalMedia(im.source,im.caption[i])+' · '+escape(['Captured','Aufgenommen','Készült'][i])+': '+portraitDate(i,im.captureDate)+' · '+externalMedia(im.path,['View the full screenshot','Screenshot in voller Größe','A teljes képernyőkép megnyitása'][i]):
-  (im.publicationImage?escape(im.caption[i])+' '+externalMedia(m.url,['Original article','Originalbeitrag','Eredeti cikk'][i])+' · '+externalMedia(im.source,['Owner’s original archive image','Original im Archiv des Fotografen','A fotós archív képe'][i]):externalMedia(im.source,visualLabels[im.kind][i]))+(im.credit?' · '+escape(im.credit):'')+(im.license?' · '+externalMedia(im.license,'CC BY-SA 4.0')+' · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'');
+  (im.publicationImage?escape(im.caption[i])+' '+externalMedia(m.url,['Original article','Originalbeitrag','Eredeti cikk'][i])+' · '+externalMedia(im.source,['Owner’s original archive image','Original im Archiv des Fotografen','A fotós archív képe'][i]):externalMedia(im.source,im.frameSelection?['Original frame from the video','Originalbild aus dem Video','Az eredeti film képkockája'][i]:visualLabels[im.kind][i]))+(im.credit?' · '+escape(im.credit):'')+(im.license?' · '+externalMedia(im.license,'CC BY-SA 4.0')+' · '+escape(['Resized and converted to WebP','Verkleinert und in WebP umgewandelt','Kisebb méret, WebP-formátum'][i]):'');
  const image=displayedMediaImage(m)?'<figure'+(ownerArchiveExcerpt?' data-source-text-excerpt':'')+'><img src="'+escape(im.path)+'" width="'+im.width+'" height="'+im.height+'" loading="lazy" decoding="async" alt="'+escape(im.alt[i])+'"><figcaption>'+sourceCaption+'</figcaption></figure>':' ';
  return {variant:image.trim()?'illustrated':'unillustrated',attributes:(officialProfile?'data-member-profile-screenshot ':'')+'data-media-project="'+escape(m.project)+'"',
   media:image,title:escape(m.title[i]),label:referenceSourceLabel[i],publication:referencePublicationLine(m.publisher,localizedUrl,i),
@@ -1316,8 +1340,10 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative,projectCover=n
  const supplemental=supplementalCoverByUrl.get(r.url);
  if(supplemental){
   if(item.media?.toString().trim())throw Error('Supplemental cover would replace a visual: '+r.url);
-  item.media='<figure class="event-reference-story-figure"'+(supplemental.photoSource?'':' data-source-text-excerpt')+'><img src="'+escape(supplemental.path)+'" width="'+supplemental.width+'" height="'+supplemental.height+'" alt="'+escape(supplemental.alt[i])+'" loading="lazy" decoding="async">'+(supplemental.separateCoverCredit?'<figcaption>'+escape(copy[i].photo)+': '+escape(supplemental.credit)+'</figcaption>':'')+'</figure>';
+  item.media='<figure class="event-reference-story-figure"'+(supplemental.photoSource?'':supplemental.captureEvidence?' data-reference-source-capture="original-pdf-page"':' data-source-text-excerpt')+'><img src="'+escape(supplemental.path)+'" width="'+supplemental.width+'" height="'+supplemental.height+'" alt="'+escape(supplemental.alt[i])+'" loading="lazy" decoding="async">'+(supplemental.separateCoverCredit||supplemental.photoEvidence?'<figcaption>'+escape(copy[i].photo)+': '+escape(supplemental.credit)+
+    (supplemental.photoEvidence?.scope==='owned-project'?' · '+escape(['Image from the original project archive, not the article photograph','Bild aus dem Originalprojektarchiv, nicht das Artikelfoto','Kép az eredeti projektarchívumból, nem a cikk fényképe'][i]):supplemental.photoEvidence?.scope==='related-project-photo'?' · '+escape(['Same campaign, published by Rólunk, not the article photograph','Dieselbe Kampagne, veröffentlicht bei Rólunk, nicht das Artikelfoto','Ugyanaz a kampány, a Rólunk publikációjából, nem a cikk fényképe'][i]):'')+'</figcaption>':supplemental.captureEvidence?'<figcaption>'+escape(supplemental.captureEvidence.publisher+' · '+['Original printed source page; photographer not identified in the publication','Originaldruckseite der Quelle; Fotograf nicht genannt','Az eredeti nyomtatott forrásoldal; a kiadvány nem nevezi meg a fotóst'][i])+'</figcaption>':'')+'</figure>';
   item.variant='illustrated';
+  if(supplemental.photoEvidence)item.primary=[...(item.primary||[]),externalMedia(supplemental.photoSource,['Original image source','Originalbildquelle','Eredeti kép forrása'][i]),...(supplemental.photoEvidence.scope==='related-project-photo'?[externalMedia(supplemental.photoEvidence.publication,['Source of the campaign image','Quelle des Kampagnenbildes','A kampánykép forrása'][i])]:[])];
  }
  if(!subordinate)applyOwnerCover(item,r,i);
  if(subordinate&&!item.media?.toString().trim()&&projectCover){

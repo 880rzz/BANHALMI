@@ -9317,11 +9317,16 @@
         "citation": [],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/becsinaplo-2025-kufstein-magyarok-ausztriaban-headline.webp",
-          "width": 443,
-          "height": 44,
-          "name": "Printed headline from Bécsi Napló’s report on the 2025 Kufstein conference, ‘Magyarok Ausztriában’.",
-          "isBasedOn": "https://www.becsinaplo.eu/newspaper_archive/bn2025-6.pdf#page=8"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-kufstein.webp",
+          "width": 1024,
+          "height": 683,
+          "name": "Dr. Ernő Deák at the Vienna Kufstein Conference",
+          "isBasedOn": "https://rolunk.at/wp-content/uploads/2025/11/588488255_860644259827484_606387147784439506_n-1024x683.jpg",
+          "creditText": "Központi Szövetség/Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
         }
       }
     },
@@ -9413,11 +9418,16 @@
         "datePublished": "2025-10-25",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-2025-collegium-hungaricum-commemoration-headline.webp",
-          "width": 492,
-          "height": 54,
-          "name": "ORF headline excerpt on the 23 October 2025 commemoration at Collegium Hungaricum Vienna.",
-          "isBasedOn": "https://volksgruppen.orf.at/magyarok/stories/3327245/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-collegium.webp",
+          "width": 1280,
+          "height": 960,
+          "name": "1956 commemoration at Collegium Hungaricum, Vienna",
+          "isBasedOn": "https://oekastatic.orf.at/mims/2025/43/43/crops/w=1280,q=90/2812124_bigpicture_1085243_facetune_23-10-2025-22-52-04.jpg?s=37bfda6ed1ff5d4be7b3d79486ba7805af721116",
+          "creditText": "Központi Szövetség/Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
         }
       }
     },
@@ -9584,11 +9594,16 @@
         ],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-2025-bmi-charity-portraits-headline.webp",
-          "width": 560,
-          "height": 48,
-          "name": "ORF headline excerpt on the portrait fundraiser for cooling equipment at the Vienna Hungarian School.",
-          "isBasedOn": "https://volksgruppen.orf.at/magyarok/stories/3295966/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-bmi.webp",
+          "width": 1280,
+          "height": 1019,
+          "name": "Original air-conditioning fundraiser campaign image published by Rólunk, not the ORF article photograph",
+          "isBasedOn": "https://rolunk.at/wp-content/uploads/2025/10/klimaBMi.jpg",
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
         }
       }
     },
@@ -9627,11 +9642,12 @@
         "datePublished": "2025-01-20",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/rolunk-a-lehetetlen-interju-2025-source-excerpt.webp",
-          "width": 387,
-          "height": 48,
-          "name": "Original headline of the Rólunk interview, ‘Impossible is just a word’",
-          "isBasedOn": "https://rolunk.at/magazin/a-lehetetlen-csupan-egy-szo/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-rolunk-ny.webp",
+          "width": 1024,
+          "height": 768,
+          "name": "New York image reproduced by Rólunk with the BANHALMI credit",
+          "isBasedOn": "https://rolunk.at/wp-content/uploads/2025/01/Facetune_30-12-2024-23-19-13-1024x768.jpg",
+          "creditText": "BANHALMI"
         }
       }
     },
@@ -9650,7 +9666,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-cCylPUNJbzU.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/cCylPUNJbzU/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/cCylPUNJbzU/hq2.jpg"
         },
         "citation": [
           "https://mfvsz.com/hu/tagsag/uj-tagok/825",
@@ -9702,7 +9718,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-AfK29ELPWBY.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/AfK29ELPWBY/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/AfK29ELPWBY/hq2.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -9726,7 +9742,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-uVhiFaaxbZ8.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/uVhiFaaxbZ8/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/uVhiFaaxbZ8/hq2.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -9750,7 +9766,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-zCHkRlv-ZB0.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/zCHkRlv-ZB0/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/zCHkRlv-ZB0/hq2.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -9774,7 +9790,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-dDfbT7JlDi4.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/dDfbT7JlDi4/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/dDfbT7JlDi4/hq1.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -9798,7 +9814,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-nyKyRWrtn7Q.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/nyKyRWrtn7Q/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/nyKyRWrtn7Q/hq2.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -9822,7 +9838,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-ch66zZp4--w.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/ch66zZp4--w/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/ch66zZp4--w/hq1.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -10015,11 +10031,16 @@
         "datePublished": "2024-08-20",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-2024-napraforgok-digitalisation-headline.webp",
-          "width": 560,
-          "height": 51,
-          "name": "Headline excerpt from ORF’s Hungarian-language article on documenting the Napraforgók folk-dance group’s heritage.",
-          "isBasedOn": "https://volksgruppen.orf.at/magyarok/stories/3269827/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-napraforgok.webp",
+          "width": 1280,
+          "height": 960,
+          "name": "Napraforgók ensemble in traditional costumes for the digitisation project",
+          "isBasedOn": "https://oekastatic.orf.at/mims/2024/34/55/crops/w=1280,q=90/2324621_bigpicture_885355_12_csoportkp_napraforgk_koezoett_kuekuelloementi_szkelyfoeldi_gyergyi_viseletekben.jpg?s=75ade997df90b68e13c615abbfee122830302d05",
+          "creditText": "Napraforgók Néptáncegyüttes/Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
         }
       }
     },
@@ -10150,10 +10171,10 @@
         "datePublished": "2024-05",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verocei-tukor-legeny-eniko-2024-source-excerpt.webp",
-          "width": 711,
-          "height": 57,
-          "name": "The printed Verőcei Tükör headline for the interview about Enikő Legény’s exhibition",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-source-verocei-tukor-2024-page10.webp",
+          "width": 1191,
+          "height": 1684,
+          "name": "Verőcei Tükör, May 2024, complete printed page 10 with two published exhibition photographs",
           "isBasedOn": "https://epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf#page=10"
         }
       }
@@ -10596,7 +10617,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-Fv3J_l8Mp_I.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/Fv3J_l8Mp_I/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/Fv3J_l8Mp_I/hq2.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -10620,7 +10641,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-kbYyzX6gohE.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/kbYyzX6gohE/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/kbYyzX6gohE/hq2.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -10686,7 +10707,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-npJ6YeYxQ64.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/npJ6YeYxQ64/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/npJ6YeYxQ64/hq2.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -10737,11 +10758,16 @@
         "datePublished": "2022-02-24",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verocei-tukor-2022-september-headline.webp",
-          "width": 579,
-          "height": 58,
-          "name": "Headline excerpt from Verőcei Tükör’s September 2022 interview, ‘A festés boldoggá tesz’.",
-          "isBasedOn": "https://epa.oszk.hu/05300/05335/00143/pdf/EPA05335_verocei_tukor_2022_09_szeptember.pdf#page=10"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-likebalaton.webp",
+          "width": 720,
+          "height": 1080,
+          "name": "Portrait of the painter Enikő Gecse-Legény published by LikeBalaton",
+          "isBasedOn": "https://likebalaton.hu/wp-content/uploads/2022/02/564208520220221215719.jpg",
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
         }
       }
     },
@@ -11042,11 +11068,16 @@
         "datePublished": "2021-07-30",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/kultura-2021-the-frame-headline.webp",
-          "width": 630,
-          "height": 36,
-          "name": "Headline excerpt from Kultúra.hu’s 30 July 2021 preview of The Frame photography exhibition in Tihany.",
-          "isBasedOn": "https://kultura.hu/percenkent-valtozo-kiallitas-nyilik-a-balatonnal/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-theframe.webp",
+          "width": 1280,
+          "height": 854,
+          "name": "The Frame exhibition – original black-and-white street photograph from the project archive",
+          "isBasedOn": "https://www.banhalmi.art/assets/img/exhibitions/theframe/theframe-13.webp",
+          "creditText": "Norbert Bánhalmi",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
         },
         "citation": [
           "https://www.banhalmi.art/exhibitions/theframe.html",
@@ -11599,7 +11630,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-js9Fb8FIVNg.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/js9Fb8FIVNg/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/js9Fb8FIVNg/hq1.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -11623,7 +11654,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-sf-7EhSKizo.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/sf-7EhSKizo/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/sf-7EhSKizo/hq2.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -11699,7 +11730,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-5ylseh-rduo.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/5ylseh-rduo/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/5ylseh-rduo/hq3.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -11832,11 +11863,16 @@
         "datePublished": "2018-06-27",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/tamron-2018-new-york-lens-test-headline.webp",
-          "width": 610,
-          "height": 101,
-          "name": "Headline excerpt from Norbert Bánhalmi’s 2018 New York Tamron lens field test.",
-          "isBasedOn": "https://tamron.hu/hirek/new-york-i-lanyok-es-sok-homok-tamron-24-70-mm-g2-teszt-elesben"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-tamron.webp",
+          "width": 1280,
+          "height": 855,
+          "name": "Sample photograph from Norbert Bánhalmi’s Tamron 24–70 mm lens test",
+          "isBasedOn": "https://tamron.hu/api/media/file/a032_sampleimage8.jpg",
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
         }
       }
     },
@@ -11870,7 +11906,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-cuPzuMSXxMc.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/cuPzuMSXxMc/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/cuPzuMSXxMc/hq3.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -11964,7 +12000,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-beVLw0zzKNM.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/beVLw0zzKNM/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/beVLw0zzKNM/hq2.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -11988,7 +12024,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-XI5WavAwFOY.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/XI5WavAwFOY/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/XI5WavAwFOY/hq3.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -12027,7 +12063,7 @@
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-rkSlrX6kEyg.webp",
-          "isBasedOn": "https://i.ytimg.com/vi/rkSlrX6kEyg/hqdefault.jpg"
+          "isBasedOn": "https://i.ytimg.com/vi/rkSlrX6kEyg/hq2.jpg"
         },
         "publisher": {
           "@type": "Organization",
@@ -12463,11 +12499,16 @@
         "datePublished": "2014-12-14",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/tinkmara-2014-magyar-nok-new-yorkban-interview-title.webp",
-          "width": 560,
-          "height": 60,
-          "name": "Headline excerpt from the original interview about the Hungarian Women in New York exhibition.",
-          "isBasedOn": "https://tinkmara.com/2014/12/14/magyar-nok-new-yorkban/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-tinkmara.webp",
+          "width": 1280,
+          "height": 914,
+          "name": "Hungarian Women in New York – original photograph from the project archive, not the interview photo",
+          "isBasedOn": "https://www.banhalmi.art/assets/img/exhibitions/fotokiallitas3/fotokiallitas3-01.webp",
+          "creditText": "Norbert Bánhalmi",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
         }
       }
     },

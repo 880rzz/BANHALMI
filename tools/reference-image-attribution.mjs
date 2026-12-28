@@ -15,20 +15,23 @@ const people = new Map([
 const namedCredit = credit => people.get((credit||'').replace(/\s+(?:\/|\||·)\s+(?:BANHALMI Photography|VIPACH|Wikimedia Commons|Bécsi Magyar Iskola)$/,''));
 export function buildPhotoAttribution(read,base) {
  const result=new Map();
- function add(path,credit) {
+ function add(path,credit,originalCredit=credit) {
   const who=namedCredit(credit);
   if (!who||!/^\/assets\/img\//.test(path||'')) return;
   const url=base+path, creator={'@type':'Person',name:who[0],...(who[1]?{'@id':who[1]}:{})};
   const prev=result.get(url);
   if(prev&&prev.creator.name!==creator.name)throw Error('Conflicting exact photo attribution '+path);
-  if(!prev)result.set(url,{creator,creditText:credit});
+  if(!prev)result.set(url,{creator,creditText:originalCredit});
  }
  for(const i of read('data/flickr-reference-covers.json'))
   if(/^https:\/\/www\.flickr\.com\/photos\/vipach\/\d+\/$/.test(i.photoUrl))add(i.image,i.credit);
  for(const i of read('data/reference-owner-selected-covers.json'))
   if(i.kind==='photo')add(i.path,i.credit);
  for(const i of read('data/reference-priority-covers.json'))
-  if(i.photoSource&&!i.bookCover&&!/book-cover/.test(i.path))add(i.path,i.credit);
+  if(i.photoSource&&!i.bookCover&&!/book-cover/.test(i.path)){
+   if(i.photoEvidence){if(i.photoEvidence.author)add(i.path,i.photoEvidence.author,i.photoEvidence.credit);}
+   else add(i.path,i.credit);
+  }
  for(const {photo:i} of read('data/verified-press-reference-stories.json'))
   if(i?.source&&i.scope!=='issue-cover'&&!/\.pdf(?:#|$)/i.test(i.source))add(i.path,i.creditText);
  for(const {image:i} of read('data/reference-media.json'))

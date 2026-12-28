@@ -42,10 +42,10 @@
               "image": {
                 "@type": "ImageObject",
                 "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-npJ6YeYxQ64.webp",
-                "isBasedOn": "https://i.ytimg.com/vi/npJ6YeYxQ64/hqdefault.jpg",
+                "isBasedOn": "https://i.ytimg.com/vi/npJ6YeYxQ64/hq2.jpg",
                 "width": 480,
                 "height": 360,
-                "caption": "Video thumbnail: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection"
+                "caption": "Original frame from the referenced video: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection"
               }
             },
             {
@@ -92,10 +92,10 @@
               "image": {
                 "@type": "ImageObject",
                 "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-beVLw0zzKNM.webp",
-                "isBasedOn": "https://i.ytimg.com/vi/beVLw0zzKNM/hqdefault.jpg",
+                "isBasedOn": "https://i.ytimg.com/vi/beVLw0zzKNM/hq2.jpg",
                 "width": 480,
                 "height": 360,
-                "caption": "Video thumbnail: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő"
+                "caption": "Original frame from the referenced video: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő"
               }
             },
             {
@@ -112,10 +112,10 @@
               "image": {
                 "@type": "ImageObject",
                 "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-XI5WavAwFOY.webp",
-                "isBasedOn": "https://i.ytimg.com/vi/XI5WavAwFOY/hqdefault.jpg",
+                "isBasedOn": "https://i.ytimg.com/vi/XI5WavAwFOY/hq3.jpg",
                 "width": 480,
                 "height": 360,
-                "caption": "Video thumbnail: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató"
+                "caption": "Original frame from the referenced video: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató"
               }
             },
             {
@@ -153,10 +153,10 @@
               "image": {
                 "@type": "ImageObject",
                 "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-rkSlrX6kEyg.webp",
-                "isBasedOn": "https://i.ytimg.com/vi/rkSlrX6kEyg/hqdefault.jpg",
+                "isBasedOn": "https://i.ytimg.com/vi/rkSlrX6kEyg/hq2.jpg",
                 "width": 480,
                 "height": 360,
-                "caption": "Video thumbnail: Ébredés – az Új kezdet! Interjú a fotókiállításról"
+                "caption": "Original frame from the referenced video: Ébredés – az Új kezdet! Interjú a fotókiállításról"
               }
             },
             {
@@ -1741,7 +1741,7 @@
           "image": {
             "@type": "ImageObject",
             "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-nuH93Lys9vo.webp",
-            "name": "Original YouTube thumbnail: BURN Yard BUDAPEST",
+            "name": "Original frame from the video: BURN Yard BUDAPEST",
             "width": 480,
             "height": 360
           },
@@ -1766,7 +1766,7 @@
           "citation": [
             "https://www.youtube.com/watch?v=nuH93Lys9vo",
             "https://www.webwire.com/ViewPressRel.asp?aId=175826",
-            "https://i.ytimg.com/vi/nuH93Lys9vo/hqdefault.jpg"
+            "https://i.ytimg.com/vi/nuH93Lys9vo/hq1.jpg"
           ],
           "about": {
             "@type": "Event",
@@ -2046,7 +2046,7 @@
           "image": {
             "@type": "ImageObject",
             "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-5dO3g7lculM.webp",
-            "name": "Original YouTube thumbnail: BME Audi TT based vehicle simulator system PROMO",
+            "name": "Original frame from the video: BME Audi TT based vehicle simulator system PROMO",
             "width": 480,
             "height": 360
           },
@@ -2665,7 +2665,7 @@
           "image": {
             "@type": "ImageObject",
             "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-xybbrNusPCI.webp",
-            "name": "Original YouTube thumbnail: Rise FM Nite Rise Party - Thomas Gold (DE) @ Coke Club",
+            "name": "Original frame from the video: Rise FM Nite Rise Party - Thomas Gold (DE) @ Coke Club",
             "width": 480,
             "height": 360
           },
@@ -2682,7 +2682,7 @@
           "citation": [
             "https://www.youtube.com/watch?v=xybbrNusPCI",
             "https://www.pulzar.hu/partyajanlok/2010/08/20/nite-rise-party",
-            "https://i.ytimg.com/vi/xybbrNusPCI/hqdefault.jpg"
+            "https://i.ytimg.com/vi/xybbrNusPCI/hq3.jpg"
           ],
           "about": {
             "@type": "Event",
@@ -2814,10 +2814,10 @@
               "image": {
                 "@type": "ImageObject",
                 "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-npJ6YeYxQ64.webp",
-                "isBasedOn": "https://i.ytimg.com/vi/npJ6YeYxQ64/hqdefault.jpg",
+                "isBasedOn": "https://i.ytimg.com/vi/npJ6YeYxQ64/hq2.jpg",
                 "width": 480,
                 "height": 360,
-                "caption": "Videotitelbild: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection"
+                "caption": "Originalbild aus dem angegebenen Video: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection"
               }
             },
             {
@@ -2864,10 +2864,10 @@
               "image": {
                 "@type": "ImageObject",
                 "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-beVLw0zzKNM.webp",
-                "isBasedOn": "https://i.ytimg.com/vi/beVLw0zzKNM/hqdefault.jpg",
+                "isBasedOn": "https://i.ytimg.com/vi/beVLw0zzKNM/hq2.jpg",
                 "width": 480,
                 "height": 360,
-                "caption": "Videotitelbild: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő"
+                "caption": "Originalbild aus dem angegebenen Video: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő"
               }
             },
             {
@@ -2884,10 +2884,10 @@
               "image": {
                 "@type": "ImageObject",
                 "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-XI5WavAwFOY.webp",
-                "isBasedOn": "https://i.ytimg.com/vi/XI5WavAwFOY/hqdefault.jpg",
+                "isBasedOn": "https://i.ytimg.com/vi/XI5WavAwFOY/hq3.jpg",
                 "width": 480,
                 "height": 360,
-                "caption": "Videotitelbild: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató"
+                "caption": "Originalbild aus dem angegebenen Video: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató"
               }
             },
             {
@@ -2925,10 +2925,10 @@
               "image": {
                 "@type": "ImageObject",
                 "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-rkSlrX6kEyg.webp",
-                "isBasedOn": "https://i.ytimg.com/vi/rkSlrX6kEyg/hqdefault.jpg",
+                "isBasedOn": "https://i.ytimg.com/vi/rkSlrX6kEyg/hq2.jpg",
                 "width": 480,
                 "height": 360,
-                "caption": "Videotitelbild: Ébredés – az Új kezdet! Interjú a fotókiállításról"
+                "caption": "Originalbild aus dem angegebenen Video: Ébredés – az Új kezdet! Interjú a fotókiállításról"
               }
             },
             {
@@ -4514,7 +4514,7 @@
           "image": {
             "@type": "ImageObject",
             "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-nuH93Lys9vo.webp",
-            "name": "Originales YouTube-Titelbild: BURN Yard BUDAPEST",
+            "name": "Originalbild aus dem Video: BURN Yard BUDAPEST",
             "width": 480,
             "height": 360
           },
@@ -4539,7 +4539,7 @@
           "citation": [
             "https://www.youtube.com/watch?v=nuH93Lys9vo",
             "https://www.webwire.com/ViewPressRel.asp?aId=175826",
-            "https://i.ytimg.com/vi/nuH93Lys9vo/hqdefault.jpg"
+            "https://i.ytimg.com/vi/nuH93Lys9vo/hq1.jpg"
           ],
           "about": {
             "@type": "Event",
@@ -4819,7 +4819,7 @@
           "image": {
             "@type": "ImageObject",
             "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-5dO3g7lculM.webp",
-            "name": "Originales YouTube-Titelbild: BME Audi TT based vehicle simulator system PROMO",
+            "name": "Originalbild aus dem Video: BME Audi TT based vehicle simulator system PROMO",
             "width": 480,
             "height": 360
           },
@@ -5438,7 +5438,7 @@
           "image": {
             "@type": "ImageObject",
             "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-xybbrNusPCI.webp",
-            "name": "Originales YouTube-Titelbild: Rise FM Nite Rise Party - Thomas Gold (DE) @ Coke Club",
+            "name": "Originalbild aus dem Video: Rise FM Nite Rise Party - Thomas Gold (DE) @ Coke Club",
             "width": 480,
             "height": 360
           },
@@ -5455,7 +5455,7 @@
           "citation": [
             "https://www.youtube.com/watch?v=xybbrNusPCI",
             "https://www.pulzar.hu/partyajanlok/2010/08/20/nite-rise-party",
-            "https://i.ytimg.com/vi/xybbrNusPCI/hqdefault.jpg"
+            "https://i.ytimg.com/vi/xybbrNusPCI/hq3.jpg"
           ],
           "about": {
             "@type": "Event",
@@ -5587,10 +5587,10 @@
               "image": {
                 "@type": "ImageObject",
                 "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-npJ6YeYxQ64.webp",
-                "isBasedOn": "https://i.ytimg.com/vi/npJ6YeYxQ64/hqdefault.jpg",
+                "isBasedOn": "https://i.ytimg.com/vi/npJ6YeYxQ64/hq2.jpg",
                 "width": 480,
                 "height": 360,
-                "caption": "A videó előképe: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection"
+                "caption": "Az eredeti hivatkozott film képkockája: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection"
               }
             },
             {
@@ -5637,10 +5637,10 @@
               "image": {
                 "@type": "ImageObject",
                 "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-beVLw0zzKNM.webp",
-                "isBasedOn": "https://i.ytimg.com/vi/beVLw0zzKNM/hqdefault.jpg",
+                "isBasedOn": "https://i.ytimg.com/vi/beVLw0zzKNM/hq2.jpg",
                 "width": 480,
                 "height": 360,
-                "caption": "A videó előképe: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő"
+                "caption": "Az eredeti hivatkozott film képkockája: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő"
               }
             },
             {
@@ -5657,10 +5657,10 @@
               "image": {
                 "@type": "ImageObject",
                 "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-XI5WavAwFOY.webp",
-                "isBasedOn": "https://i.ytimg.com/vi/XI5WavAwFOY/hqdefault.jpg",
+                "isBasedOn": "https://i.ytimg.com/vi/XI5WavAwFOY/hq3.jpg",
                 "width": 480,
                 "height": 360,
-                "caption": "A videó előképe: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató"
+                "caption": "Az eredeti hivatkozott film képkockája: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató"
               }
             },
             {
@@ -5698,10 +5698,10 @@
               "image": {
                 "@type": "ImageObject",
                 "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/youtube-rkSlrX6kEyg.webp",
-                "isBasedOn": "https://i.ytimg.com/vi/rkSlrX6kEyg/hqdefault.jpg",
+                "isBasedOn": "https://i.ytimg.com/vi/rkSlrX6kEyg/hq2.jpg",
                 "width": 480,
                 "height": 360,
-                "caption": "A videó előképe: Ébredés – az Új kezdet! Interjú a fotókiállításról"
+                "caption": "Az eredeti hivatkozott film képkockája: Ébredés – az Új kezdet! Interjú a fotókiállításról"
               }
             },
             {
@@ -7287,7 +7287,7 @@
           "image": {
             "@type": "ImageObject",
             "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-nuH93Lys9vo.webp",
-            "name": "Eredeti YouTube-előkép: BURN Yard BUDAPEST",
+            "name": "Az eredeti film képkockája: BURN Yard BUDAPEST",
             "width": 480,
             "height": 360
           },
@@ -7312,7 +7312,7 @@
           "citation": [
             "https://www.youtube.com/watch?v=nuH93Lys9vo",
             "https://www.webwire.com/ViewPressRel.asp?aId=175826",
-            "https://i.ytimg.com/vi/nuH93Lys9vo/hqdefault.jpg"
+            "https://i.ytimg.com/vi/nuH93Lys9vo/hq1.jpg"
           ],
           "about": {
             "@type": "Event",
@@ -7592,7 +7592,7 @@
           "image": {
             "@type": "ImageObject",
             "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-5dO3g7lculM.webp",
-            "name": "Eredeti YouTube-előkép: BME Audi TT based vehicle simulator system PROMO",
+            "name": "Az eredeti film képkockája: BME Audi TT based vehicle simulator system PROMO",
             "width": 480,
             "height": 360
           },
@@ -8211,7 +8211,7 @@
           "image": {
             "@type": "ImageObject",
             "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/film-archive/yt-xybbrNusPCI.webp",
-            "name": "Eredeti YouTube-előkép: Rise FM Nite Rise Party - Thomas Gold (DE) @ Coke Club",
+            "name": "Az eredeti film képkockája: Rise FM Nite Rise Party - Thomas Gold (DE) @ Coke Club",
             "width": 480,
             "height": 360
           },
@@ -8228,7 +8228,7 @@
           "citation": [
             "https://www.youtube.com/watch?v=xybbrNusPCI",
             "https://www.pulzar.hu/partyajanlok/2010/08/20/nite-rise-party",
-            "https://i.ytimg.com/vi/xybbrNusPCI/hqdefault.jpg"
+            "https://i.ytimg.com/vi/xybbrNusPCI/hq3.jpg"
           ],
           "about": {
             "@type": "Event",
