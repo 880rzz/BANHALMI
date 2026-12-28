@@ -1287,16 +1287,25 @@
         }
       ],
       "sourceCapture": {
-        "source": "https://volksgruppen.orf.at/magyarok/stories/3354195/",
-        "path": "/assets/img/references/media/orf-2026-phones-article-capture.webp",
-        "kind": "publisher-headline",
-        "width": 1100,
-        "height": 213,
+        "path": "/assets/img/references/media/source-desktop-orf-vipach-phones-2026.webp",
+        "width": 1348,
+        "height": 926,
         "title": [
-          "Headline detail from the ORF article on reusing older phones",
-          "Überschriftausschnitt des ORF-Artikels zur Wiederverwendung alter Handys",
-          "Kivágás az ORF régi telefonok újrahasznosításáról szóló cikkéből"
-        ]
+          "Original ORF article section naming VIPACH PhotoStudio with editorial stock phone image; not a photograph of the development project",
+          "Originaler ORF-Artikelabschnitt mit Nennung VIPACH PhotoStudio und redaktionellem Handy-Symbolbild; kein Foto des Entwicklungsprojekts",
+          "Az ORF eredeti cikkének a VIPACH PhotoStudio alkalmazást megnevező része illusztrációs telefonfotóval; nem a fejlesztési projektről készült kép"
+        ],
+        "source": "https://volksgruppen.orf.at/magyarok/stories/3354195/",
+        "kind": "original-desktop-view",
+        "publisher": "ORF Magyarok",
+        "photoAuthor": "unverified",
+        "sourceSha256": "b4b4f69b159d20f080facd6d7952d3a1abffd3720cd2c0eef57cdad4ef4a83d4",
+        "caption": [
+          "ORF Magyarok · Original documentary source view · Editorial stock image credit: APA/dpa/Britta Pedersen · not a photograph of the referenced project",
+          "ORF Magyarok · Originale dokumentarische Quellenansicht · Symbolbildcredit: APA/dpa/Britta Pedersen · keine Aufnahme des genannten Projekts",
+          "ORF Magyarok · Eredeti dokumentáló forrásnézet · Illusztrációs fotókredit: APA/dpa/Britta Pedersen · nem a hivatkozott projekt fényképe"
+        ],
+        "photoCredit": "APA/dpa/Britta Pedersen"
       }
     },
     {

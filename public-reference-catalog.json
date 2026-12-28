@@ -8564,7 +8564,15 @@
           "@type": "Organization",
           "name": "ORF Volksgruppen"
         },
-        "datePublished": "2026-05-16"
+        "datePublished": "2026-05-16",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/source-desktop-orf-vipach-phones-2026.webp",
+          "isBasedOn": "https://volksgruppen.orf.at/magyarok/stories/3354195/",
+          "width": 1348,
+          "height": 926,
+          "name": "Original ORF article section naming VIPACH PhotoStudio with editorial stock phone image; not a photograph of the development project"
+        }
       }
     },
     {
@@ -9552,10 +9560,10 @@
         "datePublished": "2025-04-11",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-bmi-mentorprogram-2025-source-excerpt.webp",
-          "width": 604,
-          "height": 62,
-          "name": "Original ORF headline about the Hungarian School of Vienna’s mentoring programme",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-orf-mentorprogram-2025.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original ORF article view, 11 April 2025, naming Norbert Bánhalmi as a mentor; editorial stock illustration, not programme photography",
           "isBasedOn": "https://volksgruppen.orf.at/magyarok/stories/3300930/"
         }
       }
@@ -9575,10 +9583,10 @@
         "datePublished": "2025-04-05",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-bmi-fotoklub-2025-source-excerpt.webp",
-          "width": 611,
-          "height": 62,
-          "name": "Original ORF headline about the Vienna photography club, community and creativity",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-orf-fotoklub-2025.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original ORF article view, 5 April 2025, about the Vienna Hungarian School photography club; stock city view, not a club photograph",
           "isBasedOn": "https://volksgruppen.orf.at/magyarok/stories/3300070/"
         }
       }
@@ -9729,11 +9737,11 @@
         "citation": [],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/vehir-2024-mindenki-maskeppen-mas-headline.webp",
-          "width": 560,
-          "height": 53,
-          "name": "Headline excerpt from Vehír’s ‘Mindenki másképpen más’ preview of the Más/KÉPp/Más exhibition.",
-          "isBasedOn": "https://vehir.hu/cikk/76376-mindenki-maskeppen-mas"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-art-mas-kepp-mas.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original BANHALMI ART project page documenting the 2025 Más kép / Más exhibition in Veszprém, first-person description of the collaboration; not a photograph of the participants or 2024 publication",
+          "isBasedOn": "https://www.banhalmi.art/hu/exhibitions/mas-kepp-mas.html"
         }
       }
     },
@@ -10820,11 +10828,11 @@
         "datePublished": "2022",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/top100ofhungary-2022-photography-listing-excerpt.webp",
-          "width": 174,
-          "height": 30,
-          "name": "Excerpt from the TOP 100 OF HUNGARY listing: executive portrait and fine-art photography.",
-          "isBasedOn": "https://www.top100ofhungary.eu/company/197578/banhalmi-norbert-executive-portre-es-muveszeti-fotografia"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-top100-fenykepezes-directory.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original public TOP 100 of HUNGARY photography directory showing Norbert Bánhalmi’s named listing; documentary directory, not an original photograph or independent endorsement",
+          "isBasedOn": "https://www.top100ofhungary.eu/sub-category/27/fenykepezes"
         }
       }
     },
@@ -11462,10 +11470,10 @@
         "datePublished": "2020-12-12",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/milcclub-2020-uton-a-fold-kozeppontja-fele-headline.webp",
-          "width": 382,
-          "height": 43,
-          "name": "Headline excerpt from the Milc Club article on Olympus field testing with the Ariadne cave research association.",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-milc-2020-barlang.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original MILC article view written by Norbert Bánhalmi about the Olympus Ariadne caving project, with three adult participants; photograph authors not identified in this view",
           "isBasedOn": "https://www.milcclub.com/post/%C3%BAton-a-f%C3%B6ld-k%C3%B6z%C3%A9ppontja-fel%C3%A9"
         }
       }
@@ -11769,11 +11777,11 @@
         "temporalCoverage": "2019-09-21",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/fotoplus-fotoshow-2019-banhalmi-slot-title.webp",
-          "width": 560,
-          "height": 42,
-          "name": "Title excerpt for Norbert Bánhalmi’s 2019 Fotoplus Fotoshow session in Pécs, from the original schedule.",
-          "isBasedOn": "https://fotoshow.hu/jelentkezes/?ee=3"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-fotoplus-fotoshow-2019-programme.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original official 2019 Fotoplus Fotoshow programme listing Norbert Bánhalmi’s 10:30 workshop; documentary schedule, not an event photograph",
+          "isBasedOn": "https://fotoshow.hu/programlista/"
         }
       }
     },
@@ -12306,11 +12314,11 @@
         ],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/banhalmi-art-2017-szosszenetek-book-heading.webp",
-          "width": 546,
-          "height": 106,
-          "name": "Heading of the 2017 Szösszenetek book page on BANHALMI ART",
-          "isBasedOn": "https://www.banhalmi.art/hu/books/book-szosszenetek.html"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-oszk-szosszenetek-2017-bibliography.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original Hungarian National Bibliography entry 3948/2018: Szösszenetek by Vincent & Vincent, 2017, printed photographic contribution by Norbert Bánhalmi; no cover authorship claim",
+          "isBasedOn": "https://epa.oszk.hu/01900/01927/00394/#3948"
         }
       }
     },
@@ -12890,10 +12898,10 @@
         ],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/n4b-2010-hipstudio-baba-foto-press-announcement-title.webp",
-          "width": 310,
-          "height": 27,
-          "name": "Headline excerpt from HIPStudio’s 2010 announcement of a planned baby photography exhibition.",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-n4b-hipstudio-baba-2010.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original public preview of HIPStudio’s 7 March 2010 press announcement naming Norbert Bánhalmi and Noémi Polgár; not an exhibition photograph",
           "isBasedOn": "https://n4b.hu/kozlemenyek/press_release.php?id=8653&lstresults=22&no_results_total=852"
         }
       }
@@ -13225,10 +13233,10 @@
         },
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/fotozasturul-banhalmi-profile-title.webp",
-          "width": 540,
-          "height": 30,
-          "name": "Heading of Norbert Bánhalmi’s professional profile in the Turul Fotózás directory.",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-turul-business-directory.webp",
+          "width": 1341,
+          "height": 921,
+          "name": "Original public Turul Fotózás business-directory view naming Norbert Bánhalmi; documentary listing, not an original photograph or independent endorsement",
           "isBasedOn": "https://www.fotozasturul.eu/profile-64-banhalmi-norbert-executive-portre-es-muveszeti-fotografia"
         }
       }

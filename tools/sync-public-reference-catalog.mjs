@@ -576,6 +576,24 @@ for(const image of read('data/reference-priority-covers.json')){
  const knownRelatedPage=isSamePdfPage||relatedSourcePage||selectedSourcePage||excerptPage&&primary&&mediaEntry(primary)?.related?.some(u=>identity(u)===identity(excerptPage));
  const capture=image.captureEvidence;
  const approvedCaptures={
+  "https://volksgruppen.orf.at/magyarok/stories/3300930/": {
+    "kind": "original-desktop-view",
+    "publisher": "ORF Magyarok",
+    "sourceSha256": "e3e2c45859c41b1f22b9621300155760eb095b036f031e34bb7f945256d71a98",
+    "contextType": "documentary-publication",
+    "photoCredit": "ORF",
+    "photoCreditScope": "editorial-stock",
+    "sourcePage": null
+  },
+  "https://volksgruppen.orf.at/magyarok/stories/3300070/": {
+    "kind": "original-desktop-view",
+    "publisher": "ORF Magyarok",
+    "sourceSha256": "0eed04c9c8b294d9fe534c2829e49975428e62b8b3861bbb8b83683cbaf77cb5",
+    "contextType": "documentary-publication",
+    "photoCredit": "ORF.at/Sonja Ryzenski",
+    "photoCreditScope": "editorial-stock",
+    "sourcePage": null
+  },
   "https://kreativ.hu/cikk/young-lions-speier-viktoria-czebe-adel": {
     "kind": "original-desktop-view",
     "publisher": "Kreatív",
@@ -610,6 +628,13 @@ for(const image of read('data/reference-priority-covers.json')){
     "sourceSha256": "50498b2b0abcdc68ee66884dadb80559c2e016090e0cb9e45fe74d2aa27a82ee",
     "sourcePage": null
   },
+  "https://www.top100ofhungary.eu/company/197578/banhalmi-norbert-executive-portre-es-muveszeti-fotografia": {
+    "kind": "original-desktop-view",
+    "publisher": "TOP 100 of HUNGARY",
+    "sourceSha256": "60f9b3e852ff7c4a7cb7ef644e4cc73b9683d9f136a727d8432bbf36b7d45364",
+    "contextType": "commercial-directory-listing",
+    "sourcePage": "https://www.top100ofhungary.eu/sub-category/27/fenykepezes"
+  },
   "https://www.veol.hu/helyi-kultura/2021/06/digitalis-kiallitas-nyilt-a-tihanyi-apatsagi-galeriaban": {
     "kind": "original-desktop-view",
     "publisher": "VEOL",
@@ -626,6 +651,13 @@ for(const image of read('data/reference-priority-covers.json')){
     "photoCreditScope": "source-caption",
     "sourcePage": null
   },
+  "https://fotoshow.hu/jelentkezes/?ee=3": {
+    "kind": "original-desktop-view",
+    "publisher": "Fotoplus Fotoshow",
+    "sourceSha256": "1e968ddace782e08b24327504dc416225cef710fd43dcb5e6da9b93af91b22be",
+    "contextType": "documentary-publication",
+    "sourcePage": "https://fotoshow.hu/programlista/"
+  },
   "https://www.vik.bme.hu/document/1295/original/bme_lanyok_napja_2017_webre.pdf": {
     "kind": "original-pdf-page",
     "publisher": "IMPULZUS · BME VIK",
@@ -634,6 +666,22 @@ for(const image of read('data/reference-priority-covers.json')){
     "photoCredit": "Bánhalmi Norbert, SPOT Fotókör, pixabay.com",
     "photoCreditScope": "printed-collective",
     "sourcePage": "https://www.vik.bme.hu/document/1295/original/bme_lanyok_napja_2017_webre.pdf#page=16"
+  },
+  "https://epa.oszk.hu/01900/01927/00394/#3948": {
+    "kind": "original-desktop-view",
+    "publisher": "Országos Széchényi Könyvtár · Magyar Nemzeti Bibliográfia",
+    "sourceSha256": "9c4f91158865658e9b07257bd985394e67258b9844c1ae49a1d7c2585af48383",
+    "contextType": "documentary-publication",
+    "photoCredit": "Bánhalmi Norbert",
+    "photoCreditScope": "bibliographic-contributor",
+    "sourcePage": "https://epa.oszk.hu/01900/01927/00394/#3948"
+  },
+  "https://n4b.hu/kozlemenyek/press_release.php?id=8653&lstresults=22&no_results_total=852": {
+    "kind": "original-desktop-view",
+    "publisher": "news4business",
+    "sourceSha256": "89e3a0b7858236d7911b22fc7fe8f5a7c7afdcaacd0afbda6e9ba33c3a911ec1",
+    "contextType": "documentary-publication",
+    "sourcePage": null
   },
   "https://viennafamilynetwork.com/business-members/": {
     "kind": "original-desktop-view",
@@ -652,6 +700,13 @@ for(const image of read('data/reference-priority-covers.json')){
     "kind": "original-desktop-view",
     "publisher": "Everness",
     "sourceSha256": "fef8c390d27cdb104a0a814f0e0a65851a8495ac4b46937b9d2d520d7b0442e2",
+    "sourcePage": null
+  },
+  "https://www.fotozasturul.eu/profile-64-banhalmi-norbert-executive-portre-es-muveszeti-fotografia": {
+    "kind": "original-desktop-view",
+    "publisher": "Turul Fotózás",
+    "sourceSha256": "63875c90ee238dd72eca12c1e767165eb267c8167df2b9447f44ecba1b432a35",
+    "contextType": "commercial-directory-listing",
     "sourcePage": null
   },
   "https://open.spotify.com/episode/4r1M10P4Gcuu6HlAaBxwNv": {
@@ -680,10 +735,24 @@ for(const image of read('data/reference-priority-covers.json')){
     "sourceSha256": "8ca7ae3efd6b76d8fda81b0faa673a06464a71066d751f6b6e23cdfceb936ee9",
     "sourcePage": null
   },
+  "https://www.banhalmi.art/hu/exhibitions/mas-kepp-mas.html": {
+    "kind": "original-desktop-view",
+    "publisher": "BANHALMI ART",
+    "sourceSha256": "798dea936cc78f9e3ca1be09a29903d2dada53af931034875148b591ef80f0ed",
+    "contextType": "documentary-publication",
+    "sourcePage": "https://www.banhalmi.art/hu/exhibitions/mas-kepp-mas.html"
+  },
   "https://www.tixa.hu/mituzensz_akepeiddel_workshop_besmartklub20171028": {
     "kind": "original-desktop-view",
     "publisher": "Tixa",
     "sourceSha256": "cd5aaab108fb6ef1e54d1f2b1c226d8e420691856eaa12061f28d9b9e445d179",
+    "sourcePage": null
+  },
+  "https://www.milcclub.com/post/%C3%BAton-a-f%C3%B6ld-k%C3%B6z%C3%A9ppontja-fel%C3%A9": {
+    "kind": "original-desktop-view",
+    "publisher": "MILC Club",
+    "sourceSha256": "75d9bbd574064c33f3a97c19d173702e69d0b9a7da5e94df6bb6be670f41c9db",
+    "contextType": "documentary-publication",
     "sourcePage": null
   },
   "https://bookberry.hu/termek/meses-konyv/": {
@@ -709,7 +778,7 @@ for(const image of read('data/reference-priority-covers.json')){
   capture.sourceSha256===approvedCapture.sourceSha256&&/^[a-f0-9]{64}$/.test(capture.sourceSha256)&&
   (capture.photoCredit||null)===(approvedCapture.photoCredit||null)&&
   (capture.photoCreditScope||null)===(approvedCapture.photoCreditScope||null)&&
-  (capture.page||null)===(approvedCapture.page||null)&&(excerptPage||null)===approvedCapture.sourcePage&&
+  (capture.page||null)===(approvedCapture.page||null)&&(image.sourcePage&&excerptPage?new URL(image.sourcePage).href:null)===approvedCapture.sourcePage&&
   (capture.frameSource||null)===(approvedCapture.frameSource||null)&&
   (capture.contextType||null)===(approvedCapture.contextType||null)&&
   !image.photoSource&&!image.credit&&(capture.kind==='original-video-frame'?image.width>=480&&image.height>=360:image.width>=900&&image.height>=650));
@@ -911,7 +980,7 @@ for(const [n,c] of sourceTransfer.cases.entries()){
    ![m.width,m.height].every(x=>Number.isInteger(x)&&x>0)||!albumText(m.title)||m.caption&&!albumText(m.caption)||
    ![c.url,...(c.links||[]).map(x=>x.url)].some(x=>identity(normalize(x))===identity(u))||
    m.kind==='published-sample-photo'&&(c.url!=='https://www.fotoplus.hu/om_system_pen_speier_viko'||m.originalPhoto!=='https://www.fotoplus.hu/shop_ordered/58900/pic/Rendezvenyek/2026-10/OM-System-PEN/Viko/23-07-2026.jpg'||m.photoAuthor!=='Vikó Speier'||m.photoCredit!=='Speier Vikó'||m.sourceSha256!=='82b635ad3d99011b38ddaf6adc2edf0900bb322a5ad508d23538ca2ee171c0d0')||
-   m.kind==='original-desktop-view'&&(m.photoAuthor!=='unverified'||m.width<900||m.height<650||!((c.url==='https://www.youtube.com/watch?v=0yOP1w9dKvw'&&u==='https://www.milcclub.com/post/talp-alatt-a-v%C3%A1ros'&&m.publisher==='MILC Club'&&m.sourceSha256==='e75f9b6fe63813e3afa002c32dc0972ef8a5d70ec87188908c182b68178da7a8')||(c.url==='https://bevasarloutca.hu/cikkek/ix-fotosviadal-2025'&&u==='https://fenykepeszkor.hu/cikkek/ez-tortent-tavasszal/'&&m.publisher==='Pannon Fényképészkör'&&m.sourceSha256==='6812a199d83f915a4806631d3fe0af5a2143385670dbff2bdc61b62c1c91da16')||(c.url==='https://teddprobara.hu/event'&&u==='https://teddprobara.hu/event'&&m.publisher==='Tedd Próbára!'&&m.sourceSha256==='449b2d134e178f94811b0e3d1c49c4ddcfef76cad30e64ff0afd292bbd86d64d')))||
+   m.kind==='original-desktop-view'&&(m.photoAuthor!=='unverified'||m.width<900||m.height<650||!((c.url==='https://www.youtube.com/watch?v=0yOP1w9dKvw'&&u==='https://www.milcclub.com/post/talp-alatt-a-v%C3%A1ros'&&m.publisher==='MILC Club'&&m.sourceSha256==='e75f9b6fe63813e3afa002c32dc0972ef8a5d70ec87188908c182b68178da7a8')||(c.url==='https://bevasarloutca.hu/cikkek/ix-fotosviadal-2025'&&u==='https://fenykepeszkor.hu/cikkek/ez-tortent-tavasszal/'&&m.publisher==='Pannon Fényképészkör'&&m.sourceSha256==='6812a199d83f915a4806631d3fe0af5a2143385670dbff2bdc61b62c1c91da16')||(c.url==='https://teddprobara.hu/event'&&u==='https://teddprobara.hu/event'&&m.publisher==='Tedd Próbára!'&&m.sourceSha256==='449b2d134e178f94811b0e3d1c49c4ddcfef76cad30e64ff0afd292bbd86d64d')||(c.url==="https://volksgruppen.orf.at/magyarok/stories/3354195/"&&u==="https://volksgruppen.orf.at/magyarok/stories/3354195/"&&m.publisher==="ORF Magyarok"&&m.sourceSha256==="b4b4f69b159d20f080facd6d7952d3a1abffd3720cd2c0eef57cdad4ef4a83d4")))||
    m.linkPreview&&(m.kind!=='video-preview'||!/^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/$/.test(u)))
     throw Error('Invalid supplied capture '+c.url);
  }
@@ -1489,7 +1558,7 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative,projectCover=n
  if(supplemental){
   if(item.media?.toString().trim())throw Error('Supplemental cover would replace a visual: '+r.url);
   item.media='<figure class="event-reference-story-figure"'+(supplemental.photoSource?'':supplemental.captureEvidence?' data-reference-source-capture="'+escape(supplemental.captureEvidence.kind)+'"':' data-source-text-excerpt')+'><img src="'+escape(supplemental.path)+'" width="'+supplemental.width+'" height="'+supplemental.height+'" alt="'+escape(supplemental.alt[i])+'" loading="lazy" decoding="async">'+(supplemental.separateCoverCredit||supplemental.photoEvidence?'<figcaption>'+escape(copy[i].photo)+': '+escape(supplemental.credit)+
-    (supplemental.photoEvidence?.scope==='owned-project'?' · '+escape(['Image from the original project archive, not the article photograph','Bild aus dem Originalprojektarchiv, nicht das Artikelfoto','Kép az eredeti projektarchívumból, nem a cikk fényképe'][i]):supplemental.photoEvidence?.scope==='related-project-photo'?' · '+escape(supplemental.photoEvidence.context?.[i]||['Same campaign, published by Rólunk, not the article photograph','Dieselbe Kampagne, veröffentlicht bei Rólunk, nicht das Artikelfoto','Ugyanaz a kampány, a Rólunk publikációjából, nem a cikk fényképe'][i]):'')+'</figcaption>':supplemental.captureEvidence?'<figcaption>'+escape(supplemental.captureEvidence.publisher+' · '+(supplemental.captureEvidence.kind==='original-pdf-page'?['Original printed source page','Originaldruckseite der Quelle','Az eredeti nyomtatott forrásoldal']:supplemental.captureEvidence.kind==='original-video-frame'?['Original archival awards-film frame, not contest photograph','Originales Archivfilmstandbild der Preisverleihung, kein Wettbewerbsfoto','Az eredeti archív díjátadófilm képkockája, nem versenyfotó']:['Original desktop source view','Originale Desktopansicht der Quelle','Eredeti asztali forrásnézet'])[i]+' · '+(supplemental.captureEvidence.photoCredit?(supplemental.captureEvidence.photoCreditScope==='bibliographic-contributor'?['Book photography contribution; cover authorship not verified','Fotografischer Buchbeitrag; Urheberschaft des Umschlags nicht bestätigt','A kötet fotográfiai közreműködője; a borító szerzősége nem igazolt'][i]:supplemental.captureEvidence.photoCreditScope==='printed-collective'?['Printed collective photo credit; individual authorship not verified','Gedruckter Sammelcredit; individuelle Urheberschaft nicht bestätigt','Nyomtatott összesített fotókredit; az egyedi szerzőség nem igazolt'][i]:['Photo credit in the source','Fotocredit in der Quelle','A forrásban közölt fotókredit'][i])+': '+supplemental.captureEvidence.photoCredit:(supplemental.captureEvidence.kind==='original-video-frame'?['Individual filmmaker not verified','Einzelner Filmschaffender nicht bestätigt','Az egyéni mozgóképes alkotó nem igazolt']:(supplemental.captureEvidence.contextType==='directory-listing'?['Original member-directory listing, not a photograph or endorsement','Originaler Mitgliedsverzeichniseintrag, kein Foto und keine Empfehlung','Eredeti tagi névjegyzék, nem fénykép és nem ajánlás']:supplemental.captureEvidence.contextType==='published-exhibition-illustration'?['Published illustration of the AI-themed exhibition; not documentary photography, maker not verified','Veröffentlichte Illustration zur KI-Ausstellung; keine dokumentarische Fotografie, Urheberschaft nicht bestätigt','Az AI-témájú kiállítás publikált illusztrációja; nem dokumentarista fotó, az alkotó nem igazolt']:supplemental.captureEvidence.contextType==='audio-episode-cover'?['Official programme cover; not an interview-session photograph','Offizielles Sendungscover; kein Foto der Interviewsitzung','A műsor hivatalos borítója; nem az interjú alatt készült fénykép']:['Photographer not identified in the publication','Fotograf nicht genannt','A kiadvány nem nevezi meg a fotóst']))[i]))+(supplemental.sourcePage&&supplemental.captureEvidence.kind!=='original-video-frame'?' · '+externalMedia(supplemental.sourcePage,['Original source page','Originalquellseite','Eredeti forrásoldal'][i]):'')+'</figcaption>':'')+'</figure>';
+    (supplemental.photoEvidence?.scope==='owned-project'?' · '+escape(['Image from the original project archive, not the article photograph','Bild aus dem Originalprojektarchiv, nicht das Artikelfoto','Kép az eredeti projektarchívumból, nem a cikk fényképe'][i]):supplemental.photoEvidence?.scope==='related-project-photo'?' · '+escape(supplemental.photoEvidence.context?.[i]||['Same campaign, published by Rólunk, not the article photograph','Dieselbe Kampagne, veröffentlicht bei Rólunk, nicht das Artikelfoto','Ugyanaz a kampány, a Rólunk publikációjából, nem a cikk fényképe'][i]):'')+'</figcaption>':supplemental.captureEvidence?'<figcaption>'+escape(supplemental.captureEvidence.publisher+' · '+(supplemental.captureEvidence.kind==='original-pdf-page'?['Original printed source page','Originaldruckseite der Quelle','Az eredeti nyomtatott forrásoldal']:supplemental.captureEvidence.kind==='original-video-frame'?['Original archival awards-film frame, not contest photograph','Originales Archivfilmstandbild der Preisverleihung, kein Wettbewerbsfoto','Az eredeti archív díjátadófilm képkockája, nem versenyfotó']:['Original desktop source view','Originale Desktopansicht der Quelle','Eredeti asztali forrásnézet'])[i]+' · '+(supplemental.captureEvidence.photoCredit?(supplemental.captureEvidence.photoCreditScope==='editorial-stock'?['Editorial stock image credit in the publication; not a photograph of the referenced project','Redaktioneller Symbolbildcredit in der Veröffentlichung; keine Aufnahme des genannten Projekts','A publikáció illusztrációs képének kreditje; nem a hivatkozott projektről készült fotó'][i]:supplemental.captureEvidence.photoCreditScope==='bibliographic-contributor'?['Book photography contribution; cover authorship not verified','Fotografischer Buchbeitrag; Urheberschaft des Umschlags nicht bestätigt','A kötet fotográfiai közreműködője; a borító szerzősége nem igazolt'][i]:supplemental.captureEvidence.photoCreditScope==='printed-collective'?['Printed collective photo credit; individual authorship not verified','Gedruckter Sammelcredit; individuelle Urheberschaft nicht bestätigt','Nyomtatott összesített fotókredit; az egyedi szerzőség nem igazolt'][i]:['Photo credit in the source','Fotocredit in der Quelle','A forrásban közölt fotókredit'][i])+': '+supplemental.captureEvidence.photoCredit:(supplemental.captureEvidence.kind==='original-video-frame'?['Individual filmmaker not verified','Einzelner Filmschaffender nicht bestätigt','Az egyéni mozgóképes alkotó nem igazolt']:(supplemental.captureEvidence.contextType==='directory-listing'?['Original member-directory listing, not a photograph or endorsement','Originaler Mitgliedsverzeichniseintrag, kein Foto und keine Empfehlung','Eredeti tagi névjegyzék, nem fénykép és nem ajánlás']:supplemental.captureEvidence.contextType==='published-exhibition-illustration'?['Published illustration of the AI-themed exhibition; not documentary photography, maker not verified','Veröffentlichte Illustration zur KI-Ausstellung; keine dokumentarische Fotografie, Urheberschaft nicht bestätigt','Az AI-témájú kiállítás publikált illusztrációja; nem dokumentarista fotó, az alkotó nem igazolt']:supplemental.captureEvidence.contextType==='commercial-directory-listing'?['Original commercial directory entry; not a photograph or independent endorsement','Originaler kommerzieller Verzeichniseintrag; kein Foto und keine unabhängige Empfehlung','Eredeti üzleti névjegyzékbejegyzés; nem fotó és nem független ajánlás']:supplemental.captureEvidence.contextType==='documentary-publication'?['Documentary source view; not an original photograph of the referenced project','Dokumentarische Quellenansicht; kein Originalfoto des genannten Projekts','Dokumentáló forrásnézet; nem a hivatkozott projekt eredeti fényképe']:supplemental.captureEvidence.contextType==='audio-episode-cover'?['Official programme cover; not an interview-session photograph','Offizielles Sendungscover; kein Foto der Interviewsitzung','A műsor hivatalos borítója; nem az interjú alatt készült fénykép']:['Photographer not identified in the publication','Fotograf nicht genannt','A kiadvány nem nevezi meg a fotóst']))[i]))+(supplemental.sourcePage&&supplemental.captureEvidence.kind!=='original-video-frame'?' · '+externalMedia(supplemental.sourcePage,['Original source page','Originalquellseite','Eredeti forrásoldal'][i]):'')+'</figcaption>':'')+'</figure>';
   item.variant='illustrated';
   if(supplemental.photoEvidence)item.primary=[...(item.primary||[]),externalMedia(supplemental.photoSource,['Original image source','Originalbildquelle','Eredeti kép forrása'][i]),...(supplemental.photoEvidence.scope==='related-project-photo'?[externalMedia(supplemental.photoEvidence.publication,['Source of the project image','Quelle des Projektbildes','A projektkép forrása'][i])]:[])];
  }

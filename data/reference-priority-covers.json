@@ -82,25 +82,43 @@
   },
   {
     "url": "https://volksgruppen.orf.at/magyarok/stories/3300930/",
-    "path": "/assets/img/events/reference-covers/orf-bmi-mentorprogram-2025-source-excerpt.webp",
-    "width": 604,
-    "height": 62,
+    "path": "/assets/img/events/reference-covers/source-desktop-orf-mentorprogram-2025.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "Original ORF headline about the Hungarian School of Vienna’s mentoring programme",
-      "Originalüberschrift des ORF-Beitrags über das Mentoringprogramm an der Ungarischen Schule Wien",
-      "Az ORF Mentorprogram a Bécsi Magyar Iskolában című cikkének eredeti címe"
-    ]
+      "Original ORF article view, 11 April 2025, naming Norbert Bánhalmi as a mentor; editorial stock illustration, not programme photography",
+      "Originale ORF-Artikelansicht vom 11. April 2025, die Norbert Bánhalmi als Mentor nennt; redaktionelles Symbolbild, kein Programmfoto",
+      "Az ORF 2025. április 11-i cikkének eredeti nézete Bánhalmi Norbert mentor megnevezésével; szerkesztőségi illusztráció, nem a mentorprogram fotója"
+    ],
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "ORF Magyarok",
+      "photoAuthor": "unverified",
+      "sourceSha256": "e3e2c45859c41b1f22b9621300155760eb095b036f031e34bb7f945256d71a98",
+      "contextType": "documentary-publication",
+      "photoCredit": "ORF",
+      "photoCreditScope": "editorial-stock"
+    }
   },
   {
     "url": "https://volksgruppen.orf.at/magyarok/stories/3300070/",
-    "path": "/assets/img/events/reference-covers/orf-bmi-fotoklub-2025-source-excerpt.webp",
-    "width": 611,
-    "height": 62,
+    "path": "/assets/img/events/reference-covers/source-desktop-orf-fotoklub-2025.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "Original ORF headline about the Vienna photography club, community and creativity",
-      "Originalüberschrift des ORF-Beitrags über den Wiener Fotoklub, Gemeinschaft und Kreativität",
-      "Az ORF Fotóklub Bécsben: Közösség és kreativitás című cikkének eredeti címe"
-    ]
+      "Original ORF article view, 5 April 2025, about the Vienna Hungarian School photography club; stock city view, not a club photograph",
+      "Originale ORF-Artikelansicht vom 5. April 2025 über den Fotoclub der Wiener Ungarischen Schule; Symbolbild der Stadt, kein Clubfoto",
+      "Az ORF 2025. április 5-i cikkének eredeti nézete a Bécsi Magyar Iskola fotóklubjáról; illusztrációs városkép, nem a fotóklub fényképe"
+    ],
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "ORF Magyarok",
+      "photoAuthor": "unverified",
+      "sourceSha256": "0eed04c9c8b294d9fe534c2829e49975428e62b8b3861bbb8b83683cbaf77cb5",
+      "contextType": "documentary-publication",
+      "photoCredit": "ORF.at/Sonja Ryzenski",
+      "photoCreditScope": "editorial-stock"
+    }
   },
   {
     "url": "https://www.kiskegyed.hu/kepernyo/sulyos-baleset-vilaghiru-magyar-fotomuvesz/1dl719d",
@@ -247,14 +265,22 @@
   },
   {
     "url": "https://www.top100ofhungary.eu/company/197578/banhalmi-norbert-executive-portre-es-muveszeti-fotografia",
-    "path": "/assets/img/events/reference-covers/top100ofhungary-2022-photography-listing-excerpt.webp",
-    "width": 174,
-    "height": 30,
+    "path": "/assets/img/events/reference-covers/source-desktop-top100-fenykepezes-directory.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "Excerpt from the TOP 100 OF HUNGARY listing: executive portrait and fine-art photography.",
-      "Titelausschnitt aus dem TOP-100-OF-HUNGARY-Eintrag: Executive-Porträt und Kunstfotografie.",
-      "A TOP 100 OF HUNGARY adatlapjának címrészlete: executive portré és művészeti fotográfia."
-    ]
+      "Original public TOP 100 of HUNGARY photography directory showing Norbert Bánhalmi’s named listing; documentary directory, not an original photograph or independent endorsement",
+      "Originale öffentliche Fotografie-Verzeichnisansicht von TOP 100 of HUNGARY mit Norbert Bánhalmis benanntem Eintrag; kein Originalfoto und keine unabhängige Empfehlung",
+      "A TOP 100 of HUNGARY fotográfiai névjegyzékének eredeti nyilvános nézete Bánhalmi Norbert megnevezett bejegyzésével; nem eredeti fénykép vagy független ajánlás"
+    ],
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "TOP 100 of HUNGARY",
+      "photoAuthor": "unverified",
+      "sourceSha256": "60f9b3e852ff7c4a7cb7ef644e4cc73b9683d9f136a727d8432bbf36b7d45364",
+      "contextType": "commercial-directory-listing"
+    },
+    "sourcePage": "https://www.top100ofhungary.eu/sub-category/27/fenykepezes"
   },
   {
     "url": "https://www.veol.hu/helyi-kultura/2021/06/digitalis-kiallitas-nyilt-a-tihanyi-apatsagi-galeriaban",
@@ -388,14 +414,22 @@
   },
   {
     "url": "https://fotoshow.hu/jelentkezes/?ee=3",
-    "path": "/assets/img/events/reference-covers/fotoplus-fotoshow-2019-banhalmi-slot-title.webp",
-    "width": 560,
-    "height": 42,
+    "path": "/assets/img/events/reference-covers/source-desktop-fotoplus-fotoshow-2019-programme.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "Title excerpt for Norbert Bánhalmi’s 2019 Fotoplus Fotoshow session in Pécs, from the original schedule.",
-      "Titelausschnitt aus dem Originalprogramm zu Norbert Bánhalmis Veranstaltung auf der Fotoplus Fotoshow 2019 in Pécs.",
-      "Bánhalmi Norbert 2019-es pécsi Fotoplus Fotoshow-előadásának címkivágása az eredeti programból."
-    ]
+      "Original official 2019 Fotoplus Fotoshow programme listing Norbert Bánhalmi’s 10:30 workshop; documentary schedule, not an event photograph",
+      "Originales offizielles Fotoplus-Fotoshow-Programm 2019 mit Norbert Bánhalmis Workshop um 10:30 Uhr; dokumentarischer Zeitplan, kein Veranstaltungsfoto",
+      "A 2019-es Fotoplus Fotoshow eredeti hivatalos programja Bánhalmi Norbert 10:30-as workshopjával; dokumentáló programtábla, nem eseményfotó"
+    ],
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "Fotoplus Fotoshow",
+      "photoAuthor": "unverified",
+      "sourceSha256": "1e968ddace782e08b24327504dc416225cef710fd43dcb5e6da9b93af91b22be",
+      "contextType": "documentary-publication"
+    },
+    "sourcePage": "https://fotoshow.hu/programlista/"
   },
   {
     "url": "https://tamron.hu/hirek/new-york-i-lanyok-es-sok-homok-tamron-24-70-mm-g2-teszt-elesben",
@@ -452,15 +486,24 @@
   },
   {
     "url": "https://epa.oszk.hu/01900/01927/00394/#3948",
-    "path": "/assets/img/events/reference-covers/banhalmi-art-2017-szosszenetek-book-heading.webp",
-    "width": 546,
-    "height": 106,
+    "path": "/assets/img/events/reference-covers/source-desktop-oszk-szosszenetek-2017-bibliography.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "Heading of the 2017 Szösszenetek book page on BANHALMI ART",
-      "Titel des Buchs Szösszenetek von 2017 im BANHALMI-ART-Archiv",
-      "A Szösszenetek című 2017-es könyv címe a BANHALMI ART archívumában"
+      "Original Hungarian National Bibliography entry 3948/2018: Szösszenetek by Vincent & Vincent, 2017, printed photographic contribution by Norbert Bánhalmi; no cover authorship claim",
+      "Originaleintrag 3948/2018 der Ungarischen Nationalbibliografie: Szösszenetek von Vincent & Vincent, 2017, gedruckter Fotobeitrag von Norbert Bánhalmi; keine Zuschreibung des Umschlags",
+      "A Magyar Nemzeti Bibliográfia eredeti 3948/2018. tétele: Vincent & Vincent Szösszenetek, 2017, Bánhalmi Norbert feltüntetett fotográfiai közreműködésével; a borító szerzősége nem igazolt"
     ],
-    "sourcePage": "https://www.banhalmi.art/hu/books/book-szosszenetek.html"
+    "sourcePage": "https://epa.oszk.hu/01900/01927/00394/#3948",
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "Országos Széchényi Könyvtár · Magyar Nemzeti Bibliográfia",
+      "photoAuthor": "unverified",
+      "sourceSha256": "9c4f91158865658e9b07257bd985394e67258b9844c1ae49a1d7c2585af48383",
+      "contextType": "documentary-publication",
+      "photoCredit": "Bánhalmi Norbert",
+      "photoCreditScope": "bibliographic-contributor"
+    }
   },
   {
     "url": "https://www.hungaryfoundation.org/milestones-hungarian-house-ny/",
@@ -497,14 +540,21 @@
   },
   {
     "url": "https://n4b.hu/kozlemenyek/press_release.php?id=8653&lstresults=22&no_results_total=852",
-    "path": "/assets/img/events/reference-covers/n4b-2010-hipstudio-baba-foto-press-announcement-title.webp",
-    "width": 310,
-    "height": 27,
+    "path": "/assets/img/events/reference-covers/source-desktop-n4b-hipstudio-baba-2010.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "Headline excerpt from HIPStudio’s 2010 announcement of a planned baby photography exhibition.",
-      "Titelausschnitt der HIPStudio-Pressemitteilung von 2010 zu einer geplanten Babyfotografie-Ausstellung.",
-      "A HIPStudio 2010-es Baba fotó kiállítás sajtóközleményének címkivágása."
-    ]
+      "Original public preview of HIPStudio’s 7 March 2010 press announcement naming Norbert Bánhalmi and Noémi Polgár; not an exhibition photograph",
+      "Originale öffentliche Vorschau der HIPStudio-Pressemitteilung vom 7. März 2010 mit Nennung Norbert Bánhalmis und Noémi Polgárs; kein Ausstellungsfoto",
+      "A HIPStudio 2010. március 7-i sajtóközleményének eredeti nyilvános előnézete Bánhalmi Norbert és Polgár Noémi nevével; nem kiállítási fotó"
+    ],
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "news4business",
+      "photoAuthor": "unverified",
+      "sourceSha256": "89e3a0b7858236d7911b22fc7fe8f5a7c7afdcaacd0afbda6e9ba33c3a911ec1",
+      "contextType": "documentary-publication"
+    }
   },
   {
     "url": "https://www.milcclub.com/post/amikor-csak-egy-t%C3%A1ncpartnered-van-eg%C3%A9sz-est%C3%A9re",
@@ -626,14 +676,21 @@
   },
   {
     "url": "https://www.fotozasturul.eu/profile-64-banhalmi-norbert-executive-portre-es-muveszeti-fotografia",
-    "path": "/assets/img/events/reference-covers/fotozasturul-banhalmi-profile-title.webp",
-    "width": 540,
-    "height": 30,
+    "path": "/assets/img/events/reference-covers/source-desktop-turul-business-directory.webp",
+    "width": 1341,
+    "height": 921,
     "alt": [
-      "Heading of Norbert Bánhalmi’s professional profile in the Turul Fotózás directory.",
-      "Überschrift von Norbert Bánhalmis Berufsprofil im Turul-Fotózás-Verzeichnis.",
-      "Bánhalmi Norbert szakmai profilcíme a Turul Fotózás névjegyzékében."
-    ]
+      "Original public Turul Fotózás business-directory view naming Norbert Bánhalmi; documentary listing, not an original photograph or independent endorsement",
+      "Originale öffentliche Firmenverzeichnisansicht von Turul Fotózás mit Nennung Norbert Bánhalmis; dokumentarischer Eintrag, kein Originalfoto und keine unabhängige Empfehlung",
+      "A Turul Fotózás nyilvános üzleti névjegyzékének eredeti nézete Bánhalmi Norbert nevével; dokumentáló bejegyzés, nem eredeti fotó vagy független ajánlás"
+    ],
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "Turul Fotózás",
+      "photoAuthor": "unverified",
+      "sourceSha256": "63875c90ee238dd72eca12c1e767165eb267c8167df2b9447f44ecba1b432a35",
+      "contextType": "commercial-directory-listing"
+    }
   },
   {
     "url": "https://open.spotify.com/episode/4r1M10P4Gcuu6HlAaBxwNv",
@@ -783,15 +840,22 @@
   },
   {
     "url": "https://www.banhalmi.art/hu/exhibitions/mas-kepp-mas.html",
-    "path": "/assets/img/events/reference-covers/vehir-2024-mindenki-maskeppen-mas-headline.webp",
-    "width": 560,
-    "height": 53,
+    "path": "/assets/img/events/reference-covers/source-desktop-art-mas-kepp-mas.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "Headline excerpt from Vehír’s ‘Mindenki másképpen más’ preview of the Más/KÉPp/Más exhibition.",
-      "Titelausschnitt aus dem Vehír-Vorbericht „Mindenki másképpen más“ zur Ausstellung Más/KÉPp/Más.",
-      "A Vehír Mindenki másképpen más című előzetesének címkivágása a Más/KÉPp/Más kiállításról."
+      "Original BANHALMI ART project page documenting the 2025 Más kép / Más exhibition in Veszprém, first-person description of the collaboration; not a photograph of the participants or 2024 publication",
+      "Originale BANHALMI-ART-Projektseite zur Ausstellung Más kép / Más 2025 in Veszprém mit persönlicher Beschreibung der Zusammenarbeit; kein Foto der Beteiligten oder des Beitrags von 2024",
+      "A 2025-ös veszprémi Más kép / Más kiállítás eredeti BANHALMI ART-projektoldala az együttműködés saját leírásával; nem résztvevői fotó vagy a 2024-es cikk képe"
     ],
-    "sourcePage": "https://vehir.hu/cikk/76376-mindenki-maskeppen-mas"
+    "sourcePage": "https://www.banhalmi.art/hu/exhibitions/mas-kepp-mas.html",
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "BANHALMI ART",
+      "photoAuthor": "unverified",
+      "sourceSha256": "798dea936cc78f9e3ca1be09a29903d2dada53af931034875148b591ef80f0ed",
+      "contextType": "documentary-publication"
+    }
   },
   {
     "url": "https://www.tixa.hu/mituzensz_akepeiddel_workshop_besmartklub20171028",
@@ -812,14 +876,21 @@
   },
   {
     "url": "https://www.milcclub.com/post/%C3%BAton-a-f%C3%B6ld-k%C3%B6z%C3%A9ppontja-fel%C3%A9",
-    "path": "/assets/img/events/reference-covers/milcclub-2020-uton-a-fold-kozeppontja-fele-headline.webp",
-    "width": 382,
-    "height": 43,
+    "path": "/assets/img/events/reference-covers/source-desktop-milc-2020-barlang.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "Headline excerpt from the Milc Club article on Olympus field testing with the Ariadne cave research association.",
-      "Titelausschnitt des Milc-Club-Artikels zu Olympus-Praxistests mit dem Höhlenforschungsverein Ariadne.",
-      "Az Olympus és az Ariadne barlangfotós terepmunkájáról szóló Milc Club-cikk címkivágása."
-    ]
+      "Original MILC article view written by Norbert Bánhalmi about the Olympus Ariadne caving project, with three adult participants; photograph authors not identified in this view",
+      "Originale MILC-Artikelansicht von Norbert Bánhalmi zum Olympus-Ariadne-Höhlenprojekt mit drei erwachsenen Teilnehmenden; Foto-Urheberschaft in dieser Ansicht nicht genannt",
+      "Bánhalmi Norbert Olympus–Ariadne barlangprojektjéről írt eredeti MILC-cikkének nézete három felnőtt résztvevővel; a képek szerzőit ez a nézet nem nevezi meg"
+    ],
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "MILC Club",
+      "photoAuthor": "unverified",
+      "sourceSha256": "75d9bbd574064c33f3a97c19d173702e69d0b9a7da5e94df6bb6be670f41c9db",
+      "contextType": "documentary-publication"
+    }
   },
   {
     "url": "https://www.banhalmi.art/hu/books/book-anovilaga.html",
