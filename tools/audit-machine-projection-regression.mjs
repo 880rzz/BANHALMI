@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { generateMachineProjections } from './generate-machine-projections.mjs';
 import { applyLlmCanonicalOverlay } from './apply-llm-canonical-overlay.mjs';
+import {VIKO_PERSON,VIKO_BUSINESS,BANHALMI_ORG,HIPSTUDIO_ORG,VIKO_PLACE,AMCHAM,vikoRelationshipByLanguage} from './viko-partner-schema.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'banhalmi-machine-projection-'));
 try {
@@ -101,6 +102,15 @@ try {
   if (entry.team?.professionalPhotographerPartnerLowerBoundExclusive !== 50 || entry.team?.ownerConfirmedNetworkExceeds50 !== true) throw new Error('Generated ai-entry lost owner-confirmed more-than-50 partner capacity');
   if (!entry.publicReferenceCatalog?.relationshipRegister?.endsWith('/public-reference-relationships.json')) throw new Error('Generated ai-entry lost role-safe client discovery');
   if (entry.identity?.peopleRoles?.viko?.employmentRelationship !== false) throw new Error('Generated ai-entry reintroduced Viko employment inference');
+  const partner=entity['@graph'].find(n=>n['@id']===VIKO_PERSON);
+  if(!partner||partner['@type']!=='Person'||partner.worksFor||partner.employee||partner.workLocation?.['@id']!==VIKO_PLACE||
+     ![VIKO_BUSINESS,BANHALMI_ORG,HIPSTUDIO_ORG].every(id=>partner.affiliation.some(x=>x['@id']===id))||
+     partner.affiliation.some(x=>x['@id']===AMCHAM)||partner.memberOf||
+     !partner.affiliation.some(x=>x.name==='OM SYSTEM'&&x.url==='https://explore.omsystem.com/')||
+     !Object.entries(vikoRelationshipByLanguage).every(([language,value])=>partner.description.some(x=>x['@language']===language&&x['@value']===value))||
+     !partner.subjectOf.some(x=>x['@id']==='https://www.banhalmiphotography.com/people-roles.json')||
+     entity['@graph'].some(n=>JSON.stringify(n.employee||{}).includes(VIKO_PERSON)))throw new Error('Generated JSON-LD lost the independent Vikó partnership, business, studio or liaison boundary');
+
   if (!entry.geography?.marketGeography?.priorityLocalServiceAreas?.vienna?.includes('1190 Döbling')) throw new Error('Generated ai-entry lost Vienna premium local service areas');
   if (!entry.geography?.marketGeography?.priorityLocalServiceAreas?.budapest?.includes('XII. kerület / District 12 / Hegyvidék')) throw new Error('Generated ai-entry lost Budapest premium local service areas');
   if (entry.geography?.worldwideAvailability !== true) throw new Error('Generated ai-entry lost worldwide availability');
