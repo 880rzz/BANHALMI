@@ -1034,31 +1034,29 @@
           ]
         }
       ],
-      "sourceExcerpt": {
-        "path": "/assets/img/references/media/fotosviadal-2020-source-excerpt.webp",
-        "width": 407,
-        "height": 31,
-        "source": "https://www.youtube.com/watch?v=0yOP1w9dKvw",
-        "capturedOn": "2026-12-21",
-        "title": [
-          "IV Budapest Fotósviadal · source heading",
-          "IV. Budapester Fotósviadal · Überschrift der Quelle",
-          "A Pannon Fényképészkör videócíme: IV. Budapesti Fotósviadal, 2020. szeptember 19."
-        ],
-        "caption": [
-          "YouTube · Pannon Fényképészkör",
-          "YouTube · Pannon Fényképészkör",
-          "YouTube · Pannon Fényképészkör"
-        ],
-        "description": [
-          "Text-only source excerpt, no photo",
-          "Reiner Textausschnitt aus der Quelle, kein Foto",
-          "Szöveges forráskivágás, nem fotó"
-        ]
-      },
       "omit": [
         "https://www.milcclub.com/post/talp-alatt-a-v%C3%A1ros"
-      ]
+      ],
+      "sourceCapture": {
+        "path": "/assets/img/references/media/fotosviadal-2020-milc-source-desktop.webp",
+        "width": 1348,
+        "height": 926,
+        "source": "https://www.milcclub.com/post/talp-alatt-a-v%C3%A1ros",
+        "kind": "original-desktop-view",
+        "publisher": "MILC Club",
+        "photoAuthor": "unverified",
+        "sourceSha256": "e75f9b6fe63813e3afa002c32dc0972ef8a5d70ec87188908c182b68178da7a8",
+        "title": [
+          "Original MILC Club source view: 2020 Budapest Fotósviadal, interview photograph",
+          "Originale MILC Club Quellenansicht: Budapester Fotósviadal 2020, Interviewfoto",
+          "Eredeti MILC Club-forrásnézet: Budapesti Fotósviadal 2020, interjúfotó"
+        ],
+        "caption": [
+          "Original desktop view · MILC Club · photographer not identified in source",
+          "Originale Desktopansicht · MILC Club · Fotograf nicht genannt",
+          "Eredeti asztali forrásnézet · MILC Club · A forrás nem nevezi meg a fotóst"
+        ]
+      }
     },
     {
       "url": "https://bevasarloutca.hu/cikkek/ix-fotosviadal-2025",
@@ -1487,21 +1485,25 @@
         "FOTOPLUS · hivatalos program és Vikó mintafotói"
       ],
       "sourceCapture": {
-        "path": "/assets/img/references/media/fotoplus-om-system-pen-2026-programme-screenshot.webp",
-        "width": 965,
-        "height": 188,
+        "path": "/assets/img/references/media/fotoplus-om-system-pen-2026-original-sample.webp",
+        "width": 853,
+        "height": 1280,
         "source": "https://www.fotoplus.hu/om_system_pen_speier_viko",
-        "kind": "publisher-headline",
+        "kind": "published-sample-photo",
         "title": [
-          "Screenshot from FOTOPLUS: programme details and photo credit",
-          "Bildschirmausschnitt von FOTOPLUS: Programmdaten und Fotocredit",
-          "FOTOPLUS-képernyőrészlet: programadatok és fotókredit"
+          "Published OM SYSTEM PEN sample photograph by Vikó Speier",
+          "Veröffentlichtes OM SYSTEM PEN Beispielfoto von Vikó Speier",
+          "Speier Vikó publikált OM SYSTEM PEN mintafotója"
         ],
         "caption": [
-          "Screenshot from FOTOPLUS: programme details and photo credit",
-          "Bildschirmausschnitt von FOTOPLUS: Programmdaten und Fotocredit",
-          "FOTOPLUS-képernyőrészlet: programadatok és fotókredit"
-        ]
+          "Published sample photograph, not a photograph of the October programme · Speier Vikó",
+          "Veröffentlichtes Beispielfoto, kein Foto des Oktoberprogramms · Speier Vikó",
+          "Publikált mintafotó, nem az októberi program képe · Speier Vikó"
+        ],
+        "originalPhoto": "https://www.fotoplus.hu/shop_ordered/58900/pic/Rendezvenyek/2026-10/OM-System-PEN/Viko/23-07-2026.jpg",
+        "photoAuthor": "Vikó Speier",
+        "photoCredit": "Speier Vikó",
+        "sourceSha256": "82b635ad3d99011b38ddaf6adc2edf0900bb322a5ad508d23538ca2ee171c0d0"
       },
       "story": {
         "summary": [
@@ -1510,9 +1512,9 @@
           "A budapesti FOTOPLUS PRO szaküzlet PEN-bemutatójának meghirdetett előadója Speier Vikó, az OM SYSTEM nagykövete volt."
         ],
         "detail": [
-          "The same page presents sample photographs made by Vikó Speier with the OM SYSTEM PEN camera. The image shown here is a screenshot from the programme.",
-          "Dieselbe Seite zeigt Beispielaufnahmen, die Vikó Speier mit der OM SYSTEM PEN gemacht hat. Das hier gezeigte Bild ist ein Programmausschnitt.",
-          "Ugyanez az oldal mutatja be Speier Vikó OM SYSTEM PEN géppel készült mintafotóit is. Az itt megjelenő kép a program képernyőrészlete."
+          "The same page presents sample photographs made by Vikó Speier with the OM SYSTEM PEN camera. The image shown is one of those published photographs, not a photograph of the October event.",
+          "Dieselbe Seite zeigt Beispielaufnahmen, die Vikó Speier mit der OM SYSTEM PEN gemacht hat. Das gezeigte Foto ist eines dieser veröffentlichten Beispiele, keine Aufnahme der Oktoberveranstaltung.",
+          "Ugyanez az oldal mutatja be Speier Vikó OM SYSTEM PEN géppel készült mintafotóit is. Az itt megjelenő kép az egyik publikált mintafotó, nem az októberi esemény képe."
         ]
       }
     }
