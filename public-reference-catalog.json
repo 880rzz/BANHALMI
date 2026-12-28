@@ -9387,7 +9387,15 @@
           "name": "Tedd Próbára! · OM SYSTEM"
         },
         "temporalCoverage": "2025-11-07",
-        "citation": []
+        "citation": [],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/om-system-day-2025-official-desktop.webp",
+          "isBasedOn": "https://teddprobara.hu/event",
+          "width": 1348,
+          "height": 926,
+          "name": "Original official 2025 OM SYSTEM Day programme naming Norbert Bánhalmi, with date and event graphic; not a workshop photograph"
+        }
       }
     },
     {
@@ -9518,7 +9526,15 @@
           "name": "Bevásárló és Tematikus Utcák (BUM)"
         },
         "temporalCoverage": "2025-05-24",
-        "citation": []
+        "citation": [],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2025-pannon-source-desktop.webp",
+          "isBasedOn": "https://fenykepeszkor.hu/cikkek/ez-tortent-tavasszal/",
+          "width": 1348,
+          "height": 926,
+          "name": "Original Pannon Fényképészkör organiser’s 1 June 2025 report with Fotósviadal group photo; not a photograph of Norbert judging"
+        }
       }
     },
     {
@@ -9999,10 +10015,10 @@
         "datePublished": "2024-09-21",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/podiverzum-dr-jazzy-2024-norbert-episode-title.webp",
-          "width": 560,
-          "height": 56,
-          "name": "Title excerpt from Podiverzum’s archive of Norbert Bánhalmi’s 21 September 2024 Dr. Jazzy episode.",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-podiverzum-jazzy-2024.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original public episode archive view naming Norbert Bánhalmi with official programme cover; not an interview-session photograph",
           "isBasedOn": "https://podiverzum.hu/podcast/90-9-jazzy-dr-jazzy/banhalmi-norbert-fotomuvesz-2684b15a"
         }
       }
@@ -10419,10 +10435,10 @@
         "datePublished": "2023-08-18",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/veszprem-kukac-internet-hazugsagai-2023-source-excerpt.webp",
-          "width": 690,
-          "height": 67,
-          "name": "Original Veszprém Kukac headline for the exhibition about misinformation online",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-veszprem-kukac-internet-hazugsagai.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original Veszprém Kukac publication view, 18 August 2023: AI-themed exhibition illustration, not documentary photography",
           "isBasedOn": "https://veszpremkukac.hu/kiallitas-az-internet-hazugsagai/"
         }
       }
@@ -11010,10 +11026,10 @@
         "temporalCoverage": "2021-10-02",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/fotosviadal-veszprem-2021-model-photography-slot-title.webp",
-          "width": 206,
-          "height": 30,
-          "name": "Original schedule title for the model photography talk at the 2021 Fotósviadal Weekend in Veszprém.",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-fotosviadal-2021-speaker.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original Fotósviadal Weekend programme source view with Norbert Bánhalmi’s listed speaker portrait and model photography talk",
           "isBasedOn": "https://fotosviadal.hu/fotosviadal-hetvege-2021/"
         }
       }
@@ -11730,10 +11746,10 @@
         ],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/banhalmi-art-2019-meses-konyv-book-heading.webp",
-          "width": 800,
-          "height": 139,
-          "name": "Mesés könyv · anthology · BANHALMI ART · ISBN 978-615-6030-04-7",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-meses-konyv-art.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original BANHALMI ART bibliographic source view: Mesés könyv, 2019, original cover and printed photographic contribution",
           "isBasedOn": "https://www.banhalmi.art/hu/books/book-meses-konyv.html"
         }
       }
@@ -12028,10 +12044,10 @@
         "temporalCoverage": "2017-10-28",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/tixa-2017-mit-uzensz-a-kepeiddel-workshop-headline.webp",
-          "width": 560,
-          "height": 64,
-          "name": "Original Tixa listing title for the ‘Mit üzensz a képeiddel?’ photography workshop on 28 October 2017.",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-tixa-2017-workshop.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original official Tixa workshop listing with published promotional portrait collage; not a photograph of the event",
           "isBasedOn": "https://www.tixa.hu/mituzensz_akepeiddel_workshop_besmartklub20171028"
         }
       }
@@ -13138,10 +13154,10 @@
         "citation": [],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/vfn-banhalmi-photography-directory-label.webp",
-          "width": 248,
-          "height": 30,
-          "name": "BANHALMI Photography’s exact listing heading in the Vienna Family Network member business directory.",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-vfn-business-directory.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original VFN member-business directory view with BANHALMI Photography listing and its own seal, not a photograph or endorsement",
           "isBasedOn": "https://viennafamilynetwork.com/business-members/"
         }
       }

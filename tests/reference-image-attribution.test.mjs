@@ -85,7 +85,7 @@ test('Verőcei Tükör capture is the original complete printed source page, not
 
 test('Reviewed complete source captures retain original publisher and exact source without invented authorship',()=>{
  const rows=read('data/reference-priority-covers.json').filter(x=>x.captureEvidence);
- assert.equal(rows.length,12);
+ assert.equal(rows.length,18);
  const catalog=read('public-reference-catalog.json').itemListElement.map(x=>x.item);
  for(const row of rows){
   const c=catalog.find(x=>x.url===row.url);
@@ -102,5 +102,17 @@ test('Reviewed complete source captures retain original publisher and exact sour
    assert.ok(card.replace(/\u00a0/g," ").includes(row.captureEvidence.publisher));if(row.captureEvidence.photoCredit)assert.ok(card.replace(/\u00a0/g," ").includes(row.captureEvidence.photoCredit));
    assert.doesNotMatch(card,/data-source-text-excerpt/);assert.equal((card.match(/<img\b/g)||[]).length,1);
   }
+ }
+});
+
+test('2025 Fotósviadal full organiser source capture does not infer a photographer or claim jury portrait',()=>{
+ const row=read('data/reference-archive-transfer.json').cases.find(x=>x.url==='https://bevasarloutca.hu/cikkek/ix-fotosviadal-2025');
+ const m=row.sourceCapture;assert.equal(m.kind,'original-desktop-view');assert.equal(m.photoAuthor,'unverified');
+ assert.equal(m.source,'https://fenykepeszkor.hu/cikkek/ez-tortent-tavasszal/');assert.equal(m.publisher,'Pannon Fényképészkör');
+ const item=read('public-reference-catalog.json').itemListElement.find(x=>x.item.url===row.url).item;
+ assert.equal(item.image.isBasedOn,m.source);assert.equal(item.image.creator,undefined);assert.equal(item.image.license,undefined);
+ for(const path of ['references/index.html','de-at/referenzen/index.html','hu/referenciak/index.html']){
+  const html=fs.readFileSync(path,'utf8'), index=html.indexOf('src="'+m.path+'"');assert.ok(index>=0);
+  const card=html.slice(html.lastIndexOf('<article',index),html.indexOf('</article>',index));assert.match(card,/data-reference-source-capture="original-desktop-view"/);assert.match(card,/Pannon Fényképészkör/);assert.doesNotMatch(card,/data-source-text-excerpt/);
  }
 });
