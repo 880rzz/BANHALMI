@@ -1691,11 +1691,13 @@
           "description": "At the Sziget Festival on Budapest’s Óbuda Island (10–17 August 2016), our team, then working as HIPStudio, photographed couples at We Love Budapest’s Love Chapel. The publisher’s own campaign announcements and recap…",
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/wlb-sziget-2016-source-excerpt.webp",
-            "name": "Desktop headline of the We Love Budapest 2016 festival photo essay; archival images unavailable",
-            "width": 1000,
-            "height": 165,
-            "isBasedOn": "https://welovebudapest.com/en/article/2016/08/19/photo-essay-sziget-festival-2016-part-3/"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/illustrations/festival-editorial.svg",
+            "width": 960,
+            "height": 640,
+            "encodingFormat": "image/svg+xml",
+            "name": "Illustration · original photo unavailable: Arched stage shape and music wave",
+            "caption": "Illustration · original photo unavailable",
+            "creditText": "BANHALMI Photography · AI-assisted original vector illustration"
           },
           "mentions": [
             {
@@ -4470,11 +4472,13 @@
           "description": "Beim Sziget Festival auf der Óbuda-Insel in Budapest (10.–17. August 2016) fotografierte unser damaliges HIPStudio-Team Paare in der Love Chapel von We Love Budapest. Die Ankündigung und der Rückblick des Mediums…",
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/wlb-sziget-2016-source-excerpt.webp",
-            "name": "Desktop-Überschrift der Sziget-Fotoreportage 2016 von We Love Budapest; Archivbilder nicht verfügbar",
-            "width": 1000,
-            "height": 165,
-            "isBasedOn": "https://welovebudapest.com/en/article/2016/08/19/photo-essay-sziget-festival-2016-part-3/"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/illustrations/festival-editorial.svg",
+            "width": 960,
+            "height": 640,
+            "encodingFormat": "image/svg+xml",
+            "name": "Illustration · Originalfoto nicht verfügbar: Bogenform und Musikwelle",
+            "caption": "Illustration · Originalfoto nicht verfügbar",
+            "creditText": "BANHALMI Photography · AI-assisted original vector illustration"
           },
           "mentions": [
             {
@@ -7249,11 +7253,13 @@
           "description": "A budapesti Óbudai-szigeten rendezett Sziget Fesztiválon (2016. augusztus 10–17.) akkori HIPStudio-csapatunk a We Love Budapest Love Chapel Házasságkötő Sátrában fotózta a párokat. A kiadó saját beharangozója és…",
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/wlb-sziget-2016-source-excerpt.webp",
-            "name": "A We Love Budapest 2016-os Sziget-képriportjának asztali címe; az archív képek nem jelennek meg",
-            "width": 1000,
-            "height": 165,
-            "isBasedOn": "https://welovebudapest.com/en/article/2016/08/19/photo-essay-sziget-festival-2016-part-3/"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/illustrations/festival-editorial.svg",
+            "width": 960,
+            "height": 640,
+            "encodingFormat": "image/svg+xml",
+            "name": "Illusztráció · eredeti fotó nem elérhető: Íves színpadmotívum és hanghullám",
+            "caption": "Illusztráció · eredeti fotó nem elérhető",
+            "creditText": "BANHALMI Photography · AI-assisted original vector illustration"
           },
           "mentions": [
             {

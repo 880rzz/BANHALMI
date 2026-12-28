@@ -89,8 +89,8 @@ for(const [locale,file] of Object.entries(files))test(`All old archive evidence 
  assert.match(studio,/owner-selected-artineris-banhalmi-selection-2026\.webp/);
  assert.equal((studio.match(/<img\b/g)||[]).length,1);
  assert.ok(links(studio).includes('https://www.instagram.com/artineris/p/Ddg0li7AEKt/'));
- assert.match(catalog,/vfn-instagram-thanks-source-excerpt\.webp/);
- assert.equal((catalog.match(/<img[^>]+vfn-instagram-thanks-source-excerpt\.webp/g)||[]).length,1);
+ assert.match(catalog,/references\/illustrations\/charity-portraits\.svg/);
+ assert.equal((catalog.match(/<img[^>]+charity-portraits\.svg/g)||[]).length,1);
  assert.doesNotMatch(catalog,/undefined<\/figcaption/);
  assert.doesNotMatch(studio,/artineris-banhalmi-archive\.webp|budapest\.artineris\.com\/[^"]*codice=/);
  assert.ok(links(studio).some(x=>x.endsWith('/artineris-evidence.json')));

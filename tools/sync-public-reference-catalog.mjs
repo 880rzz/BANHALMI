@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import {buildPhotoAttribution,addExactPhotoAttribution} from './reference-image-attribution.mjs';
+import {projectReferenceIllustrations} from './reference-editorial-illustrations.mjs';
 import {archiveFactsRoute,hasArchiveType,referenceSearchProjection} from './reference-search-projection.mjs';
 import {referenceRecordAnchor} from './reference-entry-identity.mjs';
 import {referenceElement} from './reference-entry-schema.mjs';
@@ -1678,7 +1679,7 @@ const curatedProjectGroups=read('data/reference-verified-project-groups.json').m
 for(const key of firstPartyWorkAlbums.keys())if(!curatedProjectGroups.some(p=>p.id===key))throw Error('Unresolved Flickr work album: '+key);
 const projectPrimaryCount=curatedProjectGroups.filter(p=>p.primarySource).length;
 function projectArchiveGraph(graph,i){
- const attributed=addExactPhotoAttribution(graph,photoAttribution);
+ const attributed=projectReferenceIllustrations(addExactPhotoAttribution(graph,photoAttribution),i);
  archiveFacts.locales[languages[i]]={page:base+paths[i],records:attributed['@graph'].filter(hasArchiveType)};
  return referenceSearchProjection(attributed);
 }
@@ -2100,6 +2101,6 @@ for(const row of json.itemListElement){
  const context=timelineGroups.get(row.item.url)?.archiveContext;
  if(context)row.item.citation=[...new Set([...(Array.isArray(row.item.citation)?row.item.citation:row.item.citation?[row.item.citation]:[]),...context.urls])];
 }
-save('public-reference-catalog.json',JSON.stringify(addExactPhotoAttribution(json,photoAttribution),null,2)+'\n');
+save('public-reference-catalog.json',JSON.stringify(projectReferenceIllustrations(addExactPhotoAttribution(json,photoAttribution),0),null,2)+'\n');
 save(archiveFactsRoute.slice(1),JSON.stringify(archiveFacts,null,2)+'\n');
 save(relationshipRoute.slice(1),JSON.stringify(publicRelationships.document,null,2)+'\n');

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img">
+<title>Two overlapping speech shapes — original editorial illustration</title>
+<desc>Abstract graphic, not a photograph or historical event reconstruction.</desc>
+<metadata>Original AI-assisted vector illustration for BANHALMI Photography. No photograph, source-logo, subject likeness, or implied photo authorship.</metadata>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8f6f0"/><stop offset="1" stop-color="#eeeae0"/></linearGradient></defs>
+<rect width="960" height="640" rx="24" fill="url(#bg)"/>
+<g fill="none" stroke="#b79c44" stroke-width="1.5" opacity=".28"><rect x="42" y="42" width="876" height="556" rx="17"/><path d="M42 117h35M42 523h35M883 117h35m-35 406h35"/><circle cx="480" cy="320" r="246"/></g>
+<style>.a{stroke:#a58937}.f{stroke:#376c68;stroke-width:3;opacity:.65}</style>
+<g fill="none" stroke="#173f3d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M270 170h339q35 0 35 35v127q0 35-35 35H390l-94 70 12-70h-38q-35 0-35-35V205q0-35 35-35Z"/><path d="M665 245h28q32 0 32 32v130q0 32-32 32h-9l10 53-75-53H463q-32 0-32-32v-8"/><path class="a" d="M300 242h251M300 290h172"/><path class="f" d="M526 390h90"/></g>
+<circle cx="480" cy="566" r="4" fill="#b79c44"/>
+</svg>
