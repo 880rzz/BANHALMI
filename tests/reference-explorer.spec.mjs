@@ -558,3 +558,28 @@ for(const [route] of pages)test(`Wikimedia portrait track uses full width withou
     }
   }
 });
+
+// Reviewed no-photo exceptions are genuine graphics, not event-photo placeholders.
+for(const [route] of pages)test(`Ten localized original reference graphics render without crop or overflow: ${route}`,async({page})=>{
+  test.setTimeout(120000);
+  await page.goto(route,{waitUntil:'domcontentloaded'});
+  const figures=page.locator('#public-reference-catalog [data-reference-illustration]');
+  await expect(figures).toHaveCount(10);
+  for(const width of [390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    for(let i=0;i<10;i++){
+      const figure=figures.nth(i);
+      await figure.evaluate(el=>{const year=el.closest('details[name="reference-year"]');if(year)year.open=true;});
+      await figure.scrollIntoViewIfNeeded();
+      const graphic=figure.locator('img');
+      await graphic.evaluate(img=>img.decode());
+      const result=await graphic.evaluate(img=>{
+        const box=img.getBoundingClientRect(),style=getComputedStyle(img);
+        return {natural:[img.naturalWidth,img.naturalHeight],ratio:box.width/box.height,inside:box.left>=-.5&&box.right<=innerWidth+.5,radius:parseFloat(style.borderRadius),fit:style.objectFit};
+      });
+      expect(result.natural).toEqual([960,640]);expect(result.ratio).toBeCloseTo(1.5,2);
+      expect(result.inside).toBe(true);expect(result.radius).toBeGreaterThan(0);expect(result.fit).toBe('contain');
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+  }
+});

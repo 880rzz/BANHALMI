@@ -9610,11 +9610,13 @@
         "datePublished": "2025-04-03",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/kiskegyed-banhalmi-interju-2025-source-excerpt.webp",
-          "width": 320,
-          "height": 31,
-          "name": "Quote in the Kiskegyed interview headline: I’d like to make people’s lives more beautiful",
-          "isBasedOn": "https://www.kiskegyed.hu/kepernyo/sulyos-baleset-vilaghiru-magyar-fotomuvesz/1dl719d"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/illustrations/interview.svg",
+          "width": 960,
+          "height": 640,
+          "encodingFormat": "image/svg+xml",
+          "name": "Illustration · original photo unavailable: Two overlapping speech shapes",
+          "caption": "Illustration · original photo unavailable",
+          "creditText": "BANHALMI Photography · AI-assisted original vector illustration"
         }
       }
     },
@@ -10636,11 +10638,13 @@
         "datePublished": "2022-09-26",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/bitcoinbazis-2022-banhalmi-nft-article-title.webp",
-          "width": 560,
-          "height": 125,
-          "name": "Headline excerpt from BitcoinBázis’s 2022 article on Norbert Bánhalmi’s photography and NFTs.",
-          "isBasedOn": "https://www.bitcoinbazis.hu/a-magyar-fotomuvesz-aki-az-aktfotokat-az-nft-k-vilagaba-invitalta/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/illustrations/digital-art.svg",
+          "width": 960,
+          "height": 640,
+          "encodingFormat": "image/svg+xml",
+          "name": "Illustration · original photo unavailable: Gallery frame and abstract digital network",
+          "caption": "Illustration · original photo unavailable",
+          "creditText": "BANHALMI Photography · AI-assisted original vector illustration"
         }
       }
     },
@@ -11317,11 +11321,13 @@
         "datePublished": "2021-05-03",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/fotosviadal-2021-norbert-jury-video-title.webp",
-          "width": 570,
-          "height": 32,
-          "name": "Title excerpt from Pannon Fényképészkör’s Norbert Bánhalmi jury introduction for the fifth Budapest Photography Challenge.",
-          "isBasedOn": "https://www.youtube.com/watch?v=r0pJ8t4PZ7k"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/illustrations/photography-jury.svg",
+          "width": 960,
+          "height": 640,
+          "encodingFormat": "image/svg+xml",
+          "name": "Illustration · original photo unavailable: Contact sheet and selection mark",
+          "caption": "Illustration · original photo unavailable",
+          "creditText": "BANHALMI Photography · AI-assisted original vector illustration"
         }
       }
     },
@@ -11857,11 +11863,13 @@
         "datePublished": "2018-08-10",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/szamalk-2018-hogyan-leszek-fotos-headline.webp",
-          "width": 226,
-          "height": 35,
-          "name": "Headline excerpt from the school’s 2018 ‘Hogyan leszek fotós?’ article.",
-          "isBasedOn": "https://www.szamalk-szalezi.hu/hogyan-leszek-fotos/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/illustrations/photo-learning.svg",
+          "width": 960,
+          "height": 640,
+          "encodingFormat": "image/svg+xml",
+          "name": "Illustration · original photo unavailable: Open book and camera aperture",
+          "caption": "Illustration · original photo unavailable",
+          "creditText": "BANHALMI Photography · AI-assisted original vector illustration"
         }
       }
     },
@@ -12481,11 +12489,13 @@
         ],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/wlb-sziget-2016-source-excerpt.webp",
-          "width": 1000,
-          "height": 165,
-          "name": "Desktop headline of the We Love Budapest 2016 festival photo essay; archival images unavailable",
-          "isBasedOn": "https://welovebudapest.com/en/article/2016/08/19/photo-essay-sziget-festival-2016-part-3/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/illustrations/festival-editorial.svg",
+          "width": 960,
+          "height": 640,
+          "encodingFormat": "image/svg+xml",
+          "name": "Illustration · original photo unavailable: Arched stage shape and music wave",
+          "caption": "Illustration · original photo unavailable",
+          "creditText": "BANHALMI Photography · AI-assisted original vector illustration"
         }
       }
     },

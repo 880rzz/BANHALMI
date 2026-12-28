@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {illustrationForMedia,illustrationLabel,sourcePhotoCreditLabel} from './reference-editorial-illustrations.mjs';
 /** Shared server-rendered contract: one cover, inline story, and one native source disclosure. */
 const from = (values) => values.flat(Infinity).filter(x=>typeof x==='string'&&x.trim()).join('');
 const escape=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -130,7 +131,15 @@ export function renderReferenceCard({
  const refs=[], demoted=[], i=localeOf(label);
  const local=x=>relocate?collectLinks(from([x]),refs):from([x]);
  const mediaHtml=from([media]), figures=[...mediaHtml.matchAll(figurePattern)];
- const focal=takeCaption(figures.length?figures[0][0]:mediaHtml);
+ const originalMedia=figures.length?figures[0][0]:mediaHtml;
+ const illustration=illustrationForMedia(originalMedia);
+ // Keep any original source links, but never pass an excerpt or a
+ // thumbnail credit off as credit for the new independent graphic.
+ if(illustration)refs.push(...[...originalMedia.matchAll(anchorPattern)].map(m=>m[0]));
+ const focal=takeCaption(illustration?
+  '<figure class="event-reference-story-figure" data-reference-illustration><img src="'+escape(illustration.path)+'" width="'+illustration.width+
+  '" height="'+illustration.height+'" alt="'+escape(illustrationLabel[i]+': '+illustration.alt[i])+'" loading="lazy" decoding="async"><figcaption>'+
+  escape(illustrationLabel[i])+'</figcaption></figure>':originalMedia);
  const visual=subordinate?focal.visual.replace(/<figure\b/,'<figure data-reference-appearance-visual'):focal.visual;
  demoted.push(...figures.slice(1).map(f=>f[0]));
  const scope=new Set([...personScope,...(attributes+' '+from([details,aliases])).matchAll(/(?:id|data-project-story)="([^"]+)"/g)].map(x=>typeof x==='string'?x:x[1]));
@@ -149,6 +158,7 @@ export function renderReferenceCard({
  const plain=text=>text.replace(/<[^>]+>/g,'').trim().normalize('NFC');
  const coverCredit=plain(focal.credit);
  const leadingMeta=from([meta]).replace(/<p class="event-reference-credit">([\s\S]*?)<\/p>/g,(row,text)=>{
+  if(illustration&&text.includes(':'))return '<p class="event-reference-credit">'+escape(sourcePhotoCreditLabel[i])+text.slice(text.indexOf(':')+1)+'</p>';
   const credited=plain(text).split(/:\s*/).slice(1).join(': ').trim();
   return credited&&coverCredit.includes(credited)?'':row;
  });

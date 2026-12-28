@@ -169,11 +169,11 @@ test('Credited We Love Budapest and ELTE publications form two source-backed pro
  const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
  for(const group of groups){
   for(const [i,url] of group.sources.entries()){
-   const rows=catalog.itemListElement.filter(x=>x.item.url===url);assert.equal(rows.length,1);const row=rows[0].item;assert.equal(row.datePublished,group.dates[i]);assert.equal(row.creditText,group.credit);assert.equal(row.image.isBasedOn,url);assert.ok(!row.image.license,'a source screenshot is not an original licensed photo');
+   const rows=catalog.itemListElement.filter(x=>x.item.url===url);assert.equal(rows.length,1);const row=rows[0].item;assert.equal(row.datePublished,group.dates[i]);assert.equal(row.creditText,group.credit);if(group.mentions===1&&i===0){assert.match(row.image.contentUrl,/festival-editorial\.svg$/);assert.equal(row.image.encodingFormat,'image/svg+xml');assert.equal(row.image.isBasedOn,undefined);assert.equal(row.image.creator,undefined);}else assert.equal(row.image.isBasedOn,url);assert.ok(!row.image.license,'a source screenshot or independent graphic is not an original licensed photo');
   }
   for(const locale of ['references','hu/referenciak','de-at/referenzen']){
    const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');const cards=[...src.matchAll(new RegExp('<article[^>]+id="'+group.id+'"[\\s\\S]*?</article>','g'))];assert.equal(cards.length,1);const card=cards[0][0];
-   assert.equal([...card.matchAll(/<img\b/g)].length,1);assert.match(card,/data-source-text-excerpt/);assert.ok(card.includes(group.credit));
+   assert.equal([...card.matchAll(/<img\b/g)].length,1);assert.match(card,group.mentions===1?/data-reference-illustration/:/data-source-text-excerpt/);assert.ok(card.includes(group.credit));
    for(const date of group.dates)assert.ok(card.includes('datetime="'+date+'"'));
    for(const url of group.sources)assert.equal(card.split('href="'+url+'"').length,2);
    const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+group.id));assert.equal(graph.length,1);if(group.mentions===1){const contexts=catalog.itemListElement.find(x=>x.item.url===group.sources[0]).item.citation;assert.equal(contexts.length,6);for(const u of contexts)assert.equal(card.split('href=\"'+u+'\"').length,2);assert.deepEqual(graph[0].citation,[group.sources[0],...contexts.slice(0,2)]);assert.match(graph[0].name,/Love Chapel/);assert.equal(graph[0].about.temporalCoverage,'2016-08-10/2016-08-17');const event=sourceEvidenceNode(graph[0]).about;assert.equal(event.startDate,'2016-08-10');assert.equal(event.endDate,'2016-08-17');assert.equal(event.organizer.name,'We Love Budapest');}else assert.deepEqual(graph[0].citation,group.sources);assert.equal(graph[0].mentions.length,group.mentions);assert.ok(!graph[0].image.license);assert.ok(!graph[0].about?.performer);
@@ -198,5 +198,35 @@ test('The 2012 Miskolc Város Hangja award evidence stays a historical HIPStudio
   const card=src.slice(start,src.indexOf('</article>',start));assert.match(card,/data-reference-source-capture="original-video-frame"/);assert.match(card,/Varga Zsuzsa/);assert.match(card,/Ustream/);assert.match(card,/Miskolc/);assert.match(card,/New Kids on the Block/);assert.match(card,/Midnight Meeting/);assert.match(card,/Symbol Budapest/);assert.match(card,/2012/);assert.match(card,/description of the original HIPStudio awards video|Beschreibung des HIPStudio-Originalvideos|díjátadóvideójának leírása szerint/);assert.doesNotMatch(card,/400.?000|Magyar Marketing Szövetség|<iframe|youtube-nocookie|ytimg/);
   for(const u of [primary,video,brochure,minap,category,venue])assert.equal(card.split('href="'+u+'"').length,2);
   const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+id));assert.equal(graph.length,1);assert.deepEqual(graph[0].citation,[primary,video,brochure]);assert.match(graph[0].description,/Varga Zsuzsa/);assert.equal(graph[0].image.isBasedOn,'https://i.ytimg.com/vi/fnQivsllXbA/hq1.jpg');
+ }
+});
+
+test('Ten reviewed no-photo exceptions display unique independent illustrations in all three locales, never photographic evidence',()=>{
+ const rows=JSON.parse(readFileSync(new URL('../data/reference-editorial-illustrations.json',import.meta.url),'utf8'));
+ assert.equal(rows.length,10); assert.equal(new Set(rows.map(r=>r.path)).size,rows.length);
+ const routes=['references','de-at/referenzen','hu/referenciak'];
+ const labels=['Illustration · original photo unavailable','Illustration · Originalfoto nicht verfügbar','Illusztráció · eredeti fotó nem elérhető'];
+ for(const row of rows){
+  const svg=readFileSync(new URL('..'+row.path,import.meta.url),'utf8');
+  assert.match(svg,/width="960" height="640" viewBox="0 0 960 640"/);
+  assert.match(svg,/Original AI-assisted vector illustration/);
+  assert.doesNotMatch(svg,/<(?:script|image|foreignObject)\b|(?:href|src)="https?:/i);
+ }
+ for(const [i,route] of routes.entries()){
+  const page=readFileSync(new URL('../'+route+'/index.html',import.meta.url),'utf8');
+  assert.equal((page.match(/data-reference-illustration(?=[\s>])/g)||[]).length,10);
+  const graph=[...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);
+  for(const row of rows){
+   const start=page.indexOf('id="'+row.id+'"'),card=page.slice(page.lastIndexOf('<article',start),page.indexOf('</article>',start));
+   assert.ok(start>0&&card.includes('data-reference-illustration')&&card.includes('src="'+row.path+'"'));
+   assert.ok(card.includes(labels[i])&&card.includes('loading="lazy" decoding="async"'));
+   assert.equal((card.match(/<img\b/g)||[]).length,1);
+   assert.ok(!card.includes(row.oldPath));
+   const detail=graph.find(x=>x['@id']?.endsWith('#'+row.id));assert.ok(detail?.image);
+   assert.equal(detail.image.contentUrl,'https://www.banhalmiphotography.com'+row.path);
+   assert.equal(detail.image.caption,labels[i]);assert.equal(detail.image.encodingFormat,'image/svg+xml');
+   assert.equal(detail.image.creditText,row.credit);
+   for(const forbidden of ['creator','license','copyrightHolder','isBasedOn','dateCreated'])assert.equal(detail.image[forbidden],undefined,row.id+' '+forbidden);
+  }
  }
 });
