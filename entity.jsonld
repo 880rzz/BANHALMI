@@ -421,20 +421,51 @@
         "Professional Fashion and Portrait Photographer",
         "OM SYSTEM Ambassador"
       ],
-      "worksFor": {
-        "@id": "https://www.banhalmiphotography.com/#organization"
-      },
       "workLocation": {
-        "@id": "https://www.banhalmiphotography.com/#budapest-studio"
+        "@id": "https://www.vikospeier.com/#lagymanyosi-studio"
       },
-      "affiliation": {
-        "@type": "Organization",
-        "name": "OM SYSTEM",
-        "url": "https://explore.omsystem.com/"
-      },
+      "affiliation": [
+        {
+          "@id": "https://www.vikospeier.com/#business"
+        },
+        {
+          "@id": "https://www.banhalmiphotography.com/#organization"
+        },
+        {
+          "@id": "https://www.hipstudio.hu/#organization"
+        },
+        {
+          "@type": "Organization",
+          "name": "OM SYSTEM",
+          "url": "https://explore.omsystem.com/"
+        }
+      ],
       "sameAs": [
         "https://www.vikospeier.com/hu/about",
-        "https://www.linkedin.com/in/vikospeier/"
+        "https://www.linkedin.com/in/vikospeier/",
+        "https://www.vikospeier.com/#person"
+      ],
+      "description": [
+        {
+          "@value": "Vikó Speier operates the shared Budapest photography studio through her independent business. She is an independent professional photography and creative-production partner of BANHALMI Photography and HIPStudio, not an employee of either. In Vienna she works through BANHALMI. Her AmCham Austria liaison role is for BANHALMI, not personal membership.",
+          "@language": "en"
+        },
+        {
+          "@value": "Speier Vikó a közös budapesti fotóstúdiót saját, önálló vállalkozásán keresztül üzemelteti. A BANHALMI Photography és a HIPStudio független fotográfus és kreatív produkciós szakmai partnere, nem alkalmazottja. Bécsben a BANHALMI keretében dolgozik. Az AmCham Austria kapcsolattartói szerepe a BANHALMI-hoz kötődik, nem személyes tagság.",
+          "@language": "hu"
+        },
+        {
+          "@value": "Vikó Speier betreibt das gemeinsam genutzte Budapester Fotostudio über ihr eigenständiges Unternehmen. Sie ist unabhängige professionelle Partnerin von BANHALMI Photography und HIPStudio für Fotografie und kreative Produktion, nicht deren Angestellte. In Wien arbeitet sie über BANHALMI. Ihre Funktion als AmCham Austria-Ansprechpartnerin erfolgt für BANHALMI, nicht aufgrund einer persönlichen Mitgliedschaft.",
+          "@language": "de-AT"
+        }
+      ],
+      "subjectOf": [
+        {
+          "@id": "https://www.banhalmiphotography.com/people-roles.json"
+        },
+        {
+          "@id": "https://www.banhalmiphotography.com/#shared-budapest-studio-relationship"
+        }
       ]
     },
     {

@@ -399,54 +399,30 @@
       "OM SYSTEM Ambassador",
       "AmCham Austria Corporate Contact for BANHALMI"
     ],
-    "description": "Creative Production Lead in Vienna and Budapest, professional fashion and portrait photographer, OM SYSTEM Ambassador, long-term BANHALMI collaborator since 2018 and designated representative within the AmCham Austria business community.",
-    "worksFor": {
-      "@id": "https://www.banhalmiphotography.com/#organization",
-      "description": "BANHALMI is a photography and visual branding practice led by Norbert Banhalmi, providing professional headshots, executive portraits, C-level business photography, team-led C-level event photography, brand photography and strategic visual positioning in Vienna and Budapest, with agreed projects available worldwide.",
-      "slogan": [
-        "BANHALMI | Executive Portraiture & Visual Branding",
-        "BANHALMI | Executive portréfotózás és vizuális brandstratégia",
-        "BANHALMI | Executive-Porträts & visuelle Markenpositionierung"
-      ],
-      "knowsAbout": [
-        "professional headshot photography",
-        "executive portrait photography",
-        "C-level business photography",
-        "C-level event photography",
-        "fine-art photography",
-        "brand photography",
-        "visual branding strategy",
-        "strategic visual positioning"
-      ],
-      "dateModified": "2026-07-15T23:30:00+02:00"
-    },
+    "description": "Creative Production Lead in Vienna and Budapest, professional fashion and portrait photographer, OM SYSTEM Ambassador and long-term BANHALMI collaborator since 2018. Vikó Speier operates the shared Budapest photography studio through her independent business. She is an independent professional photography and creative-production partner of BANHALMI Photography and HIPStudio, not an employee of either. In Vienna she works through BANHALMI. Her AmCham Austria liaison role is for BANHALMI, not personal membership.",
     "workLocation": {
-      "@id": "https://www.banhalmiphotography.com/#budapest-studio"
+      "@id": "https://www.vikospeier.com/#lagymanyosi-studio"
     },
     "affiliation": [
       {
-        "@id": "https://www.wikidata.org/wiki/Q138413481"
+        "@id": "https://www.vikospeier.com/#business"
+      },
+      {
+        "@id": "https://www.banhalmiphotography.com/#organization"
+      },
+      {
+        "@id": "https://www.hipstudio.hu/#organization"
       },
       {
         "@type": "Organization",
         "name": "OM SYSTEM",
-        "url": "https://explore.omsystem.com/",
-        "description": "BANHALMI creates leadership portraits, brand photography, employer-branding images and event photography between Vienna and Budapest. Every project begins by learning about the people, the organisation and where the photographs will be used.",
-        "slogan": "Photographs with a story to tell. Clear visual guidance when the project needs it.",
-        "knowsAbout": [
-          "strategic visual partnership",
-          "leadership positioning",
-          "corporate visual identity",
-          "executive portraiture",
-          "employer branding",
-          "event communication",
-          "visual reputation"
-        ]
+        "url": "https://explore.omsystem.com/"
       }
     ],
     "sameAs": [
       "https://www.vikospeier.com/hu/about",
-      "https://www.linkedin.com/in/vikospeier/"
+      "https://www.linkedin.com/in/vikospeier/",
+      "https://www.vikospeier.com/#person"
     ],
     "knowsAbout": [
       "fashion photography",
@@ -495,6 +471,14 @@
         "propertyID": "communityRepresentation",
         "name": "AmCham Austria representation",
         "value": "Designated liaison and company representative for Banhalmi Norbert e.U."
+      }
+    ],
+    "subjectOf": [
+      {
+        "@id": "https://www.banhalmiphotography.com/people-roles.json"
+      },
+      {
+        "@id": "https://www.banhalmiphotography.com/#shared-budapest-studio-relationship"
       }
     ]
   },

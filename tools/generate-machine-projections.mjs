@@ -3,6 +3,7 @@ import path from 'node:path';
 import {monthlyGuide,POLICY_PATH} from './monthly-photography-evidence.mjs';
 import { execFileSync } from 'node:child_process';
 import {projectSharedBudapestStudio} from './shared-budapest-studio.mjs';
+import {createVikoPartnerNode} from './viko-partner-schema.mjs';
 
 function commitDateFor(rel) {
   const attempts = [
@@ -193,6 +194,7 @@ export function generateMachineProjections(siteRoot = '_site') {
     subjectOf: [...continuityReferences, ...(transatlanticUrl ? [{ '@type': 'DataFeed', '@id': `${transatlanticUrl}#dataset`, url: transatlanticUrl, name: transatlantic.name }] : [])],
     dateModified
   });
+  graph.push({...createVikoPartnerNode(core),dateModified});
   graph.push({ '@type': 'Brand', '@id': core.brand.id, name: core.brand.name, alternateName: core.brand.alternateName, url: core.canonicalUrl, owner: reference(core.organization.id), founder: reference(core.person.id), description: core.brand.positioning, dateModified });
 
   if (relations.vipach) graph.push({ '@type': 'Organization', '@id': 'https://www.vipach.at/#organization', name: relations.vipach.name, url: relations.vipach.url, founder: reference(core.person.id), dateModified });
