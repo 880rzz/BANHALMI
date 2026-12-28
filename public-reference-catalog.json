@@ -10702,10 +10702,10 @@
         "datePublished": "2022-07-10",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/moka-podcast-115-speier-viko-headline.webp",
-          "width": 206,
-          "height": 43,
-          "name": "Headline excerpt for MÓKA Podcast episode 115, featuring Speier Vikó.",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-moka-115.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Official MÓKA Podcast episode 115 desktop view with the original published interview cover; not an interview-session photograph",
           "isBasedOn": "https://mokapodcast.libsyn.com/website/115-speier-vik"
         }
       }
@@ -11562,11 +11562,16 @@
         "datePublished": "2020-09-10",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/milcclub-2020-tancpartnered-olympus-headline.webp",
-          "width": 560,
-          "height": 36,
-          "name": "Headline excerpt from the 2020 Olympus Milc Club article on the M.Zuiko 17mm PRO lens.",
-          "isBasedOn": "https://www.milcclub.com/post/amikor-csak-egy-t%C3%A1ncpartnered-van-eg%C3%A9sz-est%C3%A9re"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-milc-lens-test.webp",
+          "width": 853,
+          "height": 1280,
+          "name": "Original M.Zuiko 17mm PRO lens test portrait of adult model Radogna Melody",
+          "isBasedOn": "https://static.wixstatic.com/media/b0aee1_efdfce2e33414b439096a52b67271f7e~mv2.jpeg",
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
         }
       }
     },
@@ -11857,11 +11862,16 @@
         "citation": [],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/tripont-olympus-wayback-source-excerpt.webp",
-          "width": 1080,
-          "height": 160,
-          "name": "Cropped title, publication date, editor field and author introduction from the original Tripont Problog article as archived on 7 November 2018; archived photographs are not restored",
-          "isBasedOn": "https://web.archive.org/web/20181107032149/http://www.tripont.hu/problog/3182/a_legkisebbel_a_nagyok_kozott"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-tripont-epl7.webp",
+          "width": 1280,
+          "height": 720,
+          "name": "Original lens photograph published in Norbert Bánhalmi’s Olympus E-PL7 article",
+          "isBasedOn": "https://3.bp.blogspot.com/-Y1o072fsSS4/W2DMd3MXfXI/AAAAAAAADro/56HYDl-HRy0JTwJTxWKndKGK2qBjKG4pQCEwYBhgL/s1600/BN170676.jpeg",
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
         }
       }
     },
@@ -12664,11 +12674,11 @@
         ],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/hipstudio-varos-hangja-award-source-excerpt.webp",
-          "width": 871,
-          "height": 97,
-          "name": "HIPStudio company brochure, page 21: excerpt documenting the marketing award for Város Hangja",
-          "isBasedOn": "https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=21"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-film-miskolc-awards-2012.webp",
+          "width": 480,
+          "height": 360,
+          "name": "Original HIPStudio archival awards-film frame showing the Golden High Heel trophies, not a photograph of the contest",
+          "isBasedOn": "https://i.ytimg.com/vi/fnQivsllXbA/hq1.jpg"
         }
       }
     },

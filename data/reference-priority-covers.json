@@ -223,14 +223,20 @@
   },
   {
     "url": "https://mokapodcast.libsyn.com/website/115-speier-vik",
-    "path": "/assets/img/events/reference-covers/moka-podcast-115-speier-viko-headline.webp",
-    "width": 206,
-    "height": 43,
+    "path": "/assets/img/events/reference-covers/source-desktop-moka-115.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "Headline excerpt for MÓKA Podcast episode 115, featuring Speier Vikó.",
-      "Titelausschnitt der Folge 115 des MÓKA-Podcasts mit Speier Vikó.",
-      "A MÓKA podcast 115. epizódjának címkivágása: Speier Vikó."
-    ]
+      "Official MÓKA Podcast episode 115 desktop view with the original published interview cover; not an interview-session photograph",
+      "Offizielle Desktopansicht der MÓKA Podcast Folge 115 mit veröffentlichtem Episodencover; kein Foto der Interviewsitzung",
+      "A MÓKA Podcast 115. epizódjának eredeti asztali nézete a publikált epizódborítóval; nem az interjú alatt készült fotó"
+    ],
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "MÓKA Podcast · Libsyn",
+      "photoAuthor": "unverified",
+      "sourceSha256": "50498b2b0abcdc68ee66884dadb80559c2e016090e0cb9e45fe74d2aa27a82ee"
+    }
   },
   {
     "url": "https://www.top100ofhungary.eu/company/197578/banhalmi-norbert-executive-portre-es-muveszeti-fotografia",
@@ -495,14 +501,24 @@
   },
   {
     "url": "https://www.milcclub.com/post/amikor-csak-egy-t%C3%A1ncpartnered-van-eg%C3%A9sz-est%C3%A9re",
-    "path": "/assets/img/events/reference-covers/milcclub-2020-tancpartnered-olympus-headline.webp",
-    "width": 560,
-    "height": 36,
+    "path": "/assets/img/events/reference-covers/verified-photo-milc-lens-test.webp",
+    "width": 853,
+    "height": 1280,
     "alt": [
-      "Headline excerpt from the 2020 Olympus Milc Club article on the M.Zuiko 17mm PRO lens.",
-      "Titelausschnitt des Olympus-Milc-Club-Artikels von 2020 zum Objektiv M.Zuiko 17 mm PRO.",
-      "Az Olympus Milc Club 2020-as, a M.Zuiko 17 mm PRO objektívről szóló cikkének címkivágása."
-    ]
+      "Original M.Zuiko 17mm PRO lens test portrait of adult model Radogna Melody",
+      "Originales Porträt des M.Zuiko 17mm PRO Objektivtests mit dem erwachsenen Model Radogna Melody",
+      "A felnőtt modell, Radogna Melody eredeti M.Zuiko 17mm PRO objektívteszt-portréja"
+    ],
+    "photoSource": "https://static.wixstatic.com/media/b0aee1_efdfce2e33414b439096a52b67271f7e~mv2.jpeg",
+    "credit": "Bánhalmi Norbert",
+    "photoEvidence": {
+      "scope": "publication-photo",
+      "publication": "https://www.milcclub.com/post/amikor-csak-egy-t%C3%A1ncpartnered-van-eg%C3%A9sz-est%C3%A9re",
+      "sourceSha256": "4ee470a6ac3429b9111e83536baa79233e4448808e5fea4e8a253436da0f15d3",
+      "author": "Bánhalmi Norbert",
+      "credit": "Bánhalmi Norbert",
+      "description": "Signed first-person MILC article by Norbert Bánhalmi explicitly describes photographing all showcased sample images with the lens and names professional model Radogna Melody. Exact original sample portrait from article."
+    }
   },
   {
     "url": "https://viennafamilynetwork.com/business-members/",
@@ -904,14 +920,24 @@
   },
   {
     "url": "https://web.archive.org/web/20181107032149/http://www.tripont.hu/problog/3182/a_legkisebbel_a_nagyok_kozott",
-    "path": "/assets/img/events/reference-covers/tripont-olympus-wayback-source-excerpt.webp",
-    "width": 1080,
-    "height": 160,
+    "path": "/assets/img/events/reference-covers/verified-photo-tripont-epl7.webp",
+    "width": 1280,
+    "height": 720,
     "alt": [
-      "Cropped title, publication date, editor field and author introduction from the original Tripont Problog article as archived on 7 November 2018; archived photographs are not restored",
-      "Ausschnitt aus dem ursprünglichen Tripont-Problog-Beitrag mit Titel, Publikationsdatum, Redaktionsfeld und Einführung des Autors, archiviert am 7. November 2018; archivierte Fotografien wurden nicht rekonstruiert",
-      "Az eredeti Tripont Problog-cikk címe, dátuma, szerkesztői mezője és a szerző bevezetője a 2018. november 7-i archív mentés képernyőképén; az archív fotók nincsenek helyreállítva"
-    ]
+      "Original lens photograph published in Norbert Bánhalmi’s Olympus E-PL7 article",
+      "Originales Objektivfoto aus Norbert Bánhalmis Artikel zur Olympus E-PL7",
+      "Bánhalmi Norbert Olympus E-PL7 cikkében megjelent eredeti objektívfotó"
+    ],
+    "photoSource": "https://3.bp.blogspot.com/-Y1o072fsSS4/W2DMd3MXfXI/AAAAAAAADro/56HYDl-HRy0JTwJTxWKndKGK2qBjKG4pQCEwYBhgL/s1600/BN170676.jpeg",
+    "credit": "Bánhalmi Norbert",
+    "photoEvidence": {
+      "scope": "publication-photo",
+      "publication": "https://web.archive.org/web/20181107032149/http://www.tripont.hu/problog/3182/a_legkisebbel_a_nagyok_kozott",
+      "sourceSha256": "8ad72a6f87d07c4547d1e9e52160fd78e1e05f2f67176f00b2d8d1e459532066",
+      "author": "Bánhalmi Norbert",
+      "credit": "Bánhalmi Norbert",
+      "description": "Exact high-resolution sample image explicitly linked in archived Tripont Problog article; original EXIF Artist BANHALMI NORBERT and Copyright www.norbertbanhalmi.com."
+    }
   },
   {
     "url": "https://uniside.hu/service-design-day-uniside-kerekasztal-sziget-vakvarju-elte-szolgaltatas/",
@@ -1061,14 +1087,21 @@
   },
   {
     "url": "https://www.boon.hu/helyi-kozelet/2012/05/boonhetfo-ki-lesz-a-varos-hangja",
-    "sourcePage": "https://www.hipstudio.hu/_files/ugd/b0aee1_357ff796b7a145d28d1f8f021ad884d5.pdf#page=21",
-    "path": "/assets/img/events/reference-covers/hipstudio-varos-hangja-award-source-excerpt.webp",
-    "width": 871,
-    "height": 97,
+    "sourcePage": "https://www.youtube.com/watch?v=fnQivsllXbA",
+    "path": "/assets/img/events/reference-covers/source-film-miskolc-awards-2012.webp",
+    "width": 480,
+    "height": 360,
     "alt": [
-      "HIPStudio company brochure, page 21: excerpt documenting the marketing award for Város Hangja",
-      "HIPStudio-Firmenbroschüre, Seite 21: Textauszug zur Marketingauszeichnung für Város Hangja",
-      "HIPStudio cégbemutató, 21. oldal: a Város Hangja marketingdíját dokumentáló szövegrészlet"
-    ]
+      "Original HIPStudio archival awards-film frame showing the Golden High Heel trophies, not a photograph of the contest",
+      "Originales Filmstandbild der HIPStudio-Archivaufnahme mit den Golden High Heel-Trophäen, kein Wettbewerbsfoto",
+      "A HIPStudio eredeti archív díjátadófilmjének Arany Tűsarok-díjakat ábrázoló képkockája, nem a verseny fényképe"
+    ],
+    "captureEvidence": {
+      "kind": "original-video-frame",
+      "publisher": "BANHALMI X HIPStudio · YouTube",
+      "photoAuthor": "unverified",
+      "sourceSha256": "427365b7d34a3d18f9ca090cad8a48f8851fddd5beb4a830dc55ac5cc90a3a3a",
+      "frameSource": "https://i.ytimg.com/vi/fnQivsllXbA/hq1.jpg"
+    }
   }
 ]
