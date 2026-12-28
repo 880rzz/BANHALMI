@@ -8033,7 +8033,20 @@
           "name": "FOTOPLUS"
         },
         "temporalCoverage": "2026-10-01",
-        "citation": []
+        "citation": [],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotoplus-om-system-pen-2026-original-sample.webp",
+          "isBasedOn": "https://www.fotoplus.hu/shop_ordered/58900/pic/Rendezvenyek/2026-10/OM-System-PEN/Viko/23-07-2026.jpg",
+          "width": 853,
+          "height": 1280,
+          "name": "Published OM SYSTEM PEN sample photograph by Vikó Speier",
+          "creator": {
+            "@type": "Person",
+            "name": "Vikó Speier"
+          },
+          "creditText": "Speier Vikó"
+        }
       }
     },
     {
@@ -9395,11 +9408,16 @@
         ],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/rolunk-bmi-kozossegi-finanszirozas-2025-source-excerpt.webp",
-          "width": 816,
-          "height": 89,
-          "name": "Original Rólunk article headline about community fundraising at the Hungarian School of Vienna",
-          "isBasedOn": "https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-rolunk-bmi-piano-2025.webp",
+          "width": 1182,
+          "height": 665,
+          "name": "Original Rólunk lead photograph from the Hungarian School of Vienna piano fundraising story",
+          "isBasedOn": "https://rolunk.at/wp-content/uploads/2025/10/bmizongora-e1761662847779.jpg",
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
         }
       }
     },
@@ -10008,10 +10026,10 @@
         "datePublished": "2024-08-29",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/kreativ-young-lions-2024-source-excerpt.webp",
-          "width": 520,
-          "height": 81,
-          "name": "Headline excerpt from Kreatív’s Young Lions interview with Vikó Speier and Adél Czebe",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-young-lions.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original desktop source view · Young Lions: Vikó Speier and Adél Czebe",
           "isBasedOn": "https://kreativ.hu/cikk/young-lions-speier-viktoria-czebe-adel"
         }
       }
@@ -10363,10 +10381,10 @@
         "datePublished": "2023-10-17",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/orf-korbezart-szerelem-2023-source-excerpt.webp",
-          "width": 648,
-          "height": 62,
-          "name": "ORF headline for the Körbezárt Szerelem exhibition and musical auction",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-orf-korbezart.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original desktop source view · Körbezárt Szerelem exhibition and auction",
           "isBasedOn": "https://volksgruppen.orf.at/magyarok/stories/3228649/"
         }
       }
@@ -10931,11 +10949,16 @@
         "citation": [],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/honvedelem-2021-running-warrior-headline.webp",
-          "width": 570,
-          "height": 120,
-          "name": "Headline excerpt from Honvédelem’s report on the Running Warrior sports obstacle race.",
-          "isBasedOn": "https://honvedelem.hu/hirek/katonasportolok-az-akadalypalya-versenyen.html"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-honvedelem-running-warrior-2021.webp",
+          "width": 1280,
+          "height": 853,
+          "name": "Military athletes at the sports obstacle course, original Honvédelem photograph",
+          "isBasedOn": "https://honvedelem.hu/images/media/6167d90521994744180242.jpg",
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
         }
       }
     },
@@ -10959,11 +10982,16 @@
         ],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/art-is-business-2021-starbucks-exhibition-headline.webp",
-          "width": 750,
-          "height": 80,
-          "name": "Art is Business headline on the Olympus and Starbucks charity exhibition in 2021.",
-          "isBasedOn": "https://www.artisbusiness.hu/hu/hireink/muveszet-elvitelre-a-hazai-starbucks-kavezokban-629/"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-starbucks-2021.webp",
+          "width": 1280,
+          "height": 853,
+          "name": "Norbert Bánhalmi’s artwork published in the 2021 Starbucks charity exhibition article",
+          "isBasedOn": "https://www.artisbusiness.hu/uploads/images/B%C3%A1nhalmiNorbert.jpg",
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
         }
       }
     },
@@ -11194,10 +11222,10 @@
         "datePublished": "2021-06-21",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/veol-2021-tihany-digital-exhibition-headline.webp",
-          "width": 570,
-          "height": 36,
-          "name": "Headline excerpt from VEOL’s report on the digital exhibition at Tihany Abbey Gallery.",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-veol-tihany-2021.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original desktop source view · Digital exhibition, Tihany Abbey Gallery",
           "isBasedOn": "https://www.veol.hu/helyi-kultura/2021/06/digitalis-kiallitas-nyilt-a-tihanyi-apatsagi-galeriaban"
         }
       }
@@ -11441,10 +11469,10 @@
         "datePublished": "2020-10-29",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/veol-2020-koreny-dora-rege-headline.webp",
-          "width": 560,
-          "height": 65,
-          "name": "Headline excerpt from VEOL’s report on Dóra Koreny’s exhibition in Tihany.",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-veol-rege-2020.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original desktop source view · Dóra Koreny exhibition, Tihany",
           "isBasedOn": "https://www.veol.hu/helyi-kultura/2020/10/eletre-keltette-az-orvosno-a-termeszet-szepsegeit-a-tihanyi-galeriaban"
         }
       }
@@ -11508,7 +11536,15 @@
           "name": "Pannon Fényképészkör Egyesület · YouTube"
         },
         "temporalCoverage": "2020-09-19",
-        "citation": []
+        "citation": [],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2020-milc-source-desktop.webp",
+          "isBasedOn": "https://www.milcclub.com/post/talp-alatt-a-v%C3%A1ros",
+          "width": 1348,
+          "height": 926,
+          "name": "Original MILC Club source view: 2020 Budapest Fotósviadal, interview photograph"
+        }
       }
     },
     {
@@ -11549,11 +11585,16 @@
         "temporalCoverage": "2020-07-24",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/milcclub-2020-most-vagy-soha-headline.webp",
-          "width": 560,
-          "height": 29,
-          "name": "Official Milcclub title excerpt for the Olympus Most vagy Soha photo contest and exhibition.",
-          "isBasedOn": "https://www.milcclub.com/mostvagysoha"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-milc-most-vagy-soha-workshop.webp",
+          "width": 1024,
+          "height": 683,
+          "name": "Dékány Zsolt prepares course material during the related Most vagy Soha workshop",
+          "isBasedOn": "https://static.wixstatic.com/media/b0aee1_91817921ade34ae6905950688c3dcafc~mv2.jpg",
+          "creditText": "Bánhalmi Norbert",
+          "creator": {
+            "@type": "Person",
+            "name": "Bánhalmi Norbert"
+          }
         }
       }
     },
@@ -12209,11 +12250,11 @@
         "datePublished": "2017",
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/bme-impulzus-2017-18-masthead.webp",
-          "width": 559,
-          "height": 16,
-          "name": "Masthead excerpt from the BME VIK magazine IMPULZUS’s 2017/18 special issue for girls.",
-          "isBasedOn": "https://www.vik.bme.hu/document/1295/original/bme_lanyok_napja_2017_webre.pdf"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-pdf-impulzus-2017-18-p16.webp",
+          "width": 1170,
+          "height": 1241,
+          "name": "Original IMPULZUS special issue, complete printed spread with photos and collective credits",
+          "isBasedOn": "https://www.vik.bme.hu/document/1295/original/bme_lanyok_napja_2017_webre.pdf#page=16"
         }
       }
     },
@@ -13109,10 +13150,10 @@
         },
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/pannon-fenykepeszkor-banhalmi-member-profile-label.webp",
-          "width": 266,
-          "height": 46,
-          "name": "Norbert Bánhalmi’s member profile heading on the Pannon Fényképészkör website.",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-pannon-banhalmi.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original desktop source view · Norbert Bánhalmi member profile",
           "isBasedOn": "https://fenykepeszkor.hu/egyesuleti-tag/banhalmi-norbert/"
         }
       }
@@ -13136,10 +13177,10 @@
         ],
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/everness-banhalmi-speaker-profile-title.webp",
-          "width": 383,
-          "height": 49,
-          "name": "Norbert Bánhalmi’s official Everness Festival speaker profile heading.",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-everness-banhalmi.webp",
+          "width": 1348,
+          "height": 926,
+          "name": "Original desktop source view · Norbert Bánhalmi speaker profile",
           "isBasedOn": "https://everness.hu/fesztival/programok/fellepok/banhalmi-norbert"
         }
       }
@@ -13223,11 +13264,11 @@
         },
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/hipstudio-official-founder-line.webp",
-          "width": 312,
-          "height": 30,
-          "name": "HIPStudio’s official founder label, naming Norbert Bánhalmi and the 2006 founding date.",
-          "isBasedOn": "https://www.hipstudio.hu/kapcsolat"
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-pdf-hipstudio-founder-p6.webp",
+          "width": 1920,
+          "height": 1080,
+          "name": "Original historical HIPStudio introduction, page 6: founder portrait",
+          "isBasedOn": "https://docs.wixstatic.com/ugd/b0aee1_6a982328d7fb44948c05188d2cd35bec.pdf#page=6"
         }
       }
     },
@@ -13245,10 +13286,10 @@
         },
         "image": {
           "@type": "ImageObject",
-          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/om-system-hungary-roster-banhalmi-label.webp",
-          "width": 118,
-          "height": 25,
-          "name": "Norbert Bánhalmi’s listing on OM SYSTEM’s Hungarian photography ambassador roster.",
+          "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/source-desktop-om-system-ambassadors.webp",
+          "width": 1348,
+          "height": 1280,
+          "name": "Original desktop source view · Original ambassador roster with Norbert Bánhalmi",
           "isBasedOn": "https://www.milcclub.com/ambassadors"
         }
       }

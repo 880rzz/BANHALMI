@@ -34,7 +34,7 @@ test('Enrichment preserves existing credit, creator and rights; unknown source u
 
 test('Reviewed original replacement covers preserve exact source and photographer and never infer licence',()=>{
  const photos=read('data/reference-priority-covers.json').filter(x=>x.photoEvidence);
- assert.equal(photos.length,9);
+ assert.equal(photos.length,13);
  const catalog=read('public-reference-catalog.json').itemListElement.map(x=>x.item);
  for(const row of photos){
   const evidence=row.photoEvidence;
@@ -69,7 +69,7 @@ test('Selected exact publisher video frames identify their own video and never c
 
 
 test('Verőcei Tükör capture is the original complete printed source page, not an unlicensed portrait attribution',()=>{
- const row=read('data/reference-priority-covers.json').find(x=>x.captureEvidence);
+ const row=read('data/reference-priority-covers.json').find(x=>x.captureEvidence?.publisher==='Verőcei Tükör');
  assert.equal(row.captureEvidence.kind,'original-pdf-page');assert.equal(row.captureEvidence.publisher,'Verőcei Tükör');
  assert.equal(row.captureEvidence.photoAuthor,'unverified');assert.equal(row.captureEvidence.page,10);
  assert.equal(row.sourcePage,row.url+'#page=10');assert.ok(row.width>=900&&row.height>=1200);
@@ -80,5 +80,27 @@ test('Verőcei Tükör capture is the original complete printed source page, not
   const card=html.slice(html.lastIndexOf('<article',index),html.indexOf('</article>',index));
   assert.match(card,/data-reference-source-capture="original-pdf-page"/);assert.match(card,/Verőcei Tükör/);
   assert.doesNotMatch(card,/data-source-text-excerpt/);assert.equal((card.match(/<img\b/g)||[]).length,1);
+ }
+});
+
+test('Reviewed complete source captures retain original publisher and exact source without invented authorship',()=>{
+ const rows=read('data/reference-priority-covers.json').filter(x=>x.captureEvidence);
+ assert.equal(rows.length,10);
+ const catalog=read('public-reference-catalog.json').itemListElement.map(x=>x.item);
+ for(const row of rows){
+  const c=catalog.find(x=>x.url===row.url);
+  assert.ok(c);assert.equal(c.image.contentUrl,base+row.path);
+  assert.equal(c.image.isBasedOn,row.sourcePage||row.url);
+  assert.equal(c.image.creator,undefined);assert.equal(c.image.license,undefined);
+  assert.equal(c.image.copyrightHolder,undefined);
+  assert.match(row.captureEvidence.sourceSha256,/^[a-f0-9]{64}$/);
+  assert.ok(row.width>=900&&row.height>=650);
+  for(const path of ['references/index.html','de-at/referenzen/index.html','hu/referenciak/index.html']){
+   const html=fs.readFileSync(path,'utf8');const index=html.indexOf('src="'+row.path+'"');assert.ok(index>=0);
+   const card=html.slice(html.lastIndexOf('<article',index),html.indexOf('</article>',index));
+   assert.ok(card.includes('data-reference-source-capture="'+row.captureEvidence.kind+'"'));
+   assert.ok(card.replace(/\u00a0/g," ").includes(row.captureEvidence.publisher));if(row.captureEvidence.photoCredit)assert.ok(card.replace(/\u00a0/g," ").includes(row.captureEvidence.photoCredit));
+   assert.doesNotMatch(card,/data-source-text-excerpt/);assert.equal((card.match(/<img\b/g)||[]).length,1);
+  }
  }
 });

@@ -303,6 +303,12 @@ for(const m of portraitDerivatives){
 const derivativeFor=url=>portraitDerivatives.find(x=>x.url===url);
 
 const sourceTransfer=read('data/reference-archive-transfer.json');
+const archiveVisualByUrl=new Map(sourceTransfer.cases.filter(c=>['published-sample-photo','original-desktop-view'].includes(c.sourceCapture?.kind)).map(c=>[c.url,c.sourceCapture]));
+const archiveVisualByPath=new Map([...archiveVisualByUrl.values()].map(m=>[m.path,m]));
+function archiveVisualImage(m,i=0){
+ return {'@type':'ImageObject',contentUrl:base+m.path,isBasedOn:m.originalPhoto||m.source,width:m.width,height:m.height,name:m.title[i],
+  ...(m.kind==='published-sample-photo'?{creator:{'@type':'Person',name:m.photoAuthor},creditText:m.photoCredit}:{})};
+}
 const newArchiveCase=sourceTransfer.newCase;
 add({url:newArchiveCase.url,title:newArchiveCase.title[0],publisher:'BANHALMI ART Blog',kind:'portfolio',date:newArchiveCase.eventDate,dateKind:'event',credit:newArchiveCase.credit});
 const commissionedPortraits=read('data/reference-commissioned-portraits.json');
@@ -553,6 +559,10 @@ for(const image of read('data/reference-priority-covers.json')){
    evidence.scope==='related-project-photo'&&primary.url==='https://volksgruppen.orf.at/magyarok/stories/3295966/'&&
    normalize(evidence.publication)==='https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/'&&
    source==='https://rolunk.at/wp-content/uploads/2025/10/klimaBMi.jpg'||
+   evidence.scope==='related-project-photo'&&primary.url==='https://www.milcclub.com/mostvagysoha'&&
+   normalize(evidence.publication)==='https://www.milcclub.com/post/a-pillanat-ami-majd-lesz-az-most-volt'&&
+   source==='https://static.wixstatic.com/media/b0aee1_91817921ade34ae6905950688c3dcafc~mv2.jpg'&&albumText(evidence.context)||
+
    evidence.scope==='owned-project'&&normalize(evidence.publication)===projectPages.get(primary.url)&&
    new URL(source).origin==='https://www.banhalmi.art'&&/^\/assets\/img\/exhibitions\//.test(new URL(source).pathname)));
  if(evidence&&!reviewedOriginal)throw Error('Invalid reviewed original photo evidence: '+image.url);
@@ -565,13 +575,90 @@ for(const image of read('data/reference-priority-covers.json')){
  const selectedSourcePage=excerptPage&&primary&&selectedByUrl.get(primary.url)?.sources?.some(u=>identity(u)===identity(excerptPage));
  const knownRelatedPage=isSamePdfPage||relatedSourcePage||selectedSourcePage||excerptPage&&primary&&mediaEntry(primary)?.related?.some(u=>identity(u)===identity(excerptPage));
  const capture=image.captureEvidence;
- const reviewedCapture=Boolean(capture&&capture.kind==='original-pdf-page'&&isSamePdfPage&&capture.photoAuthor==='unverified'&&
-  Number.isInteger(capture.page)&&excerptPage.endsWith('#page='+capture.page)&&text(capture.publisher)&&
-  /^[a-f0-9]{64}$/.test(capture.sourceSha256)&&!image.photoSource&&!image.credit&&image.width>=900&&image.height>=1200&&
-  primary.url==='https://epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf'&&capture.publisher==='Verőcei Tükör');
+ const approvedCaptures={
+  "https://kreativ.hu/cikk/young-lions-speier-viktoria-czebe-adel": {
+    "kind": "original-desktop-view",
+    "publisher": "Kreatív",
+    "sourceSha256": "ef4bdd220d8e2fda24659ee0a0564d69fdcd3edc3d584a61a508fd3cfb8011c8",
+    "sourcePage": null
+  },
+  "https://volksgruppen.orf.at/magyarok/stories/3228649/": {
+    "kind": "original-desktop-view",
+    "publisher": "ORF Magyarok",
+    "sourceSha256": "b909feea11b2424a32395af556270fe8991a8c6ab1efa9020a5699f27a473e89",
+    "photoCredit": "Csomor Lilien | Brand Art Studio",
+    "photoCreditScope": "source-caption",
+    "sourcePage": null
+  },
+  "https://epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf": {
+    "kind": "original-pdf-page",
+    "publisher": "Verőcei Tükör",
+    "page": 10,
+    "sourceSha256": "2f5b670ff2f7909d1d54d925a73fdbe8624ad05935cf8ed9e404ddf43df23425",
+    "sourcePage": "https://epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf#page=10"
+  },
+  "https://www.veol.hu/helyi-kultura/2021/06/digitalis-kiallitas-nyilt-a-tihanyi-apatsagi-galeriaban": {
+    "kind": "original-desktop-view",
+    "publisher": "VEOL",
+    "sourceSha256": "a3334899d207da02eb3ce0674056b38e2229930703904dd16bedd32972211920",
+    "photoCredit": "Penovác Károly/Napló",
+    "photoCreditScope": "source-caption",
+    "sourcePage": null
+  },
+  "https://www.veol.hu/helyi-kultura/2020/10/eletre-keltette-az-orvosno-a-termeszet-szepsegeit-a-tihanyi-galeriaban": {
+    "kind": "original-desktop-view",
+    "publisher": "VEOL",
+    "sourceSha256": "6411f88c32ea4acbc8f91c328141635f3c2dc29737c929dbb5bd41e359556e78",
+    "photoCredit": "Rege Galéria",
+    "photoCreditScope": "source-caption",
+    "sourcePage": null
+  },
+  "https://www.vik.bme.hu/document/1295/original/bme_lanyok_napja_2017_webre.pdf": {
+    "kind": "original-pdf-page",
+    "publisher": "IMPULZUS · BME VIK",
+    "sourceSha256": "a35731828f185a8e004d8ca9066e8ec016ab1b5fee4edf45cbcf59a61c257619",
+    "page": 16,
+    "photoCredit": "Bánhalmi Norbert, SPOT Fotókör, pixabay.com",
+    "photoCreditScope": "printed-collective",
+    "sourcePage": "https://www.vik.bme.hu/document/1295/original/bme_lanyok_napja_2017_webre.pdf#page=16"
+  },
+  "https://fenykepeszkor.hu/egyesuleti-tag/banhalmi-norbert/": {
+    "kind": "original-desktop-view",
+    "publisher": "Pannon Fényképészkör",
+    "sourceSha256": "6cbfd4646879b2eb701921de8348e71c8e43dfb294acfee429a831d7aff42175",
+    "sourcePage": null
+  },
+  "https://everness.hu/fesztival/programok/fellepok/banhalmi-norbert": {
+    "kind": "original-desktop-view",
+    "publisher": "Everness",
+    "sourceSha256": "fef8c390d27cdb104a0a814f0e0a65851a8495ac4b46937b9d2d520d7b0442e2",
+    "sourcePage": null
+  },
+  "https://www.hipstudio.hu/kapcsolat": {
+    "kind": "original-pdf-page",
+    "publisher": "HIPStudio",
+    "sourceSha256": "1f839c9932752706afd880c103dffee58451198f56b1b8433ac6c5fc7426c4e0",
+    "page": 6,
+    "sourcePage": "https://docs.wixstatic.com/ugd/b0aee1_6a982328d7fb44948c05188d2cd35bec.pdf#page=6"
+  },
+  "https://www.milcclub.com/ambassadors": {
+    "kind": "original-desktop-view",
+    "publisher": "OM SYSTEM · MILC Club",
+    "sourceSha256": "8ca7ae3efd6b76d8fda81b0faa673a06464a71066d751f6b6e23cdfceb936ee9",
+    "sourcePage": null
+  }
+};
+ const approvedCapture=approvedCaptures[primary?.url];
+ const reviewedCapture=Boolean(capture&&approvedCapture&&capture.photoAuthor==='unverified'&&
+  capture.kind===approvedCapture.kind&&capture.publisher===approvedCapture.publisher&&
+  capture.sourceSha256===approvedCapture.sourceSha256&&/^[a-f0-9]{64}$/.test(capture.sourceSha256)&&
+  (capture.photoCredit||null)===(approvedCapture.photoCredit||null)&&
+  (capture.photoCreditScope||null)===(approvedCapture.photoCreditScope||null)&&
+  (capture.page||null)===(approvedCapture.page||null)&&(excerptPage||null)===approvedCapture.sourcePage&&
+  !image.photoSource&&!image.credit&&image.width>=900&&image.height>=650);
  if(capture&&!reviewedCapture)throw Error('Invalid original publication page capture: '+image.url);
 
- if(!primary||(image.sourcePage&&(!knownRelatedPage||image.photoSource))||supplementalCoverByUrl.has(primary.url)||supplementalCoverByPath.has(image.path)||
+ if(!primary||(image.sourcePage&&(!(knownRelatedPage||reviewedCapture)||image.photoSource))||supplementalCoverByUrl.has(primary.url)||supplementalCoverByPath.has(image.path)||
    !/^\/assets\/img\/events\/reference-covers\/[a-z0-9-]+\.webp$/.test(image.path)||!fs.existsSync(image.path.slice(1))||
    !Number.isInteger(image.width)||image.width<(image.photoSource?250:110)||!Number.isInteger(image.height)||image.height<(image.photoSource?170:15)||
    !Array.isArray(image.alt)||image.alt.length!==3||!image.alt.every(x=>text(x))||
@@ -683,6 +770,7 @@ const json={
   ...(selectedImages.has(x.url)&&!mediaEntry(x)?{image:{'@type':'ImageObject',contentUrl:base+selectedImages.get(x.url).path,
     creator:{'@type':'Person',name:'Bánhalmi Norbert'},license:selectedImages.get(x.url).license,creditText:selectedImages.get(x.url).creditText}}:{}),
   ...(ownerCoverByUrl.has(x.url)?{image:ownerCoverImage(ownerCoverByUrl.get(x.url),0)}:{}),
+  ...(archiveVisualByUrl.has(x.url)?{image:archiveVisualImage(archiveVisualByUrl.get(x.url),0)}:{}),
   ...(x.url===newArchiveCase.url?{description:newArchiveCase.story.detail[0],citation:[...new Set(newArchiveCase.links.map(l=>l.url).filter(u=>u!==x.url))],image:{'@type':'ImageObject',contentUrl:base+newArchiveCase.asset.path,isBasedOn:newArchiveCase.asset.source,width:newArchiveCase.asset.width,height:newArchiveCase.asset.height,creditText:newArchiveCase.credit}}:{})
   })
  }}))
@@ -761,10 +849,12 @@ for(const [n,c] of sourceTransfer.cases.entries()){
  if(c.sourceCapture){
   const m=c.sourceCapture,u=normalize(m.source);
   if(c.sourceExcerpt||c.ownedMedia||!u||
-   !['publication-spread','video-preview','publisher-headline'].includes(m.kind)||
+   !['publication-spread','video-preview','publisher-headline','published-sample-photo','original-desktop-view'].includes(m.kind)||
    !/^\/assets\/img\/references\/media\/[a-z0-9-]+\.webp$/.test(m.path)||!fs.existsSync(m.path.slice(1))||
    ![m.width,m.height].every(x=>Number.isInteger(x)&&x>0)||!albumText(m.title)||m.caption&&!albumText(m.caption)||
    ![c.url,...(c.links||[]).map(x=>x.url)].some(x=>identity(normalize(x))===identity(u))||
+   m.kind==='published-sample-photo'&&(c.url!=='https://www.fotoplus.hu/om_system_pen_speier_viko'||m.originalPhoto!=='https://www.fotoplus.hu/shop_ordered/58900/pic/Rendezvenyek/2026-10/OM-System-PEN/Viko/23-07-2026.jpg'||m.photoAuthor!=='Vikó Speier'||m.photoCredit!=='Speier Vikó'||m.sourceSha256!=='82b635ad3d99011b38ddaf6adc2edf0900bb322a5ad508d23538ca2ee171c0d0')||
+   m.kind==='original-desktop-view'&&(c.url!=='https://www.youtube.com/watch?v=0yOP1w9dKvw'||u!=='https://www.milcclub.com/post/talp-alatt-a-v%C3%A1ros'||m.photoAuthor!=='unverified'||m.publisher!=='MILC Club'||m.sourceSha256!=='e75f9b6fe63813e3afa002c32dc0972ef8a5d70ec87188908c182b68178da7a8'||m.width<900||m.height<650)||
    m.linkPreview&&(m.kind!=='video-preview'||!/^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/$/.test(u)))
     throw Error('Invalid supplied capture '+c.url);
  }
@@ -1243,7 +1333,8 @@ function applyTransferredSources(model,r,i) {
   const m=t.sourceCapture;
   const img='<img src="'+escape(m.path)+'" width="'+m.width+'" height="'+m.height+'" loading="lazy" decoding="async" alt="'+escape(m.title[i])+'">';
   const media=m.linkPreview?'<a data-reference-play-preview href="'+escape(m.source)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escape(m.title[i])+'">'+img+'</a>':img;
-  model.media='<figure class="event-reference-story-figure" data-reference-source-capture="'+escape(m.kind)+'">'+media+(m.caption?'<figcaption>'+escape(m.caption[i])+'</figcaption>':'')+'</figure>';
+  const sourceLink=m.kind==='published-sample-photo'?' · '+externalMedia(m.originalPhoto,['Original published photograph','Originales veröffentlichtes Foto','Eredeti publikált fotó'][i]):m.kind==='original-desktop-view'?' · '+externalMedia(m.source,['Original source page','Originalquellseite','Eredeti forrásoldal'][i]):'';
+  model.media='<figure class="event-reference-story-figure" '+(m.kind==='published-sample-photo'?'data-reference-original-sample':'data-reference-source-capture="'+escape(m.kind)+'"')+'>'+media+(m.caption?'<figcaption>'+escape(m.caption[i])+sourceLink+'</figcaption>':'')+'</figure>';
   model.variant='illustrated';
  }
  if(t.story){
@@ -1340,10 +1431,10 @@ function archiveRow(r,i,illustrated,subordinate=false,onNarrative,projectCover=n
  const supplemental=supplementalCoverByUrl.get(r.url);
  if(supplemental){
   if(item.media?.toString().trim())throw Error('Supplemental cover would replace a visual: '+r.url);
-  item.media='<figure class="event-reference-story-figure"'+(supplemental.photoSource?'':supplemental.captureEvidence?' data-reference-source-capture="original-pdf-page"':' data-source-text-excerpt')+'><img src="'+escape(supplemental.path)+'" width="'+supplemental.width+'" height="'+supplemental.height+'" alt="'+escape(supplemental.alt[i])+'" loading="lazy" decoding="async">'+(supplemental.separateCoverCredit||supplemental.photoEvidence?'<figcaption>'+escape(copy[i].photo)+': '+escape(supplemental.credit)+
-    (supplemental.photoEvidence?.scope==='owned-project'?' · '+escape(['Image from the original project archive, not the article photograph','Bild aus dem Originalprojektarchiv, nicht das Artikelfoto','Kép az eredeti projektarchívumból, nem a cikk fényképe'][i]):supplemental.photoEvidence?.scope==='related-project-photo'?' · '+escape(['Same campaign, published by Rólunk, not the article photograph','Dieselbe Kampagne, veröffentlicht bei Rólunk, nicht das Artikelfoto','Ugyanaz a kampány, a Rólunk publikációjából, nem a cikk fényképe'][i]):'')+'</figcaption>':supplemental.captureEvidence?'<figcaption>'+escape(supplemental.captureEvidence.publisher+' · '+['Original printed source page; photographer not identified in the publication','Originaldruckseite der Quelle; Fotograf nicht genannt','Az eredeti nyomtatott forrásoldal; a kiadvány nem nevezi meg a fotóst'][i])+'</figcaption>':'')+'</figure>';
+  item.media='<figure class="event-reference-story-figure"'+(supplemental.photoSource?'':supplemental.captureEvidence?' data-reference-source-capture="'+escape(supplemental.captureEvidence.kind)+'"':' data-source-text-excerpt')+'><img src="'+escape(supplemental.path)+'" width="'+supplemental.width+'" height="'+supplemental.height+'" alt="'+escape(supplemental.alt[i])+'" loading="lazy" decoding="async">'+(supplemental.separateCoverCredit||supplemental.photoEvidence?'<figcaption>'+escape(copy[i].photo)+': '+escape(supplemental.credit)+
+    (supplemental.photoEvidence?.scope==='owned-project'?' · '+escape(['Image from the original project archive, not the article photograph','Bild aus dem Originalprojektarchiv, nicht das Artikelfoto','Kép az eredeti projektarchívumból, nem a cikk fényképe'][i]):supplemental.photoEvidence?.scope==='related-project-photo'?' · '+escape(supplemental.photoEvidence.context?.[i]||['Same campaign, published by Rólunk, not the article photograph','Dieselbe Kampagne, veröffentlicht bei Rólunk, nicht das Artikelfoto','Ugyanaz a kampány, a Rólunk publikációjából, nem a cikk fényképe'][i]):'')+'</figcaption>':supplemental.captureEvidence?'<figcaption>'+escape(supplemental.captureEvidence.publisher+' · '+(supplemental.captureEvidence.kind==='original-pdf-page'?['Original printed source page','Originaldruckseite der Quelle','Az eredeti nyomtatott forrásoldal']:['Original desktop source view','Originale Desktopansicht der Quelle','Eredeti asztali forrásnézet'])[i]+' · '+(supplemental.captureEvidence.photoCredit?(supplemental.captureEvidence.photoCreditScope==='printed-collective'?['Printed collective photo credit; individual authorship not verified','Gedruckter Sammelcredit; individuelle Urheberschaft nicht bestätigt','Nyomtatott összesített fotókredit; az egyedi szerzőség nem igazolt'][i]:['Photo credit in the source','Fotocredit in der Quelle','A forrásban közölt fotókredit'][i])+': '+supplemental.captureEvidence.photoCredit:['Photographer not identified in the publication','Fotograf nicht genannt','A kiadvány nem nevezi meg a fotóst'][i]))+(supplemental.sourcePage?' · '+externalMedia(supplemental.sourcePage,['Original source page','Originalquellseite','Eredeti forrásoldal'][i]):'')+'</figcaption>':'')+'</figure>';
   item.variant='illustrated';
-  if(supplemental.photoEvidence)item.primary=[...(item.primary||[]),externalMedia(supplemental.photoSource,['Original image source','Originalbildquelle','Eredeti kép forrása'][i]),...(supplemental.photoEvidence.scope==='related-project-photo'?[externalMedia(supplemental.photoEvidence.publication,['Source of the campaign image','Quelle des Kampagnenbildes','A kampánykép forrása'][i])]:[])];
+  if(supplemental.photoEvidence)item.primary=[...(item.primary||[]),externalMedia(supplemental.photoSource,['Original image source','Originalbildquelle','Eredeti kép forrása'][i]),...(supplemental.photoEvidence.scope==='related-project-photo'?[externalMedia(supplemental.photoEvidence.publication,['Source of the project image','Quelle des Projektbildes','A projektkép forrása'][i])]:[])];
  }
  if(!subordinate)applyOwnerCover(item,r,i);
  if(subordinate&&!item.media?.toString().trim()&&projectCover){
@@ -1539,7 +1630,7 @@ function referenceGraph(path,i,years,undated){
    ...(c.eventDate&&c.eventDate.length===10?{about:{'@type':'Event',name:title,startDate:c.eventDate,isBasedOn:c.eventDateSource}}:
       c.eventDate?{temporalCoverage:c.eventDate}:{}),
    ...(subject.length?{subjectOf:subject}:{}),
-   ...(localMedia?{image:{'@type':'ImageObject',contentUrl:base+localMedia.path,isBasedOn:localMedia.source,width:localMedia.width,
+   ...(localMedia?{image:archiveVisualByPath.has(localMedia.path)?archiveVisualImage(localMedia,i):{'@type':'ImageObject',contentUrl:base+localMedia.path,isBasedOn:localMedia.source,width:localMedia.width,
     height:localMedia.height,
     ...(c.sourceCapture?{name:c.sourceCapture.title[i]}:c.sourceExcerpt?{name:c.sourceExcerpt.title[i],description:c.sourceExcerpt.description?.[i]||['Text-only excerpt of the public Flickr album, no photograph','Reiner Textausschnitt des öffentlichen Flickr-Albums, kein Foto','Szöveges képernyőrészlet a nyilvános Flickr-albumból, fotó nélkül'][i],
      ...(c.sourceExcerpt.capturedOn?{dateCreated:c.sourceExcerpt.capturedOn}:{})}:{creditText:localMedia.credit||newArchiveCase.credit,creator:photographer('Bánhalmi Norbert'),...(localMedia.photoDate?{dateCreated:localMedia.photoDate}:{})})}}:{})};
@@ -1710,6 +1801,7 @@ for(const [i,path] of paths.entries()){
      const imagePath=node.image?.contentUrl&&new URL(node.image.contentUrl).pathname;
      if(supplementalCoverByPath.has(imagePath))node.image={...node.image,...supplementalImage(supplementalCoverByPath.get(imagePath),i)};
      if(ownerCoverByPath.has(imagePath))node.image=ownerCoverImage(ownerCoverByPath.get(imagePath),i);
+     if(archiveVisualByPath.has(imagePath))node.image=archiveVisualImage(archiveVisualByPath.get(imagePath),i);
      if(card.albums.length){
        const citations=Array.isArray(node.citation)?node.citation:node.citation?[node.citation]:[];
        node.citation=[...citations,...card.albums.map(url=>{

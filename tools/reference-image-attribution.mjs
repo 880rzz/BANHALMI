@@ -32,6 +32,8 @@ export function buildPhotoAttribution(read,base) {
    if(i.photoEvidence){if(i.photoEvidence.author)add(i.path,i.photoEvidence.author,i.photoEvidence.credit);}
    else add(i.path,i.credit);
   }
+ for(const c of read('data/reference-archive-transfer.json').cases)
+  if(c.sourceCapture?.kind==='published-sample-photo')add(c.sourceCapture.path,c.sourceCapture.photoAuthor,c.sourceCapture.photoCredit);
  for(const {photo:i} of read('data/verified-press-reference-stories.json'))
   if(i?.source&&i.scope!=='issue-cover'&&!/\.pdf(?:#|$)/i.test(i.source))add(i.path,i.creditText);
  for(const {image:i} of read('data/reference-media.json'))

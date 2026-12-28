@@ -754,13 +754,11 @@
           ],
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2020-source-excerpt.webp",
-            "isBasedOn": "https://www.youtube.com/watch?v=0yOP1w9dKvw",
-            "width": 407,
-            "height": 31,
-            "name": "IV Budapest Fotósviadal · source heading",
-            "description": "Text-only source excerpt, no photo",
-            "dateCreated": "2026-12-21"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2020-milc-source-desktop.webp",
+            "isBasedOn": "https://www.milcclub.com/post/talp-alatt-a-v%C3%A1ros",
+            "width": 1348,
+            "height": 926,
+            "name": "Original MILC Club source view: 2020 Budapest Fotósviadal, interview photograph"
           }
         },
         {
@@ -858,7 +856,7 @@
             "https://www.fotoplus.hu/om_system_pen_speier_viko"
           ],
           "description": "FOTOPLUS announced Vikó Speier, OM SYSTEM ambassador, as the speaker for the PEN presentation at its PRO store in Budapest.",
-          "text": "The same page presents sample photographs made by Vikó Speier with the OM SYSTEM PEN camera. The image shown here is a screenshot from the programme.",
+          "text": "The same page presents sample photographs made by Vikó Speier with the OM SYSTEM PEN camera. The image shown is one of those published photographs, not a photograph of the October event.",
           "about": {
             "@type": "Event",
             "name": "OM SYSTEM PEN presentation · Vikó Speier",
@@ -867,11 +865,16 @@
           },
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotoplus-om-system-pen-2026-programme-screenshot.webp",
-            "isBasedOn": "https://www.fotoplus.hu/om_system_pen_speier_viko",
-            "width": 965,
-            "height": 188,
-            "name": "Screenshot from FOTOPLUS: programme details and photo credit"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotoplus-om-system-pen-2026-original-sample.webp",
+            "isBasedOn": "https://www.fotoplus.hu/shop_ordered/58900/pic/Rendezvenyek/2026-10/OM-System-PEN/Viko/23-07-2026.jpg",
+            "width": 853,
+            "height": 1280,
+            "name": "Published OM SYSTEM PEN sample photograph by Vikó Speier",
+            "creator": {
+              "@type": "Person",
+              "name": "Vikó Speier"
+            },
+            "creditText": "Speier Vikó"
           }
         },
         {
@@ -1580,11 +1583,16 @@
           "description": "From 20 September to 21 December 2021, eleven Starbucks cafés in Budapest hosted this Olympus and Starbucks charity exhibition. Norbert Bánhalmi initiated and contributed to the project, working with Kerek Fanni&#8239;,…",
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/art-is-business-2021-starbucks-exhibition-headline.webp",
-            "name": "Art is Business headline on the Olympus and Starbucks charity exhibition in 2021.",
-            "width": 750,
-            "height": 80,
-            "isBasedOn": "https://www.artisbusiness.hu/hu/hireink/muveszet-elvitelre-a-hazai-starbucks-kavezokban-629/"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-starbucks-2021.webp",
+            "name": "Norbert Bánhalmi’s artwork published in the 2021 Starbucks charity exhibition article",
+            "width": 1280,
+            "height": 853,
+            "isBasedOn": "https://www.artisbusiness.hu/uploads/images/B%C3%A1nhalmiNorbert.jpg",
+            "creditText": "Bánhalmi Norbert",
+            "creator": {
+              "@type": "Person",
+              "name": "Bánhalmi Norbert"
+            }
           },
           "mentions": [
             {
@@ -1638,8 +1646,8 @@
           ],
           "citation": [
             "https://www.artisbusiness.hu/hu/hireink/muveszet-elvitelre-a-hazai-starbucks-kavezokban-629/",
-            "https://www.banhalmi.art/community.html",
-            "https://esemenymenedzser.hu/esemeny/promociok-akciok/eleteket-menthet-az-uj-muveszeti-projekt.html"
+            "https://www.artisbusiness.hu/uploads/images/B%C3%A1nhalmiNorbert.jpg",
+            "https://www.banhalmi.art/community.html"
           ],
           "about": {
             "@type": "Event",
@@ -3527,13 +3535,11 @@
           ],
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2020-source-excerpt.webp",
-            "isBasedOn": "https://www.youtube.com/watch?v=0yOP1w9dKvw",
-            "width": 407,
-            "height": 31,
-            "name": "IV. Budapester Fotósviadal · Überschrift der Quelle",
-            "description": "Reiner Textausschnitt aus der Quelle, kein Foto",
-            "dateCreated": "2026-12-21"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2020-milc-source-desktop.webp",
+            "isBasedOn": "https://www.milcclub.com/post/talp-alatt-a-v%C3%A1ros",
+            "width": 1348,
+            "height": 926,
+            "name": "Originale MILC Club Quellenansicht: Budapester Fotósviadal 2020, Interviewfoto"
           }
         },
         {
@@ -3631,7 +3637,7 @@
             "https://www.fotoplus.hu/om_system_pen_speier_viko"
           ],
           "description": "FOTOPLUS kündigte OM SYSTEM Ambassador Vikó Speier als Referentin zur PEN-Präsentation im Budapester PRO-Fachgeschäft an.",
-          "text": "Dieselbe Seite zeigt Beispielaufnahmen, die Vikó Speier mit der OM SYSTEM PEN gemacht hat. Das hier gezeigte Bild ist ein Programmausschnitt.",
+          "text": "Dieselbe Seite zeigt Beispielaufnahmen, die Vikó Speier mit der OM SYSTEM PEN gemacht hat. Das gezeigte Foto ist eines dieser veröffentlichten Beispiele, keine Aufnahme der Oktoberveranstaltung.",
           "about": {
             "@type": "Event",
             "name": "Präsentation der OM SYSTEM PEN · Vikó Speier",
@@ -3640,11 +3646,16 @@
           },
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotoplus-om-system-pen-2026-programme-screenshot.webp",
-            "isBasedOn": "https://www.fotoplus.hu/om_system_pen_speier_viko",
-            "width": 965,
-            "height": 188,
-            "name": "Bildschirmausschnitt von FOTOPLUS: Programmdaten und Fotocredit"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotoplus-om-system-pen-2026-original-sample.webp",
+            "isBasedOn": "https://www.fotoplus.hu/shop_ordered/58900/pic/Rendezvenyek/2026-10/OM-System-PEN/Viko/23-07-2026.jpg",
+            "width": 853,
+            "height": 1280,
+            "name": "Veröffentlichtes OM SYSTEM PEN Beispielfoto von Vikó Speier",
+            "creator": {
+              "@type": "Person",
+              "name": "Vikó Speier"
+            },
+            "creditText": "Speier Vikó"
           }
         },
         {
@@ -4353,11 +4364,16 @@
           "description": "Vom 20. September bis 21. Dezember 2021 zeigten elf Starbucks-Filialen in Budapest die Benefizausstellung von Olympus und Starbucks. Norbert Bánhalmi initiierte das Projekt und wirkte als Künstler mit, gemeinsam mit…",
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/art-is-business-2021-starbucks-exhibition-headline.webp",
-            "name": "Titel des Art-is-Business-Berichts über die Benefizausstellung von Olympus und Starbucks 2021.",
-            "width": 750,
-            "height": 80,
-            "isBasedOn": "https://www.artisbusiness.hu/hu/hireink/muveszet-elvitelre-a-hazai-starbucks-kavezokban-629/"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-starbucks-2021.webp",
+            "name": "Norbert Bánhalmis Werk im Beitrag zur Starbucks-Benefizausstellung 2021",
+            "width": 1280,
+            "height": 853,
+            "isBasedOn": "https://www.artisbusiness.hu/uploads/images/B%C3%A1nhalmiNorbert.jpg",
+            "creditText": "Bánhalmi Norbert",
+            "creator": {
+              "@type": "Person",
+              "name": "Bánhalmi Norbert"
+            }
           },
           "mentions": [
             {
@@ -4411,8 +4427,8 @@
           ],
           "citation": [
             "https://www.artisbusiness.hu/hu/hireink/muveszet-elvitelre-a-hazai-starbucks-kavezokban-629/",
-            "https://www.banhalmi.art/de-at/community.html",
-            "https://esemenymenedzser.hu/esemeny/promociok-akciok/eleteket-menthet-az-uj-muveszeti-projekt.html"
+            "https://www.artisbusiness.hu/uploads/images/B%C3%A1nhalmiNorbert.jpg",
+            "https://www.banhalmi.art/de-at/community.html"
           ],
           "about": {
             "@type": "Event",
@@ -6300,13 +6316,11 @@
           ],
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2020-source-excerpt.webp",
-            "isBasedOn": "https://www.youtube.com/watch?v=0yOP1w9dKvw",
-            "width": 407,
-            "height": 31,
-            "name": "A Pannon Fényképészkör videócíme: IV. Budapesti Fotósviadal, 2020. szeptember 19.",
-            "description": "Szöveges forráskivágás, nem fotó",
-            "dateCreated": "2026-12-21"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2020-milc-source-desktop.webp",
+            "isBasedOn": "https://www.milcclub.com/post/talp-alatt-a-v%C3%A1ros",
+            "width": 1348,
+            "height": 926,
+            "name": "Eredeti MILC Club-forrásnézet: Budapesti Fotósviadal 2020, interjúfotó"
           }
         },
         {
@@ -6404,7 +6418,7 @@
             "https://www.fotoplus.hu/om_system_pen_speier_viko"
           ],
           "description": "A budapesti FOTOPLUS PRO szaküzlet PEN-bemutatójának meghirdetett előadója Speier Vikó, az OM SYSTEM nagykövete volt.",
-          "text": "Ugyanez az oldal mutatja be Speier Vikó OM SYSTEM PEN géppel készült mintafotóit is. Az itt megjelenő kép a program képernyőrészlete.",
+          "text": "Ugyanez az oldal mutatja be Speier Vikó OM SYSTEM PEN géppel készült mintafotóit is. Az itt megjelenő kép az egyik publikált mintafotó, nem az októberi esemény képe.",
           "about": {
             "@type": "Event",
             "name": "OM SYSTEM PEN-bemutató · Speier Vikó",
@@ -6413,11 +6427,16 @@
           },
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotoplus-om-system-pen-2026-programme-screenshot.webp",
-            "isBasedOn": "https://www.fotoplus.hu/om_system_pen_speier_viko",
-            "width": 965,
-            "height": 188,
-            "name": "FOTOPLUS-képernyőrészlet: programadatok és fotókredit"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotoplus-om-system-pen-2026-original-sample.webp",
+            "isBasedOn": "https://www.fotoplus.hu/shop_ordered/58900/pic/Rendezvenyek/2026-10/OM-System-PEN/Viko/23-07-2026.jpg",
+            "width": 853,
+            "height": 1280,
+            "name": "Speier Vikó publikált OM SYSTEM PEN mintafotója",
+            "creator": {
+              "@type": "Person",
+              "name": "Vikó Speier"
+            },
+            "creditText": "Speier Vikó"
           }
         },
         {
@@ -7126,11 +7145,16 @@
           "description": "2021. szeptember 20. és december 21. között tizenegy budapesti Starbucks kávézó adott helyet az Olympus és a Starbucks jótékonysági kiállításának. Bánhalmi Norbert ötletgazdaként és alkotóként vett részt a projektben,…",
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/art-is-business-2021-starbucks-exhibition-headline.webp",
-            "name": "Az Art is Business cikkcíme az Olympus és a Starbucks 2021-es jótékonysági kiállításáról.",
-            "width": 750,
-            "height": 80,
-            "isBasedOn": "https://www.artisbusiness.hu/hu/hireink/muveszet-elvitelre-a-hazai-starbucks-kavezokban-629/"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/verified-photo-starbucks-2021.webp",
+            "name": "Bánhalmi Norbert alkotása a 2021-es Starbucks jótékonysági kiállítás cikkében",
+            "width": 1280,
+            "height": 853,
+            "isBasedOn": "https://www.artisbusiness.hu/uploads/images/B%C3%A1nhalmiNorbert.jpg",
+            "creditText": "Bánhalmi Norbert",
+            "creator": {
+              "@type": "Person",
+              "name": "Bánhalmi Norbert"
+            }
           },
           "mentions": [
             {
@@ -7184,8 +7208,8 @@
           ],
           "citation": [
             "https://www.artisbusiness.hu/hu/hireink/muveszet-elvitelre-a-hazai-starbucks-kavezokban-629/",
-            "https://www.banhalmi.art/hu/community.html",
-            "https://esemenymenedzser.hu/esemeny/promociok-akciok/eleteket-menthet-az-uj-muveszeti-projekt.html"
+            "https://www.artisbusiness.hu/uploads/images/B%C3%A1nhalmiNorbert.jpg",
+            "https://www.banhalmi.art/hu/community.html"
           ],
           "about": {
             "@type": "Event",

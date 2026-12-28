@@ -147,10 +147,10 @@ for(const [path,locale] of files)test('Consolidated archival references preserve
  assert.match(folk,/data-reference-person/);
  sameCard(['id="reference-entry-638f653471c324fbca10"','https://www.regegaleria.hu/generativart']);
  sameCard(['om-system-day-2025-live-portrait-workshop','om-system-day-2025-programme-screenshot.webp','datetime="2025-11-07"','https://teddprobara.hu/event']);
- sameCard(['fotoplus-om-system-pen-viko-2026','fotoplus-om-system-pen-2026-programme-screenshot.webp','datetime="2026-10-01"','https://www.fotoplus.hu/om_system_pen_speier_viko','Budapest']);
+ sameCard(['fotoplus-om-system-pen-viko-2026','fotoplus-om-system-pen-2026-original-sample.webp','datetime="2026-10-01"','https://www.fotoplus.hu/om_system_pen_speier_viko','Budapest']);
  const world=sameCard(['id="reference-film-KeLVKz1jmgg"','yt-KeLVKz1jmgg.webp','datetime="2019-08-22"','datetime="2019-08-27"','datetime="2020-05-27"','https://mkik.hu/hirek/hamarosan-kezdodik-a-szakmak-olimpiaja-a-worldskills-kazan-2019']);
  assert.match(html,/<li class="historical-film-card" data-archive-film="KeLVKz1jmgg" data-timeline-date="2019-08-22"/);
- for(const asset of ['hivatasunk-2021-nagy-monika-source-capture.webp','om-system-day-2025-programme-screenshot.webp','fotoplus-om-system-pen-2026-programme-screenshot.webp']){
+ for(const asset of ['hivatasunk-2021-nagy-monika-source-capture.webp','om-system-day-2025-programme-screenshot.webp']){
   const nodes=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(([,raw])=>{
    const node=JSON.parse(raw);
    return node['@graph']||[node];
