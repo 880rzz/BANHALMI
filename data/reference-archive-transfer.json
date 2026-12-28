@@ -1105,26 +1105,24 @@
           ]
         }
       ],
-      "sourceExcerpt": {
-        "path": "/assets/img/references/media/fotosviadal-2025-source-excerpt.webp",
-        "width": 498,
-        "height": 136,
-        "source": "https://bevasarloutca.hu/cikkek/ix-fotosviadal-2025",
-        "capturedOn": "2026-12-21",
+      "sourceCapture": {
+        "path": "/assets/img/references/media/fotosviadal-2025-pannon-source-desktop.webp",
+        "width": 1348,
+        "height": 926,
         "title": [
-          "IX Budapest Fotósviadal · source heading",
-          "IX. Budapester Fotósviadal · Überschrift der Quelle",
-          "A IX. Fotósviadal beharangozója; az esemény 2025. május 24-én volt Budapesten."
+          "Original Pannon Fényképészkör organiser’s 1 June 2025 report with Fotósviadal group photo; not a photograph of Norbert judging",
+          "Originaler Bericht vom 1. Juni 2025 des Veranstalters Pannon Fényképészkör mit Fotósviadal-Gruppenfoto; keine Aufnahme von Norbert als Juror",
+          "A Pannon Fényképészkör 2025. június 1-i szervezői beszámolójának eredeti nézete a Fotósviadal csoportképével; nem Norbert zsűrizéséről készült fotó"
         ],
+        "source": "https://fenykepeszkor.hu/cikkek/ez-tortent-tavasszal/",
+        "kind": "original-desktop-view",
+        "publisher": "Pannon Fényképészkör",
+        "photoAuthor": "unverified",
+        "sourceSha256": "6812a199d83f915a4806631d3fe0af5a2143385670dbff2bdc61b62c1c91da16",
         "caption": [
-          "BUM · event preview",
-          "BUM · Vorbericht",
-          "BUM · beharangozó"
-        ],
-        "description": [
-          "Text-only source excerpt, no photo",
-          "Reiner Textausschnitt aus der Quelle, kein Foto",
-          "Szöveges forráskivágás, nem fotó"
+          "Original organiser report desktop view · Pannon Fényképészkör · article author László Császár; photographer not identified in source",
+          "Originale Desktopansicht des Veranstalterberichts · Pannon Fényképészkör · Artikelautor László Császár; Fotograf nicht genannt",
+          "Eredeti szervezői beszámoló asztali nézete · Pannon Fényképészkör · a cikk szerzője Császár László; a fotós nincs megnevezve"
         ]
       }
     },
@@ -1433,20 +1431,23 @@
         "Tedd Próbára! · hivatalos program"
       ],
       "sourceCapture": {
-        "path": "/assets/img/references/media/om-system-day-2025-programme-screenshot.webp",
-        "width": 1140,
-        "height": 480,
-        "source": "https://teddprobara.hu/event",
-        "kind": "publisher-headline",
+        "path": "/assets/img/references/media/om-system-day-2025-official-desktop.webp",
+        "width": 1348,
+        "height": 926,
         "title": [
-          "Screenshot from the official OM SYSTEM Day 2025 programme",
-          "Bildschirmausschnitt aus dem offiziellen Programm des OM SYSTEM Day 2025",
-          "Az OM SYSTEM Day 2025 hivatalos programjának képernyőrészlete"
+          "Original official 2025 OM SYSTEM Day programme naming Norbert Bánhalmi, with date and event graphic; not a workshop photograph",
+          "Originales offizielles Programm des OM SYSTEM Day 2025 mit Nennung Norbert Bánhalmis, Datum und Veranstaltungsgrafik; kein Workshopfoto",
+          "Az OM SYSTEM Day 2025 hivatalos eredeti programja Bánhalmi Norbert nevével, dátummal és programgrafikával; nem workshopfotó"
         ],
+        "source": "https://teddprobara.hu/event",
+        "kind": "original-desktop-view",
+        "publisher": "Tedd Próbára!",
+        "photoAuthor": "unverified",
+        "sourceSha256": "449b2d134e178f94811b0e3d1c49c4ddcfef76cad30e64ff0afd292bbd86d64d",
         "caption": [
-          "Screenshot from the official OM SYSTEM Day 2025 programme",
-          "Bildschirmausschnitt aus dem offiziellen Programm des OM SYSTEM Day 2025",
-          "Az OM SYSTEM Day 2025 hivatalos programjának képernyőrészlete"
+          "Original official event programme; not a workshop photograph or verified individual visual credit",
+          "Originales offizielles Veranstaltungsprogramm; kein Workshopfoto oder bestätigter individueller Bildcredit",
+          "Eredeti hivatalos rendezvényprogram; nem workshopfotó és egyéni képkredit nem igazolt"
         ]
       },
       "story": {

@@ -781,13 +781,11 @@
           },
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2025-source-excerpt.webp",
-            "isBasedOn": "https://bevasarloutca.hu/cikkek/ix-fotosviadal-2025",
-            "width": 498,
-            "height": 136,
-            "name": "IX Budapest Fotósviadal · source heading",
-            "description": "Text-only source excerpt, no photo",
-            "dateCreated": "2026-12-21"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2025-pannon-source-desktop.webp",
+            "isBasedOn": "https://fenykepeszkor.hu/cikkek/ez-tortent-tavasszal/",
+            "width": 1348,
+            "height": 926,
+            "name": "Original Pannon Fényképészkör organiser’s 1 June 2025 report with Fotósviadal group photo; not a photograph of Norbert judging"
           }
         },
         {
@@ -839,11 +837,11 @@
           },
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/om-system-day-2025-programme-screenshot.webp",
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/om-system-day-2025-official-desktop.webp",
             "isBasedOn": "https://teddprobara.hu/event",
-            "width": 1140,
-            "height": 480,
-            "name": "Screenshot from the official OM SYSTEM Day 2025 programme"
+            "width": 1348,
+            "height": 926,
+            "name": "Original official 2025 OM SYSTEM Day programme naming Norbert Bánhalmi, with date and event graphic; not a workshop photograph"
           }
         },
         {
@@ -3562,13 +3560,11 @@
           },
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2025-source-excerpt.webp",
-            "isBasedOn": "https://bevasarloutca.hu/cikkek/ix-fotosviadal-2025",
-            "width": 498,
-            "height": 136,
-            "name": "IX. Budapester Fotósviadal · Überschrift der Quelle",
-            "description": "Reiner Textausschnitt aus der Quelle, kein Foto",
-            "dateCreated": "2026-12-21"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2025-pannon-source-desktop.webp",
+            "isBasedOn": "https://fenykepeszkor.hu/cikkek/ez-tortent-tavasszal/",
+            "width": 1348,
+            "height": 926,
+            "name": "Originaler Bericht vom 1. Juni 2025 des Veranstalters Pannon Fényképészkör mit Fotósviadal-Gruppenfoto; keine Aufnahme von Norbert als Juror"
           }
         },
         {
@@ -3620,11 +3616,11 @@
           },
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/om-system-day-2025-programme-screenshot.webp",
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/om-system-day-2025-official-desktop.webp",
             "isBasedOn": "https://teddprobara.hu/event",
-            "width": 1140,
-            "height": 480,
-            "name": "Bildschirmausschnitt aus dem offiziellen Programm des OM SYSTEM Day 2025"
+            "width": 1348,
+            "height": 926,
+            "name": "Originales offizielles Programm des OM SYSTEM Day 2025 mit Nennung Norbert Bánhalmis, Datum und Veranstaltungsgrafik; kein Workshopfoto"
           }
         },
         {
@@ -6343,13 +6339,11 @@
           },
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2025-source-excerpt.webp",
-            "isBasedOn": "https://bevasarloutca.hu/cikkek/ix-fotosviadal-2025",
-            "width": 498,
-            "height": 136,
-            "name": "A IX. Fotósviadal beharangozója; az esemény 2025. május 24-én volt Budapesten.",
-            "description": "Szöveges forráskivágás, nem fotó",
-            "dateCreated": "2026-12-21"
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/fotosviadal-2025-pannon-source-desktop.webp",
+            "isBasedOn": "https://fenykepeszkor.hu/cikkek/ez-tortent-tavasszal/",
+            "width": 1348,
+            "height": 926,
+            "name": "A Pannon Fényképészkör 2025. június 1-i szervezői beszámolójának eredeti nézete a Fotósviadal csoportképével; nem Norbert zsűrizéséről készült fotó"
           }
         },
         {
@@ -6401,11 +6395,11 @@
           },
           "image": {
             "@type": "ImageObject",
-            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/om-system-day-2025-programme-screenshot.webp",
+            "contentUrl": "https://www.banhalmiphotography.com/assets/img/references/media/om-system-day-2025-official-desktop.webp",
             "isBasedOn": "https://teddprobara.hu/event",
-            "width": 1140,
-            "height": 480,
-            "name": "Az OM SYSTEM Day 2025 hivatalos programjának képernyőrészlete"
+            "width": 1348,
+            "height": 926,
+            "name": "Az OM SYSTEM Day 2025 hivatalos eredeti programja Bánhalmi Norbert nevével, dátummal és programgrafikával; nem workshopfotó"
           }
         },
         {

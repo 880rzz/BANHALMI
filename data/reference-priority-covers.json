@@ -172,14 +172,21 @@
   },
   {
     "url": "https://veszpremkukac.hu/kiallitas-az-internet-hazugsagai/",
-    "path": "/assets/img/events/reference-covers/veszprem-kukac-internet-hazugsagai-2023-source-excerpt.webp",
-    "width": 690,
-    "height": 67,
+    "path": "/assets/img/events/reference-covers/source-desktop-veszprem-kukac-internet-hazugsagai.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "Original Veszprém Kukac headline for the exhibition about misinformation online",
-      "Originalüberschrift des Veszprém-Kukac-Artikels zur Ausstellung über Falschinformationen im Internet",
-      "A Veszprém Kukac Az internet hazugságai című kiállítási cikkének eredeti címe"
-    ]
+      "Original Veszprém Kukac publication view, 18 August 2023: AI-themed exhibition illustration, not documentary photography",
+      "Originale Veszprém Kukac Quellenansicht vom 18. August 2023: Illustration zur KI-Ausstellung, keine dokumentarische Fotografie",
+      "Eredeti Veszprém Kukac-forrásnézet, 2023. augusztus 18.: az AI-témájú kiállítás publikált illusztrációja, nem dokumentarista fotó"
+    ],
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "Veszprém Kukac",
+      "photoAuthor": "unverified",
+      "sourceSha256": "642b958f4ff5a75da193b48f955d3a5689dfd47a977e3e6080e4c94fce292bd6",
+      "contextType": "published-exhibition-illustration"
+    }
   },
   {
     "url": "https://epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf",
@@ -522,14 +529,21 @@
   },
   {
     "url": "https://viennafamilynetwork.com/business-members/",
-    "path": "/assets/img/events/reference-covers/vfn-banhalmi-photography-directory-label.webp",
-    "width": 248,
-    "height": 30,
+    "path": "/assets/img/events/reference-covers/source-desktop-vfn-business-directory.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "BANHALMI Photography’s exact listing heading in the Vienna Family Network member business directory.",
-      "Titel des BANHALMI-Photography-Eintrags im Mitgliederverzeichnis des Vienna Family Network.",
-      "A BANHALMI Photography bejegyzésének címe a Vienna Family Network üzleti taglistáján."
-    ]
+      "Original VFN member-business directory view with BANHALMI Photography listing and its own seal, not a photograph or endorsement",
+      "Originale VFN-Mitgliederverzeichnisansicht mit dem BANHALMI-Photography-Eintrag und eigenem Siegel, kein Foto und keine Empfehlung",
+      "A VFN tagi üzleti névjegyzékének eredeti asztali nézete a BANHALMI Photography bejegyzésével és saját emblémájával, nem eseményfotó és nem ajánlás"
+    ],
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "Vienna Family Network",
+      "photoAuthor": "unverified",
+      "sourceSha256": "4a23ba354224ed87451118e22d44b222a7eb7b6a014395ca9aa0c5b2ab078eac",
+      "contextType": "directory-listing"
+    }
   },
   {
     "url": "https://fenykepeszkor.hu/egyesuleti-tag/banhalmi-norbert/",
@@ -623,26 +637,39 @@
   },
   {
     "url": "https://open.spotify.com/episode/4r1M10P4Gcuu6HlAaBxwNv",
-    "path": "/assets/img/events/reference-covers/podiverzum-dr-jazzy-2024-norbert-episode-title.webp",
-    "width": 560,
-    "height": 56,
+    "path": "/assets/img/events/reference-covers/source-desktop-podiverzum-jazzy-2024.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "Title excerpt from Podiverzum’s archive of Norbert Bánhalmi’s 21 September 2024 Dr. Jazzy episode.",
-      "Titelausschnitt aus dem Podiverzum-Archiv zur Dr.-Jazzy-Folge mit Norbert Bánhalmi vom 21. September 2024.",
-      "A Dr. Jazzy 2024. szeptember 21-i Bánhalmi Norbert-epizód címkivágása a Podiverzum archívumából."
+      "Original public episode archive view naming Norbert Bánhalmi with official programme cover; not an interview-session photograph",
+      "Originale öffentliche Folgenarchivansicht mit Nennung Norbert Bánhalmis und offiziellem Sendungscover; kein Foto der Interviewsitzung",
+      "Bánhalmi Norbertet megnevező eredeti nyilvános epizódarchívum a műsor hivatalos borítójával; nem az interjú alatt készült fénykép"
     ],
-    "sourcePage": "https://podiverzum.hu/podcast/90-9-jazzy-dr-jazzy/banhalmi-norbert-fotomuvesz-2684b15a"
+    "sourcePage": "https://podiverzum.hu/podcast/90-9-jazzy-dr-jazzy/banhalmi-norbert-fotomuvesz-2684b15a",
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "Podiverzum · 90.9 Jazzy - Dr. Jazzy",
+      "photoAuthor": "unverified",
+      "sourceSha256": "f8bc6f837870de60672ad8a9370188c3590e7fed05e4825f7d3c6c118461d0ab",
+      "contextType": "audio-episode-cover"
+    }
   },
   {
     "url": "https://fotosviadal.hu/fotosviadal-hetvege-2021/",
-    "path": "/assets/img/events/reference-covers/fotosviadal-veszprem-2021-model-photography-slot-title.webp",
-    "width": 206,
-    "height": 30,
+    "path": "/assets/img/events/reference-covers/source-desktop-fotosviadal-2021-speaker.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "Original schedule title for the model photography talk at the 2021 Fotósviadal Weekend in Veszprém.",
-      "Originaler Programmtitel des Vortrags zur Modelfotografie beim Fotósviadal-Wochenende 2021 in Veszprém.",
-      "A 2021-es veszprémi Fotósviadal Hétvége modellfotózás-előadásának eredeti programcíme."
-    ]
+      "Original Fotósviadal Weekend programme source view with Norbert Bánhalmi’s listed speaker portrait and model photography talk",
+      "Originale Programmquellenansicht des Fotósviadal-Wochenendes mit Norbert Bánhalmis angekündigtem Referentenporträt und Vortrag zur Modelfotografie",
+      "A Fotósviadal Hétvége eredeti programforrásnézete Bánhalmi Norbert meghirdetett előadói portréjával és modellfotózási előadásával"
+    ],
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "Fotósviadal",
+      "photoAuthor": "unverified",
+      "sourceSha256": "9e4bad64d08db78ac55f6eebfbabc666cbdb08b554402ef4c36803480e24642f"
+    }
   },
   {
     "url": "https://www.hipstudio.hu/kapcsolat",
@@ -768,14 +795,20 @@
   },
   {
     "url": "https://www.tixa.hu/mituzensz_akepeiddel_workshop_besmartklub20171028",
-    "path": "/assets/img/events/reference-covers/tixa-2017-mit-uzensz-a-kepeiddel-workshop-headline.webp",
-    "width": 560,
-    "height": 64,
+    "path": "/assets/img/events/reference-covers/source-desktop-tixa-2017-workshop.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "Original Tixa listing title for the ‘Mit üzensz a képeiddel?’ photography workshop on 28 October 2017.",
-      "Originaltitel des Tixa-Eintrags zum Fotoworkshop „Mit üzensz a képeiddel?“ am 28. Oktober 2017.",
-      "A 2017. október 28-i Mit üzensz a képeiddel? műhely eredeti Tixa-programcíme."
-    ]
+      "Original official Tixa workshop listing with published promotional portrait collage; not a photograph of the event",
+      "Originaler offizieller Tixa-Workshopeintrag mit veröffentlichter Werbeporträtcollage; kein Veranstaltungsfoto",
+      "A Tixa hivatalos eredeti workshop-bejegyzése a meghirdetett program promóciós portrékollázsával; nem eseményfotó"
+    ],
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "Tixa",
+      "photoAuthor": "unverified",
+      "sourceSha256": "cd5aaab108fb6ef1e54d1f2b1c226d8e420691856eaa12061f28d9b9e445d179"
+    }
   },
   {
     "url": "https://www.milcclub.com/post/%C3%BAton-a-f%C3%B6ld-k%C3%B6z%C3%A9ppontja-fel%C3%A9",
@@ -883,15 +916,24 @@
   },
   {
     "url": "https://bookberry.hu/termek/meses-konyv/",
-    "path": "/assets/img/events/reference-covers/banhalmi-art-2019-meses-konyv-book-heading.webp",
-    "width": 800,
-    "height": 139,
+    "path": "/assets/img/events/reference-covers/source-desktop-meses-konyv-art.webp",
+    "width": 1348,
+    "height": 926,
     "alt": [
-      "Mesés könyv · anthology · BANHALMI ART · ISBN 978-615-6030-04-7",
-      "Mesés könyv · Anthologie · BANHALMI ART · ISBN 978-615-6030-04-7",
-      "Mesés könyv · antológia · BANHALMI ART · ISBN 978-615-6030-04-7"
+      "Original BANHALMI ART bibliographic source view: Mesés könyv, 2019, original cover and printed photographic contribution",
+      "Originale bibliografische BANHALMI ART Quellenansicht: Mesés könyv, 2019, Originalcover und gedruckter Fotobeitrag",
+      "Eredeti BANHALMI ART bibliográfiai forrásnézet: Mesés könyv, 2019, eredeti borító és feltüntetett fotográfiai közreműködés"
     ],
-    "sourcePage": "https://www.banhalmi.art/hu/books/book-meses-konyv.html"
+    "sourcePage": "https://www.banhalmi.art/hu/books/book-meses-konyv.html",
+    "captureEvidence": {
+      "kind": "original-desktop-view",
+      "publisher": "BANHALMI ART",
+      "photoAuthor": "unverified",
+      "sourceSha256": "adc701f41df93fd7f12fd88000f6674f37ad37c5b1e45974f707ae193d6b6d88",
+      "contextType": "bibliographic-contributor",
+      "photoCredit": "Bánhalmi Norbert",
+      "photoCreditScope": "bibliographic-contributor"
+    }
   },
   {
     "url": "https://www.stilusestechnika.hu/termek/papaya-therapy-a-menopauza-szexi/",
