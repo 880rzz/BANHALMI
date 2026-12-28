@@ -5,6 +5,11 @@ export const archiveFilms=JSON.parse(fs.readFileSync('data/reference-historical-
 const id=/^[0-9A-Za-z_-]{11}$/;
 const validDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value);
 const knownProduction=new Set(['studio-record','credited-video','current-archive','studio-upload','mixed-source']);
+// The provider's selected same-video source frame cannot change the film identity.
+const exactVideoImage=(m,id)=>m.source==='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'||
+ m.frameSelection==='owner-channel-exact-frame'&&/^[a-f0-9]{64}$/.test(m.frameSourceSha256)&&
+ ['hq1.jpg','hq2.jpg','hq3.jpg'].some(n=>m.source==='https://i.ytimg.com/vi/'+id+'/'+n);
+const frameLabel=(m,i,otherwise)=>m.frameSelection?['Original frame from the video','Originalbild aus dem Video','Az eredeti film képkockája'][i]:otherwise;
 const seen=new Set();
 for(const collection of archiveFilms){
  if(seen.has(collection.id)||collection.videos.length!==expected.get(collection.id)||
@@ -15,7 +20,7 @@ for(const collection of archiveFilms){
  for(const v of collection.videos){
   if(videos.has(v.id)||!id.test(v.id)||!v.title||!v.uploader||!knownProduction.has(v.production)||
      !Array.isArray(v.brands)||(!v.brands.length&&v.brandRole!=='not-identified')||
-     v.thumb.source!=='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'||
+     !exactVideoImage(v.thumb,v.id)||
      v.thumb.path!=='/assets/img/references/film-archive/yt-'+v.id+'.webp'||
      !fs.existsSync(v.thumb.path.slice(1))||v.thumb.width<400||v.thumb.height<260||
      v.art&&!/^[a-z0-9-]+$/.test(v.art)||
@@ -128,7 +133,7 @@ export function renderHistoricalFilm({collection,video:v,date:timelineDate,carri
    'Beim einwöchigen Ski-, Snowboard- und Musikfestival in den französischen Alpen dokumentierten Norbert Bánhalmi und sein Budapester HIPStudio-Team die Veranstaltung als offizielle Fotografen in Zusammenarbeit mit <strong>Red Bull</strong> und <strong>MEEX</strong>. Zu den internationalen Acts zählten '+afro+', niederländischer DJ und Produzent, <strong>Pendulum (DJ-Set)</strong>, der australische Drum-and-Bass-Act, und '+krafty+', britischer Breakbeat-DJ und Produzent.',
    'A francia Alpokban rendezett egyhetes sí-, snowboard- és zenei fesztiválon Bánhalmi Norbert és budapesti HIPStudio-csapata hivatalos rendezvényfotósként dolgozott a <strong>Red Bull</strong> és a <strong>MEEX</strong> együttműködésével. A nemzetközi fellépők között volt '+afro+' holland DJ és producer, az ausztrál drum and bass formáció, a <strong>Pendulum (DJ-set)</strong>, valamint '+krafty+' brit breakbeat DJ és producer.'
   ][i];
-  const sourceLabel=['Original YouTube thumbnail','Originales YouTube-Titelbild','Eredeti YouTube-előkép'][i];
+  const sourceLabel=frameLabel(v.thumb,i,['Original YouTube thumbnail','Originales YouTube-Titelbild','Eredeti YouTube-előkép'][i]);
   const media='<figure><img src="'+e(v.thumb.path)+'" width="'+v.thumb.width+'" height="'+v.thumb.height+'" alt="'+e(sourceLabel+': '+v.title)+'" loading="lazy" decoding="async"><figcaption>'+link(v.thumb.source,sourceLabel)+'</figcaption></figure>';
   const meta='<p class="event-reference-meta"><time datetime="'+ev.startDate+'">'+e(date)+'</time> · Puy Saint Vincent · '+['France','Frankreich','Franciaország'][i]+'</p><p><strong>'+['Photography','Fotografie','Fotó'][i]+':</strong> '+['Norbert Bánhalmi and the HIPStudio team','Norbert Bánhalmi und das HIPStudio-Team','Bánhalmi Norbert és a HIPStudio csapata'][i]+'</p>';
   const ids=groupedVideos.filter(x=>x.id!==v.id);
@@ -154,7 +159,7 @@ export function renderHistoricalFilm({collection,video:v,date:timelineDate,carri
    const dateValue=v.listedDate||v.uploadDate||collection.period;
    const date=dateLabel?e(dateLabel)+': '+(validDate(dateValue)?'<time datetime="'+e(dateValue)+'">'+e(dateValue)+'</time>':e(dateValue)):'';
    const p=v.art?link('https://www.banhalmi.art'+prefix+'/exhibitions/'+v.art+'.html',l.art)+(v.art==='ebredes'?' · '+link('https://www.banhalmi.art'+prefix+'/books/book-ebredes.html',l.book):''):'';
-   const media='<figure><img src="'+e(v.thumb.path)+'" width="'+v.thumb.width+'" height="'+v.thumb.height+'" alt="'+e(l.thumbnail+': '+v.title)+'" loading="lazy" decoding="async"><figcaption>'+link(v.thumb.source,l.thumbnail)+'</figcaption></figure>';
+   const media='<figure><img src="'+e(v.thumb.path)+'" width="'+v.thumb.width+'" height="'+v.thumb.height+'" alt="'+e(frameLabel(v.thumb,i,l.thumbnail)+': '+v.title)+'" loading="lazy" decoding="async"><figcaption>'+link(v.thumb.source,frameLabel(v.thumb,i,l.thumbnail))+'</figcaption></figure>';
    const meta='<p class="event-reference-meta">'+e(names[0][i])+(eventDate?' · '+eventDate:'')+(date&&!alternate?' · '+date:'')+'</p>'+
     (subordinate?'<p><strong>'+e(l.uploader)+':</strong> '+e(v.uploader)+'</p>':'')+
     (v.brands.length?'<p><strong>'+e(l.brand)+':</strong> '+e(brand)+'</p>':'');

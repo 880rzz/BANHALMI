@@ -55,12 +55,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/cCylPUNJbzU/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/cCylPUNJbzU/hq2.jpg",
       "alt": [
-        "Video thumbnail: Te is lehetsz… – fotókiállítás",
-        "Videotitelbild: Te is lehetsz… – fotókiállítás",
-        "A videó előképe: Te is lehetsz… – fotókiállítás"
-      ]
+        "Original frame from the referenced video: Te is lehetsz… – fotókiállítás",
+        "Originalbild aus dem angegebenen Video: Te is lehetsz… – fotókiállítás",
+        "Az eredeti hivatkozott film képkockája: Te is lehetsz… – fotókiállítás"
+      ],
+      "frameSourceSha256": "0505bb7408124be6fc4851305e79859f7805816bed68fb04be2d0188ef03af0c",
+      "frameSelection": "owner-channel-exact-frame"
     },
     "related": [
       "https://mfvsz.com/hu/tagsag/uj-tagok/825",
@@ -103,12 +105,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/AfK29ELPWBY/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/AfK29ELPWBY/hq2.jpg",
       "alt": [
-        "Video thumbnail: A Nő 50 árnyalata – fotókiállítás",
-        "Videotitelbild: A Nő 50 árnyalata – fotókiállítás",
-        "A videó előképe: A Nő 50 árnyalata – fotókiállítás"
-      ]
+        "Original frame from the referenced video: A Nő 50 árnyalata – fotókiállítás",
+        "Originalbild aus dem angegebenen Video: A Nő 50 árnyalata – fotókiállítás",
+        "Az eredeti hivatkozott film képkockája: A Nő 50 árnyalata – fotókiállítás"
+      ],
+      "frameSourceSha256": "ba53b1500158973d20382d46e13ef061909910ce28b2d5add58b0ecf66ec3e58",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -135,12 +139,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/dDfbT7JlDi4/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/dDfbT7JlDi4/hq1.jpg",
       "alt": [
-        "Video thumbnail: Én vagyok itt – Apa lettem fotókiállítás",
-        "Videotitelbild: Én vagyok itt – Apa lettem fotókiállítás",
-        "A videó előképe: Én vagyok itt – Apa lettem fotókiállítás"
-      ]
+        "Original frame from the referenced video: Én vagyok itt – Apa lettem fotókiállítás",
+        "Originalbild aus dem angegebenen Video: Én vagyok itt – Apa lettem fotókiállítás",
+        "Az eredeti hivatkozott film képkockája: Én vagyok itt – Apa lettem fotókiállítás"
+      ],
+      "frameSourceSha256": "7f5ed8b19972644cb014d98b4d4690e9ddbdf52c28c60c41ea0cd0d888e8af43",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -167,12 +173,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/nyKyRWrtn7Q/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/nyKyRWrtn7Q/hq2.jpg",
       "alt": [
-        "Video thumbnail: Retusált címlapfotók, nem létező ideálok",
-        "Videotitelbild: Retusált címlapfotók, nem létező ideálok",
-        "A videó előképe: Retusált címlapfotók, nem létező ideálok"
-      ]
+        "Original frame from the referenced video: Retusált címlapfotók, nem létező ideálok",
+        "Originalbild aus dem angegebenen Video: Retusált címlapfotók, nem létező ideálok",
+        "Az eredeti hivatkozott film képkockája: Retusált címlapfotók, nem létező ideálok"
+      ],
+      "frameSourceSha256": "dede452ba9dac3e6a84b8132e6a20baf28bbee1de0d0062053190b6d67dd6dbb",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -199,12 +207,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/ch66zZp4--w/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/ch66zZp4--w/hq1.jpg",
       "alt": [
-        "Video thumbnail: IV. Budapesti Fotósviadal – beszámoló",
-        "Videotitelbild: IV. Budapesti Fotósviadal – beszámoló",
-        "A videó előképe: IV. Budapesti Fotósviadal – beszámoló"
-      ]
+        "Original frame from the referenced video: IV. Budapesti Fotósviadal – beszámoló",
+        "Originalbild aus dem angegebenen Video: IV. Budapesti Fotósviadal – beszámoló",
+        "Az eredeti hivatkozott film képkockája: IV. Budapesti Fotósviadal – beszámoló"
+      ],
+      "frameSourceSha256": "4e08f4d95c27081c42fb04c609971d4c60a87ff55818047d9c3611edcd480ef3",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -263,12 +273,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/zCHkRlv-ZB0/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/zCHkRlv-ZB0/hq2.jpg",
       "alt": [
-        "Video thumbnail: A Hét Embere Schmuck Andorral",
-        "Videotitelbild: A Hét Embere Schmuck Andorral",
-        "A videó előképe: A Hét Embere Schmuck Andorral"
-      ]
+        "Original frame from the referenced video: A Hét Embere Schmuck Andorral",
+        "Originalbild aus dem angegebenen Video: A Hét Embere Schmuck Andorral",
+        "Az eredeti hivatkozott film képkockája: A Hét Embere Schmuck Andorral"
+      ],
+      "frameSourceSha256": "21ad604c5eaa61f94da116aad154000e65093adb62f9fc8b445da85508868b79",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -295,12 +307,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/Fv3J_l8Mp_I/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/Fv3J_l8Mp_I/hq2.jpg",
       "alt": [
-        "Video thumbnail: A portréfotózás és a mögötte rejlő pszichológia",
-        "Videotitelbild: A portréfotózás és a mögötte rejlő pszichológia",
-        "A videó előképe: A portréfotózás és a mögötte rejlő pszichológia"
-      ]
+        "Original frame from the referenced video: A portréfotózás és a mögötte rejlő pszichológia",
+        "Originalbild aus dem angegebenen Video: A portréfotózás és a mögötte rejlő pszichológia",
+        "Az eredeti hivatkozott film képkockája: A portréfotózás és a mögötte rejlő pszichológia"
+      ],
+      "frameSourceSha256": "06ad86cdda57f09cc1ba39edb7d580f65e431c75e03dcb4449c0e384579ce99b",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -327,12 +341,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/cuPzuMSXxMc/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/cuPzuMSXxMc/hq3.jpg",
       "alt": [
-        "Video thumbnail: A Nő világa – Petőfi TV-interjú",
-        "Videotitelbild: A Nő világa – Petőfi TV-interjú",
-        "A videó előképe: A Nő világa – Petőfi TV-interjú"
-      ]
+        "Original frame from the referenced video: A Nő világa – Petőfi TV-interjú",
+        "Originalbild aus dem angegebenen Video: A Nő világa – Petőfi TV-interjú",
+        "Az eredeti hivatkozott film képkockája: A Nő világa – Petőfi TV-interjú"
+      ],
+      "frameSourceSha256": "eab6cb92894e0875a6b803dca21badbeaac996ecb2096ec1fecd31c76034f573",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -359,12 +375,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/XI5WavAwFOY/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/XI5WavAwFOY/hq3.jpg",
       "alt": [
-        "Video thumbnail: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató",
-        "Videotitelbild: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató",
-        "A videó előképe: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató"
-      ]
+        "Original frame from the referenced video: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató",
+        "Originalbild aus dem angegebenen Video: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató",
+        "Az eredeti hivatkozott film képkockája: Ébredés – az Új kezdet! Fotókiállítás és könyvbemutató"
+      ],
+      "frameSourceSha256": "3443379815cfde83ab365e505b62666b4b6174b58126c110e39e967bdf932660",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -391,12 +409,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/rkSlrX6kEyg/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/rkSlrX6kEyg/hq2.jpg",
       "alt": [
-        "Video thumbnail: Ébredés – az Új kezdet! Interjú a fotókiállításról",
-        "Videotitelbild: Ébredés – az Új kezdet! Interjú a fotókiállításról",
-        "A videó előképe: Ébredés – az Új kezdet! Interjú a fotókiállításról"
-      ]
+        "Original frame from the referenced video: Ébredés – az Új kezdet! Interjú a fotókiállításról",
+        "Originalbild aus dem angegebenen Video: Ébredés – az Új kezdet! Interjú a fotókiállításról",
+        "Az eredeti hivatkozott film képkockája: Ébredés – az Új kezdet! Interjú a fotókiállításról"
+      ],
+      "frameSourceSha256": "a39ef54b778c1881591b287613f584b6dba4f1ec0480138b1a8bc4c92f105c72",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -507,12 +527,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/npJ6YeYxQ64/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/npJ6YeYxQ64/hq2.jpg",
       "alt": [
-        "Video thumbnail: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection",
-        "Videotitelbild: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection",
-        "A videó előképe: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection"
-      ]
+        "Original frame from the referenced video: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection",
+        "Originalbild aus dem angegebenen Video: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection",
+        "Az eredeti hivatkozott film képkockája: Fine Art Nude Photography | Awakening – A 20-Year Artistic Reflection"
+      ],
+      "frameSourceSha256": "6ac35c469f40d62755b494620295f3e4fa2933c030703d500980c0fbbf27e57f",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -571,12 +593,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/uVhiFaaxbZ8/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/uVhiFaaxbZ8/hq2.jpg",
       "alt": [
-        "Video thumbnail: Olympus / OM SYSTEM nagykövet",
-        "Videotitelbild: Olympus / OM SYSTEM nagykövet",
-        "A videó előképe: Olympus / OM SYSTEM nagykövet"
-      ]
+        "Original frame from the referenced video: Olympus / OM SYSTEM nagykövet",
+        "Originalbild aus dem angegebenen Video: Olympus / OM SYSTEM nagykövet",
+        "Az eredeti hivatkozott film képkockája: Olympus / OM SYSTEM nagykövet"
+      ],
+      "frameSourceSha256": "a30cc15a32f5cfcafda635323de01bc6010cef965e175815257ed0b04c9f73b1",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -603,12 +627,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/kbYyzX6gohE/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/kbYyzX6gohE/hq2.jpg",
       "alt": [
-        "Video thumbnail: The Balaton Digital Gallery Project",
-        "Videotitelbild: The Balaton Digital Gallery Project",
-        "A videó előképe: The Balaton Digital Gallery Project"
-      ]
+        "Original frame from the referenced video: The Balaton Digital Gallery Project",
+        "Originalbild aus dem angegebenen Video: The Balaton Digital Gallery Project",
+        "Az eredeti hivatkozott film képkockája: The Balaton Digital Gallery Project"
+      ],
+      "frameSourceSha256": "071219f8fcf348105cd985d02c5c4096a8d4c5f4f4ea7c8e4472d37a17e655c7",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -635,12 +661,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/js9Fb8FIVNg/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/js9Fb8FIVNg/hq1.jpg",
       "alt": [
-        "Video thumbnail: Modellfotózás és retusálás a színfalak mögött",
-        "Videotitelbild: Modellfotózás és retusálás a színfalak mögött",
-        "A videó előképe: Modellfotózás és retusálás a színfalak mögött"
-      ]
+        "Original frame from the referenced video: Modellfotózás és retusálás a színfalak mögött",
+        "Originalbild aus dem angegebenen Video: Modellfotózás és retusálás a színfalak mögött",
+        "Az eredeti hivatkozott film képkockája: Modellfotózás és retusálás a színfalak mögött"
+      ],
+      "frameSourceSha256": "2108ebeefe8aa4069ec385ed035a31a81e4fa9991e6f861068403756bc24035b",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -667,12 +695,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/sf-7EhSKizo/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/sf-7EhSKizo/hq2.jpg",
       "alt": [
-        "Video thumbnail: Betekintés a portfóliófotózás kulisszái mögé",
-        "Videotitelbild: Betekintés a portfóliófotózás kulisszái mögé",
-        "A videó előképe: Betekintés a portfóliófotózás kulisszái mögé"
-      ]
+        "Original frame from the referenced video: Betekintés a portfóliófotózás kulisszái mögé",
+        "Originalbild aus dem angegebenen Video: Betekintés a portfóliófotózás kulisszái mögé",
+        "Az eredeti hivatkozott film képkockája: Betekintés a portfóliófotózás kulisszái mögé"
+      ],
+      "frameSourceSha256": "daa5bdef0d3b671f18b38084b132b899ddd2355d5b22fc6ff0757510cd2f51d0",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -699,12 +729,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/5ylseh-rduo/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/5ylseh-rduo/hq3.jpg",
       "alt": [
-        "Video thumbnail: Interjú A Nő világa című könyv kapcsán",
-        "Videotitelbild: Interjú A Nő világa című könyv kapcsán",
-        "A videó előképe: Interjú A Nő világa című könyv kapcsán"
-      ]
+        "Original frame from the referenced video: Interjú A Nő világa című könyv kapcsán",
+        "Originalbild aus dem angegebenen Video: Interjú A Nő világa című könyv kapcsán",
+        "Az eredeti hivatkozott film képkockája: Interjú A Nő világa című könyv kapcsán"
+      ],
+      "frameSourceSha256": "e63843f4bd00699676d43668fecc00b33670e633548cd0c7d3c330c811daa4a7",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {
@@ -766,12 +798,14 @@
       "width": 480,
       "height": 360,
       "kind": "video-thumbnail",
-      "source": "https://i.ytimg.com/vi/beVLw0zzKNM/hqdefault.jpg",
+      "source": "https://i.ytimg.com/vi/beVLw0zzKNM/hq2.jpg",
       "alt": [
-        "Video thumbnail: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő",
-        "Videotitelbild: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő",
-        "A videó előképe: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő"
-      ]
+        "Original frame from the referenced video: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő",
+        "Originalbild aus dem angegebenen Video: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő",
+        "Az eredeti hivatkozott film képkockája: Ébredés: fotókiállítás és könyvbemutató – Noszvaj, Csendülő"
+      ],
+      "frameSourceSha256": "8ff53b1423bf787b066b54462725f909a780ef8d8cff5a7ae85b7a7c335a64b8",
+      "frameSelection": "owner-channel-exact-frame"
     }
   },
   {

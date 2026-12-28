@@ -20,9 +20,11 @@
         "production": "studio-record",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-oIPHuW3RRTk.webp",
-          "source": "https://i.ytimg.com/vi/oIPHuW3RRTk/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/oIPHuW3RRTk/hq1.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "fa2f966c7ca8f353529a3d84d4019180876cc63d246ad444b70b4f5af94a6d70",
+          "frameSelection": "owner-channel-exact-frame"
         },
         "scopeNote": [
           "The B-3 Racing photo work is contextualised by this archive trailer; the clip is not a video-production service claim.",
@@ -62,9 +64,11 @@
         "production": "studio-record",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-5dO3g7lculM.webp",
-          "source": "https://i.ytimg.com/vi/5dO3g7lculM/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/5dO3g7lculM/hq1.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "6a89ee892a62c9122e4cb1b3f92df1cdcddd156d6714158568bc8cf62b628784",
+          "frameSelection": "owner-channel-exact-frame"
         },
         "eventDate": "2011-11-22",
         "eventDateSource": "https://audi.hu/hirlevel-1112/",
@@ -142,9 +146,11 @@
         "production": "studio-record",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-RVE_xd3w85k.webp",
-          "source": "https://i.ytimg.com/vi/RVE_xd3w85k/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/RVE_xd3w85k/hq2.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "d6a571a374f335a99b73f1d6d3f7309ea3e2955149675f3bf250b0a0778c3294",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -160,9 +166,11 @@
         "production": "studio-record",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-JYCrX-lnQ0Y.webp",
-          "source": "https://i.ytimg.com/vi/JYCrX-lnQ0Y/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/JYCrX-lnQ0Y/hq3.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "57daed8877ababdaf10c97bc3768890917a85890c286946d2c22d83ff8781c54",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -178,9 +186,11 @@
         "production": "studio-record",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-KctuwhkvE38.webp",
-          "source": "https://i.ytimg.com/vi/KctuwhkvE38/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/KctuwhkvE38/hq1.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "eef9ffb95fabf83f64b65a4036f34295fb2a0f3cfb90bf4de0743b31014baf4a",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -196,9 +206,11 @@
         "production": "studio-record",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-oCM2EoJVa4E.webp",
-          "source": "https://i.ytimg.com/vi/oCM2EoJVa4E/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/oCM2EoJVa4E/hq3.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "d6ba7ac39e94fec5f8bc18697d4ca0565b100754ed01d5220eef60319209f42b",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -215,9 +227,11 @@
         "production": "studio-record",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-sy16XGwzMQM.webp",
-          "source": "https://i.ytimg.com/vi/sy16XGwzMQM/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/sy16XGwzMQM/hq2.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "76c53ee2ce70468bff44e0ce23b1d9669987fcc49539a6b6a786593c46696f4a",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -233,9 +247,11 @@
         "production": "studio-record",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-KeLVKz1jmgg.webp",
-          "source": "https://i.ytimg.com/vi/KeLVKz1jmgg/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/KeLVKz1jmgg/hq2.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "50fdf187c2f8596e35b31b39e0369e37f80df06be222fdd1a403e2262be21a94",
+          "frameSelection": "owner-channel-exact-frame"
         },
         "eventDate": "2019-08-22",
         "eventDateEnd": "2019-08-27",
@@ -273,9 +289,11 @@
         "production": "studio-record",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-tcbCjjPgV2E.webp",
-          "source": "https://i.ytimg.com/vi/tcbCjjPgV2E/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/tcbCjjPgV2E/hq3.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "58db6aa1633bc4c15e67b0b69672edc2321bccf977de252224fcea09c0d4f2c7",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -291,9 +309,11 @@
         "production": "studio-record",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-5aL6x-ghEpI.webp",
-          "source": "https://i.ytimg.com/vi/5aL6x-ghEpI/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/5aL6x-ghEpI/hq2.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "aeddae9fe9a942b1081514d103d90b29cfabe3c8e5e229a59764e87f057394b6",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -309,9 +329,11 @@
         "production": "studio-record",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-nuH93Lys9vo.webp",
-          "source": "https://i.ytimg.com/vi/nuH93Lys9vo/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/nuH93Lys9vo/hq1.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "c176928c1ca7928e1821ab79537bb9d85422e3b7f096781005ddaac66e7ba7ca",
+          "frameSelection": "owner-channel-exact-frame"
         },
         "eventDate": "2013-07-26",
         "eventDateSource": "https://www.webwire.com/ViewPressRel.asp?aId=175826",
@@ -356,9 +378,11 @@
         "production": "studio-record",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-39eDdbkde7c.webp",
-          "source": "https://i.ytimg.com/vi/39eDdbkde7c/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/39eDdbkde7c/hq2.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "2a319de7200654ea1905092a876f48558a3bf35fe0af08a7a32ce5bbe301d9e1",
+          "frameSelection": "owner-channel-exact-frame"
         }
       }
     ]
@@ -444,9 +468,11 @@
         "production": "current-archive",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-Jv9G9URQXlI.webp",
-          "source": "https://i.ytimg.com/vi/Jv9G9URQXlI/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/Jv9G9URQXlI/hq2.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "9ea41ab9f52f9d13ecd122dff1c8e5c2d87c2e9af620e197355f85e187cc5d41",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -462,9 +488,11 @@
         "production": "current-archive",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-KAhKsLnSO_c.webp",
-          "source": "https://i.ytimg.com/vi/KAhKsLnSO_c/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/KAhKsLnSO_c/hq3.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "b445d8b96fc527cbde5aa3c3927aa826d166b6b33bfacdb2bc068cd508c82c29",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -480,9 +508,11 @@
         "production": "current-archive",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-0-snau_-Rlo.webp",
-          "source": "https://i.ytimg.com/vi/0-snau_-Rlo/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/0-snau_-Rlo/hq2.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "ae42abd03f1890ebeab3952455ac40852b4ba22ace033209b6b1e46ac5d5879d",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -498,9 +528,11 @@
         "production": "current-archive",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-9SFMwYpgr8A.webp",
-          "source": "https://i.ytimg.com/vi/9SFMwYpgr8A/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/9SFMwYpgr8A/hq2.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "ab3dfecb42923b7b48d85f85b7290860f6db8b1daecb418a129518906828a6d3",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -516,9 +548,11 @@
         "production": "current-archive",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-3jmljUgMxSk.webp",
-          "source": "https://i.ytimg.com/vi/3jmljUgMxSk/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/3jmljUgMxSk/hq2.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "7ea39461b2093261427b49aa70667e1e13272b270347c9045a2e071fe32f4d69",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -534,9 +568,11 @@
         "production": "current-archive",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-emvkvn4kKr8.webp",
-          "source": "https://i.ytimg.com/vi/emvkvn4kKr8/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/emvkvn4kKr8/hq2.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "a8375ee98ab43eb07081ed2a7fb7487d8d1b46c5124a3c34bab23a7d266b44a5",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -550,9 +586,11 @@
         "production": "current-archive",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-YU2MrmE3jIg.webp",
-          "source": "https://i.ytimg.com/vi/YU2MrmE3jIg/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/YU2MrmE3jIg/hq1.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "01d98100aae9dcd863fa717a73f0d4898e751d774bf5dd04f675ce981b47d866",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -566,9 +604,11 @@
         "production": "current-archive",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-MgOnS3eE1w0.webp",
-          "source": "https://i.ytimg.com/vi/MgOnS3eE1w0/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/MgOnS3eE1w0/hq2.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "97e813d98262c12572dcac96d32b42cdf4e614b8e3af8251d3d0b8b536221561",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -602,9 +642,11 @@
         "production": "current-archive",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-i8v_7xEp_go.webp",
-          "source": "https://i.ytimg.com/vi/i8v_7xEp_go/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/i8v_7xEp_go/hq3.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "8ec1793de98d66a7caa31cc591e84395fbe671015bbdaeac259e5223d2a0605c",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -620,9 +662,11 @@
         "production": "current-archive",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-beVLw0zzKNM.webp",
-          "source": "https://i.ytimg.com/vi/beVLw0zzKNM/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/beVLw0zzKNM/hq2.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "8ff53b1423bf787b066b54462725f909a780ef8d8cff5a7ae85b7a7c335a64b8",
+          "frameSelection": "owner-channel-exact-frame"
         }
       }
     ]
@@ -2088,9 +2132,11 @@
         "production": "studio-upload",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-mXXGmjsnxsE.webp",
-          "source": "https://i.ytimg.com/vi/mXXGmjsnxsE/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/mXXGmjsnxsE/hq3.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "5f4d68d007a0183071add7843a507a129ec38362b5c091a9563fbcb26c6909e7",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -2248,9 +2294,11 @@
         "production": "studio-upload",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-xybbrNusPCI.webp",
-          "source": "https://i.ytimg.com/vi/xybbrNusPCI/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/xybbrNusPCI/hq3.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "037e31c03242bdba0b7e56402c7c06ab92b517ad20002f0e44f464a5c4d08e7b",
+          "frameSelection": "owner-channel-exact-frame"
         },
         "eventDate": "2010-08-20",
         "eventDateSource": "https://www.pulzar.hu/partyajanlok/2010/08/20/nite-rise-party",
@@ -2291,9 +2339,11 @@
         "production": "studio-upload",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-xqSY6wYrj9E.webp",
-          "source": "https://i.ytimg.com/vi/xqSY6wYrj9E/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/xqSY6wYrj9E/hq2.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "fcd0b2c904b5af6f7501d7d3e2c239a3fa7ea8721a1c872825fe5b85047b44c0",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {
@@ -2698,9 +2748,11 @@
         "production": "studio-upload",
         "thumb": {
           "path": "/assets/img/references/film-archive/yt-NQWSxEP6VNc.webp",
-          "source": "https://i.ytimg.com/vi/NQWSxEP6VNc/hqdefault.jpg",
+          "source": "https://i.ytimg.com/vi/NQWSxEP6VNc/hq2.jpg",
           "width": 480,
-          "height": 360
+          "height": 360,
+          "frameSourceSha256": "95081c44d9e71e248111807331d891b01990f3c5748e85a7c4c329730d266e16",
+          "frameSelection": "owner-channel-exact-frame"
         }
       },
       {

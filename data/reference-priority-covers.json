@@ -105,14 +105,24 @@
   },
   {
     "url": "https://rolunk.at/magazin/a-lehetetlen-csupan-egy-szo/",
-    "path": "/assets/img/events/reference-covers/rolunk-a-lehetetlen-interju-2025-source-excerpt.webp",
-    "width": 387,
-    "height": 48,
+    "path": "/assets/img/events/reference-covers/verified-photo-rolunk-ny.webp",
+    "width": 1024,
+    "height": 768,
     "alt": [
-      "Original headline of the Rólunk interview, ‘Impossible is just a word’",
-      "Originalüberschrift des Rólunk-Interviews „Unmöglich ist nur ein Wort“",
-      "A Rólunk „A lehetetlen csupán egy szó” című interjújának eredeti címe"
-    ]
+      "New York image reproduced by Rólunk with the BANHALMI credit",
+      "New-York-Bild aus Rólunk mit BANHALMI-Credit",
+      "A Rólunk interjúban közölt New York-i kép, BANHALMI kredittel"
+    ],
+    "photoSource": "https://rolunk.at/wp-content/uploads/2025/01/Facetune_30-12-2024-23-19-13-1024x768.jpg",
+    "credit": "BANHALMI",
+    "photoEvidence": {
+      "scope": "publication-photo",
+      "publication": "https://rolunk.at/magazin/a-lehetetlen-csupan-egy-szo/",
+      "sourceSha256": "00fb3e8878c1f755969dadbd89fee5dbe2469822f7c06e4d07d6509e4b77eb41",
+      "author": "",
+      "credit": "BANHALMI",
+      "description": "Original article caption specifically credits the image New Yorkban ©BANHALMI; no named individual photo author is stated."
+    }
   },
   {
     "url": "https://kreativ.hu/cikk/young-lions-speier-viktoria-czebe-adel",
@@ -149,27 +159,43 @@
   },
   {
     "url": "https://epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf",
-    "path": "/assets/img/events/reference-covers/verocei-tukor-legeny-eniko-2024-source-excerpt.webp",
-    "width": 711,
-    "height": 57,
+    "path": "/assets/img/events/reference-covers/verified-source-verocei-tukor-2024-page10.webp",
+    "width": 1191,
+    "height": 1684,
     "alt": [
-      "The printed Verőcei Tükör headline for the interview about Enikő Legény’s exhibition",
-      "Gedruckte Überschrift des Verőcei-Tükör-Interviews zur Ausstellung von Enikő Legény",
-      "A természetben vagyok otthon: a Verőcei Tükör Legény Enikő kiállításáról szóló interjújának nyomtatott címe"
+      "Verőcei Tükör, May 2024, complete printed page 10 with two published exhibition photographs",
+      "Verőcei Tükör, Mai 2024, vollständige Druckseite 10 mit zwei veröffentlichten Ausstellungsaufnahmen",
+      "Verőcei Tükör, 2024. május, teljes 10. nyomtatott oldal a kiállítás két közölt fényképével"
     ],
-    "sourcePage": "https://epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf#page=10"
+    "sourcePage": "https://epa.oszk.hu/05300/05335/00163/pdf/EPA05335_verocei_tukor_2024_05_majus.pdf#page=10",
+    "captureEvidence": {
+      "kind": "original-pdf-page",
+      "publisher": "Verőcei Tükör",
+      "page": 10,
+      "photoAuthor": "unverified",
+      "sourceSha256": "2f5b670ff2f7909d1d54d925a73fdbe8624ad05935cf8ed9e404ddf43df23425"
+    }
   },
   {
     "url": "https://likebalaton.hu/telepules/tihany/hireink/specialis-virtualis-kiallitas-lathato-tihanyban-interju-a-festonovel-228645/",
-    "path": "/assets/img/events/reference-covers/verocei-tukor-2022-september-headline.webp",
-    "width": 579,
-    "height": 58,
+    "path": "/assets/img/events/reference-covers/verified-photo-likebalaton.webp",
+    "width": 720,
+    "height": 1080,
     "alt": [
-      "Headline excerpt from Verőcei Tükör’s September 2022 interview, ‘A festés boldoggá tesz’.",
-      "Titelausschnitt aus dem Interview „A festés boldoggá tesz“ der September-Ausgabe 2022 von Verőcei Tükör.",
-      "A festés boldoggá tesz – a Verőcei Tükör 2022. szeptemberi interjújának címkivágása."
+      "Portrait of the painter Enikő Gecse-Legény published by LikeBalaton",
+      "Porträt der Malerin Enikő Gecse-Legény, veröffentlicht bei LikeBalaton",
+      "Gecse-Legény Enikő festőművész portréja a LikeBalaton cikkéből"
     ],
-    "sourcePage": "https://epa.oszk.hu/05300/05335/00143/pdf/EPA05335_verocei_tukor_2022_09_szeptember.pdf#page=10"
+    "photoSource": "https://likebalaton.hu/wp-content/uploads/2022/02/564208520220221215719.jpg",
+    "credit": "Bánhalmi Norbert",
+    "photoEvidence": {
+      "scope": "publication-photo",
+      "publication": "https://likebalaton.hu/telepules/tihany/hireink/specialis-virtualis-kiallitas-lathato-tihanyban-interju-a-festonovel-228645/",
+      "sourceSha256": "7e42223dcdd464a9c2669bfc6ecc77ff90ff00a941793ef19ae4ec30c29f86bd",
+      "author": "Bánhalmi Norbert",
+      "credit": "Bánhalmi Norbert",
+      "description": "Original LikeBalaton article explicitly captions the painter portrait: Gecse-Legény Enikő festőnő Fotó: Bánhalmi Norbert."
+    }
   },
   {
     "url": "https://mokapodcast.libsyn.com/website/115-speier-vik",
@@ -241,14 +267,24 @@
   },
   {
     "url": "https://kultura.hu/percenkent-valtozo-kiallitas-nyilik-a-balatonnal/",
-    "path": "/assets/img/events/reference-covers/kultura-2021-the-frame-headline.webp",
-    "width": 630,
-    "height": 36,
+    "path": "/assets/img/events/reference-covers/verified-photo-theframe.webp",
+    "width": 1280,
+    "height": 854,
     "alt": [
-      "Headline excerpt from Kultúra.hu’s 30 July 2021 preview of The Frame photography exhibition in Tihany.",
-      "Titelausschnitt des Kultúra.hu-Artikels vom 30. Juli 2021 zur Fotoausstellung The Frame in Tihany.",
-      "A Kultúra.hu 2021. július 30-i cikkének címkivágása a tihanyi The Frame fotókiállításról."
-    ]
+      "The Frame exhibition – original black-and-white street photograph from the project archive",
+      "The Frame – Schwarzweiß-Straßenfotografie aus dem Projektarchiv",
+      "The Frame kiállítás – eredeti fekete-fehér utcai fotó a projekt archívumából"
+    ],
+    "photoSource": "https://www.banhalmi.art/assets/img/exhibitions/theframe/theframe-13.webp",
+    "credit": "Norbert Bánhalmi",
+    "photoEvidence": {
+      "scope": "owned-project",
+      "publication": "https://www.banhalmi.art/exhibitions/theframe.html",
+      "sourceSha256": "88407cef71570d57e141bc65eed8278020818ee31c3ad48ea13b730c868de982",
+      "author": "Bánhalmi Norbert",
+      "credit": "Norbert Bánhalmi",
+      "description": "Original BANHALMI ART photograph exhibited in The Frame project; this is not represented as the publisher’s article photograph."
+    }
   },
   {
     "url": "https://www.veol.hu/helyi-kultura/2020/10/eletre-keltette-az-orvosno-a-termeszet-szepsegeit-a-tihanyi-galeriaban",
@@ -285,14 +321,24 @@
   },
   {
     "url": "https://tamron.hu/hirek/new-york-i-lanyok-es-sok-homok-tamron-24-70-mm-g2-teszt-elesben",
-    "path": "/assets/img/events/reference-covers/tamron-2018-new-york-lens-test-headline.webp",
-    "width": 610,
-    "height": 101,
+    "path": "/assets/img/events/reference-covers/verified-photo-tamron.webp",
+    "width": 1280,
+    "height": 855,
     "alt": [
-      "Headline excerpt from Norbert Bánhalmi’s 2018 New York Tamron lens field test.",
-      "Titelausschnitt aus Norbert Bánhalmis New Yorker Tamron-Objektivtest aus dem Jahr 2018.",
-      "Bánhalmi Norbert 2018-as New York-i Tamron-objektívtesztjének címkivágása."
-    ]
+      "Sample photograph from Norbert Bánhalmi’s Tamron 24–70 mm lens test",
+      "Beispielfoto aus Norbert Bánhalmis Tamron-24–70-mm-Objektivtest",
+      "Bánhalmi Norbert Tamron 24–70 mm objektívtesztjéből származó bemutatókép"
+    ],
+    "photoSource": "https://tamron.hu/api/media/file/a032_sampleimage8.jpg",
+    "credit": "Bánhalmi Norbert",
+    "photoEvidence": {
+      "scope": "publication-photo",
+      "publication": "https://tamron.hu/hirek/new-york-i-lanyok-es-sok-homok-tamron-24-70-mm-g2-teszt-elesben",
+      "sourceSha256": "20f2c329418058d8b8b0df1e339b85f6d395457e7dd1bebe5baff285bc5163a5",
+      "author": "Bánhalmi Norbert",
+      "credit": "Bánhalmi Norbert",
+      "description": "Tamron identifies Norbert as the photographer and presents the exact sample in his U.S. lens test report."
+    }
   },
   {
     "url": "https://www.szamalk-szalezi.hu/hogyan-leszek-fotos/",
@@ -342,14 +388,24 @@
   },
   {
     "url": "https://tinkmara.com/2014/12/14/magyar-nok-new-yorkban/",
-    "path": "/assets/img/events/reference-covers/tinkmara-2014-magyar-nok-new-yorkban-interview-title.webp",
-    "width": 560,
-    "height": 60,
+    "path": "/assets/img/events/reference-covers/verified-photo-tinkmara.webp",
+    "width": 1280,
+    "height": 914,
     "alt": [
-      "Headline excerpt from the original interview about the Hungarian Women in New York exhibition.",
-      "Titelausschnitt des Originalinterviews zur Ausstellung „Ungarische Frauen in New York“.",
-      "A Magyar nők New Yorkban című kiállításinterjú eredeti cikkcíme."
-    ]
+      "Hungarian Women in New York – original photograph from the project archive, not the interview photo",
+      "Ungarische Frauen in New York – Originalfoto aus dem Projektarchiv, nicht das Interviewfoto",
+      "Magyar nők New Yorkban – eredeti fotó a projekt archívumából, nem az interjú fényképe"
+    ],
+    "photoSource": "https://www.banhalmi.art/assets/img/exhibitions/fotokiallitas3/fotokiallitas3-01.webp",
+    "credit": "Norbert Bánhalmi",
+    "photoEvidence": {
+      "scope": "owned-project",
+      "publication": "https://www.banhalmi.art/exhibitions/fotokiallitas3.html",
+      "sourceSha256": "adc1f8b291d0ab0911596b120c8be0f7a93d4b96ce95f7173768d0e69025f093",
+      "author": "Bánhalmi Norbert",
+      "credit": "Norbert Bánhalmi",
+      "description": "Original BANHALMI ART work from the same Hungarian Women in New York project; this is not represented as the interview photograph."
+    }
   },
   {
     "url": "https://n4b.hu/kozlemenyek/press_release.php?id=8653&lstresults=22&no_results_total=852",
@@ -397,14 +453,24 @@
   },
   {
     "url": "https://volksgruppen.orf.at/magyarok/stories/3269827/",
-    "path": "/assets/img/events/reference-covers/orf-2024-napraforgok-digitalisation-headline.webp",
-    "width": 560,
-    "height": 51,
+    "path": "/assets/img/events/reference-covers/verified-photo-napraforgok.webp",
+    "width": 1280,
+    "height": 960,
     "alt": [
-      "Headline excerpt from ORF’s Hungarian-language article on documenting the Napraforgók folk-dance group’s heritage.",
-      "Titelausschnitt des ungarischsprachigen ORF-Beitrags zur Digitalisierung des Kulturerbes der Volkstanzgruppe Napraforgók.",
-      "Az ORF magyar szerkesztőségének a Napraforgók hagyományőrző digitalizációjáról szóló cikkcíme."
-    ]
+      "Napraforgók ensemble in traditional costumes for the digitisation project",
+      "Napraforgók-Ensemble in Trachten für das Digitalisierungsprojekt",
+      "A Napraforgók hagyományőrző digitalizációs projektjének csoportképe"
+    ],
+    "photoSource": "https://oekastatic.orf.at/mims/2024/34/55/crops/w=1280,q=90/2324621_bigpicture_885355_12_csoportkp_napraforgk_koezoett_kuekuelloementi_szkelyfoeldi_gyergyi_viseletekben.jpg?s=75ade997df90b68e13c615abbfee122830302d05",
+    "credit": "Napraforgók Néptáncegyüttes/Bánhalmi Norbert",
+    "photoEvidence": {
+      "scope": "publication-photo",
+      "publication": "https://volksgruppen.orf.at/magyarok/stories/3269827/",
+      "sourceSha256": "a619996c5182cd18bede8589861b03b7c89e03f8d95cecc0d54ed7d2543b7623",
+      "author": "Bánhalmi Norbert",
+      "credit": "Napraforgók Néptáncegyüttes/Bánhalmi Norbert",
+      "description": "ORF caption credits the exact group portrait of the digitisation project to the ensemble and Norbert."
+    }
   },
   {
     "url": "https://www.bitcoinbazis.hu/a-magyar-fotomuvesz-aki-az-aktfotokat-az-nft-k-vilagaba-invitalta/",
@@ -499,14 +565,24 @@
   },
   {
     "url": "https://volksgruppen.orf.at/magyarok/stories/3295966/",
-    "path": "/assets/img/events/reference-covers/orf-2025-bmi-charity-portraits-headline.webp",
-    "width": 560,
-    "height": 48,
+    "path": "/assets/img/events/reference-covers/verified-photo-bmi.webp",
+    "width": 1280,
+    "height": 1019,
     "alt": [
-      "ORF headline excerpt on the portrait fundraiser for cooling equipment at the Vienna Hungarian School.",
-      "ORF-Titelausschnitt zur Porträt-Spendenaktion für eine Klimaanlage für die Ungarische Schule in Wien.",
-      "Az ORF cikkcíme a Bécsi Magyar Iskola klímaberendezését támogató portrégyűjtésről."
-    ]
+      "Original air-conditioning fundraiser campaign image published by Rólunk, not the ORF article photograph",
+      "Originales Kampagnenbild der Klimaanlagen-Spendenaktion bei Rólunk, nicht das ORF-Artikelfoto",
+      "A légkondicionáló-adománygyűjtés eredeti kampányképe a Rólunk cikkéből, nem az ORF-cikk fotója"
+    ],
+    "photoSource": "https://rolunk.at/wp-content/uploads/2025/10/klimaBMi.jpg",
+    "credit": "Bánhalmi Norbert",
+    "photoEvidence": {
+      "scope": "related-project-photo",
+      "publication": "https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/",
+      "sourceSha256": "cc8df9b5941e9128132c32dd2ff3824e27b26cecd0a5ba2b1c07dfe6c1975a5f",
+      "author": "Bánhalmi Norbert",
+      "credit": "Bánhalmi Norbert",
+      "description": "Rólunk explicitly captions the exact BMI climate fundraiser campaign image Bánhalmi Norbert fotója a BMI médiasorozatából; the article documents both fundraising campaigns. This is the air-conditioning fundraiser image, not the piano fundraiser or an ORF article photograph."
+    }
   },
   {
     "url": "https://viennafamilynetwork.com/5-minutes-with-katy-atzberger-member-business-coordinator/",
@@ -521,26 +597,45 @@
   },
   {
     "url": "https://rolunk.at/nepcsoportunk/talalunk-kozos-nevezot/",
-    "path": "/assets/img/events/reference-covers/becsinaplo-2025-kufstein-magyarok-ausztriaban-headline.webp",
-    "width": 443,
-    "height": 44,
+    "path": "/assets/img/events/reference-covers/verified-photo-kufstein.webp",
+    "width": 1024,
+    "height": 683,
     "alt": [
-      "Printed headline from Bécsi Napló’s report on the 2025 Kufstein conference, ‘Magyarok Ausztriában’.",
-      "Gedruckter Titel „Magyarok Ausztriában“ aus dem Bericht der Bécsi Napló zur Kufstein-Tagung 2025.",
-      "A Bécsi Napló Magyarok Ausztriában című, 2025-ös Kufstein-beszámolójának nyomtatott címe."
+      "Dr. Ernő Deák at the Vienna Kufstein Conference",
+      "Dr. Ernő Deák bei der Wiener Kufstein-Konferenz",
+      "Dr. Deák Ernő a bécsi Kufstein-konferencián"
     ],
-    "sourcePage": "https://www.becsinaplo.eu/newspaper_archive/bn2025-6.pdf#page=8"
+    "photoSource": "https://rolunk.at/wp-content/uploads/2025/11/588488255_860644259827484_606387147784439506_n-1024x683.jpg",
+    "credit": "Központi Szövetség/Bánhalmi Norbert",
+    "photoEvidence": {
+      "scope": "publication-photo",
+      "publication": "https://rolunk.at/nepcsoportunk/talalunk-kozos-nevezot/",
+      "sourceSha256": "17616ddd34087e57aae15627702c31cdedd64d5f9f672afd961efc4bd0ced8cd",
+      "author": "Bánhalmi Norbert",
+      "credit": "Központi Szövetség/Bánhalmi Norbert",
+      "description": "The publisher captions Dr. Ernő Deák at the conference with the exact source credit."
+    }
   },
   {
     "url": "https://volksgruppen.orf.at/magyarok/stories/3327245/",
-    "path": "/assets/img/events/reference-covers/orf-2025-collegium-hungaricum-commemoration-headline.webp",
-    "width": 492,
-    "height": 54,
+    "path": "/assets/img/events/reference-covers/verified-photo-collegium.webp",
+    "width": 1280,
+    "height": 960,
     "alt": [
-      "ORF headline excerpt on the 23 October 2025 commemoration at Collegium Hungaricum Vienna.",
-      "ORF-Titelausschnitt zur Gedenkfeier im Collegium Hungaricum Wien am 23. Oktober 2025.",
-      "Az ORF cikkcíme a Collegium Hungaricum 2025. október 23-i bécsi megemlékezéséről."
-    ]
+      "1956 commemoration at Collegium Hungaricum, Vienna",
+      "Gedenken an 1956 im Collegium Hungaricum in Wien",
+      "1956-os megemlékezés a bécsi Collegium Hungaricumban"
+    ],
+    "photoSource": "https://oekastatic.orf.at/mims/2025/43/43/crops/w=1280,q=90/2812124_bigpicture_1085243_facetune_23-10-2025-22-52-04.jpg?s=37bfda6ed1ff5d4be7b3d79486ba7805af721116",
+    "credit": "Központi Szövetség/Bánhalmi Norbert",
+    "photoEvidence": {
+      "scope": "publication-photo",
+      "publication": "https://volksgruppen.orf.at/magyarok/stories/3327245/",
+      "sourceSha256": "2dde75d3fa2bf56467e309e875efbac55930e0741bf369dd95b1bd1b8f1cb1e3",
+      "author": "Bánhalmi Norbert",
+      "credit": "Központi Szövetség/Bánhalmi Norbert",
+      "description": "ORF caption for the exact published image identifies the 23 October commemoration and the named photographer."
+    }
   },
   {
     "url": "https://www.banhalmi.art/hu/exhibitions/mas-kepp-mas.html",

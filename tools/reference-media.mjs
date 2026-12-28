@@ -33,6 +33,9 @@ export const visualLabels={
  'public-screenshot':['Screenshot of the public publication','Screenshot der öffentlichen Veröffentlichung','Képernyőkép a nyilvános megjelenésről']
 };
 export const mediaRows=read('data/reference-media.json');
+const exactVideoImage=(m,id)=>m.source==='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'||
+ m.frameSelection==='owner-channel-exact-frame'&&/^[a-f0-9]{64}$/.test(m.frameSourceSha256)&&
+ ['hq1.jpg','hq2.jpg','hq3.jpg'].some(n=>m.source==='https://i.ytimg.com/vi/'+id+'/'+n);
 const seen=new Set(), playlistIds=new Set();
 for(const e of mediaRows){
  const m=e.image;
@@ -47,7 +50,7 @@ for(const e of mediaRows){
     !fs.existsSync(m.path.slice(1))||!Number.isInteger(m.width)||m.width<250||!Number.isInteger(m.height)||m.height<(m.kind==='public-screenshot'?70:170))
   throw Error('A public media entry is missing its source, project, date or visual provenance: '+e.url);
  if(e.videoId&&(!/^[0-9A-Za-z_-]{11}$/.test(e.videoId)||e.url!==('https://www.youtube.com/watch?v='+e.videoId)||
-     m.source!==('https://i.ytimg.com/vi/'+e.videoId+'/hqdefault.jpg')||m.kind!=='video-thumbnail'))
+     !exactVideoImage(m,e.videoId)||m.kind!=='video-thumbnail'))
   throw Error('Thumbnail is not from the exact published video: '+e.url);
  if(e.playlist){if(!e.videoId||playlistIds.has(e.videoId))throw Error('Missing/duplicate playlist video: '+e.url);playlistIds.add(e.videoId);}
  seen.add(key);

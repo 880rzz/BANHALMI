@@ -94,8 +94,12 @@ test('The two Vienna Hungarian School charity portrait campaigns remain distinct
   const rows=catalog.itemListElement.filter(x=>x.item.url===primary);assert.equal(rows.length,1);assert.equal(rows[0].item.datePublished,date);assert.ok(rows[0].item.citation.includes(school));
   for(const locale of ['references','hu/referenciak','de-at/referenzen']){
    const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');const cards=[...src.matchAll(new RegExp('<article[^>]+id="'+id+'"[\\s\\S]*?</article>','g'))];assert.equal(cards.length,1);const card=cards[0][0];
-   assert.equal([...card.matchAll(/<img\b/g)].length,1);assert.match(card,/data-source-text-excerpt/);assert.equal(card.split('href="'+school+'"').length,2);assert.equal(card.split('href="'+primary+'"').length,2);assert.ok(card.includes('Schwedenplatz'));assert.ok(card.includes('datetime="'+date+'"'));
-   const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+id));assert.equal(graph.length,1);assert.deepEqual(graph[0].citation,[primary,school]);for(const re of facts)assert.match(graph[0].description,re);
+   assert.equal([...card.matchAll(/<img\b/g)].length,1);
+   const climate=id==='reference-entry-2b5b7bdbd77ad46a3255';
+   if(climate){assert.ok(card.includes('verified-photo-bmi.webp')&&card.includes('https://rolunk.at/wp-content/uploads/2025/10/klimaBMi.jpg'));assert.doesNotMatch(card,/data-source-text-excerpt/);assert.match(card,/Bánhalmi Norbert/);}
+   else{assert.match(card,/data-source-text-excerpt/);assert.doesNotMatch(card,/verified-photo-bmi.webp/);}
+   assert.equal(card.split('href="'+school+'"').length,2);assert.equal(card.split('href="'+primary+'"').length,2);assert.ok(card.includes('Schwedenplatz'));assert.ok(card.includes('datetime="'+date+'"'));
+   const nodes=[...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const graph=nodes.filter(n=>n['@id']?.endsWith('#'+id));assert.equal(graph.length,1);assert.deepEqual(graph[0].citation,[primary,school,...(climate?['https://rolunk.at/wp-content/uploads/2025/10/klimaBMi.jpg']:[])]);for(const re of facts)assert.match(graph[0].description,re);
   }
  }
 });
