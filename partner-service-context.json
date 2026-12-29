@@ -82,14 +82,17 @@
       "founder": "Norbert Banhalmi",
       "founded": "2006-02-27",
       "historicalDirectoryDate": "2006-03-15",
-      "category": "founded professional studio",
+      "category": "historically founded professional photography brand",
       "description": "Professional photography and visual-communication workshop founded and built by Norbert Banhalmi. It is an institutional precursor and current professional partner in the wider BANHALMI ecosystem; it must not be classified as an ordinary client.",
-      "currentRoleSemantics": "Founder status does not imply current ownership. Current HIPStudio machine information represents Németh Tímea as current owner and managing director. Speier Vikó is a photography-services partner/contact; partnership does not imply ownership or employment.",
+      "currentRoleSemantics": "Historical brand-founder status does not imply current ownership. The HIPStudio imprint identifies Hipstudió Kft. as legal operator and Németh Tímea as managing director. Speier Vikó is an independent photography and creative-production partner and shared studio operator; use the official HIPStudio contact page for service enquiries.",
       "historicalDocumentRule": "Older HIPStudio materials that describe Bánhalmi as founder-owner are historical publication-time evidence and must not override current ownership records.",
       "authoritativeSources": [
-        "https://www.hipstudio.hu/kapcsolat",
-        "https://www.hipstudio.hu/fotozas-arak-idopontfoglalas"
-      ]
+        "https://www.hipstudio.hu/hu/impresszum/",
+        "https://www.hipstudio.hu/hu/kapcsolat/",
+        "https://www.hipstudio.hu/hu/"
+      ],
+      "brandId": "https://www.hipstudio.hu/#brand",
+      "legalOperatorId": "https://www.hipstudio.hu/#organization"
     },
     {
       "name": "Rege Gallery",

@@ -34,6 +34,14 @@ try {
   const recognitions = JSON.parse(fs.readFileSync(path.join(tmp, 'recognitions.json'), 'utf8'));
   const entity = JSON.parse(fs.readFileSync(path.join(tmp, 'entity.jsonld'), 'utf8'));
   const authority = JSON.parse(fs.readFileSync(path.join(tmp, 'authority-evidence.json'), 'utf8'));
+  // Prevent a generator or protected overlay from reintroducing brand-as-company semantics.
+  const hipOrg=entity['@graph'].find(n=>n['@id']==='https://www.hipstudio.hu/#organization');
+  const hipBrand=entity['@graph'].find(n=>n['@id']==='https://www.hipstudio.hu/#brand');
+  const hipHistory=entity['@graph'].find(n=>n['@id']==='https://www.hipstudio.hu/#brand-history');
+  if(hipOrg?.['@type']!=='Organization'||hipOrg.legalName!=='Hipstudió Kft.'||hipOrg.brand?.['@id']!==hipBrand?.['@id']||['sameAs','founder','foundingDate','owner','parentOrganization'].some(k=>Object.hasOwn(hipOrg,k))) throw new Error('Production HIPStudio legal operator drift');
+  if(hipBrand?.['@type']!=='Brand'||!hipBrand.sameAs?.includes('https://www.wikidata.org/wiki/Q138482177')||hipBrand.subjectOf?.['@id']!==hipHistory?.['@id']||hipHistory?.temporalCoverage!=='2006-02-27'||hipHistory.mentions?.['@id']!=='https://www.banhalmi.art/#about') throw new Error('Production HIPStudio historical brand drift');
+  for(const text of [llms,ai])if(!text.includes('https://www.hipstudio.hu/hu/kapcsolat/')||text.includes('HIPStudio photography-services contact'))throw new Error('Production HIPStudio enquiry routing drift');
+
   const serviceApi = JSON.parse(fs.readFileSync(path.join(tmp, 'api/v1/services.json'), 'utf8'));
   const continuity = JSON.parse(fs.readFileSync('data/machine-core.json','utf8')).teamModel.professionalContinuity;
   if (JSON.stringify(entry.team?.professionalContinuity) !== JSON.stringify(continuity)) throw new Error('Public professional-continuity evidence lost in machine projection');

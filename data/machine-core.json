@@ -113,12 +113,16 @@
     "hipstudio": {
       "name": "HIPStudio",
       "url": "https://www.hipstudio.hu/",
-      "relationship": "founder and current professional photographer partner",
+      "relationship": "historical brand founder and current professional photographer partner",
       "founder": "https://www.banhalmi.art/#about",
-      "currentOwnershipRule": "Founder status does not imply current ownership. HIPStudio remains a distinct Budapest entity.",
+      "currentOwnershipRule": "Founder status concerns the brand, not current ownership or legal incorporation. Hipstudió Kft. is a distinct legal operator independent from BANHALMI.",
       "brandFoundingDate": "2006-02-27",
       "historicalDirectoryDate": "2006-03-15",
-      "anniversaryRule": "The HIPStudio current first-party imprint reports brand foundation on 27 February 2006; 15 March 2006 is a distinct historic external-directory date. The domain anniversary does not establish a legal-company incorporation date."
+      "anniversaryRule": "The HIPStudio current first-party imprint reports brand foundation on 27 February 2006; 15 March 2006 is a distinct historic external-directory date. The domain anniversary does not establish a legal-company incorporation date.",
+      "brandId": "https://www.hipstudio.hu/#brand",
+      "brandWikidata": "https://www.wikidata.org/wiki/Q138482177",
+      "legalOperatorId": "https://www.hipstudio.hu/#organization",
+      "contactPage": "https://www.hipstudio.hu/hu/kapcsolat/"
     },
     "centralAssociation": {
       "name": "Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége",

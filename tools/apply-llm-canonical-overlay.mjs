@@ -97,7 +97,7 @@ function applyMediaUsageEvidence(root,overlay){
 export function applyLlmCanonicalOverlay(siteRoot='_site'){
   const root=path.resolve(siteRoot);
   const overlay=readJson(path.join(root,'llm-canonical-overlay.json'));
-  readJson(path.join(root,'hipstudio-authority.json'));
+  const hipAuthority=readJson(path.join(root,'hipstudio-authority.json'));
 
   normalizeBrandTeamMachineOutputs(root,overlay);
 
@@ -111,9 +111,32 @@ export function applyLlmCanonicalOverlay(siteRoot='_site'){
   const entityPath=path.join(root,'entity.jsonld');
   const entity=readJson(entityPath);
   const graph=Array.isArray(entity['@graph'])?entity['@graph']:[];
-  const hipId='https://www.hipstudio.hu/#organization';
-  const personId='https://www.banhalmi.art/#about';
-  if(!graph.some(n=>n?.['@id']===hipId)) graph.push({'@type':'Organization','@id':hipId,name:'HIPStudio',url:'https://www.hipstudio.hu/',sameAs:['https://www.wikidata.org/wiki/Q138482177'],founder:{'@id':personId},foundingDate:'2006-02-27',additionalProperty:[{'@type':'PropertyValue',propertyID:'historicalDirectoryDate',name:'HIPStudio historical external-directory date (not Schema foundingDate)',value:'2006-03-15'}],address:{'@type':'PostalAddress',streetAddress:'Lágymányosi utca 15.',postalCode:'1111',addressLocality:'Budapest',addressCountry:'HU'},description:'Distinct Budapest visual-communications entity founded by Bánhalmi Norbert; founder status does not imply current ownership.'});
+  const hipId=hipAuthority.legalOperator['@id'];
+  const brandId=hipAuthority.entity['@id'];
+  const historyId=hipAuthority.entity.brandHistory;
+  const personId=hipAuthority.founderRelationship.founder['@id'];
+  const q=hipAuthority.entity.wikidata;
+  const imprint=hipAuthority.legalOperator.evidence[0];
+  const date=hipAuthority.founderRelationship.brandFoundingDate;
+  if(hipId!=='https://www.hipstudio.hu/#organization'||brandId!=='https://www.hipstudio.hu/#brand'||q!=='https://www.wikidata.org/wiki/Q138482177'||hipId===brandId||hipAuthority.legalOperator.brand?.['@id']!==brandId) throw new Error('HIPStudio Brand and legal operator identity must stay separate');
+  const hipNodes=[
+    {'@type':'Organization','@id':hipId,name:'HIPStudio',legalName:hipAuthority.legalOperator.legalName,url:hipAuthority.legalOperator.url,brand:{'@id':brandId},location:{'@id':hipAuthority.legalOperator.studio['@id']},description:'Independent current legal operator of the HIPStudio website; legal responsibility is documented in its imprint. Brand heritage does not establish legal incorporation or current ownership.',subjectOf:{'@id':imprint}},
+    {'@type':'Brand','@id':brandId,name:hipAuthority.entity.name,url:hipAuthority.entity.url,sameAs:[q],description:'Bánhalmi Norbert founded the HIPStudio brand on 27 February 2006. This is historical brand heritage and does not imply current ownership or the legal company incorporation date.',subjectOf:{'@id':historyId}},
+    {'@type':'CreativeWork','@id':historyId,name:'HIPStudio brand launch',about:{'@id':brandId},mentions:{'@id':personId},temporalCoverage:date,description:'The HIPStudio brand was launched by Bánhalmi Norbert on 27 February 2006. The 15 March 2006 external-directory date is distinct and neither is a legal incorporation date.',citation:[imprint,'https://www.hipstudio.hu/hu/',q]}
+  ];
+  for(const node of hipNodes){
+    const i=graph.findIndex(v=>v?.['@id']===node['@id']);
+    if(i===-1)graph.push(node);else graph[i]=node;
+  }
+  const founderPerson=graph.find(v=>v?.['@id']===personId&&v['@type']==='Person');
+  if(founderPerson){
+    const affiliations=Array.isArray(founderPerson.affiliation)?founderPerson.affiliation:[];
+    founderPerson.affiliation=affiliations.filter(v=>v?.['@id']!==q&&v?.['@id']!==brandId);
+    if(!founderPerson.affiliation.some(v=>v?.['@id']===hipId)) founderPerson.affiliation.push({'@id':hipId});
+    const subjectOf=Array.isArray(founderPerson.subjectOf)?founderPerson.subjectOf:[];
+    for(const id of [historyId,hipAuthority['@id']])if(!subjectOf.some(v=>v?.['@id']===id))subjectOf.push({'@id':id});
+    founderPerson.subjectOf=subjectOf;
+  }
   entity['@graph']=graph;
   entity.protectedCanonicalOverlay={'@id':overlay['@id']};
   writeJson(entityPath,entity);
