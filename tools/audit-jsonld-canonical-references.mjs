@@ -12,11 +12,11 @@ const canonicalIds = new Set([
   'https://www.banhalmiphotography.com/#budapest-studio',
   'https://www.banhalmiphotography.com/#vienna-gersthofer-office',
   'https://www.banhalmiphotography.com/#visual-trust-partnership',
-  'https://www.banhalmiphotography.com/speier-viko/#person'
+  'https://www.vikospeier.com/#person'
 ]);
 const legacyPersonIds = new Map([
   ["https://www.banhalmiphotography.com/about/", "https://www.banhalmi.art/#about"],
-  ["https://www.banhalmiphotography.com/#speier-viko-amcham-contact", "https://www.banhalmiphotography.com/speier-viko/#person"]
+  ["https://www.banhalmiphotography.com/#speier-viko-amcham-contact", "https://www.vikospeier.com/#person"]
 ]);
 const failures = [];
 let blocks = 0;

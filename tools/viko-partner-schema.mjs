@@ -1,5 +1,5 @@
 /** Canonical, role-safe Vikó person relation. The three businesses remain distinct. */
-export const VIKO_PERSON='https://www.banhalmiphotography.com/speier-viko/#person';
+export const VIKO_PERSON='https://www.vikospeier.com/#person';
 export const BANHALMI_ORG='https://www.banhalmiphotography.com/#organization';
 export const VIKO_BUSINESS='https://www.vikospeier.com/#business';
 export const HIPSTUDIO_ORG='https://www.hipstudio.hu/#organization';
@@ -32,7 +32,7 @@ export function applyVikoPersonRole(node,locale='en'){
  copy.affiliation=[ref(VIKO_BUSINESS),ref(BANHALMI_ORG),ref(HIPSTUDIO_ORG),{'@type':'Organization',name:'OM SYSTEM',url:'https://explore.omsystem.com/'},...unrelated];
  copy.workLocation=ref(VIKO_PLACE);
  copy.description=typeof copy.description==='string' && copy.description ? (copy.description.includes(vikoRelationshipByLanguage[locale])?copy.description:copy.description+' '+vikoRelationshipByLanguage[locale]) : vikoRelationshipByLanguage[locale];
- copy.sameAs=[...new Set([...list(copy.sameAs),'https://www.vikospeier.com/#person'])];
+ copy.sameAs=[...new Set([...list(copy.sameAs).filter(id=>id!==VIKO_PERSON),'https://www.banhalmiphotography.com/speier-viko/#person'])];
  copy.subjectOf=[...list(copy.subjectOf).filter(x=>![PEOPLE_ROLES,STUDIO_RELATION].includes(idOf(x))),ref(PEOPLE_ROLES),ref(STUDIO_RELATION)];
  if(copy.contactPoint) copy.contactPoint=list(copy.contactPoint).map(p=>({...p,contactType:p.contactType==='Vienna project contact'?viennaLabel[locale]:p.contactType==='Budapest studio and AmCham Austria liaison'?budapestLabel[locale]:p.contactType}));
  return copy;

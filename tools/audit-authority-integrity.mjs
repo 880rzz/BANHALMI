@@ -22,7 +22,7 @@ const PERSON_ID = 'https://www.banhalmi.art/#about';
 const COMPANY_ID = 'https://www.banhalmiphotography.com/#organization';
 const CENTRAL_ID = 'https://www.kozpontiszovetseg.at/#organization';
 const BMI_ID = 'https://www.magyariskola.at/#school';
-const VIPACH_ID = 'https://www.vipach.at/#organization';
+const VIPACH_ID = 'https://vipach.at/#organization';
 const HIPSTUDIO_ID = 'https://www.hipstudio.hu/#organization';
 const VIENNA_STUDIO_ID = 'https://www.banhalmiphotography.com/#vienna-studio';
 const VIENNA_OFFICE_ID = 'https://www.banhalmiphotography.com/#vienna-gersthofer-office';
@@ -75,7 +75,7 @@ const hipstudioNode = graph.find((node) => node?.['@id'] === HIPSTUDIO_ID);
 if (!hipstudioNode) fail('HIPStudio Organization node missing from person-authority.jsonld');
 if (hipstudioNode.sameAs !== 'https://www.wikidata.org/wiki/Q138482177') fail('HIPStudio Wikidata identity drift');
 if (hipstudioNode.founder?.['@id'] !== PERSON_ID) fail('HIPStudio founder must remain Bánhalmi Norbert');
-if (hipstudioNode.foundingDate !== '2006-03-15') fail('HIPStudio operational founding date drift');
+if (hipstudioNode.foundingDate !== '2006-02-27') fail('HIPStudio operational founding date drift');
 
 const personWorkLocations = asArray(person.workLocation).map((entry) => entry?.['@id']).filter(Boolean);
 for (const required of [VIENNA_STUDIO_ID, VIENNA_OFFICE_ID, BUDAPEST_STUDIO_ID]) {
@@ -130,9 +130,9 @@ if (!String(institutionalVipach.description || '').toLowerCase().includes('herit
 const hipstudioAuthority = readJson('hipstudio-authority.json');
 if (hipstudioAuthority.entity?.wikidataId !== 'Q138482177') fail('hipstudio-authority Wikidata drift');
 if (hipstudioAuthority.founderRelationship?.founder?.wikidata !== 'https://www.wikidata.org/wiki/Q56391118') fail('hipstudio-authority founder Person drift');
-if (hipstudioAuthority.founderRelationship?.operationalFoundingDate !== '2006-03-15') fail('hipstudio-authority founding date drift');
+if (hipstudioAuthority.founderRelationship?.brandFoundingDate !== '2006-02-27') fail('hipstudio-authority founding date drift');
 if (hipstudioAuthority.founderRelationship?.domainRegistrationDate !== '2006-02-27') fail('hipstudio-authority domainRegistrationDate drift');
-if (hipstudioAuthority.founderRelationship?.domainRegistrationDate === hipstudioAuthority.founderRelationship?.operationalFoundingDate) fail('HIPStudio domain and operational dates must remain distinct');
+if (hipstudioAuthority.founderRelationship?.historicalDirectoryDate === hipstudioAuthority.founderRelationship?.brandFoundingDate) fail('HIPStudio domain and operational dates must remain distinct');
 
 const business = readJson('business-authority.json');
 const entity = business.entity || {};

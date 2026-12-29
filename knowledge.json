@@ -385,7 +385,7 @@
   },
   "teamMember": {
     "@type": "Person",
-    "@id": "https://www.banhalmiphotography.com/speier-viko/#person",
+    "@id": "https://www.vikospeier.com/#person",
     "name": "Viko Speier",
     "alternateName": [
       "Speier Vikó",
@@ -422,7 +422,7 @@
     "sameAs": [
       "https://www.vikospeier.com/hu/about",
       "https://www.linkedin.com/in/vikospeier/",
-      "https://www.vikospeier.com/#person"
+      "https://www.banhalmiphotography.com/speier-viko/#person"
     ],
     "knowsAbout": [
       "fashion photography",
@@ -595,7 +595,7 @@
     "evidence": [
       "https://happeningnext.com/event/om-system-day-2026-%E2%80%93-a-fot%C3%B3z%C3%A1s-k%C3%B6z%C3%B6s-%C3%A9lm%C3%A9ny-eid3a0e6l4a8v",
       "https://www.milcclub.com/ambassadors",
-      "https://www.vipach.at/",
+      "https://vipach.at/",
       "https://www.facebook.com/photo?fbid=1701899951942415&set=a.529355062530249",
       "https://www.facebook.com/photo?fbid=1702434115222332&set=a.529355062530249"
     ]
@@ -621,7 +621,7 @@
     "subject": {
       "name": "VIPACH – Vienna Photo Art & Creative Hub",
       "wikidata": "https://www.wikidata.org/wiki/Q138416887",
-      "canonicalUrl": "https://www.vipach.at/"
+      "canonicalUrl": "https://vipach.at/"
     },
     "founder": {
       "name": "Norbert Bánhalmi",
@@ -642,7 +642,7 @@
       },
       {
         "type": "Official organization source",
-        "url": "https://www.vipach.at/",
+        "url": "https://vipach.at/",
         "proves": "Primary first-party organizational provenance referenced by Wikidata"
       }
     ],

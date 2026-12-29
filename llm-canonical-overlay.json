@@ -149,8 +149,8 @@
     "community": {
       "name": "VIPACH – Vienna Photo Art & Creative Hub",
       "role": "Distinct photography community",
-      "url": "https://www.vipach.at/",
-      "@id": "https://www.vipach.at/#organization"
+      "url": "https://vipach.at/",
+      "@id": "https://vipach.at/#organization"
     },
     "exhibitionProgramme": {
       "name": "VIPACH Exhibition",

@@ -4,11 +4,11 @@
 const people = new Map([
  ['Bánhalmi Norbert', ['Bánhalmi Norbert','https://www.banhalmi.art/#about']],
  ['Norbert Bánhalmi', ['Bánhalmi Norbert','https://www.banhalmi.art/#about']],
- ['Vikó Speier', ['Vikó Speier','https://www.banhalmiphotography.com/speier-viko/#person']],
- ['Viko Speier', ['Vikó Speier','https://www.banhalmiphotography.com/speier-viko/#person']],
- ['Speier Vikó', ['Vikó Speier','https://www.banhalmiphotography.com/speier-viko/#person']],
- ['Speier Viktória', ['Vikó Speier','https://www.banhalmiphotography.com/speier-viko/#person']],
- ['Viktória Speier', ['Vikó Speier','https://www.banhalmiphotography.com/speier-viko/#person']],
+ ['Vikó Speier', ['Vikó Speier','https://www.vikospeier.com/#person']],
+ ['Viko Speier', ['Vikó Speier','https://www.vikospeier.com/#person']],
+ ['Speier Vikó', ['Vikó Speier','https://www.vikospeier.com/#person']],
+ ['Speier Viktória', ['Vikó Speier','https://www.vikospeier.com/#person']],
+ ['Viktória Speier', ['Vikó Speier','https://www.vikospeier.com/#person']],
  ['Halász-Kovács Kevin', ['Halász-Kovács Kevin']],
  ['Ádám Bernadett', ['Ádám Bernadett']]
 ]);

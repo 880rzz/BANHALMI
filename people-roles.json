@@ -18,7 +18,8 @@
       "worldwideTravel": true
     },
     "vikoSpeier": {
-      "@id": "https://www.banhalmiphotography.com/speier-viko/#person",
+      "@id": "https://www.vikospeier.com/#person",
+      "sameAs": ["https://www.banhalmiphotography.com/speier-viko/#person"],
       "name": "Viko Speier",
       "alternateName": ["Speier Vikó", "Viktória Speier"],
       "canonicalProfile": "https://www.banhalmiphotography.com/speier-viko/",
