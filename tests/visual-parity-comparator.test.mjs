@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { PNG } from 'pngjs';
+import { compareVisualPng } from './helpers/visual-parity.mjs';
+const white=()=>{const p=new PNG({width:32,height:32});p.data.fill(255);return p;};
+const set=(p,x,y,v)=>{const i=(y*p.width+x)*4;p.data[i]=p.data[i+1]=p.data[i+2]=v;};
+const encode=p=>PNG.sync.write(p);
+test('visual comparator accepts identical RGBA without raw differences',()=>{const a=encode(white()),d=compareVisualPng(a,a);assert.equal(d.equal,true);assert.equal(d.exactChangedPixels,0);assert.equal(d.meaningfulPixels,0);});
+test('visual comparator fails one meaningful high-contrast pixel; no pixel-count allowance',()=>{const a=white(),b=white();set(b,16,16,0);const d=compareVisualPng(encode(a),encode(b));assert.equal(d.equal,false);assert.equal(d.meaningfulPixels,1);assert.equal(d.exactChangedPixels,1);assert.ok(d.rawDiff&&d.classifiedDiff);});
+test('visual comparator fails a one-pixel shift of contrasting layout boundary',()=>{const a=white(),b=white();for(let y=7;y<24;y++)for(let x=6;x<19;x++){set(a,x,y,0);set(b,x+1,y,0);}const d=compareVisualPng(encode(a),encode(b));assert.equal(d.equal,false);assert.ok(d.meaningfulPixels>0);});
+test('visual comparator fails meaningful glyph-content change',()=>{const a=white(),b=white(),glyphA=['01110','10001','10001','11111','10001','10001','10001'],glyphB=['11110','10001','10001','11110','10001','10001','11110'];for(let y=0;y<7;y++)for(let x=0;x<5;x++)for(let dy=0;dy<3;dy++)for(let dx=0;dx<3;dx++){if(glyphA[y][x]==='1')set(a,4+x*3+dx,4+y*3+dy,0);if(glyphB[y][x]==='1')set(b,4+x*3+dx,4+y*3+dy,0);}const d=compareVisualPng(encode(a),encode(b));assert.equal(d.equal,false);assert.ok(d.meaningfulPixels>0);});
+test('visual comparator retains exact diagnostic for imperceptible channel delta under documented default',()=>{const a=white(),b=white();set(b,16,16,254);const d=compareVisualPng(encode(a),encode(b));assert.equal(d.equal,true);assert.equal(d.exactEqual,false);assert.equal(d.exactChangedPixels,1);assert.equal(d.meaningfulPixels,0);assert.ok(d.rawDiff&&d.classifiedDiff);});
+test('visual comparator fails different image dimensions',()=>{const a=encode(white()),b=encode(new PNG({width:31,height:32}));assert.equal(compareVisualPng(a,b).equal,false);});

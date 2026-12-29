@@ -16,6 +16,10 @@ on:
       - 'assets/css/quote-runtime.css'
       - 'tools/quote-style-projection.mjs'
       - 'tests/quote-style-projection.spec.mjs'
+      - 'tests/helpers/visual-parity.mjs'
+      - 'tests/visual-parity-comparator.test.mjs'
+      - 'package.json'
+      - 'package-lock.json'
       - 'tests/quote-hardening.spec.mjs'
       - 'tests/quote-calculator.spec.mjs'
       - 'tests/helpers/turnstile.mjs'
@@ -57,12 +61,14 @@ jobs:
         run: npx playwright test tests/quote-delivery-fail-closed.spec.mjs tests/contact-delivery-attribution.spec.mjs tests/monthly-photography.spec.mjs --workers=2
       - name: Verify projected quote stylesheet against full authority in all locales and runtime states
         run: npx playwright test tests/quote-style-projection.spec.mjs --workers=2
-      - name: Preserve exact quote visual parity failures
-        if: ${{ failure() }}
+      - name: Preserve exact raw and classified quote visual diagnostics
+        if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
           name: quote-parity-diagnostics-${{ github.sha }}
-          path: test-results/**/*.png
+          path: |
+            test-results/**/*.png
+            test-results/**/*-metrics.json
           if-no-files-found: ignore
           retention-days: 7
       - name: Verify direct portrait selection and description scale
