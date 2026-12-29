@@ -24,11 +24,15 @@ async function snapshot(page) {
     const encoder=new TextEncoder();
     async function hash(s){const bytes=await crypto.subtle.digest('SHA-256',encoder.encode(s));return [...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');}
     const recorded=[];
+    // CSSStyleDeclaration enumeration order is not stable across Chromium
+    // renderer contexts. Preserve every exact property/value (including
+    // pseudo elements) and canonicalize only their ordering before hashing.
+    const properties=declaration=>[...declaration].sort().map(k=>[k,declaration.getPropertyValue(k)]);
     const rows=await Promise.all(elements.map(async(el,index)=>{
       const st=getComputedStyle(el),rect=el.getBoundingClientRect();
-      const style=[...st].map(k=>[k,st.getPropertyValue(k)]);
+      const style=properties(st);
       for(const pseudo of ['::before','::after']){
-        const ps=getComputedStyle(el,pseudo);if(!['none','normal',''].includes(ps.content))style.push([pseudo,[...ps].map(k=>[k,ps.getPropertyValue(k)])]);
+        const ps=getComputedStyle(el,pseudo);if(!['none','normal',''].includes(ps.content))style.push([pseudo,properties(ps)]);
       }
       recorded[index]=style;
       return {tag:el.tagName,id:el.id,cls:el.getAttribute('class'),rect:[rect.x,rect.y,rect.width,rect.height].map(x=>Math.round(x*100)/100),style:await hash(JSON.stringify(style))};
