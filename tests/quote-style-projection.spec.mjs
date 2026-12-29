@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, chromium } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { excludedAnchors } from '../tools/quote-style-projection.mjs';
@@ -155,28 +155,28 @@ for(const route of routes)for(const width of widths){
     // Native A/A controls found text-only raster nondeterminism at 768px.
     // Pin only that comparison browser's glyph subpixel positioning. Other
     // viewports retain standard Chromium; production and Lighthouse are unchanged.
-    if(width===768)test.use({launchOptions:{args:['--disable-font-subpixel-positioning']}});
     test('projected CSS matches full authority in fresh quote runtime states',async({browser,baseURL})=>{
     test.setTimeout(300000);
-    for(const state of states){
+    const comparisonBrowser=width===768?await chromium.launch({args:['--disable-font-subpixel-positioning']}):browser;
+    try{for(const state of states){
       const contexts=[];
       try{
         // Independent same-variant control must pass BEFORE B is rendered.
         // Fresh navigation makes each state independent of prior compositor
         // history while preserving the same real user interactions.
-        const a1=await render(browser,baseURL,route,width,state,projectedCss,'A1',contexts);
-        const a2=await render(browser,baseURL,route,width,state,projectedCss,'A2',contexts);
+        const a1=await render(comparisonBrowser,baseURL,route,width,state,projectedCss,'A1',contexts);
+        const a2=await render(comparisonBrowser,baseURL,route,width,state,projectedCss,'A2',contexts);
         await compareStyles(a1,a2,state+' A1/A2 control');
         const aa=await pixelDiff(a2.page,a1.shot,a2.shot);
         if(!aa.equal)await saveDiagnostic(state,[['projected-A1',a1.shot],['projected-A2',a2.shot]],{aa});
         expect(aa,state+': exact decoded RGBA fresh A1/A2 control before B').toMatchObject({equal:true,changedPixels:0});
-        const b=await render(browser,baseURL,route,width,state,authoritativeCss,'B',contexts);
+        const b=await render(comparisonBrowser,baseURL,route,width,state,authoritativeCss,'B',contexts);
         await compareStyles(a1,b,state+' A1/B');
         const ab=await pixelDiff(b.page,a1.shot,b.shot);
         if(!ab.equal)await saveDiagnostic(state,[['projected-A1',a1.shot],['projected-A2',a2.shot],['full-B',b.shot]],{aa,ab});
         expect(ab,state+': exact decoded RGBA full viewport parity').toMatchObject({equal:true,changedPixels:0});
       }finally{await Promise.allSettled(contexts.map(c=>c.close()));}
-    }
+    }}finally{if(comparisonBrowser!==browser)await comparisonBrowser.close();}
     });
   });
 }
