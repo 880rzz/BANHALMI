@@ -89,7 +89,7 @@ test('Each edition links the verified people whose names are already in the proj
 test('The two Vienna Hungarian School charity portrait campaigns remain distinct and source-backed in all three languages',()=>{
  const groups=[['reference-entry-2b5b7bdbd77ad46a3255','https://volksgruppen.orf.at/magyarok/stories/3295966/','https://www.magyariskola.at/tamogatoink','2025-03-06',/90/,/200/,/(?:3[,. ]?500)/],['reference-entry-65e1a7989bb231a5f299','https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/','https://www.magyariskola.at/zongora-projekt','2025-10-27',/24/,/14/,/2025/]];
  const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
- assert.equal(catalog.numberOfItems,280);
+ assert.equal(catalog.numberOfItems,283);
  for(const [id,primary,school,date,...facts] of groups){
   const rows=catalog.itemListElement.filter(x=>x.item.url===primary);assert.equal(rows.length,1);assert.equal(rows[0].item.datePublished,date);assert.ok(rows[0].item.citation.includes(school));
   for(const locale of ['references','hu/referenciak','de-at/referenzen']){
@@ -228,5 +228,31 @@ test('Ten reviewed no-photo exceptions display unique independent illustrations 
    assert.equal(detail.image.creditText,row.credit);
    for(const forbidden of ['creator','license','copyrightHolder','isBasedOn','dateCreated'])assert.equal(detail.image[forbidden],undefined,row.id+' '+forbidden);
   }
+ }
+});
+
+
+test('Vikó photo references retain exact credited image provenance; leadership and recognition remain distinct',()=>{
+ const media=JSON.parse(readFileSync(new URL('../data/reference-media.json',import.meta.url),'utf8'));
+ const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
+ const expected=[
+ ['https://www.glamour.hu/eletmod/kun-zoltan-alvasszakerto-jo-alvas/de4sj6r','2026-12-17','Speier Vikó','viko-kun-glamour.webp','0df1c1a227a6d0021981421b1863e8cb7443afeb498ba2c79c3a599aa071cc66'],
+ ['https://www.turizmus.com/cikk/utazas/sarkozi-csilla-nemcsak-a-feladatok-hanem-a-mogottuk-allo-emberek-is-fontosak-szamomra','2026-12-02','Speier Vikó','viko-sarkozi.webp','d1e73f51cdea4e7b72f001bf10fe0e827d732e36a47683c811cab9e674ff0770'],
+ ['https://kepmas.hu/hu/veron-es-andras-tokes-veron-kristek-andras-dicseretek-album-lackfi-janos','2022-12-14','Speier Viktória','viko-veron-andras.webp','9d55e7c99e6064f2aaaf48a13ad113a3bd99431447435161c16d80867f46fe42'] ];
+ const leadership=media.filter(x=>x.url.includes('silvia-sulciova_megtart'));assert.equal(leadership.length,1);
+ assert.equal(leadership[0].related.length,3);assert.ok(leadership[0].related.includes('https://seeandsolveconsulting.com/leadership-is-art-do-it-smart/'));
+ assert.ok(leadership[0].related.some(x=>x.includes('az-uzlet-is-muveszet-nem-csupan-teljesitmeny')));
+ for(const [url,date,credit,file,sourceSha] of expected){
+  const rows=media.filter(x=>x.url===url);assert.equal(rows.length,1);const row=rows[0];assert.equal(row.project,'viko');assert.equal(row.dateKind,'publication');assert.equal(row.date,date);assert.equal(row.credit,credit);assert.equal(row.image.kind,'publication-photo');assert.equal(row.image.source,url);assert.equal(row.image.sourceImageSha256,sourceSha);assert.match(row.image.sourceImageUrl,/^https:\/\//);assert.equal(row.image.path,'/assets/img/references/media/'+file);
+  const items=catalog.itemListElement.filter(x=>x.item.url===url);assert.equal(items.length,1);const item=items[0].item;assert.equal(item.datePublished,date);assert.equal(item.creditText,credit);assert.equal(item.image.creator['@id'],'https://www.vikospeier.com/#person');assert.equal(item.image.isBasedOn,url);assert.equal(item.image.license,undefined);assert.equal(item.image.copyrightHolder,undefined);
+  for(const locale of ['references','de-at/referenzen','hu/referenciak']){
+   const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');const ix=src.indexOf('src="'+row.image.path+'"');assert.ok(ix>0);const card=src.slice(src.lastIndexOf('<article',ix),src.indexOf('</article>',ix));assert.equal((card.match(/<img\b/g)||[]).length,1);assert.ok(card.includes('href="'+url+'"'));assert.ok(card.includes(credit));assert.match(card,/data-media-project="viko"/);
+   assert.doesNotMatch(src,/zolnay-judit-metlife-portre-munkahelyvaltas|71424-atadtak-a-csikszeredai-prisma/);
+  }
+ }
+ const recognition='https://maszol.ro/kultura/71424-atadtak-a-csikszeredai-prisma-fotoklub-iii-ifjusagi-fotobiennalejanak-dijait';
+ for(const locale of ['speier-viko','de-at/speier-viko','hu/speier-viko']){
+  const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');assert.equal(src.split('href="'+recognition+'"').length,2);
+  const graph=[...src.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const person=graph.find(x=>x['@id']==='https://www.vikospeier.com/#person');assert.ok(person.subjectOf.some(x=>x.url===recognition&&x.datePublished==='2016-10-20'));assert.ok(!JSON.stringify(person.award).includes('Prisma'));
  }
 });
