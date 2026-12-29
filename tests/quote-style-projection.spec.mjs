@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
 import { excludedAnchors } from '../tools/quote-style-projection.mjs';
 import { mockTurnstile } from './helpers/turnstile.mjs';
 
@@ -7,6 +8,8 @@ import { mockTurnstile } from './helpers/turnstile.mjs';
 const routes=['/requestaquote/','/hu/ajanlatkeres/','/de-at/anfrage/'];
 const widths=[390,768,1440];
 const anchors=[...excludedAnchors];
+const authoritativeCss=fs.readFileSync('assets/css/site.css','utf8');
+const projectedCss=fs.readFileSync('assets/css/quote-runtime.css','utf8');
 
 async function snapshot(page,slot) {
   return page.evaluate(async ({anchors,slot}) => {
@@ -25,7 +28,7 @@ async function snapshot(page,slot) {
       return {tag:el.tagName,id:el.id,cls:el.getAttribute('class'),rect:[rect.x,rect.y,rect.width,rect.height].map(x=>Math.round(x*100)/100),style:await hash(JSON.stringify(style))};
     }));
     window.__quoteParityStyles ||= {};window.__quoteParityStyles[slot]=recorded;
-    return {present,rows,width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight};
+    return {present,rows,width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,scroll:[scrollX,scrollY],focus:elements.indexOf(document.activeElement),hover:[...document.querySelectorAll(':hover')].map(e=>elements.indexOf(e))};
   },{anchors,slot});
 }
 async function settle(page){
@@ -34,6 +37,7 @@ async function settle(page){
   // don't finish, disable or ignore any compared CSS property.
   await page.evaluate(async()=>{
     await document.fonts.ready;
+    await Promise.allSettled([...document.images].filter(i=>{const r=i.getBoundingClientRect();return r.width&&r.height&&r.bottom>0&&r.top<innerHeight;}).map(i=>i.decode()));
     await new Promise(r=>setTimeout(r,350));
     const finite=()=>document.getAnimations().filter(a=>a.playState==='running'&&Number.isFinite(a.effect?.getComputedTiming().endTime));
     if(finite().length)await Promise.race([Promise.allSettled(finite().map(a=>a.finished)),new Promise(r=>setTimeout(r,1500))]);
@@ -45,43 +49,73 @@ async function settle(page){
     if(stable<4)throw Error('Quote layout/scroll did not settle before parity sample');
   });
 }
+// Compare decoded pixels, not PNG compression/metadata. Every RGBA channel
+// and every pixel participates. Diagnostic bounding boxes never mask areas.
+async function pixelDiff(page,a,b){
+  return page.evaluate(async({a,b})=>{
+    async function decode(data){const raw=Uint8Array.from(atob(data),c=>c.charCodeAt(0));const image=await createImageBitmap(new Blob([raw],{type:'image/png'}),{colorSpaceConversion:'none'});const c=new OffscreenCanvas(image.width,image.height),ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);const rgba=ctx.getImageData(0,0,c.width,c.height).data;image.close();return {width:c.width,height:c.height,rgba};}
+    const [x,y]=await Promise.all([decode(a),decode(b)]);
+    if(x.width!==y.width||x.height!==y.height)return {equal:false,dimensions:[[x.width,x.height],[y.width,y.height]]};
+    let changedPixels=0,maxDelta=0,minX=x.width,minY=x.height,maxX=-1,maxY=-1;const first=[];
+    for(let i=0;i<x.rgba.length;i+=4){let delta=0;for(let k=0;k<4;k++)delta=Math.max(delta,Math.abs(x.rgba[i+k]-y.rgba[i+k]));if(!delta)continue;
+      const p=i/4,px=p%x.width,py=Math.floor(p/x.width);changedPixels++;maxDelta=Math.max(maxDelta,delta);minX=Math.min(minX,px);minY=Math.min(minY,py);maxX=Math.max(maxX,px);maxY=Math.max(maxY,py);
+      if(first.length<12)first.push({x:px,y:py,a:[...x.rgba.slice(i,i+4)],b:[...y.rgba.slice(i,i+4)]});
+    }
+    return {equal:changedPixels===0,changedPixels,totalPixels:x.width*x.height,maxDelta,bbox:changedPixels?[minX,minY,maxX,maxY]:null,first};
+  },{a:a.toString('base64'),b:b.toString('base64')});
+}
 async function stableScreenshot(page,state){
   let previous;for(let i=0;i<4;i++){
     await settle(page);const next=await page.screenshot({animations:'disabled',caret:'hide'});
-    if(previous?.equals(next))return next;previous=next;
+    if(previous&&(await pixelDiff(page,previous,next)).equal)return next;previous=next;
   }
   throw Error(state+': screenshot itself is unstable; no comparison ignored');
 }
-async function assertParity(page,state,visual=false){
+async function compareStyles(page,a,b,state,slot='full'){
+  expect(b.present,state+': excluded anchors absent').toEqual([]);
+  expect(b.rows.length,state+': element count').toBe(a.rows.length);
+  expect([b.width,b.height,b.scroll,b.focus,b.hover],state+': geometry, scroll, focus and hover').toEqual([a.width,a.height,a.scroll,a.focus,a.hover]);
+  const differences=[];
+  for(let i=0;i<Math.min(b.rows.length,a.rows.length);i++)if(JSON.stringify(b.rows[i])!==JSON.stringify(a.rows[i]))differences.push({index:i,projected:a.rows[i],full:b.rows[i]});
+  if(differences.length){
+    const details=await page.evaluate(({indices,slot})=>indices.map(index=>{
+      const a=new Map(window.__quoteParityStyles.projected[index]),b=new Map(window.__quoteParityStyles[slot][index]);
+      return {index,properties:[...new Set([...a.keys(),...b.keys()])].filter(k=>JSON.stringify(a.get(k))!==JSON.stringify(b.get(k))).map(k=>({property:k,projected:a.get(k),full:b.get(k)})).slice(0,15)};
+    }),{indices:differences.slice(0,10).map(d=>d.index),slot});
+    console.error('QUOTE-PARITY-DIFFERENCES',state,JSON.stringify(details));
+  }
+  expect(differences.slice(0,10),state+': all computed styles, including pseudo elements and geometry').toEqual([]);
+}
+async function assertParity(page,cdp,sheet,state,visual=false){
   await settle(page);
-  const shot=visual?await stableScreenshot(page,state+' projected'):null;
+  const shot=visual?await stableScreenshot(page,state+' projected A'):null;
   const projected=await snapshot(page,'projected');
   expect(projected.present,state+': excluded anchors must never exist in runtime DOM').toEqual([]);
-  await page.evaluate(async()=>{
-    const original=document.querySelector('link[rel=stylesheet][href*="quote-runtime.css"]');if(!original)throw Error('Missing projection stylesheet');
-    const baseline=document.createElement('link');baseline.rel='stylesheet';baseline.id='test-authoritative-css';baseline.href='/assets/css/site.css?v=design-20261225-css-wire-compact';
-    await new Promise((resolve,reject)=>{baseline.onload=resolve;baseline.onerror=reject;document.head.append(baseline);});original.disabled=true;
-  });
+  // Replace only the text of the original stylesheet via browser CSSOM/CDP.
+  // The link, DOM, source URL base, focus, scroll and compositor layer remain
+  // the same; never briefly attach two active stylesheets or toggle one off.
+  let baseline,full;
+  await cdp.send('CSS.setStyleSheetText',{styleSheetId:sheet,text:authoritativeCss});
   try{
     await settle(page);
-    const full=await snapshot(page,'full');
-    expect(full.present,state+': excluded anchors absent with full CSS too').toEqual([]);
-    expect(full.rows.length,state+': element count').toBe(projected.rows.length);
-    expect([full.width,full.height],state+': full document geometry').toEqual([projected.width,projected.height]);
-    const differences=[];
-    for(let i=0;i<Math.min(full.rows.length,projected.rows.length);i++)if(JSON.stringify(full.rows[i])!==JSON.stringify(projected.rows[i]))differences.push({index:i,projected:projected.rows[i],full:full.rows[i]});
-    if(differences.length){
-      const details=await page.evaluate(indices=>indices.map(index=>{
-        const a=new Map(window.__quoteParityStyles.projected[index]),b=new Map(window.__quoteParityStyles.full[index]);
-        return {index,properties:[...new Set([...a.keys(),...b.keys()])].filter(k=>JSON.stringify(a.get(k))!==JSON.stringify(b.get(k))).map(k=>({property:k,projected:a.get(k),full:b.get(k)})).slice(0,15)};
-      }),differences.slice(0,10).map(d=>d.index));
-      console.error('QUOTE-PARITY-DIFFERENCES',state,JSON.stringify(details));
-    }
-    expect(differences.slice(0,10),state+': all computed styles, including pseudo elements and geometry').toEqual([]);
-    if(shot){const baseline=await stableScreenshot(page,state+' full');expect(baseline.equals(shot),state+': pixel-exact screenshot parity').toBe(true);}
+    full=await snapshot(page,'full');
+    await compareStyles(page,projected,full,state+' A/B');
+    if(shot)baseline=await stableScreenshot(page,state+' full B');
   }finally{
-    await page.evaluate(()=>{const original=document.querySelector('link[rel=stylesheet][href*="quote-runtime.css"]');original.disabled=false;document.getElementById('test-authoritative-css')?.remove();});
+    await cdp.send('CSS.setStyleSheetText',{styleSheetId:sheet,text:projectedCss});
     await settle(page);
+  }
+  const restored=await snapshot(page,'restored');
+  await compareStyles(page,projected,restored,state+' A/A-restored','restored');
+  if(shot){
+    const again=await stableScreenshot(page,state+' restored A');
+    const ab=await pixelDiff(page,shot,baseline),aa=await pixelDiff(page,shot,again);
+    if(!ab.equal||!aa.equal){
+      console.error('QUOTE-PIXEL-DIFFERENCES',state,JSON.stringify({ab,aa}));
+      for(const [suffix,body] of [['projected-A',shot],['full-B',baseline],['restored-A',again]])await test.info().attach(state+'-'+suffix,{body,contentType:'image/png'});
+    }
+    expect(aa,state+': exact decoded RGBA A→B→A control').toMatchObject({equal:true,changedPixels:0});
+    expect(ab,state+': exact decoded RGBA full viewport parity').toMatchObject({equal:true,changedPixels:0});
   }
 }
 for(const route of routes)for(const width of widths){
@@ -89,22 +123,26 @@ for(const route of routes)for(const width of widths){
     test.setTimeout(180000);
     const context=await browser.newContext({baseURL,viewport:{width,height:900},reducedMotion:'reduce',deviceScaleFactor:1});
     const page=await context.newPage();
+    const cdp=await context.newCDPSession(page);const sheets=[];
+    await cdp.send('DOM.enable');cdp.on('CSS.styleSheetAdded',({header})=>sheets.push(header));await cdp.send('CSS.enable');
     await page.route('**/*',route=>new URL(route.request().url()).origin===new URL(baseURL).origin?route.continue():route.abort());
     await mockTurnstile(page);
     try{
       await page.goto(route,{waitUntil:'networkidle'});
       expect(await page.locator('link[rel=stylesheet]').count()).toBe(1);
-      await assertParity(page,'initial/cookie',true);
+      const sheet=sheets.find(x=>x.sourceURL.includes('/assets/css/quote-runtime.css'))?.styleSheetId;expect(sheet).toBeTruthy();
+      expect((await cdp.send('CSS.getStyleSheetText',{styleSheetId:sheet})).text).toBe(projectedCss);
+      await assertParity(page,cdp,sheet,'initial/cookie',true);
       const refuse=page.locator('.cookie.show [data-decline]');if(await refuse.isVisible())await refuse.click();
-      const menu=page.locator('.menu-btn');if(await menu.isVisible()){await menu.click();await assertParity(page,'navigation open',true);await page.keyboard.press('Escape');if(await menu.getAttribute('aria-expanded')==='true')await menu.click();}
+      const menu=page.locator('.menu-btn');if(await menu.isVisible()){await menu.click();await assertParity(page,cdp,sheet,'navigation open',true);await page.keyboard.press('Escape');if(await menu.getAttribute('aria-expanded')==='true')await menu.click();}
       const details=page.locator('#quote-calculator');if(!await details.evaluate(n=>n.open))await details.locator('summary').first().click();
       await expect(page.locator('[data-pricing-ready="true"]')).toHaveCount(1,{timeout:15000});
       const form=page.locator('form[data-smart-quote]');
       for(const [name,selector] of [['portrait','#category-individual'],['group','#category-group'],['brand','#category-brand'],['business event','#category-event'],['private event','#category-event-private']]){
         const radio=form.locator(selector);await form.locator('label[for="'+selector.slice(1)+'"] strong').click();await expect(radio).toBeChecked();
-        await assertParity(page,name,name==='portrait');
+        await assertParity(page,cdp,sheet,name,name==='portrait');
       }
-      const info=form.locator('.info-tip:visible').first();if(await info.isVisible()){await info.click();await assertParity(page,'information dialog',true);await page.keyboard.press('Escape');}
+      const info=form.locator('.info-tip:visible').first();if(await info.isVisible()){await info.click();await assertParity(page,cdp,sheet,'information dialog',true);await page.keyboard.press('Escape');}
     }finally{await context.close();}
   });
 }
