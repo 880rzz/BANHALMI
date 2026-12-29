@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { stylesheetFor } from './quote-style-projection.mjs';
 
 const root = process.cwd();
 const fail = [];
@@ -15,17 +16,18 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
 const files = walk(root);
 const css = files.filter(f => f.endsWith('.css'));
 const cssRel = css.map(rel).sort();
-const approvedCss = ['assets/css/site.css'];
+const approvedCss = ['assets/css/quote-runtime.css','assets/css/site.css'];
 if (cssRel.length !== approvedCss.length || cssRel.some((p, i) => p !== approvedCss[i])) {
-  fail.push(`expected the single maintained site.css, found ${css.length}: ${cssRel.join(', ')}`);
+  fail.push(`expected site.css plus its generated quote projection, found ${css.length}: ${cssRel.join(', ')}`);
 }
 
 for (const f of files.filter(f => f.endsWith('.html'))) {
   const h = fs.readFileSync(f, 'utf8');
   const local = [...h.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["'](?!https?:|\/\/)([^"']+)/gi)];
-  const siteSheets = local.filter(x => x[1].includes('/assets/css/site.css'));
+  const expectedSheet='/'+stylesheetFor(rel(f))+'?v=design-';
+  const siteSheets = local.filter(x => x[1].startsWith(expectedSheet));
   const rhythmSheets = local.filter(x => x[1].includes('/assets/css/fluid-4k-rhythm.css'));
-  const directCriticalSheet = siteSheets.length === 1 && /<link rel="stylesheet" href="\/assets\/css\/site\.css[^>]*\/>/.test(h);
+  const directCriticalSheet = siteSheets.length === 1 && h.includes('<link rel="stylesheet" href="'+expectedSheet);
   if (rhythmSheets.length !== 0 || !directCriticalSheet || local.length !== 1) {
     fail.push(`${rel(f)}: exactly one render-blocking, no-JS-safe canonical stylesheet is required`);
   }
@@ -137,4 +139,4 @@ if (fail.length) {
   console.error(fail.join('\n'));
   process.exit(1);
 }
-console.log(`Clean BANHALMI architecture passed: ${files.filter(f => f.endsWith('.html')).length} HTML pages, one canonical site.css with embedded fluid rhythm components, critical quote/contact/LLM/entity/alias contracts preserved.`);
+console.log(`Clean BANHALMI architecture passed: ${files.filter(f => f.endsWith('.html')).length} HTML pages, one maintained site.css with exact quote projection and embedded fluid rhythm components, critical quote/contact/LLM/entity/alias contracts preserved.`);

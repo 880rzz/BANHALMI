@@ -15,5 +15,5 @@
     "renderedPixelEvidenceRequired": true,
     "greenCIWithoutRenderedGeometryIsInsufficient": true
   },
-  "rewritePolicy": "Generators, optimizers, restore, hardening and remediation jobs must preserve canonical geometry in assets/css/site.css, must parser-discover that stylesheet in the production head, must not inject layout geometry from JavaScript, must preserve the three-band desktop footer, and must preserve the 1440/1920/2560/4K rendered pixel gates."
+  "rewritePolicy": "Generators, optimizers, restore, hardening and remediation jobs must preserve canonical geometry in assets/css/site.css, must parser-discover that stylesheet in the production head, except the three quote routes must use its deterministic source-verified quote-runtime.css projection, must not inject layout geometry from JavaScript, must preserve the three-band desktop footer, and must preserve the 1440/1920/2560/4K rendered pixel gates."
 }

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { stylesheetFor } from './quote-style-projection.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const failures=[];
@@ -21,9 +22,9 @@ for(const file of files){
   if(!/<html\b/i.test(html)||!/<\/head\s*>/i.test(html))continue;
   const rel=path.relative(root,file).replaceAll('\\','/');
   const links=[...html.matchAll(/<link\b[^>]*href=["']([^"']+\.css(?:\?[^"']*)?)["'][^>]*>/gi)];
-  const canonical=links.filter(match=>match[1].startsWith('/assets/css/site.css?v=design-'));
+  const canonical=links.filter(match=>match[1].startsWith('/'+stylesheetFor(rel)+'?v=design-'));
   audited++;
-  if(canonical.length!==1)failures.push(rel+': exactly one versioned canonical site.css link is required');
+  if(canonical.length!==1)failures.push(rel+': exactly one versioned route-authorized stylesheet is required');
   if(links.length!==1)failures.push(rel+': only one stylesheet link is allowed');
   if(links.some(match=>/fluid-4k-rhythm|accessibility-stage14|mega-menu\.css|(?:^|\/)style\.css(?:\?|$)/i.test(match[1])))
     failures.push(rel+': retired stylesheet URL found');
@@ -35,4 +36,4 @@ if(failures.length){
   for(const failure of failures)console.error('FAIL '+failure);
   process.exit(1);
 }
-console.log('CSS discovery audit passed for '+audited+' HTML pages: one versioned site.css is parser-discovered in the initial head; no retired CSS URL or static Trustindex embed found.');
+console.log('CSS discovery audit passed for '+audited+' HTML pages: one versioned route-authorized stylesheet is parser-discovered in the initial head; no retired CSS URL or static Trustindex embed found.');

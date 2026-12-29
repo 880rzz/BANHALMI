@@ -3,6 +3,7 @@
 // Usage: node tools/refresh-site-css-token.mjs design-YYYYMMDD-description --write
 import fs from 'node:fs';
 import path from 'node:path';
+import { quotePages, quoteProjection } from './quote-style-projection.mjs';
 const [token, mode] = process.argv.slice(2);
 if (!/^design-[a-z0-9-]+$/.test(token ?? '') || mode !== '--write') {
   console.error('Usage: node tools/refresh-site-css-token.mjs design-YYYYMMDD-description --write');
@@ -21,6 +22,7 @@ function walk(dir) {
 walk('.');
 let changed=0, references=0;
 for (const file of pages) {
+  if(quotePages.has(path.relative('.',file).replaceAll('\\','/')))continue;
   const before=fs.readFileSync(file,'utf8');
   const pattern=/\/assets\/css\/site\.css\?v=design-[a-z0-9-]+/g;
   const matches=[...before.matchAll(pattern)];
@@ -30,4 +32,5 @@ for (const file of pages) {
   if (after!==before) { fs.writeFileSync(file,after); changed++; }
 }
 if (references < 50) throw new Error('Too few HTML references: '+references);
+quoteProjection(process.cwd(),true);
 console.log('Canonical CSS token '+token+': '+changed+' changed, '+references+' checked.');

@@ -11,10 +11,10 @@ function link(h,rel){for(const m of h.matchAll(/<link\b[^>]*>/gi)){const a=attrs
 function expectedLang(rel){if(rel.startsWith('hu/'))return'hu';if(rel.startsWith('de-at/'))return'de';return'en'}
 function inspect(rel,file){if(/(^|\/)404\.html$/i.test(rel))return;const h=fs.readFileSync(file,'utf8');if(isRedirect(h)||!/<main\b/i.test(h))return;const visible=(h.match(/<main\b[\s\S]*?<\/main>/i)?.[0]||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(visible.length<160)return;pages++;
  // The pricing pages carry large structured-data graphs. Discover the single
- // canonical stylesheet immediately after the referrer policy, before JSON-LD.
+ // canonical quote projection immediately after the referrer policy, before JSON-LD.
  if (['requestaquote/index.html','hu/ajanlatkeres/index.html','de-at/anfrage/index.html'].includes(rel)) {
-   const head=h.split('</head>',1)[0], css=head.search(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']\/assets\/css\/site\.css\?v=/i), graph=head.search(/<script\b[^>]*type=["']application\/ld\+json["']/i);
-   if(css<0||css>1024||graph<0||css>graph) failures.push(`${rel}: canonical stylesheet must be discoverable before the structured graph`);
+   const head=h.split('</head>',1)[0], css=head.search(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']\/assets\/css\/quote-runtime\.css\?v=design-quote-/i), graph=head.search(/<script\b[^>]*type=["']application\/ld\+json["']/i);
+   if(css<0||css>1024||graph<0||css>graph) failures.push(`${rel}: canonical quote projection must be discoverable before the structured graph`);
    // All existing classic deferred quote scripts are discoverable early, in
    // the same execution order. No async conversion or runtime delay.
    const deferred=[...h.matchAll(/<script\b(?=[^>]*\bdefer(?:=""|(?=\s|>)))(?=[^>]*\bsrc="\/assets\/js\/)[^>]*><\/script>/g)];
