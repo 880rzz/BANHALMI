@@ -84,8 +84,10 @@
       "name": "HIPStudio",
       "wikidata": "https://www.wikidata.org/wiki/Q138482177",
       "relationshipToCanonicalPerson": "Bánhalmi Norbert founded and built HIPStudio; founder status is historical and does not imply current ownership.",
-      "currentRoleSemantics": "Current HIPStudio public and machine information separates Bánhalmi Norbert's founder role from current ownership/management. Németh Tímea is represented as the current owner and managing director in the current HIPStudio machine layer. Speier Vikó is a photography-services partner/contact; partnership does not imply ownership or employment.",
-      "interpretation": "HIPStudio is a distinct Budapest studio/agency and partner entity. Historical documents that describe Bánhalmi as founder-owner must be interpreted in their publication-time context and must not override current ownership records."
+      "currentRoleSemantics": "The first-party HIPStudio imprint identifies Hipstudió Kft. as legal operator and Németh Tímea as managing director. Speier Vikó is an independent photography and creative-production partner and shared studio operator; the official HIPStudio contact page routes service enquiries. Current ownership is not asserted.",
+      "interpretation": "HIPStudio is a distinct brand, not the legal Organization Wikidata item. Hipstudió Kft. is its separate current legal operator, independent from BANHALMI. Historical founder-owner materials remain publication-time evidence, not current ownership records.",
+      "brandId": "https://www.hipstudio.hu/#brand",
+      "legalOperatorId": "https://www.hipstudio.hu/#organization"
     }
   ],
   "sixPillarInterpretation": {

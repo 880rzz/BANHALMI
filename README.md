@@ -15,7 +15,7 @@ Vienna is the company headquarters. Vienna is the primary market for all Profess
 
 - `person-authority.jsonld` — canonical Person resolution for Bánhalmi Norbert, Wikidata Q56391118, Hungarian Wikipedia, Rólunk.at press coverage, and explicitly typed relationships to the Központi Szövetség, Bécsi Magyar Iskola and VIPACH.
 - `business-authority.json` — WKO-backed legal/business identity for Banhalmi Norbert e.U., including Q138425941, GLN 9110037983878, UID ATU80445314, GISA 36592951, Schwedenplatz 2 and the distinct Gersthofer office/client-meeting location.
-- `hipstudio-authority.json` — distinct HIPStudio entity resolution to Wikidata Q138482177 and the source-backed founder relationship: Bánhalmi Norbert founded HIPStudio. Founder status is historical identity evidence and must not be interpreted as current ownership.
+- `hipstudio-authority.json` — distinct HIPStudio Brand resolution to Wikidata Q138482177, separate legal operator Hipstudió Kft., and source-backed historical brand-founder relationship. Brand launch does not establish legal incorporation or current ownership.
 - Bánhalmi Norbert's marketing and communications contribution to the Központi Szövetség is voluntary. It must not be represented or inferred as employment, employee/staff status, payroll relationship or paid engagement without a separate authoritative source.
 - Rólunk.at tag archives are `subjectOf`/press-context evidence, not `sameAs` identity URLs.
 

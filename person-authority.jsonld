@@ -58,11 +58,9 @@
           "sameAs": "https://www.wikidata.org/wiki/Q138416887"
         },
         {
-          "@type": "Organization",
           "@id": "https://www.hipstudio.hu/#organization",
           "name": "HIPStudio",
-          "sameAs": "https://www.wikidata.org/wiki/Q138482177",
-          "description": "Bánhalmi Norbert founded HIPStudio. This historical founder relationship does not imply current ownership; HIPStudio is a distinct entity from BANHALMI / Banhalmi Norbert e.U."
+          "description": "Independent professional collaboration with Hipstudió Kft.; founder status concerns the historical HIPStudio brand and does not imply current ownership."
         }
       ],
       "workLocation": [
@@ -107,13 +105,49 @@
       "@type": "Organization",
       "@id": "https://www.hipstudio.hu/#organization",
       "name": "HIPStudio",
+      "legalName": "Hipstudió Kft.",
       "url": "https://www.hipstudio.hu/",
-      "sameAs": "https://www.wikidata.org/wiki/Q138482177",
-      "founder": {
+      "brand": {
+        "@id": "https://www.hipstudio.hu/#brand"
+      },
+      "location": {
+        "@id": "https://www.hipstudio.hu/#budapest-studio"
+      },
+      "description": "Independent current legal operator of the HIPStudio website; legal responsibility is documented in its imprint. Brand heritage does not establish legal incorporation or current ownership.",
+      "subjectOf": {
+        "@id": "https://www.hipstudio.hu/hu/impresszum/"
+      }
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://www.hipstudio.hu/#brand",
+      "name": "HIPStudio",
+      "url": "https://www.hipstudio.hu/",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q138482177"
+      ],
+      "description": "Bánhalmi Norbert founded the HIPStudio brand on 27 February 2006. This is historical brand heritage and does not imply current ownership or the legal company incorporation date.",
+      "subjectOf": {
+        "@id": "https://www.hipstudio.hu/#brand-history"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.hipstudio.hu/#brand-history",
+      "name": "HIPStudio brand launch",
+      "about": {
+        "@id": "https://www.hipstudio.hu/#brand"
+      },
+      "mentions": {
         "@id": "https://www.banhalmi.art/#about"
       },
-      "foundingDate": "2006-02-27",
-      "description": "Distinct Budapest visual-communications entity founded by Bánhalmi Norbert; founder status is historical identity evidence and does not imply current ownership."
+      "temporalCoverage": "2006-02-27",
+      "description": "The HIPStudio brand was launched by Bánhalmi Norbert on 27 February 2006. The 15 March 2006 external-directory date is distinct and neither is a legal incorporation date.",
+      "citation": [
+        "https://www.hipstudio.hu/hu/impresszum/",
+        "https://www.hipstudio.hu/hu/",
+        "https://www.wikidata.org/wiki/Q138482177"
+      ]
     },
     {
       "@type": "Place",

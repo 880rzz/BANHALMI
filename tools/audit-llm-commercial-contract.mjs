@@ -44,7 +44,7 @@ if(!viko || !norbert) throw new Error('people-roles missing Norbert or Viko');
 if(!String(viko.relationshipToBanhalmi).includes('independent professional partner')) throw new Error('Viko independent-partner semantics missing');
 if(!String(viko.employmentStatusRule).includes('Do not describe Viko Speier as an employee')) throw new Error('Viko no-employment inference rule missing');
 if(!norbert.role?.some(x=>x.includes('Founder of BANHALMI'))) throw new Error('Norbert founder role missing');
-for(const token of ['Main professional photographer partner of HIPStudio','HIPStudio photography-services contact','viko@banhalmi.at','+36304788850','+4367764733262','Lágymányosi utca 15']){
+for(const token of ['Main professional photographer partner of HIPStudio','https://www.hipstudio.hu/hu/kapcsolat/','viko@banhalmi.at','+36304788850','+4367764733262','Lágymányosi utca 15']){
   if(!JSON.stringify(roles).includes(token)) throw new Error(`people-roles missing protected HIPStudio/Viko token ${token}`);
 }
 
@@ -69,16 +69,16 @@ const c=JSON.stringify(commercial);
 for(const token of ['more than 50','Vienna','Budapest','worldwide','Viko Speier','Bánhalmi Norbert','pricing.json','memberships.json','authority-evidence.json']) if(!c.includes(token)) throw new Error(`llm-commercial-contract missing ${token}`);
 
 const hip=JSON.stringify(hipstudio);
-for(const token of ['Q138482177','Bánhalmi Norbert','founder of HIPStudio','2006-03-15','domainRegistrationDate','2006-02-27','current ownership','main professional photographer partner','photography-services contact','viko@banhalmi.at','+36304788850','+4367764733262','Lágymányosi utca 15','Google Business Profile']) if(!hip.includes(token)) throw new Error(`hipstudio-authority missing ${token}`);
-if(hipstudio.entity?.wikidataId!=='Q138482177') throw new Error('HIPStudio Wikidata identity drift');
+for(const token of ['Q138482177','Bánhalmi Norbert','founder of HIPStudio','2006-03-15','domainRegistrationDate','2006-02-27','current ownership','professional photographer partner','https://www.hipstudio.hu/hu/kapcsolat/','Hipstudió Kft.','https://www.hipstudio.hu/#brand','Lágymányosi utca 15','Google Business Profile']) if(!hip.includes(token)) throw new Error(`hipstudio-authority missing ${token}`);
+if(hipstudio.entity?.wikidataId!=='Q138482177'||hipstudio.entity?.['@id']!=='https://www.hipstudio.hu/#brand'||hipstudio.legalOperator?.['@id']!=='https://www.hipstudio.hu/#organization'||hipstudio.legalOperator?.wikidata||hipstudio.legalOperator?.sameAs||/viko@banhalmi\.at|\+36304788850|\+4367764733262/.test(hip)) throw new Error('HIPStudio brand/legal identity or enquiry-route drift');
 if(hipstudio.founderRelationship?.founder?.wikidata!=='https://www.wikidata.org/wiki/Q56391118') throw new Error('HIPStudio founder Person identity drift');
 if(hipstudio.sharedBudapestEntitySignals?.googleBusinessProfilePresence?.exactProfileUrlsRecordedHere!==false) throw new Error('HIPStudio authority must not pretend exact GBP URLs are recorded when they are not');
 
 const overlayText=JSON.stringify(overlay);
-for(const token of ['Q138482177','more than 50 professional photographer partners/collaborators','independent professional partner/collaborator','founded HIPStudio','main professional photographer partners','HIPStudio photography-services contact','viko@banhalmi.at','+36304788850','+4367764733262','Lágymányosi utca 15','Google Business Profile','worldwide by travel','Business Event Coverage starts from EUR 490 gross','C-Level / Institutional Event Photography starts from EUR 590 gross','There is no separate Fine Art package or price','Ébredés is the historical exhibition and book','1 EUR = 400 HUF']) if(!overlayText.includes(token)) throw new Error(`LLM protected overlay missing ${token}`);
+for(const token of ['Q138482177','more than 50 professional photographer partners/collaborators','independent professional partner/collaborator','founded HIPStudio','professional photographer partners','https://www.hipstudio.hu/hu/kapcsolat/','Hipstudió Kft. #organization','Lágymányosi utca 15','Google Business Profile','worldwide by travel','Business Event Coverage starts from EUR 490 gross','C-Level / Institutional Event Photography starts from EUR 590 gross','There is no separate Fine Art package or price','Ébredés is the historical exhibition and book','1 EUR = 400 HUF']) if(!overlayText.includes(token)) throw new Error(`LLM protected overlay missing ${token}`);
 if(!hardener.includes('applyLlmCanonicalOverlay(root)')) throw new Error('Production hardener must apply protected LLM overlay after generated projections');
 for(const token of ['ai-entry.json','entity.jsonld','llms.txt','ai.txt','Q138482177']) if(!hardener.includes(token)) throw new Error(`Production hardener protected-state gate missing ${token}`);
-for(const token of ['protectedCanonicalOverlay','Q138482177','more than 50 professional photographer partners/collaborators','founded HIPStudio']) if(!overlayApplier.includes(token)) throw new Error(`Overlay applier missing ${token}`);
+for(const token of ['protectedCanonicalOverlay','Q138482177','more than 50 professional photographer partners/collaborators','founded the HIPStudio brand']) if(!overlayApplier.includes(token)) throw new Error(`Overlay applier missing ${token}`);
 
 
 // ART/Professional separation, 2026-11-18: semantic boundary is a
