@@ -62,7 +62,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: quote-parity-diagnostics-${{ github.sha }}
-          path: test-results/**/attachments/*.png
+          path: test-results/**/*.png
           if-no-files-found: ignore
           retention-days: 7
       - name: Verify direct portrait selection and description scale

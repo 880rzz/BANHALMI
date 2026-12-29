@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
+import path from 'node:path';
 import { excludedAnchors } from '../tools/quote-style-projection.mjs';
 import { mockTurnstile } from './helpers/turnstile.mjs';
 
@@ -10,6 +11,9 @@ const widths=[390,768,1440];
 const anchors=[...excludedAnchors];
 const authoritativeCss=fs.readFileSync('assets/css/site.css','utf8');
 const projectedCss=fs.readFileSync('assets/css/quote-runtime.css','utf8');
+// Deterministic software raster/compositor for visual equivalence ONLY.
+// Production browser, Lighthouse collection and quality gates are unchanged.
+test.use({launchOptions:{args:['--disable-gpu','--disable-gpu-compositing','--disable-threaded-compositing','--disable-threaded-animation','--disable-threaded-scrolling','--force-color-profile=srgb','--disable-lcd-text','--run-all-compositor-stages-before-draw']}});
 
 async function snapshot(page,slot) {
   return page.evaluate(async ({anchors,slot}) => {
@@ -86,19 +90,39 @@ async function compareStyles(page,a,b,state,slot='full'){
   }
   expect(differences.slice(0,10),state+': all computed styles, including pseudo elements and geometry').toEqual([]);
 }
+async function saveDiagnostic(state,images,details){
+  console.error('QUOTE-PIXEL-DIFFERENCES',state,JSON.stringify(details));
+  for(const [suffix,body] of images){
+    const output=test.info().outputPath(state.replace(/[^a-z0-9]+/gi,'-')+'-'+suffix+'.png');
+    fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,body);
+    await test.info().attach(state+'-'+suffix,{path:output,contentType:'image/png'});
+  }
+}
 async function assertParity(page,cdp,sheet,state,visual=false){
+  // Precondition both variants through the identical stylesheet-text update.
+  // A→A measured first: if exact software-rendered control is unstable, the
+  // comparison fails rather than accepting a tolerance or selecting pixels.
+  await cdp.send('CSS.setStyleSheetText',{styleSheetId:sheet,text:projectedCss});
   await settle(page);
   const shot=visual?await stableScreenshot(page,state+' projected A'):null;
   const projected=await snapshot(page,'projected');
   expect(projected.present,state+': excluded anchors must never exist in runtime DOM').toEqual([]);
-  // Replace only the text of the original stylesheet via browser CSSOM/CDP.
+  await cdp.send('CSS.setStyleSheetText',{styleSheetId:sheet,text:projectedCss});
+  await settle(page);
+  const control=await snapshot(page,'control');
+  await compareStyles(page,projected,control,state+' A/A-before-B','control');
+  if(shot){
+    const controlShot=await stableScreenshot(page,state+' same projection A control');
+    const aaBefore=await pixelDiff(page,shot,controlShot);
+    if(!aaBefore.equal)await saveDiagnostic(state,[['projected-A',shot],['same-projection-control-A',controlShot]],{aaBefore});
+    expect(aaBefore,state+': exact decoded RGBA A→A baseline before B').toMatchObject({equal:true,changedPixels:0});
+  }
   // The link, DOM, source URL base, focus, scroll and compositor layer remain
   // the same; never briefly attach two active stylesheets or toggle one off.
   let baseline,full;
   await cdp.send('CSS.setStyleSheetText',{styleSheetId:sheet,text:authoritativeCss});
   try{
-    await settle(page);
-    full=await snapshot(page,'full');
+    await settle(page);full=await snapshot(page,'full');
     await compareStyles(page,projected,full,state+' A/B');
     if(shot)baseline=await stableScreenshot(page,state+' full B');
   }finally{
@@ -110,10 +134,7 @@ async function assertParity(page,cdp,sheet,state,visual=false){
   if(shot){
     const again=await stableScreenshot(page,state+' restored A');
     const ab=await pixelDiff(page,shot,baseline),aa=await pixelDiff(page,shot,again);
-    if(!ab.equal||!aa.equal){
-      console.error('QUOTE-PIXEL-DIFFERENCES',state,JSON.stringify({ab,aa}));
-      for(const [suffix,body] of [['projected-A',shot],['full-B',baseline],['restored-A',again]])await test.info().attach(state+'-'+suffix,{body,contentType:'image/png'});
-    }
+    if(!ab.equal||!aa.equal)await saveDiagnostic(state,[['projected-A',shot],['full-B',baseline],['restored-A',again]],{ab,aa});
     expect(aa,state+': exact decoded RGBA A→B→A control').toMatchObject({equal:true,changedPixels:0});
     expect(ab,state+': exact decoded RGBA full viewport parity').toMatchObject({equal:true,changedPixels:0});
   }
