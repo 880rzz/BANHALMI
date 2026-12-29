@@ -8,7 +8,7 @@ const OWN_IDS = new Set([
   'https://www.banhalmiphotography.com/#brand',
   'https://www.banhalmiphotography.com/#website',
   'https://www.banhalmi.art/#website',
-  'https://www.banhalmiphotography.com/speier-viko/#person',
+  'https://www.vikospeier.com/#person',
   'https://www.banhalmiphotography.com/#visual-trust-partnership'
 ]);
 const SERVICE_TOKENS = [
@@ -50,6 +50,19 @@ function inspect(node, path = '$') {
 }
 
 inspect(data);
+const feed = JSON.parse(fs.readFileSync(`${ROOT}/entity-graph.json`, 'utf8'));
+inspect(feed);
+function verifyNoInheritedSemantics(node) {
+  if (!node || typeof node !== 'object') return;
+  if (Array.isArray(node)) { node.forEach(verifyNoInheritedSemantics); return; }
+  if (types(node).includes('Organization') && node['@id'] !== 'https://www.banhalmiphotography.com/#organization' &&
+    (node.slogan === 'Photographs with a story to tell. Clear visual guidance when the project needs it.' ||
+      String(node.description || '').startsWith('BANHALMI creates leadership portraits'))) {
+    failures.push(`External publisher/organization carries BANHALMI positioning: ${node.name}`);
+  }
+  Object.values(node).forEach(verifyNoInheritedSemantics);
+}
+verifyNoInheritedSemantics(feed);
 
 const aiEntry = JSON.parse(fs.readFileSync(`${ROOT}/ai-entry.json`, 'utf8'));
 const knowledge = JSON.parse(fs.readFileSync(`${ROOT}/knowledge-core.json`, 'utf8'));

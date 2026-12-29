@@ -12,7 +12,7 @@ const canonicalIds = new Set([
   'https://www.banhalmiphotography.com/#budapest-studio',
   'https://www.banhalmiphotography.com/#vienna-gersthofer-office',
   'https://www.banhalmiphotography.com/#visual-trust-partnership',
-  'https://www.banhalmiphotography.com/speier-viko/#person'
+  'https://www.vikospeier.com/#person'
 ]);
 
 function walk(dir) {

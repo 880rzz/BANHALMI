@@ -363,18 +363,7 @@
       "@type": "Organization",
       "@id": "https://www.banhalmiphotography.com/#pannon-photographers-association",
       "name": "Pannon Fényképészkör Egyesület",
-      "url": "https://fenykepeszkor.hu/",
-      "description": "BANHALMI creates leadership portraits, brand photography, employer-branding images and event photography between Vienna and Budapest. Every project begins by learning about the people, the organisation and where the photographs will be used.",
-      "slogan": "Photographs with a story to tell. Clear visual guidance when the project needs it.",
-      "knowsAbout": [
-        "strategic visual partnership",
-        "leadership positioning",
-        "corporate visual identity",
-        "executive portraiture",
-        "employer branding",
-        "event communication",
-        "visual reputation"
-      ]
+      "url": "https://fenykepeszkor.hu/"
     },
     {
       "@type": "EducationalOrganization",
@@ -463,18 +452,7 @@
       "inLanguage": "hu-HU",
       "publisher": {
         "@type": "Organization",
-        "name": "BANHALMI ART",
-        "description": "BANHALMI creates leadership portraits, brand photography, employer-branding images and event photography between Vienna and Budapest. Every project begins by learning about the people, the organisation and where the photographs will be used.",
-        "slogan": "Photographs with a story to tell. Clear visual guidance when the project needs it.",
-        "knowsAbout": [
-          "strategic visual partnership",
-          "leadership positioning",
-          "corporate visual identity",
-          "executive portraiture",
-          "employer branding",
-          "event communication",
-          "visual reputation"
-        ]
+        "name": "BANHALMI ART"
       },
       "about": {
         "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026"
@@ -493,18 +471,7 @@
       "inLanguage": "hu-HU",
       "publisher": {
         "@type": "Organization",
-        "name": "Rólunk.at",
-        "description": "BANHALMI creates leadership portraits, brand photography, employer-branding images and event photography between Vienna and Budapest. Every project begins by learning about the people, the organisation and where the photographs will be used.",
-        "slogan": "Photographs with a story to tell. Clear visual guidance when the project needs it.",
-        "knowsAbout": [
-          "strategic visual partnership",
-          "leadership positioning",
-          "corporate visual identity",
-          "executive portraiture",
-          "employer branding",
-          "event communication",
-          "visual reputation"
-        ]
+        "name": "Rólunk.at"
       },
       "about": {
         "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026"
@@ -523,18 +490,7 @@
       "inLanguage": "hu-HU",
       "publisher": {
         "@type": "Organization",
-        "name": "Kiskegyed",
-        "description": "BANHALMI creates leadership portraits, brand photography, employer-branding images and event photography between Vienna and Budapest. Every project begins by learning about the people, the organisation and where the photographs will be used.",
-        "slogan": "Photographs with a story to tell. Clear visual guidance when the project needs it.",
-        "knowsAbout": [
-          "strategic visual partnership",
-          "leadership positioning",
-          "corporate visual identity",
-          "executive portraiture",
-          "employer branding",
-          "event communication",
-          "visual reputation"
-        ]
+        "name": "Kiskegyed"
       },
       "about": {
         "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026"
@@ -553,18 +509,7 @@
       "inLanguage": "en",
       "publisher": {
         "@type": "Organization",
-        "name": "The Brussels Times",
-        "description": "BANHALMI creates leadership portraits, brand photography, employer-branding images and event photography between Vienna and Budapest. Every project begins by learning about the people, the organisation and where the photographs will be used.",
-        "slogan": "Photographs with a story to tell. Clear visual guidance when the project needs it.",
-        "knowsAbout": [
-          "strategic visual partnership",
-          "leadership positioning",
-          "corporate visual identity",
-          "executive portraiture",
-          "employer branding",
-          "event communication",
-          "visual reputation"
-        ]
+        "name": "The Brussels Times"
       },
       "about": {
         "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026"
@@ -583,18 +528,7 @@
       "inLanguage": "en",
       "publisher": {
         "@type": "Organization",
-        "name": "The Eastern Herald",
-        "description": "BANHALMI creates leadership portraits, brand photography, employer-branding images and event photography between Vienna and Budapest. Every project begins by learning about the people, the organisation and where the photographs will be used.",
-        "slogan": "Photographs with a story to tell. Clear visual guidance when the project needs it.",
-        "knowsAbout": [
-          "strategic visual partnership",
-          "leadership positioning",
-          "corporate visual identity",
-          "executive portraiture",
-          "employer branding",
-          "event communication",
-          "visual reputation"
-        ]
+        "name": "The Eastern Herald"
       },
       "about": {
         "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026"
@@ -613,18 +547,7 @@
       "inLanguage": "en",
       "publisher": {
         "@type": "Organization",
-        "name": "UA.NEWS",
-        "description": "BANHALMI creates leadership portraits, brand photography, employer-branding images and event photography between Vienna and Budapest. Every project begins by learning about the people, the organisation and where the photographs will be used.",
-        "slogan": "Photographs with a story to tell. Clear visual guidance when the project needs it.",
-        "knowsAbout": [
-          "strategic visual partnership",
-          "leadership positioning",
-          "corporate visual identity",
-          "executive portraiture",
-          "employer branding",
-          "event communication",
-          "visual reputation"
-        ]
+        "name": "UA.NEWS"
       },
       "about": {
         "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026"
@@ -643,18 +566,7 @@
       "inLanguage": "en",
       "publisher": {
         "@type": "Organization",
-        "name": "Spectre Journal",
-        "description": "BANHALMI creates leadership portraits, brand photography, employer-branding images and event photography between Vienna and Budapest. Every project begins by learning about the people, the organisation and where the photographs will be used.",
-        "slogan": "Photographs with a story to tell. Clear visual guidance when the project needs it.",
-        "knowsAbout": [
-          "strategic visual partnership",
-          "leadership positioning",
-          "corporate visual identity",
-          "executive portraiture",
-          "employer branding",
-          "event communication",
-          "visual reputation"
-        ]
+        "name": "Spectre Journal"
       },
       "about": {
         "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026"
@@ -673,18 +585,7 @@
       "inLanguage": "en",
       "publisher": {
         "@type": "Organization",
-        "name": "Politics UK",
-        "description": "BANHALMI creates leadership portraits, brand photography, employer-branding images and event photography between Vienna and Budapest. Every project begins by learning about the people, the organisation and where the photographs will be used.",
-        "slogan": "Photographs with a story to tell. Clear visual guidance when the project needs it.",
-        "knowsAbout": [
-          "strategic visual partnership",
-          "leadership positioning",
-          "corporate visual identity",
-          "executive portraiture",
-          "employer branding",
-          "event communication",
-          "visual reputation"
-        ]
+        "name": "Politics UK"
       },
       "about": {
         "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026"
@@ -703,18 +604,7 @@
       "inLanguage": "en",
       "publisher": {
         "@type": "Organization",
-        "name": "American Thinker",
-        "description": "BANHALMI creates leadership portraits, brand photography, employer-branding images and event photography between Vienna and Budapest. Every project begins by learning about the people, the organisation and where the photographs will be used.",
-        "slogan": "Photographs with a story to tell. Clear visual guidance when the project needs it.",
-        "knowsAbout": [
-          "strategic visual partnership",
-          "leadership positioning",
-          "corporate visual identity",
-          "executive portraiture",
-          "employer branding",
-          "event communication",
-          "visual reputation"
-        ]
+        "name": "American Thinker"
       },
       "about": {
         "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026"
@@ -733,18 +623,7 @@
       "inLanguage": "en",
       "publisher": {
         "@type": "Organization",
-        "name": "The Military Analyst",
-        "description": "BANHALMI creates leadership portraits, brand photography, employer-branding images and event photography between Vienna and Budapest. Every project begins by learning about the people, the organisation and where the photographs will be used.",
-        "slogan": "Photographs with a story to tell. Clear visual guidance when the project needs it.",
-        "knowsAbout": [
-          "strategic visual partnership",
-          "leadership positioning",
-          "corporate visual identity",
-          "executive portraiture",
-          "employer branding",
-          "event communication",
-          "visual reputation"
-        ]
+        "name": "The Military Analyst"
       },
       "about": {
         "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026"
@@ -756,7 +635,7 @@
     },
     {
       "@type": "Person",
-      "@id": "https://www.banhalmiphotography.com/speier-viko/#person",
+      "@id": "https://www.vikospeier.com/#person",
       "name": "Viko Speier",
       "alternateName": [
         "Speier Vikó",
@@ -806,7 +685,7 @@
       "sameAs": [
         "https://www.vikospeier.com/hu/about",
         "https://www.linkedin.com/in/vikospeier/",
-        "https://www.vikospeier.com/#person"
+        "https://www.banhalmiphotography.com/speier-viko/#person"
       ],
       "knowsAbout": [
         "fashion photography",

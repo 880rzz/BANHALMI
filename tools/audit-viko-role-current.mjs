@@ -44,7 +44,7 @@ function verifyGraph(data,label,locale){
    assert.equal(om?.url,'https://explore.omsystem.com/',label+' lost OM SYSTEM personal role');
    assert.ok(!om?.description&&!om?.slogan&&!om?.knowsAbout,label+' confuses OM SYSTEM with BANHALMI');
    assert.equal(id(value.workLocation),VIKO_PLACE,label+' lost own Budapest professional base');
-   assert.ok(asList(value.sameAs).includes('https://www.vikospeier.com/#person'),label+' lost independent person identity');
+   assert.ok(asList(value.sameAs).includes('https://www.banhalmiphotography.com/speier-viko/#person'),label+' lost independent person identity');
    assert.ok(asList(value.subjectOf).some(x=>id(x)==='https://www.banhalmiphotography.com/people-roles.json'),label+' lacks evidence boundary');
    if(Array.isArray(value.description)){
     for(const [language,statement] of Object.entries(vikoRelationshipByLanguage))assert.ok(value.description.some(x=>x['@language']===language&&x['@value']?.includes(statement)),label+' lacks localized independent relationship description '+language);

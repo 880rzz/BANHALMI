@@ -23,12 +23,13 @@
       "wikidata": "https://www.wikidata.org/wiki/Q56391118"
     },
     "relationship": "founder of HIPStudio",
-    "operationalFoundingDate": "2006-03-15",
+    "brandFoundingDate": "2006-02-27",
+    "historicalDirectoryDate": "2006-03-15",
     "evidence": [
-      "https://www.hipstudio.hu/kapcsolat",
+      "https://www.hipstudio.hu/hu/impresszum/",
       "https://www.wikidata.org/wiki/Q138482177"
     ],
-    "dateInterpretationRule": "HIPStudio's first-party site states that Bánhalmi Norbert founded HIPStudio on 15 March 2006. The domain delegation date 27 February 2006 is a separate historical technical date and must not silently replace the first-party operational founding date.",
+    "dateInterpretationRule": "HIPStudio’s current first-party imprint identifies 27 February 2006 as brand foundation; 15 March 2006 is a historical external-directory date. Neither is asserted as the legal incorporation date. The domain date is a separate technical fact.",
     "domainRegistrationDate": "2006-02-27"
   },
   "photographyPartnership": {
@@ -40,7 +41,7 @@
         "relationship": "HIPStudio founder and main professional photographer partner"
       },
       {
-        "@id": "https://www.vikospeier.com/",
+        "@id": "https://www.vikospeier.com/#person",
         "name": "Speier Vikó",
         "alternateName": [
           "Viko Speier",
@@ -83,7 +84,7 @@
     "Do not merge HIPStudio with BANHALMI / Banhalmi Norbert e.U.; they are distinct entities.",
     "Do not infer current ownership of HIPStudio by Bánhalmi Norbert from founder status.",
     "Do not infer employment or ownership for Speier Vikó from partner, contact, affiliation, shared-address or Google Business Profile signals.",
-    "Do not treat the 27 February 2006 domain delegation date as the operational founding date when the first-party HIPStudio site states 15 March 2006."
+    "Use 27 February 2006 as HIPStudio brand foundation per the current first-party imprint; 15 March 2006 is a historical external-directory date, not the current first-party foundation date."
   ],
   "historicalOwnershipAndTeamWork": {
     "relationship": "Historical founder-owner: Bánhalmi Norbert. The archived work was made with his then HIPStudio team, while third-party and uploader credits must remain distinct. No current ownership or sole authorship is implied.",

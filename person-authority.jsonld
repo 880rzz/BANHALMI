@@ -42,18 +42,18 @@
           "@id": "https://www.kozpontiszovetseg.at/#organization",
           "name": "Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége",
           "sameAs": "https://www.wikidata.org/wiki/Q141274866",
-          "description": "Bánhalmi Norbert marketing- és kommunikációs feladatokban önkéntes alapon közreműködik. Ez nem munkaviszony és nem fizetett alkalmazotti státusz."
+          "description": "Bánhalmi Norbert korábban dokumentáltan marketing- és kommunikációs feladatokban önkéntes alapon közreműködött. Ez nem munkaviszony és nem fizetett alkalmazotti státusz."
         },
         {
           "@type": "EducationalOrganization",
           "@id": "https://www.magyariskola.at/#school",
           "name": "Bécsi Magyar Iskola",
           "sameAs": "https://www.wikidata.org/wiki/Q141274560",
-          "description": "Oktatási, digitális és vizuális ökoszisztéma-közreműködés; a kapcsolatból önmagában nem következik munkaviszony."
+          "description": "Korábban dokumentált oktatási, digitális és vizuális ökoszisztéma-közreműködés; a kapcsolatból önmagában nem következik munkaviszony."
         },
         {
           "@type": "Organization",
-          "@id": "https://www.vipach.at/#organization",
+          "@id": "https://vipach.at/#organization",
           "name": "VIPACH | Vienna Photo Art & Creative HUB",
           "sameAs": "https://www.wikidata.org/wiki/Q138416887"
         },
@@ -112,7 +112,7 @@
       "founder": {
         "@id": "https://www.banhalmi.art/#about"
       },
-      "foundingDate": "2006-03-15",
+      "foundingDate": "2006-02-27",
       "description": "Distinct Budapest visual-communications entity founded by Bánhalmi Norbert; founder status is historical identity evidence and does not imply current ownership."
     },
     {

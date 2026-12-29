@@ -409,7 +409,7 @@
     },
     {
       "@type": "Person",
-      "@id": "https://www.banhalmiphotography.com/speier-viko/#person",
+      "@id": "https://www.vikospeier.com/#person",
       "name": "Viko Speier",
       "alternateName": [
         "Speier Vikó",
@@ -443,7 +443,7 @@
       "sameAs": [
         "https://www.vikospeier.com/hu/about",
         "https://www.linkedin.com/in/vikospeier/",
-        "https://www.vikospeier.com/#person"
+        "https://www.banhalmiphotography.com/speier-viko/#person"
       ],
       "description": [
         {
@@ -479,7 +479,7 @@
       "founder": {
         "@id": "https://www.banhalmi.art/#about"
       },
-      "foundingDate": "2006-03-15",
+      "foundingDate": "2006-02-27",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Lágymányosi utca 15.",
@@ -487,14 +487,14 @@
         "addressLocality": "Budapest",
         "addressCountry": "HU"
       },
-      "description": "Distinct Budapest visual-communications entity founded by Bánhalmi Norbert; founder status does not imply current ownership. Operational founding date is 2006-03-15; domain/impressum date 2006-02-27 is separate and must not silently replace foundingDate.",
+      "description": "Distinct Budapest visual-communications entity founded by Bánhalmi Norbert; founder status does not imply current ownership. Current first-party brand foundation date is 2006-02-27; the historical external-directory date 2006-03-15 is distinct. Legal incorporation date is not asserted.",
       "additionalProperty": [
         {
           "@type": "PropertyValue",
-          "propertyID": "domainRegistrationDate",
-          "name": "HIPStudio domain / impressum date (not Schema foundingDate)",
-          "value": "2006-02-27",
-          "description": "Separate historical technical/impressum date; must not replace operational foundingDate 2006-03-15."
+          "propertyID": "historicalDirectoryDate",
+          "name": "HIPStudio historical external-directory date (not Schema foundingDate)",
+          "value": "2006-03-15",
+          "description": "Historical external-directory date; it must not replace the first-party brand foundingDate 2006-02-27."
         }
       ]
     },
