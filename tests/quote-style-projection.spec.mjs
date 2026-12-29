@@ -25,6 +25,14 @@ async function snapshot(page) {
   return page.evaluate(async (anchors) => {
     const present=anchors.filter(a=>document.getElementsByClassName(a).length);
     const elements=[...document.querySelectorAll('html,body,body *')];
+    // The form intentionally creates a unique idempotency UUID per session.
+    // Assert its exact field, hidden semantics, v4 format and matching
+    // default value; compare every other input value literally. Uniqueness
+    // across fresh A1/A2/B sessions is asserted by the caller.
+    const submissionFields=document.querySelectorAll('form[data-smart-quote] input[type=hidden][name=submission_key]');
+    if(submissionFields.length!==1)throw Error('Expected exactly one hidden quote submission_key');
+    const submissionField=submissionFields[0],submissionKey=submissionField.value;
+    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(submissionKey)||submissionField.defaultValue!==submissionKey)throw Error('Quote submission_key must be a valid session UUID v4 with matching default');
     const encoder=new TextEncoder();
     async function hash(s){const bytes=await crypto.subtle.digest('SHA-256',encoder.encode(s));return [...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');}
     const recorded=[],cachedRects=[];
@@ -63,11 +71,11 @@ async function snapshot(page) {
       const style=properties(st);
       for(const pseudo of ['::before','::after'])style.push([pseudo,properties(getComputedStyle(el,pseudo))]);
       const serialized=JSON.stringify(style);recorded[index]=serialized;
-      const semantic={hidden:el.hasAttribute('hidden'),inert:el.hasAttribute('inert'),open:el.matches('details,dialog')?el.hasAttribute('open'):null,disabled:'disabled' in el?!!el.disabled:null,checked:'checked' in el?!!el.checked:null,selected:'selected' in el?!!el.selected:null,value:el.matches('input,select,textarea')?el.value:null,role:el.getAttribute('role'),href:el.getAttribute('href'),aria:[...el.attributes].filter(a=>a.name.startsWith('aria-')).map(a=>[a.name,a.value]).sort((a,b)=>a[0].localeCompare(b[0])),text:await hash(JSON.stringify(textNodes.map(n=>n.textContent)))};
+      const semantic={hidden:el.hasAttribute('hidden'),inert:el.hasAttribute('inert'),open:el.matches('details,dialog')?el.hasAttribute('open'):null,disabled:'disabled' in el?!!el.disabled:null,checked:'checked' in el?!!el.checked:null,selected:'selected' in el?!!el.selected:null,name:el.getAttribute('name'),type:el.getAttribute('type'),value:el===submissionField?{kind:'per-session-submission-key',format:'uuid-v4',defaultMatches:true}:el.matches('input,select,textarea')?el.value:null,role:el.getAttribute('role'),href:el.getAttribute('href'),aria:[...el.attributes].filter(a=>a.name.startsWith('aria-')).map(a=>[a.name,a.value]).sort((a,b)=>a[0].localeCompare(b[0])),text:await hash(JSON.stringify(textNodes.map(n=>n.textContent)))};
       return {tag:el.tagName,id:el.id,cls:el.getAttribute('class'),visibility,rect,fragments,textRects,semantic,style:await hash(serialized)};
     }));
     window.__quoteParityStyles=recorded;window.__quoteParityCachedRects=cachedRects;
-    return {present,rows,width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,scroll:[scrollX,scrollY],focus:elements.indexOf(document.activeElement),hover:[...document.querySelectorAll(':hover')].map(e=>elements.indexOf(e))};
+    return {present,rows,submissionKey,width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,scroll:[scrollX,scrollY],focus:elements.indexOf(document.activeElement),hover:[...document.querySelectorAll(':hover')].map(e=>elements.indexOf(e))};
   },anchors);
 }
 async function settle(page){
@@ -209,11 +217,13 @@ for(const route of routes)for(const width of widths){
       try{
         const a1=await render(browser,baseURL,route,width,state,projectedCss,'A1',contexts);
         const a2=await render(browser,baseURL,route,width,state,projectedCss,'A2',contexts);
+        expect(new Set([a1.snapshot.submissionKey,a2.snapshot.submissionKey]).size,state+': independent session UUIDs must be unique').toBe(2);
         await compareStyles(a1,a2,state+' A1/A2 control');
         const aa=compareVisualPng(a1.shot,a2.shot);
         if(!aa.exactEqual)saveDiagnostic(state+' A1-A2',[['projected-A1',a1.shot],['projected-A2',a2.shot]],aa);
         expect(visualMetrics(aa),state+': fresh A1/A2 control, zero meaningful pixels before B').toMatchObject({equal:true,meaningfulPixels:0});
         const b=await render(browser,baseURL,route,width,state,authoritativeCss,'B',contexts);
+        expect(new Set([a1.snapshot.submissionKey,a2.snapshot.submissionKey,b.snapshot.submissionKey]).size,state+': all three session UUIDs must be unique').toBe(3);
         await compareStyles(a1,b,state+' A1/B');
         const ab=compareVisualPng(a1.shot,b.shot);
         if(!ab.exactEqual)saveDiagnostic(state+' A1-B',[['projected-A1',a1.shot],['full-B',b.shot]],ab);
