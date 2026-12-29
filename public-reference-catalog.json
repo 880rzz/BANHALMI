@@ -8456,7 +8456,9 @@
         },
         "datePublished": "2026-05-26",
         "creditText": "Bánhalmi Norbert",
-        "citation": [],
+        "citation": [
+          "https://vilagmagyarsag.pte.hu/hu/hirek/ki/bucsu-tarcsai-helgatol-napraforgok-magyar-neptanc-es-nepzene-egyesulet-elnoketol"
+        ],
         "image": {
           "@type": "ImageObject",
           "contentUrl": "https://www.banhalmiphotography.com/assets/img/events/reference-covers/tarcsai-helga-jubilee-rolunk.webp",
