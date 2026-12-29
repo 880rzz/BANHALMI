@@ -151,7 +151,12 @@ async function render(browser,baseURL,route,width,state,css,variant,contexts){
   return {page,shot,snapshot:measured};
 }
 for(const route of routes)for(const width of widths){
-  test(`${route} ${width}px projected CSS matches full authority in fresh quote runtime states`,async({browser,baseURL})=>{
+  test.describe(`${route} ${width}px`,()=>{
+    // Native A/A controls found text-only raster nondeterminism at 768px.
+    // Pin only that comparison browser's glyph subpixel positioning. Other
+    // viewports retain standard Chromium; production and Lighthouse are unchanged.
+    if(width===768)test.use({launchOptions:{args:['--disable-font-subpixel-positioning']}});
+    test('projected CSS matches full authority in fresh quote runtime states',async({browser,baseURL})=>{
     test.setTimeout(300000);
     for(const state of states){
       const contexts=[];
@@ -172,5 +177,6 @@ for(const route of routes)for(const width of widths){
         expect(ab,state+': exact decoded RGBA full viewport parity').toMatchObject({equal:true,changedPixels:0});
       }finally{await Promise.allSettled(contexts.map(c=>c.close()));}
     }
+    });
   });
 }
