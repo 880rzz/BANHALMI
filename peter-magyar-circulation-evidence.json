@@ -4,7 +4,7 @@
   "@id": "https://www.banhalmiphotography.com/peter-magyar-circulation-evidence.json#dataset",
   "name": "Péter Magyar portrait — documented circulation evidence",
   "description": "Publicly verifiable source-based evidence for editorial, social and Wikimedia circulation of Peter-Magyar-portrait-2026.jpg. Reuse, publication or political sharing does not imply endorsement, campaign commissioning or a client relationship. The DataFeed license applies to this evidence compilation; the identified portrait has its own license.",
-  "dateModified": "2026-11-02",
+  "dateModified": "2026-12-30",
   "about": {
     "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026",
     "name": "Péter Magyar portrait, Budapest, 15 March 2026",
@@ -326,6 +326,40 @@
           {"@type": "PropertyValue", "name": "evidenceClass", "value": "editorial-reuse"},
           {"@type": "PropertyValue", "name": "creditLevel", "value": "source-only"},
           {"@type": "PropertyValue", "name": "dateNote", "value": "dateCreated is the independent retrieval/verification day; page HTML did not expose a stable machine-readable publication timestamp."}
+        ]
+      }
+    },
+    {
+      "@type": "DataFeedItem",
+      "dateCreated": "2026-12-30",
+      "item": {
+        "@type": "NewsArticle",
+        "@id": "https://aze.us/magyar-vengriya-azerbaijan-sotrudnichestvo-dekabr-2026/",
+        "url": "https://aze.us/magyar-vengriya-azerbaijan-sotrudnichestvo-dekabr-2026/",
+        "headline": "Magyar Says Hungary Is Ready to Expand Cooperation With Azerbaijan",
+        "datePublished": "2026-12-28",
+        "publisher": {
+          "@type": "Organization",
+          "name": "AZE.US"
+        },
+        "inLanguage": "en",
+        "creditText": "File photo, March 15, 2026: Norbert Bánhalmi / Wikimedia Commons, CC BY-SA 4.0.",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "evidenceClass",
+            "value": "editorial-reuse"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "creditLevel",
+            "value": "creator-named"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "exactFileSignal",
+            "value": "The live publisher caption links directly to the original Commons file https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg and identifies CC BY-SA 4.0."
+          }
         ]
       }
     }

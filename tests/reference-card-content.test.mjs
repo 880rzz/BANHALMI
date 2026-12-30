@@ -89,7 +89,7 @@ test('Each edition links the verified people whose names are already in the proj
 test('The two Vienna Hungarian School charity portrait campaigns remain distinct and source-backed in all three languages',()=>{
  const groups=[['reference-entry-2b5b7bdbd77ad46a3255','https://volksgruppen.orf.at/magyarok/stories/3295966/','https://www.magyariskola.at/tamogatoink','2025-03-06',/90/,/200/,/(?:3[,. ]?500)/],['reference-entry-65e1a7989bb231a5f299','https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/','https://www.magyariskola.at/zongora-projekt','2025-10-27',/24/,/14/,/2025/]];
  const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
- assert.equal(catalog.numberOfItems,283);
+ assert.equal(catalog.numberOfItems,284);
  for(const [id,primary,school,date,...facts] of groups){
   const rows=catalog.itemListElement.filter(x=>x.item.url===primary);assert.equal(rows.length,1);assert.equal(rows[0].item.datePublished,date);assert.ok(rows[0].item.citation.includes(school));
   for(const locale of ['references','hu/referenciak','de-at/referenzen']){
@@ -254,5 +254,30 @@ test('Vikó photo references retain exact credited image provenance; leadership 
  for(const locale of ['speier-viko','de-at/speier-viko','hu/speier-viko']){
   const src=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');assert.equal(src.split('href="'+recognition+'"').length,2);
   const graph=[...src.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(x=>JSON.parse(x[1])['@graph']||[]);const person=graph.find(x=>x['@id']==='https://www.vikospeier.com/#person');assert.ok(person.subjectOf.some(x=>x.url===recognition&&x.datePublished==='2016-10-20'));assert.ok(!JSON.stringify(person.award).includes('Prisma'));
+ }
+});
+
+
+test('AZE.US is a dated credited reuse within the existing EUFÓRIA portrait project in all languages',()=>{
+ const url='https://aze.us/magyar-vengriya-azerbaijan-sotrudnichestvo-dekabr-2026/';
+ const feed=JSON.parse(readFileSync(new URL('../peter-magyar-circulation-evidence.json',import.meta.url),'utf8'));
+ const rows=feed.dataFeedElement.filter(x=>x.item.url===url);
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].item.datePublished,'2026-12-28');
+ assert.equal(rows[0].item.publisher.name,'AZE.US');
+ assert.match(rows[0].item.creditText,/Norbert Bánhalmi.*Wikimedia Commons.*CC BY-SA 4\.0/);
+ assert.equal(rows[0].item.additionalProperty.find(x=>x.name==='evidenceClass').value,'editorial-reuse');
+ const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
+ const matches=catalog.itemListElement.filter(x=>x.item.url===url);
+ assert.equal(matches.length,1);
+ assert.equal(matches[0].item.genre,'Public mention or image use');
+ for(const locale of ['references','hu/referenciak','de-at/referenzen']){
+  const page=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');
+  assert.equal(page.split('href="'+url+'"').length,2);
+  const start=page.indexOf('id="project-euforia"');
+  assert.ok(start>=0);
+  const card=page.slice(start,page.indexOf('</article>',start));
+  assert.ok(card.includes(url)&&card.includes('datetime="2026-12-28"'));
+  assert.ok(card.includes('peter-magyar-commons-reference.webp'));
  }
 });
