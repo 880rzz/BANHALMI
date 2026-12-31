@@ -89,7 +89,7 @@ test('Each edition links the verified people whose names are already in the proj
 test('The two Vienna Hungarian School charity portrait campaigns remain distinct and source-backed in all three languages',()=>{
  const groups=[['reference-entry-2b5b7bdbd77ad46a3255','https://volksgruppen.orf.at/magyarok/stories/3295966/','https://www.magyariskola.at/tamogatoink','2025-03-06',/90/,/200/,/(?:3[,. ]?500)/],['reference-entry-65e1a7989bb231a5f299','https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/','https://www.magyariskola.at/zongora-projekt','2025-10-27',/24/,/14/,/2025/]];
  const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
- assert.equal(catalog.numberOfItems,284);
+ assert.equal(catalog.numberOfItems,285);
  for(const [id,primary,school,date,...facts] of groups){
   const rows=catalog.itemListElement.filter(x=>x.item.url===primary);assert.equal(rows.length,1);assert.equal(rows[0].item.datePublished,date);assert.ok(rows[0].item.citation.includes(school));
   for(const locale of ['references','hu/referenciak','de-at/referenzen']){
@@ -279,5 +279,29 @@ test('AZE.US is a dated credited reuse within the existing EUFÓRIA portrait pro
   const card=page.slice(start,page.indexOf('</article>',start));
   assert.ok(card.includes(url)&&card.includes('datetime="2026-12-28"'));
   assert.ok(card.includes('peter-magyar-commons-reference.webp'));
+ }
+});
+
+test('Kovács Balázs New Year photo reuse preserves the full published graphic, credit and distinct roles',()=>{
+ const source='https://www.linkedin.com/posts/balazs-kovacs-68179243_sixseven-buaezk-prosit2027-share-7544306263224950784-15JU/';
+ const profile='https://at.linkedin.com/in/balazs-kovacs-68179243';
+ const asset='/assets/img/references/media/kovacs-balazs-new-year-2027.webp';
+ const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
+ const rows=catalog.itemListElement.filter(x=>x.item.url===source);
+ assert.equal(rows.length,1);const item=rows[0].item;
+ assert.equal(item.datePublished,'2026-12-31');
+ assert.deepEqual(item.publisher,{'@type':'Person',name:'Balázs Kovács',url:profile});
+ assert.equal(item.image.contentUrl,'https://www.banhalmiphotography.com'+asset);
+ assert.equal(item.image.isBasedOn,source);assert.equal(item.image.creditText,'Bánhalmi Norbert');
+ assert.equal(item.image.creator,undefined);assert.equal(item.image.license,undefined);
+ assert.ok(item.citation.includes('https://www.good-deal.at/hu/'));
+ assert.ok(item.citation.some(x=>x.includes('uni-corvinus.hu')));
+ for(const page of ['references','hu/referenciak','de-at/referenzen']){
+  const html=readFileSync(new URL('../'+page+'/index.html',import.meta.url),'utf8');
+  const cards=[...html.matchAll(/<article[^>]+id="reference-entry-b795ddce195f1a001f51"[\s\S]*?<\/article>/g)];
+  assert.equal(cards.length,1,page);
+  const card=cards[0][0];assert.match(card,/height="1094"/);assert.match(card,/width="840"/);
+  for(const key of [source,profile,asset,'Bánhalmi Norbert','GD Consulting','2026-12-31'])assert.ok(card.includes(key),page+' '+key);
+  assert.doesNotMatch(card,/data-owner-commissioning-client/);
  }
 });

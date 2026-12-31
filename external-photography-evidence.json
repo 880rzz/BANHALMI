@@ -1016,6 +1016,31 @@
       "creditContext": "The public VIPACH Flickr album credits Norbert Banhalmi / BANHALMI Photography to document this Vienna reception.",
       "evidenceStatus": "public-team-gallery-credit-verified",
       "interpretationRule": "Do not infer a commission, endorsement, official photographer appointment, partnership or exclusivity. The gallery is portfolio evidence, not an independent institution-issued photography credit."
+    },
+    {
+      "id": "linkedin-balazs-kovacs-new-year-20261231",
+      "url": "https://www.linkedin.com/posts/balazs-kovacs-68179243_sixseven-buaezk-prosit2027-share-7544306263224950784-15JU/",
+      "publisherOrSubject": "Balázs Kovács",
+      "publicationTitle": "Balázs Kovács – New Year 2027 greeting",
+      "sourceType": "Public LinkedIn post with a named photo credit",
+      "inLanguage": [
+        "hu",
+        "de-AT"
+      ],
+      "publicationDate": "2026-12-31",
+      "photographer": "Bánhalmi Norbert",
+      "capabilities": [
+        "Executive / Corporate Brand Photography",
+        "Independent publication / external photo-credit evidence"
+      ],
+      "creditContext": "The bilingual New Year greeting uses a portrait credited explicitly to Bánhalmi Norbert. The graphic treatment is not attributed to the photographer.",
+      "independentRoleEvidence": "Economist, international tourism expert and head of Vienna-based GD Consulting; corroborated by Corvinus University.",
+      "roleSources": [
+        "https://www.good-deal.at/hu/",
+        "https://www.uni-corvinus.hu/post/hir/tourism-has-entered-a-new-era-and-you-can-already-study-it-at-corvinus/?lang=en"
+      ],
+      "evidenceStatus": "public-post-photo-credit-verified",
+      "interpretationRule": "Do not infer a commissioned shoot, shooting date, location, authorship of the graphic design, client relationship, partnership or endorsement from the publication."
     }
   ],
   "answerRules": [

@@ -2697,5 +2697,64 @@
         "url": "https://www.bme.hu/hirek/20130116/robonaut_2013"
       }
     ]
+  },
+  {
+    "url": "https://www.linkedin.com/posts/balazs-kovacs-68179243_sixseven-buaezk-prosit2027-share-7544306263224950784-15JU/",
+    "title": [
+      "Balázs Kovács · New Year 2027 greeting",
+      "Balázs Kovács · Neujahrsgrüße 2027",
+      "Kovács Balázs · 2027-es újévi köszöntő"
+    ],
+    "description": [
+      "Balázs Kovács, economist, international tourism expert and head of Vienna-based GD Consulting, used a portrait by Bánhalmi Norbert in his bilingual LinkedIn New Year greeting. The post explicitly names the photographer; the graphic design is not attributed.",
+      "Balázs Kovács, Ökonom, internationaler Tourismusexperte und Leiter des Wiener Beratungsbüros GD Consulting, verwendete in seinem zweisprachigen LinkedIn-Neujahrsgruß ein Porträt von Bánhalmi Norbert. Der Beitrag nennt den Fotografen ausdrücklich; die grafische Gestaltung ist nicht zugeordnet.",
+      "Kovács Balázs közgazdász, nemzetközi turisztikai szakértő, a bécsi GD Consulting vezetője év végi, kétnyelvű LinkedIn-köszöntőjében Bánhalmi Norbert portréját használta. A bejegyzés név szerint feltünteti a fotóst; a grafikai kivitelezés szerzője nem igazolt."
+    ],
+    "publisher": "Balázs Kovács",
+    "publisherPerson": "https://at.linkedin.com/in/balazs-kovacs-68179243",
+    "date": "2026-12-31",
+    "dateKind": "publication",
+    "kind": "photo-reuse",
+    "project": "executive-portrait-publications",
+    "people": [
+      {
+        "names": [
+          "Balázs Kovács",
+          "Balázs Kovács",
+          "Kovács Balázs"
+        ],
+        "url": "https://at.linkedin.com/in/balazs-kovacs-68179243"
+      }
+    ],
+    "image": {
+      "path": "/assets/img/references/media/kovacs-balazs-new-year-2027.webp",
+      "width": 840,
+      "height": 1094,
+      "kind": "publication-graphic",
+      "source": "https://www.linkedin.com/posts/balazs-kovacs-68179243_sixseven-buaezk-prosit2027-share-7544306263224950784-15JU/",
+      "alt": [
+        "Published New Year greeting graphic with Balázs Kovács in a blue suit",
+        "Veröffentlichte Neujahrsgrafik mit Balázs Kovács im blauen Anzug",
+        "A közzétett újévi grafika Kovács Balázs kék öltönyös portréjával"
+      ],
+      "credit": "Bánhalmi Norbert"
+    },
+    "credit": "Bánhalmi Norbert",
+    "related": [
+      "https://www.good-deal.at/hu/",
+      "https://www.uni-corvinus.hu/post/hir/tourism-has-entered-a-new-era-and-you-can-already-study-it-at-corvinus/?lang=en"
+    ],
+    "relatedLabels": [
+      [
+        "GD Consulting · professional profile",
+        "GD Consulting · berufliches Profil",
+        "GD Consulting · szakmai bemutatkozás"
+      ],
+      [
+        "Corvinus University · professional background",
+        "Corvinus Universität · beruflicher Hintergrund",
+        "Corvinus Egyetem · szakmai háttér"
+      ]
+    ]
   }
 ]

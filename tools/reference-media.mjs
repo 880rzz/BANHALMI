@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 export const videoPlaylist='https://www.youtube.com/playlist?list=PLwsdxt-KFeDgsRO_a_fSUTJ3RZvivWRgr';
-const approvedKinds=new Set(['interview','report','archive-video','podcast','community','photography','authored-article','membership','participation']);
-const visualKinds=new Set(['video-thumbnail','programme-cover','flickr-cover','owned-project','archival-portrait','publication-photo','public-screenshot','archival-studio']);
+const approvedKinds=new Set(['interview','report','archive-video','podcast','community','photography','authored-article','membership','participation','photo-reuse']);
+const visualKinds=new Set(['video-thumbnail','programme-cover','flickr-cover','owned-project','archival-portrait','publication-photo','public-screenshot','archival-studio','publication-graphic']);
 const art=/^\/(?:exhibitions|books)\/[a-z0-9-]+\.html(?:#[a-z0-9-]+)?$/;
 const triple=v=>Array.isArray(v)&&v.length===3&&v.every(x=>typeof x==='string'&&x.trim().length>0);
 const url=x=>{try {const u=new URL(x); return u.protocol==='https:'&&!u.username&&!u.password&&u.href===x;}catch{return false;}};
@@ -20,6 +20,7 @@ export const mediumLabels={
  'archive-video':['Video in the BANHALMI archive','Video im BANHALMI-Archiv','Videó a BANHALMI archívumában'],
  'podcast':['Podcast','Podcast','Podcast'],
  'community':['Team exhibition','Gemeinschaftsausstellung','Csapatkiállítás'],
+ 'photo-reuse':['Documented public photo use','Belegte öffentliche Fotonutzung','Igazolt nyilvános képfelhasználás'],
  'photography':['Partner-published photo work','Von Partnern veröffentlichte Fotoarbeit','Partner által közölt fotós munka']
 };
 export const visualLabels={
@@ -29,6 +30,7 @@ export const visualLabels={
  'flickr-cover':['Official Flickr album cover','Offizielles Flickr-Albumtitelbild','Hivatalos Flickr-albumborító'],
  'owned-project':['Image from the project archive, not from the article','Bild aus dem Projektarchiv, nicht aus dem Artikel','Kép a projekt archívumából, nem a cikkből'],
  'archival-portrait':['Archival portrait, not the article photograph','Archivporträt, nicht das Artikelfoto','Archív portré, nem a cikk fényképe'],
+ 'publication-graphic':['Original published graphic · photo credit','Veröffentlichte Originalgrafik · Fotocredit','Az eredeti közzétett grafika · fotókredit'],
  'publication-photo':['Photo in the original publication','Foto des Originalbeitrags','Az eredeti poszt fényképe'],
  'public-screenshot':['Screenshot of the public publication','Screenshot der öffentlichen Veröffentlichung','Képernyőkép a nyilvános megjelenésről']
 };
@@ -42,7 +44,7 @@ for(const e of mediaRows){
  const key=e.videoId?'youtube:'+e.videoId:e.url;
  if(seen.has(key)||!url(e.url)||!projects.has(e.project)||!triple(e.title)||!triple(e.description)||!approvedKinds.has(e.kind)||
     e.relatedLabels&&(!Array.isArray(e.related)||!Array.isArray(e.relatedLabels)||e.relatedLabels.length!==e.related.length||!e.relatedLabels.every(triple))||
-    typeof e.publisher!=='string'||e.originalSource&&!url(e.originalSource)||e.profileIdentifier&&!/^[A-Z0-9]+$/.test(e.profileIdentifier)||
+    typeof e.publisher!=='string'||e.publisherPerson&&!url(e.publisherPerson)||e.originalSource&&!url(e.originalSource)||e.profileIdentifier&&!/^[A-Z0-9]+$/.test(e.profileIdentifier)||
     e.relatedEvent&&(!e.originalSource||!triple(e.relatedEvent.text)||!/^\d{4}-\d{2}-\d{2}$/.test(e.relatedEvent.date)||!e.relatedEvent.name)||e.date&&!/^\d{4}(?:-\d\d(?:-\d\d)?)?$/.test(e.date)||
     e.archiveUploadDate&&(!e.videoId||e.dateKind!=='event'||!/^\d{4}-\d{2}-\d{2}$/.test(e.archiveUploadDate))||
     e.people&&(!Array.isArray(e.people)||e.people.some(p=>!triple(p.names)||!url(p.url)||p.names.some((name,i)=>!e.description[i].includes(name))))||
