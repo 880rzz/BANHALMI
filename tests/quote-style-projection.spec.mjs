@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, chromium } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { excludedAnchors } from '../tools/quote-style-projection.mjs';
@@ -74,8 +74,7 @@ async function snapshot(page) {
       const semantic={hidden:el.hasAttribute('hidden'),inert:el.hasAttribute('inert'),open:el.matches('details,dialog')?el.hasAttribute('open'):null,disabled:'disabled' in el?!!el.disabled:null,checked:'checked' in el?!!el.checked:null,selected:'selected' in el?!!el.selected:null,name:el.getAttribute('name'),type:el.getAttribute('type'),value:el===submissionField?{kind:'per-session-submission-key',format:'uuid-v4',defaultMatches:true}:el.matches('input,select,textarea')?el.value:null,role:el.getAttribute('role'),href:el.getAttribute('href'),aria:[...el.attributes].filter(a=>a.name.startsWith('aria-')).map(a=>[a.name,a.value]).sort((a,b)=>a[0].localeCompare(b[0])),text:await hash(JSON.stringify(textNodes.map(n=>n.textContent)))};
       return {tag:el.tagName,id:el.id,cls:el.getAttribute('class'),visibility,rect,fragments,textRects,semantic,style:await hash(serialized)};
     }));
-    window.__quoteParityStyles=recorded;window.__quoteParityCachedRects=cachedRects;
-    return {present,rows,submissionKey,width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,scroll:[scrollX,scrollY],focus:elements.indexOf(document.activeElement),hover:[...document.querySelectorAll(':hover')].map(e=>elements.indexOf(e))};
+    return {present,rows,submissionKey,recorded,cachedRects,width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,scroll:[scrollX,scrollY],focus:elements.indexOf(document.activeElement),hover:[...document.querySelectorAll(':hover')].map(e=>elements.indexOf(e))};
   },anchors);
 }
 async function settle(page){
@@ -131,13 +130,13 @@ async function compareStyles(a,b,state){
   expect([y.width,y.height,y.scroll,y.focus,y.hover],state+': document geometry, scroll, focus and hover').toEqual([x.width,x.height,x.scroll,x.focus,x.hover]);
   const differences=[];
   for(let i=0;i<Math.min(y.rows.length,x.rows.length);i++)if(JSON.stringify(y.rows[i])!==JSON.stringify(x.rows[i]))differences.push({index:i,projected:x.rows[i],full:y.rows[i]});
-  const [cachedA,cachedB]=await Promise.all([a.page,b.page].map(page=>page.evaluate(()=>window.__quoteParityCachedRects)));
+  const [cachedA,cachedB]=[x.cachedRects,y.cachedRects];
   const hiddenCache=[];
   for(let i=0;i<Math.min(x.rows.length,y.rows.length);i++)if(!x.rows[i].visibility.rendered&&!y.rows[i].visibility.rendered&&JSON.stringify(cachedA[i])!==JSON.stringify(cachedB[i]))hiddenCache.push({index:i,tag:x.rows[i].tag,href:x.rows[i].semantic.href,reason:x.rows[i].visibility.reason,projected:cachedA[i],full:cachedB[i]});
   if(hiddenCache.length)console.log('QUOTE-NONRENDERED-NATIVE-CACHE',state,JSON.stringify(hiddenCache));
   if(differences.length){
     const indices=differences.slice(0,10).map(d=>d.index);
-    const [left,right]=await Promise.all([a.page,b.page].map(page=>page.evaluate(indices=>indices.map(index=>JSON.parse(window.__quoteParityStyles[index])),indices)));
+    const [left,right]=[x,y].map(sample=>indices.map(index=>JSON.parse(sample.recorded[index])));
     const details=indices.map((index,i)=>{const a=new Map(left[i]),b=new Map(right[i]);return {index,properties:[...new Set([...a.keys(),...b.keys()])].filter(k=>JSON.stringify(a.get(k))!==JSON.stringify(b.get(k))).map(k=>({property:k,projected:a.get(k),full:b.get(k)})).slice(0,15)};});
     console.error('QUOTE-PARITY-DIFFERENCES',state,JSON.stringify(details));
   }
@@ -160,13 +159,32 @@ async function interact(page,state){
     // Open mobile footer accordion summaries and native contact disclosures;
     // desktop accordion columns are already open by their normal runtime.
     for(const details of await page.locator('.site-footer details.footer-accordion').all()){
-      if(!await details.evaluate(d=>d.open))await details.locator('summary').click();
+      if(!await details.evaluate(d=>d.open)){
+        const summary=details.locator('summary');
+        await summary.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+        await settle(page);
+        await summary.click();
+        await expect(details).toHaveAttribute('open','');
+        await settle(page);
+      }
       await expect(details).toHaveAttribute('open','');
     }
     for(const details of await page.locator('.site-footer details.footer-contact-disclosure').all()){
-      if(!await details.evaluate(d=>d.open))await details.locator('summary').click();
+      if(!await details.evaluate(d=>d.open)){
+        const summary=details.locator('summary');
+        await summary.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+        await settle(page);
+        await summary.click();
+        await expect(details).toHaveAttribute('open','');
+        await settle(page);
+      }
       await expect(details).toHaveAttribute('open','');
     }
+    // Explicitly reveal the last opened control in the same viewport rather
+    // than comparing Playwright's incidental actionability-scroll offsets.
+    // The real interaction, focus, full DOM geometry and pixels remain checked.
+    await page.locator('.site-footer details.footer-contact-disclosure > summary').last().evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+    await settle(page);
     return;
   }
   const details=page.locator('#quote-calculator');if(!await details.evaluate(n=>n.open))await details.locator('summary').first().click();
@@ -193,42 +211,51 @@ async function assertRuntimeReady(page,width,state){
     await expect(page.locator('[data-smart-quote]')).toHaveAttribute('data-private-event-active',String(state==='private event'||state==='information dialog'));
   }
 }
-async function render(browser,baseURL,route,width,state,css,variant,contexts){
-  const context=await browser.newContext({baseURL,viewport:{width,height:900},reducedMotion:'reduce',deviceScaleFactor:1});contexts.push(context);
-  const page=await context.newPage();let cssRequests=0;
-  await page.route('**/*',route=>new URL(route.request().url()).origin===new URL(baseURL).origin?route.continue():route.abort());
-  await mockTurnstile(page);
-  await page.route(/\/assets\/css\/quote-runtime\.css\?v=design-quote-[a-f0-9]+$/,async route=>{
-    cssRequests++;await route.fulfill({status:200,contentType:'text/css; charset=utf-8',headers:{'cache-control':'no-store'},body:css});
-  });
-  await page.goto(route,{waitUntil:'networkidle'});
-  expect(cssRequests,variant+': single exact local CSS response').toBe(1);
-  expect(await page.locator('link[rel=stylesheet]').count()).toBe(1);
-  await interact(page,state);await assertRuntimeReady(page,width,state);
-  const shot=await stableScreenshot(page,state+' '+variant);
-  const measured=await snapshot(page);
-  return {page,shot,snapshot:measured};
+async function render(baseURL,route,width,state,css,variant){
+  // Fresh renderer process as well as fresh storage for each control/variant.
+  // Identical CSS A/A captures previously differed only on small glyphs,
+  // despite exact computed styles and text geometry. Avoid cross-page
+  // compositor/glyph-cache state; keep the exact standard Chromium channel,
+  // same screenshots, all assertions and independent UUIDs.
+  const browser=await chromium.launch({channel:'chromium',headless:true,...test.info().project.use.launchOptions});
+  try {
+    const context=await browser.newContext({baseURL,viewport:{width,height:900},reducedMotion:'reduce',deviceScaleFactor:1});
+    const page=await context.newPage();let cssRequests=0;
+    await page.route('**/*',route=>new URL(route.request().url()).origin===new URL(baseURL).origin?route.continue():route.abort());
+    await mockTurnstile(page);
+    await page.route(/\/assets\/css\/quote-runtime\.css\?v=design-quote-[a-f0-9]+$/,async route=>{
+      cssRequests++;await route.fulfill({status:200,contentType:'text/css; charset=utf-8',headers:{'cache-control':'no-store'},body:css});
+    });
+    await page.bringToFront();
+    await page.goto(route,{waitUntil:'networkidle'});
+    expect(cssRequests,variant+': single exact local CSS response').toBe(1);
+    expect(await page.locator('link[rel=stylesheet]').count()).toBe(1);
+    await interact(page,state);await assertRuntimeReady(page,width,state);
+    const shot=await stableScreenshot(page,state+' '+variant);
+    const measured=await snapshot(page);
+    return {shot,snapshot:measured};
+  } finally { await browser.close(); }
 }
 for(const route of routes)for(const width of widths){
-  test(`${route} ${width}px projected CSS matches full authority in fresh quote runtime states`,async({browser,baseURL})=>{
-    test.setTimeout(300000);
+  test(`${route} ${width}px projected CSS matches full authority in fresh quote runtime states`,async({baseURL})=>{
+    // Each of 27 independent full-browser captures now starts a cold process.
+    // This is a QA execution budget, not the unchanged Lighthouse threshold.
+    test.setTimeout(420000);
     for(const state of states){
-      const contexts=[];
-      try{
-        const a1=await render(browser,baseURL,route,width,state,projectedCss,'A1',contexts);
-        const a2=await render(browser,baseURL,route,width,state,projectedCss,'A2',contexts);
-        expect(new Set([a1.snapshot.submissionKey,a2.snapshot.submissionKey]).size,state+': independent session UUIDs must be unique').toBe(2);
-        await compareStyles(a1,a2,state+' A1/A2 control');
-        const aa=compareVisualPng(a1.shot,a2.shot);
-        if(!aa.exactEqual)saveDiagnostic(state+' A1-A2',[['projected-A1',a1.shot],['projected-A2',a2.shot]],aa);
-        expect(visualMetrics(aa),state+': fresh A1/A2 control, zero meaningful pixels before B').toMatchObject({equal:true,meaningfulPixels:0});
-        const b=await render(browser,baseURL,route,width,state,authoritativeCss,'B',contexts);
-        expect(new Set([a1.snapshot.submissionKey,a2.snapshot.submissionKey,b.snapshot.submissionKey]).size,state+': all three session UUIDs must be unique').toBe(3);
-        await compareStyles(a1,b,state+' A1/B');
-        const ab=compareVisualPng(a1.shot,b.shot);
-        if(!ab.exactEqual)saveDiagnostic(state+' A1-B',[['projected-A1',a1.shot],['full-B',b.shot]],ab);
-        expect(visualMetrics(ab),state+': full viewport parity, zero meaningful pixels').toMatchObject({equal:true,meaningfulPixels:0});
-      }finally{await Promise.allSettled(contexts.map(c=>c.close()));}
+      console.log('QUOTE-PARITY-STATE',route,width,state);
+      const a1=await render(baseURL,route,width,state,projectedCss,'A1');
+      const a2=await render(baseURL,route,width,state,projectedCss,'A2');
+      expect(new Set([a1.snapshot.submissionKey,a2.snapshot.submissionKey]).size,state+': independent session UUIDs must be unique').toBe(2);
+      await compareStyles(a1,a2,state+' A1/A2 control');
+      const aa=compareVisualPng(a1.shot,a2.shot);
+      if(!aa.exactEqual)saveDiagnostic(state+' A1-A2',[['projected-A1',a1.shot],['projected-A2',a2.shot]],aa);
+      expect(visualMetrics(aa),state+': fresh A1/A2 control, zero meaningful pixels before B').toMatchObject({equal:true,meaningfulPixels:0});
+      const b=await render(baseURL,route,width,state,authoritativeCss,'B');
+      expect(new Set([a1.snapshot.submissionKey,a2.snapshot.submissionKey,b.snapshot.submissionKey]).size,state+': all three session UUIDs must be unique').toBe(3);
+      await compareStyles(a1,b,state+' A1/B');
+      const ab=compareVisualPng(a1.shot,b.shot);
+      if(!ab.exactEqual)saveDiagnostic(state+' A1-B',[['projected-A1',a1.shot],['full-B',b.shot]],ab);
+      expect(visualMetrics(ab),state+': full viewport parity, zero meaningful pixels').toMatchObject({equal:true,meaningfulPixels:0});
     }
   });
 }
