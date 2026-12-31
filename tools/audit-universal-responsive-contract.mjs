@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { stylesheetFor } from './quote-style-projection.mjs';
 
 const root='.';
 const pages=[];
@@ -14,8 +15,8 @@ fail(css.includes('overflow-x:clip')||css.includes('overflow-x:hidden'),'horizon
 for(const file of pages){
   const html=fs.readFileSync(file,'utf8');
   const rel=path.relative(root,file).replaceAll('\\','/');
-  const stylesheet=(html.match(/<link[^>]+rel=["'][^"']*stylesheet[^"']*["'][^>]*>/gi)||[]).filter(tag=>/assets\/css\/site\.css\?v=/i.test(tag));
-  fail(stylesheet.length===1,`${rel} must discover exactly one versioned assets/css/site.css`);
+  const stylesheet=(html.match(/<link[^>]+rel=["'][^"']*stylesheet[^"']*["'][^>]*>/gi)||[]);
+  fail(stylesheet.length===1&&stylesheet[0].includes('/'+stylesheetFor(rel)+'?v=design-'),`${rel} must discover exactly one versioned route-authorized stylesheet`);
   fail(!/<style\b/i.test(html),`${rel} contains a page-local style block; use the canonical stylesheet`);
   fail(!/\sstyle\s*=/.test(html),`${rel} contains an inline style attribute; use the canonical stylesheet`);
 }

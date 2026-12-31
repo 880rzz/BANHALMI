@@ -9,7 +9,8 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
 const budgets={
- 'assets/css/site.css':0
+ 'assets/css/site.css':0,
+ 'assets/css/quote-runtime.css':0 // Generated exact projection; it cannot add priority debt.
 };
 const cssFiles=fs.readdirSync('assets/css').filter(name=>name.endsWith('.css'))
  .map(name=>'assets/css/'+name).sort();

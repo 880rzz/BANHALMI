@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { stylesheetFor, quoteProjection } from './quote-style-projection.mjs';
 
 const files=[];const skip=new Set(['.git','node_modules','.github','artifacts','_site']);
 function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){if(skip.has(entry.name))continue;const full=path.join(dir,entry.name);if(entry.isDirectory())walk(full);else if(entry.isFile()&&entry.name.endsWith('.html'))files.push(full);}}
@@ -11,17 +12,18 @@ if(tokens.size!==1)errors.push(`source HTML must use exactly one site.css token,
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
 console.log(`CSS cache-token audit passed: ${references} site.css references share one canonical token ${[...tokens][0]}.`);
 
-// Single-source contract: every source page must parser-discover only site.css.
+// Single maintained source; only the three quote routes may use its reproducible projection.
+quoteProjection(process.cwd(),false);
 const cssFiles=fs.readdirSync('assets/css').filter(name=>name.endsWith('.css'));
-if(cssFiles.length!==1||cssFiles[0]!=='site.css')throw Error('Expected exactly one maintained CSS source: site.css');
+if(JSON.stringify(cssFiles.sort())!==JSON.stringify(['quote-runtime.css','site.css']))throw Error('Expected site.css and its single generated quote projection');
 for(const file of files){
   const html=fs.readFileSync(file,'utf8');
   if(html.includes('/assets/css/fluid-4k-rhythm.css')||html.includes('data-fluid-4k-rhythm'))
     throw Error(file+': legacy secondary stylesheet reintroduced');
-  const directStyles=[...html.matchAll(/<link\b(?=[^>]*\bhref=(["'])\/assets\/css\/site\.css\?v=[^"']+\1)[^>]*>/gi)];
-  if(directStyles.length!==1)throw Error(file+': expected one parser-discovered canonical site.css link, got '+directStyles.length);
+  const directStyles=[...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']([^"']+)["'][^>]*>/gi)];
+  const expected='/'+stylesheetFor(file)+'?v=design-'; if(directStyles.length!==1||!directStyles[0][1].startsWith(expected))throw Error(file+': expected exactly one parser-discovered route stylesheet '+expected);
 }
-console.log('Canonical CSS source audit passed: one site.css, '+files.length+' HTML pages with one versioned CSS link each.');
+console.log('Canonical CSS source audit passed: one maintained site.css, one exact quote projection, '+files.length+' HTML pages each with one versioned stylesheet.');
 
 // Homepage service names are owned by the service section, not the brand hero.
 // The service cards are the only article-level owner map on each homepage.

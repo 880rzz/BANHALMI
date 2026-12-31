@@ -6643,6 +6643,10 @@ html body main :is(.linklist,.ticks,ul.socials,.footer-social-links,.nav-links,u
     white-space:normal;
   }
 
+  /* Before the consent layout is resolved, do not paint the mobile estimate
+     as a fixed/composited layer. First-visit cookie display must keep it in
+     normal document flow from its initial paint, even if JS is delayed. */
+  html body:not([data-cookie-layout-ready="true"]) [data-quote-root] .quote-summary-card,
   html body:has(.cookie.show) [data-quote-root] .quote-summary-card,
   html body:has([data-smart-quote] :is(input:not([type=radio],[type=checkbox],[type=hidden]),select,textarea):focus) [data-quote-root] .quote-summary-card {
     position:static;

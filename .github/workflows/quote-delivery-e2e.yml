@@ -13,6 +13,13 @@ on:
       - 'assets/js/monthly-photography.js'
       - 'tests/monthly-photography.spec.mjs'
       - 'assets/css/site.css'
+      - 'assets/css/quote-runtime.css'
+      - 'tools/quote-style-projection.mjs'
+      - 'tests/quote-style-projection.spec.mjs'
+      - 'tests/helpers/visual-parity.mjs'
+      - 'tests/visual-parity-comparator.test.mjs'
+      - 'package.json'
+      - 'package-lock.json'
       - 'tests/quote-hardening.spec.mjs'
       - 'tests/quote-calculator.spec.mjs'
       - 'tests/helpers/turnstile.mjs'
@@ -52,11 +59,26 @@ jobs:
         run: npm test
       - name: Verify EN/HU/DE quote and contact mock responses without external emails
         run: npx playwright test tests/quote-delivery-fail-closed.spec.mjs tests/contact-delivery-attribution.spec.mjs tests/monthly-photography.spec.mjs --workers=2
+      - name: Verify projected quote stylesheet against full authority in all locales and runtime states
+        # A/A rasterization varied between independent pages at 768/1440 px
+        # during concurrent Chromium workers. Isolate visual captures without
+        # relaxing any computed-style or pixel-parity assertion.
+        run: npx playwright test tests/quote-style-projection.spec.mjs --workers=1
+      - name: Preserve exact raw and classified quote visual diagnostics
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: quote-parity-diagnostics-${{ github.sha }}
+          path: |
+            test-results/**/*.png
+            test-results/**/*-metrics.json
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Verify direct portrait selection and description scale
         run: npx playwright test tests/quote-hardening.spec.mjs tests/quote-calculator.spec.mjs --grep 'direct portrait package|explicit tap on the already selected|a saved explicit portrait|quote description scale' --workers=2
 
   # Pre-merge performance evidence for quote/CSS changes. The exact same
-  # mobile thresholds and six URLs as the production gate are used, but this
+  # mobile/desktop thresholds and six URLs as the production gate are used, but this
   # job has no Pages environment, deployment authority, or external emails.
   quote-mobile-performance:
     runs-on: ubuntu-latest
@@ -73,11 +95,15 @@ jobs:
           printf '%s\n' "$GITHUB_SHA" > _site/deployment-sha.txt
       - name: Run existing production mobile Lighthouse thresholds before merge
         run: npx --yes @lhci/cli@0.15.1 autorun --config=./lighthouserc.mobile.cjs
-      - name: Preserve local mobile performance evidence
+      - name: Run existing production desktop Lighthouse thresholds before merge
+        run: npx --yes @lhci/cli@0.15.1 autorun --config=./lighthouserc.desktop.cjs
+      - name: Preserve local mobile and desktop performance evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
           name: quote-mobile-preflight-${{ github.sha }}
-          path: artifacts/lighthouse-mobile/*.report.json
+          path: |
+            artifacts/lighthouse-mobile/*.report.json
+            artifacts/lighthouse-desktop/*.report.json
           if-no-files-found: warn
           retention-days: 7

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { stylesheetFor } from './quote-style-projection.mjs';
 
 const root = path.resolve(process.argv[2] || '.');
 const ignored = new Set(['.git', 'node_modules', '_site', 'artifacts']);
@@ -19,10 +20,10 @@ function audit(file) {
   const html = fs.readFileSync(file, 'utf8');
   audited += 1;
   const rel = path.relative(root, file).replaceAll('\\', '/');
-  const canonical = html.match(/<link\b[^>]*rel="stylesheet"[^>]*href="\/assets\/css\/site\.css[^"]*"[^>]*>/gi) || [];
-  if (canonical.length !== 1) failures.push(`${rel}: expected exactly one render-blocking site.css link, found ${canonical.length}`);
-  if (/href="\/assets\/css\/site\.css[^"]*"[^>]*media="print"/i.test(html)) failures.push(`${rel}: site.css must not use the print/onload deferral pattern`);
-  if (/rel="preload"[^>]*as="style"[^>]*href="\/assets\/css\/site\.css/i.test(html)) failures.push(`${rel}: site.css must not be preloaded as a deferred stylesheet`);
+  const canonical = html.match(/<link\b[^>]*rel="stylesheet"[^>]*href="[^"]*"[^>]*>/gi) || [];
+  if (canonical.length !== 1 || !canonical[0].includes('/'+stylesheetFor(rel)+'?v=design-')) failures.push(`${rel}: expected exactly one render-blocking route-authorized stylesheet link, found ${canonical.length}`);
+  if (/href="\/assets\/css\/(?:site|quote-runtime)\.css[^"]*"[^>]*media="print"/i.test(html)) failures.push(`${rel}: site.css must not use the print/onload deferral pattern`);
+  if (/rel="preload"[^>]*as="style"[^>]*href="\/assets\/css\/(?:site|quote-runtime)\.css/i.test(html)) failures.push(`${rel}: site.css must not be preloaded as a deferred stylesheet`);
   if (html.includes('class="site-footer"')) {
     const accordions = html.match(/<details\b[^>]*class="[^"]*footer-accordion[^"]*"[^>]*>/gi) || [];
     for (const tag of accordions) if (/\bopen(?:\s|=|>)/i.test(tag)) failures.push(`${rel}: footer accordion must default closed in source markup; desktop runtime owns open state`);
