@@ -60,7 +60,10 @@ jobs:
       - name: Verify EN/HU/DE quote and contact mock responses without external emails
         run: npx playwright test tests/quote-delivery-fail-closed.spec.mjs tests/contact-delivery-attribution.spec.mjs tests/monthly-photography.spec.mjs --workers=2
       - name: Verify projected quote stylesheet against full authority in all locales and runtime states
-        run: npx playwright test tests/quote-style-projection.spec.mjs --workers=2
+        # A/A rasterization varied between independent pages at 768/1440 px
+        # during concurrent Chromium workers. Isolate visual captures without
+        # relaxing any computed-style or pixel-parity assertion.
+        run: npx playwright test tests/quote-style-projection.spec.mjs --workers=1
       - name: Preserve exact raw and classified quote visual diagnostics
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
