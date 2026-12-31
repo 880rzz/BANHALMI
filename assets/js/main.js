@@ -323,6 +323,9 @@
       if (wasAll) window.location.reload();
     });
   }
+  // The estimate can become fixed on narrow screens only after consent
+  // visibility is resolved. No storage or analytics behavior is changed.
+  if (bar && document.querySelector("[data-quote-root]")) document.body.setAttribute("data-cookie-layout-ready", "true");
   document.querySelectorAll("[data-cookie-settings]").forEach(function (button) {
     button.addEventListener("click", function (event) {
       event.preventDefault();

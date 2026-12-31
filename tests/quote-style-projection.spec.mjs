@@ -259,3 +259,52 @@ for(const route of routes)for(const width of widths){
     }
   });
 }
+
+// A consent banner appears only after deferred main.js resolves storage.
+// Force the pre-runtime paint, where a fixed estimate previously migrated
+// to static and Chromium retained a different glyph raster at 768px.
+// The production layout must be static before and after the first-visit
+// banner, then restore the existing fixed estimate after user consent.
+for(const route of routes){
+  test(`${route} 768px estimate layout waits for consent initialization`,async({page,baseURL})=>{
+    await page.setViewportSize({width:768,height:900});
+    await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(baseURL).origin?r.continue():r.abort());
+    await mockTurnstile(page);
+    let releaseMain;
+    const mainGate=new Promise(resolve=>{releaseMain=resolve;});
+    await page.route(/\/assets\/js\/main\.js\?/,async r=>{await mainGate;await r.continue();});
+    try{
+      await page.goto(route,{waitUntil:'commit'});
+      const estimate=page.locator('.quote-summary-card');
+      await expect(estimate).toBeVisible();
+      // Waiting for the existing projected CSS confirms that this checks
+      // the real styled first frame, not browser default document flow.
+      await expect(estimate).toHaveCSS('border-inline-start-width','2px');
+      await expect(page.locator('body')).not.toHaveAttribute('data-cookie-layout-ready','true');
+      await expect(estimate).toHaveCSS('position','static');
+      const before=await estimate.boundingBox();
+      releaseMain();
+      await expect(page.locator('body')).toHaveAttribute('data-cookie-layout-ready','true');
+      await expect(page.locator('.cookie.show [data-decline]')).toBeVisible();
+      await expect(page.locator('[data-pricing-ready="true"]')).toHaveCount(1);
+      await expect(estimate).toHaveCSS('position','static');
+      // The card remains in flow at consent resolution; compare x/width,
+      // because unrelated localized content can update its y/height on init.
+      const shown=await estimate.boundingBox();
+      expect([shown.x,shown.width]).toEqual([before.x,before.width]);
+      await page.locator('.cookie.show [data-decline]').click();
+      await expect(page.locator('.cookie.show')).toHaveCount(0);
+      await expect(estimate).toHaveCSS('position','fixed');
+      await page.locator('[data-cookie-settings]').first().click();
+      await expect(page.locator('.cookie.show')).toBeVisible();
+      await expect(estimate).toHaveCSS('position','static');
+      await page.locator('.cookie.show [data-decline]').click();
+      await expect(estimate).toHaveCSS('position','fixed');
+      // Existing, locally stored essential consent has no banner on reload.
+      await page.reload({waitUntil:'domcontentloaded'});
+      await expect(page.locator('body')).toHaveAttribute('data-cookie-layout-ready','true');
+      await expect(page.locator('.cookie.show')).toHaveCount(0);
+      await expect(estimate).toHaveCSS('position','fixed');
+    }finally{releaseMain();}
+  });
+}
