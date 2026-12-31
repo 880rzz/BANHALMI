@@ -4,7 +4,7 @@
   "@id": "https://www.banhalmiphotography.com/peter-magyar-circulation-evidence.json#dataset",
   "name": "Péter Magyar portrait — documented circulation evidence",
   "description": "Publicly verifiable source-based evidence for editorial, social and Wikimedia circulation of Peter-Magyar-portrait-2026.jpg. Reuse, publication or political sharing does not imply endorsement, campaign commissioning or a client relationship. The DataFeed license applies to this evidence compilation; the identified portrait has its own license.",
-  "dateModified": "2026-12-30",
+  "dateModified": "2026-12-31",
   "about": {
     "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026",
     "name": "Péter Magyar portrait, Budapest, 15 March 2026",
@@ -331,6 +331,45 @@
     },
     {
       "@type": "DataFeedItem",
+      "dateCreated": "2026-12-31",
+      "item": {
+        "@type": "NewsArticle",
+        "@id": "https://vestibaku.com/politics/magyar-vengriya-azerbaijan-sotrudnichestvo-dekabr-2026/",
+        "url": "https://vestibaku.com/politics/magyar-vengriya-azerbaijan-sotrudnichestvo-dekabr-2026/",
+        "headline": "Мадьяр выразил готовность расширять сотрудничество Венгрии с Азербайджаном",
+        "datePublished": "2026-12-28",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Vesti Baku"
+        },
+        "inLanguage": "ru",
+        "creditText": "Архивное фото: Norbert Bánhalmi / Wikimedia Commons, CC BY-SA 4.0, 15 марта 2026 года.",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "evidenceClass",
+            "value": "editorial-reuse"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "creditLevel",
+            "value": "creator-named"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "exactFileSignal",
+            "value": "The original publisher caption identifies Norbert Bánhalmi, 15 March 2026 and CC BY-SA 4.0; its Wikimedia Commons link identifies the original portrait file."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "publicationLineage",
+            "value": "Original Vesti Baku publication; AZE.US names it as the source. Both are part of the same editorial reuse lineage."
+          }
+        ]
+      }
+    },
+    {
+      "@type": "DataFeedItem",
       "dateCreated": "2026-12-30",
       "item": {
         "@type": "NewsArticle",
@@ -359,8 +398,14 @@
             "@type": "PropertyValue",
             "name": "exactFileSignal",
             "value": "The live publisher caption links directly to the original Commons file https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg and identifies CC BY-SA 4.0."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "publicationLineage",
+            "value": "AZE.US identifies Vesti Baku as the source; both publishers credit the same original Commons portrait. This is one editorial reuse lineage, not independent commissions."
           }
-        ]
+        ],
+        "isBasedOn": "https://vestibaku.com/politics/magyar-vengriya-azerbaijan-sotrudnichestvo-dekabr-2026/"
       }
     }
   ],

@@ -1064,7 +1064,7 @@ function renderPortraitSources(i){
     raw.match(/^https:\/\/web\.archive\.org\/web\/\d{14}\/(https:\/\/.+)$/)?.[1]===item['@id'];
    const title=item.headline||item.name;
    put(press,raw,archivedArticle&&title?title+[' (archived copy)',' (archivierte Fassung)',' (archivált változat)'][i]:title,
-    raw.includes('kontrast.at/')?strings.montage:'',item.datePublished||'');
+    raw.includes('kontrast.at/')?strings.montage:raw.includes('aze.us/magyar-vengriya-azerbaijan-sotrudnichestvo-dekabr-2026/')?['Republication from Vesti Baku; the two sources document one editorial reuse lineage, not independent commissions.','Wiederveröffentlichung von Vesti Baku; beide Quellen belegen eine redaktionelle Nachnutzung, keine getrennten Aufträge.','A Vesti Baku újraközlése; a két forrás ugyanazt a szerkesztőségi felhasználási láncot igazolja, nem külön megbízásokat.'][i]:'',item.datePublished||'');
   }
  }
  for(const [url,name] of [
