@@ -4,7 +4,7 @@
   "@id": "https://www.banhalmiphotography.com/peter-magyar-circulation-evidence.json#dataset",
   "name": "Péter Magyar portrait — documented circulation evidence",
   "description": "Publicly verifiable source-based evidence for editorial, social and Wikimedia circulation of Peter-Magyar-portrait-2026.jpg. Reuse, publication or political sharing does not imply endorsement, campaign commissioning or a client relationship. The DataFeed license applies to this evidence compilation; the identified portrait has its own license.",
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-02",
   "about": {
     "@id": "https://www.banhalmiphotography.com/#peter-magyar-portrait-2026",
     "name": "Péter Magyar portrait, Budapest, 15 March 2026",
@@ -37,6 +37,44 @@
     ]
   },
   "dataFeedElement": [
+    {
+      "@type": "DataFeedItem",
+      "dateCreated": "2027-01-02",
+      "item": {
+        "@type": "Article",
+        "@id": "https://justice-paix.cef.fr/hongrie/leurope-tourne-la-page-orban-avant-la-hongrie/",
+        "url": "https://justice-paix.cef.fr/hongrie/leurope-tourne-la-page-orban-avant-la-hongrie/",
+        "headline": "L’Europe tourne la page Orban, avant la Hongrie",
+        "datePublished": "2026-04-28",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Justice & Paix"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Sébastien Maillard"
+        },
+        "inLanguage": "fr",
+        "creditText": "© Norbert Banhalmi – https://commons.wikimedia.org/",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "evidenceClass",
+            "value": "editorial-reuse"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "creditLevel",
+            "value": "creator-named"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "exactFileSignal",
+            "value": "The publisher identifies Péter Magyar and credits Norbert Banhalmi via Wikimedia Commons. The embedded image is a cropped version of the portrait; the generic Commons link does not identify an exact file or prove the publisher’s license wording."
+          }
+        ]
+      }
+    },
     {
       "@type": "DataFeedItem",
       "dateCreated": "2026-04-05",

@@ -89,7 +89,7 @@ test('Each edition links the verified people whose names are already in the proj
 test('The two Vienna Hungarian School charity portrait campaigns remain distinct and source-backed in all three languages',()=>{
  const groups=[['reference-entry-2b5b7bdbd77ad46a3255','https://volksgruppen.orf.at/magyarok/stories/3295966/','https://www.magyariskola.at/tamogatoink','2025-03-06',/90/,/200/,/(?:3[,. ]?500)/],['reference-entry-65e1a7989bb231a5f299','https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/','https://www.magyariskola.at/zongora-projekt','2025-10-27',/24/,/14/,/2025/]];
  const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
- assert.equal(catalog.numberOfItems,286);
+ assert.equal(catalog.numberOfItems,287);
  for(const [id,primary,school,date,...facts] of groups){
   const rows=catalog.itemListElement.filter(x=>x.item.url===primary);assert.equal(rows.length,1);assert.equal(rows[0].item.datePublished,date);assert.ok(rows[0].item.citation.includes(school));
   for(const locale of ['references','hu/referenciak','de-at/referenzen']){
@@ -313,5 +313,31 @@ test('Kovács Balázs New Year photo reuse preserves the full published graphic,
   const card=cards[0][0];assert.match(card,/height="1094"/);assert.match(card,/width="840"/);
   for(const key of [source,profile,asset,'Bánhalmi Norbert','GD Consulting','2026-12-31'])assert.ok(card.includes(key),page+' '+key);
   assert.doesNotMatch(card,/data-owner-commissioning-client/);
+ }
+});
+
+
+test('Justice & Paix is a single credited editorial use in the existing portrait story',()=>{
+ const url='https://justice-paix.cef.fr/hongrie/leurope-tourne-la-page-orban-avant-la-hongrie/';
+ const feed=JSON.parse(readFileSync(new URL('../peter-magyar-circulation-evidence.json',import.meta.url),'utf8'));
+ const matches=feed.dataFeedElement.filter(x=>x.item.url===url);
+ assert.equal(matches.length,1);
+ const item=matches[0].item;
+ assert.equal(item.datePublished,'2026-04-28');
+ assert.equal(item.publisher.name,'Justice & Paix');
+ assert.equal(item.author.name,'Sébastien Maillard');
+ assert.equal(item.inLanguage,'fr');
+ assert.match(item.creditText,/Norbert Banhalmi.*commons.wikimedia.org/);
+ assert.equal(item.additionalProperty.find(x=>x.name==='evidenceClass').value,'editorial-reuse');
+ assert.ok(!item.license);
+ const catalog=JSON.parse(readFileSync(new URL('../public-reference-catalog.json',import.meta.url),'utf8'));
+ assert.equal(catalog.itemListElement.filter(x=>x.item.url===url).length,1);
+ for(const locale of ['references','hu/referenciak','de-at/referenzen']){
+  const page=readFileSync(new URL('../'+locale+'/index.html',import.meta.url),'utf8');
+  assert.equal(page.split('href="'+url+'"').length,2);
+  const start=page.indexOf('id="project-euforia"');
+  const card=page.slice(start,page.indexOf('</article>',start));
+  assert.ok(card.includes(url)&&card.includes('datetime="2026-04-28"')&&card.includes('peter-magyar-commons-reference.webp'));
+  assert.equal((page.match(/id="project-euforia"/g)||[]).length,1);
  }
 });
